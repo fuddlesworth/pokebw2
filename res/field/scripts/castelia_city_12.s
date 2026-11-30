@@ -40,18 +40,18 @@ CasteliaCity12_Init_IrisSewers:
     // "Iris: You can go inside\nthe sewers from here![f000]븁\u0000\nWhaddaya think?\nSeems pretty suspicious, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisCanGoInside, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_03C8
+    ActorCommandExec 1, CasteliaCity12_Movement_IrisSewers_Npc1_1
     EvCameraMoveTo 9688, 4480, 0xed000, 0x114000, 0, 0x11a000, 50
     VMSleep 120
     EvCameraMoveTo 9467, 0, 0x123000, 0x81000, 0, 0xdb000, 40
     ActorCommandWait
     FlagReset EVENT_FLAG_0x02f2
     ActorAdd 2
-    ActorCommandExec 1, Movement_03C0
+    ActorCommandExec 1, CasteliaCity12_Movement_IrisSewers_Npc1_2
     ActorWalkRoute 2, 8, 15, 0, 4, 1
     ActorCommandWait
-    ActorCommandExec 2, Movement_03B0
-    ActorCommandExec 255, Movement_03B8
+    ActorCommandExec 2, CasteliaCity12_Movement_IrisSewers_Npc2_1
+    ActorCommandExec 255, CasteliaCity12_Movement_IrisSewers_Player
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0001: [f000]Ā\u0001\u0000!\nDid you find Team Plasma?!"
@@ -74,9 +74,9 @@ L_014F:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_MeansOnlyPlaceStill, 2, 0, 0
     MessageWindowCloseAll
     EvCameraMoveToDefault 40
-    ActorCommandExec 2, Movement_01C0
+    ActorCommandExec 2, CasteliaCity12_Movement_IrisSewers_Npc2_2
     VMSleep 16
-    ActorCommandExec 1, Movement_03B8
+    ActorCommandExec 1, CasteliaCity12_Movement_IrisSewers_Player
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -84,8 +84,8 @@ L_014F:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 2
     SEWait
-    ActorCommandExec 1, Movement_03C0
-    ActorCommandExec 255, Movement_03C8
+    ActorCommandExec 1, CasteliaCity12_Movement_IrisSewers_Npc1_2
+    ActorCommandExec 255, CasteliaCity12_Movement_IrisSewers_Npc1_1
     ActorCommandWait
     // "Iris: Yep! The sewers are\na perfect place for hiding!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisYepSewersPerfect, 1, 0, 0
@@ -99,7 +99,7 @@ L_014F:
     VMHalt
     .balign 4, 0
 
-Movement_01C0:
+CasteliaCity12_Movement_IrisSewers_Npc2_2:
     Move MOVEMENT_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_RIGHT_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 4
@@ -112,7 +112,7 @@ CasteliaCity12_Trigger_IrisFriend:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 1, Movement_03D0
+    ActorCommandExec 1, CasteliaCity12_Movement_IrisFriend_Npc1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 2
@@ -134,12 +134,12 @@ CasteliaCity12_Trigger_IrisFriend2:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 1, Movement_03D0
+    ActorCommandExec 1, CasteliaCity12_Movement_IrisFriend_Npc1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 1, 6, 0x8022, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 1, Movement_03C0
+    ActorCommandExec 1, CasteliaCity12_Movement_IrisSewers_Npc1_2
     ActorCommandWait
     // "Iris: Your friend...[f000]븁\u0000\nHe seemed pretty mad.\nDid everything go OK in the sewers?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisFriendHeSeemed, 1, 0, 0
@@ -251,23 +251,23 @@ L_0369:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_03B0:
+CasteliaCity12_Movement_IrisSewers_Npc2_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03B8:
+CasteliaCity12_Movement_IrisSewers_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03C0:
+CasteliaCity12_Movement_IrisSewers_Npc1_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_03C8:
+CasteliaCity12_Movement_IrisSewers_Npc1_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_03D0:
+CasteliaCity12_Movement_IrisFriend_Npc1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

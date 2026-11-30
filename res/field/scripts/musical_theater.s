@@ -44,9 +44,9 @@ MusicalTheater_Init_OwnerIntroduction:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     MemoryLinkIsPlayerLinked 1, 0x8020
-    ActorCommandExec 255, Movement_04BC
+    ActorCommandExec 255, MusicalTheater_Movement_OwnerIntroduction_Player
     ActorCommandWait
-    ActorCommandExec 11, Movement_04C4
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_1
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 1
@@ -56,7 +56,7 @@ MusicalTheater_Init_OwnerIntroduction:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_HmmHaveWeMet, 11, 0, 0
     MessageWindowCloseAll
     VMSleep 16
-    ActorCommandExec 11, Movement_0484
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_2
     ActorCommandWait
     // "Whoa!\nYou have no ordinary aura.[f000]븁\u0000\nIt resembles that of a superstar\nwho attracts a lot of attention.[f000]븁\u0000\nBy the way, do you know\nwhat Dress Up is?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_WhoaHaveNoOrdinary, 11, 0, 0
@@ -78,7 +78,7 @@ L_012E:
     WorkSetConst 0x8022, 0
     MessageWindowCloseAll
     VMSleep 16
-    ActorCommandExec 11, Movement_0484
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_2
     ActorCommandWait
     WordSetMemoryLinkPlayerName 1, 0
     // "You know what? I'll give you this\nProp Case![f000]븁\u0000\nIt contains all the Props our superstar\n[f000]Ā\u0001\u0000 used to have.[f000]븁\u0000"
@@ -130,12 +130,12 @@ L_01EA:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_HelloHowImOwner, 11, 0, 0
     MessageWindowCloseAll
     VMSleep 16
-    ActorCommandExec 11, Movement_0484
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_2
     ActorCommandWait
     // "Ooh! I must say that you seem like\na phenomenal Trainer![f000]븁\u0000\nWhat do we do here? We use Props to make\nyour Pokémon fashionable and glamorous![f000]븁\u0000\nDo you want to join in and play Dress Up?\nTo get you started, here's a Prop Case![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_OohMustSaySeem, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_04F0
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_3
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -144,7 +144,7 @@ L_01EA:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 11, Movement_0504
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_4
     ActorCommandWait
     // "This Prop Case lets you store Props for\ndecorating your Pokémon![f000]븁\u0000\nFirst off, you need to pick a Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_PropCaseLetsStore, 11, 0, 0
@@ -167,7 +167,7 @@ L_026E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B8
     VMSleep 16
-    ActorCommandExec 11, Movement_0484
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_2
     ActorCommandWait
     // "Aw, I'm sorry, but that Pokémon can't\nplay Dress Up. Please choose a[f000]븀\u0000\ndifferent Pokémon next time.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_AwImSorryBut, 11, 0, 0
@@ -182,7 +182,7 @@ L_02BE:
     // "If you have a Pokémon that can play\nDress Up, you can participate in the[f000]븀\u0000\nPokémon Musical![f000]븁\u0000\nWould you please join us?\nThe receptionist can explain everything.[f000]븁\u0000\nLet us say a brief farewell!\nI eagerly anticipate seeing you on stage![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_IfHavePokemonCan, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_0514
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_5
     ActorCommandWait
     ActorSetGPosition 11, 17, 6, 3, 1
     WorkSetConst EVENT_WORK_0x4087, 2
@@ -193,7 +193,7 @@ L_02FA:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_SurePleaseTalkAgain, 11, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_04F0
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_3
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -202,7 +202,7 @@ L_02FA:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 11, Movement_0504
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_4
     ActorCommandWait
     // "This Prop Case lets you store Props for\ndecorating your Pokémon![f000]븁\u0000\nFirst off, you need to pick a Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_PropCaseLetsStore, 11, 0, 0
@@ -270,7 +270,7 @@ MusicalTheater_Event_ReturnProps:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_MmmTakesBack, 11, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_04F0
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_3
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -279,7 +279,7 @@ MusicalTheater_Event_ReturnProps:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 11, Movement_0504
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_4
     ActorCommandWait
     MemoryLinkAddMusicalProps 0x8026
     // "I hope you'll be the superstar of a\nnew generation![f000]븁\u0000\nIt's time to play Dress Up![f000]븁\u0000"
@@ -293,7 +293,7 @@ MusicalTheater_Event_ReturnProps:
     VMHalt
     .balign 4, 0
 
-Movement_0484:
+MusicalTheater_Movement_OwnerIntroduction_Gentleman_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -309,11 +309,11 @@ Movement_0484:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04BC:
+MusicalTheater_Movement_OwnerIntroduction_Player:
     Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
-Movement_04C4:
+MusicalTheater_Movement_OwnerIntroduction_Gentleman_1:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -326,20 +326,20 @@ Movement_04C4:
     Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
-Movement_04F0:
+MusicalTheater_Movement_OwnerIntroduction_Gentleman_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
-Movement_0504:
+MusicalTheater_Movement_OwnerIntroduction_Gentleman_4:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0514:
+MusicalTheater_Movement_OwnerIntroduction_Gentleman_5:
     Move MOVEMENT_WALK_LEFT_8F, 9
     MoveEnd
     VMStackSub
@@ -571,7 +571,7 @@ L_07C8:
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_MmmTakesBack, 11, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_0484
+    ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_2
     ActorCommandWait
     // "Oh my![f000]븁\u0000\nYou already have all the Props\nthe superstar used to have.[f000]븁\u0000\nI knew you were something!"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_OhAlreadyHaveAll, 11, 0, 0

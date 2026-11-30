@@ -79,9 +79,9 @@ BridgeGateGate3_Trigger_BridgeHalted:
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0101
-    ActorCommandExec 2, Movement_0154
+    ActorCommandExec 2, BridgeGateGate3_Movement_BridgeHalted_BackersM_1
     VMSleep 40
-    ActorCommandExec 255, Movement_0184
+    ActorCommandExec 255, BridgeGateGate3_Movement_BridgeHalted_Player_1
     ActorCommandWait
     VMJump L_012A
 
@@ -90,47 +90,47 @@ L_0101:
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012A
-    ActorCommandExec 2, Movement_0160
+    ActorCommandExec 2, BridgeGateGate3_Movement_BridgeHalted_BackersM_2
     VMSleep 40
-    ActorCommandExec 255, Movement_017C
+    ActorCommandExec 255, BridgeGateGate3_Movement_BridgeHalted_Player_2
     ActorCommandWait
 
 L_012A:
     // "Halt![f000]븁\u0000\nThe Tubeline Bridge is currently\nundergoing a test to see how[f000]븀\u0000\nmany people it can hold![f000]븁\u0000\nThat's right! I can't let any\nmore people in right now![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, BridgeGateGate3_Text_HaltTubelineBridgeCurrently_2, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_018C
+    ActorCommandExec 255, BridgeGateGate3_Movement_BridgeHalted_Player_3
     VMSleep 8
-    ActorCommandExec 2, Movement_016C
+    ActorCommandExec 2, BridgeGateGate3_Movement_BridgeHalted_BackersM_3
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Movement_0154:
+BridgeGateGate3_Movement_BridgeHalted_BackersM_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0160:
+BridgeGateGate3_Movement_BridgeHalted_BackersM_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_016C:
+BridgeGateGate3_Movement_BridgeHalted_BackersM_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_017C:
+BridgeGateGate3_Movement_BridgeHalted_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0184:
+BridgeGateGate3_Movement_BridgeHalted_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_018C:
+BridgeGateGate3_Movement_BridgeHalted_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd

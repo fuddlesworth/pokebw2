@@ -6,13 +6,13 @@
 
 PokemonLeague10_Event_HallOfFame:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0210
+    ActorCommandExec 255, PokemonLeague10_Movement_HallOfFame_Player_1
     ActorCommandWait
     VMSleep 8
     SEPlay SEQ_SE_KAIDAN
     ActorNew 8, 19, 0, 251, 298, 0
     SEWait
-    ActorCommandExec 251, Movement_01DC
+    ActorCommandExec 251, PokemonLeague10_Movement_HallOfFame_Npc251_1
     ActorCommandWait
     WordSetPlayerName 0
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -30,8 +30,8 @@ L_005E:
     MessageWindowCloseAll
 
 L_006C:
-    ActorCommandExec 251, Movement_01F8
-    ActorCommandExec 255, Movement_01F0
+    ActorCommandExec 251, PokemonLeague10_Movement_HallOfFame_Npc251_2
+    ActorCommandExec 255, PokemonLeague10_Movement_HallOfFame_Player_2
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -39,9 +39,9 @@ L_006C:
     EvCameraWait
     WorkSetConst 0x8020, 0
     TrainerCardGetSex 0x8020
-    ActorCommandExec 251, Movement_0270
+    ActorCommandExec 251, PokemonLeague10_Movement_HallOfFame_Npc251_3
     VMSleep 8
-    ActorCommandExec 255, Movement_0278
+    ActorCommandExec 255, PokemonLeague10_Movement_HallOfFame_Player_3
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 0
@@ -58,9 +58,9 @@ L_00E3:
     ActorMessageClose
 
 L_00F1:
-    ActorCommandExec 255, Movement_0260
+    ActorCommandExec 255, PokemonLeague10_Movement_HallOfFame_Player_4
     VMSleep 8
-    ActorCommandExec 251, Movement_0260
+    ActorCommandExec 251, PokemonLeague10_Movement_HallOfFame_Player_4
     ActorCommandWait
     // "To the Trainer standing before me!\nAnd to the Pokémon at your side![f000]븁\u0000\nYour beautiful bond has\ngrown strong through battle![f000]븁\u0000\nIn order to make this\nbond an eternal treasure,[f000]븀\u0000\nyour names shall be recorded here![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague10_Text_TrainerStandingBeforePokemon, 251, 0, 0
@@ -123,18 +123,18 @@ L_01CD:
     VMHalt
     .balign 4, 0
 
-Movement_01DC:
+PokemonLeague10_Movement_HallOfFame_Npc251_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01F0:
+PokemonLeague10_Movement_HallOfFame_Player_2:
     Move MOVEMENT_WALK_UP_8F, 13
     MoveEnd
 
-Movement_01F8:
+PokemonLeague10_Movement_HallOfFame_Npc251_2:
     Move MOVEMENT_WALK_UP_8F, 11
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -142,7 +142,7 @@ Movement_01F8:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0210:
+PokemonLeague10_Movement_HallOfFame_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     VMStackDiv
@@ -166,16 +166,16 @@ Movement_0210:
     Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
 
-Movement_0260:
+PokemonLeague10_Movement_HallOfFame_Player_4:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0270:
+PokemonLeague10_Movement_HallOfFame_Npc251_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0278:
+PokemonLeague10_Movement_HallOfFame_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

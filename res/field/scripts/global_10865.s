@@ -39,12 +39,12 @@ PokestarMovie_Global_ReceptionTour:
     VMSleep 4
     ActorWalkRoute 25, 15, 23, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 26, Movement_02B0
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_1
     ActorCommandWait
-    ActorCommandExec 26, Movement_0B7C
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_2
     VMSleep 8
-    ActorCommandExec 255, Movement_0BCC
-    ActorCommandExec 25, Movement_0BCC
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_1
+    ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Player_1
     ActorCommandWait
     // "Oh, if it isn't the scout himself!\nThanks to you, I've made my movie debut![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_OhIfIsntScout, 26, 2, 0
@@ -52,9 +52,9 @@ PokestarMovie_Global_ReceptionTour:
     // "Wow!\nI'm glad to hear that![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_WowImGladHear, 25, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0B6C
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_3
     ActorCommandWait
-    ActorCommandExec 26, Movement_0BD4
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_4
     ActorCommandWait
     // "And who would that be?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhoWould, 26, 2, 0
@@ -66,7 +66,7 @@ PokestarMovie_Global_ReceptionTour:
     // "You beat Roxie, I see.\nYou must be a pretty good Trainer.[f000]븁\u0000\nOh, you know what?\nThey're releasing my movie now![f000]븁\u0000\nAre you thinking about making a\nPokéstar Studios debut, too?[f000]븁\u0000\nThen, I do insist you watch my movie\nin order to gain acting tips from a[f000]븀\u0000\nprofessional such as myself.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_BeatRoxieSeeMust, 26, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 25, Movement_02B0
+    ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Npc26_1
     ActorCommandWait
     // "That's a good idea![f000]븁\u0000\n[f000]Ā\u0001\u0000, it should be a good\nintroduction to filmmaking for you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_ThatsGoodIdeaShould, 25, 1, 0
@@ -81,7 +81,7 @@ PokestarMovie_Global_ReceptionTour:
     ActorSetGPosition 25, 15, 0, 17, 0
     ActorWalkRoute 25, 15, 13, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0BC4
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_2
     ActorCommandWait
     // "I hope you had a good time!\nHow did you enjoy the movie?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_HopeHadGoodTime, 25, 2, 0
@@ -93,10 +93,10 @@ PokestarMovie_Global_ReceptionTour:
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhatsMatter, 25, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0B8C
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_5
     VMSleep 16
-    ActorCommandExec 25, Movement_0BCC
-    ActorCommandExec 255, Movement_0BCC
+    ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Player_1
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_1
     ActorCommandWait
     // "Ha ha ha. I've always dreamed of making\nmy debut on the silver screen...[f000]븁\u0000\nNow I've fulfilled that dream...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_HaHaHaIve, 26, 1, 0
@@ -104,7 +104,7 @@ PokestarMovie_Global_ReceptionTour:
     // "What are you saying?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhatSaying, 25, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0B94
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_6
     ActorCommandWait
     // "Different people have different talents.\nI knew it all along.[f000]븁\u0000\nBut I see my daughter striving to\nbalance the responsibility of being a[f000]븀\u0000\nGym Leader while pursuing her own[f000]븀\u0000\ndream of being in a band.[f000]븁\u0000\nAlthough I'm a father, I really wanted\nto pursue my own long-held dream...[f000]븁\u0000\nIf you stop pursuing your dreams,\nyour life might as well be over, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_DifferentPeopleHaveDifferent, 26, 1, 0
@@ -112,19 +112,19 @@ PokestarMovie_Global_ReceptionTour:
     // "...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_Empty_3, 25, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0BD4
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_4
     ActorCommandWait
     WordSetPlayerName 0
     // "I'm going back to my duties as a ship\ncaptain for now.[f000]븁\u0000\nSomeday, I'll return to the screen![f000]븁\u0000\nUntil that day comes, I'll leave\nall the starring roles to you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_ImGoingBackDuties, 26, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_02C0
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_7
     VMSleep 10
-    ActorCommandExec 25, Movement_0BC4
-    ActorCommandExec 255, Movement_0BC4
+    ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Player_2
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_2
     ActorCommandWait
     VMSleep 20
-    ActorCommandExec 25, Movement_0BBC
+    ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Npc25
     ActorCommandWait
     // "We had better get going.\nMr. Deeoh should be ready by now.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_WeHadBetterGet, 25, 2, 0
@@ -142,47 +142,47 @@ PokestarMovie_Global_ReceptionTour:
     Move MOVEMENT_WALK_UP_8F, 6
     MoveEnd
 
-Movement_02B0:
+PokestarMovie_Movement_ReceptionTour_Npc26_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_02C0:
+PokestarMovie_Movement_ReceptionTour_Npc26_7:
     Move MOVEMENT_WALK_DOWN_8F, 7
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_02CC:
-    ActorCommandExec 26, Movement_03C8
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_8
     ActorCommandWait
-    ActorCommandExec 26, Movement_03D4
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_9
     VMSleep 4
-    ActorCommandExec 255, Movement_03E4
-    ActorCommandExec 25, Movement_0BBC
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_3
+    ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Npc25
     ActorCommandWait
     // "Welcome to the Pokéstar Studios theater.\nThis is the reception counter.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_WelcomePokestarStudiosTheater, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0BCC
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Player_1
     VMSleep 8
-    ActorCommandExec 255, Movement_0BD4
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Npc26_4
     ActorCommandWait
     // "This is where you choose\nthe movie you want to watch.[f000]븁\u0000\nThere are eight screens in the theater\nhere in Pokéstar Studios![f000]븀\u0000\nPretty impressive, huh?[f000]븁\u0000\nNow...\nHuh?[f000]븁\u0000\nIt seems my movie will be\nshown on a special screen.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhereChooseMovieWant, 26, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_03F8
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_10
     VMSleep 8
-    ActorCommandExec 255, Movement_03BC
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_4
     ActorCommandWait
     PlayerGetGPosition 0x8027, 0x8028
     WorkSub 0x8028, 1
     BMCreateHandleByGPosition 0x8025, 1, 15, 8
     BMHndAudioVisualAnimPlay 0x8025, 0
     BMHndAnimWait 0x8025
-    ActorCommandExec 26, Movement_0B74
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_11
     VMSleep 4
-    ActorCommandExec 255, Movement_0B74
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Npc26_11
     ActorCommandWait
     FadeOutBlackQ
     FadeWait
@@ -196,50 +196,50 @@ L_02CC:
     BMHndAnimPause 0x8025
     FadeInBlackQ
     FadeWait
-    ActorCommandExec 255, Movement_041C
-    ActorCommandExec 26, Movement_040C
+    ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_5
+    ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_12
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8025, 1
     BMHndAnimWait 0x8025
     VMReturn
 
-Movement_03BC:
+PokestarMovie_Movement_ReceptionTour_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03C8:
+PokestarMovie_Movement_ReceptionTour_Npc26_8:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_03D4:
+PokestarMovie_Movement_ReceptionTour_Npc26_9:
     Move MOVEMENT_WALK_UP_8F, 11
     Move MOVEMENT_WALK_LEFT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_03E4:
+PokestarMovie_Movement_ReceptionTour_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 11
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_03F8:
+PokestarMovie_Movement_ReceptionTour_Npc26_10:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
-Movement_040C:
+PokestarMovie_Movement_ReceptionTour_Npc26_12:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_041C:
+PokestarMovie_Movement_ReceptionTour_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -401,14 +401,14 @@ L_0632:
     // "The movie is about to begin.\nPlease enjoy.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10865_Text_MovieAboutBeginPlease, 0x8011, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0748
+    ActorCommandExec 255, PokestarMovie_Movement_Receptionist_Player_1
     ActorCommandWait
     PlayerGetGPosition 0x8027, 0x8028
     WorkSub 0x8028, 1
     BMCreateHandleByGPosition 0x8025, 1, 0x8027, 0x8028
     BMHndAudioVisualAnimPlay 0x8025, 0
     BMHndAnimWait 0x8025
-    ActorCommandExec 255, Movement_0754
+    ActorCommandExec 255, PokestarMovie_Movement_Receptionist_Player_2
     ActorCommandWait
     FadeOutBlackQ
     FadeWait
@@ -442,11 +442,11 @@ L_06E3:
     BMCreateHandleByGPosition 0x8025, 1, 0x8027, 0x8028
     BMHndAudioVisualAnimPlay 0x8025, 1
     BMHndAnimPause 0x8025
-    ActorCommandExec 255, Movement_0BA4
+    ActorCommandExec 255, PokestarMovie_Movement_Receptionist_Player_3
     ActorCommandWait
     FadeInBlackQ
     FadeWait
-    ActorCommandExec 255, Movement_075C
+    ActorCommandExec 255, PokestarMovie_Movement_Receptionist_Player_4
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8025, 1
     BMHndAnimWait 0x8025
@@ -464,16 +464,16 @@ L_0744:
     VMReturn
     .balign 4, 0
 
-Movement_0748:
+PokestarMovie_Movement_Receptionist_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0754:
+PokestarMovie_Movement_Receptionist_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_075C:
+PokestarMovie_Movement_Receptionist_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
@@ -601,7 +601,7 @@ L_0922:
     ActorNew 15, 31, 0, 251, 345, 0
     SEPlay SEQ_SE_KAIDAN
     SEWait
-    ActorCommandExec 251, Movement_0AD8
+    ActorCommandExec 251, PokestarMovie_Movement_MovieResult_Npc251_1
     ActorCommandWait
     WordSetPlayerName 0
     // "Well, well!\nIf it isn't [f000]Ā\u0001\u0000, dahling![f000]븁\u0000"
@@ -613,9 +613,9 @@ L_0922:
     VMJump L_0984
 
 L_096A:
-    ActorCommandExec 251, Movement_0AE0
+    ActorCommandExec 251, PokestarMovie_Movement_MovieResult_Npc251_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_0B00
+    ActorCommandExec 255, PokestarMovie_Movement_MovieResult_Player_1
     ActorCommandWait
     VMJump L_09D4
 
@@ -625,7 +625,7 @@ L_0984:
     VMJump L_09A7
 
 L_0997:
-    ActorCommandExec 251, Movement_0AEC
+    ActorCommandExec 251, PokestarMovie_Movement_MovieResult_Npc251_3
     ActorCommandWait
     VMJump L_09D4
 
@@ -635,9 +635,9 @@ L_09A7:
     VMJump L_09D4
 
 L_09BA:
-    ActorCommandExec 251, Movement_0AF4
+    ActorCommandExec 251, PokestarMovie_Movement_MovieResult_Npc251_4
     ActorCommandWait
-    ActorCommandExec 255, Movement_0B08
+    ActorCommandExec 255, PokestarMovie_Movement_MovieResult_Player_2
     ActorCommandWait
     VMJump L_09D4
 
@@ -693,7 +693,7 @@ L_0A71:
     VMJump L_0AAD
 
 L_0A9F:
-    ActorCommandExec 251, Movement_0B10
+    ActorCommandExec 251, PokestarMovie_Movement_MovieResult_Npc251_5
     VMJump L_0ACE
 
 L_0AAD:
@@ -702,7 +702,7 @@ L_0AAD:
     VMJump L_0ACE
 
 L_0AC0:
-    ActorCommandExec 251, Movement_0B18
+    ActorCommandExec 251, PokestarMovie_Movement_MovieResult_Npc251_6
     VMJump L_0ACE
 
 L_0ACE:
@@ -711,37 +711,37 @@ L_0ACE:
     VMReturn
     .balign 4, 0
 
-Movement_0AD8:
+PokestarMovie_Movement_MovieResult_Npc251_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0AE0:
+PokestarMovie_Movement_MovieResult_Npc251_2:
     Move MOVEMENT_WALK_UP_8F, 5
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0AEC:
+PokestarMovie_Movement_MovieResult_Npc251_3:
     Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
-Movement_0AF4:
+PokestarMovie_Movement_MovieResult_Npc251_4:
     Move MOVEMENT_WALK_UP_8F, 5
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0B00:
+PokestarMovie_Movement_MovieResult_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0B08:
+PokestarMovie_Movement_MovieResult_Player_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0B10:
+PokestarMovie_Movement_MovieResult_Npc251_5:
     Move MOVEMENT_WALK_UP_8F, 9
     MoveEnd
 
-Movement_0B18:
+PokestarMovie_Movement_MovieResult_Npc251_6:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 10
     MoveEnd
@@ -771,31 +771,31 @@ L_0B5D:
     VMHalt
     .balign 4, 0
 
-Movement_0B6C:
+PokestarMovie_Movement_ReceptionTour_Npc26_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B74:
+PokestarMovie_Movement_ReceptionTour_Npc26_11:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B7C:
+PokestarMovie_Movement_ReceptionTour_Npc26_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0B8C:
+PokestarMovie_Movement_ReceptionTour_Npc26_5:
     Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
 
-Movement_0B94:
+PokestarMovie_Movement_ReceptionTour_Npc26_6:
     Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0BA4:
+PokestarMovie_Movement_Receptionist_Player_3:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -806,19 +806,19 @@ Movement_0BA4:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0BBC:
+PokestarMovie_Movement_ReceptionTour_Npc25:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0BC4:
+PokestarMovie_Movement_ReceptionTour_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BCC:
+PokestarMovie_Movement_ReceptionTour_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0BD4:
+PokestarMovie_Movement_ReceptionTour_Npc26_4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_2F, 4

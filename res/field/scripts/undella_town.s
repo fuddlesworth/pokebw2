@@ -249,7 +249,7 @@ UndellaTown_Trigger_RivalBattle:
     BGMPlay SEQ_BGM_E_HUE
     // "[f000]Ā\u0001\u0001: Wait up![f000]븁\u0000"
     InfoMessage UndellaTown_Text_WaitUp, 2
-    ActorCommandExec 255, Movement_0B14
+    ActorCommandExec 255, UndellaTown_Movement_RivalBattle_Player
     ActorCommandWait
     InfoMessageClose
     WorkAdd 0x8022, 2
@@ -292,12 +292,12 @@ L_0442:
     // "[f000]Ā\u0001\u0001: Great![f000]븁\u0000\nIf we're this strong, Team Plasma will\nrun screaming when they see us![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown_Text_GreatIfWereStrong, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0B24
+    ActorCommandExec 251, UndellaTown_Movement_RivalBattle_Npc251_1
     ActorCommandWait
     // "I won't let 'em get away, though![f000]븁\u0000\nHer Purrloin...\nI'll get it back for sure![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown_Text_WontLetEmGet, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0B0C
+    ActorCommandExec 251, UndellaTown_Movement_RivalBattle_Npc251_2
     ActorCommandWait
     // "So, [f000]Ā\u0001\u0000!\nKeep helping me out![f000]븁\u0000\nAlso, continue to work hard\non the Pokédex![f000]븁\u0000\nYou're the one who was officially\nasked to complete it, after all![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown_Text_KeepHelpingOutAlso, 251, 0, 0
@@ -306,15 +306,15 @@ L_0442:
     VMStackPushConst 752
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_04A1
-    ActorCommandExec 251, Movement_04E4
+    ActorCommandExec 251, UndellaTown_Movement_RivalBattle_Npc251_3
     VMJump L_04A9
 
 L_04A1:
-    ActorCommandExec 251, Movement_04D8
+    ActorCommandExec 251, UndellaTown_Movement_RivalBattle_Npc251_4
 
 L_04A9:
     VMSleep 12
-    ActorCommandExec 255, Movement_0B0C
+    ActorCommandExec 255, UndellaTown_Movement_RivalBattle_Npc251_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 251
@@ -327,12 +327,12 @@ L_04A9:
     VMHalt
     .balign 4, 0
 
-Movement_04D8:
+UndellaTown_Movement_RivalBattle_Npc251_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
-Movement_04E4:
+UndellaTown_Movement_RivalBattle_Npc251_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
@@ -574,7 +574,7 @@ L_07A2:
 
 L_07B0:
     VMSleep 24
-    ActorCommandExec 255, Movement_0B0C
+    ActorCommandExec 255, UndellaTown_Movement_RivalBattle_Npc251_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 6
@@ -659,7 +659,7 @@ L_08DD:
 
 L_08EB:
     VMSleep 24
-    ActorCommandExec 255, Movement_0B0C
+    ActorCommandExec 255, UndellaTown_Movement_RivalBattle_Npc251_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 6
@@ -733,15 +733,15 @@ L_09DD:
 L_09EF:
     ActorWalkRoute 7, 0x8027, 0x8028, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0B2C
+    ActorCommandExec 255, UndellaTown_Movement_RivalAbyssalRuins_Player
     ActorCommandWait
     WorkCmpConst 0x8021, 752
     VMJumpIf CMP_EQ, L_0A1C
     VMJump L_0A32
 
 L_0A1C:
-    ActorCommandExec 255, Movement_0B24
-    ActorCommandExec 7, Movement_0B1C
+    ActorCommandExec 255, UndellaTown_Movement_RivalBattle_Npc251_1
+    ActorCommandExec 7, UndellaTown_Movement_RivalAbyssalRuins_Npc7
     VMJump L_0A84
 
 L_0A32:
@@ -750,8 +750,8 @@ L_0A32:
     VMJump L_0A5B
 
 L_0A45:
-    ActorCommandExec 255, Movement_0B14
-    ActorCommandExec 7, Movement_0B0C
+    ActorCommandExec 255, UndellaTown_Movement_RivalBattle_Player
+    ActorCommandExec 7, UndellaTown_Movement_RivalBattle_Npc251_2
     VMJump L_0A84
 
 L_0A5B:
@@ -760,8 +760,8 @@ L_0A5B:
     VMJump L_0A84
 
 L_0A6E:
-    ActorCommandExec 255, Movement_0B1C
-    ActorCommandExec 7, Movement_0B24
+    ActorCommandExec 255, UndellaTown_Movement_RivalAbyssalRuins_Npc7
+    ActorCommandExec 7, UndellaTown_Movement_RivalBattle_Npc251_1
     VMJump L_0A84
 
 L_0A84:
@@ -806,23 +806,23 @@ L_0ACA:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0B0C:
+UndellaTown_Movement_RivalBattle_Npc251_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B14:
+UndellaTown_Movement_RivalBattle_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B1C:
+UndellaTown_Movement_RivalAbyssalRuins_Npc7:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0B24:
+UndellaTown_Movement_RivalBattle_Npc251_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0B2C:
+UndellaTown_Movement_RivalAbyssalRuins_Player:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
@@ -976,7 +976,7 @@ L_0D50:
 
 L_0D5E:
     VMSleep 24
-    ActorCommandExec 255, Movement_0B0C
+    ActorCommandExec 255, UndellaTown_Movement_RivalBattle_Npc251_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 7

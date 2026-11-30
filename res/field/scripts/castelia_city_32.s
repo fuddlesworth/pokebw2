@@ -12,16 +12,16 @@
 
 CasteliaCity32_Trigger_RoughneckRickyBattle:
     ActorsPauseAll
-    ActorCommandExec 2, Movement_041C
+    ActorCommandExec 2, CasteliaCity32_Movement_RoughneckRickyBattle_Npc2
     VMSleep 4
-    ActorCommandExec 4, Movement_0410
-    ActorCommandExec 3, Movement_0410
+    ActorCommandExec 4, CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_1
+    ActorCommandExec 3, CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
     ActorWalkRoute 4, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 4, Movement_03F8
+    ActorCommandExec 4, CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_2
     ActorCommandWait
     // "Hey! This is our secret spot![f000]븁\u0000\nYou can't come waltzin' in\nhere like you own the place![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_HeyOurSecretSpot, 4, 0, 0
@@ -34,11 +34,11 @@ CasteliaCity32_Trigger_RoughneckRickyBattle:
     MessageWindowCloseAll
     WorkSetConst EVENT_WORK_0x4147, 1
     TrainerFlagSet TRAINER_ROUGHNECK_RICKY
-    ActorCommandExec 4, Movement_03AC
+    ActorCommandExec 4, CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_3
     VMSleep 8
-    ActorCommandExec 3, Movement_03BC
+    ActorCommandExec 3, CasteliaCity32_Movement_RoughneckRickyBattle_Dancer
     VMSleep 4
-    ActorCommandExec 255, Movement_0400
+    ActorCommandExec 255, CasteliaCity32_Movement_RoughneckRickyBattle_Player
     ActorCommandWait
     VMCall L_020B
     FinishAllEvents
@@ -160,11 +160,11 @@ L_020B:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_WhatsAnywayFightingHas, 3, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_03CC
+    ActorCommandExec 3, CasteliaCity32_Movement_GuitaristTinaBattle_Dancer
     VMSleep 8
-    ActorCommandExec 2, Movement_03DC
+    ActorCommandExec 2, CasteliaCity32_Movement_GuitaristTinaBattle_Npc2_1
     VMSleep 4
-    ActorCommandExec 255, Movement_03F0
+    ActorCommandExec 255, CasteliaCity32_Movement_GuitaristTinaBattle_Player
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x4147, 2
     TrainerFlagSet TRAINER_DANCER_JEAN_PAUL
@@ -180,7 +180,7 @@ L_0265:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_PeopleLikeDeserveMedal, 2, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_03E4
+    ActorCommandExec 2, CasteliaCity32_Movement_GuitaristTinaBattle_Npc2_2
     ActorCommandWait
     MedalGive 95
     WorkSetConst EVENT_WORK_0x4147, 3
@@ -239,52 +239,52 @@ L_03A9:
     VMReturn
     .balign 4, 0
 
-Movement_03AC:
+CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03BC:
+CasteliaCity32_Movement_RoughneckRickyBattle_Dancer:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_03CC:
+CasteliaCity32_Movement_GuitaristTinaBattle_Dancer:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03DC:
+CasteliaCity32_Movement_GuitaristTinaBattle_Npc2_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03E4:
+CasteliaCity32_Movement_GuitaristTinaBattle_Npc2_2:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03F0:
+CasteliaCity32_Movement_GuitaristTinaBattle_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03F8:
+CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0400:
+CasteliaCity32_Movement_RoughneckRickyBattle_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0410:
+CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_041C:
+CasteliaCity32_Movement_RoughneckRickyBattle_Npc2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

@@ -56,7 +56,7 @@ DragonspiralTower9_Trigger_StoneReaction:
     VMJumpIf CMP_STACK, L_00E5
     ActorWalkRoute 255, 16, 0x8022, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0670
+    ActorCommandExec 255, DragonspiralTower9_Movement_StoneReaction_Player_1
     ActorCommandWait
 
 L_00E5:
@@ -80,7 +80,7 @@ L_00E5:
 
 L_013D:
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0698
+    ActorCommandExec 255, DragonspiralTower9_Movement_StoneReaction_Player_2
     ActorCommandWait
     VMSleep 8
     WordSetPlayerName 0
@@ -108,7 +108,7 @@ L_0160:
     VMJumpIf CMP_STACK, L_01B2
     ActorWalkRoute 255, 16, 0x8022, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0670
+    ActorCommandExec 255, DragonspiralTower9_Movement_StoneReaction_Player_1
     ActorCommandWait
 
 L_01B2:
@@ -132,7 +132,7 @@ L_01B2:
 
 L_020A:
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0698
+    ActorCommandExec 255, DragonspiralTower9_Movement_StoneReaction_Player_2
     ActorCommandWait
     VMSleep 8
     WordSetPlayerName 0
@@ -184,7 +184,7 @@ DragonspiralTower9_Npc_LegendaryDragon:
     VMJump L_02A9
 
 L_029B:
-    ActorCommandExec 255, Movement_0648
+    ActorCommandExec 255, DragonspiralTower9_Movement_LegendaryDragon_Player_1
     VMJump L_02EB
 
 L_02A9:
@@ -193,7 +193,7 @@ L_02A9:
     VMJump L_02CA
 
 L_02BC:
-    ActorCommandExec 255, Movement_0628
+    ActorCommandExec 255, DragonspiralTower9_Movement_LegendaryDragon_Player_2
     VMJump L_02EB
 
 L_02CA:
@@ -202,7 +202,7 @@ L_02CA:
     VMJump L_02EB
 
 L_02DD:
-    ActorCommandExec 255, Movement_0638
+    ActorCommandExec 255, DragonspiralTower9_Movement_LegendaryDragon_Player_3
     VMJump L_02EB
 
 L_02EB:
@@ -217,11 +217,11 @@ L_02EB:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0336
-    ActorCommandExec 0, Movement_0620
+    ActorCommandExec 0, DragonspiralTower9_Movement_LegendaryDragon_Work00_1
     VMJump L_033E
 
 L_0336:
-    ActorCommandExec 0, Movement_0618
+    ActorCommandExec 0, DragonspiralTower9_Movement_LegendaryDragon_Work00_2
 
 L_033E:
     ActorCommandWait
@@ -326,7 +326,7 @@ L_0475:
     ActorNew 16, 20, 0, 251, 103, 0
     ActorWalkRoute 251, 16, 14, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0680
+    ActorCommandExec 255, DragonspiralTower9_Movement_LegendaryDragon_Player_4
     ActorCommandWait
     GameGetVersion 0x8020
     WorkCmpConst 0x8010, 0
@@ -403,10 +403,10 @@ L_057F:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x108000, 0, 0x118000, 32
-    ActorCommandExec 251, Movement_06AC
+    ActorCommandExec 251, DragonspiralTower9_Movement_LegendaryDragon_Npc251_1
     EvCameraWait
     ActorCommandWait
-    ActorCommandExec 251, Movement_0690
+    ActorCommandExec 251, DragonspiralTower9_Movement_LegendaryDragon_Npc251_2
     ActorCommandWait
     // "[f000]븉\u0001\u0001Someday...[f000]븁\u0000\nPokémon and humans will be bound\ntogether without Poké Balls.[f000]븁\u0000\nThey will simply trust\nand help one another.[f000]븀\u0000\nMake that kind of world.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DragonspiralTower9_Text_SomedayPokemonHumansWill, 251, 0, 0
@@ -426,27 +426,27 @@ L_057F:
     Move MOVEMENT_FLY_UP_INIT, 1
     MoveEnd
 
-Movement_0618:
+DragonspiralTower9_Movement_LegendaryDragon_Work00_2:
     Move 191, 1
     MoveEnd
 
-Movement_0620:
+DragonspiralTower9_Movement_LegendaryDragon_Work00_1:
     Move 191, 1
     MoveEnd
 
-Movement_0628:
+DragonspiralTower9_Movement_LegendaryDragon_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0638:
+DragonspiralTower9_Movement_LegendaryDragon_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0648:
+DragonspiralTower9_Movement_LegendaryDragon_Player_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -458,30 +458,30 @@ Movement_0648:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0670:
+DragonspiralTower9_Movement_StoneReaction_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0680:
+DragonspiralTower9_Movement_LegendaryDragon_Player_4:
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0690:
+DragonspiralTower9_Movement_LegendaryDragon_Npc251_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0698:
+DragonspiralTower9_Movement_StoneReaction_Player_2:
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_06AC:
+DragonspiralTower9_Movement_LegendaryDragon_Npc251_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_WAIT_16F, 3

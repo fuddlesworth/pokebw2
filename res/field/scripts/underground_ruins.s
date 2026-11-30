@@ -84,7 +84,7 @@ UndergroundRuins_Trigger_ChamberCutscene:
     VMJump L_00FE
 
 L_00F0:
-    ActorCommandExec 255, Movement_0298
+    ActorCommandExec 255, UndergroundRuins_Movement_ChamberCutscene_Player_1
     VMJump L_0161
 
 L_00FE:
@@ -93,7 +93,7 @@ L_00FE:
     VMJump L_011F
 
 L_0111:
-    ActorCommandExec 255, Movement_02A4
+    ActorCommandExec 255, UndergroundRuins_Movement_ChamberCutscene_Player_2
     VMJump L_0161
 
 L_011F:
@@ -102,7 +102,7 @@ L_011F:
     VMJump L_0140
 
 L_0132:
-    ActorCommandExec 255, Movement_02B0
+    ActorCommandExec 255, UndergroundRuins_Movement_ChamberCutscene_Player_3
     VMJump L_0161
 
 L_0140:
@@ -111,7 +111,7 @@ L_0140:
     VMJump L_0161
 
 L_0153:
-    ActorCommandExec 255, Movement_02BC
+    ActorCommandExec 255, UndergroundRuins_Movement_ChamberCutscene_Player_4
     VMJump L_0161
 
 L_0161:
@@ -124,7 +124,7 @@ L_0161:
     PlayRuinsAnim 1
     SEPlay SEQ_SE_SW_RELIC_02
     VMSleep 30
-    ActorCommandExec 255, Movement_0290
+    ActorCommandExec 255, UndergroundRuins_Movement_ChamberCutscene_Player_5
     VMSleep 10
     FadeOutBlack
     ActorCommandWait
@@ -190,26 +190,26 @@ L_028A:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0290:
+UndergroundRuins_Movement_ChamberCutscene_Player_5:
     Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
-Movement_0298:
+UndergroundRuins_Movement_ChamberCutscene_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_02A4:
+UndergroundRuins_Movement_ChamberCutscene_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_02B0:
+UndergroundRuins_Movement_ChamberCutscene_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_02BC:
+UndergroundRuins_Movement_ChamberCutscene_Player_4:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
@@ -269,7 +269,7 @@ UndergroundRuins_Event_ChamberCutscene:
     EvCameraMoveTo 5720, 0, 0xed000, 0xf8000, 0, 0x15000, 1
     EvCameraWait
     FadeInBlack
-    ActorCommandExec 255, Movement_03CC
+    ActorCommandExec 255, UndergroundRuins_Movement_ChamberCutscene_Player_6
     VMSleep 20
     PlayRuinsAnim 0
     SEPlay SEQ_SE_SW_RELIC_03
@@ -286,7 +286,7 @@ UndergroundRuins_Event_ChamberCutscene:
     VMHalt
     .balign 4, 0
 
-Movement_03CC:
+UndergroundRuins_Movement_ChamberCutscene_Player_6:
     Move MOVEMENT_WALK_DOWN_16F, 3
     MoveEnd
 

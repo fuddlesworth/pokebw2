@@ -66,9 +66,9 @@ Route20_Trigger_HikerChallenge:
     VMStackPushConst 644
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_010D
-    ActorCommandExec 0, Movement_0170
+    ActorCommandExec 0, Route20_Movement_HikerChallenge_Hiker_1
     VMSleep 46
-    ActorCommandExec 255, Movement_07BC
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_1
     VMJump L_0134
 
 L_010D:
@@ -76,9 +76,9 @@ L_010D:
     VMStackPushConst 646
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0134
-    ActorCommandExec 0, Movement_017C
+    ActorCommandExec 0, Route20_Movement_HikerChallenge_Hiker_2
     VMSleep 46
-    ActorCommandExec 255, Movement_07B4
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_2
 
 L_0134:
     ActorCommandWait
@@ -89,36 +89,36 @@ L_0134:
     VMStackPushConst 645
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_015F
-    ActorCommandExec 0, Movement_07C4
+    ActorCommandExec 0, Route20_Movement_HikerChallenge_Hiker_3
 
 L_015F:
-    ActorCommandExec 255, Movement_078C
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_3
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0170:
+Route20_Movement_HikerChallenge_Hiker_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_017C:
+Route20_Movement_HikerChallenge_Hiker_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Route20_Trigger_HikerJeromeBattle:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_07D4
+    ActorCommandExec 0, Route20_Movement_HikerJeromeBattle_Hiker_1
     PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01B5
     VMSleep 20
-    ActorCommandExec 255, Movement_07CC
+    ActorCommandExec 255, Route20_Movement_HikerJeromeBattle_Player
 
 L_01B5:
     ActorCommandWait
@@ -127,7 +127,7 @@ L_01B5:
     VMStackPushConst 644
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E0
-    ActorCommandExec 0, Movement_026C
+    ActorCommandExec 0, Route20_Movement_HikerJeromeBattle_Hiker_2
     ActorCommandWait
     VMJump L_01FD
 
@@ -136,7 +136,7 @@ L_01E0:
     VMStackPushConst 646
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FD
-    ActorCommandExec 0, Movement_0278
+    ActorCommandExec 0, Route20_Movement_HikerJeromeBattle_Hiker_3
     ActorCommandWait
 
 L_01FD:
@@ -162,7 +162,7 @@ L_0234:
     MessageWindowCloseAll
     ActorWalkRoute 0, 160, 643, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_07BC
+    ActorCommandExec 0, Route20_Movement_HikerChallenge_Player_1
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40ab, 2
     FinishAllEvents
@@ -170,12 +170,12 @@ L_0234:
     VMHalt
     .balign 4, 0
 
-Movement_026C:
+Route20_Movement_HikerJeromeBattle_Hiker_2:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0278:
+Route20_Movement_HikerJeromeBattle_Hiker_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
@@ -222,7 +222,7 @@ Route20_Trigger_CherenMeeting:
     VMSleep 4
     ActorWalkRoute 21, 160, 658, 4, 8, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_07B4
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_2
     ActorCommandWait
     VMStackPush 0x8021
     VMStackPushConst 161
@@ -230,7 +230,7 @@ Route20_Trigger_CherenMeeting:
     VMJumpIf CMP_STACK, L_0359
     ActorWalkRoute 255, 161, 660, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_07B4
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_2
     ActorCommandWait
 
 L_0359:
@@ -239,27 +239,27 @@ L_0359:
     // "Cheren: Come with me, you two.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route20_Text_CherenComeTwo, 23, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 23, Movement_04AC
+    ActorCommandExec 23, Route20_Movement_CherenMeeting_Npc23_1
     VMSleep 16
-    ActorCommandExec 255, Movement_07CC
-    ActorCommandExec 21, Movement_04BC
+    ActorCommandExec 255, Route20_Movement_HikerJeromeBattle_Player
+    ActorCommandExec 21, Route20_Movement_CherenMeeting_Npc21_1
     ActorCommandWait
-    ActorCommandExec 23, Movement_04D0
+    ActorCommandExec 23, Route20_Movement_CherenMeeting_Npc23_2
     VMSleep 4
-    ActorCommandExec 21, Movement_04E0
-    ActorCommandExec 255, Movement_04E0
+    ActorCommandExec 21, Route20_Movement_CherenMeeting_Npc21_2
+    ActorCommandExec 255, Route20_Movement_CherenMeeting_Npc21_2
     ActorCommandWait
-    ActorCommandExec 23, Movement_04C8
+    ActorCommandExec 23, Route20_Movement_CherenMeeting_Npc23_3
     ActorCommandWait
     // "See the dark tall grass here?[f000]븁\u0000\nIt's rare, but sometimes two\nPokémon pop out at the same time.[f000]븁\u0000\nAlso, the Pokémon that hide in\ndark grass are slightly stronger.[f000]븁\u0000\nSo be careful if you walk through.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route20_Text_SeeDarkTallGrass, 23, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 23, Movement_07B4
+    ActorCommandExec 23, Route20_Movement_HikerChallenge_Player_2
     ActorCommandWait
     // "If you're going to challenge the\nnext Gym, it's the Virbank Gym.[f000]븀\u0000\nThese might help![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route20_Text_IfYoureGoingChallenge, 23, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 23, Movement_077C
+    ActorCommandExec 23, Route20_Movement_CherenMeeting_Npc23_4
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -268,7 +268,7 @@ L_0359:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 23, Movement_04F0
+    ActorCommandExec 23, Route20_Movement_CherenMeeting_Npc23_5
     ActorCommandWait
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -280,15 +280,15 @@ L_0359:
     MessageWindowCloseAll
     ActorWalkRoute 23, 161, 653, 1, 8, 0
     VMSleep 16
-    ActorCommandExec 21, Movement_07B4
-    ActorCommandExec 255, Movement_07B4
+    ActorCommandExec 21, Route20_Movement_HikerChallenge_Player_2
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_2
     ActorCommandWait
     BGMChangeMap
     // "[f000]Ā\u0001\u0001: Cheren sure knows a lot.[f000]븁\u0000\nAnd he fought those\nTeam Plasma thugs, too...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route20_Text_CherenSureKnowsLot, 21, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 21, Movement_07CC
-    ActorCommandExec 255, Movement_07C4
+    ActorCommandExec 21, Route20_Movement_HikerJeromeBattle_Player
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Hiker_3
     ActorCommandWait
     // "I've decided!\nI'm going to get stronger than him![f000]븁\u0000\nYou should...[f000]븁\u0000\nDo your best! Fill up the Pokédex\nand have my back. Got it?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route20_Text_IveDecidedImGoing, 21, 0, 0
@@ -304,34 +304,34 @@ L_0359:
     VMHalt
     .balign 4, 0
 
-Movement_04AC:
+Route20_Movement_CherenMeeting_Npc23_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04BC:
+Route20_Movement_CherenMeeting_Npc21_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04C8:
+Route20_Movement_CherenMeeting_Npc23_3:
     Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
     MoveEnd
 
-Movement_04D0:
+Route20_Movement_CherenMeeting_Npc23_2:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_04E0:
+Route20_Movement_CherenMeeting_Npc21_2:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04F0:
+Route20_Movement_CherenMeeting_Npc23_5:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
@@ -403,7 +403,7 @@ L_05D3:
 
 L_05E1:
     VMSleep 8
-    ActorCommandExec 255, Movement_07B4
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_2
     ActorCommandWait
     FlagReset EVENT_FLAG_0x09fe
     BGMChangeMap
@@ -413,8 +413,8 @@ L_05E1:
     VMJumpIf CMP_STACK, L_0630
     ActorWalkRoute 21, 156, 666, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_07CC
-    ActorCommandExec 21, Movement_07C4
+    ActorCommandExec 255, Route20_Movement_HikerJeromeBattle_Player
+    ActorCommandExec 21, Route20_Movement_HikerChallenge_Hiker_3
     ActorCommandWait
     VMJump L_06DB
 
@@ -425,8 +425,8 @@ L_0630:
     VMJumpIf CMP_STACK, L_066B
     ActorWalkRoute 21, 155, 667, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_07C4
-    ActorCommandExec 21, Movement_07CC
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Hiker_3
+    ActorCommandExec 21, Route20_Movement_HikerJeromeBattle_Player
     ActorCommandWait
     VMJump L_06DB
 
@@ -437,8 +437,8 @@ L_066B:
     VMJumpIf CMP_STACK, L_06A6
     ActorWalkRoute 21, 156, 668, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_07CC
-    ActorCommandExec 21, Movement_07C4
+    ActorCommandExec 255, Route20_Movement_HikerJeromeBattle_Player
+    ActorCommandExec 21, Route20_Movement_HikerChallenge_Hiker_3
     ActorCommandWait
     VMJump L_06DB
 
@@ -449,8 +449,8 @@ L_06A6:
     VMJumpIf CMP_STACK, L_06DB
     ActorWalkRoute 21, 155, 667, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_07CC
-    ActorCommandExec 21, Movement_07C4
+    ActorCommandExec 255, Route20_Movement_HikerJeromeBattle_Player
+    ActorCommandExec 21, Route20_Movement_HikerChallenge_Hiker_3
     ActorCommandWait
 
 L_06DB:
@@ -461,7 +461,7 @@ L_06DB:
     MessageWindowCloseAll
     ActorWalkRoute 21, 155, 654, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_07B4
+    ActorCommandExec 255, Route20_Movement_HikerChallenge_Player_2
     ActorCommandWait
     ActorDelete 21
     ActorDelete 22
@@ -507,13 +507,13 @@ Route20_Trigger_LeafPile:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_077C:
+Route20_Movement_CherenMeeting_Npc23_4:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_078C:
+Route20_Movement_HikerChallenge_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -528,22 +528,22 @@ Movement_078C:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_07B4:
+Route20_Movement_HikerChallenge_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_07BC:
+Route20_Movement_HikerChallenge_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_07C4:
+Route20_Movement_HikerChallenge_Hiker_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_07CC:
+Route20_Movement_HikerJeromeBattle_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_07D4:
+Route20_Movement_HikerJeromeBattle_Hiker_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

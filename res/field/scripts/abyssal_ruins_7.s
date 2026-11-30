@@ -127,7 +127,7 @@ AbyssalRuins7_Trigger_ClimbToRuins8Medal:
     VMJump L_01B6
 
 L_01A8:
-    ActorCommandExec 255, Movement_02D4
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_1
     VMJump L_01F8
 
 L_01B6:
@@ -136,7 +136,7 @@ L_01B6:
     VMJump L_01D7
 
 L_01C9:
-    ActorCommandExec 255, Movement_02E4
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_2
     VMJump L_01F8
 
 L_01D7:
@@ -145,7 +145,7 @@ L_01D7:
     VMJump L_01F8
 
 L_01EA:
-    ActorCommandExec 255, Movement_02EC
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_3
     VMJump L_01F8
 
 L_01F8:
@@ -167,7 +167,7 @@ L_0226:
     VMJump L_0253
 
 L_0243:
-    ActorCommandExec 255, Movement_02FC
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_4
     ActorCommandWait
     VMJump L_02BC
 
@@ -177,7 +177,7 @@ L_0253:
     VMJump L_0276
 
 L_0266:
-    ActorCommandExec 255, Movement_0304
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_5
     ActorCommandWait
     VMJump L_02BC
 
@@ -187,7 +187,7 @@ L_0276:
     VMJump L_0299
 
 L_0289:
-    ActorCommandExec 255, Movement_030C
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_6
     ActorCommandWait
     VMJump L_02BC
 
@@ -197,7 +197,7 @@ L_0299:
     VMJump L_02BC
 
 L_02AC:
-    ActorCommandExec 255, Movement_0314
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_7
     ActorCommandWait
     VMJump L_02BC
 
@@ -209,35 +209,35 @@ L_02BC:
     ActorsUnpauseAll
     VMHalt
 
-Movement_02D4:
+AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_02E4:
+AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02EC:
+AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_3:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_02FC:
+AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0304:
+AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_5:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_030C:
+AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_6:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0314:
+AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_7:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -245,7 +245,7 @@ AbyssalRuins7_Event_FadeInAfterClimb:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
-    ActorCommandExec 255, Movement_0338
+    ActorCommandExec 255, AbyssalRuins7_Movement_FadeInAfterClimb_Player
     FadeInBlack
     FadeExWait
     ActorCommandWait
@@ -253,7 +253,7 @@ AbyssalRuins7_Event_FadeInAfterClimb:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0338:
+AbyssalRuins7_Movement_FadeInAfterClimb_Player:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
@@ -262,7 +262,7 @@ AbyssalRuins7_Event_FadeInAfterClimbDown:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
-    ActorCommandExec 255, Movement_0360
+    ActorCommandExec 255, AbyssalRuins7_Movement_FadeInAfterClimbDown_Player
     FadeInBlack
     FadeExWait
     ActorCommandWait
@@ -270,7 +270,7 @@ AbyssalRuins7_Event_FadeInAfterClimbDown:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0360:
+AbyssalRuins7_Movement_FadeInAfterClimbDown_Player:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -285,7 +285,7 @@ AbyssalRuins7_Trigger_ClimbToAbyssalRuins6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03BF
-    ActorCommandExec 255, Movement_0464
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToAbyssalRuins6_Player
     ActorCommandWait
     PlayerMoveToYAsync 0, 60, 64, 0
     VMSleep 40
@@ -303,7 +303,7 @@ L_03BF:
     VMJump L_03EC
 
 L_03DC:
-    ActorCommandExec 255, Movement_02FC
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_4
     ActorCommandWait
     VMJump L_0455
 
@@ -313,7 +313,7 @@ L_03EC:
     VMJump L_040F
 
 L_03FF:
-    ActorCommandExec 255, Movement_0304
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_5
     ActorCommandWait
     VMJump L_0455
 
@@ -323,7 +323,7 @@ L_040F:
     VMJump L_0432
 
 L_0422:
-    ActorCommandExec 255, Movement_030C
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_6
     ActorCommandWait
     VMJump L_0455
 
@@ -333,7 +333,7 @@ L_0432:
     VMJump L_0455
 
 L_0445:
-    ActorCommandExec 255, Movement_0314
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_7
     ActorCommandWait
     VMJump L_0455
 
@@ -344,7 +344,7 @@ L_0455:
     VMHalt
     .balign 4, 0
 
-Movement_0464:
+AbyssalRuins7_Movement_ClimbToAbyssalRuins6_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -358,7 +358,7 @@ AbyssalRuins7_Trigger_ClimbToAbyssalRuins6LooksLike:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04BF
-    ActorCommandExec 255, Movement_0464
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToAbyssalRuins6_Player
     ActorCommandWait
     PlayerMoveToYAsync 0, 60, 64, 0
     VMSleep 40
@@ -376,7 +376,7 @@ L_04BF:
     VMJump L_04EC
 
 L_04DC:
-    ActorCommandExec 255, Movement_02FC
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_4
     ActorCommandWait
     VMJump L_0555
 
@@ -386,7 +386,7 @@ L_04EC:
     VMJump L_050F
 
 L_04FF:
-    ActorCommandExec 255, Movement_0304
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_5
     ActorCommandWait
     VMJump L_0555
 
@@ -396,7 +396,7 @@ L_050F:
     VMJump L_0532
 
 L_0522:
-    ActorCommandExec 255, Movement_030C
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_6
     ActorCommandWait
     VMJump L_0555
 
@@ -406,7 +406,7 @@ L_0532:
     VMJump L_0555
 
 L_0545:
-    ActorCommandExec 255, Movement_0314
+    ActorCommandExec 255, AbyssalRuins7_Movement_ClimbToRuins8Medal_Player_7
     ActorCommandWait
     VMJump L_0555
 

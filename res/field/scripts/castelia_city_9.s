@@ -97,7 +97,7 @@ L_0148:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016D
-    ActorCommandExec 255, Movement_01DC
+    ActorCommandExec 255, CasteliaCity9_Movement_AttendantUnityTower_Player_1
     VMJump L_01B7
 
 L_016D:
@@ -105,7 +105,7 @@ L_016D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018E
-    ActorCommandExec 255, Movement_01E4
+    ActorCommandExec 255, CasteliaCity9_Movement_AttendantUnityTower_Player_2
     VMJump L_01B7
 
 L_018E:
@@ -113,11 +113,11 @@ L_018E:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AF
-    ActorCommandExec 255, Movement_01F4
+    ActorCommandExec 255, CasteliaCity9_Movement_AttendantUnityTower_Player_3
     VMJump L_01B7
 
 L_01AF:
-    ActorCommandExec 255, Movement_0200
+    ActorCommandExec 255, CasteliaCity9_Movement_AttendantUnityTower_Player_4
 
 L_01B7:
     ActorCommandWait
@@ -131,22 +131,22 @@ L_01B7:
     VMReturn
     .balign 4, 0
 
-Movement_01DC:
+CasteliaCity9_Movement_AttendantUnityTower_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01E4:
+CasteliaCity9_Movement_AttendantUnityTower_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01F4:
+CasteliaCity9_Movement_AttendantUnityTower_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0200:
+CasteliaCity9_Movement_AttendantUnityTower_Player_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -155,13 +155,13 @@ CasteliaCity9_Event_ShowPlaceName:
     FadeInBlackQ
     FadeWait
     CallPlaceNameDisplay
-    ActorCommandExec 255, Movement_0220
+    ActorCommandExec 255, CasteliaCity9_Movement_ShowPlaceName_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Movement_0220:
+CasteliaCity9_Movement_ShowPlaceName_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 

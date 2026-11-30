@@ -55,13 +55,13 @@ PlasmaFrigate12_Event_GruntMultiBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 0, Movement_024C
+    ActorCommandExec 0, PlasmaFrigate12_Movement_GruntMultiBattle_Npc0_1
     ActorWalkRoute 255, 11, 12, 1, 8, 0
     ActorCommandWait
     // "Team Plasma: Who are you?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaWho, 2, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_025C
+    ActorCommandExec 0, PlasmaFrigate12_Movement_GruntMultiBattle_Npc0_2
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Just to let you know...\nYou're about to feel my rage![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_JustLetKnowYoure, 0, 6, 0
@@ -86,8 +86,8 @@ L_0120:
 
 L_012A:
     VMCall L_03EC
-    ActorCommandExec 2, Movement_047C
-    ActorCommandExec 1, Movement_0484
+    ActorCommandExec 2, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_1
+    ActorCommandExec 1, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntF_1
     ActorCommandWait
     // "Team Plasma: Ugh...!\nWe have to tell the others.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaUghWe, 2, 5, 0
@@ -95,14 +95,14 @@ L_012A:
     // "Team Plasma: Oh no! At this rate,\nthey'll get through our barriers![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TeamPlasmaOhNo, 1, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0278
-    ActorCommandExec 1, Movement_0264
+    ActorCommandExec 2, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_2
+    ActorCommandExec 1, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntF_2
     VMSleep 6
-    ActorCommandExec 255, Movement_0474
-    ActorCommandExec 0, Movement_0474
+    ActorCommandExec 255, PlasmaFrigate12_Movement_GruntMultiBattle_Player_1
+    ActorCommandExec 0, PlasmaFrigate12_Movement_GruntMultiBattle_Player_1
     ActorCommandWait
     ActorDelete 1
-    ActorCommandExec 2, Movement_0288
+    ActorCommandExec 2, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_3
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 2
@@ -110,8 +110,8 @@ L_012A:
     // "[f000]Ā\u0001\u0001: They didn't have\nPurrloin with them![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TheyDidntHavePurrloin, 0, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_046C
-    ActorCommandExec 0, Movement_046C
+    ActorCommandExec 255, PlasmaFrigate12_Movement_GruntMultiBattle_Player_2
+    ActorCommandExec 0, PlasmaFrigate12_Movement_GruntMultiBattle_Player_2
     ActorCommandWait
     // "Barriers, huh...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_BarriersHuh, 0, 0, 0
@@ -119,18 +119,18 @@ L_012A:
     // "And there's a device where\nyou enter a password here...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_TheresDeviceWhereEnter, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0484
+    ActorCommandExec 0, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntF_1
     ActorCommandWait
     VMSleep 16
-    ActorCommandExec 0, Movement_047C
-    ActorCommandExec 255, Movement_0484
+    ActorCommandExec 0, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_1
+    ActorCommandExec 255, PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntF_1
     ActorCommandWait
     // "That means...[f000]븁\u0000\nWe either have to find the password,\nor get it out of Team Plasma,[f000]븀\u0000\nto deactivate the barriers.[f000]븁\u0000\n[f000]Ā\u0001\u0000!\nLet's split up and find that password![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate12_Text_MeansWeEitherHave, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0290
+    ActorCommandExec 0, PlasmaFrigate12_Movement_GruntMultiBattle_Npc0_3
     VMSleep 4
-    ActorCommandExec 255, Movement_0474
+    ActorCommandExec 255, PlasmaFrigate12_Movement_GruntMultiBattle_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
@@ -146,34 +146,34 @@ L_012A:
     VMHalt
     .balign 4, 0
 
-Movement_024C:
+PlasmaFrigate12_Movement_GruntMultiBattle_Npc0_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_025C:
+PlasmaFrigate12_Movement_GruntMultiBattle_Npc0_2:
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     MoveEnd
 
-Movement_0264:
+PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntF_2:
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 3
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 2
     MoveEnd
 
-Movement_0278:
+PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 4
     Move MOVEMENT_WALK_LEFT_4F, 2
     MoveEnd
 
-Movement_0288:
+PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_3:
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_0290:
+PlasmaFrigate12_Movement_GruntMultiBattle_Npc0_3:
     Move MOVEMENT_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 2
@@ -267,10 +267,10 @@ L_0394:
 
 PlasmaFrigate12_Trigger_ElectrifiedBarriers:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_03CC
+    ActorCommandExec 255, PlasmaFrigate12_Movement_ElectrifiedBarriers_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_SW_PLAZMASHIP_08
-    ActorCommandExec 255, Movement_03D8
+    ActorCommandExec 255, PlasmaFrigate12_Movement_ElectrifiedBarriers_Player_2
     ActorCommandWait
     SEWait
     // "Be careful!\nThe barriers are electrified!"
@@ -282,12 +282,12 @@ PlasmaFrigate12_Trigger_ElectrifiedBarriers:
     VMHalt
     .balign 4, 0
 
-Movement_03CC:
+PlasmaFrigate12_Movement_ElectrifiedBarriers_Player_1:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_03D8:
+PlasmaFrigate12_Movement_ElectrifiedBarriers_Player_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 2
@@ -337,19 +337,19 @@ L_0428:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_046C:
+PlasmaFrigate12_Movement_GruntMultiBattle_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0474:
+PlasmaFrigate12_Movement_GruntMultiBattle_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_047C:
+PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntM_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0484:
+PlasmaFrigate12_Movement_GruntMultiBattle_TeamPlasmaGruntF_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

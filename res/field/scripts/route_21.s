@@ -86,13 +86,13 @@ Route21_Trigger_Gangplank:
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 9
     SEWait
-    ActorCommandExec 9, Movement_06B4
+    ActorCommandExec 9, Route21_Movement_Gangplank_Npc9_1
     ActorCommandWait
     PlayerGetGPosition 0x8022, 0x8023
     WorkSub 0x8022, 1
     ActorWalkRoute 9, 0x8022, 0x8023, 1, 8, 1
     VMSleep 16
-    ActorCommandExec 255, Movement_06A4
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: You found them!\nI knew you could do it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_FoundThemKnewCould, 9, 0, 0
@@ -105,9 +105,9 @@ Route21_Trigger_Gangplank:
     VMStackPushConst 239
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C5
-    ActorCommandExec 9, Movement_02D0
+    ActorCommandExec 9, Route21_Movement_Gangplank_Npc9_2
     VMSleep 20
-    ActorCommandExec 255, Movement_02A4
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_2
     VMJump L_0242
 
 L_01C5:
@@ -115,9 +115,9 @@ L_01C5:
     VMStackPushConst 240
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F2
-    ActorCommandExec 9, Movement_02DC
+    ActorCommandExec 9, Route21_Movement_Gangplank_Npc9_3
     VMSleep 20
-    ActorCommandExec 255, Movement_02B0
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_3
     VMJump L_0242
 
 L_01F2:
@@ -125,9 +125,9 @@ L_01F2:
     VMStackPushConst 241
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_021F
-    ActorCommandExec 9, Movement_02E8
+    ActorCommandExec 9, Route21_Movement_Gangplank_Npc9_4
     VMSleep 20
-    ActorCommandExec 255, Movement_02BC
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_4
     VMJump L_0242
 
 L_021F:
@@ -135,8 +135,8 @@ L_021F:
     VMStackPushConst 242
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0242
-    ActorCommandExec 9, Movement_02F4
-    ActorCommandExec 255, Movement_02C4
+    ActorCommandExec 9, Route21_Movement_Gangplank_Npc9_5
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_5
 
 L_0242:
     ActorCommandWait
@@ -166,41 +166,41 @@ L_0242:
     ActorsUnpauseAll
     VMHalt
 
-Movement_02A4:
+Route21_Movement_Gangplank_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02B0:
+Route21_Movement_Gangplank_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02BC:
+Route21_Movement_Gangplank_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02C4:
+Route21_Movement_Gangplank_Player_5:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02D0:
+Route21_Movement_Gangplank_Npc9_2:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_02DC:
+Route21_Movement_Gangplank_Npc9_3:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_02E8:
+Route21_Movement_Gangplank_Npc9_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_02F4:
+Route21_Movement_Gangplank_Npc9_5:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
@@ -209,7 +209,7 @@ Route21_Event_MarlonScene:
     CallFieldFadeIn 1, 1
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 10, Movement_04BC
+    ActorCommandExec 10, Route21_Movement_MarlonScene_Npc10_1
     ActorCommandWait
     // "Marlon: Eh, this should do it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_MarlonEhShould, 10, 0, 0
@@ -228,12 +228,12 @@ Route21_Event_MarlonScene:
     // "Marlon: Listen, 'K.\nBelieve in somethin'![f000]븁\u0000\nSearchin' for stolen\nPokémon is fine![f000]븁\u0000\nKeepin' Unova from bein'\niced over's fine too![f000]븁\u0000\nIt's all good.\nBut think 'bout why you're doin' that.[f000]븁\u0000\nThe strength of your beliefs is what\ngives you and your Pokémon power![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_MarlonListenKBelieve, 10, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 10, Movement_06AC
+    ActorCommandExec 10, Route21_Movement_MarlonScene_Npc10_2
     ActorCommandWait
     // "I made some noise,\nso some people came out![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_MadeSomeNoiseSome, 10, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 10, Movement_06A4
+    ActorCommandExec 10, Route21_Movement_Gangplank_Player_1
     ActorCommandWait
     // "Hey, be careful, 'K![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_HeyCarefulK, 10, 0, 0
@@ -241,10 +241,10 @@ Route21_Event_MarlonScene:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x3198000, 0xfffaffb1, 0xf18000, 40
-    ActorCommandExec 10, Movement_04C4
+    ActorCommandExec 10, Route21_Movement_MarlonScene_Npc10_3
     VMSleep 32
-    ActorCommandExec 255, Movement_06A4
-    ActorCommandExec 9, Movement_06A4
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_1
+    ActorCommandExec 9, Route21_Movement_Gangplank_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 10
@@ -253,15 +253,15 @@ Route21_Event_MarlonScene:
     // "[f000]Ā\u0001\u0001: What was that?!\nThe guy sure doesn't follow through![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_WhatGuySureDoesnt, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_0694
-    ActorCommandExec 255, Movement_069C
+    ActorCommandExec 9, Route21_Movement_MarlonScene_Npc9_1
+    ActorCommandExec 255, Route21_Movement_MarlonScene_Player
     ActorCommandWait
     // "Well, I guess he was being\nkind in his own way...[f000]븁\u0000\nAll right, I'm going in![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_WellGuessHeBeing, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_04D8
+    ActorCommandExec 9, Route21_Movement_MarlonScene_Npc9_2
     VMSleep 4
-    ActorCommandExec 255, Movement_06AC
+    ActorCommandExec 255, Route21_Movement_MarlonScene_Npc10_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
@@ -304,18 +304,18 @@ L_04B5:
     VMHalt
     .balign 4, 0
 
-Movement_04BC:
+Route21_Movement_MarlonScene_Npc10_1:
     Move MOVEMENT_WALK_LEFT_8F, 3
     MoveEnd
 
-Movement_04C4:
+Route21_Movement_MarlonScene_Npc10_3:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     MoveEnd
 
-Movement_04D8:
+Route21_Movement_MarlonScene_Npc9_2:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 3
@@ -337,8 +337,8 @@ Route21_Event_KyuremChasm:
     SEWait
     ActorWalkRoute 11, 796, 242, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 9, Movement_06A4
-    ActorCommandExec 255, Movement_06A4
+    ActorCommandExec 9, Route21_Movement_Gangplank_Player_1
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_1
     ActorCommandWait
     // "Cheren: Sorry I'm late...[f000]븁\u0000\nI suspect that they're flying\ntoward the Giant Chasm.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_CherenSorryImLate, 11, 0, 0
@@ -348,26 +348,26 @@ Route21_Event_KyuremChasm:
     // "[f000]Ā\u0001\u0001: The Giant Chasm!\nThat's deep in Route 22, right?[f000]븁\u0000\nOK, I'm going!\n[f000]Ā\u0001\u0000! You come too![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_GiantChasmThatsDeep, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_069C
-    ActorCommandExec 255, Movement_0694
+    ActorCommandExec 9, Route21_Movement_MarlonScene_Player
+    ActorCommandExec 255, Route21_Movement_MarlonScene_Npc9_1
     ActorCommandWait
     // "That Pokémon...[f000]븁\u0000\nKyurem, was it?[f000]븁\u0000\nIts cry sounded\nlonely somehow.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_PokemonKyuremItsCry, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_0624
+    ActorCommandExec 9, Route21_Movement_KyuremChasm_Npc9
     VMSleep 8
-    ActorCommandExec 11, Movement_06A4
-    ActorCommandExec 255, Movement_06A4
+    ActorCommandExec 11, Route21_Movement_Gangplank_Player_1
+    ActorCommandExec 255, Route21_Movement_Gangplank_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
     SEWait
-    ActorCommandExec 11, Movement_06AC
+    ActorCommandExec 11, Route21_Movement_MarlonScene_Npc10_2
     ActorCommandWait
     // "Cheren: Kyurem![f000]븁\u0000\nTeam Plasma is using Kyurem's\npower for evil?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route21_Text_CherenKyuremTeamPlasma, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_060C
+    ActorCommandExec 11, Route21_Movement_KyuremChasm_Npc11
     ActorCommandWait
     // "Then how should we stop\nTeam Plasma?[f000]븁\u0000\nIf Kyurem is, like Drayden said,\na legendary Dragon-type Pokémon,[f000]븀\u0000\nthe only ones who could stand up[f000]븀\u0000\nto it are Reshiram or Zekrom![f000]븁\u0000\nBut...\nNeither of them is here right now...[f000]븁\u0000\nWhere are the ones the legendary\nPokémon recognized as heroes, anyway?[f000]븀\u0000\nI guess I just have to find one of them!"
     // "Then how should we stop\nTeam Plasma?[f000]븁\u0000\nIf Kyurem is, like Drayden said,\na legendary Dragon-type Pokémon,[f000]븀\u0000\nthe only ones who could stand up[f000]븀\u0000\nto it are Zekrom or Reshiram![f000]븁\u0000\nBut...\nNeither of them is here right now...[f000]븁\u0000\nWhere are the ones the legendary\nPokémon recognized as heroes, anyway?[f000]븀\u0000\nI guess I just have to find one of them!"
@@ -387,7 +387,7 @@ Route21_Event_KyuremChasm:
     ActorsUnpauseAll
     VMHalt
 
-Movement_060C:
+Route21_Movement_KyuremChasm_Npc11:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_DASH_UP_6F, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
@@ -395,7 +395,7 @@ Movement_060C:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0624:
+Route21_Movement_KyuremChasm_Npc9:
     Move MOVEMENT_WALK_LEFT_4F, 7
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
@@ -433,23 +433,23 @@ Route21_Npc_Cheren:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0694:
+Route21_Movement_MarlonScene_Npc9_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_069C:
+Route21_Movement_MarlonScene_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_06A4:
+Route21_Movement_Gangplank_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_06AC:
+Route21_Movement_MarlonScene_Npc10_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06B4:
+Route21_Movement_Gangplank_Npc9_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

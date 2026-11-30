@@ -70,7 +70,7 @@ BridgeGateGate8_Npc_Janitor:
 BridgeGateGate8_Trigger_JanitorCleaning:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
-    ActorCommandExec 1, Movement_0114
+    ActorCommandExec 1, BridgeGateGate8_Movement_JanitorCleaning_Janitor_1
     ActorCommandWait
     WorkAdd 0x8021, 2
     ActorWalkRoute 1, 0x8021, 0x8022, 1, 4, 1
@@ -78,17 +78,17 @@ BridgeGateGate8_Trigger_JanitorCleaning:
     // "Sorry, I'll be finished with the cleaning\nsoon. Please wait until then![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, BridgeGateGate8_Text_SorryIllFinishedCleaning, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_017C
+    ActorCommandExec 255, BridgeGateGate8_Movement_JanitorCleaning_Player
     ActorWalkRoute 1, 18, 8, 1, 4, 0
     ActorCommandWait
-    ActorCommandExec 1, Movement_01AC
+    ActorCommandExec 1, BridgeGateGate8_Movement_JanitorCleaning_Janitor_2
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0114:
+BridgeGateGate8_Movement_JanitorCleaning_Janitor_1:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_UP_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 2
@@ -128,7 +128,7 @@ BridgeGateGate8_Bg_MarineTubeSign:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_017C:
+BridgeGateGate8_Movement_JanitorCleaning_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -145,7 +145,7 @@ Movement_017C:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_01AC:
+BridgeGateGate8_Movement_JanitorCleaning_Janitor_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

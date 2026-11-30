@@ -53,7 +53,7 @@ L_00AA:
 
 ChargestoneCave2_Trigger_BiancaMeet:
     ActorsPauseAll
-    ActorCommandExec 13, Movement_0270
+    ActorCommandExec 13, ChargestoneCave2_Movement_BiancaMeet_Npc13_1
     ActorCommandWait
     // "Heeey![f000]븁\u0000"
     // "Hi there![f000]븁\u0000"
@@ -73,7 +73,7 @@ L_00FD:
     WorkSub 0x8022, 1
     ActorWalkRoute 13, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 13, Movement_024C
+    ActorCommandExec 13, ChargestoneCave2_Movement_BiancaMeet_Npc13_2
     ActorCommandWait
 
 L_011D:
@@ -81,15 +81,15 @@ L_011D:
     // "Bianca: Did you know this?[f000]븁\u0000\nIf you push the floating stones,\nthey move![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave2_Text_BiancaDidKnowIf, 13, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 13, Movement_0254
+    ActorCommandExec 13, ChargestoneCave2_Movement_BiancaMeet_Npc13_3
     ActorCommandWait
     VMSleep 8
-    ActorCommandExec 13, Movement_024C
+    ActorCommandExec 13, ChargestoneCave2_Movement_BiancaMeet_Npc13_2
     ActorCommandWait
     // "As always, this place is charged with\nlots of electricity that Pokémon like![f000]븁\u0000\nThe electric charges react from one\nstone to another, so that's why[f000]븀\u0000\nthere are floating stones![f000]븁\u0000\nYou can't push all of them, though.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave2_Text_AlwaysPlaceChargedLots, 13, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 13, Movement_0268
+    ActorCommandExec 13, ChargestoneCave2_Movement_BiancaMeet_Npc13_4
     ActorCommandWait
     // "Oh, that's right!\nI came here to research something![f000]븁\u0000\nBe seeing you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave2_Text_OhThatsRightCame, 13, 0, 0
@@ -162,22 +162,22 @@ ChargestoneCave2_Npc_Worker:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_024C:
+ChargestoneCave2_Movement_BiancaMeet_Npc13_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0254:
+ChargestoneCave2_Movement_BiancaMeet_Npc13_3:
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
-Movement_0268:
+ChargestoneCave2_Movement_BiancaMeet_Npc13_4:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0270:
+ChargestoneCave2_Movement_BiancaMeet_Npc13_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

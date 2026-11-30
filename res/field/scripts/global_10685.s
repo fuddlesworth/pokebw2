@@ -1002,7 +1002,7 @@ L_10B2:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_11F4
     VMCall L_20B4
-    ActorCommandExec 0x8023, Movement_1204
+    ActorCommandExec 0x8023, JoinAvenueShop_Movement_Raffle_Actor
     ActorCommandWait
     VMCall L_179C
     FadeEx 3, 16, 0, 2
@@ -1075,7 +1075,7 @@ L_11F4:
     VMReturn
     .balign 4, 0
 
-Movement_1204:
+JoinAvenueShop_Movement_Raffle_Actor:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
@@ -1824,7 +1824,7 @@ L_1EEC:
 
 L_1EFA:
     VMCall L_209E
-    ActorCommandExec 255, Movement_4748
+    ActorCommandExec 255, JoinAvenueShop_Movement_ChangeShop_Player_1
     ActorCommandWait
     VMCall L_1F12
     VMReturn
@@ -1911,13 +1911,13 @@ L_209E:
 
 L_20A4:
     HideActors 3
-    ActorCommandExec 255, Movement_4748
+    ActorCommandExec 255, JoinAvenueShop_Movement_ChangeShop_Player_1
     ActorCommandWait
     VMReturn
 
 L_20B4:
     HideActors 2
-    ActorCommandExec 255, Movement_4750
+    ActorCommandExec 255, JoinAvenueShop_Movement_ChangeShop_Player_2
     ActorCommandWait
     VMReturn
 
@@ -4316,11 +4316,11 @@ L_4743:
     VMReturn
     .balign 4, 0
 
-Movement_4748:
+JoinAvenueShop_Movement_ChangeShop_Player_1:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_4750:
+JoinAvenueShop_Movement_ChangeShop_Player_2:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 

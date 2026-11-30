@@ -24,9 +24,9 @@ L_003B:
 
 OpelucidCity2_Init_DraydenStory:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0190
+    ActorCommandExec 255, OpelucidCity2_Movement_DraydenStory_Player_1
     VMSleep 32
-    ActorCommandExec 0, Movement_01A4
+    ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_1
     ActorCommandWait
     // "Drayden: Let me tell you the story.\nIt's a long story, but listen closely.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity2_Text_DraydenLetTellStory, 0, 0, 0
@@ -35,18 +35,18 @@ OpelucidCity2_Init_DraydenStory:
     // "It was two years ago when the two\ndragon Pokémon were awakened.[f000]븁\u0000\nThe black dragon Pokémon, Zekrom,\npursued what is ideal, with the desire[f000]븀\u0000\nto usher in a new world of hope.[f000]븁\u0000\nAnd the white dragon Pokémon, Reshiram,\nsought what is true, with the desire[f000]븀\u0000\nto usher in a new world of goodness.[f000]븁\u0000\nZekrom and Reshiram\nwere once a single Pokémon.[f000]븁\u0000"
     ActorMessageVersioned 1024, OpelucidCity2_Text_TwoYearsAgoWhen_2, OpelucidCity2_Text_TwoYearsAgoWhen, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_025C
+    ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_2
     ActorCommandWait
     // "You may wonder why it split in two.[f000]븁\u0000\nThe single dragon Pokémon had helped the\ntwin heroes bring a new region into being.[f000]븁\u0000\nBut the twin heroes--the younger\nbrother who sought ideals and the older[f000]븀\u0000\nbrother who sought the truth--sundered[f000]븀\u0000\nthe region in two as they fought to see[f000]븀\u0000\nwhich of them was right.[f000]븁\u0000\nIn that desperate hour, the single\ndragon Pokémon split its body into a[f000]븀\u0000\nwhite Pokémon and a black Pokémon,[f000]븀\u0000\neven though ideals and truth[f000]븀\u0000\ndon't need to be in opposition![f000]븁\u0000"
     // "You may wonder why it split in two.[f000]븁\u0000\nThe single dragon Pokémon had helped the\ntwin heroes bring a new region into being.[f000]븁\u0000\nBut the twin heroes--the older brother\nwho sought the truth and the[f000]븀\u0000\nyounger brother who sought ideals--[f000]븀\u0000\nsundered the region in two as they[f000]븀\u0000\nfought to see which of them was right.[f000]븁\u0000\nIn that desperate hour, the single\ndragon Pokémon split its body into a[f000]븀\u0000\nblack Pokémon and a white Pokémon,[f000]븀\u0000\neven though ideals and truth[f000]븀\u0000\ndon't need to be in opposition![f000]븁\u0000"
     ActorMessageVersioned 1024, OpelucidCity2_Text_MayWonderWhySplit_2, OpelucidCity2_Text_MayWonderWhySplit, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0204
+    ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_3
     ActorCommandWait
     // "As the story goes, a third\ndragon Pokémon, [f000][ff00]\u0001\u0002Kyurem[f000][ff00]\u0001\u0000,[f000]븀\u0000\nalso came into existence in that era.[f000]븁\u0000\nAnd there may be proof of this to be\nfound in a treasure passed down in my[f000]븀\u0000\nfamily for generations: the DNA Splicers.[f000]븁\u0000\nProfessor Juniper's research determined\nthat the materials in the splicers date[f000]븀\u0000\nback to the same era as the materials[f000]븀\u0000\nused in building the Dragonspiral Tower.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity2_Text_StoryGoesThirdDragon, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_026C
+    ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_4
     ActorCommandWait
     // "Oh, the DNA Splicers\nare stored very safely.[f000]븁\u0000\nI guard them because I don't know\nwhat kind of power might lie within them.[f000]븁\u0000\nBut here's what's been bothering me...\nCould there be one more dragon Pokémon?[f000]븁\u0000\nEven if Kyurem really exists,\nwe don't know what kind of Pokémon it is.[f000]븁\u0000\nFor starters, the two Pokémon\nthe ancient Pokémon split into[f000]븀\u0000\nare both overwhelmingly powerful.[f000]븁\u0000\nSo if Kyurem exists, could it be just\na husk--a shell that was left over?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity2_Text_OhDnaSplicersStored, 0, 0, 0
@@ -59,15 +59,15 @@ OpelucidCity2_Init_DraydenStory:
     FlagSet EVENT_FLAG_0x09f9
     BGMChangeMap
     SEWait
-    ActorCommandExec 0, Movement_027C
+    ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_5
     ActorCommandWait
-    ActorCommandExec 0, Movement_025C
+    ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_2
     ActorCommandWait
     // "Drayden: Hm?[f000]븁\u0000\nWhat was that sound?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity2_Text_DraydenHmWhatSound, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_01BC
-    ActorCommandExec 255, Movement_01B0
+    ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_6
+    ActorCommandExec 255, OpelucidCity2_Movement_DraydenStory_Player_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
@@ -99,24 +99,24 @@ L_0183:
     VMHalt
     .balign 4, 0
 
-Movement_0190:
+OpelucidCity2_Movement_DraydenStory_Player_1:
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01A4:
+OpelucidCity2_Movement_DraydenStory_Npc0_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01B0:
+OpelucidCity2_Movement_DraydenStory_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_01BC:
+OpelucidCity2_Movement_DraydenStory_Npc0_6:
     Move MOVEMENT_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 3
@@ -146,7 +146,7 @@ OpelucidCity2_Npc_PokemonCry:
     VMHalt
     .balign 4, 0
 
-Movement_0204:
+OpelucidCity2_Movement_DraydenStory_Npc0_3:
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
@@ -173,18 +173,18 @@ Movement_0204:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_025C:
+OpelucidCity2_Movement_DraydenStory_Npc0_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_026C:
+OpelucidCity2_Movement_DraydenStory_Npc0_4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_027C:
+OpelucidCity2_Movement_DraydenStory_Npc0_5:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

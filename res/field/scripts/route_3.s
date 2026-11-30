@@ -19,7 +19,7 @@
 
 Route3_Trigger_CallOut:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_0090
+    ActorCommandExec 0, Route3_Movement_CallOut_Artist
     ActorCommandWait
     WordSetPlayerName 0
     TrainerCardGetSex 0x8010
@@ -37,18 +37,18 @@ L_0073:
 
 L_0078:
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0098
+    ActorCommandExec 255, Route3_Movement_CallOut_Player
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x417f, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Movement_0090:
+Route3_Movement_CallOut_Artist:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0098:
+Route3_Movement_CallOut_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 

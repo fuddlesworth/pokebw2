@@ -157,15 +157,15 @@ JoinAvenue_Trigger_AvenueIntroduction:
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_HmmmmWhatShouldCant, 0, 0, 0
     MessageWindowCloseAll
     VMSleep 16
-    ActorCommandExec 0, Movement_04AC
-    ActorCommandExec 3, Movement_04B4
-    ActorCommandExec 4, Movement_04B4
+    ActorCommandExec 0, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_1
+    ActorCommandExec 3, JoinAvenue_Movement_AvenueIntroduction_ClerkF_1
+    ActorCommandExec 4, JoinAvenue_Movement_AvenueIntroduction_ClerkF_1
     ActorCommandWait
     // "Hello there![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_HelloThere, 0, 0, 0
     MessageWindowCloseAll
     VMSleep 16
-    ActorCommandExec 255, Movement_04AC
+    ActorCommandExec 255, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_1
     ActorCommandWait
     ActorWalkRoute 255, 15, 72, 0, 8, 0
     ActorCommandWait
@@ -218,19 +218,19 @@ L_034F:
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_KnewOneWhoElse, 0, 0, 0
     MessageWindowCloseAll
     VMSleep 16
-    ActorCommandExec 3, Movement_04AC
+    ActorCommandExec 3, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_1
     ActorCommandWait
-    ActorCommandExec 3, Movement_04C4
+    ActorCommandExec 3, JoinAvenue_Movement_AvenueIntroduction_ClerkF_2
     ActorCommandWait
     // "Sir![f000]븁\u0000\nIt's almost time for\nyour next appointment...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_SirItsAlmostTime, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_04BC
+    ActorCommandExec 0, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_2
     ActorCommandWait
     // "Oh, I almost forgot.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_OhAlmostForgot, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_04CC
+    ActorCommandExec 0, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_3
     ActorCommandWait
     // "My assistants![f000]븁\u0000\nYou heard me. I must leave now, so\nplease support our newest manager.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_AssistantsHeardMustLeave, 0, 0, 0
@@ -238,20 +238,20 @@ L_034F:
     // "Yes, sir! Please take care of yourself.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_YesSirPleaseTake, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_04F8
-    ActorCommandExec 3, Movement_04D4
-    ActorCommandExec 4, Movement_04E4
-    ActorCommandExec 255, Movement_0504
+    ActorCommandExec 0, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_4
+    ActorCommandExec 3, JoinAvenue_Movement_AvenueIntroduction_ClerkF_3
+    ActorCommandExec 4, JoinAvenue_Movement_AvenueIntroduction_ClerkF_4
+    ActorCommandExec 255, JoinAvenue_Movement_AvenueIntroduction_Player
     ActorCommandWait
     ActorDelete 3
     ActorDelete 4
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
-    ActorCommandExec 1, Movement_0510
-    ActorCommandExec 2, Movement_0518
+    ActorCommandExec 1, JoinAvenue_Movement_AvenueIntroduction_AceTrainerF
+    ActorCommandExec 2, JoinAvenue_Movement_AvenueIntroduction_AceTrainerM
     ActorCommandWait
-    ActorCommandExec 255, Movement_04CC
+    ActorCommandExec 255, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_3
     ActorCommandWait
     // "Pleased to meet you![f000]븁\u0000\nHow should we address you?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_PleasedMeetHowShould, 1, 0, 0
@@ -272,54 +272,54 @@ L_034F:
     VMHalt
     .balign 4, 0
 
-Movement_04AC:
+JoinAvenue_Movement_AvenueIntroduction_ClerkM67_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_04B4:
+JoinAvenue_Movement_AvenueIntroduction_ClerkF_1:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_04BC:
+JoinAvenue_Movement_AvenueIntroduction_ClerkM67_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_04C4:
+JoinAvenue_Movement_AvenueIntroduction_ClerkF_2:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_04CC:
+JoinAvenue_Movement_AvenueIntroduction_ClerkM67_3:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_04D4:
+JoinAvenue_Movement_AvenueIntroduction_ClerkF_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
-Movement_04E4:
+JoinAvenue_Movement_AvenueIntroduction_ClerkF_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
-Movement_04F8:
+JoinAvenue_Movement_AvenueIntroduction_ClerkM67_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
-Movement_0504:
+JoinAvenue_Movement_AvenueIntroduction_Player:
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0510:
+JoinAvenue_Movement_AvenueIntroduction_AceTrainerF:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0518:
+JoinAvenue_Movement_AvenueIntroduction_AceTrainerM:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
@@ -409,16 +409,16 @@ L_0640:
     VMHalt
     .balign 4, 0
 
-Movement_0648:
+JoinAvenue_Movement_RecommendShopResult_AceTrainerF_1:
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
-Movement_0654:
+JoinAvenue_Movement_RecommendShopResult_AceTrainerF_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_065C:
+JoinAvenue_Movement_RecommendShopResult_AceTrainerM:
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
@@ -497,18 +497,18 @@ L_075C:
 
 JoinAvenue_Event_RecommendShopResult:
     ActorsPauseAll
-    ActorCommandExec 1, Movement_04B4
-    ActorCommandExec 2, Movement_04B4
+    ActorCommandExec 1, JoinAvenue_Movement_AvenueIntroduction_ClerkF_1
+    ActorCommandExec 2, JoinAvenue_Movement_AvenueIntroduction_ClerkF_1
     ActorCommandWait
     SetWord 4, 255, 0, 0
     // "Congratulations![f000]븁\u0000\nYou've just recommended the shop, and\nthat made the popularity of[f000]븀\u0000\nthe avenue go up![f000]븁\u0000\nRaise the popularities of shops and the\navenue to make it famous![f000]븁\u0000\nA good tip for bringing more customers\nis to use the communication features.[f000]븁\u0000\nYou should turn on the C-Gear to attract\nlots of passersby.[f000]븁\u0000\nYou should also try communication\nfacilities, such as the Union Room[f000]븀\u0000\nand the Global Terminal.[f000]븁\u0000\n[f000]ĺ\u0001\u0000,\nwe'll be serving as your assistants[f000]븀\u0000\nin the room over here.[f000]븁\u0000\nPlease come visit us.[f000]븁\u0000\nIf you'll excuse us...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue_Text_CongratulationsYouveJustRecommended, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_065C
-    ActorCommandExec 1, Movement_0648
+    ActorCommandExec 2, JoinAvenue_Movement_RecommendShopResult_AceTrainerM
+    ActorCommandExec 1, JoinAvenue_Movement_RecommendShopResult_AceTrainerF_1
     ActorCommandWait
     ActorDelete 2
-    ActorCommandExec 1, Movement_0654
+    ActorCommandExec 1, JoinAvenue_Movement_RecommendShopResult_AceTrainerF_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 1
@@ -580,11 +580,11 @@ L_08B8:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0A6B
     SetOwnValue 24, 1
-    ActorCommandExec 255, Movement_0D20
-    ActorCommandExec 0x8025, Movement_0D20
-    ActorCommandExec 0x8026, Movement_0D20
-    ActorCommandExec 0x8027, Movement_0D20
-    ActorCommandExec 0x8028, Movement_0D20
+    ActorCommandExec 255, JoinAvenue_Movement_RankCeremony_Player_1
+    ActorCommandExec 0x8025, JoinAvenue_Movement_RankCeremony_Player_1
+    ActorCommandExec 0x8026, JoinAvenue_Movement_RankCeremony_Player_1
+    ActorCommandExec 0x8027, JoinAvenue_Movement_RankCeremony_Player_1
+    ActorCommandExec 0x8028, JoinAvenue_Movement_RankCeremony_Player_1
     ActorCommandWait
     WorkGet 0x802c, 0x802a
     WorkAdd 0x802c, 25
@@ -609,19 +609,19 @@ L_08B8:
     VMStackCmp CMP_OR
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0991
-    ActorCommandExec 255, Movement_04BC
-    ActorCommandExec 0x8025, Movement_04BC
-    ActorCommandExec 0x8026, Movement_04BC
-    ActorCommandExec 0x8027, Movement_04BC
-    ActorCommandExec 0x8028, Movement_04BC
+    ActorCommandExec 255, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_2
+    ActorCommandExec 0x8025, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_2
+    ActorCommandExec 0x8026, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_2
+    ActorCommandExec 0x8027, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_2
+    ActorCommandExec 0x8028, JoinAvenue_Movement_AvenueIntroduction_ClerkM67_2
     VMJump L_09B9
 
 L_0991:
-    ActorCommandExec 255, Movement_04C4
-    ActorCommandExec 0x8025, Movement_04C4
-    ActorCommandExec 0x8026, Movement_04C4
-    ActorCommandExec 0x8027, Movement_04C4
-    ActorCommandExec 0x8028, Movement_04C4
+    ActorCommandExec 255, JoinAvenue_Movement_AvenueIntroduction_ClerkF_2
+    ActorCommandExec 0x8025, JoinAvenue_Movement_AvenueIntroduction_ClerkF_2
+    ActorCommandExec 0x8026, JoinAvenue_Movement_AvenueIntroduction_ClerkF_2
+    ActorCommandExec 0x8027, JoinAvenue_Movement_AvenueIntroduction_ClerkF_2
+    ActorCommandExec 0x8028, JoinAvenue_Movement_AvenueIntroduction_ClerkF_2
 
 L_09B9:
     ActorCommandWait
@@ -658,11 +658,11 @@ L_0A5F:
 
 L_0A6B:
     SetOwnValue 24, 1
-    ActorCommandExec 255, Movement_0D28
-    ActorCommandExec 0x8025, Movement_0D28
-    ActorCommandExec 0x8026, Movement_0D28
-    ActorCommandExec 0x8027, Movement_0D28
-    ActorCommandExec 0x8028, Movement_0D28
+    ActorCommandExec 255, JoinAvenue_Movement_RankCeremony_Player_2
+    ActorCommandExec 0x8025, JoinAvenue_Movement_RankCeremony_Player_2
+    ActorCommandExec 0x8026, JoinAvenue_Movement_RankCeremony_Player_2
+    ActorCommandExec 0x8027, JoinAvenue_Movement_RankCeremony_Player_2
+    ActorCommandExec 0x8028, JoinAvenue_Movement_RankCeremony_Player_2
     ActorCommandWait
     FadeEx 3, 0, 16, 2
     FadeExWait
@@ -724,7 +724,7 @@ L_0BA4:
 
 L_0BB0:
     VMSleep 10
-    ActorCommandExec 0x802b, Movement_0D30
+    ActorCommandExec 0x802b, JoinAvenue_Movement_RankCeremony_Actor
     ActorCommandWait
     WorkGet 0x802c, 0x802a
     WorkAdd 0x802c, 1
@@ -797,15 +797,15 @@ L_0C19:
     VMHalt
     .balign 4, 0
 
-Movement_0D20:
+JoinAvenue_Movement_RankCeremony_Player_1:
     Move MOVEMENT_WALK_UP_8F, 7
     MoveEnd
 
-Movement_0D28:
+JoinAvenue_Movement_RankCeremony_Player_2:
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
-Movement_0D30:
+JoinAvenue_Movement_RankCeremony_Actor:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1

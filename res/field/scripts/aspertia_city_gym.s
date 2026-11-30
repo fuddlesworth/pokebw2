@@ -37,13 +37,13 @@ L_0082:
 
 AspertiaCityGym_Init_GymGuideIntro:
     ActorsPauseAll
-    ActorCommandExec 3, Movement_08E8
+    ActorCommandExec 3, AspertiaCityGym_Movement_GymGuideIntro_Npc3_1
     ActorCommandWait
     ActorWalkRoute 3, 14, 23, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 3, Movement_08E0
+    ActorCommandExec 3, AspertiaCityGym_Movement_GymGuideIntro_Npc3_2
     VMSleep 8
-    ActorCommandExec 255, Movement_08D8
+    ActorCommandExec 255, AspertiaCityGym_Movement_GymGuideIntro_Player_1
     ActorCommandWait
     // "Hello! I'm Clyde, the guide for Trainers\nwho challenge Pokémon Gyms.[f000]븁\u0000\nThank you for taking on the Gym!\nTake this to commemorate[f000]븀\u0000\nyour debut![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityGym_Text_HelloImClydeGuide, 3, 0, 0
@@ -63,34 +63,34 @@ AspertiaCityGym_Init_GymGuideIntro:
     MessageWindowCloseAll
     ActorWalkRoute 3, 12, 22, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 3, Movement_08E0
+    ActorCommandExec 3, AspertiaCityGym_Movement_GymGuideIntro_Npc3_2
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xf8000, 0, 0x138000, 40
-    ActorCommandExec 255, Movement_08A8
+    ActorCommandExec 255, AspertiaCityGym_Movement_GymGuideIntro_Player_2
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 0, Movement_08E8
+    ActorCommandExec 0, AspertiaCityGym_Movement_GymGuideIntro_Npc3_1
     ActorCommandWait
     ActorWalkRoute 0, 15, 20, 0, 8, 1
     ActorCommandWait
     // "???: You must be a challenger![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityGym_Text_MustChallenger, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_08D0
-    ActorCommandExec 2, Movement_08D0
+    ActorCommandExec 1, AspertiaCityGym_Movement_GymGuideIntro_Youngster
+    ActorCommandExec 2, AspertiaCityGym_Movement_GymGuideIntro_Youngster
     ActorCommandWait
     // "Welcome to Aspertia City's Pokémon Gym.[f000]븁\u0000\nI'm Cheren, the Gym Leader![f000]븁\u0000\nHm? Well, maybe I'd better say that I\njust became the Gym Leader![f000]븁\u0000\nMore importantly, we need to prepare\nbefore welcoming you to the Gym.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityGym_Text_WelcomeAspertiaCitysPokemon, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0244
+    ActorCommandExec 0, AspertiaCityGym_Movement_GymGuideIntro_Npc0
     ActorCommandWait
     // "We have a challenger!\nYou two, take your places![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityGym_Text_WeHaveChallengerTwo, 0, 0, 0
     MessageWindowCloseAll
     EvCameraMoveToDefault 40
-    ActorCommandExec 1, Movement_08D8
+    ActorCommandExec 1, AspertiaCityGym_Movement_GymGuideIntro_Player_1
     ActorWalkRoute 2, 13, 12, 1, 8, 1
     VMSleep 20
     ActorWalkRoute 0, 15, 21, 1, 8, 1
@@ -103,7 +103,7 @@ AspertiaCityGym_Init_GymGuideIntro:
     MessageWaitAdvance
     MessageWindowCloseAll
     ActorWalkRoute 0, 15, 11, 1, 8, 1
-    ActorCommandExec 2, Movement_08E0
+    ActorCommandExec 2, AspertiaCityGym_Movement_GymGuideIntro_Npc3_2
     ActorCommandWait
     ActorSetGPosition 0, 15, 2, 2, 1
     ActorSetGPosition 2, 13, 0, 9, 3
@@ -121,14 +121,14 @@ AspertiaCityGym_Init_GymGuideIntro:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0244:
+AspertiaCityGym_Movement_GymGuideIntro_Npc0:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
-Movement_0258:
+AspertiaCityGym_Movement_CherenGymLeader_Npc0_1:
     Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
@@ -188,7 +188,7 @@ L_0307:
 
 L_030D:
     SEPlay SEQ_SE_MESSAGE
-    ActorCommandExec 0, Movement_0258
+    ActorCommandExec 0, AspertiaCityGym_Movement_CherenGymLeader_Npc0_1
     ActorCommandWait
     VMSleep 35
     PlayerGetDirection 0x8010
@@ -197,7 +197,7 @@ L_030D:
     VMJump L_0344
 
 L_0336:
-    ActorCommandExec 0, Movement_08C8
+    ActorCommandExec 0, AspertiaCityGym_Movement_CherenGymLeader_Npc0_2
     VMJump L_0386
 
 L_0344:
@@ -206,7 +206,7 @@ L_0344:
     VMJump L_0365
 
 L_0357:
-    ActorCommandExec 0, Movement_08E0
+    ActorCommandExec 0, AspertiaCityGym_Movement_GymGuideIntro_Npc3_2
     VMJump L_0386
 
 L_0365:
@@ -215,7 +215,7 @@ L_0365:
     VMJump L_0386
 
 L_0378:
-    ActorCommandExec 0, Movement_08D8
+    ActorCommandExec 0, AspertiaCityGym_Movement_GymGuideIntro_Player_1
     VMJump L_0386
 
 L_0386:
@@ -324,20 +324,20 @@ AspertiaCityGym_Npc_YoungsterPedro:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0533
-    ActorCommandExec 255, Movement_0888
+    ActorCommandExec 255, AspertiaCityGym_Movement_YoungsterPedro_Player_1
     ActorCommandWait
     VMJump L_0533
 
 L_0533:
     ActorWalkRoute 255, 13, 18, 0, 8, 0
     VMSleep 20
-    ActorCommandExec 1, Movement_08B8
+    ActorCommandExec 1, AspertiaCityGym_Movement_YoungsterPedro_Youngster_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_08E0
+    ActorCommandExec 255, AspertiaCityGym_Movement_GymGuideIntro_Npc3_2
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 255, Movement_0898
-    ActorCommandExec 1, Movement_08A0
+    ActorCommandExec 255, AspertiaCityGym_Movement_YoungsterPedro_Player_2
+    ActorCommandExec 1, AspertiaCityGym_Movement_YoungsterPedro_Youngster_2
     ActorCommandWait
     CallTrainerBattle TRAINER_YOUNGSTER_PEDRO, 0, 0
     TrainerBattleIsVictory 0x8010
@@ -451,20 +451,20 @@ AspertiaCityGym_Npc_LassSerena:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_070E
-    ActorCommandExec 255, Movement_0888
+    ActorCommandExec 255, AspertiaCityGym_Movement_YoungsterPedro_Player_1
     ActorCommandWait
     VMJump L_070E
 
 L_070E:
     ActorWalkRoute 255, 17, 9, 0, 8, 0
     VMSleep 20
-    ActorCommandExec 2, Movement_08C0
+    ActorCommandExec 2, AspertiaCityGym_Movement_LassSerena_Lass
     ActorCommandWait
-    ActorCommandExec 255, Movement_08D8
+    ActorCommandExec 255, AspertiaCityGym_Movement_GymGuideIntro_Player_1
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 255, Movement_08A0
-    ActorCommandExec 2, Movement_0898
+    ActorCommandExec 255, AspertiaCityGym_Movement_YoungsterPedro_Youngster_2
+    ActorCommandExec 2, AspertiaCityGym_Movement_YoungsterPedro_Player_2
     ActorCommandWait
     CallTrainerBattle TRAINER_LASS_SERENA, 0, 0
     TrainerBattleIsVictory 0x8010
@@ -568,51 +568,51 @@ L_0880:
     VMHalt
     .balign 4, 0
 
-Movement_0888:
+AspertiaCityGym_Movement_YoungsterPedro_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0898:
+AspertiaCityGym_Movement_YoungsterPedro_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_08A0:
+AspertiaCityGym_Movement_YoungsterPedro_Youngster_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_08A8:
+AspertiaCityGym_Movement_GymGuideIntro_Player_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_08B8:
+AspertiaCityGym_Movement_YoungsterPedro_Youngster_1:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_08C0:
+AspertiaCityGym_Movement_LassSerena_Lass:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_08C8:
+AspertiaCityGym_Movement_CherenGymLeader_Npc0_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_08D0:
+AspertiaCityGym_Movement_GymGuideIntro_Youngster:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_08D8:
+AspertiaCityGym_Movement_GymGuideIntro_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_08E0:
+AspertiaCityGym_Movement_GymGuideIntro_Npc3_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_08E8:
+AspertiaCityGym_Movement_GymGuideIntro_Npc3_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

@@ -228,9 +228,9 @@ L_0333:
     EvCameraUnbind
     EvCameraMoveTo 3672, 0, 0xed000, 0xf8000, 0x6802f, 0x3f000, 1
     EvCameraWait
-    ActorCommandExec 2, Movement_124C
-    ActorCommandExec 3, Movement_124C
-    ActorCommandExec 0, Movement_124C
+    ActorCommandExec 2, NimbasaCityGym_Movement_ElesaBattle_Npc2
+    ActorCommandExec 3, NimbasaCityGym_Movement_ElesaBattle_Npc2
+    ActorCommandExec 0, NimbasaCityGym_Movement_ElesaBattle_Npc2
     ActorCommandWait
     GymElecSetStage 4
     GymElecSetStage 5
@@ -306,7 +306,7 @@ NimbasaCityGym_Trigger_BeautyNikolaBattle:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_055F
     TrainerBGMPlayPush TRAINER_BEAUTY_NIKOLA
-    ActorCommandExec 2, Movement_09B0
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_1
     ActorCommandWait
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
@@ -316,7 +316,7 @@ NimbasaCityGym_Trigger_BeautyNikolaBattle:
     VMJump L_04D2
 
 L_04C2:
-    ActorCommandExec 2, Movement_09B8
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_2
     ActorCommandWait
     VMJump L_0522
 
@@ -326,7 +326,7 @@ L_04D2:
     VMJump L_04F5
 
 L_04E5:
-    ActorCommandExec 2, Movement_0AA4
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_3
     ActorCommandWait
     VMJump L_0522
 
@@ -336,12 +336,12 @@ L_04F5:
     VMJump L_0518
 
 L_0508:
-    ActorCommandExec 2, Movement_0C78
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_4
     ActorCommandWait
     VMJump L_0522
 
 L_0518:
-    ActorCommandExec 2, Movement_0AA4
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_3
     ActorCommandWait
 
 L_0522:
@@ -364,7 +364,7 @@ L_0559:
     VMJump L_0569
 
 L_055F:
-    ActorCommandExec 2, Movement_0B78
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_5
     ActorCommandWait
 
 L_0569:
@@ -381,7 +381,7 @@ L_0569:
     VMJump L_05B3
 
 L_05A3:
-    ActorCommandExec 2, Movement_0D64
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_6
     ActorCommandWait
     VMJump L_0603
 
@@ -391,7 +391,7 @@ L_05B3:
     VMJump L_05D6
 
 L_05C6:
-    ActorCommandExec 2, Movement_0DAC
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
     VMJump L_0603
 
@@ -401,19 +401,19 @@ L_05D6:
     VMJump L_05F9
 
 L_05E9:
-    ActorCommandExec 2, Movement_0DF0
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_8
     ActorCommandWait
     VMJump L_0603
 
 L_05F9:
-    ActorCommandExec 2, Movement_0DAC
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
 
 L_0603:
     VMJump L_0613
 
 L_0609:
-    ActorCommandExec 2, Movement_0DAC
+    ActorCommandExec 2, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
 
 L_0613:
@@ -434,7 +434,7 @@ NimbasaCityGym_Trigger_BeautyFlemingBattle:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0728
     TrainerBGMPlayPush TRAINER_BEAUTY_FLEMING
-    ActorCommandExec 3, Movement_09B0
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_1
     ActorCommandWait
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
@@ -444,7 +444,7 @@ NimbasaCityGym_Trigger_BeautyFlemingBattle:
     VMJump L_069B
 
 L_068B:
-    ActorCommandExec 3, Movement_09EC
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_1
     ActorCommandWait
     VMJump L_06EB
 
@@ -454,7 +454,7 @@ L_069B:
     VMJump L_06BE
 
 L_06AE:
-    ActorCommandExec 3, Movement_0AD0
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_2
     ActorCommandWait
     VMJump L_06EB
 
@@ -464,12 +464,12 @@ L_06BE:
     VMJump L_06E1
 
 L_06D1:
-    ActorCommandExec 3, Movement_0CAC
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_3
     ActorCommandWait
     VMJump L_06EB
 
 L_06E1:
-    ActorCommandExec 3, Movement_0AD0
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_2
     ActorCommandWait
 
 L_06EB:
@@ -492,7 +492,7 @@ L_0722:
     VMJump L_0732
 
 L_0728:
-    ActorCommandExec 3, Movement_0BA4
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_4
     ActorCommandWait
 
 L_0732:
@@ -509,7 +509,7 @@ L_0732:
     VMJump L_077C
 
 L_076C:
-    ActorCommandExec 3, Movement_0D64
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_6
     ActorCommandWait
     VMJump L_07CC
 
@@ -519,7 +519,7 @@ L_077C:
     VMJump L_079F
 
 L_078F:
-    ActorCommandExec 3, Movement_0DAC
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
     VMJump L_07CC
 
@@ -529,19 +529,19 @@ L_079F:
     VMJump L_07C2
 
 L_07B2:
-    ActorCommandExec 3, Movement_0DF0
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_8
     ActorCommandWait
     VMJump L_07CC
 
 L_07C2:
-    ActorCommandExec 3, Movement_0DAC
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
 
 L_07CC:
     VMJump L_07DC
 
 L_07D2:
-    ActorCommandExec 3, Movement_0DAC
+    ActorCommandExec 3, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
 
 L_07DC:
@@ -562,7 +562,7 @@ NimbasaCityGym_Trigger_BeautyAmpReBattle:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0964
     TrainerBGMPlayPush TRAINER_BEAUTY_AMP_RE
-    ActorCommandExec 0, Movement_09B0
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_1
     ActorCommandWait
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
@@ -572,7 +572,7 @@ NimbasaCityGym_Trigger_BeautyAmpReBattle:
     VMJump L_0864
 
 L_0854:
-    ActorCommandExec 0, Movement_0A3C
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_1
     ActorCommandWait
     VMJump L_08B4
 
@@ -582,7 +582,7 @@ L_0864:
     VMJump L_0887
 
 L_0877:
-    ActorCommandExec 0, Movement_0B18
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_2
     ActorCommandWait
     VMJump L_08B4
 
@@ -592,12 +592,12 @@ L_0887:
     VMJump L_08AA
 
 L_089A:
-    ActorCommandExec 0, Movement_0CFC
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_3
     ActorCommandWait
     VMJump L_08B4
 
 L_08AA:
-    ActorCommandExec 0, Movement_0B18
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_2
     ActorCommandWait
 
 L_08B4:
@@ -622,7 +622,7 @@ L_08EB:
     VMJump L_090E
 
 L_08FE:
-    ActorCommandExec 0, Movement_0D64
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_6
     ActorCommandWait
     VMJump L_095E
 
@@ -632,7 +632,7 @@ L_090E:
     VMJump L_0931
 
 L_0921:
-    ActorCommandExec 0, Movement_0DAC
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
     VMJump L_095E
 
@@ -642,19 +642,19 @@ L_0931:
     VMJump L_0954
 
 L_0944:
-    ActorCommandExec 0, Movement_0DF0
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_8
     ActorCommandWait
     VMJump L_095E
 
 L_0954:
-    ActorCommandExec 0, Movement_0DAC
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7
     ActorCommandWait
 
 L_095E:
     VMJump L_096E
 
 L_0964:
-    ActorCommandExec 0, Movement_0BEC
+    ActorCommandExec 0, NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_4
     ActorCommandWait
 
 L_096E:
@@ -671,15 +671,15 @@ L_096E:
     VMHalt
     .balign 4, 0
 
-Movement_09A8:
+NimbasaCityGym_Movement_GuideGift_Npc1_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_09B0:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_1:
     Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd
 
-Movement_09B8:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_2:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -694,7 +694,7 @@ Movement_09B8:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_09EC:
+NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
@@ -716,7 +716,7 @@ Movement_09EC:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A3C:
+NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_1:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -744,7 +744,7 @@ Movement_0A3C:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0AA4:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_3:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -757,7 +757,7 @@ Movement_0AA4:
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
-Movement_0AD0:
+NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
@@ -777,7 +777,7 @@ Movement_0AD0:
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
-Movement_0B18:
+NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_2:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -803,7 +803,7 @@ Movement_0B18:
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
-Movement_0B78:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_5:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -816,7 +816,7 @@ Movement_0B78:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0BA4:
+NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
@@ -836,7 +836,7 @@ Movement_0BA4:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0BEC:
+NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_4:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -873,7 +873,7 @@ Movement_0BEC:
     Move MOVEMENT_WALK_UP_8F, 10
     MoveEnd
 
-Movement_0C78:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_4:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -888,7 +888,7 @@ Movement_0C78:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0CAC:
+NimbasaCityGym_Movement_BeautyFlemingBattle_Npc3_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
@@ -910,7 +910,7 @@ Movement_0CAC:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0CFC:
+NimbasaCityGym_Movement_BeautyAmpReBattle_Npc0_3:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -938,7 +938,7 @@ Movement_0CFC:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0D64:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_6:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
@@ -958,7 +958,7 @@ Movement_0D64:
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
-Movement_0DAC:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_7:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -977,7 +977,7 @@ Movement_0DAC:
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
-Movement_0DF0:
+NimbasaCityGym_Movement_BeautyNikolaBattle_Npc2_8:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
@@ -1010,7 +1010,7 @@ L_0E38:
     VMSleep 12
     GymElecSetFollower 1, 4, 2
     VMSleep 12
-    ActorCommandExec 4, Movement_0F0C
+    ActorCommandExec 4, NimbasaCityGym_Movement_BeautyAmpReBattle_Npc4
     ActorCommandWait
     GymElecSetStage 3
     FadeEx 12, 0, 16, 2
@@ -1042,7 +1042,7 @@ L_0EF3:
     VMReturn
     .balign 4, 0
 
-Movement_0F0C:
+NimbasaCityGym_Movement_BeautyAmpReBattle_Npc4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
@@ -1060,12 +1060,12 @@ L_0F26:
     ActorSetGPosition 3, 15, 3, 24, 1
     ActorSetGPosition 0, 16, 3, 24, 1
     ActorSetGPosition 4, 15, 3, 26, 1
-    ActorCommandExec 2, Movement_11D4
-    ActorCommandExec 3, Movement_11D4
-    ActorCommandExec 0, Movement_11D4
-    ActorCommandExec 4, Movement_11D4
+    ActorCommandExec 2, NimbasaCityGym_Movement_WalkToStage_Npc2_1
+    ActorCommandExec 3, NimbasaCityGym_Movement_WalkToStage_Npc2_1
+    ActorCommandExec 0, NimbasaCityGym_Movement_WalkToStage_Npc2_1
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Npc2_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_1264
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Player_1
     ActorCommandWait
     // "Wait![f000]븁\u0000\nPlease walk with us.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WaitPleaseWalkUs, 4, 0, 0
@@ -1078,9 +1078,9 @@ L_0F26:
     VMJump L_0FD4
 
 L_0FB8:
-    ActorCommandExec 4, Movement_11F4
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Npc4_1
     VMSleep 16
-    ActorCommandExec 255, Movement_11DC
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Player_2
     ActorCommandWait
     VMJump L_1048
 
@@ -1090,9 +1090,9 @@ L_0FD4:
     VMJump L_1003
 
 L_0FE7:
-    ActorCommandExec 4, Movement_120C
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Npc4_2
     VMSleep 24
-    ActorCommandExec 255, Movement_11E4
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Player_3
     ActorCommandWait
     VMJump L_1048
 
@@ -1102,16 +1102,16 @@ L_1003:
     VMJump L_1032
 
 L_1016:
-    ActorCommandExec 4, Movement_121C
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Npc4_3
     VMSleep 16
-    ActorCommandExec 255, Movement_11EC
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Player_4
     ActorCommandWait
     VMJump L_1048
 
 L_1032:
-    ActorCommandExec 4, Movement_121C
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Npc4_3
     VMSleep 24
-    ActorCommandExec 255, Movement_11EC
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Player_4
     ActorCommandWait
 
 L_1048:
@@ -1128,16 +1128,16 @@ L_1048:
     VMSleep 5
     MessageWindowCloseNumber 3
     SEWait
-    ActorCommandExec 2, Movement_1234
-    ActorCommandExec 3, Movement_1234
-    ActorCommandExec 0, Movement_1234
+    ActorCommandExec 2, NimbasaCityGym_Movement_WalkToStage_Npc2_2
+    ActorCommandExec 3, NimbasaCityGym_Movement_WalkToStage_Npc2_2
+    ActorCommandExec 0, NimbasaCityGym_Movement_WalkToStage_Npc2_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_123C
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Player_5
     VMSleep 4
-    ActorCommandExec 2, Movement_123C
-    ActorCommandExec 3, Movement_123C
-    ActorCommandExec 0, Movement_123C
-    ActorCommandExec 4, Movement_123C
+    ActorCommandExec 2, NimbasaCityGym_Movement_WalkToStage_Player_5
+    ActorCommandExec 3, NimbasaCityGym_Movement_WalkToStage_Player_5
+    ActorCommandExec 0, NimbasaCityGym_Movement_WalkToStage_Player_5
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Player_5
     MultiMessage 28, 22, 6, 1
     VMSleep 10
     MultiMessage 29, 2, 9, 2
@@ -1155,8 +1155,8 @@ L_1048:
     VMJump L_113D
 
 L_1125:
-    ActorCommandExec 4, Movement_127C
-    ActorCommandExec 255, Movement_126C
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Npc4_4
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Player_6
     ActorCommandWait
     VMJump L_11A5
 
@@ -1166,8 +1166,8 @@ L_113D:
     VMJump L_1168
 
 L_1150:
-    ActorCommandExec 4, Movement_126C
-    ActorCommandExec 255, Movement_127C
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Player_6
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Npc4_4
     ActorCommandWait
     VMJump L_11A5
 
@@ -1177,14 +1177,14 @@ L_1168:
     VMJump L_1193
 
 L_117B:
-    ActorCommandExec 4, Movement_126C
-    ActorCommandExec 255, Movement_127C
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Player_6
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Npc4_4
     ActorCommandWait
     VMJump L_11A5
 
 L_1193:
-    ActorCommandExec 4, Movement_126C
-    ActorCommandExec 255, Movement_127C
+    ActorCommandExec 4, NimbasaCityGym_Movement_WalkToStage_Player_6
+    ActorCommandExec 255, NimbasaCityGym_Movement_WalkToStage_Npc4_4
     ActorCommandWait
 
 L_11A5:
@@ -1200,23 +1200,23 @@ L_11A5:
     VMReturn
     .balign 4, 0
 
-Movement_11D4:
+NimbasaCityGym_Movement_WalkToStage_Npc2_1:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_11DC:
+NimbasaCityGym_Movement_WalkToStage_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_11E4:
+NimbasaCityGym_Movement_WalkToStage_Player_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_11EC:
+NimbasaCityGym_Movement_WalkToStage_Player_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_11F4:
+NimbasaCityGym_Movement_WalkToStage_Npc4_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -1224,13 +1224,13 @@ Movement_11F4:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_120C:
+NimbasaCityGym_Movement_WalkToStage_Npc4_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_121C:
+NimbasaCityGym_Movement_WalkToStage_Npc4_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -1238,17 +1238,17 @@ Movement_121C:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_1234:
+NimbasaCityGym_Movement_WalkToStage_Npc2_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_123C:
+NimbasaCityGym_Movement_WalkToStage_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 18
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_124C:
+NimbasaCityGym_Movement_ElesaBattle_Npc2:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -1259,19 +1259,19 @@ Movement_124C:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_1264:
+NimbasaCityGym_Movement_WalkToStage_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_126C:
+NimbasaCityGym_Movement_WalkToStage_Player_6:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1274:
+NimbasaCityGym_Movement_GuideGift_Npc1_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_127C:
+NimbasaCityGym_Movement_WalkToStage_Npc4_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -1411,11 +1411,11 @@ NimbasaCityGym_Trigger_GuideGift:
     WorkSetConst 0x802a, 0
     WorkSetConst 0x802b, 0
     PlayerGetGPosition 0x802a, 0x802b
-    ActorCommandExec 1, Movement_09A8
+    ActorCommandExec 1, NimbasaCityGym_Movement_GuideGift_Npc1_1
     ActorCommandWait
     ActorWalkRoute 1, 0x802a, 58, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 1, Movement_1274
+    ActorCommandExec 1, NimbasaCityGym_Movement_GuideGift_Npc1_2
     ActorCommandWait
     // "What do you think? Surprised, right?[f000]븁\u0000\nThis Gym is, speaking frankly, a glittering\nfashion show and a dazzling stage![f000]븁\u0000\nWell, for now, I'll give you this![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_WhatThinkSurprisedRight, 1, 0, 0
@@ -1433,7 +1433,7 @@ NimbasaCityGym_Trigger_GuideGift:
     MessageWindowCloseAll
     ActorWalkRoute 1, 17, 58, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 1, Movement_1274
+    ActorCommandExec 1, NimbasaCityGym_Movement_GuideGift_Npc1_2
     ActorCommandWait
     FlagSet EVENT_FLAG_0x006e
     WorkSetConst EVENT_WORK_0x4142, 1

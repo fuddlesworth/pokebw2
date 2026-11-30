@@ -295,7 +295,7 @@ L_03C2:
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_HeatingCrudeOilSeparates, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_0850
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_1
     ActorCommandWait
     PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
@@ -303,7 +303,7 @@ L_03C2:
     VMJump L_03FF
 
 L_03F1:
-    ActorCommandExec 7, Movement_0838
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_2
     VMJump L_0441
 
 L_03FF:
@@ -312,7 +312,7 @@ L_03FF:
     VMJump L_0420
 
 L_0412:
-    ActorCommandExec 7, Movement_0840
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_3
     VMJump L_0441
 
 L_0420:
@@ -321,7 +321,7 @@ L_0420:
     VMJump L_0441
 
 L_0433:
-    ActorCommandExec 7, Movement_0848
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_4
     VMJump L_0441
 
 L_0441:
@@ -335,7 +335,7 @@ L_0441:
     VMJump L_0472
 
 L_0464:
-    ActorCommandExec 7, Movement_0780
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_5
     VMJump L_04A0
 
 L_0472:
@@ -346,12 +346,12 @@ L_0472:
     VMJump L_04A0
 
 L_0492:
-    ActorCommandExec 7, Movement_078C
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_6
     VMJump L_04A0
 
 L_04A0:
     VMSleep 16
-    ActorCommandExec 255, Movement_0838
+    ActorCommandExec 255, VirbankComplex2_Movement_EtherScientist_ScientistM52_2
     ActorCommandWait
     ActorSetGPosition 7, 8, 0, 47, 2
     WorkSetConst EVENT_WORK_0x40dd, 1
@@ -367,7 +367,7 @@ L_04D9:
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_SmokestacksComplexRiseUp, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_0850
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_1
     ActorCommandWait
     PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
@@ -375,7 +375,7 @@ L_04D9:
     VMJump L_0516
 
 L_0508:
-    ActorCommandExec 7, Movement_0838
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_2
     VMJump L_0558
 
 L_0516:
@@ -384,7 +384,7 @@ L_0516:
     VMJump L_0537
 
 L_0529:
-    ActorCommandExec 7, Movement_0848
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_4
     VMJump L_0558
 
 L_0537:
@@ -393,7 +393,7 @@ L_0537:
     VMJump L_0558
 
 L_054A:
-    ActorCommandExec 7, Movement_0830
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_7
     VMJump L_0558
 
 L_0558:
@@ -407,7 +407,7 @@ L_0558:
     VMJump L_0589
 
 L_057B:
-    ActorCommandExec 7, Movement_0794
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_8
     VMJump L_05CB
 
 L_0589:
@@ -416,7 +416,7 @@ L_0589:
     VMJump L_05AA
 
 L_059C:
-    ActorCommandExec 7, Movement_07A8
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_9
     VMJump L_05CB
 
 L_05AA:
@@ -425,12 +425,12 @@ L_05AA:
     VMJump L_05CB
 
 L_05BD:
-    ActorCommandExec 7, Movement_07B8
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_10
     VMJump L_05CB
 
 L_05CB:
     VMSleep 16
-    ActorCommandExec 255, Movement_0848
+    ActorCommandExec 255, VirbankComplex2_Movement_EtherScientist_ScientistM52_4
     ActorCommandWait
     ActorSetGPosition 7, 20, 65535, 58, 3
     WorkSetConst EVENT_WORK_0x40dd, 2
@@ -452,7 +452,7 @@ L_0604:
     VMJump L_0637
 
 L_0629:
-    ActorCommandExec 7, Movement_0840
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_3
     VMJump L_0658
 
 L_0637:
@@ -461,7 +461,7 @@ L_0637:
     VMJump L_0658
 
 L_064A:
-    ActorCommandExec 7, Movement_0830
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_7
     VMJump L_0658
 
 L_0658:
@@ -498,7 +498,7 @@ L_06C6:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 7, Movement_0848
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_4
     ActorCommandWait
 
 L_06F0:
@@ -526,7 +526,7 @@ L_0716:
     VMJump L_073B
 
 L_072D:
-    ActorCommandExec 7, Movement_07E0
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_11
     VMJump L_075C
 
 L_073B:
@@ -535,55 +535,55 @@ L_073B:
     VMJump L_075C
 
 L_074E:
-    ActorCommandExec 7, Movement_07CC
+    ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_12
     VMJump L_075C
 
 L_075C:
     VMSleep 16
-    ActorCommandExec 255, Movement_0840
+    ActorCommandExec 255, VirbankComplex2_Movement_EtherScientist_ScientistM52_3
     ActorCommandWait
     ActorSetGPosition 7, 29, 0, 32, 0
     WorkSetConst EVENT_WORK_0x40dd, 0
     VMReturn
     .balign 4, 0
 
-Movement_0780:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_5:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_078C:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_6:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0794:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_8:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
-Movement_07A8:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_9:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
-Movement_07B8:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_10:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
-Movement_07CC:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_12:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
-Movement_07E0:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_11:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 8
@@ -608,23 +608,23 @@ Movement_07E0:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0830:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_7:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0838:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0840:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0848:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0850:
+VirbankComplex2_Movement_EtherScientist_ScientistM52_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 

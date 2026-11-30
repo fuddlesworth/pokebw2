@@ -32,7 +32,7 @@ L_0041:
     // "I'm working on experiments to create\nmedicines from the toxins found in[f000]븀\u0000\nthe sewer system.[f000]븁\u0000\nIf I truly succeed in these experiments,\nI can create a lot of medicines from[f000]븀\u0000\nthe venom of Poison-type Pokémon.[f000]븁\u0000\nWell...\nToday's experiment was...[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaSewers4_Text_ImWorkingExperimentsCreate, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0168
+    ActorCommandExec 0, CasteliaSewers4_Movement_ScientistExperiment_ScientistM52_1
     ActorCommandWait
     VMSleep 30
     Random 0x8010, 100
@@ -41,10 +41,10 @@ L_0041:
     VMStackPushConst 89
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00C8
-    ActorCommandExec 0, Movement_0160
+    ActorCommandExec 0, CasteliaSewers4_Movement_ScientistExperiment_ScientistM52_2
     ActorCommandWait
     VMSleep 15
-    ActorCommandExec 0, Movement_0158
+    ActorCommandExec 0, CasteliaSewers4_Movement_ScientistExperiment_ScientistM52_3
     ActorCommandWait
     // "This experiment was\nvery successful![f000]븁\u0000\nI created a Full Restore. Here, take it![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaSewers4_Text_ExperimentVerySuccessfulCreated, 0, 0
@@ -63,7 +63,7 @@ L_00C8:
     VMStackPushConst 59
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0117
-    ActorCommandExec 0, Movement_0158
+    ActorCommandExec 0, CasteliaSewers4_Movement_ScientistExperiment_ScientistM52_3
     ActorCommandWait
     // "This experiment was successful![f000]븁\u0000\nI created a Full Heal. Here, take it![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaSewers4_Text_ExperimentSuccessfulCreatedFull, 0, 0
@@ -98,15 +98,15 @@ L_0143:
     VMReturn
     .balign 4, 0
 
-Movement_0158:
+CasteliaSewers4_Movement_ScientistExperiment_ScientistM52_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0160:
+CasteliaSewers4_Movement_ScientistExperiment_ScientistM52_2:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0168:
+CasteliaSewers4_Movement_ScientistExperiment_ScientistM52_1:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_IDLE_8F, 1

@@ -58,10 +58,10 @@ AbundantShrine_Trigger_ShrinePlacedRevealGlass:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
-    ActorCommandExec 11, Movement_04C8
+    ActorCommandExec 11, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_1
     ActorCommandWait
     VMSleep 6
-    ActorCommandExec 11, Movement_04B0
+    ActorCommandExec 11, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_2
     ActorCommandWait
     // "Hmm![f000]븁\u0000"
     InfoMessage AbundantShrine_Text_Hmm, 1
@@ -71,12 +71,12 @@ AbundantShrine_Trigger_ShrinePlacedRevealGlass:
     // "Wow! Wow!\nWhat an awesome Trainer![f000]븁\u0000\nThat Pokémon you are traveling with\nis Landorus in Therian Forme![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AbundantShrine_Text_WowWowWhatAwesome, 11, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_04C0
+    ActorCommandExec 11, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_3
     ActorCommandWait
     // "A long, long time ago...[f000]븁\u0000\nTornadus and Thundurus\nstarted a rampage in Therian Forme.[f000]븁\u0000\nWhen everybody thought the Unova region\nwould be ruined and gave up hope,[f000]븀\u0000\nLandorus, also in Therian Forme,[f000]븀\u0000\nappeared out of nowhere[f000]븀\u0000\nand stopped them.[f000]븁\u0000\nThat's what they say.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AbundantShrine_Text_LongLongTimeAgo, 11, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_021C
+    ActorCommandExec 11, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_4
     ActorCommandWait
     // "Oh! Hey!\nWait a second.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AbundantShrine_Text_OhHeyWaitSecond, 11, 5, 0
@@ -84,7 +84,7 @@ AbundantShrine_Trigger_ShrinePlacedRevealGlass:
     ActorWalkRoute 11, 22, 13, 1, 8, 0
     ActorCommandWait
     VMSleep 8
-    ActorCommandExec 11, Movement_04A8
+    ActorCommandExec 11, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_5
     ActorCommandWait
     VMSleep 8
     ActorWalkRoute 11, 0x8021, 0x8022, 1, 8, 0
@@ -115,7 +115,7 @@ L_01E9:
 
 L_01F7:
     VMSleep 16
-    ActorCommandExec 255, Movement_04B0
+    ActorCommandExec 255, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_2
     ActorCommandWait
     ActorDelete 11
     FlagSet EVENT_FLAG_0x0404
@@ -125,7 +125,7 @@ L_01F7:
     VMHalt
     .balign 4, 0
 
-Movement_021C:
+AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
@@ -140,11 +140,11 @@ AbundantShrine_Init_LandorusQuestion:
     VMStackPushConst 50
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_026D
-    ActorCommandExec 255, Movement_0364
+    ActorCommandExec 255, AbundantShrine_Movement_LandorusQuestion_Player_1
     VMJump L_0275
 
 L_026D:
-    ActorCommandExec 255, Movement_0374
+    ActorCommandExec 255, AbundantShrine_Movement_LandorusQuestion_Player_2
 
 L_0275:
     ActorCommandWait
@@ -152,48 +152,48 @@ L_0275:
     // "So you know what Landorus is like\nwhen it means business, huh?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AbundantShrine_Text_KnowWhatLandorusLike, 13, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_037C
+    ActorCommandExec 12, AbundantShrine_Movement_LandorusQuestion_Youngster_1
     VMSleep 8
-    ActorCommandExec 13, Movement_04B0
+    ActorCommandExec 13, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_2
     ActorCommandWait
     // "Yeah! I do![f000]븁\u0000\nIt changes into another Forme\nand flies around the sky![f000]븁\u0000\nTornadus and Thundurus\nchange Formes, too![f000]븀\u0000\n...Well, that's the story, anyway."
     // "Yeah! I do![f000]븁\u0000\nIt changes into another Forme\nand flies around the sky![f000]븁\u0000\nThundurus and Tornadus\nchange Formes, too![f000]븀\u0000\n...Well, that's the story, anyway."
     ActorMessageVersioned 1024, AbundantShrine_Text_YeahChangesIntoAnother, AbundantShrine_Text_YeahChangesIntoAnother_2, 12, 6, 0
     MessageWaitAdvance
     ActorMessageClose
-    ActorCommandExec 13, Movement_0398
+    ActorCommandExec 13, AbundantShrine_Movement_LandorusQuestion_Npc13_1
     ActorCommandWait
     // "That's good, then![f000]븁\u0000\n...You know, I've only heard\nabout it in stories, too."
     ActorMessage MSGFILE_SCRIPT, AbundantShrine_Text_ThatsGoodThenKnow, 13, 5, 0
     MessageWaitAdvance
     MessageWindowCloseAll
     EvCameraMoveToDefault 34
-    ActorCommandExec 13, Movement_03B0
+    ActorCommandExec 13, AbundantShrine_Movement_LandorusQuestion_Npc13_2
     VMSleep 2
-    ActorCommandExec 12, Movement_03A0
+    ActorCommandExec 12, AbundantShrine_Movement_LandorusQuestion_Youngster_2
     VMSleep 8
-    ActorCommandExec 255, Movement_04B0
+    ActorCommandExec 255, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_2
     ActorCommandWait
     ActorDelete 12
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 13, Movement_03C0
+    ActorCommandExec 13, AbundantShrine_Movement_LandorusQuestion_Npc13_3
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 13
     SEWait
-    ActorCommandExec 14, Movement_03C8
+    ActorCommandExec 14, AbundantShrine_Movement_LandorusQuestion_Npc14_1
     VMSleep 8
-    ActorCommandExec 255, Movement_04A8
+    ActorCommandExec 255, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_5
     ActorCommandWait
     // "This little shrine is dedicated to a\nPokémon called Landorus.[f000]븁\u0000\nThey say that when Tornadus and\nThundurus were whipping up storms that[f000]븀\u0000\ndamaged houses and fields all over the[f000]븀\u0000\nUnova region, Landorus made them stop.[f000]븁\u0000\nThat's a story from when my\ngrandpa was just a little kid!"
     ActorMessage MSGFILE_SCRIPT, AbundantShrine_Text_LittleShrineDedicatedPokemon, 14, 3, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 14, Movement_03D4
+    ActorCommandExec 14, AbundantShrine_Movement_LandorusQuestion_Npc14_2
     VMSleep 16
-    ActorCommandExec 255, Movement_04B0
+    ActorCommandExec 255, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 14
@@ -205,17 +205,17 @@ L_0275:
     VMHalt
     .balign 4, 0
 
-Movement_0364:
+AbundantShrine_Movement_LandorusQuestion_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 0
     MoveEnd
 
-Movement_0374:
+AbundantShrine_Movement_LandorusQuestion_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_037C:
+AbundantShrine_Movement_LandorusQuestion_Youngster_1:
     Move MOVEMENT_JUMP_DOWN_1_G8F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 3
@@ -224,32 +224,32 @@ Movement_037C:
     Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
-Movement_0398:
+AbundantShrine_Movement_LandorusQuestion_Npc13_1:
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_03A0:
+AbundantShrine_Movement_LandorusQuestion_Youngster_2:
     Move MOVEMENT_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_03B0:
+AbundantShrine_Movement_LandorusQuestion_Npc13_2:
     Move MOVEMENT_WALK_DOWN_4F, 4
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_STAY_WALK_DOWN_4F, 0
     MoveEnd
 
-Movement_03C0:
+AbundantShrine_Movement_LandorusQuestion_Npc13_3:
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_03C8:
+AbundantShrine_Movement_LandorusQuestion_Npc14_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03D4:
+AbundantShrine_Movement_LandorusQuestion_Npc14_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
@@ -323,21 +323,21 @@ AbundantShrine_Bg_Shrine:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_04A8:
+AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_5:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04B0:
+AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04C0:
+AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04C8:
+AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

@@ -216,15 +216,15 @@ SkyarrowBridge_Npc_ThirstyRunner:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0319
-    ActorCommandExec 4, Movement_0438
+    ActorCommandExec 4, SkyarrowBridge_Movement_ThirstyRunner_BackersM_1
     VMJump L_0321
 
 L_0319:
-    ActorCommandExec 4, Movement_044C
+    ActorCommandExec 4, SkyarrowBridge_Movement_ThirstyRunner_BackersM_2
 
 L_0321:
     VMSleep 20
-    ActorCommandExec 255, Movement_045C
+    ActorCommandExec 255, SkyarrowBridge_Movement_ThirstyRunner_Player
     ActorCommandWait
     ActorDelete 4
     WorkSetConst EVENT_WORK_0x4108, 1
@@ -309,19 +309,19 @@ L_0431:
     VMHalt
     .balign 4, 0
 
-Movement_0438:
+SkyarrowBridge_Movement_ThirstyRunner_BackersM_1:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 4
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 8
     Move MOVEMENT_WALK_UP_2F, 8
     MoveEnd
 
-Movement_044C:
+SkyarrowBridge_Movement_ThirstyRunner_BackersM_2:
     Move MOVEMENT_STAY_WALK_UP_4F, 4
     Move MOVEMENT_WALK_UP_4F, 8
     Move MOVEMENT_WALK_UP_2F, 8
     MoveEnd
 
-Movement_045C:
+SkyarrowBridge_Movement_ThirstyRunner_Player:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd

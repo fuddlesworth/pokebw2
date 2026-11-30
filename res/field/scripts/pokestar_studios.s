@@ -147,37 +147,37 @@ PokestarStudios_Init_WelcomeScene:
     // "Indeed... And that kid should\nbe here any moment![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_IndeedKidShouldHere, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0E60
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0E88
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_2
     ActorCommandWait
     // "Oh!\nAnd look who should appear![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_OhLookWhoShould, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0E60
+    ActorCommandExec 26, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorWalkRoute 255, 31, 58, 1, 8, 0
     ActorCommandWait
     WordSetPlayerName 0
     // "Welcome...to Pokéstar Studios![f000]븁\u0000\nHey, [f000]Ā\u0001\u0000!\nWe've been waiting for you![f000]븁\u0000\nThis is our boss,\nMr. Stu Deeoh![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_WelcomePokestarStudiosHey, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0550
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_3
     ActorCommandWait
-    ActorCommandExec 26, Movement_0E08
+    ActorCommandExec 26, PokestarStudios_Movement_WelcomeScene_Npc26_1
     ActorCommandWait
-    ActorCommandExec 26, Movement_0E60
+    ActorCommandExec 26, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorCommandWait
     // "Bonsoir! Hello!\nI'm Stu Deeoh! Charmed, I'm sure![f000]븁\u0000\nSo you must be [f000]Ā\u0001\u0000.\nWe were just talking about you![f000]븁\u0000\nI'd like to explain Pokéstar Studios,\nbut I need a little time to prepare![f000]븁\u0000\nI'm so sorry, dahling,\ncould you wait an eensy moment?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_BonsoirHelloImStu, 26, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0DF8
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_4
     ActorCommandWait
     // "In the meantime, I'll show you around\nPokéstar Studios![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_MeantimeIllShowAround, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0E70
+    ActorCommandExec 26, PokestarStudios_Movement_WelcomeScene_Npc26_2
     VMSleep 8
-    ActorCommandExec 0, Movement_0E68
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_5
     ActorCommandWait
     // "Oh, that would be maaarvelous![f000]븁\u0000\nMovies! They're amazing![f000]븁\u0000\nPokéstar Studios inspires and\nmoves people all over the world![f000]븀\u0000\nYou can make sure [f000]Ā\u0001\u0000[f000]븀\u0000\nexperiences its many charms![f000]븁\u0000\nWell then, I absolutely must\nbe off and start my preparations![f000]븀\u0000\nI'll see you in a minute!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_OhWouldMaaarvelousMovies, 26, 3, 0
@@ -185,12 +185,12 @@ PokestarStudios_Init_WelcomeScene:
     MessageWindowCloseAll
     ActorWalkRoute 26, 31, 45, 0, 4, 1
     VMSleep 12
-    ActorCommandExec 0, Movement_0E58
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_6
     ActorCommandWait
     ActorDelete 26
-    ActorCommandExec 0, Movement_0E10
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_7
     ActorCommandWait
-    ActorCommandExec 0, Movement_0E60
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorCommandWait
     // "That's my boss for you!\nWhat graceful footwork![f000]븁\u0000\nWell then, [f000]Ā\u0001\u0000,\ncome with me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_ThatsBossWhatGraceful, 0, 0, 0
@@ -199,22 +199,22 @@ PokestarStudios_Init_WelcomeScene:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 0, Movement_0DF8
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_4
     ActorCommandWait
-    ActorCommandExec 0, Movement_0E60
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorCommandWait
     ActorWalkRoute 0, 31, 32, 0, 8, 0
     VMSleep 4
     ActorWalkRoute 255, 31, 33, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0E60
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorCommandWait
     // "First, let me tell you briefly\nwhat Pokéstar Studios is all about![f000]븁\u0000\nPokéstar Studios was built for making\nfilms--it's a movie metropolis![f000]븁\u0000\nMany films are made and released\nright here![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_FirstLetTellBriefly, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0508
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_8
     VMSleep 4
-    ActorCommandExec 255, Movement_04E8
+    ActorCommandExec 255, PokestarStudios_Movement_WelcomeScene_Player_1
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -229,11 +229,11 @@ PokestarStudios_Init_WelcomeScene:
     EvCameraEnd
     ActorWalkRoute 0, 45, 20, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0E60
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0524
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_9
     VMSleep 4
-    ActorCommandExec 255, Movement_0500
+    ActorCommandExec 255, PokestarStudios_Movement_WelcomeScene_Player_2
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x410a, 2
     MapChangeWarp ZONE_POKESTAR_STUDIOS_4, 15, 31, 0
@@ -245,14 +245,14 @@ PokestarStudios_Init_WelcomeScene:
 PokestarStudios_Init_FilmingStudio:
     ActorsPauseAll
     FadeInBlack
-    ActorCommandExec 0, Movement_0560
+    ActorCommandExec 0, PokestarStudios_Movement_FilmingStudio_Npc0_1
     VMSleep 4
-    ActorCommandExec 255, Movement_0530
+    ActorCommandExec 255, PokestarStudios_Movement_FilmingStudio_Player_1
     FadeWait
     ActorCommandWait
-    ActorCommandExec 0, Movement_0570
+    ActorCommandExec 0, PokestarStudios_Movement_FilmingStudio_Npc0_2
     VMSleep 8
-    ActorCommandExec 255, Movement_053C
+    ActorCommandExec 255, PokestarStudios_Movement_FilmingStudio_Player_2
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -265,11 +265,11 @@ PokestarStudios_Init_FilmingStudio:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 0, Movement_058C
+    ActorCommandExec 0, PokestarStudios_Movement_FilmingStudio_Npc0_3
     ActorCommandWait
-    ActorCommandExec 0, Movement_059C
+    ActorCommandExec 0, PokestarStudios_Movement_FilmingStudio_Npc0_4
     VMSleep 4
-    ActorCommandExec 255, Movement_0584
+    ActorCommandExec 255, PokestarStudios_Movement_FilmingStudio_Player_3
     ActorCommandWait
     FlagSet EVENT_FLAG_0x0988
     RTReserveScript 10819
@@ -290,7 +290,7 @@ PokestarStudios_Init_FilmingStudio:
     Move MOVEMENT_WALK_UP_8F, 18
     MoveEnd
 
-Movement_04E8:
+PokestarStudios_Movement_WelcomeScene_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 5
@@ -298,11 +298,11 @@ Movement_04E8:
     Move MOVEMENT_WALK_UP_8F, 6
     MoveEnd
 
-Movement_0500:
+PokestarStudios_Movement_WelcomeScene_Player_2:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_0508:
+PokestarStudios_Movement_WelcomeScene_Npc0_8:
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 5
     Move MOVEMENT_WALK_RIGHT_8F, 10
@@ -311,53 +311,53 @@ Movement_0508:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0524:
+PokestarStudios_Movement_WelcomeScene_Npc0_9:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0530:
+PokestarStudios_Movement_FilmingStudio_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 9
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_053C:
+PokestarStudios_Movement_FilmingStudio_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 10
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 15
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0550:
+PokestarStudios_Movement_WelcomeScene_Npc0_3:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0560:
+PokestarStudios_Movement_FilmingStudio_Npc0_1:
     Move MOVEMENT_WALK_DOWN_8F, 8
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0570:
+PokestarStudios_Movement_FilmingStudio_Npc0_2:
     Move MOVEMENT_WALK_LEFT_8F, 9
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 16
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0584:
+PokestarStudios_Movement_FilmingStudio_Player_3:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_058C:
+PokestarStudios_Movement_FilmingStudio_Npc0_3:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_059C:
+PokestarStudios_Movement_FilmingStudio_Npc0_4:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -369,7 +369,7 @@ Movement_059C:
 
 PokestarStudios_Init_SpecialDayScene:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_0E88
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_2
     ActorCommandWait
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
@@ -386,84 +386,84 @@ PokestarStudios_Init_SpecialDayScene:
     VMSleep 4
     ActorWalkRoute 255, 44, 27, 4, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0E60
-    ActorCommandExec 0, Movement_0E60
-    ActorCommandExec 20, Movement_0E20
+    ActorCommandExec 255, PokestarStudios_Movement_WelcomeScene_Npc0_1
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc0_1
+    ActorCommandExec 20, PokestarStudios_Movement_SpecialDayScene_Npc20
     ActorCommandWait
     // "[f000]Ā\u0001\u0000, congratulations![f000]븁\u0000\nToday is a special day for you\nand for Pokéstar Studios![f000]븁\u0000\nI treasure the time I've\nspent acting with you!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_CongratulationsTodaySpecialDay, 20, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0884
+    ActorCommandExec 0, PokestarStudios_Movement_SpecialDayScene_Npc0_1
     VMSleep 4
-    ActorCommandExec 255, Movement_0884
+    ActorCommandExec 255, PokestarStudios_Movement_SpecialDayScene_Npc0_1
     VMSleep 8
-    ActorCommandExec 20, Movement_0E68
+    ActorCommandExec 20, PokestarStudios_Movement_WelcomeScene_Npc0_5
     ActorCommandWait
-    ActorCommandExec 21, Movement_0E20
+    ActorCommandExec 21, PokestarStudios_Movement_SpecialDayScene_Npc20
     ActorCommandWait
     // "Hey, [f000]Ā\u0001\u0000![f000]븁\u0000\nI'm honored to have\nbeen in a movie with you![f000]븁\u0000\nMe? You don't remember me?[f000]븁\u0000\nYou can't be serious!\nI was the UFO!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_HeyImHonoredHave, 21, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0890
+    ActorCommandExec 0, PokestarStudios_Movement_SpecialDayScene_Npc0_2
     VMSleep 4
-    ActorCommandExec 255, Movement_0890
+    ActorCommandExec 255, PokestarStudios_Movement_SpecialDayScene_Npc0_2
     VMSleep 8
-    ActorCommandExec 21, Movement_0E68
+    ActorCommandExec 21, PokestarStudios_Movement_WelcomeScene_Npc0_5
     ActorCommandWait
-    ActorCommandExec 25, Movement_0E00
+    ActorCommandExec 25, PokestarStudios_Movement_SpecialDayScene_BackpackerM_1
     ActorCommandWait
-    ActorCommandExec 25, Movement_0E80
+    ActorCommandExec 25, PokestarStudios_Movement_SpecialDayScene_BackpackerM_2
     ActorCommandWait
     // "If it isn't [f000]Ā\u0001\u0000!\nYou're too much! I'm so moved![f000]븀\u0000\nCongratulations and everything![f000]븁\u0000\nI-I'm so glad I was your\nfan, [f000]Ā\u0001\u0000!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_IfIsntYoureToo, 25, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_089C
+    ActorCommandExec 0, PokestarStudios_Movement_SpecialDayScene_Npc0_3
     VMSleep 2
-    ActorCommandExec 255, Movement_08B0
+    ActorCommandExec 255, PokestarStudios_Movement_SpecialDayScene_Player
     ActorCommandWait
     // "Acting with you...[f000]븁\u0000\nIt was pretty fun and a\ngood experience.[f000]븁\u0000\nComing clear out here\nwas worth it."
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_ActingPrettyFunGood, 24, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_08C8
+    ActorCommandExec 0, PokestarStudios_Movement_SpecialDayScene_Npc0_4
     VMSleep 2
-    ActorCommandExec 255, Movement_08C8
+    ActorCommandExec 255, PokestarStudios_Movement_SpecialDayScene_Npc0_4
     ActorCommandWait
     // "I'm proud that I was\nable to make movies with you![f000]븁\u0000\nCongratulations, [f000]Ā\u0001\u0000!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_ImProudAbleMake, 23, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_08D4
+    ActorCommandExec 0, PokestarStudios_Movement_SpecialDayScene_Npc0_5
     VMSleep 2
-    ActorCommandExec 255, Movement_08D4
+    ActorCommandExec 255, PokestarStudios_Movement_SpecialDayScene_Npc0_5
     ActorCommandWait
-    ActorCommandExec 22, Movement_0E10
+    ActorCommandExec 22, PokestarStudios_Movement_WelcomeScene_Npc0_7
     ActorCommandWait
     // "How great, [f000]Ā\u0001\u0000![f000]븁\u0000\nNow listen!\nI was the director of your debut![f000]븁\u0000\nSo I'm almost like your parent!\nDon't forget to be grateful!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_HowGreatNowListen, 22, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_08EC
+    ActorCommandExec 0, PokestarStudios_Movement_SpecialDayScene_Npc0_6
     VMSleep 4
-    ActorCommandExec 255, Movement_08EC
+    ActorCommandExec 255, PokestarStudios_Movement_SpecialDayScene_Npc0_6
     VMSleep 4
-    ActorCommandExec 22, Movement_08E0
+    ActorCommandExec 22, PokestarStudios_Movement_SpecialDayScene_Gentleman
     ActorCommandWait
     // "Hey, boss!\nWe're here!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_HeyBossWereHere, 0, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_08F4
+    ActorCommandExec 0, PokestarStudios_Movement_SpecialDayScene_Npc0_7
     VMSleep 8
-    ActorCommandExec 255, Movement_0E00
+    ActorCommandExec 255, PokestarStudios_Movement_SpecialDayScene_BackpackerM_1
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 27, Movement_0E60
+    ActorCommandExec 27, PokestarStudios_Movement_WelcomeScene_Npc0_1
     VMSleep 15
-    ActorCommandExec 26, Movement_0E60
+    ActorCommandExec 26, PokestarStudios_Movement_WelcomeScene_Npc0_1
     ActorCommandWait
     // "Hm...[f000]븁\u0000\n[f000]Ā\u0001\u0000,\ntoday's a day to be remembered.[f000]븁\u0000\nWhen I built this place,\nI made a wish and a promise.[f000]븁\u0000\nFor the day Pokéstar Studios\nwould grow until it was a temple[f000]븀\u0000\nof entertainment that would[f000]븀\u0000\namaze the whole world...[f000]븁\u0000\nAnd for the day that Pokéstar Studios\ncreated a new star worthy of it...[f000]븁\u0000\nI wouldn't build anything\non this platform.[f000]븁\u0000\nBut look...[f000]븁\u0000\nThere's a bronze statue here now.\nIn other words, my wish has come true,[f000]븀\u0000\nand I fulfilled my promise.[f000]븁\u0000\nThat's right, [f000]Ā\u0001\u0000...\nIt's all thanks to you!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_HmTodaysDayRemembered, 26, 2, 0
@@ -473,7 +473,7 @@ PokestarStudios_Init_SpecialDayScene:
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_ActingExcitesStaffOther, 27, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 26, Movement_0DF8
+    ActorCommandExec 26, PokestarStudios_Movement_WelcomeScene_Npc0_4
     ActorCommandWait
     // "[f000]Ā\u0001\u0000![f000]븁\u0000\nYou are the true star\nof Pokéstar Studios![f000]븁\u0000\nYou're the shooting star across\nthe night sky that is the silver screen!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_TrueStarPokestarStudios, 26, 2, 0
@@ -484,9 +484,9 @@ PokestarStudios_Init_SpecialDayScene:
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_ThatsWhyWeGot, 26, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0E08
+    ActorCommandExec 0, PokestarStudios_Movement_WelcomeScene_Npc26_1
     VMSleep 8
-    ActorCommandExec 255, Movement_0E68
+    ActorCommandExec 255, PokestarStudios_Movement_WelcomeScene_Npc0_5
     ActorCommandWait
     // "Yessir, boss![f000]븁\u0000\nOK! [f000]Ā\u0001\u0000!\nCome this way!"
     ActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_YessirBossOkCome, 0, 2, 0
@@ -517,24 +517,24 @@ PokestarStudios_Init_SpecialDayScene:
     Move MOVEMENT_WALK_DOWN_8F, 7
     MoveEnd
 
-Movement_0884:
+PokestarStudios_Movement_SpecialDayScene_Npc0_1:
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0890:
+PokestarStudios_Movement_SpecialDayScene_Npc0_2:
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_089C:
+PokestarStudios_Movement_SpecialDayScene_Npc0_3:
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 5
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_08B0:
+PokestarStudios_Movement_SpecialDayScene_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 4
@@ -542,26 +542,26 @@ Movement_08B0:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_08C8:
+PokestarStudios_Movement_SpecialDayScene_Npc0_4:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_08D4:
+PokestarStudios_Movement_SpecialDayScene_Npc0_5:
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_08E0:
+PokestarStudios_Movement_SpecialDayScene_Gentleman:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_08EC:
+PokestarStudios_Movement_SpecialDayScene_Npc0_6:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_08F4:
+PokestarStudios_Movement_SpecialDayScene_Npc0_7:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
@@ -887,7 +887,7 @@ PokestarStudios_Npc_PokefanMSpecial:
 PokestarStudios_Npc_Model358:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    ActorCommandExec 18, Movement_0E78
+    ActorCommandExec 18, PokestarStudios_Movement_Model358_Npc18
     ActorCommandWait
     // "Good grief...\nI've been waiting for three hours...[f000]븁\u0000\nHow long does it take\nto put on makeup anyway?"
     ParentActorMessage MSGFILE_SCRIPT, PokestarStudios_Text_GoodGriefIveBeen, 0, 0
@@ -1070,25 +1070,25 @@ PokestarStudios_Bg_MovieSet:
     VMHalt
     .balign 4, 0
 
-Movement_0DF8:
+PokestarStudios_Movement_WelcomeScene_Npc0_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0E00:
+PokestarStudios_Movement_SpecialDayScene_BackpackerM_1:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0E08:
+PokestarStudios_Movement_WelcomeScene_Npc26_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0E10:
+PokestarStudios_Movement_WelcomeScene_Npc0_7:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
 
-Movement_0E20:
+PokestarStudios_Movement_SpecialDayScene_Npc20:
     Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_16F, 1
@@ -1107,31 +1107,31 @@ Movement_0E20:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0E58:
+PokestarStudios_Movement_WelcomeScene_Npc0_6:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0E60:
+PokestarStudios_Movement_WelcomeScene_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0E68:
+PokestarStudios_Movement_WelcomeScene_Npc0_5:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0E70:
+PokestarStudios_Movement_WelcomeScene_Npc26_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0E78:
+PokestarStudios_Movement_Model358_Npc18:
     Move MOVEMENT_STAY_WALK_UP_4F, 4
     MoveEnd
 
-Movement_0E80:
+PokestarStudios_Movement_SpecialDayScene_BackpackerM_2:
     Move MOVEMENT_STAY_JUMP_LEFT_8F, 2
     MoveEnd
 
-Movement_0E88:
+PokestarStudios_Movement_WelcomeScene_Npc0_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

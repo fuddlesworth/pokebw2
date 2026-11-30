@@ -29,9 +29,9 @@ L_0057:
 ReversalMountain5_Trigger_HeatranPlace:
     ActorsPauseAll
     WordSetPlayerName 0
-    ActorCommandExec 254, Movement_02E8
+    ActorCommandExec 254, ReversalMountain5_Movement_HeatranPlace_Npc254_1
     VMSleep 8
-    ActorCommandExec 255, Movement_02D0
+    ActorCommandExec 255, ReversalMountain5_Movement_HeatranPlace_Player_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8023
     WorkGet 0x8022, 0x8021
@@ -51,7 +51,7 @@ L_00A5:
     EvCameraMoveTo 9688, 0, 0xed000, 0xa8000, 0xfffb7fca, 0xf8000, 32
     ActorWalkRoute 254, 0x8021, 15, 0, 8, 0
     VMSleep 16
-    ActorCommandExec 255, Movement_02C8
+    ActorCommandExec 255, ReversalMountain5_Movement_HeatranPlace_Player_2
     ActorCommandWait
     EvCameraWait
     // "What is this place?\nIt feels very strange.[f000]븁\u0000\nCould this be the place where\nReversal Mountain started from--the[f000]븀\u0000\nlair of the Pokémon Heatran?[f000]븁\u0000"
@@ -68,13 +68,13 @@ L_00A5:
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0136
-    ActorCommandExec 254, Movement_02E0
-    ActorCommandExec 255, Movement_02D8
+    ActorCommandExec 254, ReversalMountain5_Movement_HeatranPlace_Npc254_2
+    ActorCommandExec 255, ReversalMountain5_Movement_HeatranPlace_Player_3
     VMJump L_0146
 
 L_0136:
-    ActorCommandExec 254, Movement_02D8
-    ActorCommandExec 255, Movement_02E0
+    ActorCommandExec 254, ReversalMountain5_Movement_HeatranPlace_Player_3
+    ActorCommandExec 255, ReversalMountain5_Movement_HeatranPlace_Npc254_2
 
 L_0146:
     ActorCommandWait
@@ -112,7 +112,7 @@ ReversalMountain5_Trigger_HeatranAppears:
 
 L_01BA:
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0288
+    ActorCommandExec 255, ReversalMountain5_Movement_HeatranAppears_Player
     ActorCommandWait
 
 L_01C6:
@@ -181,7 +181,7 @@ L_0280:
     VMHalt
     .balign 4, 0
 
-Movement_0288:
+ReversalMountain5_Movement_HeatranAppears_Player:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
@@ -202,23 +202,23 @@ Movement_0288:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_02C8:
+ReversalMountain5_Movement_HeatranPlace_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02D0:
+ReversalMountain5_Movement_HeatranPlace_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_02D8:
+ReversalMountain5_Movement_HeatranPlace_Player_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_02E0:
+ReversalMountain5_Movement_HeatranPlace_Npc254_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02E8:
+ReversalMountain5_Movement_HeatranPlace_Npc254_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

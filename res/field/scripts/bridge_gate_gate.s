@@ -74,15 +74,15 @@ BridgeGateGate_Npc_Worker:
 BridgeGateGate_Trigger_BridgeBlocked:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
-    ActorCommandExec 1, Movement_0374
+    ActorCommandExec 1, BridgeGateGate_Movement_BridgeBlocked_Worker44_1
     ActorCommandWait
     VMStackPush 0x8021
     VMStackPushConst 8
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FE
-    ActorCommandExec 1, Movement_0354
+    ActorCommandExec 1, BridgeGateGate_Movement_BridgeBlocked_Worker44_2
     VMSleep 8
-    ActorCommandExec 255, Movement_034C
+    ActorCommandExec 255, BridgeGateGate_Movement_BridgeBlocked_Player_1
     ActorCommandWait
     VMJump L_0127
 
@@ -91,18 +91,18 @@ L_00FE:
     VMStackPushConst 10
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0127
-    ActorCommandExec 1, Movement_034C
+    ActorCommandExec 1, BridgeGateGate_Movement_BridgeBlocked_Player_1
     VMSleep 8
-    ActorCommandExec 255, Movement_0354
+    ActorCommandExec 255, BridgeGateGate_Movement_BridgeBlocked_Worker44_2
     ActorCommandWait
 
 L_0127:
     // "Please wait to cross.[f000]븁\u0000\nWe're inspecting the Skyarrow Bridge\nto make sure it's strong enough.[f000]븁\u0000\nThis is the first inspection in a few\nyears, so it may take a while.[f000]븀\u0000\nThank you for your patience.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, BridgeGateGate_Text_PleaseWaitCrossWere, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_036C
+    ActorCommandExec 255, BridgeGateGate_Movement_BridgeBlocked_Player_2
     VMSleep 8
-    ActorCommandExec 1, Movement_035C
+    ActorCommandExec 1, BridgeGateGate_Movement_BridgeBlocked_Worker44_3
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -243,24 +243,24 @@ L_033A:
     ActorsUnpauseAll
     VMHalt
 
-Movement_034C:
+BridgeGateGate_Movement_BridgeBlocked_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0354:
+BridgeGateGate_Movement_BridgeBlocked_Worker44_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_035C:
+BridgeGateGate_Movement_BridgeBlocked_Worker44_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_036C:
+BridgeGateGate_Movement_BridgeBlocked_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0374:
+BridgeGateGate_Movement_BridgeBlocked_Worker44_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

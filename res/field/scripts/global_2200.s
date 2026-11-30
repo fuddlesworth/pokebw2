@@ -567,7 +567,7 @@ L_083B:
     SEPlay SEQ_SE_SYS_22
     SEWait
     ActorMessageClose
-    ActorCommandExec 0, Movement_08B8
+    ActorCommandExec 0, Daycare_Movement_DaycareLady_Npc0
     ActorCommandWait
     DayCareGetSpecies 0x8039, 0x8034
     DayCareGetForme 0x803a, 0x8034
@@ -591,7 +591,7 @@ L_083B:
     VMReturn
     .balign 4, 0
 
-Movement_08B8:
+Daycare_Movement_DaycareLady_Npc0:
     Move MOVEMENT_WALK_UP_16F, 3
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_RISE_INIT, 1

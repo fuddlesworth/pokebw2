@@ -108,10 +108,10 @@ L_01B9:
 
 AspertiaCity_Trigger_BiancaOutlook:
     ActorsPauseAll
-    ActorCommandExec 254, Movement_1F14
+    ActorCommandExec 254, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
-    ActorCommandExec 254, Movement_1EB4
-    ActorCommandExec 255, Movement_1EDC
+    ActorCommandExec 254, AspertiaCity_Movement_BiancaOutlook_Npc254_2
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Oh, I get it![f000]븁\u0000\nThe outlook is Aspertia's\nmost famous spot![f000]븁\u0000\nI'll bet Bianca is up there\nlooking at the scenery![f000]븁\u0000\nC'mon!\nGo get your Pokémon already![f000]븁\u0000"
@@ -135,7 +135,7 @@ AspertiaCity_Trigger_BiancaOutlook:
     VMJumpIf CMP_STACK, L_0255
     ActorWalkRoute 0, 36, 720, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 0, Movement_1ED4
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
 
 L_0255:
@@ -278,7 +278,7 @@ L_03EB:
     VMJump L_0426
 
 L_0418:
-    ActorCommandExec 2, Movement_1EDC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Player
     VMJump L_0468
 
 L_0426:
@@ -287,7 +287,7 @@ L_0426:
     VMJump L_0447
 
 L_0439:
-    ActorCommandExec 2, Movement_1EEC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMJump L_0468
 
 L_0447:
@@ -296,7 +296,7 @@ L_0447:
     VMJump L_0468
 
 L_045A:
-    ActorCommandExec 2, Movement_1EE4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMJump L_0468
 
 L_0468:
@@ -304,20 +304,20 @@ L_0468:
     // "Hey there!\nDon't you agree?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_HeyThereDontAgree, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1F14
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
     WordSetPlayerName 0
     // "Oh!\nMy name is Bianca![f000]븁\u0000\nI'm the assistant of the\nPokémon Professor--Professor Juniper.[f000]븁\u0000\nBy the way, I'm looking for someone.\nDo you know a person named [f000]Ā\u0001\u0000?"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OhNameBiancaIm, 2, 1, 0
     YesNoWindow 0x8010
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1F14
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
     // "Oh, wait!\nYou're [f000]Ā\u0001\u0000![f000]븁\u0000\nWooow! You're ex-act-ly like\nwhat I heard![f000]븁\u0000"
     // "Oh, wait!\nYou're [f000]Ā\u0001\u0000![f000]븁\u0000\nWooow! You're ex-act-ly like\nwhat I heard![f000]븁\u0000"
     ActorMessageGendered 1024, AspertiaCity_Text_OhWaitYoureWooow, AspertiaCity_Text_OhWaitYoureWooow_2, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0528
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_3
     ActorCommandWait
     // "Bianca: Nice to meet you![f000]븁\u0000\nI have a really important request\nto ask you![f000]븁\u0000\nWill you help us complete\nthe Pokédex?"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaNiceMeetHave, 2, 1, 0
@@ -348,7 +348,7 @@ L_050D:
     VMReturn
     .balign 4, 0
 
-Movement_0528:
+AspertiaCity_Movement_BiancaCGear_Npc2_3:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
     VMStackAdd
@@ -431,7 +431,7 @@ L_064C:
 
 L_0658:
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0528
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_3
     ActorCommandWait
     // "Bianca: Now you've got your Pokémon,\nso I'll give you this, too--a Pokédex![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaNowYouveGot, 2, 1, 0
@@ -582,19 +582,19 @@ AspertiaCity_Npc_TwinsSisterGetAlong:
 
 AspertiaCity_Trigger_BiancaStop1:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_1F14
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_1EEC
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMSleep 8
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Listen, there's no way\nI got this wrong![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_ListenTheresNoWay_2, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_1E9C
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaStop1_Player
     ActorCommandWait
-    ActorCommandExec 0, Movement_1ED4
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -602,19 +602,19 @@ AspertiaCity_Trigger_BiancaStop1:
 
 AspertiaCity_Trigger_BiancaStop2:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_1F14
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_1EEC
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMSleep 8
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: See!\nBianca was here, right?[f000]븁\u0000\nNow, c'mon!\nGo and get your Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_SeeBiancaHereRight_2, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_1E9C
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaStop1_Player
     ActorCommandWait
-    ActorCommandExec 0, Movement_1ED4
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -630,7 +630,7 @@ AspertiaCity_Trigger_BiancaPokedex:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0907
-    ActorCommandExec 255, Movement_1EDC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
 
 L_0907:
@@ -638,9 +638,9 @@ L_0907:
     // "[f000]Ā\u0001\u0001: Heeey! How long are you\nplanning on keeping me waiting, anyway?[f000]븁\u0000\nHey! What's that?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_HeeeyHowLongPlanning, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1F14
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_1E9C
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaStop1_Player
     ActorCommandWait
     // "So that's your partner, huh?[f000]븁\u0000\nThat's great![f000]븁\u0000\nMy sister already said so, but\ntake really, really good care[f000]븀\u0000\nof your Pokémon! Got it?[f000]븁\u0000\nWhat's that you're holding there?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_ThatsPartnerHuhThats, 0, 0, 0
@@ -677,14 +677,14 @@ L_0997:
     // "Bianca: It's a Pokédex![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaItsPokedex, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1EDC
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
-    ActorCommandExec 0, Movement_1F24
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaPokedex_Npc0
     ActorCommandWait
     VMSleep 30
     ActorWalkRoute 0, 0x8021, 715, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_1ED4
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     WorkCmpConst 0x8021, 36
@@ -692,7 +692,7 @@ L_0997:
     VMJump L_0A0E
 
 L_0A00:
-    ActorCommandExec 255, Movement_1EEC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMJump L_0A50
 
 L_0A0E:
@@ -701,7 +701,7 @@ L_0A0E:
     VMJump L_0A2F
 
 L_0A21:
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMJump L_0A50
 
 L_0A2F:
@@ -710,7 +710,7 @@ L_0A2F:
     VMJump L_0A50
 
 L_0A42:
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMJump L_0A50
 
 L_0A50:
@@ -719,7 +719,7 @@ L_0A50:
     // "[f000]Ā\u0001\u0001: Please give me\na Pokédex, too![f000]븁\u0000\nI want to get stronger![f000]븁\u0000\nIf I have a Pokédex,\nI can learn more about Pokémon...[f000]븀\u0000\nThat'll make me tougher, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_PleaseGivePokedexToo, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1F1C
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaPokedex_Npc2_1
     ActorCommandWait
     // "Bianca: Um...who are you again?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaUmWhoAgain, 2, 0, 0
@@ -728,17 +728,17 @@ L_0A50:
     // "I'm [f000]Ā\u0001\u0001![f000]븁\u0000\nI'm going to travel the Unova region\nwith my Pokémon partner in order[f000]븀\u0000\nto search for something very important![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_ImImGoingTravel, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1EE4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
-    ActorCommandExec 2, Movement_1F24
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaPokedex_Npc0
     ActorCommandWait
     VMSleep 20
-    ActorCommandExec 2, Movement_1EDC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
     // "Bianca: Well, OK![f000]븁\u0000\nI don't really get it, but going\non a journey is always good![f000]븁\u0000\nAnyway, I just happen to have\nanother Pokédex on me![f000]븁\u0000\nIt looks like Pokémon distribution has\nreally changed compared to two years[f000]븀\u0000\nago, so the more, the merrier![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaWellOkDont, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1E94
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaPokedex_Npc2_2
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40a1, 5
     FinishAllEvents
@@ -747,15 +747,15 @@ L_0A50:
 
 AspertiaCity_Trigger_BiancaBattle:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_1F14
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
     BGMPlay SEQ_BGM_E_HUE
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 0, 0x8021, 715, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_1EDC
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Player
     VMSleep 8
-    ActorCommandExec 255, Movement_1ED4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     VMCall L_0B1A
     FinishAllEvents
@@ -791,8 +791,8 @@ L_0B6C:
     VMJump L_0B77
 
 L_0B77:
-    ActorCommandExec 2, Movement_1EBC
-    ActorCommandExec 0, Movement_1F34
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaBattle_Npc2_1
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaBattle_Npc0
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Let's see how good\na Trainer you are![f000]븁\u0000\nI'll use my [f000]ā\u0001\u0003\nthat I raised from an Egg![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_LetsSeeHowGood, 0, 0, 0
@@ -852,7 +852,7 @@ L_0C5C:
 L_0C6A:
     FlagSet EVENT_FLAG_0x02e9
     VMSleep 20
-    ActorCommandExec 255, Movement_1EDC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
     BGMChangeMap
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
@@ -894,9 +894,9 @@ L_0CE1:
     VMJump L_0D32
 
 L_0D18:
-    ActorCommandExec 2, Movement_1EE4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMSleep 8
-    ActorCommandExec 255, Movement_1EEC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMJump L_0D8C
 
 L_0D32:
@@ -905,9 +905,9 @@ L_0D32:
     VMJump L_0D5F
 
 L_0D45:
-    ActorCommandExec 2, Movement_1EEC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMSleep 8
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMJump L_0D8C
 
 L_0D5F:
@@ -916,9 +916,9 @@ L_0D5F:
     VMJump L_0D8C
 
 L_0D72:
-    ActorCommandExec 2, Movement_1EEC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMSleep 8
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMJump L_0D8C
 
 L_0D8C:
@@ -926,9 +926,9 @@ L_0D8C:
     // "All righty, let's go make your Pokémon\nbetter at the Pokémon Center![f000]븁\u0000\nIt's like the best place ever for\nPokémon who battle and get hurt![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_AllRightyLetsGo, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0E90
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaBattle_Npc2_2
     VMSleep 6
-    ActorCommandExec 255, Movement_0E90
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaBattle_Npc2_2
     VMSleep 10
     FadeEx 3, 0, 16, 4
     FadeExWait
@@ -945,16 +945,16 @@ L_0D8C:
     // "Bianca: The Pokémon Center is the\nsame no matter where you are![f000]븁\u0000\nLet's go inside![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaPokemonCenterSame, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0E70
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaBattle_Npc2_3
     ActorCommandWait
     WorkSetConst 0x8028, 0
     BMCreateHandleByGPosition 0x8028, 1, 48, 739
     BMHndAudioVisualAnimPlay 0x8028, 0
     BMHndAnimWait 0x8028
-    ActorCommandExec 2, Movement_0E7C
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaBattle_Npc2_4
     ActorCommandWait
     ActorDelete 2
-    ActorCommandExec 255, Movement_0E84
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaBattle_Player
     ActorCommandWait
     RTReserveScript 3
     MapChangeWarp ZONE_ASPERTIA_CITY_POKEMON_CENTER, 7, 19, 0
@@ -964,21 +964,21 @@ L_0D8C:
     WorkSetConst 0x8028, 0
     VMReturn
 
-Movement_0E70:
+AspertiaCity_Movement_BiancaBattle_Npc2_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0E7C:
+AspertiaCity_Movement_BiancaBattle_Npc2_4:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0E84:
+AspertiaCity_Movement_BiancaBattle_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0E90:
+AspertiaCity_Movement_BiancaBattle_Npc2_2:
     Move MOVEMENT_WALK_RIGHT_12F, 6
     MoveEnd
 
@@ -1003,9 +1003,9 @@ L_0ED6:
     WordSetPokemonSpecies 2, 501
 
 L_0EDB:
-    ActorCommandExec 2, Movement_1F14
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
     ActorWalkRoute 1, 46, 740, 1, 8, 0
     VMSleep 4
@@ -1015,7 +1015,7 @@ L_0EDB:
     // "Mom: Oh! Nice to meet you!\nYou must be Bianca, right?[f000]븁\u0000\nAnd [f000]Ā\u0001\u0000 picked\n[f000]ā\u0001\u0002, then![f000]븁\u0000\nHee hee.\nLooking good![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_MomOhNiceMeet, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_1F14
+    ActorCommandExec 1, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
     // "Oh!\nI almost forgot![f000]븁\u0000\nHere! Take these!\nThey're Running Shoes![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OhAlmostForgotHere, 1, 0, 0
@@ -1035,9 +1035,9 @@ L_0EDB:
     MessageWindowCloseAll
     ActorWalkRoute 3, 48, 741, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 3, Movement_1ED4
+    ActorCommandExec 3, AspertiaCity_Movement_BiancaOutlook_Npc0
     VMSleep 8
-    ActorCommandExec 255, Movement_1EDC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001's Sister: Um...\nThis is from me![f000]븁\u0000"
@@ -1050,9 +1050,9 @@ L_0EDB:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 2, Movement_1EDC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
-    ActorCommandExec 2, Movement_1F1C
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaPokedex_Npc2_1
     ActorCommandWait
     // "Bianca: Why are there\ntwo Town Maps?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaWhyThereTwo, 2, 0, 0
@@ -1061,23 +1061,23 @@ L_0EDB:
     // "[f000]Ā\u0001\u0001's Sister: I want you to\ngive the other one to my big brother![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_SSisterWantGive, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1EE4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
     // "Mom: That's a good idea! Even if it is\na single road to the ocean, having a[f000]븀\u0000\nTown Map is always nice.[f000]븁\u0000\nI mean, if you use a Town Map,\nyou'll know all about what the[f000]븀\u0000\nUnova region is like![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_MomThatsGoodIdea, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_1EEC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_1
     ActorCommandWait
     // "Bianca: Aww, you guys!\nJust watching this makes me happy![f000]븁\u0000\nC'mon, we're headed for Route 19!\nI'll teach you how to catch a Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaAwwGuysJust, 2, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 2, 53, 725, 1, 8, 0
     VMSleep 20
-    ActorCommandExec 3, Movement_1EEC
+    ActorCommandExec 3, AspertiaCity_Movement_BiancaCGear_Npc2_1
     ActorCommandWait
     ActorDelete 2
-    ActorCommandExec 255, Movement_1EE4
-    ActorCommandExec 3, Movement_1ED4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
+    ActorCommandExec 3, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -1117,13 +1117,13 @@ AspertiaCity_Init_BiancaCherenReunion:
     // "Bianca: Yoo-hoo![f000]븁\u0000"
     ActorMessageGendered 1024, AspertiaCity_Text_BiancaHeeey, AspertiaCity_Text_BiancaYooHoo, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1EAC
-    ActorCommandExec 255, Movement_1524
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCherenReunion_Npc2_1
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCherenReunion_Player_1
     ActorCommandWait
     // "How was it?\nHow did your Pokémon battle with[f000]븀\u0000\nthe Gym Leader go?[f000]븁\u0000\nOh! If it isn't the Basic Badge![f000]븁\u0000\nWow! Amazing! And you just set off\non your journey with your Pokémon![f000]븁\u0000\nYou definitely have potential\nas a Trainer! I'm sure of it![f000]븁\u0000\nThis is from me!\nIt's the TM for the move Return.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_HowHowDidPokemon, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1EAC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCherenReunion_Npc2_1
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -1135,7 +1135,7 @@ AspertiaCity_Init_BiancaCherenReunion:
     // "When a Pokémon knows Return,\nthe more it gets along with the Trainer,[f000]븀\u0000\nthe more powerful the move is![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_WhenPokemonKnowsReturn, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1530
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCherenReunion_Npc2_2
     ActorCommandWait
     // "Still, that Cheren...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_StillCheren, 2, 0, 0
@@ -1151,13 +1151,13 @@ AspertiaCity_Init_BiancaCherenReunion:
     // "Cheren: Bianca![f000]븁\u0000\nIt's been two years, hasn't it?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_CherenBiancaItsBeen, 7, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1540
-    ActorCommandExec 255, Movement_1ED4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCherenReunion_Npc2_3
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     // "Bianca: Oh wow![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaOhWow, 2, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1ED4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     // "Wh-what's up?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_WhWhatsUp, 2, 5, 0
@@ -1171,9 +1171,9 @@ AspertiaCity_Init_BiancaCherenReunion:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 7, Movement_1EDC
+    ActorCommandExec 7, AspertiaCity_Movement_BiancaOutlook_Player
     VMSleep 8
-    ActorCommandExec 255, Movement_1ED4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     SEPlay SEQ_SE_SW_LC_NO
     SEWait
@@ -1183,9 +1183,9 @@ AspertiaCity_Init_BiancaCherenReunion:
     // "Bianca: M-me, too![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaMToo, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1EE4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMSleep 8
-    ActorCommandExec 255, Movement_1EEC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_1
     ActorCommandWait
     SEPlay SEQ_SE_SW_LC_NO
     SEWait
@@ -1208,16 +1208,16 @@ AspertiaCity_Init_BiancaCherenReunion:
     CallXTransceiver 6, 0
     FadeInBlackQ
     FadeWait
-    ActorCommandExec 2, Movement_1F2C
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCherenReunion_Npc2_4
     ActorCommandWait
     // "Bianca: Hey, [f000]Ā\u0001\u0000!\nIsn't Professor Juniper cool?[f000]븁\u0000\nIf you talk to her on the Xtransceiver,\nshe'll evaluate the completeness[f000]븀\u0000\nof your Pokédex or tell you a lot about[f000]븀\u0000\nhow Pokémon evolve![f000]븁\u0000\nAnd you can call us, too, of course![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaHeyIsntProfessor, 2, 0, 0
     // "I'll tell you how well\nyou and your Pokémon[f000]븀\u0000\nare getting along, OK?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_IllTellHowWell, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_1EDC
+    ActorCommandExec 7, AspertiaCity_Movement_BiancaOutlook_Player
     VMSleep 8
-    ActorCommandExec 255, Movement_1ED4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     // "Cheren: Bianca makes a good point.[f000]븁\u0000\nI'll tell you what I know about Pokémon\nAbilities and Pokémon type matchups.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_CherenBiancaMakesGood, 7, 0, 0
@@ -1225,12 +1225,12 @@ AspertiaCity_Init_BiancaCherenReunion:
     ActorNew 53, 740, 1, 251, 291, 0
     ActorWalkRoute 251, 41, 740, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 251, Movement_1F14
+    ActorCommandExec 251, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     VMSleep 8
-    ActorCommandExec 7, Movement_1EEC
+    ActorCommandExec 7, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMSleep 8
-    ActorCommandExec 2, Movement_1EB4
-    ActorCommandExec 255, Movement_1ECC
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Npc254_2
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCherenReunion_Player_2
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Are you the Gym Leader?\nOne, two, three--let's battle![f000]븁\u0000"
@@ -1239,14 +1239,14 @@ AspertiaCity_Init_BiancaCherenReunion:
     // "Cheren: You look like a tough Trainer.[f000]븁\u0000\nUnderstood.\nPlease come into my Pokémon Gym![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_CherenLookLikeTough, 7, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_1548
+    ActorCommandExec 7, AspertiaCity_Movement_BiancaCherenReunion_Npc7
     VMSleep 8
-    ActorCommandExec 255, Movement_1EB4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Npc254_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 7
     SEWait
-    ActorCommandExec 251, Movement_1550
+    ActorCommandExec 251, AspertiaCity_Movement_BiancaCherenReunion_Npc251
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: What was that weak answer?!\nI'm definitely going to take you down![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_WhatWeakAnswerIm, 251, 0, 1
@@ -1259,9 +1259,9 @@ AspertiaCity_Init_BiancaCherenReunion:
     // "Bianca: Being a Gym Leader\nis even harder than I imagined.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaBeingGymLeader, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1EE4
+    ActorCommandExec 2, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMSleep 8
-    ActorCommandExec 255, Movement_1EEC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_1
     ActorCommandWait
     // "The next thing is to make it so you\ncan use the C-Gear.[f000]븁\u0000\nThe C-Gear is a cool device for\ncommunications, such as Infrared[f000]븀\u0000\nConnection or Nintendo Wi-Fi Connection.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_NextThingMakeCan, 2, 0, 0
@@ -1367,26 +1367,26 @@ L_151B:
     VMReturn
     .balign 4, 0
 
-Movement_1524:
+AspertiaCity_Movement_BiancaCherenReunion_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1530:
+AspertiaCity_Movement_BiancaCherenReunion_Npc2_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_WAIT_16F, 3
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_1540:
+AspertiaCity_Movement_BiancaCherenReunion_Npc2_3:
     Move MOVEMENT_JUMP_UP_1_G8F, 1
     MoveEnd
 
-Movement_1548:
+AspertiaCity_Movement_BiancaCherenReunion_Npc7:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_1550:
+AspertiaCity_Movement_BiancaCherenReunion_Npc251:
     Move MOVEMENT_STAY_WALK_LEFT_2F, 4
     MoveEnd
 
@@ -1402,12 +1402,12 @@ AspertiaCity_Trigger_BiancaIntro:
     VMSleep 30
     ActorWalkRoute 255, 43, 760, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_1F34
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaBattle_Npc0
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Hey!\nYou get a Pokémon yet?[f000]븁\u0000\nThere aren't any Pokémon Trainers\naround here, and I'm getting bored![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_HeyGetPokemonYet, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1F14
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
     // "What's that?[f000]븁\u0000\n...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_Whats, 0, 0, 0
@@ -1417,33 +1417,33 @@ AspertiaCity_Trigger_BiancaIntro:
     // "[f000]Ā\u0001\u0001's Sister: [f000]Ā\u0001\u0000...[f000]븁\u0000\nIf you get a Pokémon,\ntake really, really good care of it, OK?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_SSisterIfGet, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1EE4
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
-    ActorCommandExec 0, Movement_1F24
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaPokedex_Npc0
     ActorCommandWait
     VMSleep 20
     // "[f000]Ā\u0001\u0001: Yeah...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_Yeah, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1EDC
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
     // "OK! Let's go get your Pokémon![f000]븁\u0000\nThere's something I have to do![f000]븁\u0000\nAnd to do that, I need someone\nI can trust besides my partner Pokémon.[f000]븀\u0000\nA person I can trust![f000]븁\u0000\nThat's right! I'm talking about you!\nYou seem like you've got good instincts![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OkLetsGoGet, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1EE4
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaCGear_Npc2_2
     VMSleep 8
-    ActorCommandExec 3, Movement_1EEC
+    ActorCommandExec 3, AspertiaCity_Movement_BiancaCGear_Npc2_1
     ActorCommandWait
     // "You head on home.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_HeadHome, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_1EDC
+    ActorCommandExec 3, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
     // "OK, big brother![f000]븁\u0000\nBye-bye, [f000]Ā\u0001\u0000![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OkBigBrotherBye, 3, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 3, 43, 751, 0, 8, 0
-    ActorCommandExec 0, Movement_1EDC
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaOutlook_Player
     VMSleep 16
     // "[f000]Ā\u0001\u0001: All riiight!\nLet's go find that person named Bianca!"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_AllRiiightLetsGo, 0, 0, 0
@@ -1465,9 +1465,9 @@ L_16B0:
 L_16B6:
     ActorWalkRoute 0, 0x8021, 0x8022, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_1EEC
+    ActorCommandExec 0, AspertiaCity_Movement_BiancaCGear_Npc2_1
     VMSleep 8
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
     // "Let's go!"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_LetsGo, 0, 0, 0
@@ -1534,15 +1534,15 @@ AspertiaCity_Trigger_BiancaRoute19:
 
 L_17B9:
     PlayerGetDirection 0x8020
-    ActorCommandExec 254, Movement_1F14
+    ActorCommandExec 254, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
     WorkCmpConst 0x8020, 2
     VMJumpIf CMP_EQ, L_17DA
     VMJump L_17F0
 
 L_17DA:
-    ActorCommandExec 255, Movement_1EEC
-    ActorCommandExec 254, Movement_1EC4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_1
+    ActorCommandExec 254, AspertiaCity_Movement_BiancaRoute19_Npc254
     VMJump L_186B
 
 L_17F0:
@@ -1551,8 +1551,8 @@ L_17F0:
     VMJump L_1819
 
 L_1803:
-    ActorCommandExec 255, Movement_1EE4
-    ActorCommandExec 254, Movement_1ECC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
+    ActorCommandExec 254, AspertiaCity_Movement_BiancaCherenReunion_Player_2
     VMJump L_186B
 
 L_1819:
@@ -1561,8 +1561,8 @@ L_1819:
     VMJump L_1842
 
 L_182C:
-    ActorCommandExec 255, Movement_1EDC
-    ActorCommandExec 254, Movement_1EB4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
+    ActorCommandExec 254, AspertiaCity_Movement_BiancaOutlook_Npc254_2
     VMJump L_186B
 
 L_1842:
@@ -1571,8 +1571,8 @@ L_1842:
     VMJump L_186B
 
 L_1855:
-    ActorCommandExec 255, Movement_1ED4
-    ActorCommandExec 254, Movement_1EBC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Npc0
+    ActorCommandExec 254, AspertiaCity_Movement_BiancaBattle_Npc2_1
     VMJump L_186B
 
 L_186B:
@@ -1581,7 +1581,7 @@ L_186B:
 
 L_186F:
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_1E94
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaPokedex_Npc2_2
     ActorCommandWait
     ActorPairSetMoveEnable 0
     VMReturn
@@ -1761,7 +1761,7 @@ L_1A2F:
 
 AspertiaCity_Init_SisterPurrloin:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_1EE4
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
     ActorCommandWait
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -1770,9 +1770,9 @@ AspertiaCity_Init_SisterPurrloin:
     MessageWindowCloseAll
     ActorWalkRoute 3, 47, 763, 1, 8, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_1EDC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
-    ActorCommandExec 3, Movement_1ED4
+    ActorCommandExec 3, AspertiaCity_Movement_BiancaOutlook_Npc0
     ActorCommandWait
     // "[f000]Ā\u0001\u0001's Sister: Um...\n[f000]Ā\u0001\u0000...[f000]븁\u0000\nMy Purrloin...[f000]븁\u0000\nIt evolved, but thank you\nvery much for finding it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_SSisterUmPurrloin, 3, 0, 0
@@ -1783,22 +1783,22 @@ AspertiaCity_Init_SisterPurrloin:
     // "[f000]Ā\u0001\u0001's Sister: Um...\n[f000]Ā\u0001\u0000...[f000]븁\u0000\nThese days, I've been having\ndreams about a Pokémon.[f000]븀\u0000\nA Pokémon called Zoroark.[f000]븁\u0000\nIt was calling your name, [f000]Ā\u0001\u0000![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_SSisterUmThese, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_1EE4
-    ActorCommandExec 3, Movement_1DB0
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_2
+    ActorCommandExec 3, AspertiaCity_Movement_SisterPurrloin_Twins_1
     // "[f000]Ā\u0001\u0001: I don't really get it,\nbut I hear that the Zoroark from her[f000]븀\u0000\ndreams is on Victory Road![f000]븁\u0000\nThat's what she wanted to say.\nBe seeing you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_DontReallyGetBut, 0, 1, 0
     ActorCommandWait
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1DC0
-    ActorCommandExec 3, Movement_1DD0
+    ActorCommandExec 0, AspertiaCity_Movement_SisterPurrloin_Npc0_1
+    ActorCommandExec 3, AspertiaCity_Movement_SisterPurrloin_Twins_2
     ActorCommandWait
-    ActorCommandExec 0, Movement_1DE0
+    ActorCommandExec 0, AspertiaCity_Movement_SisterPurrloin_Npc0_2
     ActorCommandWait
     // "Oh! Almost forgot.[f000]븁\u0000\nCongrats on becoming the Champion![f000]븁\u0000\nI called it!\nYou've got good instincts![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OhAlmostForgotCongrats, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1DF8
-    ActorCommandExec 3, Movement_1DEC
+    ActorCommandExec 0, AspertiaCity_Movement_SisterPurrloin_Npc0_3
+    ActorCommandExec 3, AspertiaCity_Movement_SisterPurrloin_Twins_3
     ActorCommandWait
     ActorDelete 0
     ActorDelete 3
@@ -1821,14 +1821,14 @@ AspertiaCity_Event_NewActor:
 AspertiaCity_Event_AureaSeasons:
     ActorsPauseAll
     StartAspertiaSeasonAnimations
-    ActorCommandExec 251, Movement_1E38
+    ActorCommandExec 251, AspertiaCity_Movement_AureaSeasons_Npc251_1
     ActorCommandWait
     VMSleep 45
     MEPlay SEQ_ME_CALL
     MEWait
-    ActorCommandExec 251, Movement_1F14
+    ActorCommandExec 251, AspertiaCity_Movement_BiancaOutlook_Npc254_1
     ActorCommandWait
-    ActorCommandExec 251, Movement_1E44
+    ActorCommandExec 251, AspertiaCity_Movement_AureaSeasons_Npc251_2
     ActorCommandWait
     // "Oh, hi![f000]븁\u0000\nWhy, Aurea Juniper![f000]븁\u0000\nIt's been far too long!\nWhat can I do for you?[f000]븁\u0000\n...[f000]븁\u0000\nWow! A Pokédex...\nFor my child?[f000]븁\u0000\nWhy, that's great! I think a journey\nwould be a wonderful experience![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OhHiWhyAurea, 251, 0, 0
@@ -1839,7 +1839,7 @@ AspertiaCity_Event_AureaSeasons:
     MessageWindowCloseAll
     VMSleep 15
     SEPlay SEQ_SE_SYS_72
-    ActorCommandExec 251, Movement_1E4C
+    ActorCommandExec 251, AspertiaCity_Movement_AureaSeasons_Npc251_3
     ActorCommandWait
     SEWait
     ActorWalkRoute 251, 47, 762, 1, 8, 0
@@ -1847,7 +1847,7 @@ AspertiaCity_Event_AureaSeasons:
     BMCreateHandleByGPosition 0x8010, 1, 47, 761
     BMHndAudioVisualAnimPlay 0x8010, 0
     BMHndAnimWait 0x8010
-    ActorCommandExec 251, Movement_1E9C
+    ActorCommandExec 251, AspertiaCity_Movement_BiancaStop1_Player
     ActorCommandWait
     ActorDelete 251
     FadeOutBlack
@@ -1875,7 +1875,7 @@ L_1C26:
     FadeEx 4, 16, 0, 2
 
 L_1C30:
-    ActorCommandExec 255, Movement_1E54
+    ActorCommandExec 255, AspertiaCity_Movement_AspertiaCutscene_Player_1
     FadeExWait
     ActorCommandWait
     VMSleep 30
@@ -1884,10 +1884,10 @@ L_1C30:
     EvCameraMoveTo 9688, 0, 0xed000, 0x2b9000, 0x1000f, 0x2fb8000, 60
     EvCameraWait
     VMSleep 20
-    ActorCommandExec 13, Movement_1EF4
+    ActorCommandExec 13, AspertiaCity_Movement_AspertiaCutscene_Npc13_1
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 255, Movement_1E68
+    ActorCommandExec 255, AspertiaCity_Movement_AspertiaCutscene_Player_2
     ActorCommandWait
     VMSleep 30
     EvCameraMoveTo 9688, 0, 0xed000, 0x2f8000, 0x1000f, 0x2fa8000, 60
@@ -1896,31 +1896,31 @@ L_1C30:
     ActorWalkRoute 255, 46, 762, 0, 16, 0
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 13, Movement_1EF4
+    ActorCommandExec 13, AspertiaCity_Movement_AspertiaCutscene_Npc13_1
     VMSleep 8
-    ActorCommandExec 255, Movement_1EDC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
     ActorCommandWait
     VMSleep 60
     ActorWalkRoute 13, 47, 762, 0, 16, 0
     VMSleep 24
-    ActorCommandExec 255, Movement_1EEC
+    ActorCommandExec 255, AspertiaCity_Movement_BiancaCGear_Npc2_1
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 13, Movement_1EF4
+    ActorCommandExec 13, AspertiaCity_Movement_AspertiaCutscene_Npc13_1
     ActorCommandWait
     BMCreateHandleByGPosition 0x8010, 1, 47, 761
     BMHndAudioVisualAnimPlay 0x8010, 0
     BMHndAnimWait 0x8010
-    ActorCommandExec 13, Movement_1E70
+    ActorCommandExec 13, AspertiaCity_Movement_AspertiaCutscene_Npc13_2
     VMSleep 8
-    ActorCommandExec 255, Movement_1EA4
+    ActorCommandExec 255, AspertiaCity_Movement_AspertiaCutscene_Player_3
     ActorCommandWait
-    ActorCommandExec 255, Movement_1EFC
+    ActorCommandExec 255, AspertiaCity_Movement_AspertiaCutscene_Player_4
     ActorCommandWait
     VMSleep 45
     EvCameraMoveTo 9688, 0, 0xed000, 0x2f8000, 0xb500f, 0x2fa8000, 100
     VMSleep 20
-    ActorCommandExec 255, Movement_1E7C
+    ActorCommandExec 255, AspertiaCity_Movement_AspertiaCutscene_Player_5
     GameGetVersion 0x8010
     VMStackPush 0x8010
     VMStackPushConst 23
@@ -1947,35 +1947,35 @@ L_1D8B:
     VMHalt
     .balign 4, 0
 
-Movement_1DB0:
+AspertiaCity_Movement_SisterPurrloin_Twins_1:
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1DC0:
+AspertiaCity_Movement_SisterPurrloin_Npc0_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_1DD0:
+AspertiaCity_Movement_SisterPurrloin_Twins_2:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1DE0:
+AspertiaCity_Movement_SisterPurrloin_Npc0_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1DEC:
+AspertiaCity_Movement_SisterPurrloin_Twins_3:
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_WALK_UP_8F, 9
     MoveEnd
 
-Movement_1DF8:
+AspertiaCity_Movement_SisterPurrloin_Npc0_3:
     Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -1998,36 +1998,36 @@ Movement_1DF8:
     .byte 0xfe
     .balign 4, 0
 
-Movement_1E38:
+AspertiaCity_Movement_AureaSeasons_Npc251_1:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_1E44:
+AspertiaCity_Movement_AureaSeasons_Npc251_2:
     Move MOVEMENT_ANIM_WAIT_END_INIT11_SE, 1
     MoveEnd
 
-Movement_1E4C:
+AspertiaCity_Movement_AureaSeasons_Npc251_3:
     Move MOVEMENT_FLY_READY_INIT, 1
     MoveEnd
 
-Movement_1E54:
+AspertiaCity_Movement_AspertiaCutscene_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 10
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_DOWN_16F, 2
     MoveEnd
 
-Movement_1E68:
+AspertiaCity_Movement_AspertiaCutscene_Player_2:
     Move MOVEMENT_DASH_RIGHT_6F, 6
     MoveEnd
 
-Movement_1E70:
+AspertiaCity_Movement_AspertiaCutscene_Npc13_2:
     Move MOVEMENT_WALK_LEFT_12F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_1E7C:
+AspertiaCity_Movement_AspertiaCutscene_Player_5:
     Move MOVEMENT_WALK_LEFT_12F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
@@ -2035,59 +2035,59 @@ Movement_1E7C:
     Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 
-Movement_1E94:
+AspertiaCity_Movement_BiancaPokedex_Npc2_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1E9C:
+AspertiaCity_Movement_BiancaStop1_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1EA4:
+AspertiaCity_Movement_AspertiaCutscene_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1EAC:
+AspertiaCity_Movement_BiancaCherenReunion_Npc2_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_1EB4:
+AspertiaCity_Movement_BiancaOutlook_Npc254_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_1EBC:
+AspertiaCity_Movement_BiancaBattle_Npc2_1:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_1EC4:
+AspertiaCity_Movement_BiancaRoute19_Npc254:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_1ECC:
+AspertiaCity_Movement_BiancaCherenReunion_Player_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_1ED4:
+AspertiaCity_Movement_BiancaOutlook_Npc0:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1EDC:
+AspertiaCity_Movement_BiancaOutlook_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1EE4:
+AspertiaCity_Movement_BiancaCGear_Npc2_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_1EEC:
+AspertiaCity_Movement_BiancaCGear_Npc2_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1EF4:
+AspertiaCity_Movement_AspertiaCutscene_Npc13_1:
     Move MOVEMENT_STAY_WALK_UP_16F, 1
     MoveEnd
 
-Movement_1EFC:
+AspertiaCity_Movement_AspertiaCutscene_Player_4:
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
@@ -2095,22 +2095,22 @@ Movement_1EFC:
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
     MoveEnd
 
-Movement_1F14:
+AspertiaCity_Movement_BiancaOutlook_Npc254_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_1F1C:
+AspertiaCity_Movement_BiancaPokedex_Npc2_1:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_1F24:
+AspertiaCity_Movement_BiancaPokedex_Npc0:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
 
-Movement_1F2C:
+AspertiaCity_Movement_BiancaCherenReunion_Npc2_4:
     Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
-Movement_1F34:
+AspertiaCity_Movement_BiancaBattle_Npc0:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd

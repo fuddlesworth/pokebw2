@@ -584,7 +584,7 @@ RoyalUnova_Trigger_CruiseEnd:
     CallRoyalUnovaView 0x8010
     FieldOpen
     FadeInBlackQ
-    ActorCommandExec 255, Movement_07D4
+    ActorCommandExec 255, RoyalUnova_Movement_CruiseEnd_Player
     ActorCommandWait
     FadeWait
     VMStackPush 0x8010
@@ -607,7 +607,7 @@ L_07CB:
     VMHalt
     .balign 4, 0
 
-Movement_07D4:
+RoyalUnova_Movement_CruiseEnd_Player:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
@@ -616,8 +616,8 @@ RoyalUnova_Event_DepartToCastelia:
     WorkSetConst 0x802d, 0
     PleasureBoat_Create EVENT_FLAG_0x0960
     PleasureBoat_GetInfo 4, 0x802d
-    ActorCommandExec 0, Movement_0884
-    ActorCommandExec 255, Movement_08AC
+    ActorCommandExec 0, RoyalUnova_Movement_DepartToCastelia_Npc0
+    ActorCommandExec 255, RoyalUnova_Movement_DepartToCastelia_Player
     ActorCommandWait
     WordSetNumber 3, 0x802d, 1
     // "Thank you very much for sailing with us\non the Royal Unova.[f000]븁\u0000\nThe number of Trainers aboard the\nRoyal Unova today is [f000]Ȁ\u0001\u0003.[f000]븀\u0000\nPlease enjoy the trip.[f000]븁\u0000"
@@ -656,7 +656,7 @@ L_086E:
     VMReturn
     .balign 4, 0
 
-Movement_0884:
+RoyalUnova_Movement_DepartToCastelia_Npc0:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_UP_8F, 8
     Move MOVEMENT_FACE_LEFT, 1
@@ -668,7 +668,7 @@ Movement_0884:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_08AC:
+RoyalUnova_Movement_DepartToCastelia_Player:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_UP_8F, 12
     Move MOVEMENT_FACE_DOWN, 1

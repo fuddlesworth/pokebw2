@@ -99,19 +99,19 @@ L_012A:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x68000, 0, 0x38000, 16
     EvCameraWait
-    ActorCommandExec 0, Movement_03A8
+    ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_1
     ActorCommandWait
     // "Oh, it's just a kid...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, P2Laboratory2_Text_OhItsJustKid, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_03BC
-    ActorCommandExec 255, Movement_03A0
+    ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_2
+    ActorCommandExec 255, P2Laboratory2_Movement_ScientistDudley_Player
     ActorCommandWait
     // "You... It couldn't be...[f000]븁\u0000\nThe fact that you are here means you\ncame to learn about the secret[f000]븀\u0000\nof Genesect![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, P2Laboratory2_Text_CouldntFactHereMeans, 0, 0, 0
     ActorMessageClose
     EvCameraMoveTo 9688, 0, 0xed000, 0x68000, 0, 0x48000, 8
-    ActorCommandExec 0, Movement_03CC
+    ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_3
     ActorCommandWait
     EvCameraWait
     // "We, Team Plasma, revived Genesect from\na Fossil.[f000]븁\u0000\nThen we enhanced the Pokémon with the\npower of science![f000]븁\u0000"
@@ -121,7 +121,7 @@ L_012A:
     ActorMessage MSGFILE_SCRIPT, P2Laboratory2_Text_StrongestPokemonHistory, 0, 0, 1
     ActorMessageClose
     EvCameraMoveToDefault 12
-    ActorCommandExec 0, Movement_03CC
+    ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_3
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -192,7 +192,7 @@ L_0297:
     // "The item I just gave you was made\nfor Genesect.[f000]븁\u0000\nWhen it holds an item like this, it\nchanges the type of the move called[f000]븀\u0000\nTechno Blast, so it can always have[f000]븀\u0000\nan advantage.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, P2Laboratory2_Text_ItemJustGaveMade, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_03D4
+    ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_4
     ActorCommandWait
     // "There was another one in my\nother pocket...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, P2Laboratory2_Text_ThereAnotherOneOther, 0, 0, 0
@@ -204,7 +204,7 @@ L_0297:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 0, Movement_03E8
+    ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_5
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x408f, 3
     WorkSetConst 0x8023, 0
@@ -246,35 +246,35 @@ L_0398:
     ActorsUnpauseAll
     VMHalt
 
-Movement_03A0:
+P2Laboratory2_Movement_ScientistDudley_Player:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_03A8:
+P2Laboratory2_Movement_ScientistDudley_ScientistM52_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
-Movement_03BC:
+P2Laboratory2_Movement_ScientistDudley_ScientistM52_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03CC:
+P2Laboratory2_Movement_ScientistDudley_ScientistM52_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03D4:
+P2Laboratory2_Movement_ScientistDudley_ScientistM52_4:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03E8:
+P2Laboratory2_Movement_ScientistDudley_ScientistM52_5:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1

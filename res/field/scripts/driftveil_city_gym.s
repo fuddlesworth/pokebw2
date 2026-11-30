@@ -138,7 +138,7 @@ L_0190:
     TrainerFlagSet TRAINER_WORKER_NOEL
     TrainerFlagSet TRAINER_WORKER_FRIEDRICH
     FlagSet EVENT_FLAG_0x0972
-    ActorCommandExec 7, Movement_073C
+    ActorCommandExec 7, DriftveilCityGym_Movement_LeaderClay_Npc7_1
     ActorCommandWait
     VMSleep 30
     PlayerGetDirection 0x8010
@@ -147,7 +147,7 @@ L_0190:
     VMJump L_0224
 
 L_0216:
-    ActorCommandExec 7, Movement_072C
+    ActorCommandExec 7, DriftveilCityGym_Movement_LeaderClay_Npc7_2
     VMJump L_0245
 
 L_0224:
@@ -156,7 +156,7 @@ L_0224:
     VMJump L_0245
 
 L_0237:
-    ActorCommandExec 7, Movement_0734
+    ActorCommandExec 7, DriftveilCityGym_Movement_LeaderClay_Npc7_3
     VMJump L_0245
 
 L_0245:
@@ -164,16 +164,16 @@ L_0245:
     // "Well, I suppose...\nCome thisaway![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_WellSupposeComeThisaway, 7, 0, 0
     ActorMessageClose
-    ActorCommandExec 7, Movement_06A4
+    ActorCommandExec 7, DriftveilCityGym_Movement_LeaderClay_Npc7_4
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_0270
     VMJump L_028C
 
 L_0270:
-    ActorCommandExec 255, Movement_0690
+    ActorCommandExec 255, DriftveilCityGym_Movement_LeaderClay_Player
     ActorCommandWait
     VMSleep 10
-    ActorCommandExec 255, Movement_072C
+    ActorCommandExec 255, DriftveilCityGym_Movement_LeaderClay_Npc7_2
     VMJump L_02B1
 
 L_028C:
@@ -183,7 +183,7 @@ L_028C:
 
 L_029F:
     VMSleep 10
-    ActorCommandExec 255, Movement_06A4
+    ActorCommandExec 255, DriftveilCityGym_Movement_LeaderClay_Npc7_4
     VMJump L_02B1
 
 L_02B1:
@@ -453,22 +453,22 @@ DriftveilCityGym_Bg_ElevatorSwitchToLift:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0690:
+DriftveilCityGym_Movement_LeaderClay_Player:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
-Movement_06A4:
+DriftveilCityGym_Movement_LeaderClay_Npc7_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_06AC:
+DriftveilCityGym_Movement_WorkerTavarius_Worker26:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06B4:
+DriftveilCityGym_Movement_WorkerNoel_Worker26_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     VMStackMul
@@ -480,7 +480,7 @@ Movement_06B4:
     .byte 0xfe
     .balign 4, 0
 
-Movement_06D4:
+DriftveilCityGym_Movement_WorkerNoel_Worker26_4:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
     VMStackMul
@@ -492,47 +492,47 @@ Movement_06D4:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_06F4:
+DriftveilCityGym_Movement_WorkerNoel_Worker26_5:
     Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
-Movement_06FC:
+DriftveilCityGym_Movement_WorkerFriedrich_Worker26:
     Move MOVEMENT_WALK_LEFT_8F, 3
     MoveEnd
 
-Movement_0704:
+DriftveilCityGym_Movement_WorkerTibor_Player:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_070C:
+DriftveilCityGym_Movement_WorkerTavarius_Player:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0714:
+DriftveilCityGym_Movement_WorkerNoel_Player:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_071C:
+DriftveilCityGym_Movement_WorkerNoel_Worker26_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0724:
+DriftveilCityGym_Movement_WorkerNoel_Worker26_6:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_072C:
+DriftveilCityGym_Movement_LeaderClay_Npc7_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0734:
+DriftveilCityGym_Movement_LeaderClay_Npc7_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_073C:
+DriftveilCityGym_Movement_LeaderClay_Npc7_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0744:
+DriftveilCityGym_Movement_WorkerNoel_Worker26_1:
     Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd
 
@@ -544,7 +544,7 @@ DriftveilCityGym_Npc_WorkerNoel:
     VMJumpIf CMP_STACK, L_07C4
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 6, Movement_0744
+    ActorCommandExec 6, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_NOEL
     ActorCommandWait
     // "My Pokémon dig because they\nbelieve they're gonna find something,[f000]븀\u0000\nand they battle because they believe[f000]븀\u0000\nthey're gonna win![f000]븁\u0000"
@@ -585,7 +585,7 @@ L_07D8:
 
 DriftveilCityGym_Trigger_WorkerNoel:
     ActorsPauseAll
-    ActorCommandExec 6, Movement_0744
+    ActorCommandExec 6, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_NOEL
     ActorCommandWait
     WorkSetConst 0x8023, 0
@@ -596,7 +596,7 @@ DriftveilCityGym_Trigger_WorkerNoel:
     VMJump L_0821
 
 L_0813:
-    ActorCommandExec 6, Movement_071C
+    ActorCommandExec 6, DriftveilCityGym_Movement_WorkerNoel_Worker26_2
     VMJump L_088C
 
 L_0821:
@@ -605,7 +605,7 @@ L_0821:
     VMJump L_0842
 
 L_0834:
-    ActorCommandExec 6, Movement_06B4
+    ActorCommandExec 6, DriftveilCityGym_Movement_WorkerNoel_Worker26_3
     VMJump L_088C
 
 L_0842:
@@ -614,7 +614,7 @@ L_0842:
     VMJump L_0863
 
 L_0855:
-    ActorCommandExec 6, Movement_06D4
+    ActorCommandExec 6, DriftveilCityGym_Movement_WorkerNoel_Worker26_4
     VMJump L_088C
 
 L_0863:
@@ -623,15 +623,15 @@ L_0863:
     VMJump L_0884
 
 L_0876:
-    ActorCommandExec 6, Movement_06F4
+    ActorCommandExec 6, DriftveilCityGym_Movement_WorkerNoel_Worker26_5
     VMJump L_088C
 
 L_0884:
-    ActorCommandExec 6, Movement_0724
+    ActorCommandExec 6, DriftveilCityGym_Movement_WorkerNoel_Worker26_6
 
 L_088C:
     ActorCommandWait
-    ActorCommandExec 255, Movement_0714
+    ActorCommandExec 255, DriftveilCityGym_Movement_WorkerNoel_Player
     ActorCommandWait
     // "My Pokémon dig because they\nbelieve they're gonna find something,[f000]븀\u0000\nand they battle because they believe[f000]븀\u0000\nthey're gonna win![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonDigBecauseThey, 6, 0, 0
@@ -668,7 +668,7 @@ DriftveilCityGym_Npc_WorkerTavarius:
     VMJumpIf CMP_STACK, L_096F
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 1, Movement_0744
+    ActorCommandExec 1, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_TAVARIUS
     ActorCommandWait
     // "The one you meet when you get on this\nconveyor is none other than me![f000]븁\u0000"
@@ -709,7 +709,7 @@ L_0983:
 
 DriftveilCityGym_Trigger_WorkerTavarius:
     ActorsPauseAll
-    ActorCommandExec 1, Movement_0744
+    ActorCommandExec 1, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_TAVARIUS
     ActorCommandWait
     WorkSetConst 0x8025, 0
@@ -720,15 +720,15 @@ DriftveilCityGym_Trigger_WorkerTavarius:
     VMJump L_09CC
 
 L_09BE:
-    ActorCommandExec 1, Movement_06AC
+    ActorCommandExec 1, DriftveilCityGym_Movement_WorkerTavarius_Worker26
     VMJump L_09D4
 
 L_09CC:
-    ActorCommandExec 1, Movement_0724
+    ActorCommandExec 1, DriftveilCityGym_Movement_WorkerNoel_Worker26_6
 
 L_09D4:
     ActorCommandWait
-    ActorCommandExec 255, Movement_070C
+    ActorCommandExec 255, DriftveilCityGym_Movement_WorkerTavarius_Player
     ActorCommandWait
     // "The one you meet when you get on this\nconveyor is none other than me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_OneMeetWhenGet, 1, 0, 0
@@ -765,7 +765,7 @@ DriftveilCityGym_Npc_WorkerTibor:
     VMJumpIf CMP_STACK, L_0AB7
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 2, Movement_0744
+    ActorCommandExec 2, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_TIBOR
     ActorCommandWait
     // "I have a riddle for you!\nDo you know what is distant but close?[f000]븁\u0000"
@@ -806,10 +806,10 @@ L_0ACB:
 
 DriftveilCityGym_Trigger_WorkerTibor:
     ActorsPauseAll
-    ActorCommandExec 2, Movement_0744
+    ActorCommandExec 2, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_TIBOR
     ActorCommandWait
-    ActorCommandExec 255, Movement_0704
+    ActorCommandExec 255, DriftveilCityGym_Movement_WorkerTibor_Player
     ActorCommandWait
     // "I have a riddle for you!\nDo you know what is distant but close?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveRiddleKnowWhat, 2, 0, 0
@@ -844,7 +844,7 @@ DriftveilCityGym_Npc_WorkerNiel:
     VMJumpIf CMP_STACK, L_0BB6
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 3, Movement_0744
+    ActorCommandExec 3, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_NIEL
     ActorCommandWait
     // "Just because you work hard doesn't\nmean you're gonna get what you want![f000]븁\u0000\nBut if you don't work hard,\nthere are many things you can't do.[f000]븁\u0000\nLet me show you how tough\nmy hard work has made me![f000]븁\u0000"
@@ -885,10 +885,10 @@ L_0BCA:
 
 DriftveilCityGym_Trigger_WorkerNiel:
     ActorsPauseAll
-    ActorCommandExec 3, Movement_0744
+    ActorCommandExec 3, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_NIEL
     ActorCommandWait
-    ActorCommandExec 3, Movement_06F4
+    ActorCommandExec 3, DriftveilCityGym_Movement_WorkerNoel_Worker26_5
     ActorCommandWait
     // "Just because you work hard doesn't\nmean you're gonna get what you want![f000]븁\u0000\nBut if you don't work hard,\nthere are many things you can't do.[f000]븁\u0000\nLet me show you how tough\nmy hard work has made me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_JustBecauseWorkHard, 3, 0, 0
@@ -923,7 +923,7 @@ DriftveilCityGym_Npc_WorkerPasqual:
     VMJumpIf CMP_STACK, L_0CB5
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 4, Movement_0744
+    ActorCommandExec 4, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_PASQUAL
     ActorCommandWait
     // "Me and my Pokémon are\nprofessional tunnelers![f000]븁\u0000\nMy Pokémon can't be outdug\nor outburrowed! We have no rival![f000]븁\u0000"
@@ -964,10 +964,10 @@ L_0CC9:
 
 DriftveilCityGym_Trigger_WorkerPasqual:
     ActorsPauseAll
-    ActorCommandExec 4, Movement_0744
+    ActorCommandExec 4, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_PASQUAL
     ActorCommandWait
-    ActorCommandExec 255, Movement_070C
+    ActorCommandExec 255, DriftveilCityGym_Movement_WorkerTavarius_Player
     ActorCommandWait
     // "Me and my Pokémon are\nprofessional tunnelers![f000]븁\u0000\nMy Pokémon can't be outdug\nor outburrowed! We have no rival![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_PokemonProfessionalTunnelersPokemon, 4, 0, 0
@@ -1002,7 +1002,7 @@ DriftveilCityGym_Npc_WorkerMaynard:
     VMJumpIf CMP_STACK, L_0DB4
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 5, Movement_0744
+    ActorCommandExec 5, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_MAYNARD
     ActorCommandWait
     // "Here in the darkness...[f000]븁\u0000\nI proceeded step by step\nwhile feeling my Pokémon's every breath![f000]븁\u0000\nI'll show you the power of the bonds\nmy Pokémon and I built in this way![f000]븁\u0000"
@@ -1043,10 +1043,10 @@ L_0DC8:
 
 DriftveilCityGym_Trigger_WorkerMaynard:
     ActorsPauseAll
-    ActorCommandExec 5, Movement_0744
+    ActorCommandExec 5, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_MAYNARD
     ActorCommandWait
-    ActorCommandExec 255, Movement_0704
+    ActorCommandExec 255, DriftveilCityGym_Movement_WorkerTibor_Player
     ActorCommandWait
     // "Here in the darkness...[f000]븁\u0000\nI proceeded step by step\nwhile feeling my Pokémon's every breath![f000]븁\u0000\nI'll show you the power of the bonds\nmy Pokémon and I built in this way![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HereDarknessProceededStep, 5, 0, 0
@@ -1081,7 +1081,7 @@ DriftveilCityGym_Npc_WorkerFriedrich:
     VMJumpIf CMP_STACK, L_0EB3
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 8, Movement_0744
+    ActorCommandExec 8, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_FRIEDRICH
     ActorCommandWait
     // "When I say dig,\nyou say, “How low?\"[f000]븁\u0000"
@@ -1122,10 +1122,10 @@ L_0EC7:
 
 DriftveilCityGym_Trigger_WorkerFriedrich:
     ActorsPauseAll
-    ActorCommandExec 8, Movement_0744
+    ActorCommandExec 8, DriftveilCityGym_Movement_WorkerNoel_Worker26_1
     TrainerBGMPlayPush TRAINER_WORKER_FRIEDRICH
     ActorCommandWait
-    ActorCommandExec 8, Movement_06FC
+    ActorCommandExec 8, DriftveilCityGym_Movement_WorkerFriedrich_Worker26
     ActorCommandWait
     // "When I say dig,\nyou say, “How low?\"[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_WhenSayDigSay, 8, 0, 0

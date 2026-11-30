@@ -28,15 +28,15 @@ MedalOffice_Init_FirstMedalCeremony:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x03f6
     WordSetPlayerName 0
-    ActorCommandExec 1, Movement_03A8
+    ActorCommandExec 1, MedalOffice_Movement_FirstMedalCeremony_ClerkF_1
     VMSleep 12
-    ActorCommandExec 0, Movement_07CC
-    ActorCommandExec 2, Movement_07CC
+    ActorCommandExec 0, MedalOffice_Movement_FirstMedalCeremony_Janitor
+    ActorCommandExec 2, MedalOffice_Movement_FirstMedalCeremony_Janitor
     ActorCommandWait
     // "[f000]Ā\u0001\u0000,\ncome here![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_ComeHere, 1, 1, 0
     ActorMessageClose
-    ActorCommandExec 255, Movement_03B4
+    ActorCommandExec 255, MedalOffice_Movement_FirstMedalCeremony_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_FLD_87
     SEWait
@@ -45,8 +45,8 @@ MedalOffice_Init_FirstMedalCeremony:
     BMCreateHandleByGPosition 0x8020, 1, 7, 1
     BMHndAudioVisualAnimPlay 0x8020, 0
     BMHndAnimWait 0x8020
-    ActorCommandExec 4, Movement_03BC
-    ActorCommandExec 255, Movement_07EC
+    ActorCommandExec 4, MedalOffice_Movement_FirstMedalCeremony_Npc4_1
+    ActorCommandExec 255, MedalOffice_Movement_FirstMedalCeremony_Player_2
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8020, 1
     BMHndAnimWait 0x8020
@@ -54,14 +54,14 @@ MedalOffice_Init_FirstMedalCeremony:
     // "Hello, [f000]Ā\u0001\u0000!\nWell, let's go straight to the ceremony![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_HelloWellLetsGo, 4, 1, 0
     ActorMessageClose
-    ActorCommandExec 4, Movement_03C4
+    ActorCommandExec 4, MedalOffice_Movement_FirstMedalCeremony_Npc4_2
     VMSleep 32
-    ActorCommandExec 255, Movement_03E8
+    ActorCommandExec 255, MedalOffice_Movement_FirstMedalCeremony_Player_3
     VMSleep 40
-    ActorCommandExec 1, Movement_07F4
+    ActorCommandExec 1, MedalOffice_Movement_FirstMedalCeremony_ClerkF_2
     VMSleep 48
-    ActorCommandExec 0, Movement_07F4
-    ActorCommandExec 2, Movement_07F4
+    ActorCommandExec 0, MedalOffice_Movement_FirstMedalCeremony_ClerkF_2
+    ActorCommandExec 2, MedalOffice_Movement_FirstMedalCeremony_ClerkF_2
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000,\nyou achieved great results[f000]븀\u0000\nin the Medal Rally...[f000]븁\u0000"
@@ -106,16 +106,16 @@ MedalOffice_Init_FirstMedalCeremony:
 MedalOffice_Init_AllMedalsCeremony:
     ActorsPauseAll
     FlagReset EVENT_FLAG_0x03f6
-    ActorCommandExec 1, Movement_03A8
+    ActorCommandExec 1, MedalOffice_Movement_FirstMedalCeremony_ClerkF_1
     VMSleep 12
-    ActorCommandExec 0, Movement_07CC
-    ActorCommandExec 2, Movement_07CC
+    ActorCommandExec 0, MedalOffice_Movement_FirstMedalCeremony_Janitor
+    ActorCommandExec 2, MedalOffice_Movement_FirstMedalCeremony_Janitor
     ActorCommandWait
     WordSetPlayerName 0
     // "Eeeeeee!\n[f000]Ā\u0001\u0000![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_Eeeeeee, 1, 1, 0
     ActorMessageClose
-    ActorCommandExec 255, Movement_03B4
+    ActorCommandExec 255, MedalOffice_Movement_FirstMedalCeremony_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_FLD_87
     SEWait
@@ -124,8 +124,8 @@ MedalOffice_Init_AllMedalsCeremony:
     BMCreateHandleByGPosition 0x8021, 1, 7, 1
     BMHndAudioVisualAnimPlay 0x8021, 0
     BMHndAnimWait 0x8021
-    ActorCommandExec 4, Movement_03BC
-    ActorCommandExec 255, Movement_07EC
+    ActorCommandExec 4, MedalOffice_Movement_FirstMedalCeremony_Npc4_1
+    ActorCommandExec 255, MedalOffice_Movement_FirstMedalCeremony_Player_2
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8021, 1
     BMHndAnimWait 0x8021
@@ -133,14 +133,14 @@ MedalOffice_Init_AllMedalsCeremony:
     // "Welcome, [f000]Ā\u0001\u0000![f000]븁\u0000\nAt last, the time has come...[f000]븁\u0000\nThe time when you will be\nat the top of all medalists![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_WelcomeLastTimeHas, 4, 1, 0
     ActorMessageClose
-    ActorCommandExec 4, Movement_03C4
+    ActorCommandExec 4, MedalOffice_Movement_FirstMedalCeremony_Npc4_2
     VMSleep 32
-    ActorCommandExec 255, Movement_03E8
+    ActorCommandExec 255, MedalOffice_Movement_FirstMedalCeremony_Player_3
     VMSleep 40
-    ActorCommandExec 1, Movement_07F4
+    ActorCommandExec 1, MedalOffice_Movement_FirstMedalCeremony_ClerkF_2
     VMSleep 48
-    ActorCommandExec 0, Movement_07F4
-    ActorCommandExec 2, Movement_07F4
+    ActorCommandExec 0, MedalOffice_Movement_FirstMedalCeremony_ClerkF_2
+    ActorCommandExec 2, MedalOffice_Movement_FirstMedalCeremony_ClerkF_2
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000,\nyou collected ALL of the Medals...[f000]븁\u0000"
@@ -202,20 +202,20 @@ MedalOffice_Init_AllMedalsCeremony:
     VMHalt
     .balign 4, 0
 
-Movement_03A8:
+MedalOffice_Movement_FirstMedalCeremony_ClerkF_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03B4:
+MedalOffice_Movement_FirstMedalCeremony_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_03BC:
+MedalOffice_Movement_FirstMedalCeremony_Npc4_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_03C4:
+MedalOffice_Movement_FirstMedalCeremony_Npc4_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -226,7 +226,7 @@ Movement_03C4:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03E8:
+MedalOffice_Movement_FirstMedalCeremony_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 6
     Move MOVEMENT_WALK_RIGHT_8F, 3
@@ -528,7 +528,7 @@ L_07C5:
     VMHalt
     .balign 4, 0
 
-Movement_07CC:
+MedalOffice_Movement_FirstMedalCeremony_Janitor:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
@@ -541,11 +541,11 @@ Movement_07CC:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_07EC:
+MedalOffice_Movement_FirstMedalCeremony_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_07F4:
+MedalOffice_Movement_FirstMedalCeremony_ClerkF_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

@@ -41,9 +41,9 @@ L_005B:
     ParentActorMessage MSGFILE_SCRIPT, TwistMountain_Text_OhSeeTravelAll, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0288
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_1
     VMSleep 10
-    ActorCommandExec 255, Movement_02D0
+    ActorCommandExec 255, TwistMountain_Movement_Marshal_Player_1
     ActorCommandWait
     // "Well, I suppose you have\nmany battles ahead of you.[f000]븁\u0000\nPokémon battles as a Pokémon Trainer.[f000]븁\u0000\nBattles about how you\nshould live your life...[f000]븁\u0000\nYou'll lose sometimes,\nbut I think what matters[f000]븀\u0000\nis that you do things your own way.[f000]븁\u0000\nIf you surpass what you've done before,\nyou have bested yourself."
     ParentActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellSupposeHaveMany, 0, 0
@@ -54,7 +54,7 @@ L_005B:
     VMJump L_00BB
 
 L_00AD:
-    ActorCommandExec 0, Movement_0254
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_2
     VMJump L_00DC
 
 L_00BB:
@@ -63,7 +63,7 @@ L_00BB:
     VMJump L_00DC
 
 L_00CE:
-    ActorCommandExec 0, Movement_0260
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_3
     VMJump L_00DC
 
 L_00DC:
@@ -71,7 +71,7 @@ L_00DC:
     // "Well then. I'll be waiting for\nyour challenge at the Pokémon League![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellThenIllWaiting, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_02B0
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_4
     ActorCommandWait
     WorkCmpConst 0x8010, 2
     VMJumpIf CMP_EQ, L_0107
@@ -91,7 +91,7 @@ L_012A:
     VMJump L_013A
 
 L_013A:
-    ActorCommandExec 0, Movement_026C
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_5
     ActorCommandWait
     ActorDelete 0
     FlagSet EVENT_FLAG_0x029c
@@ -108,49 +108,49 @@ TwistMountain_Trigger_Marshal:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AD
-    ActorCommandExec 0, Movement_02E8
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_6
     ActorCommandWait
-    ActorCommandExec 0, Movement_02B0
-    ActorCommandExec 255, Movement_02C8
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_4
+    ActorCommandExec 255, TwistMountain_Movement_Marshal_Player_2
     ActorCommandWait
     // "I'm Marshal, one of the Elite Four![f000]븁\u0000\nYou look like you're a\nPokémon Trainer with potential,[f000]븀\u0000\nbut I can't let you into Twist Mountain![f000]븁\u0000\nThe inside collapsed,\nand you can't get through!"
     ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_ImMarshalOneElite, 0, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0298
+    ActorCommandExec 255, TwistMountain_Movement_Marshal_Player_3
     ActorCommandWait
     FlagSet EVENT_FLAG_0x01e9
     VMJump L_024E
 
 L_01AD:
-    ActorCommandExec 0, Movement_02E8
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_6
     ActorCommandWait
-    ActorCommandExec 0, Movement_02B0
-    ActorCommandExec 255, Movement_02C8
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_4
+    ActorCommandExec 255, TwistMountain_Movement_Marshal_Player_2
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000![f000]븁\u0000\nOh, I see! So, you travel all around\nlike this and toughen yourself up, then."
     ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_OhSeeTravelAll, 0, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0274
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_7
     VMSleep 10
-    ActorCommandExec 255, Movement_02E0
+    ActorCommandExec 255, TwistMountain_Movement_Marshal_Player_4
     ActorCommandWait
     // "Well, I suppose you have\nmany battles ahead of you.[f000]븁\u0000\nPokémon battles as a Pokémon Trainer.[f000]븁\u0000\nBattles about how you\nshould live your life...[f000]븁\u0000\nYou'll lose sometimes,\nbut I think what matters[f000]븀\u0000\nis that you do things your own way.[f000]븁\u0000\nIf you surpass what you've done before,\nyou have bested yourself."
     ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellSupposeHaveMany, 0, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_02D8
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_8
     ActorCommandWait
     // "Well then. I'll be waiting for\nyour challenge at the Pokémon League![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, TwistMountain_Text_WellThenIllWaiting, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_02B0
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_4
     ActorCommandWait
     ActorJumpToGPosition 0, 143, 0, 206
-    ActorCommandExec 255, Movement_02B0
-    ActorCommandExec 0, Movement_026C
+    ActorCommandExec 255, TwistMountain_Movement_Marshal_Npc0_4
+    ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_5
     ActorCommandWait
     ActorDelete 0
     FlagSet EVENT_FLAG_0x029c
@@ -161,34 +161,34 @@ L_024E:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0254:
+TwistMountain_Movement_Marshal_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0260:
+TwistMountain_Movement_Marshal_Npc0_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_026C:
+TwistMountain_Movement_Marshal_Npc0_5:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0274:
+TwistMountain_Movement_Marshal_Npc0_7:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0288:
+TwistMountain_Movement_Marshal_Npc0_1:
     Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0298:
+TwistMountain_Movement_Marshal_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -196,7 +196,7 @@ Movement_0298:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_02B0:
+TwistMountain_Movement_Marshal_Npc0_4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -207,23 +207,23 @@ Movement_02B0:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_02C8:
+TwistMountain_Movement_Marshal_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02D0:
+TwistMountain_Movement_Marshal_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_02D8:
+TwistMountain_Movement_Marshal_Npc0_8:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_02E0:
+TwistMountain_Movement_Marshal_Player_4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02E8:
+TwistMountain_Movement_Marshal_Npc0_6:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

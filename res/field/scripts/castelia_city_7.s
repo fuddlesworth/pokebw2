@@ -32,8 +32,8 @@ CasteliaCity7_Trigger_MeowthFlash:
     VMJump L_007D
 
 L_0065:
-    ActorCommandExec 255, Movement_0200
-    ActorCommandExec 0, Movement_020C
+    ActorCommandExec 255, CasteliaCity7_Movement_MeowthFlash_Player
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_1
     ActorCommandWait
     VMJump L_0129
 
@@ -43,8 +43,8 @@ L_007D:
     VMJump L_00A8
 
 L_0090:
-    ActorCommandExec 255, Movement_0200
-    ActorCommandExec 0, Movement_0214
+    ActorCommandExec 255, CasteliaCity7_Movement_MeowthFlash_Player
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_2
     ActorCommandWait
     VMJump L_0129
 
@@ -54,8 +54,8 @@ L_00A8:
     VMJump L_00D3
 
 L_00BB:
-    ActorCommandExec 255, Movement_0200
-    ActorCommandExec 0, Movement_0220
+    ActorCommandExec 255, CasteliaCity7_Movement_MeowthFlash_Player
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_3
     ActorCommandWait
     VMJump L_0129
 
@@ -65,8 +65,8 @@ L_00D3:
     VMJump L_00FE
 
 L_00E6:
-    ActorCommandExec 255, Movement_0200
-    ActorCommandExec 0, Movement_022C
+    ActorCommandExec 255, CasteliaCity7_Movement_MeowthFlash_Player
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_4
     ActorCommandWait
     VMJump L_0129
 
@@ -76,8 +76,8 @@ L_00FE:
     VMJump L_0129
 
 L_0111:
-    ActorCommandExec 255, Movement_0200
-    ActorCommandExec 0, Movement_0238
+    ActorCommandExec 255, CasteliaCity7_Movement_MeowthFlash_Player
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_5
     ActorCommandWait
     VMJump L_0129
 
@@ -100,7 +100,7 @@ L_0129:
     VMJump L_0188
 
 L_0178:
-    ActorCommandExec 0, Movement_0244
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_6
     ActorCommandWait
     VMJump L_01F1
 
@@ -110,7 +110,7 @@ L_0188:
     VMJump L_01AB
 
 L_019B:
-    ActorCommandExec 0, Movement_0250
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_7
     ActorCommandWait
     VMJump L_01F1
 
@@ -120,7 +120,7 @@ L_01AB:
     VMJump L_01CE
 
 L_01BE:
-    ActorCommandExec 0, Movement_025C
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_8
     ActorCommandWait
     VMJump L_01F1
 
@@ -130,7 +130,7 @@ L_01CE:
     VMJump L_01F1
 
 L_01E1:
-    ActorCommandExec 0, Movement_0268
+    ActorCommandExec 0, CasteliaCity7_Movement_MeowthFlash_Npc0_9
     ActorCommandWait
     VMJump L_01F1
 
@@ -141,51 +141,51 @@ L_01F1:
     VMHalt
     .balign 4, 0
 
-Movement_0200:
+CasteliaCity7_Movement_MeowthFlash_Player:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_020C:
+CasteliaCity7_Movement_MeowthFlash_Npc0_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0214:
+CasteliaCity7_Movement_MeowthFlash_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0220:
+CasteliaCity7_Movement_MeowthFlash_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_022C:
+CasteliaCity7_Movement_MeowthFlash_Npc0_4:
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0238:
+CasteliaCity7_Movement_MeowthFlash_Npc0_5:
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0244:
+CasteliaCity7_Movement_MeowthFlash_Npc0_6:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0250:
+CasteliaCity7_Movement_MeowthFlash_Npc0_7:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_025C:
+CasteliaCity7_Movement_MeowthFlash_Npc0_8:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0268:
+CasteliaCity7_Movement_MeowthFlash_Npc0_9:
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

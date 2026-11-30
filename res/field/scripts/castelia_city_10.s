@@ -82,13 +82,13 @@ CasteliaCity10_Init_ArriveByShip:
     // "Everyone, we've arrived at\nCastelia City![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_EveryoneWeveArrivedCastelia, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02BC
-    ActorCommandExec 255, Movement_02BC
+    ActorCommandExec 1, CasteliaCity10_Movement_ArriveByShip_Npc1_1
+    ActorCommandExec 255, CasteliaCity10_Movement_ArriveByShip_Npc1_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: So this is Castelia City...\nIt's much bigger than I'd heard![f000]븁\u0000\nBut, it doesn't matter![f000]븁\u0000\nI'm going to find Team Plasma\nno matter where they run![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_CasteliaCityItsMuch, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02C4
+    ActorCommandExec 1, CasteliaCity10_Movement_ArriveByShip_Npc1_2
     ActorCommandWait
     // "Oh yeah. [f000]Ā\u0001\u0000![f000]븁\u0000\nHere, let's register each other's\nXtransceiver number.[f000]븁\u0000\nWe didn't even need to in Aspertia.\nWe could see each other anytime![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_OhYeahHereLets, 1, 0, 0
@@ -99,14 +99,14 @@ CasteliaCity10_Init_ArriveByShip:
     EvCameraUnbind
     EvCameraMoveTo 9467, 0, 0x17b000, 0x136000, 0, 0x98000, 56
     ActorWalkRoute 1, 16, 9, 1, 8, 0
-    ActorCommandExec 255, Movement_02D4
+    ActorCommandExec 255, CasteliaCity10_Movement_ArriveByShip_Player
     ActorCommandWait
     EvCameraWait
     // "That's a strange ship.\nA sailing ship in this day and age?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity10_Text_ThatsStrangeShipSailing, 1, 0, 0
     MessageWindowCloseAll
     EvCameraMoveToDefault 56
-    ActorCommandExec 1, Movement_0208
+    ActorCommandExec 1, CasteliaCity10_Movement_ArriveByShip_Npc1_3
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
@@ -124,7 +124,7 @@ CasteliaCity10_Init_ArriveByShip:
     VMHalt
     .balign 4, 0
 
-Movement_0208:
+CasteliaCity10_Movement_ArriveByShip_Npc1_3:
     Move MOVEMENT_WALK_UP_8F, 10
     MoveEnd
 
@@ -179,17 +179,17 @@ L_0273:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_02BC:
+CasteliaCity10_Movement_ArriveByShip_Npc1_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02C4:
+CasteliaCity10_Movement_ArriveByShip_Npc1_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_02D4:
+CasteliaCity10_Movement_ArriveByShip_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

@@ -54,7 +54,7 @@ LibertyGarden3_Trigger_VictiniEncounter:
     MessageWindowCloseAll
     ActorWalkRoute 255, 4, 7, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0298
+    ActorCommandExec 255, LibertyGarden3_Movement_VictiniEncounter_Player_1
     ActorCommandWait
     ActorNew 4, 8, 1, 251, 125, 0
     PVPlay 494, 0
@@ -65,21 +65,21 @@ LibertyGarden3_Trigger_VictiniEncounter:
     MessageWindowCloseAll
     ActorWalkRoute 251, 4, 4, 0, 8, 0
     VMSleep 20
-    ActorCommandExec 255, Movement_0290
+    ActorCommandExec 255, LibertyGarden3_Movement_VictiniEncounter_Player_2
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x48000, 0, 0x48000, 30
     EvCameraWait
     ActorCommandWait
-    ActorCommandExec 251, Movement_01B4
+    ActorCommandExec 251, LibertyGarden3_Movement_VictiniEncounter_Npc251_1
     ActorCommandWait
-    ActorCommandExec 251, Movement_01C8
+    ActorCommandExec 251, LibertyGarden3_Movement_VictiniEncounter_Npc251_2
     ActorCommandWait
     PVPlay 494, 0
     PVWait
-    ActorCommandExec 251, Movement_01DC
+    ActorCommandExec 251, LibertyGarden3_Movement_VictiniEncounter_Npc251_3
     ActorCommandWait
-    ActorCommandExec 251, Movement_01F0
+    ActorCommandExec 251, LibertyGarden3_Movement_VictiniEncounter_Npc251_4
     ActorCommandWait
     PVPlay 494, 0
     // "Ta-ta-ta-tah!"
@@ -89,7 +89,7 @@ LibertyGarden3_Trigger_VictiniEncounter:
     MessageWindowCloseAll
     ActorWalkRoute 251, 4, 6, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 251, Movement_02B8
+    ActorCommandExec 251, LibertyGarden3_Movement_VictiniEncounter_Npc251_5
     ActorCommandWait
     PVPlay 494, 0
     PVWait
@@ -117,28 +117,28 @@ L_01AE:
     ActorsUnpauseAll
     VMHalt
 
-Movement_01B4:
+LibertyGarden3_Movement_VictiniEncounter_Npc251_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
-Movement_01C8:
+LibertyGarden3_Movement_VictiniEncounter_Npc251_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_JUMP_DOWN_1_G8F, 2
     MoveEnd
 
-Movement_01DC:
+LibertyGarden3_Movement_VictiniEncounter_Npc251_3:
     Move MOVEMENT_WALK_LEFT_4F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_STAY_JUMP_LEFT_8F, 2
     Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
-Movement_01F0:
+LibertyGarden3_Movement_VictiniEncounter_Npc251_4:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -183,11 +183,11 @@ Movement_01F0:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0290:
+LibertyGarden3_Movement_VictiniEncounter_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0298:
+LibertyGarden3_Movement_VictiniEncounter_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -197,7 +197,7 @@ Movement_0298:
     Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
-Movement_02B8:
+LibertyGarden3_Movement_VictiniEncounter_Npc251_5:
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
     LastKeyWait

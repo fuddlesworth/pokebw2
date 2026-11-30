@@ -143,14 +143,14 @@ L_0258:
 L_027F:
     ActorWalkRoute 255, 666, 171, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0F84
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
 
 L_0297:
     ActorCommandWait
     VMJump L_0301
 
 L_029F:
-    ActorCommandExec 255, Movement_0FDC
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_2
     ActorCommandWait
     PlayerGetExState 0x8010
     VMStackPush 0x8010
@@ -164,14 +164,14 @@ L_02C4:
     VMStackPushConst 669
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E7
-    ActorCommandExec 255, Movement_0F8C
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     ActorCommandWait
     VMJump L_0301
 
 L_02E7:
     ActorWalkRoute 255, 669, 183, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0F8C
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     ActorCommandWait
 
 L_0301:
@@ -185,11 +185,11 @@ L_0301:
     VMStackPushConst 667
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_033E
-    ActorCommandExec 9, Movement_0F94
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
     VMJump L_0346
 
 L_033E:
-    ActorCommandExec 9, Movement_0F84
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
 
 L_0346:
     ActorCommandWait
@@ -219,16 +219,16 @@ L_039F:
     VMStackPushConst 171
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D8
-    ActorCommandExec 6, Movement_0EEC
-    ActorCommandExec 9, Movement_0EF8
-    ActorCommandExec 255, Movement_0F0C
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_1
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_2
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_4
     ActorCommandWait
     VMJump L_03F2
 
 L_03D8:
-    ActorCommandExec 6, Movement_0F28
-    ActorCommandExec 9, Movement_0F38
-    ActorCommandExec 255, Movement_0F50
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_2
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_3
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_5
     ActorCommandWait
 
 L_03F2:
@@ -246,12 +246,12 @@ L_03F2:
     MessageWindowCloseAll
     ActorWalkRoute 6, 652, 170, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 6, Movement_0F8C
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     ActorCommandWait
     BMCreateHandleByGPosition 0x8024, 1, 652, 169
     BMHndAudioVisualAnimPlay 0x8024, 0
     BMHndAnimWait 0x8024
-    ActorCommandExec 6, Movement_0FB4
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_3
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 6
@@ -269,19 +269,19 @@ L_046F:
     // "All right, my dearies.\nPlease come in.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_AllRightDeariesPlease, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0F8C
+    ActorCommandExec 251, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     ActorCommandWait
     BMCreateHandleByGPosition 0x8024, 1, 652, 169
     BMHndAudioVisualAnimPlay 0x8024, 0
     BMHndAnimWait 0x8024
-    ActorCommandExec 251, Movement_0FB4
+    ActorCommandExec 251, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_3
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 251
     SEWait
     ActorWalkRoute 6, 652, 170, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 6, Movement_0FB4
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_3
     ActorCommandWait
     ActorDelete 6
     SEPlay SEQ_SE_KAIDAN
@@ -290,7 +290,7 @@ L_046F:
 L_04F1:
     ActorWalkRoute 255, 652, 170, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0FB4
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_3
     ActorCommandWait
     RTReserveScript 3
     FlagSet EVENT_FLAG_0x030c
@@ -314,9 +314,9 @@ LacunosaTown_Init_JuniperBiancaTalk:
     // "Yes, Bianca.[f000]븁\u0000\nIt's almost like Zekrom, who scorched\nUnova with intense lightning long ago.[f000]븁\u0000"
     ActorMessageVersioned 1024, LacunosaTown_Text_YesBiancaItsAlmost_2, LacunosaTown_Text_YesBiancaItsAlmost, 6, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0F84
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     VMSleep 8
-    ActorCommandExec 9, Movement_0F84
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
     WordSetPlayerName 0
     // "By the way, [f000]Ā\u0001\u0000,\ndo you remember the story of Reshiram?"
@@ -341,17 +341,17 @@ L_05BB:
     MessageWindowCloseAll
 
 L_05CE:
-    ActorCommandExec 9, Movement_0F8C
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     VMSleep 8
-    ActorCommandExec 6, Movement_0F94
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
     ActorCommandWait
     // "Bianca: Professor, do you think\nthere's a connection between[f000]븀\u0000\nthe Pokémon from the old story[f000]븀\u0000\nand the legendary Dragon-type Pokémon?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_BiancaProfessorThinkTheres, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0FCC
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaTalk_Npc6_1
     ActorCommandWait
     VMSleep 20
-    ActorCommandExec 6, Movement_0FEC
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaTalk_Npc6_2
     ActorCommandWait
     VMSleep 30
     // "Professor Juniper: The meteorite.[f000]븁\u0000"
@@ -360,7 +360,7 @@ L_05CE:
     // "Bianca: The meteorite?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_BiancaMeteorite, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0FC4
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaTalk_Npc6_3
     ActorCommandWait
     // "Reshiram was revived from a\nrock called the Light Stone.[f000]븁\u0000\nLet's suppose the meteorite\nfrom the story and this stone[f000]븀\u0000\nare one and the same...[f000]븁\u0000\nTake into account that elements\nfrom the same era were found in[f000]븀\u0000\nDragonspiral Tower, where Reshiram was,[f000]븀\u0000\nand in the Giant Chasm...[f000]븁\u0000\nIt doesn't prove anything, but it\ncould be a piece of the puzzle.[f000]븁\u0000\nLet's not write it off as a\ncoincidence just yet...[f000]븁\u0000"
     // "Zekrom was revived from a\nrock called the Dark Stone.[f000]븁\u0000\nLet's suppose the meteorite\nfrom the story and this stone[f000]븀\u0000\nare one and the same...[f000]븁\u0000\nTake into account that elements\nfrom the same era were found in[f000]븀\u0000\nDragonspiral Tower, where Zekrom was,[f000]븀\u0000\nand in the Giant Chasm...[f000]븁\u0000\nIt doesn't prove anything, but it\ncould be a piece of the puzzle.[f000]븁\u0000\nLet's not write it off as a\ncoincidence just yet...[f000]븁\u0000"
@@ -372,37 +372,37 @@ L_05CE:
     // "Until we look into it more deeply, it would\nbe hard to say anything about that.[f000]븁\u0000\nNow that I think about it, the name\n“Lacunosa\" could be derived from[f000]븀\u0000\nlacunosus clouds, which are clouds[f000]븀\u0000\nthat resemble a net or a fence.[f000]븁\u0000\nI wonder if the name is related to\nthe part of the story where they[f000]븀\u0000\nbuilt walls to protect the town[f000]븀\u0000\nfrom that Pokémon.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_UntilWeLookInto, 6, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_0F84
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     VMSleep 8
-    ActorCommandExec 6, Movement_0F84
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
     WordSetPlayerName 0
     // "Sorry, I rambled on a bit, didn't I?[f000]븁\u0000\n[f000]Ā\u0001\u0000, could you ask Drayden\nabout this, if you get a chance?[f000]븁\u0000\nI'm going to do a little fieldwork.\nBianca, help out, OK![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_SorryRambledBitDidnt, 6, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_0F8C
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     ActorCommandWait
     // "Bianca: Sure thing![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_BiancaSureThing, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0F60
+    ActorCommandExec 6, LacunosaTown_Movement_JuniperBiancaTalk_Npc6_4
     ActorCommandWait
     ActorDelete 6
     ActorWalkRoute 9, 653, 171, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 9, Movement_0F8C
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     VMSleep 3
-    ActorCommandExec 255, Movement_0F94
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
     ActorCommandWait
     // "Oh, just so you know, Opelucid City's\nmayor, Drayden, wrestles with his[f000]븀\u0000\nPokémon to toughen them up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_OhJustKnowOpelucid, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_0F94
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
     ActorCommandWait
     // "Professor Juniper, wait up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_ProfessorJuniperWaitUp, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_0F6C
+    ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaTalk_Npc9
     ActorCommandWait
     ActorDelete 9
     FlagSet EVENT_FLAG_0x030a
@@ -444,7 +444,7 @@ L_0788:
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_GotGoGetReady, 12, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_0F84
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
 
 L_07A2:
@@ -460,8 +460,8 @@ LacunosaTown_Trigger_RivalReady:
     VMJump L_07D9
 
 L_07C3:
-    ActorCommandExec 12, Movement_0F8C
-    ActorCommandExec 255, Movement_0F94
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
     VMJump L_0802
 
 L_07D9:
@@ -470,8 +470,8 @@ L_07D9:
     VMJump L_0802
 
 L_07EC:
-    ActorCommandExec 12, Movement_0F94
-    ActorCommandExec 255, Movement_0F8C
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     VMJump L_0802
 
 L_0802:
@@ -503,8 +503,8 @@ L_085F:
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_GotGoGetReady, 12, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_0F84
-    ActorCommandExec 255, Movement_0F9C
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
+    ActorCommandExec 255, LacunosaTown_Movement_RivalReady_Player
     ActorCommandWait
 
 L_0881:
@@ -534,7 +534,7 @@ L_0895:
     VMStackPushConst 185
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08E9
-    ActorCommandExec 12, Movement_0F7C
+    ActorCommandExec 12, LacunosaTown_Movement_ZinzolinChallenge_Npc12_1
     ActorCommandWait
     VMJump L_0940
 
@@ -543,19 +543,19 @@ L_08E9:
     VMStackPushConst 186
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0916
-    ActorCommandExec 12, Movement_0FDC
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_0F8C
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     ActorCommandWait
     VMJump L_0940
 
 L_0916:
-    ActorCommandExec 12, Movement_0FDC
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_2
     ActorCommandWait
     WorkSub 0x8022, 1
     ActorWalkRoute 12, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0F8C
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     ActorCommandWait
 
 L_0940:
@@ -572,14 +572,14 @@ L_095B:
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_WhatsUpHaveSeen, 12, 0, 0
     MessageWindowCloseAll
     BGMPlay SEQ_BGM_E_PLASMA
-    ActorCommandExec 10, Movement_0F74
-    ActorCommandExec 11, Movement_0F74
+    ActorCommandExec 10, LacunosaTown_Movement_ZinzolinChallenge_Npc10
+    ActorCommandExec 11, LacunosaTown_Movement_ZinzolinChallenge_Npc10
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x2868000, 0, 0xba8000, 30
-    ActorCommandExec 12, Movement_0F84
-    ActorCommandExec 255, Movement_0F84
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
     EvCameraWait
     // "Zinzolin: Oh, for crying out loud...\nThis is troublesome indeed,[f000]븀\u0000\nmy curious Trainers.[f000]븁\u0000\nPerhaps I should satiate\nyour curiosity somewhat.[f000]븁\u0000\nThe reason I am still part\nof Team Plasma is this:[f000]븁\u0000\nI want to know how the world will change.[f000]븁\u0000\nListen. Pokémon are nature.\nPoké Balls are civilization.[f000]븁\u0000\nHumans who are used to civilization\ndon't relinquish it easily.[f000]븁\u0000\nOf course, both nature and\ncivilization are important.[f000]븁\u0000\nBut what will happen to a world\ntaken over by Team Plasma?[f000]븁\u0000\nPeople will be forced to throw out\nPoké Balls--a product of civilization.[f000]븁\u0000\nI want to know what that looks like!\nAnd I want to enjoy it![f000]븁\u0000"
@@ -587,9 +587,9 @@ L_095B:
     MessageWindowCloseAll
     ActorWalkRoute 12, 647, 186, 1, 4, 0
     ActorCommandWait
-    ActorCommandExec 12, Movement_0FCC
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaTalk_Npc6_1
     ActorCommandWait
-    ActorCommandExec 12, Movement_0FFC
+    ActorCommandExec 12, LacunosaTown_Movement_ZinzolinChallenge_Npc12_2
     ActorCommandWait
     WordSetPlayerName 0
     WordSetLoadRivalName 1
@@ -630,8 +630,8 @@ L_0A51:
     VMJump L_0A80
 
 L_0A6A:
-    ActorCommandExec 12, Movement_0F8C
-    ActorCommandExec 255, Movement_0F94
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
     VMJump L_0AA9
 
 L_0A80:
@@ -640,8 +640,8 @@ L_0A80:
     VMJump L_0AA9
 
 L_0A93:
-    ActorCommandExec 12, Movement_0F94
-    ActorCommandExec 255, Movement_0F8C
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_3
     VMJump L_0AA9
 
 L_0AA9:
@@ -665,7 +665,7 @@ L_0AEB:
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_GotGoGetReady, 12, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_0F84
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
 
 L_0B05:
@@ -681,7 +681,7 @@ L_0B09:
 L_0B22:
     ActorWalkRoute 255, 647, 185, 2, 8, 1
     VMSleep 8
-    ActorCommandExec 12, Movement_0F84
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
     VMJump L_0B83
 
@@ -693,9 +693,9 @@ L_0B44:
 L_0B57:
     ActorWalkRoute 255, 648, 185, 2, 8, 0
     VMSleep 8
-    ActorCommandExec 12, Movement_0F84
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0FA4
+    ActorCommandExec 255, LacunosaTown_Movement_ZinzolinChallenge_Player
     ActorCommandWait
     VMJump L_0B83
 
@@ -712,8 +712,8 @@ L_0B83:
     VMJump L_0BCD
 
 L_0BBD:
-    ActorCommandExec 12, Movement_0F84
-    ActorCommandExec 255, Movement_0F84
+    ActorCommandExec 12, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
+    ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
 
 L_0BCD:
     ActorCommandWait
@@ -815,7 +815,7 @@ LacunosaTown_Npc_OldTale:
     // "There's a great big hole behind\nthis town.[f000]븁\u0000\nA long time ago, a huge meteorite fell\nfrom the sky and made the big hole.[f000]븁\u0000\nA very scary monster was hiding\ninside the meteorite![f000]븁\u0000\nPeople say the monster appeared in the\nvillage at night, with a freezing wind,[f000]븀\u0000\nand it stole away people and Pokémon...[f000]븁\u0000\nSo the villagers built big walls to keep\nthe monster out and made a rule that[f000]븀\u0000\nno one could go out after dark.[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_TheresGreatBigHole, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0F7C
+    ActorCommandExec 0, LacunosaTown_Movement_ZinzolinChallenge_Npc12_1
     ActorCommandWait
     VMSleep 60
     VMStackPush 0x8021
@@ -826,12 +826,12 @@ LacunosaTown_Npc_OldTale:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0D84
-    ActorCommandExec 0, Movement_0F94
+    ActorCommandExec 0, LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1
     ActorCommandWait
     VMJump L_0D8E
 
 L_0D84:
-    ActorCommandExec 0, Movement_0F84
+    ActorCommandExec 0, LacunosaTown_Movement_JuniperBiancaArrival_Player_1
     ActorCommandWait
 
 L_0D8E:
@@ -972,19 +972,19 @@ LacunosaTown_Npc_PokemonBreeder:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
-Movement_0EEC:
+LacunosaTown_Movement_JuniperBiancaArrival_Npc6_1:
     Move MOVEMENT_WALK_LEFT_8F, 13
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0EF8:
+LacunosaTown_Movement_JuniperBiancaArrival_Npc9_2:
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 11
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F0C:
+LacunosaTown_Movement_JuniperBiancaArrival_Player_4:
     Move MOVEMENT_WALK_LEFT_8F, 14
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
@@ -993,13 +993,13 @@ Movement_0F0C:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0F28:
+LacunosaTown_Movement_JuniperBiancaArrival_Npc6_2:
     Move MOVEMENT_WALK_UP_8F, 10
     Move MOVEMENT_WALK_LEFT_8F, 18
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F38:
+LacunosaTown_Movement_JuniperBiancaArrival_Npc9_3:
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 10
@@ -1007,79 +1007,79 @@ Movement_0F38:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F50:
+LacunosaTown_Movement_JuniperBiancaArrival_Player_5:
     Move MOVEMENT_WALK_UP_8F, 12
     Move MOVEMENT_WALK_LEFT_8F, 17
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F60:
+LacunosaTown_Movement_JuniperBiancaTalk_Npc6_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_0F6C:
+LacunosaTown_Movement_JuniperBiancaTalk_Npc9:
     Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
-Movement_0F74:
+LacunosaTown_Movement_ZinzolinChallenge_Npc10:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
-Movement_0F7C:
+LacunosaTown_Movement_ZinzolinChallenge_Npc12_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0F84:
+LacunosaTown_Movement_JuniperBiancaArrival_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0F8C:
+LacunosaTown_Movement_JuniperBiancaArrival_Player_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F94:
+LacunosaTown_Movement_JuniperBiancaArrival_Npc9_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0F9C:
+LacunosaTown_Movement_RivalReady_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0FA4:
+LacunosaTown_Movement_ZinzolinChallenge_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0FB4:
+LacunosaTown_Movement_JuniperBiancaArrival_Npc6_3:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0FC4:
+LacunosaTown_Movement_JuniperBiancaTalk_Npc6_3:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0FCC:
+LacunosaTown_Movement_JuniperBiancaTalk_Npc6_1:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0FDC:
+LacunosaTown_Movement_JuniperBiancaArrival_Player_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0FEC:
+LacunosaTown_Movement_JuniperBiancaTalk_Npc6_2:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
-Movement_0FFC:
+LacunosaTown_Movement_ZinzolinChallenge_Npc12_2:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd

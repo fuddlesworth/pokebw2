@@ -20,7 +20,7 @@ ClayTunnel2_Npc_WorkerRide:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel2_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    ActorCommandExec 7, Movement_00AC
+    ActorCommandExec 7, ClayTunnel2_Movement_WorkerRide_Worker26
     FadeWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -57,6 +57,6 @@ ClayTunnel2_Event_FadeIn:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_00AC:
+ClayTunnel2_Movement_WorkerRide_Worker26:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

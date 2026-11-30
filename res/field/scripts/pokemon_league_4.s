@@ -39,17 +39,17 @@ L_006B:
     FadeOutSequence 2407
     FadeOutSequence 2408
     EvCameraWait
-    ActorCommandExec 255, Movement_0294
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Player_1
     ActorCommandWait
     VMSleep 16
     ActorAdd 4
-    ActorCommandExec 4, Movement_02AC
+    ActorCommandExec 4, PokemonLeague4_Movement_CenterAnimation_Npc4_1
     VMSleep 16
-    ActorCommandExec 255, Movement_02B4
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Player_2
     ActorCommandWait
-    ActorCommandExec 4, Movement_02C4
+    ActorCommandExec 4, PokemonLeague4_Movement_CenterAnimation_Npc4_2
     VMSleep 8
-    ActorCommandExec 255, Movement_02CC
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Player_3
     ActorCommandWait
     VMSleep 30
     EvCameraMoveTo 5080, 0, 0xdd000, 0x1f8000, 0x278213, 0xf8000, 120
@@ -57,42 +57,42 @@ L_006B:
     VMSleep 4
     ActorWalkRoute 4, 31, 13, 0, 16, 1
     ActorCommandWait
-    ActorCommandExec 4, Movement_02BC
+    ActorCommandExec 4, PokemonLeague4_Movement_CenterAnimation_Npc4_3
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 0, Movement_02E4
+    ActorCommandExec 0, PokemonLeague4_Movement_CenterAnimation_Npc0
     VMSleep 8
-    ActorCommandExec 255, Movement_02C4
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Npc4_2
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 2, Movement_02EC
+    ActorCommandExec 2, PokemonLeague4_Movement_CenterAnimation_Npc2
     VMSleep 8
-    ActorCommandExec 255, Movement_02CC
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Player_3
     ActorCommandWait
     VMSleep 30
     ActorWalkRoute 255, 31, 16, 0, 16, 1
     VMSleep 8
-    ActorCommandExec 0, Movement_02BC
-    ActorCommandExec 2, Movement_02BC
+    ActorCommandExec 0, PokemonLeague4_Movement_CenterAnimation_Npc4_3
+    ActorCommandExec 2, PokemonLeague4_Movement_CenterAnimation_Npc4_3
     ActorCommandWait
-    ActorCommandExec 1, Movement_02E4
+    ActorCommandExec 1, PokemonLeague4_Movement_CenterAnimation_Npc0
     VMSleep 8
-    ActorCommandExec 255, Movement_02C4
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Npc4_2
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 3, Movement_02EC
+    ActorCommandExec 3, PokemonLeague4_Movement_CenterAnimation_Npc2
     VMSleep 8
-    ActorCommandExec 255, Movement_02CC
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Player_3
     ActorCommandWait
     VMSleep 30
     EvCameraMoveTo 8536, 0, 0xed000, 0x1f8000, 0x260213, 0x11e000, 30
     ActorWalkRoute 255, 31, 18, 0, 16, 1
     VMSleep 8
-    ActorCommandExec 1, Movement_02BC
-    ActorCommandExec 3, Movement_02BC
+    ActorCommandExec 1, PokemonLeague4_Movement_CenterAnimation_Npc4_3
+    ActorCommandExec 3, PokemonLeague4_Movement_CenterAnimation_Npc4_3
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 255, Movement_02B4
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Player_2
     ActorCommandWait
     ActorWalkRoute 0, 29, 15, 0, 16, 0
     ActorWalkRoute 2, 33, 15, 0, 16, 0
@@ -112,7 +112,7 @@ L_0270:
     FadeEx 4, 0, 16, 4
 
 L_027A:
-    ActorCommandExec 255, Movement_0314
+    ActorCommandExec 255, PokemonLeague4_Movement_CenterAnimation_Player_4
     ActorCommandWait
     FadeExWait
     EvCameraWait
@@ -123,7 +123,7 @@ L_027A:
     VMHalt
     .balign 4, 0
 
-Movement_0294:
+PokemonLeague4_Movement_CenterAnimation_Player_1:
     Move MOVEMENT_WALK_RIGHT_12F, 6
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -131,23 +131,23 @@ Movement_0294:
     Move MOVEMENT_WALK_DOWN_16F, 9
     MoveEnd
 
-Movement_02AC:
+PokemonLeague4_Movement_CenterAnimation_Npc4_1:
     Move MOVEMENT_WALK_RIGHT_12F, 7
     MoveEnd
 
-Movement_02B4:
+PokemonLeague4_Movement_CenterAnimation_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02BC:
+PokemonLeague4_Movement_CenterAnimation_Npc4_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_02C4:
+PokemonLeague4_Movement_CenterAnimation_Npc4_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_02CC:
+PokemonLeague4_Movement_CenterAnimation_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_16F, 1
@@ -155,11 +155,11 @@ Movement_02CC:
     Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
 
-Movement_02E4:
+PokemonLeague4_Movement_CenterAnimation_Npc0:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
 
-Movement_02EC:
+PokemonLeague4_Movement_CenterAnimation_Npc2:
     Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -174,6 +174,6 @@ Movement_02EC:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0314:
+PokemonLeague4_Movement_CenterAnimation_Player_4:
     Move MOVEMENT_DASH_RIGHT_6F, 10
     MoveEnd

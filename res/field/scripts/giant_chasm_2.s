@@ -50,18 +50,18 @@ GiantChasm2_Trigger_ExPlasmaScene:
     ActorAdd 10
     ActorWalkRoute 9, 61, 36, 1, 8, 1
     VMSleep 40
-    ActorCommandExec 255, Movement_02FC
+    ActorCommandExec 255, GiantChasm2_Movement_ExPlasmaScene_Player
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: You're already here, huh?[f000]븁\u0000\nAnyone who tries to block us\nwill go running away with[f000]븀\u0000\ntheir tail between their legs![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm2_Text_YoureAlreadyHereHuh, 9, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 10, 60, 41, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 6, Movement_0304
-    ActorCommandExec 11, Movement_0304
+    ActorCommandExec 6, GiantChasm2_Movement_ExPlasmaScene_TeamPlasmaGruntM
+    ActorCommandExec 11, GiantChasm2_Movement_ExPlasmaScene_TeamPlasmaGruntM
     VMSleep 16
-    ActorCommandExec 9, Movement_0324
-    ActorCommandExec 255, Movement_0304
+    ActorCommandExec 9, GiantChasm2_Movement_ExPlasmaScene_Npc9
+    ActorCommandExec 255, GiantChasm2_Movement_ExPlasmaScene_TeamPlasmaGruntM
     ActorCommandWait
     // "Hey, it's good! We're all set here![f000]븁\u0000"
     InfoMessage GiantChasm2_Text_HeyItsGoodWere, 2
@@ -72,7 +72,7 @@ GiantChasm2_Trigger_ExPlasmaScene:
     ActorWalkRoute 6, 61, 45, 1, 8, 1
     ActorWalkRoute 11, 61, 45, 1, 8, 0
     VMSleep 16
-    ActorCommandExec 10, Movement_0304
+    ActorCommandExec 10, GiantChasm2_Movement_ExPlasmaScene_TeamPlasmaGruntM
     ActorCommandWait
     ActorDelete 11
     ActorDelete 6
@@ -80,14 +80,14 @@ GiantChasm2_Trigger_ExPlasmaScene:
     VMSleep 4
     ActorWalkRoute 255, 60, 39, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0304
+    ActorCommandExec 255, GiantChasm2_Movement_ExPlasmaScene_TeamPlasmaGruntM
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: You're all alone now...\nSo, which one of us are you gonna tackle?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm2_Text_YoureAllAloneNow, 9, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 10, Movement_0324
+    ActorCommandExec 10, GiantChasm2_Movement_ExPlasmaScene_Npc9
     ActorCommandWait
-    ActorCommandExec 10, Movement_02FC
+    ActorCommandExec 10, GiantChasm2_Movement_ExPlasmaScene_Player
     ActorCommandWait
     // "Oi! It's me! Me!\nThe ex-Team Plasma guy![f000]븀\u0000\nThe one Rood asked to be a spy![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm2_Text_OiItsExTeam, 10, 4, 0
@@ -103,9 +103,9 @@ GiantChasm2_Trigger_ExPlasmaScene:
     MessageWindowCloseAll
     ActorWalkRoute 9, 61, 51, 1, 4, 1
     VMSleep 12
-    ActorCommandExec 10, Movement_0304
+    ActorCommandExec 10, GiantChasm2_Movement_ExPlasmaScene_TeamPlasmaGruntM
     ActorCommandWait
-    ActorCommandExec 10, Movement_02FC
+    ActorCommandExec 10, GiantChasm2_Movement_ExPlasmaScene_Player
     ActorCommandWait
     // "Oh, thank you.\nThat's so nice.[f000]븁\u0000\nEven if we said it was for Pokémon, in the\nend, we were doing what we wanted to do.[f000]븁\u0000\nPlease excuse me.\nThere's still something I have to do![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm2_Text_OhThankThatsNice, 10, 4, 0
@@ -195,11 +195,11 @@ GiantChasm2_Npc_PlasmaGruntBlock:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_02FC:
+GiantChasm2_Movement_ExPlasmaScene_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0304:
+GiantChasm2_Movement_ExPlasmaScene_TeamPlasmaGruntM:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -209,6 +209,6 @@ Movement_0304:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0324:
+GiantChasm2_Movement_ExPlasmaScene_Npc9:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

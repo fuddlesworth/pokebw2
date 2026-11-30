@@ -76,7 +76,7 @@ BlackTower_Global_CreateWalls:
 
 BlackTower_Global_ChangeRoom1:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_2BA0
+    ActorCommandExec 255, BlackTower_Movement_ChangeRoom1_Player
     ActorCommandWait
     VMCall L_242D
     VMCall L_2611
@@ -90,7 +90,7 @@ BlackTower_Global_ChangeRoom1:
 
 BlackTower_Global_ChangeRoom2:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_2BAC
+    ActorCommandExec 255, BlackTower_Movement_ChangeRoom2_Player
     ActorCommandWait
     VMCall L_242D
     ChangeRoom 1, 8, 7
@@ -103,7 +103,7 @@ BlackTower_Global_ChangeRoom2:
 
 BlackTower_Global_ChangeRoom3:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_2BC4
+    ActorCommandExec 255, BlackTower_Movement_ChangeRoom3_Player
     ActorCommandWait
     VMCall L_242D
     ChangeRoom 2, 8, 7
@@ -116,7 +116,7 @@ BlackTower_Global_ChangeRoom3:
 
 BlackTower_Global_ChangeRoom4:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_2BB8
+    ActorCommandExec 255, BlackTower_Movement_ChangeRoom4_Player
     ActorCommandWait
     VMCall L_242D
     ChangeRoom 3, 8, 7
@@ -149,7 +149,7 @@ L_0243:
 
 L_025B:
     CallDoorEvent 0, 1
-    ActorCommandExec 255, Movement_2B90
+    ActorCommandExec 255, BlackTower_Movement_Elevator_Player_1
     ActorCommandWait
     CallDoorEvent 0, 0
     EvCameraWait
@@ -288,7 +288,7 @@ L_04BF:
 
 L_04E3:
     CallDoorEvent 0, 1
-    ActorCommandExec 255, Movement_2C00
+    ActorCommandExec 255, BlackTower_Movement_Elevator_Player_2
     ActorCommandWait
     EvCameraMoveToDefault 20
     CallDoorEvent 0, 0
@@ -301,7 +301,7 @@ L_0503:
 
 L_0509:
     CallDoorEvent 0, 1
-    ActorCommandExec 255, Movement_2C00
+    ActorCommandExec 255, BlackTower_Movement_Elevator_Player_2
     ActorCommandWait
     EvCameraMoveToDefault 20
     CallDoorEvent 0, 0
@@ -567,11 +567,11 @@ L_08E5:
     VMStackPushConst 5
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0908
-    ActorCommandExec 0x8011, Movement_2B44
+    ActorCommandExec 0x8011, BlackTower_Movement_Receptionist_Actor_1
     VMJump L_0910
 
 L_0908:
-    ActorCommandExec 0x8011, Movement_2B30
+    ActorCommandExec 0x8011, BlackTower_Movement_Receptionist_Actor_2
 
 L_0910:
     ActorCommandWait
@@ -610,11 +610,11 @@ L_09C1:
     VMStackPushConst 5
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_09E2
-    ActorCommandExec 255, Movement_2B70
+    ActorCommandExec 255, BlackTower_Movement_Receptionist_Player_1
     VMJump L_09EA
 
 L_09E2:
-    ActorCommandExec 255, Movement_2B80
+    ActorCommandExec 255, BlackTower_Movement_Receptionist_Player_2
 
 L_09EA:
     ActorCommandWait
@@ -629,7 +629,7 @@ L_0A0B:
     CallDoorEvent 1, 1
 
 L_0A11:
-    ActorCommandExec 255, Movement_2B90
+    ActorCommandExec 255, BlackTower_Movement_Elevator_Player_1
     ActorCommandWait
     EvCameraWait
     VMStackPush 0x8022
@@ -836,26 +836,26 @@ L_0DAD:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 255, Movement_2C00
+    ActorCommandExec 255, BlackTower_Movement_Elevator_Player_2
     ActorCommandWait
     VMStackPush 0x8021
     VMStackPushConst 5
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0DF8
     CallDoorEvent 0, 0
-    ActorCommandExec 0x8023, Movement_2B44
-    ActorCommandExec 255, Movement_2BD0
+    ActorCommandExec 0x8023, BlackTower_Movement_Receptionist_Actor_1
+    ActorCommandExec 255, BlackTower_Movement_ElevatorGuide_Player_1
     ActorCommandWait
-    ActorCommandExec 0x8023, Movement_2B58
+    ActorCommandExec 0x8023, BlackTower_Movement_ElevatorGuide_Actor_1
     ActorCommandWait
     VMJump L_0E1A
 
 L_0DF8:
     CallDoorEvent 1, 0
-    ActorCommandExec 0x8023, Movement_2B30
-    ActorCommandExec 255, Movement_2BE8
+    ActorCommandExec 0x8023, BlackTower_Movement_Receptionist_Actor_2
+    ActorCommandExec 255, BlackTower_Movement_ElevatorGuide_Player_2
     ActorCommandWait
-    ActorCommandExec 0x8023, Movement_2B64
+    ActorCommandExec 0x8023, BlackTower_Movement_ElevatorGuide_Actor_2
     ActorCommandWait
 
 L_0E1A:
@@ -1219,7 +1219,7 @@ L_13BB:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 255, Movement_2C00
+    ActorCommandExec 255, BlackTower_Movement_Elevator_Player_2
     ActorCommandWait
     CallDoorEvent 0, 0
     WorkSetConst 0x803f, 0
@@ -1534,17 +1534,17 @@ L_1865:
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_18BF
-    ActorCommandExec 255, Movement_2CAC
+    ActorCommandExec 255, BlackTower_Movement_AreaTrainer_Player
     VMSleep 8
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_18B1
-    ActorCommandExec 0, Movement_2CEC
+    ActorCommandExec 0, BlackTower_Movement_AreaTrainer_Npc0_1
     VMJump L_18B9
 
 L_18B1:
-    ActorCommandExec 1, Movement_2CEC
+    ActorCommandExec 1, BlackTower_Movement_AreaTrainer_Npc0_1
 
 L_18B9:
     VMJump L_190D
@@ -1560,17 +1560,17 @@ L_18BF:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1905
-    ActorCommandExec 0, Movement_2CD8
+    ActorCommandExec 0, BlackTower_Movement_AreaTrainer_Npc0_2
     VMJump L_190D
 
 L_1905:
-    ActorCommandExec 1, Movement_2CD8
+    ActorCommandExec 1, BlackTower_Movement_AreaTrainer_Npc0_2
 
 L_190D:
     ActorCommandWait
     ActorWalkRoute 255, 6, 14, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_2BAC
+    ActorCommandExec 255, BlackTower_Movement_ChangeRoom2_Player
     ActorCommandWait
     VMCall L_242D
     ChangeRoom 4, 8, 7
@@ -1599,11 +1599,11 @@ BlackTower_Global_WalkAway:
     WorkSetConst 0x8049, 0
     GetVersion 0x8020
     GetArea 0x8021
-    ActorCommandExec 255, Movement_2CA4
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_2C10
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_2
     ActorCommandWait
-    ActorCommandExec 251, Movement_2C08
+    ActorCommandExec 251, BlackTower_Movement_WalkAway_Npc251
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -1646,11 +1646,11 @@ BlackTower_Global_WalkAwayDoor:
     WorkSetConst 0x804a, 0
     GetVersion 0x8020
     GetArea 0x8021
-    ActorCommandExec 255, Movement_2CA4
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_2C10
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_2
     ActorCommandWait
-    ActorCommandExec 251, Movement_2C08
+    ActorCommandExec 251, BlackTower_Movement_WalkAway_Npc251
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -1672,18 +1672,18 @@ L_1ABA:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1ADD
-    ActorCommandExec 255, Movement_2C18
+    ActorCommandExec 255, BlackTower_Movement_WalkAwayDoor_Player_1
     VMJump L_1AE5
 
 L_1ADD:
-    ActorCommandExec 255, Movement_2C30
+    ActorCommandExec 255, BlackTower_Movement_WalkAwayDoor_Player_2
 
 L_1AE5:
     ActorCommandWait
     ActorWalkRoute 251, 6, 2, 4, 8, 1
     ActorCommandWait
     CallDoorEvent 0, 1
-    ActorCommandExec 251, Movement_2C4C
+    ActorCommandExec 251, BlackTower_Movement_WalkAwayDoor_Npc251
     ActorCommandWait
     CallDoorEvent 0, 0
     ActorDelete 251
@@ -1691,11 +1691,11 @@ L_1AE5:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1B32
-    ActorCommandExec 255, Movement_2C5C
+    ActorCommandExec 255, BlackTower_Movement_WalkAwayDoor_Player_3
     VMJump L_1B3A
 
 L_1B32:
-    ActorCommandExec 255, Movement_2C6C
+    ActorCommandExec 255, BlackTower_Movement_WalkAwayDoor_Player_4
 
 L_1B3A:
     ActorCommandWait
@@ -1707,10 +1707,10 @@ L_1B3A:
 BlackTower_Global_WalkAway_2:
     ActorsPauseAll
     GetVersion 0x8020
-    ActorCommandExec 255, Movement_2CB4
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_2_Player
     ActorWalkRoute 251, 6, 1, 4, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_2C10
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_2
     ActorCommandWait
     ActorWalkRoute 251, 3, 7, 4, 8, 1
     ActorCommandWait
@@ -1729,7 +1729,7 @@ L_1BA5:
     ActorMessageClose
     ActorWalkRoute 251, 6, 0, 4, 8, 0
     ActorCommandWait
-    ActorCommandExec 251, Movement_2C8C
+    ActorCommandExec 251, BlackTower_Movement_WalkAway_2_Npc251
     ActorCommandWait
     ActorDelete 251
     VMCall L_242D
@@ -1741,9 +1741,9 @@ L_1BA5:
 BlackTower_Global_WalkAway_3:
     ActorsPauseAll
     GetVersion 0x8020
-    ActorCommandExec 255, Movement_2CB4
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_2_Player
     ActorCommandWait
-    ActorCommandExec 255, Movement_2C10
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_2
     ActorCommandWait
     ActorWalkRoute 251, 3, 7, 4, 8, 1
     ActorCommandWait
@@ -1762,7 +1762,7 @@ L_1C2E:
     ActorMessageClose
     ActorWalkRoute 251, 6, 13, 4, 8, 0
     ActorCommandWait
-    ActorCommandExec 251, Movement_2C94
+    ActorCommandExec 251, BlackTower_Movement_WalkAway_3_Npc251
     ActorCommandWait
     ActorDelete 251
     VMCall L_242D
@@ -1775,9 +1775,9 @@ BlackTower_Global_WalkAway_4:
     ActorsPauseAll
     GetVersion 0x8020
     ActorWalkRoute 251, 1, 7, 0, 8, 0
-    ActorCommandExec 255, Movement_2CA4
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_2C10
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_2
     ActorCommandWait
     ActorWalkRoute 251, 6, 4, 0, 8, 0
     ActorCommandWait
@@ -1796,7 +1796,7 @@ L_1CC5:
     ActorMessageClose
     ActorWalkRoute 251, 0, 7, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 251, Movement_2CBC
+    ActorCommandExec 251, BlackTower_Movement_WalkAway_4_Npc251
     ActorCommandWait
     ActorDelete 251
     VMCall L_242D
@@ -1808,9 +1808,9 @@ L_1CC5:
 BlackTower_Global_AreaComplete:
     ActorsPauseAll
     GetVersion 0x8020
-    ActorCommandExec 255, Movement_2C10
+    ActorCommandExec 255, BlackTower_Movement_WalkAway_Player_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_2C84
+    ActorCommandExec 255, BlackTower_Movement_AreaComplete_Player_1
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -1850,21 +1850,21 @@ L_1DA6:
     ActorMessageClose
     ActorWalkRoute 255, 7, 11, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_2BC4
+    ActorCommandExec 255, BlackTower_Movement_ChangeRoom3_Player
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1DE5
-    ActorCommandExec 1, Movement_2C9C
+    ActorCommandExec 1, BlackTower_Movement_AreaComplete_Npc1
     VMJump L_1DED
 
 L_1DE5:
-    ActorCommandExec 0, Movement_2C9C
+    ActorCommandExec 0, BlackTower_Movement_AreaComplete_Npc1
 
 L_1DED:
     VMSleep 5
-    ActorCommandExec 255, Movement_2CC4
+    ActorCommandExec 255, BlackTower_Movement_AreaComplete_Player_2
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -1881,7 +1881,7 @@ L_1E1C:
     SEWait
     ActorWalkRoute 255, 6, 11, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_2BA0
+    ActorCommandExec 255, BlackTower_Movement_ChangeRoom1_Player
     ActorCommandWait
     FlagSet EVENT_FLAG_0x0352
     FlagSet EVENT_FLAG_0x0353
@@ -2753,69 +2753,69 @@ L_2B2B:
     VMReturn
     .balign 4, 0
 
-Movement_2B30:
+BlackTower_Movement_Receptionist_Actor_2:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_2B44:
+BlackTower_Movement_Receptionist_Actor_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_2B58:
+BlackTower_Movement_ElevatorGuide_Actor_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_2B64:
+BlackTower_Movement_ElevatorGuide_Actor_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_2B70:
+BlackTower_Movement_Receptionist_Player_1:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_2B80:
+BlackTower_Movement_Receptionist_Player_2:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_2B90:
+BlackTower_Movement_Elevator_Player_1:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_2BA0:
+BlackTower_Movement_ChangeRoom1_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_2BAC:
+BlackTower_Movement_ChangeRoom2_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_2BB8:
+BlackTower_Movement_ChangeRoom4_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_2BC4:
+BlackTower_Movement_ChangeRoom3_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_2BD0:
+BlackTower_Movement_ElevatorGuide_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 2
@@ -2823,7 +2823,7 @@ Movement_2BD0:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_2BE8:
+BlackTower_Movement_ElevatorGuide_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 2
@@ -2831,19 +2831,19 @@ Movement_2BE8:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_2C00:
+BlackTower_Movement_Elevator_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_2C08:
+BlackTower_Movement_WalkAway_Npc251:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_2C10:
+BlackTower_Movement_WalkAway_Player_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_2C18:
+BlackTower_Movement_WalkAwayDoor_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -2851,7 +2851,7 @@ Movement_2C18:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_2C30:
+BlackTower_Movement_WalkAwayDoor_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
@@ -2860,19 +2860,19 @@ Movement_2C30:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_2C4C:
+BlackTower_Movement_WalkAwayDoor_Npc251:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_2C5C:
+BlackTower_Movement_WalkAwayDoor_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_2C6C:
+BlackTower_Movement_WalkAwayDoor_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
@@ -2880,52 +2880,52 @@ Movement_2C6C:
     Move MOVEMENT_WALK_LEFT_8F, 3
     MoveEnd
 
-Movement_2C84:
+BlackTower_Movement_AreaComplete_Player_1:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_2C8C:
+BlackTower_Movement_WalkAway_2_Npc251:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_2C94:
+BlackTower_Movement_WalkAway_3_Npc251:
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
-Movement_2C9C:
+BlackTower_Movement_AreaComplete_Npc1:
     Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
 
-Movement_2CA4:
+BlackTower_Movement_WalkAway_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_2CAC:
+BlackTower_Movement_AreaTrainer_Player:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_2CB4:
+BlackTower_Movement_WalkAway_2_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_2CBC:
+BlackTower_Movement_WalkAway_4_Npc251:
     Move MOVEMENT_WALK_LEFT_8F, 3
     MoveEnd
 
-Movement_2CC4:
+BlackTower_Movement_AreaComplete_Player_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_2CD8:
+BlackTower_Movement_AreaTrainer_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_2CEC:
+BlackTower_Movement_AreaTrainer_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

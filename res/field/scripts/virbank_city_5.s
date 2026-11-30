@@ -102,7 +102,7 @@ VirbankCity5_Npc_RivalFerry:
     // "I'm going to look for Team Plasma!\nI can't forgive those guys![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity5_Text_ImGoingLookTeam, 3, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_01FC
+    ActorCommandExec 3, VirbankCity5_Movement_RivalFerry_Npc3
     ActorCommandWait
     // "Hey, captain!\nShow us that ship you're so proud of![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity5_Text_HeyCaptainShowUs, 3, 2, 0
@@ -115,7 +115,7 @@ VirbankCity5_Npc_RivalFerry:
     VMJump L_017E
 
 L_016E:
-    ActorCommandExec 255, Movement_01FC
+    ActorCommandExec 255, VirbankCity5_Movement_RivalFerry_Npc3
     ActorCommandWait
     VMJump L_017E
 
@@ -158,7 +158,7 @@ L_01D6:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_01FC:
+VirbankCity5_Movement_RivalFerry_Npc3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1

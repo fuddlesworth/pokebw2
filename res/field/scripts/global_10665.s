@@ -161,8 +161,8 @@ L_0256:
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
     ActorSetGPosition 255, 42, 0, 15, 2
-    ActorCommandExec 251, Movement_0AD4
-    ActorCommandExec 255, Movement_0AD4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_1
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Npc251_1
     ActorCommandWait
     ShowPortraits 3
     EvCameraInit
@@ -176,9 +176,9 @@ L_0256:
     // "The Driftveil Tournament\nstarts now![f000]븁\u0000\nFirst-timer [f000]Ā\u0001\u0001 enters![f000]븁\u0000"
     InfoMessage Global10665_Text_DriftveilTournamentStartsNow, 1
     InfoMessageClose
-    ActorCommandExec 255, Movement_0ADC
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0AE4
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_2
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 146
     ActorCommandWait
     EvCameraWait
@@ -188,7 +188,7 @@ L_0256:
 L_0315:
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
-    ActorCommandExec 251, Movement_0AD4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_1
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -197,7 +197,7 @@ L_0315:
     ShowPortraits 3
     FadeInBlack
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 48
-    ActorCommandExec 255, Movement_0A84
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_3
     EvCameraWait
     FadeWait
     ActorCommandWait
@@ -212,9 +212,9 @@ L_037F:
     FadeExWait
     ShowOpponentLine7 1
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0ADC
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Player_1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0A8C
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_2
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 78
     VMSleep 20
     FadeEx 3, 0, 16, 2
@@ -252,8 +252,8 @@ L_0436:
     ShowOpponentLine 0, 251
     ActorMessageClose
     SEStop
-    ActorCommandExec 255, Movement_0B08
-    ActorCommandExec 251, Movement_0AFC
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_3
     ActorCommandWait
     CallBattle 0x8027
     SEPlay SEQ_SE_SW_WBT_07
@@ -286,9 +286,9 @@ L_04F1:
     InfoMessageClose
     ShowOpponentLine 5, 251
     ActorMessageClose
-    ActorCommandExec 251, Movement_0A9C
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_4
     ActorCommandWait
-    ActorCommandExec 255, Movement_0AA4
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_5
     ActorCommandWait
     ActorDelete 251
     VMJump L_0539
@@ -301,7 +301,7 @@ L_0519:
     InfoMessageClose
     ShowOpponentLine 6, 251
     ActorMessageClose
-    ActorCommandExec 255, Movement_0AF4
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_6
     ActorCommandWait
 
 L_0539:
@@ -322,7 +322,7 @@ L_053D:
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
     ActorSetGPosition 255, 31, 0, 15, 2
-    ActorCommandExec 251, Movement_0AD4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_1
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -332,7 +332,7 @@ L_053D:
     FadeInBlack
     SEPlay SEQ_SE_SW_WBT_02
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 30
-    ActorCommandExec 255, Movement_0AAC
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_7
     EvCameraWait
     FadeWait
     WorkSetConst 0x802c, 0
@@ -347,10 +347,10 @@ L_053D:
     FadeExWait
     ShowOpponentLine7 1
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0ADC
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_SW_WBT_07
-    ActorCommandExec 251, Movement_0AB4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_5
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 78
     VMSleep 20
     FadeEx 3, 0, 16, 2
@@ -391,8 +391,8 @@ L_06BB:
     ShowOpponentLine 1, 251
     ActorMessageClose
     SEStop
-    ActorCommandExec 255, Movement_0B08
-    ActorCommandExec 251, Movement_0AFC
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_3
     ActorCommandWait
     CallBattle 0x8027
     SEPlay SEQ_SE_SW_WBT_07
@@ -429,9 +429,9 @@ L_077E:
     VMSleep 60
     ShowOpponentLine 5, 251
     ActorMessageClose
-    ActorCommandExec 251, Movement_0AC4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_6
     ActorCommandWait
-    ActorCommandExec 255, Movement_0ACC
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_8
     ActorCommandWait
     ActorDelete 251
     VMJump L_07DE
@@ -447,7 +447,7 @@ L_07B2:
     VMSleep 60
     ShowOpponentLine 6, 251
     ActorMessageClose
-    ActorCommandExec 255, Movement_0AF4
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_6
     ActorCommandWait
 
 L_07DE:
@@ -467,8 +467,8 @@ L_07E0:
     GetOpponentObjCode EVENT_WORK_0x4020
     ActorNew 3, 15, 3, 251, 162, 0
     ActorSetGPosition 255, 42, 0, 15, 2
-    ActorCommandExec 251, Movement_0AD4
-    ActorCommandExec 255, Movement_0AD4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_1
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Npc251_1
     ActorCommandWait
     ShowPortraits 3
     SwitchLights 0, 1
@@ -483,7 +483,7 @@ L_07E0:
     VMSleep 30
     VMCall L_16D1
     SEPlay SEQ_SE_SW_WBT_07
-    ActorCommandExec 255, Movement_0ADC
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_1
     ActorCommandWait
     SwitchLights 1, 1
     BGMChangeMap
@@ -497,7 +497,7 @@ L_07E0:
 
 L_08B6:
     SEPlay SEQ_SE_SW_WBT_01
-    ActorCommandExec 255, Movement_0AE4
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_2
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 146
     VMCall L_0FEF
     ActorCommandWait
@@ -521,7 +521,7 @@ L_08B6:
     FadeExWait
     ShowOpponentLine7 1
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0ADC
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Player_1
     ActorCommandWait
     SwitchLights 1, 0
     VMCall L_17EE
@@ -534,7 +534,7 @@ L_08B6:
 
 L_0979:
     SEPlay SEQ_SE_SW_WBT_01
-    ActorCommandExec 251, Movement_0AEC
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_7
     EvCameraMoveTo 2008, 0, 0xfd000, 0x172000, 0x2001f, 0xe7000, 146
     VMCall L_11FA
     ActorCommandWait
@@ -569,8 +569,8 @@ L_09DE:
     ShowOpponentLine 2, 251
     ActorMessageClose
     SEStop
-    ActorCommandExec 255, Movement_0B08
-    ActorCommandExec 251, Movement_0AFC
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_4
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_3
     ActorCommandWait
     SEPlay SEQ_SE_SW_WBT_19
     PlayCrowd 3
@@ -599,68 +599,68 @@ L_0A7C:
     VMReturn
     .balign 4, 0
 
-Movement_0A84:
+WorldTournamentMatch_Movement_Announcer_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
 
-Movement_0A8C:
+WorldTournamentMatch_Movement_Announcer_Npc251_2:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_RIGHT_2F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0A9C:
+WorldTournamentMatch_Movement_Announcer_Npc251_4:
     Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
-Movement_0AA4:
+WorldTournamentMatch_Movement_Announcer_Player_5:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0AAC:
+WorldTournamentMatch_Movement_Announcer_Player_7:
     Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
 
-Movement_0AB4:
+WorldTournamentMatch_Movement_Announcer_Npc251_5:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_RIGHT_2F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0AC4:
+WorldTournamentMatch_Movement_Announcer_Npc251_6:
     Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
-Movement_0ACC:
+WorldTournamentMatch_Movement_Announcer_Player_8:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0AD4:
+WorldTournamentMatch_Movement_Announcer_Npc251_1:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0ADC:
+WorldTournamentMatch_Movement_Announcer_Player_1:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0AE4:
+WorldTournamentMatch_Movement_Announcer_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 17
     MoveEnd
 
-Movement_0AEC:
+WorldTournamentMatch_Movement_Announcer_Npc251_7:
     Move MOVEMENT_WALK_RIGHT_8F, 17
     MoveEnd
 
-Movement_0AF4:
+WorldTournamentMatch_Movement_Announcer_Player_6:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0AFC:
+WorldTournamentMatch_Movement_Announcer_Npc251_3:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_SET_ANIM10, 1
     MoveEnd
 
-Movement_0B08:
+WorldTournamentMatch_Movement_Announcer_Player_4:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_22F_INIT, 1
     MoveEnd
@@ -813,8 +813,8 @@ L_0CE9:
     // "Let's mix them![f000]븁\u0000"
     ScreamMessage Global10665_Text_LetsMixThem, 1
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0D80
-    ActorCommandExec 255, Movement_0D78
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_8
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_9
     ActorCommandWait
     WordSetPickSpecies 0, 0x8030
     MultiMessage 56, 3, 3, 1
@@ -823,8 +823,8 @@ L_0CE9:
     VMSleep 60
     MessageWindowCloseNumber 1
     MessageWindowCloseNumber 2
-    ActorCommandExec 251, Movement_0D98
-    ActorCommandExec 255, Movement_0D88
+    ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_9
+    ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_10
     ActorCommandWait
     WordSetPlayerName 0
     WordSetPickSpecies 1, 0x8030
@@ -864,21 +864,21 @@ L_0CE9:
     .byte 0x80
     .balign 4, 0
 
-Movement_0D78:
+WorldTournamentMatch_Movement_Announcer_Player_9:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0D80:
+WorldTournamentMatch_Movement_Announcer_Npc251_8:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0D88:
+WorldTournamentMatch_Movement_Announcer_Player_10:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0D98:
+WorldTournamentMatch_Movement_Announcer_Npc251_9:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1

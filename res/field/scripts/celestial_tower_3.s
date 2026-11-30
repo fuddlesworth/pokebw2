@@ -53,14 +53,14 @@ CelestialTower3_Npc_NurseryAideIlse:
     VMJumpIf CMP_STACK, L_00E7
     ActorWalkRoute 2, 14, 9, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 2, Movement_024C
+    ActorCommandExec 2, CelestialTower3_Movement_NurseryAideIlse_NurseryAide_1
     ActorCommandWait
     VMJump L_0101
 
 L_00E7:
     ActorWalkRoute 2, 14, 7, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 2, Movement_0254
+    ActorCommandExec 2, CelestialTower3_Movement_NurseryAideIlse_NurseryAide_2
     ActorCommandWait
 
 L_0101:
@@ -136,13 +136,13 @@ L_01CC:
 CelestialTower3_Trigger_SchoolKidAlberta:
     ActorsPauseAll
     TrainerBGMPlayPush TRAINER_SCHOOL_KID_ALBERTA
-    ActorCommandExec 3, Movement_026C
+    ActorCommandExec 3, CelestialTower3_Movement_SchoolKidAlberta_SchoolKidF
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
     ActorWalkRoute 3, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_024C
+    ActorCommandExec 255, CelestialTower3_Movement_NurseryAideIlse_NurseryAide_1
     ActorCommandWait
     // "Thanks to my little Litwick's light,\nmy victory is coming into view![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_ThanksLittleLitwicksLight, 3, 0, 0
@@ -162,11 +162,11 @@ CelestialTower3_Trigger_SchoolKidAlberta:
     ActorsUnpauseAll
     VMHalt
 
-Movement_024C:
+CelestialTower3_Movement_NurseryAideIlse_NurseryAide_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0254:
+CelestialTower3_Movement_NurseryAideIlse_NurseryAide_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -174,6 +174,6 @@ Movement_0254:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_026C:
+CelestialTower3_Movement_SchoolKidAlberta_SchoolKidF:
     Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd

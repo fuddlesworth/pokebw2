@@ -57,7 +57,7 @@ PinwheelForest2_Trigger_GormCheren:
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 255, 43, 30, 0, 8, 1
-    ActorCommandExec 21, Movement_01F8
+    ActorCommandExec 21, PinwheelForest2_Movement_GormCheren_Npc21_1
     ActorCommandWait
     ActorNew 43, 41, 0, 251, 190, 0
     ActorWalkRoute 251, 43, 32, 0, 4, 1
@@ -65,8 +65,8 @@ PinwheelForest2_Trigger_GormCheren:
     // "Gorm: Boo![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_GormBoo, 251, 4, 1
     ActorMessageClose
-    ActorCommandExec 255, Movement_01EC
-    ActorCommandExec 21, Movement_01EC
+    ActorCommandExec 255, PinwheelForest2_Movement_GormCheren_Player_1
+    ActorCommandExec 21, PinwheelForest2_Movement_GormCheren_Player_1
     ActorCommandWait
     // "I am Gorm. I was once one\nof Team Plasma's Seven Sages.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_AmGormOnceOne, 251, 4, 0
@@ -79,15 +79,15 @@ PinwheelForest2_Trigger_GormCheren:
     // "A man who has committed a mistake\nand doesn't correct it[f000]븀\u0000\nis committing another mistake.[f000]븁\u0000\nDo you understand what this means?[f000]븁\u0000\nAvoiding all mistakes is impossible,\nbut not fixing mistakes you've made--[f000]븀\u0000\nthat is truly foolish.[f000]븁\u0000\nThat being said, this doesn't\nreally concern you, does it?[f000]븁\u0000\nWell then, Trainers, may you and your\nPokémon be well.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_ManWhoHasCommitted, 251, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0210
+    ActorCommandExec 251, PinwheelForest2_Movement_GormCheren_Npc251
     VMSleep 16
-    ActorCommandExec 255, Movement_059C
-    ActorCommandExec 21, Movement_059C
+    ActorCommandExec 255, PinwheelForest2_Movement_GormCheren_Player_2
+    ActorCommandExec 21, PinwheelForest2_Movement_GormCheren_Player_2
     ActorCommandWait
     // "Cheren: You know...[f000]븁\u0000\nIf it wasn't for Ghetsis,\nhe might've chosen another path...[f000]븁\u0000\nOr maybe not. He was the one who\ndecided to follow Ghetsis, after all...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_CherenKnowIfWasnt, 21, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 21, Movement_0594
+    ActorCommandExec 21, PinwheelForest2_Movement_GormCheren_Npc21_2
     ActorCommandWait
     // "That aside, thank you![f000]븁\u0000\nYour help made this\ninvestigation go smoothly.[f000]븁\u0000\nThis is my thanks!\nCome on, just take it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_AsideThankHelpMade, 21, 0, 0
@@ -102,7 +102,7 @@ PinwheelForest2_Trigger_GormCheren:
     // "OK! Be seeing you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_OkSeeing, 21, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 21, Movement_0208
+    ActorCommandExec 21, PinwheelForest2_Movement_GormCheren_Npc21_3
     ActorCommandWait
     ActorDelete 21
     ActorDelete 251
@@ -117,22 +117,22 @@ PinwheelForest2_Trigger_GormCheren:
     VMHalt
     .balign 4, 0
 
-Movement_01EC:
+PinwheelForest2_Movement_GormCheren_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01F8:
+PinwheelForest2_Movement_GormCheren_Npc21_1:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0208:
+PinwheelForest2_Movement_GormCheren_Npc21_3:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0210:
+PinwheelForest2_Movement_GormCheren_Npc251:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
@@ -182,7 +182,7 @@ L_02B4:
     VMStackPush 0x8024
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_02D1
-    ActorCommandExec 21, Movement_059C
+    ActorCommandExec 21, PinwheelForest2_Movement_GormCheren_Player_2
     ActorCommandWait
 
 L_02D1:
@@ -215,7 +215,7 @@ L_0302:
     PlayerSetSpecialSequence 1
 
 L_0342:
-    ActorCommandExec 255, Movement_055C
+    ActorCommandExec 255, PinwheelForest2_Movement_CherenMeeting_Player_1
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -238,13 +238,13 @@ L_0342:
     VMJump L_03D6
 
 L_03A6:
-    ActorCommandExec 21, Movement_053C
+    ActorCommandExec 21, PinwheelForest2_Movement_CherenMeeting_Npc21_1
     ActorCommandWait
     // "We don't know how many there are,\nso splitting up doesn't seem like[f000]븀\u0000\na very good tactic.[f000]븁\u0000\nGot it! I'll wait here until\nyou're ready to go![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_WeDontKnowHow, 21, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 21, Movement_057C
-    ActorCommandExec 255, Movement_0554
+    ActorCommandExec 21, PinwheelForest2_Movement_CherenMeeting_Npc21_2
+    ActorCommandExec 255, PinwheelForest2_Movement_CherenMeeting_Player_2
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x400f, 1
 
@@ -254,8 +254,8 @@ L_03D6:
 L_03D8:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 255, Movement_0594
-    ActorCommandExec 254, Movement_057C
+    ActorCommandExec 255, PinwheelForest2_Movement_GormCheren_Npc21_2
+    ActorCommandExec 254, PinwheelForest2_Movement_CherenMeeting_Npc21_2
     ActorCommandWait
     // "Cheren: Stop![f000]븁\u0000\nIf you go past here, we'll leave\nthe Pinwheel Forest.[f000]븁\u0000\nWe still haven't found Team Plasma,\nbut do you need to leave for a minute?"
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_CherenStopIfGo, 254, 0, 0
@@ -277,8 +277,8 @@ L_03D8:
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 21, 67, 69, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 21, Movement_059C
-    ActorCommandExec 255, Movement_0554
+    ActorCommandExec 21, PinwheelForest2_Movement_GormCheren_Player_2
+    ActorCommandExec 255, PinwheelForest2_Movement_CherenMeeting_Player_2
     ActorCommandWait
     VMJump L_048D
 
@@ -287,7 +287,7 @@ L_046F:
     ActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_ThankGoodOpportunitySee, 254, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_055C
+    ActorCommandExec 255, PinwheelForest2_Movement_CherenMeeting_Player_1
     ActorCommandWait
     ActorPairSetMoveEnable 0
 
@@ -302,7 +302,7 @@ PinwheelForest2_Npc_LegendaryPokemon:
     ParentActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_LegendaryPokemonTrueReally, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 24, Movement_059C
+    ActorCommandExec 24, PinwheelForest2_Movement_GormCheren_Player_2
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -367,7 +367,7 @@ PinwheelForest2_Sign_TrainerTips:
     ActorsUnpauseAll
     VMHalt
 
-Movement_053C:
+PinwheelForest2_Movement_CherenMeeting_Npc21_1:
     Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -375,11 +375,11 @@ Movement_053C:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0554:
+PinwheelForest2_Movement_CherenMeeting_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_055C:
+PinwheelForest2_Movement_CherenMeeting_Player_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -392,7 +392,7 @@ Movement_055C:
     .byte 0xfe
     .balign 4, 0
 
-Movement_057C:
+PinwheelForest2_Movement_CherenMeeting_Npc21_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -400,11 +400,11 @@ Movement_057C:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0594:
+PinwheelForest2_Movement_GormCheren_Npc21_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_059C:
+PinwheelForest2_Movement_GormCheren_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

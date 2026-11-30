@@ -67,21 +67,21 @@ L_0105:
     PepQuizGenerate 0x8028, 0x8025, 0x8026, 0x8027
     WorkSetConst 0x8028, 0
     WordSetPlayerName 0
-    ActorCommandExec 0, Movement_03F8
+    ActorCommandExec 0, IcirrusCity4_Movement_TvShow_Npc0_1
     ActorCommandWait
     BGMPlay SEQ_BGM_E_TSURETEKE2
-    ActorCommandExec 0, Movement_0400
+    ActorCommandExec 0, IcirrusCity4_Movement_TvShow_Npc0_2
     ActorCommandWait
     // "Wye: Hi!\nThis way, pleeeeease![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeHiWayPleeeeease, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_040C
-    ActorCommandExec 255, Movement_0418
+    ActorCommandExec 0, IcirrusCity4_Movement_TvShow_Npc0_3
+    ActorCommandExec 255, IcirrusCity4_Movement_TvShow_Player_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_043C
-    ActorCommandExec 2, Movement_0444
+    ActorCommandExec 1, IcirrusCity4_Movement_TvShow_Npc1
+    ActorCommandExec 2, IcirrusCity4_Movement_TvShow_SchoolKidF_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0424
+    ActorCommandExec 0, IcirrusCity4_Movement_TvShow_Npc0_4
     ActorCommandWait
     // "Wye: Exciting! Thrilling! Zippy! Chilling!\nIt's “Pep Quiz\"![f000]븁\u0000\nToday's challenger is--this person![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeExcitingThrillingZippy, 0, 0, 0
@@ -89,7 +89,7 @@ L_0105:
     // "Aha: Hiya, welcome![f000]븁\u0000\n“Pep Quiz\" starts NOW![f000]븁\u0000\nAnswer lots of quizzy questions,\nand watch your brain get brainier![f000]븁\u0000\nLet's start...with...a question![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaHiyaWelcomePep, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 2, Movement_044C
+    ActorCommandExec 2, IcirrusCity4_Movement_TvShow_SchoolKidF_2
     ActorCommandWait
     // "Ditoh: Good luck![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGoodLuck, 2, 0, 0
@@ -100,12 +100,12 @@ L_0105:
     MEWait
     ActorMessage MSGFILE_SCRIPT, 0x8025, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_0454
+    ActorCommandExec 0, IcirrusCity4_Movement_TvShow_Npc0_5
     ActorCommandWait
     // "Wye: Oh, my! It's tremendously difficult!\nCan the challenger answer this?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeOhItsTremendously, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 2, Movement_0488
+    ActorCommandExec 2, IcirrusCity4_Movement_TvShow_SchoolKidF_3
     ActorCommandWait
     // "Ditoh: H-i-n-t! H-i-n-t![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohHNT, 2, 0, 0
@@ -152,12 +152,12 @@ L_0280:
     // "Aha: Woo-hoo!\nThat is c-o-r-r-e-c-t![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaWooHooC, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_0498
+    ActorCommandExec 0, IcirrusCity4_Movement_TvShow_Npc0_6
     ActorCommandWait
     // "Wye: You go! Yeah, you do![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeGoYeah, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 2, Movement_0488
+    ActorCommandExec 2, IcirrusCity4_Movement_TvShow_SchoolKidF_3
     ActorCommandWait
     // "Ditoh: Yeah! Yeah! Good hustle![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohYeahYeahGood, 2, 0, 0
@@ -174,12 +174,12 @@ L_02F1:
     // "Aha: Oh, no. Too bad!\nThat's not right, 'cause you are wrong![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_AhaOhNoToo, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_04A0
+    ActorCommandExec 0, IcirrusCity4_Movement_TvShow_Npc0_7
     ActorCommandWait
     // "Wye: Aww... Sadness...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_WyeAwwSadness, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 2, Movement_0488
+    ActorCommandExec 2, IcirrusCity4_Movement_TvShow_SchoolKidF_3
     ActorCommandWait
     // "Ditoh: Good hustle!\nGustle! Gustle![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity4_Text_DitohGoodHustleGustle, 2, 0, 0
@@ -193,7 +193,7 @@ L_0349:
     SEPlay SEQ_SE_FLD_10
     ActorNew 4, 5, 1, 251, 110, 0
     SEWait
-    ActorCommandExec 255, Movement_0430
+    ActorCommandExec 255, IcirrusCity4_Movement_TvShow_Player_2
     ActorCommandWait
     ActorDelete 251
     VMStackPush 0x8000
@@ -249,48 +249,48 @@ IcirrusCity4_Npc_SchoolKid:
     VMHalt
     .balign 4, 0
 
-Movement_03F8:
+IcirrusCity4_Movement_TvShow_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0400:
+IcirrusCity4_Movement_TvShow_Npc0_2:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 3
     Move MOVEMENT_WALK_DOWN_4F, 3
     MoveEnd
 
-Movement_040C:
+IcirrusCity4_Movement_TvShow_Npc0_3:
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0418:
+IcirrusCity4_Movement_TvShow_Player_1:
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0424:
+IcirrusCity4_Movement_TvShow_Npc0_4:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0430:
+IcirrusCity4_Movement_TvShow_Player_2:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_043C:
+IcirrusCity4_Movement_TvShow_Npc1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0444:
+IcirrusCity4_Movement_TvShow_SchoolKidF_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_044C:
+IcirrusCity4_Movement_TvShow_SchoolKidF_2:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 4
     MoveEnd
 
-Movement_0454:
+IcirrusCity4_Movement_TvShow_Npc0_5:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -305,17 +305,17 @@ Movement_0454:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0488:
+IcirrusCity4_Movement_TvShow_SchoolKidF_3:
     Move MOVEMENT_JUMP_UP_1_G8F, 1
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_JUMP_UP_1_G8F, 1
     MoveEnd
 
-Movement_0498:
+IcirrusCity4_Movement_TvShow_Npc0_6:
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
 
-Movement_04A0:
+IcirrusCity4_Movement_TvShow_Npc0_7:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_FACE_RIGHT, 1

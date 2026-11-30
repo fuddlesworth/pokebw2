@@ -9,7 +9,7 @@ NpcWildBattle_Global_WildBattle:
     WorkSetConst 0x8020, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 0x8011, Movement_0128
+    ActorCommandExec 0x8011, NpcWildBattle_Movement_WildBattle_Actor
     ActorCommandWait
     ActorGetUserParam 0x8011, 0, 0x8020
     VMStackPush 0x8020
@@ -46,7 +46,7 @@ NpcWildBattle_Global_WildBattleFlag:
     WorkSetConst 0x8021, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 0x8011, Movement_0128
+    ActorCommandExec 0x8011, NpcWildBattle_Movement_WildBattle_Actor
     ActorCommandWait
     ActorGetUserParam 0x8011, 0, 0x8021
     VMStackPush 0x8021
@@ -89,6 +89,6 @@ L_0125:
     VMReturn
     .balign 4, 0
 
-Movement_0128:
+NpcWildBattle_Movement_WildBattle_Actor:
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
     MoveEnd

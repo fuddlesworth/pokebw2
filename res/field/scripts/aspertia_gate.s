@@ -20,7 +20,7 @@ AspertiaGate_Bg_GateBoard:
 
 AspertiaGate_Trigger_PokemonHealthCheck:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_0224
+    ActorCommandExec 0, AspertiaGate_Movement_PokemonHealthCheck_Npc0
     ActorCommandWait
     WordSetPlayerName 0
     // "Hey! [f000]Ā\u0001\u0000!\nYou can't go without...[f000]븁\u0000\n...Oh?[f000]븁\u0000"
@@ -31,7 +31,7 @@ AspertiaGate_Trigger_PokemonHealthCheck:
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007A
-    ActorCommandExec 255, Movement_0204
+    ActorCommandExec 255, AspertiaGate_Movement_PokemonHealthCheck_Player
     VMJump L_0088
 
 L_007A:
@@ -148,7 +148,7 @@ L_01FD:
     VMHalt
     .balign 4, 0
 
-Movement_0204:
+AspertiaGate_Movement_PokemonHealthCheck_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -158,6 +158,6 @@ Movement_0204:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0224:
+AspertiaGate_Movement_PokemonHealthCheck_Npc0:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

@@ -27,13 +27,13 @@ L_0048:
     SystemMessageClose
     VMReturn
 
-Movement_0054:
+FieldMove_Movement_Unused:
     Move MOVEMENT_DASH_DOWN_6F, 1
     MoveEnd
 
 L_005C:
     PlayerSetSpecialSequence 128
-    ActorCommandExec 255, Movement_0054
+    ActorCommandExec 255, FieldMove_Movement_Unused
     ActorCommandWait
     VMReturn
 

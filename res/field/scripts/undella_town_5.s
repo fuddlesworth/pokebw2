@@ -10,7 +10,7 @@ UndellaTown5_Event_ElesaSkylaScene:
     EvCameraUnbind
     EvCameraMoveTo 9694, 0, 0xecfca, 0x68000, 0x53000, 0x58000, 1
     EvCameraWait
-    ActorCommandExec 255, Movement_02A8
+    ActorCommandExec 255, UndellaTown5_Movement_ElesaSkylaScene_Player
     ActorCommandWait
     FadeInBlackQ
     EvCameraReturn 60
@@ -19,7 +19,7 @@ UndellaTown5_Event_ElesaSkylaScene:
     // "Elesa: Skyla,\ncan I ask you a favor?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaSkylaCanAsk, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0290
+    ActorCommandExec 0, UndellaTown5_Movement_ElesaSkylaScene_Npc0
     ActorCommandWait
     // "Skyla: Sure, what's up?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaSureWhatsUp, 0, 0, 0
@@ -30,7 +30,7 @@ UndellaTown5_Event_ElesaSkylaScene:
     // "Skyla: A PR makeover?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaPrMakeover, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02B0
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_1
     ActorCommandWait
     // "Elesa: That's right![f000]븁\u0000\nHere's the thing. I make what everyone\nthinks is cool into a reality, right?[f000]븁\u0000\nWell, I get to do what I want to do,\nand while being a model may be difficult,[f000]븀\u0000\nmost importantly, it's fun![f000]븁\u0000\nBut the hard parts are really hard.\nI mean, everyone judges me[f000]븀\u0000\nsimply based on my appearance.[f000]븁\u0000\nPeople say that I'm reserved,\nand that I don't look like the[f000]븀\u0000\ntype who would tell jokes![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaThatsRightHeres, 1, 0, 0
@@ -38,17 +38,17 @@ UndellaTown5_Event_ElesaSkylaScene:
     MultiMessage 5, 8, 5, 1
     VMSleep 50
     MessageWindowCloseNumber 1
-    ActorCommandExec 1, Movement_02B8
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_2
     ActorCommandWait
     // "Elesa: So, I've been thinking about\nit constantly since then![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaIveBeenThinking, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02C4
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_3
     ActorCommandWait
     // "A sophisticated joke![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SophisticatedJoke, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02CC
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_4
     ActorCommandWait
     // "How should I put it...[f000]븁\u0000\nMy looks suggest that\nI'm not a lot of fun.[f000]븁\u0000\nBut I'll tear down that mistaken\nimage with my own hands![f000]븁\u0000\nI'll say something silly and give someone\nan opportunity to call me out,[f000]븀\u0000\nso we can all have a good laugh![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_HowShouldPutLooks, 1, 0, 0
@@ -56,17 +56,17 @@ UndellaTown5_Event_ElesaSkylaScene:
     // "Skyla: Uh... OK...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaUhOk, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02B8
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_2
     ActorCommandWait
     // "Elesa: OK, get a load of this![f000]븁\u0000\nThrow that misbehaving Klink\nin the clink![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaOkGetLoad, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02C4
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_3
     ActorCommandWait
     // "Elesa: Cofagrigus is so cool!\nDon't you *cough* agree, Gus?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaCofagrigusCoolDont, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02C4
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_3
     ActorCommandWait
     // "Elesa: You bought those Fossils from\nClay? Did you buy them on Clay-away?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaBoughtThoseFossils, 1, 0, 0
@@ -77,7 +77,7 @@ UndellaTown5_Event_ElesaSkylaScene:
     // "Skyla: Elesa...[f000]븁\u0000\nThose are just a bunch of bad puns.\nWhere's the joke?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_SkylaElesaThoseJust, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0288
+    ActorCommandExec 1, UndellaTown5_Movement_ElesaSkylaScene_Npc1_5
     ActorCommandWait
     // "Elesa: Exactly! If I make bad puns when\nI'm supposed to be telling a joke,[f000]븀\u0000\ndoesn't it give people even more[f000]븀\u0000\nof an opportunity to tease me[f000]븀\u0000\nand start a funny back-and-forth?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown5_Text_ElesaExactlyIfMake, 1, 0, 0
@@ -148,11 +148,11 @@ UndellaTown5_Event_ElesaSkylaScene:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0288:
+UndellaTown5_Movement_ElesaSkylaScene_Npc1_5:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0290:
+UndellaTown5_Movement_ElesaSkylaScene_Npc0:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -160,23 +160,23 @@ Movement_0290:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_02A8:
+UndellaTown5_Movement_ElesaSkylaScene_Player:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_02B0:
+UndellaTown5_Movement_ElesaSkylaScene_Npc1_1:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
 
-Movement_02B8:
+UndellaTown5_Movement_ElesaSkylaScene_Npc1_2:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_02C4:
+UndellaTown5_Movement_ElesaSkylaScene_Npc1_3:
     Move MOVEMENT_WALK_LEFT_4F, 1
     MoveEnd
 
-Movement_02CC:
+UndellaTown5_Movement_ElesaSkylaScene_Npc1_4:
     Move MOVEMENT_WALK_RIGHT_16F, 2
     MoveEnd

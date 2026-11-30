@@ -131,7 +131,7 @@ L_01FA:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025D
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0310
+    ActorCommandExec 0, Route4_2_Movement_SpeedStatAdvice_AceTrainerF
     ActorCommandWait
     // "Your [f000]ā\u0001\u0000 definitely\nhas the Speed that I like![f000]븁\u0000\nI'm really really happy,\nso I'll give you these![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Route42_Text_DefinitelyHasSpeedLike, 0, 0
@@ -156,7 +156,7 @@ L_025D:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0310
+    ActorCommandExec 0, Route4_2_Movement_SpeedStatAdvice_AceTrainerF
     ActorCommandWait
     // "Your [f000]ā\u0001\u0000 is fast!\nJust like I like them![f000]븁\u0000\nThat makes me really happy,\nso I'll give you this![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Route42_Text_FastJustLikeLike, 0, 0
@@ -177,7 +177,7 @@ L_025D:
 
 L_02C0:
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0310
+    ActorCommandExec 0, Route4_2_Movement_SpeedStatAdvice_AceTrainerF
     ActorCommandWait
     // "Don't worry! There's more to\nPokémon than Speed.[f000]븁\u0000\nBut, today, I'd sure like to see\na Pokémon with Speed greater than [f000]Ȃ\u0001\u0001!"
     ParentActorMessage MSGFILE_SCRIPT, Route42_Text_DontWorryTheresMore, 0, 0
@@ -210,6 +210,6 @@ Route4_2_Npc_AceTrainerM:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0310:
+Route4_2_Movement_SpeedStatAdvice_AceTrainerF:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

@@ -17,10 +17,10 @@ VillageBridge9_Init_Cutscene:
     VMSleep 60
     MessageWindowCloseNumber 2
     VMSleep 30
-    ActorCommandExec 0, Movement_00E4
+    ActorCommandExec 0, VillageBridge9_Movement_Cutscene_Lady_1
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 0, Movement_00FC
+    ActorCommandExec 0, VillageBridge9_Movement_Cutscene_Lady_2
     ActorCommandWait
     // "Eeek![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VillageBridge9_Text_Eeek, 0, 1, 0
@@ -31,13 +31,13 @@ VillageBridge9_Init_Cutscene:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 0, Movement_00EC
+    ActorCommandExec 0, VillageBridge9_Movement_Cutscene_Lady_3
     ActorCommandWait
     // "I'm practicing.\nGet out!![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VillageBridge9_Text_ImPracticingGetOut, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_00F4
-    ActorCommandExec 255, Movement_00F4
+    ActorCommandExec 0, VillageBridge9_Movement_Cutscene_Lady_4
+    ActorCommandExec 255, VillageBridge9_Movement_Cutscene_Lady_4
     ActorCommandWait
     MapChangeWarp ZONE_VILLAGE_BRIDGE, 31, 39, 3
     FlagSet EVENT_FLAG_0x01d2
@@ -54,18 +54,18 @@ VillageBridge9_Init_Cutscene:
     .byte 0xfe
     .balign 4, 0
 
-Movement_00E4:
+VillageBridge9_Movement_Cutscene_Lady_1:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_00EC:
+VillageBridge9_Movement_Cutscene_Lady_3:
     Move MOVEMENT_JUMP_DOWN_1_G8F, 2
     MoveEnd
 
-Movement_00F4:
+VillageBridge9_Movement_Cutscene_Lady_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_00FC:
+VillageBridge9_Movement_Cutscene_Lady_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

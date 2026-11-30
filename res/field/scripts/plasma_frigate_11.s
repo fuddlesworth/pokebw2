@@ -70,7 +70,7 @@ PlasmaFrigate11_Npc_CherenShadowTriad:
 L_00E5:
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_01E4
+    ActorCommandExec 4, PlasmaFrigate11_Movement_CherenShadowTriad_Npc4
     ActorCommandWait
 
 L_00F3:
@@ -163,7 +163,7 @@ PlasmaFrigate11_Npc_GruntFrozenUnova:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01E4:
+PlasmaFrigate11_Movement_CherenShadowTriad_Npc4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

@@ -228,7 +228,7 @@ L_031F:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8008, 2
     RTCallGlobal 10347
-    ActorCommandExec 255, Movement_03EC
+    ActorCommandExec 255, BattleSubway2_Movement_DepotAgentChallenge_Player
     ActorCommandWait
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -259,7 +259,7 @@ L_0391:
     VMReturn
     .balign 4, 0
 
-Movement_03EC:
+BattleSubway2_Movement_DepotAgentChallenge_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -1283,12 +1283,12 @@ L_147D:
     SEPlay SEQ_SE_BDEMO_03
     VMSleep 60
     SEPlay SEQ_SE_BDEMO_01
-    ActorCommandExec 255, Movement_1548
+    ActorCommandExec 255, BattleSubway2_Movement_ChallengeReward_Player_1
     VMStackPush 0x8032
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_14BE
-    ActorCommandExec 2, Movement_155C
+    ActorCommandExec 2, BattleSubway2_Movement_ChallengeReward_Work00_1
 
 L_14BE:
     ActorCommandWait
@@ -1322,14 +1322,14 @@ L_153E:
     VMReturn
     .balign 4, 0
 
-Movement_1548:
+BattleSubway2_Movement_ChallengeReward_Player_1:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_4F, 4
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_155C:
+BattleSubway2_Movement_ChallengeReward_Work00_1:
     Move MOVEMENT_WAIT_4F, 14
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_4F, 4
@@ -1385,12 +1385,12 @@ L_1620:
 
 L_1661:
     FadeExWait
-    ActorCommandExec 255, Movement_16B0
+    ActorCommandExec 255, BattleSubway2_Movement_ChallengeReward_Player_2
     VMStackPush 0x8033
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1686
-    ActorCommandExec 2, Movement_16C4
+    ActorCommandExec 2, BattleSubway2_Movement_ChallengeReward_Work00_2
 
 L_1686:
     ActorCommandWait
@@ -1405,14 +1405,14 @@ L_1686:
     VMReturn
     .balign 4, 0
 
-Movement_16B0:
+BattleSubway2_Movement_ChallengeReward_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WAIT_4F, 8
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_16C4:
+BattleSubway2_Movement_ChallengeReward_Work00_2:
     Move MOVEMENT_WAIT_4F, 16
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2

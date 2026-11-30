@@ -24,10 +24,10 @@ System_Global_HealParty:
     FadeInBlackQ_01A8
     FadeWait
     PlayerSetSpecialSequence 64
-    ActorCommandExec 255, Movement_0120
+    ActorCommandExec 255, System_Movement_HealParty_Player_1
     ActorCommandWait
     PlayerSetSpecialSequence 8
-    ActorCommandExec 255, Movement_0128
+    ActorCommandExec 255, System_Movement_HealParty_Player_2
     ActorCommandWait
     PlayerGetGPosition 0x8020, 0x8021
     WorkSub 0x8021, 2
@@ -44,14 +44,14 @@ System_Global_HealParty:
 
 L_009B:
     PlayerSetSpecialSequence 64
-    ActorCommandExec 255, Movement_0130
+    ActorCommandExec 255, System_Movement_HealParty_Player_3
     ActorCommandWait
     PlayerSetSpecialSequence 8
     VMStackPush 0x8022
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0105
-    ActorCommandExec 0x8011, Movement_0138
+    ActorCommandExec 0x8011, System_Movement_HealParty_Actor_1
     ActorCommandWait
     TrainerCardHasBadge 0x8010, 0
     VMStackPush 0x8010
@@ -79,30 +79,30 @@ L_0105:
     VMHalt
     .balign 4, 0
 
-Movement_0120:
+System_Movement_HealParty_Player_1:
     Move MOVEMENT_STAY_WALK_16F_41F, 1
     MoveEnd
 
-Movement_0128:
+System_Movement_HealParty_Player_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0130:
+System_Movement_HealParty_Player_3:
     Move MOVEMENT_STEP_DOWN_FACE_RIGHT_8F, 1
     MoveEnd
 
-Movement_0138:
+System_Movement_HealParty_Actor_1:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     Move MOVEMENT_WAIT_15F, 1
     MoveEnd
 
 L_0144:
     WorkSetConst 0x8023, 0
-    ActorCommandExec 0x8011, Movement_0170
+    ActorCommandExec 0x8011, System_Movement_HealParty_Actor_2
     ActorCommandWait
     PokemonPartyGetCount 0x8023, 1
     PokecenPlayHealingSequence 0x8023
-    ActorCommandExec 0x8011, Movement_0178
+    ActorCommandExec 0x8011, System_Movement_HealParty_Actor_3
     ActorCommandWait
     VMReturn
     .byte 0x28
@@ -111,11 +111,11 @@ L_0144:
     .byte 0x80
     .balign 4, 0
 
-Movement_0170:
+System_Movement_HealParty_Actor_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0178:
+System_Movement_HealParty_Actor_3:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 

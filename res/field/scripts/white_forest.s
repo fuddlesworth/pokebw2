@@ -91,7 +91,7 @@ WhiteForest_Event_ToTreehollow:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 358, 0, 0x109000, 0x1c8000, 0x8501f, 0x158000, 1
-    ActorCommandExec 255, Movement_0A54
+    ActorCommandExec 255, WhiteForest_Movement_ToTreehollow_Player
     ActorCommandWait
     EvCameraWait
     MapChangeWarp ZONE_WHITE_TREEHOLLOW, 7, 14, 0
@@ -770,7 +770,7 @@ WhiteForest_Npc_PokemonCry_6:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A54:
+WhiteForest_Movement_ToTreehollow_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1

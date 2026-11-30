@@ -2093,13 +2093,13 @@ PlasmaFrigate_Global_FemaleGruntBattle:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AAA
     TrainerBGMPlayPush TRAINER_TEAM_PLASMA_GRUNT_24
-    ActorCommandExec 0, Movement_0BD4
+    ActorCommandExec 0, PlasmaFrigate_Movement_FemaleGruntBattle_Npc0
     ActorCommandWait
     VMJump L_0AB8
 
 L_0AAA:
     TrainerBGMPlayPush TRAINER_TEAM_PLASMA_GRUNT_36
-    ActorCommandExec 1, Movement_0BD4
+    ActorCommandExec 1, PlasmaFrigate_Movement_FemaleGruntBattle_Npc0
     ActorCommandWait
 
 L_0AB8:
@@ -2190,6 +2190,6 @@ L_0B70:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0BD4:
+PlasmaFrigate_Movement_FemaleGruntBattle_Npc0:
     Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd

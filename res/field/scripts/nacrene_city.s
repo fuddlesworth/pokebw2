@@ -210,7 +210,7 @@ NacreneCity_Trigger_UxieAppears:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0241
-    ActorCommandExec 255, Movement_0360
+    ActorCommandExec 255, NacreneCity_Movement_UxieAppears_Player
     ActorCommandWait
 
 L_0241:
@@ -227,7 +227,7 @@ L_0241:
     WorkSub 0x8022, 2
     ActorMoveLinear 0, 0x8021, 0, 0x8022, 48
     ActorSetGPosition 0, 0x8021, 0, 0x8022, 2
-    ActorCommandExec 0, Movement_0368
+    ActorCommandExec 0, NacreneCity_Movement_UxieAppears_PokemonUxie
     ActorCommandWait
     VMSleep 16
     VMJump L_02A0
@@ -299,11 +299,11 @@ L_0347:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0360:
+NacreneCity_Movement_UxieAppears_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0368:
+NacreneCity_Movement_UxieAppears_PokemonUxie:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 

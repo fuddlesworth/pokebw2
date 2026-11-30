@@ -57,17 +57,17 @@ L_00BA:
 
 L_00C6:
     ActorNew 0x8020, 0x8021, 0x8010, 251, 15, 0
-    ActorCommandExec 251, Movement_01CC
+    ActorCommandExec 251, StrangeHouse5_Movement_LunarWing_Npc251_1
     ActorCommandWait
     VMSleep 16
-    ActorCommandExec 255, Movement_01A4
+    ActorCommandExec 255, StrangeHouse5_Movement_LunarWing_Player_1
     ActorCommandWait
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_00FF
     VMJump L_010D
 
 L_00FF:
-    ActorCommandExec 255, Movement_01B4
+    ActorCommandExec 255, StrangeHouse5_Movement_LunarWing_Player_2
     VMJump L_0170
 
 L_010D:
@@ -76,7 +76,7 @@ L_010D:
     VMJump L_012E
 
 L_0120:
-    ActorCommandExec 255, Movement_01AC
+    ActorCommandExec 255, StrangeHouse5_Movement_LunarWing_Player_3
     VMJump L_0170
 
 L_012E:
@@ -85,7 +85,7 @@ L_012E:
     VMJump L_014F
 
 L_0141:
-    ActorCommandExec 255, Movement_01BC
+    ActorCommandExec 255, StrangeHouse5_Movement_LunarWing_Player_4
     VMJump L_0170
 
 L_014F:
@@ -94,7 +94,7 @@ L_014F:
     VMJump L_0170
 
 L_0162:
-    ActorCommandExec 255, Movement_01C4
+    ActorCommandExec 255, StrangeHouse5_Movement_LunarWing_Player_5
     VMJump L_0170
 
 L_0170:
@@ -102,7 +102,7 @@ L_0170:
     // "Oh... The Lunar Wing...\nI can't take it now...[f000]븀\u0000\nBut it'll be OK...[f000]븁\u0000\nPlease return the wing\nto the Pokémon...[f000]븁\u0000\nI was waiting on the bridge\nso I could return it myself...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StrangeHouse5_Text_OhLunarWingCant, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0220
+    ActorCommandExec 251, StrangeHouse5_Movement_LunarWing_Npc251_2
     ActorCommandWait
     ActorDelete 251
     WorkSetConst EVENT_WORK_0x4073, 1
@@ -113,27 +113,27 @@ L_0170:
     Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 
-Movement_01A4:
+StrangeHouse5_Movement_LunarWing_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_01AC:
+StrangeHouse5_Movement_LunarWing_Player_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_01B4:
+StrangeHouse5_Movement_LunarWing_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01BC:
+StrangeHouse5_Movement_LunarWing_Player_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01C4:
+StrangeHouse5_Movement_LunarWing_Player_5:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01CC:
+StrangeHouse5_Movement_LunarWing_Npc251_1:
     Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -156,7 +156,7 @@ Movement_01CC:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0220:
+StrangeHouse5_Movement_LunarWing_Npc251_2:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1

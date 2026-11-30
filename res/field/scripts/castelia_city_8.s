@@ -12,7 +12,7 @@ CasteliaCity8_Event_ShowPlaceName:
     FadeInBlackQ
     FadeWait
     CallPlaceNameDisplay
-    ActorCommandExec 255, Movement_01AC
+    ActorCommandExec 255, CasteliaCity8_Movement_ShowPlaceName_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -92,7 +92,7 @@ L_010D:
     // "If you'd like to go to Liberty Garden,\nplease let me know.[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_IfYoudLikeGo, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_01A4
+    ActorCommandExec 1, CasteliaCity8_Movement_PilotLibertyGarden_Pilot
     ActorCommandWait
 
 L_0123:
@@ -115,7 +115,7 @@ L_014A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016F
-    ActorCommandExec 255, Movement_01B4
+    ActorCommandExec 255, CasteliaCity8_Movement_PilotLibertyGarden_Player_1
     VMJump L_0198
 
 L_016F:
@@ -123,11 +123,11 @@ L_016F:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0190
-    ActorCommandExec 255, Movement_01C4
+    ActorCommandExec 255, CasteliaCity8_Movement_PilotLibertyGarden_Player_2
     VMJump L_0198
 
 L_0190:
-    ActorCommandExec 255, Movement_01D0
+    ActorCommandExec 255, CasteliaCity8_Movement_PilotLibertyGarden_Player_3
 
 L_0198:
     ActorCommandWait
@@ -135,26 +135,26 @@ L_0198:
     VMReturn
     .balign 4, 0
 
-Movement_01A4:
+CasteliaCity8_Movement_PilotLibertyGarden_Pilot:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01AC:
+CasteliaCity8_Movement_ShowPlaceName_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01B4:
+CasteliaCity8_Movement_PilotLibertyGarden_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01C4:
+CasteliaCity8_Movement_PilotLibertyGarden_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01D0:
+CasteliaCity8_Movement_PilotLibertyGarden_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd

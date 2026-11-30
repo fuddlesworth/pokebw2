@@ -51,7 +51,7 @@ FloccesyTown_Init_SetPosition:
 
 FloccesyTown_Trigger_AlderIntro:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_0134
+    ActorCommandExec 0, FloccesyTown_Movement_AlderIntro_Npc0_1
     ActorCommandWait
     PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8023
@@ -60,7 +60,7 @@ FloccesyTown_Trigger_AlderIntro:
     VMJumpIf CMP_STACK, L_00F5
     ActorWalkRoute 0, 110, 0x8023, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 0, Movement_071C
+    ActorCommandExec 0, FloccesyTown_Movement_AlderIntro_Npc0_2
     ActorCommandWait
 
 L_00F5:
@@ -70,7 +70,7 @@ L_00F5:
     // "My house is just a little farther![f000]븁\u0000\nStop by the Pokémon Center\nfirst if you'd like![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_HouseJustLittleFarther, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0140
+    ActorCommandExec 0, FloccesyTown_Movement_AlderIntro_Npc0_3
     ActorCommandWait
     ActorSetGPosition 0, 113, 2, 669, 1
     WorkSetConst EVENT_WORK_0x40a5, 1
@@ -78,12 +78,12 @@ L_00F5:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0134:
+FloccesyTown_Movement_AlderIntro_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0140:
+FloccesyTown_Movement_AlderIntro_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
@@ -98,19 +98,19 @@ FloccesyTown_Trigger_AlderTalk:
     WorkSub 0x8023, 1
     ActorWalkRoute 0, 0x8022, 0x8023, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0714
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_1
     ActorCommandWait
 
 L_0187:
     // "Alder: Hey, this way!\nShall we start training?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_AlderHeyWayShall, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0734
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_2
     ActorCommandWait
     // "By the way...why are you\nholding two Town Maps?[f000]븁\u0000\n...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_ByWayWhyHolding, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_072C
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_3
     ActorCommandWait
     // "Oh ho!\nIt's your friend's Town Map, is it?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_OhHoItsFriends, 0, 0, 0
@@ -140,7 +140,7 @@ L_0206:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x718000, 0x2001f, 0x29a5000, 40
-    ActorCommandExec 0, Movement_027C
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_4
     ActorCommandWait
     EvCameraWait
     // "Just follow this road.\nIt goes to Route 20![f000]븁\u0000"
@@ -152,7 +152,7 @@ L_0206:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 0, Movement_0724
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_5
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40a5, 2
     FinishAllEvents
@@ -160,22 +160,22 @@ L_0206:
     VMHalt
     .balign 4, 0
 
-Movement_027C:
+FloccesyTown_Movement_AlderTalk_Npc0_4:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 FloccesyTown_Trigger_AlderLeave:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_072C
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_3
     ActorCommandWait
     PlayerGetGPosition 0x8022, 0x8023
     VMStackPush 0x8023
     VMStackPushConst 668
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C3
-    ActorCommandExec 255, Movement_0714
-    ActorCommandExec 0, Movement_070C
+    ActorCommandExec 255, FloccesyTown_Movement_AlderTalk_Npc0_1
+    ActorCommandExec 0, FloccesyTown_Movement_AlderLeave_Npc0_1
     VMJump L_02E6
 
 L_02C3:
@@ -183,17 +183,17 @@ L_02C3:
     VMStackPushConst 670
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E6
-    ActorCommandExec 255, Movement_070C
-    ActorCommandExec 0, Movement_0714
+    ActorCommandExec 255, FloccesyTown_Movement_AlderLeave_Npc0_1
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_1
 
 L_02E6:
     ActorCommandWait
     // "Just follow this road.\nIt goes to Route 20![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_JustFollowRoadGoes, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_06DC
+    ActorCommandExec 255, FloccesyTown_Movement_AlderLeave_Player
     VMSleep 8
-    ActorCommandExec 0, Movement_0724
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_5
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -205,12 +205,12 @@ L_0312:
     MessageWindowCloseAll
     ActorWalkRoute 0, 107, 662, 1, 8, 0
     VMSleep 16
-    ActorCommandExec 255, Movement_071C
+    ActorCommandExec 255, FloccesyTown_Movement_AlderIntro_Npc0_2
     ActorCommandWait
     BMCreateHandleByGPosition 0x8020, 1, 107, 661
     BMHndAudioVisualAnimPlay 0x8020, 0
     BMHndAnimWait 0x8020
-    ActorCommandExec 0, Movement_06D4
+    ActorCommandExec 0, FloccesyTown_Movement_AlderLeave_Npc0_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
@@ -227,7 +227,7 @@ FloccesyTown_Trigger_MovePlayerA:
     PlayerGetGPosition 0x8022, 0x8023
     ActorWalkRoute 0, 0x8022, 669, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_070C
+    ActorCommandExec 0, FloccesyTown_Movement_AlderLeave_Npc0_1
     ActorCommandWait
     VMCall L_0312
     FinishAllEvents
@@ -239,7 +239,7 @@ FloccesyTown_Trigger_MovePlayerB:
     PlayerGetGPosition 0x8022, 0x8023
     ActorWalkRoute 0, 0x8022, 668, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0714
+    ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_1
     ActorCommandWait
     VMCall L_0312
     FinishAllEvents
@@ -273,7 +273,7 @@ L_0428:
     MessageWindowCloseAll
     WorkSetConst 0x8024, 0
     BGMPlay SEQ_BGM_E_BERU
-    ActorCommandExec 255, Movement_071C
+    ActorCommandExec 255, FloccesyTown_Movement_AlderIntro_Npc0_2
     ActorCommandWait
     PlayerGetGPosition 0x8022, 0x8023
     WorkSub 0x8022, 2
@@ -282,7 +282,7 @@ L_0428:
     // "I'm sorry![f000]븁\u0000\nI forgot to upgrade the Pokédex\nthat I gave you![f000]븁\u0000\nI'm going to add the Habitat List!\nIt's an amazing feature![f000]븁\u0000\nI'm just going to borrow your\nPokédex for a second![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_ImSorryForgotUpgrade, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_06DC
+    ActorCommandExec 251, FloccesyTown_Movement_AlderLeave_Player
     ActorCommandWait
     SEPlay SEQ_SE_SW_ZKN_KAIHOU
     // "[f000]Ā\u0001\u0000's Pokédex\nwas upgraded!"
@@ -318,15 +318,15 @@ L_04E8:
 
 L_04EE:
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_072C
+    ActorCommandExec 251, FloccesyTown_Movement_AlderTalk_Npc0_3
     ActorCommandWait
     // "I have a tip for you![f000]븁\u0000\nWhen you're walking down\na path, you'll sometimes see[f000]븀\u0000\nrustling grass![f000]븀\u0000\nIf you go to that spot...[f000]븁\u0000\nWell, I'll let the rest\nbe a surprise![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_HaveTipWhenYoure, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_070C
+    ActorCommandExec 251, FloccesyTown_Movement_AlderLeave_Npc0_1
     ActorCommandWait
     VMSleep 16
-    ActorCommandExec 251, Movement_0724
+    ActorCommandExec 251, FloccesyTown_Movement_AlderTalk_Npc0_5
     ActorCommandWait
     // "Filling up the Pokédex will\nmake your world bigger![f000]븁\u0000\nSo go to many different places\nand meet many different Pokémon, OK?[f000]븁\u0000\nSee you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown_Text_FillingUpPokedexWill, 251, 0, 0
@@ -486,11 +486,11 @@ L_06C4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_06D4:
+FloccesyTown_Movement_AlderLeave_Npc0_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06DC:
+FloccesyTown_Movement_AlderLeave_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -507,26 +507,26 @@ Movement_06DC:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_070C:
+FloccesyTown_Movement_AlderLeave_Npc0_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0714:
+FloccesyTown_Movement_AlderTalk_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_071C:
+FloccesyTown_Movement_AlderIntro_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0724:
+FloccesyTown_Movement_AlderTalk_Npc0_5:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_072C:
+FloccesyTown_Movement_AlderTalk_Npc0_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0734:
+FloccesyTown_Movement_AlderTalk_Npc0_2:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

@@ -77,20 +77,20 @@ L_00FD:
 
 PlasmaFrigate10_Init_GruntSpying:
     ActorsPauseAll
-    ActorCommandExec 11, Movement_0754
-    ActorCommandExec 255, Movement_074C
+    ActorCommandExec 11, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_1
+    ActorCommandExec 255, PlasmaFrigate10_Movement_GruntSpying_Player
     ActorCommandWait
-    ActorCommandExec 11, Movement_070C
+    ActorCommandExec 11, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_2
     ActorCommandWait
     // "Team Plasma: At last, we meet again![f000]븁\u0000\nRemember me? Formerly of Team Plasma?\nI've been waiting for you.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_TeamPlasmaLastWe, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_073C
+    ActorCommandExec 11, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_3
     ActorCommandWait
     // "Gah! Spying is such a rotten job.\nI contacted Rood of the Seven Sages,[f000]븀\u0000\nbut nobody showed up to help me.[f000]븁\u0000\nI can't stand it. Everybody around me is\nalways saying bad stuff about Lord N.[f000]븁\u0000\nBut Lord N learned the error of his ways\nand changed course to a better path.[f000]븁\u0000\nYet they call him a betrayer!\nPeople really stink sometimes.[f000]븁\u0000\nThey selfishly counted on him, and\nnow they selfishly make a big fuss[f000]븀\u0000\nabout being betrayed.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_GahSpyingSuchRotten, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_0744
+    ActorCommandExec 11, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_4
     ActorCommandWait
     // "Oh! I nearly forgot to tell you!\nThis floor is a maze of pipes.[f000]븁\u0000\nYou've got to step on switches\nto connect or disconnect the pipes.[f000]븁\u0000\nIt's a good thing you can walk\non the pipes.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_OhNearlyForgotTell, 11, 0, 0
@@ -139,7 +139,7 @@ PlasmaFrigate10_Trigger_ZinzolinBattle:
     PlayerGetGPosition 0x8022, 0x8023
     WorkAdd 0x8023, 2
     ActorWalkRoute 10, 0x8022, 0x8023, 1, 16, 0
-    ActorCommandExec 255, Movement_073C
+    ActorCommandExec 255, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_3
     EvCameraMoveToDefault 20
     EvCameraWait
     EvCameraRebind
@@ -162,7 +162,7 @@ L_0235:
     CallTrainerLose
 
 L_023B:
-    ActorCommandExec 10, Movement_0268
+    ActorCommandExec 10, PlasmaFrigate10_Movement_ZinzolinBattle_Npc10
     ActorCommandWait
     // "Zinzolin: Beaten again?![f000]븁\u0000\nNo matter!\nTeam Plasma will get the last laugh!"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_ZinzolinBeatenAgainNo, 10, 0, 0
@@ -175,7 +175,7 @@ L_023B:
     VMHalt
     .balign 4, 0
 
-Movement_0268:
+PlasmaFrigate10_Movement_ZinzolinBattle_Npc10:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
@@ -251,17 +251,17 @@ L_0320:
 
 PlasmaFrigate10_Trigger_ContinueWarning:
     ActorsPauseAll
-    ActorCommandExec 9, Movement_0754
+    ActorCommandExec 9, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_1
     ActorCommandWait
-    ActorCommandExec 9, Movement_073C
-    ActorCommandExec 255, Movement_0734
+    ActorCommandExec 9, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_3
+    ActorCommandExec 255, PlasmaFrigate10_Movement_ContinueWarning_Player_1
     ActorCommandWait
     // "Humph! If you intend to continue,\nstep on the other warp panel.[f000]븁\u0000\nKeep in mind that you're going\nto get beaten up if you do!"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_HumphIfIntendContinue, 9, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_074C
-    ActorCommandExec 255, Movement_0704
+    ActorCommandExec 9, PlasmaFrigate10_Movement_GruntSpying_Player
+    ActorCommandExec 255, PlasmaFrigate10_Movement_ContinueWarning_Player_2
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -269,10 +269,10 @@ PlasmaFrigate10_Trigger_ContinueWarning:
 
 PlasmaFrigate10_Trigger_BeatColress:
     ActorsPauseAll
-    ActorCommandExec 9, Movement_0754
+    ActorCommandExec 9, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_1
     ActorCommandWait
-    ActorCommandExec 9, Movement_073C
-    ActorCommandExec 255, Movement_0734
+    ActorCommandExec 9, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_3
+    ActorCommandExec 255, PlasmaFrigate10_Movement_ContinueWarning_Player_1
     ActorCommandWait
     // "What?! You beat Colress?![f000]븁\u0000\nWaaah! I pretended to be strong,\nbut I don't have any Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_WhatBeatColressWaaah, 9, 0, 0
@@ -298,7 +298,7 @@ PlasmaFrigate10_Npc_GruntBlocker:
 
 L_03D3:
     SEPlay SEQ_SE_MESSAGE
-    ActorCommandExec 9, Movement_0754
+    ActorCommandExec 9, PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_1
     ActorCommandWait
     // "What?! You beat Colress?![f000]븁\u0000\nWaaah! I pretended to be strong,\nbut I don't have any Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_WhatBeatColressWaaah, 9, 0, 0
@@ -316,7 +316,7 @@ L_03FB:
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0422
-    ActorCommandExec 9, Movement_0450
+    ActorCommandExec 9, PlasmaFrigate10_Movement_GruntBlocker_TeamPlasmaGruntM
     VMJump L_0430
 
 L_0422:
@@ -324,7 +324,7 @@ L_0422:
 
 L_0430:
     VMSleep 8
-    ActorCommandExec 255, Movement_074C
+    ActorCommandExec 255, PlasmaFrigate10_Movement_GruntSpying_Player
     ActorCommandWait
     ActorDelete 9
     FlagSet EVENT_FLAG_0x0348
@@ -332,7 +332,7 @@ L_0430:
     VMReturn
     .balign 4, 0
 
-Movement_0450:
+PlasmaFrigate10_Movement_GruntBlocker_TeamPlasmaGruntM:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 5
     Move MOVEMENT_WALK_DOWN_4F, 7
@@ -530,10 +530,10 @@ L_067A:
 
 PlasmaFrigate10_Trigger_ElectrifiedBarriers:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_06D4
+    ActorCommandExec 255, PlasmaFrigate10_Movement_ElectrifiedBarriers_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_SW_PLAZMASHIP_08
-    ActorCommandExec 255, Movement_06E0
+    ActorCommandExec 255, PlasmaFrigate10_Movement_ElectrifiedBarriers_Player_2
     ActorCommandWait
     SEWait
     // "Be careful!\nThe barriers are electrified!"
@@ -557,12 +557,12 @@ L_06D0:
 L_06D2:
     VMReturn
 
-Movement_06D4:
+PlasmaFrigate10_Movement_ElectrifiedBarriers_Player_1:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_06E0:
+PlasmaFrigate10_Movement_ElectrifiedBarriers_Player_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 2
@@ -573,11 +573,11 @@ Movement_06E0:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0704:
+PlasmaFrigate10_Movement_ContinueWarning_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_070C:
+PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -592,22 +592,22 @@ Movement_070C:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0734:
+PlasmaFrigate10_Movement_ContinueWarning_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_073C:
+PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0744:
+PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_074C:
+PlasmaFrigate10_Movement_GruntSpying_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0754:
+PlasmaFrigate10_Movement_GruntSpying_TeamPlasmaGruntM_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

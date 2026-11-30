@@ -27,20 +27,20 @@ Route19_Trigger_BiancaCapture:
     ActorMessageGendered 1024, Route19_Text_BiancaHeeeyWay, Route19_Text_BiancaComeWay, 5, 0, 0
     MessageWindowCloseAll
     VMCall L_0192
-    ActorCommandExec 5, Movement_07A8
+    ActorCommandExec 5, Route19_Movement_BiancaCapture_Npc5_1
     ActorCommandWait
     // "Bianca: This kinda reminds me\nof that day on Route 1.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_BiancaKindaRemindsDay, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0798
+    ActorCommandExec 5, Route19_Movement_BiancaCapture_Npc5_2
     ActorCommandWait
     // "OK, here's how it works.[f000]븁\u0000\nThe Pokédex's pages fill up\nautomatically when you meet Pokémon![f000]븁\u0000\nAnd when you catch a Pokémon,\nmore detailed information on it[f000]븀\u0000\nis added to the Pokédex![f000]븁\u0000\nHere, I'll show you how to catch\na Pokémon! Starting...NOW![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_OkHeresHowWorks, 5, 0, 0
     MessageWindowCloseAll
     PlayerGetGPosition 0x8021, 0x8022
     EvCameraMoveTo 9688, 0, 0xed000, 0x3d8000, 0x1000f, 0x2b88000, 72
-    ActorCommandExec 5, Movement_0250
-    ActorCommandExec 255, Movement_0258
+    ActorCommandExec 5, Route19_Movement_BiancaCapture_Npc5_3
+    ActorCommandExec 255, Route19_Movement_BiancaCapture_Player_1
     ActorCommandWait
     EvCameraWait
     CallCaptureDemo
@@ -61,12 +61,12 @@ Route19_Trigger_BiancaCapture:
     // "You're going to go deliver\nthe Town Map to your friend, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_YoureGoingGoDeliver, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_07A8
+    ActorCommandExec 5, Route19_Movement_BiancaCapture_Npc5_1
     ActorCommandWait
     // "Continue straight this way\nto get to Floccesy Town![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_ContinueStraightWayGet, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_07A0
+    ActorCommandExec 5, Route19_Movement_BiancaCapture_Npc5_4
     ActorCommandWait
     // "Bye now!\nMeet lots of Pokémon[f000]븀\u0000\nand catch a lot of them, OK?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_ByeNowMeetLots, 5, 0, 0
@@ -96,13 +96,13 @@ L_0192:
     VMJump L_01CB
 
 L_01C1:
-    ActorCommandExec 255, Movement_0758
+    ActorCommandExec 255, Route19_Movement_BiancaCapture_Player_2
     ActorCommandWait
 
 L_01CB:
     ActorCommandWait
     VMReturn
-    ActorCommandExec 255, Movement_0798
+    ActorCommandExec 255, Route19_Movement_BiancaCapture_Npc5_2
     ActorCommandWait
     ActorNew 53, 703, 0, 251, 249, 0
     PlayerGetGPosition 0x8021, 0x8022
@@ -112,9 +112,9 @@ L_01CB:
     VMReturn
 
 L_0205:
-    ActorCommandExec 5, Movement_0264
+    ActorCommandExec 5, Route19_Movement_BiancaCapture_Npc5_5
     VMSleep 16
-    ActorCommandExec 255, Movement_0798
+    ActorCommandExec 255, Route19_Movement_BiancaCapture_Npc5_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 5
@@ -122,7 +122,7 @@ L_0205:
     VMReturn
     ActorWalkRoute 251, 53, 702, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0750
+    ActorCommandExec 251, Route19_Movement_BiancaCapture_Npc251
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 251
@@ -130,16 +130,16 @@ L_0205:
     VMReturn
     .balign 4, 0
 
-Movement_0250:
+Route19_Movement_BiancaCapture_Npc5_3:
     Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 
-Movement_0258:
+Route19_Movement_BiancaCapture_Player_1:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
-Movement_0264:
+Route19_Movement_BiancaCapture_Npc5_5:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 5
     Move MOVEMENT_WALK_DOWN_8F, 6
@@ -158,7 +158,7 @@ Route19_Trigger_AlderMeeting:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x5d8000, 0x6005f, 0x2b38000, 20
-    ActorCommandExec 255, Movement_0790
+    ActorCommandExec 255, Route19_Movement_AlderMeeting_Player_1
     ActorCommandWait
     EvCameraWait
     BGMPlay SEQ_BGM_E_CHAMPION
@@ -180,9 +180,9 @@ Route19_Trigger_AlderMeeting:
     ActorWalkRoute 1, 0x8021, 0x8022, 1, 8, 1
 
 L_0308:
-    ActorCommandExec 255, Movement_0788
+    ActorCommandExec 255, Route19_Movement_AlderMeeting_Player_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_07A0
+    ActorCommandExec 1, Route19_Movement_BiancaCapture_Npc5_4
     ActorCommandWait
     WordSetPlayerName 0
     // "And you are?[f000]븁\u0000\n...\n...[f000]븁\u0000\nHmph! So you're [f000]Ā\u0001\u0000\nfrom Aspertia City![f000]븁\u0000"
@@ -194,7 +194,7 @@ L_0308:
     VMJump L_0354
 
 L_0346:
-    ActorCommandExec 1, Movement_03C0
+    ActorCommandExec 1, Route19_Movement_AlderMeeting_Npc1_1
     VMJump L_037D
 
 L_0354:
@@ -203,11 +203,11 @@ L_0354:
     VMJump L_0375
 
 L_0367:
-    ActorCommandExec 1, Movement_03F4
+    ActorCommandExec 1, Route19_Movement_AlderMeeting_Npc1_2
     VMJump L_037D
 
 L_0375:
-    ActorCommandExec 1, Movement_0428
+    ActorCommandExec 1, Route19_Movement_AlderMeeting_Npc1_3
 
 L_037D:
     ActorCommandWait
@@ -217,7 +217,7 @@ L_037D:
     // "Your [f000]ā\u0001\u0001 is\na fine-looking Pokémon![f000]븁\u0000\nBut, you're not exactly\na seasoned Trainer yet...[f000]븁\u0000\nIndeed! I'll train you a little!\nFollow me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_FineLookingPokemonBut, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0464
+    ActorCommandExec 1, Route19_Movement_AlderMeeting_Npc1_4
     ActorCommandWait
     BGMChangeMap
     ActorDelete 1
@@ -228,7 +228,7 @@ L_037D:
     VMHalt
     .balign 4, 0
 
-Movement_03C0:
+Route19_Movement_AlderMeeting_Npc1_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -243,7 +243,7 @@ Movement_03C0:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_03F4:
+Route19_Movement_AlderMeeting_Npc1_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_UP_8F, 1
@@ -258,7 +258,7 @@ Movement_03F4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0428:
+Route19_Movement_AlderMeeting_Npc1_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_UP_8F, 1
@@ -275,7 +275,7 @@ Movement_0428:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0464:
+Route19_Movement_AlderMeeting_Npc1_4:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
@@ -290,7 +290,7 @@ Route19_Trigger_AlderFarewell:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x5d8000, 0x6005f, 0x2b38000, 40
-    ActorCommandExec 255, Movement_0790
+    ActorCommandExec 255, Route19_Movement_AlderMeeting_Player_1
     ActorCommandWait
     EvCameraWait
     BGMPlay SEQ_BGM_E_CHAMPION
@@ -304,12 +304,12 @@ Route19_Trigger_AlderFarewell:
     PlayerGetGPosition 0x8021, 0x8022
     WorkAdd 0x8021, 2
     ActorWalkRoute 1, 0x8021, 0x8022, 1, 8, 1
-    ActorCommandExec 255, Movement_07A8
+    ActorCommandExec 255, Route19_Movement_BiancaCapture_Npc5_1
     ActorCommandWait
     // "Excuse me! I forgot to tell\nyou something important![f000]븁\u0000\nFirst, take these![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_ExcuseForgotTellSomething, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0768
+    ActorCommandExec 1, Route19_Movement_AlderFarewell_Npc1_1
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -318,28 +318,28 @@ Route19_Trigger_AlderFarewell:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    ActorCommandExec 1, Movement_05B0
+    ActorCommandExec 1, Route19_Movement_AlderFarewell_Npc1_2
     ActorCommandWait
     WordSetPlayerName 0
     // "Those are Oran Berries![f000]븁\u0000\nIf you give one to your Pokémon,\nits HP will be restored.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_ThoseOranBerriesIf, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0798
+    ActorCommandExec 1, Route19_Movement_BiancaCapture_Npc5_2
     ActorCommandWait
     // "What's more! You can give your Pokémon\na Berry to hold![f000]븁\u0000\nLike this Oran Berry, for instance.\nWhen a Pokémon holds this Berry, it can[f000]븀\u0000\neat the Berry if it gets hurt in the heat[f000]븀\u0000\nof battle and regain some of its lost HP![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_WhatsMoreCanGive, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_05A8
+    ActorCommandExec 1, Route19_Movement_AlderFarewell_Npc1_3
     ActorCommandWait
     // "Well... I just told you\nto challenge the Gym Leader.[f000]븁\u0000\nAspertia's Gym Leader\nis a very strong Pokémon Trainer![f000]븁\u0000\nBut you have nothing to worry about![f000]븁\u0000\nIf you think hard about what the\nPokémon at your side can do,[f000]븀\u0000\nand what you should do as a Trainer,[f000]븀\u0000\nvictory will be yours![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_WellJustToldChallenge, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_07A0
+    ActorCommandExec 1, Route19_Movement_BiancaCapture_Npc5_4
     ActorCommandWait
     // "And then you should take on\nstronger and stronger Trainers...[f000]븀\u0000\nActually, take on the Gym Leaders[f000]븀\u0000\nof each city![f000]븁\u0000\nWorking together with your Pokémon\nis what makes you grow as a Trainer.[f000]븁\u0000\nAs you and your Pokémon grow stronger,\nyour world will get broader![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_ThenShouldTakeStronger, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0464
+    ActorCommandExec 1, Route19_Movement_AlderMeeting_Npc1_4
     ActorCommandWait
     BGMChangeMap
     ActorDelete 1
@@ -350,11 +350,11 @@ Route19_Trigger_AlderFarewell:
     VMHalt
     .balign 4, 0
 
-Movement_05A8:
+Route19_Movement_AlderFarewell_Npc1_3:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
 
-Movement_05B0:
+Route19_Movement_AlderFarewell_Npc1_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
@@ -387,24 +387,24 @@ Route19_Npc_YoungsterLedge:
     // "That so...\nWell then, watch me carefully![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_WellThenWatchCarefully, 0, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_07A0
+    ActorCommandExec 0, Route19_Movement_BiancaCapture_Npc5_4
     ActorCommandWait
     // "From the top of the ledge![f000]븁\u0000\nBoing![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_FromTopLedgeBoing, 0, 4, 0
     VMSleep 4
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0740
+    ActorCommandExec 0, Route19_Movement_YoungsterLedge_Youngster
     VMSleep 4
     PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0667
-    ActorCommandExec 255, Movement_07A0
+    ActorCommandExec 255, Route19_Movement_BiancaCapture_Npc5_4
 
 L_0667:
     ActorCommandWait
-    ActorCommandExec 0, Movement_07A8
+    ActorCommandExec 0, Route19_Movement_BiancaCapture_Npc5_1
     ActorCommandWait
     // "It's really cool how you can take\nshortcuts by jumping off these, right?"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_ItsReallyCoolHow, 0, 3, 0
@@ -491,23 +491,23 @@ Route19_Sign_TrainerTips:
     VMHalt
     .balign 4, 0
 
-Movement_0740:
+Route19_Movement_YoungsterLedge_Youngster:
     Move MOVEMENT_WAIT_1F, 1
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0750:
+Route19_Movement_BiancaCapture_Npc251:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0758:
+Route19_Movement_BiancaCapture_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0768:
+Route19_Movement_AlderFarewell_Npc1_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -520,23 +520,23 @@ Movement_0768:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0788:
+Route19_Movement_AlderMeeting_Player_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0790:
+Route19_Movement_AlderMeeting_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0798:
+Route19_Movement_BiancaCapture_Npc5_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_07A0:
+Route19_Movement_BiancaCapture_Npc5_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_07A8:
+Route19_Movement_BiancaCapture_Npc5_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

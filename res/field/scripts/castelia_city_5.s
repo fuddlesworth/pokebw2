@@ -241,14 +241,14 @@ L_035C:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CC
-    ActorCommandExec 255, Movement_0B9C
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_Player
     ActorCommandWait
-    ActorCommandExec 2, Movement_0B5C
-    ActorCommandExec 3, Movement_0B6C
-    ActorCommandExec 4, Movement_0B6C
-    ActorCommandExec 5, Movement_0B6C
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 6, Movement_0B74
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
     VMStackPushConst 1
@@ -270,9 +270,9 @@ CasteliaCity5_Event_ShopSells:
     ActorAdd 1
     ActorWalkRoute 1, 14, 35, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0B44
+    ActorCommandExec 1, CasteliaCity5_Movement_ShopSells_ClerkM67
     ActorCommandWait
-    ActorCommandExec 255, Movement_0B7C
+    ActorCommandExec 255, CasteliaCity5_Movement_ShopSells_Player
     ActorCommandWait
     // "Hmm? There's a shop that sells\nice cream here? Is it good?"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_HmmTheresShopSells, 1, 2, 0
@@ -292,7 +292,7 @@ CasteliaCity5_Npc_PokefanMTrain:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_RodeTrainCameClear, 2, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0B84
+    ActorCommandExec 2, CasteliaCity5_Movement_PokefanMTrain_PokefanM
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -306,7 +306,7 @@ CasteliaCity5_Npc_ClerkF:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_BoyOhBoyIf, 3, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_0B8C
+    ActorCommandExec 3, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -320,7 +320,7 @@ CasteliaCity5_Npc_AceTrainerF:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_CantWaitEatOne, 4, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0B8C
+    ActorCommandExec 4, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -334,7 +334,7 @@ CasteliaCity5_Npc_Hiker:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_DaughterAskedGetThem, 5, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0B8C
+    ActorCommandExec 5, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -370,63 +370,63 @@ CasteliaCity5_Npc_ClerkLine:
     VMJumpIf CMP_STACK, L_055D
     ActorWalkRoute 255, 12, 40, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0B8C
+    ActorCommandExec 255, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
 
 L_055D:
-    ActorCommandExec 6, Movement_0B8C
+    ActorCommandExec 6, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
-    ActorCommandExec 2, Movement_0B50
+    ActorCommandExec 2, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 3, Movement_0B5C
-    ActorCommandExec 4, Movement_0B6C
-    ActorCommandExec 5, Movement_0B6C
-    ActorCommandExec 6, Movement_0B6C
-    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     ActorCommandWait
     ActorSetGPosition 2, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 3, Movement_0B50
+    ActorCommandExec 3, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 4, Movement_0B5C
-    ActorCommandExec 5, Movement_0B6C
-    ActorCommandExec 6, Movement_0B6C
-    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 2, Movement_0B74
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 3, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 4, Movement_0B50
+    ActorCommandExec 4, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 5, Movement_0B5C
-    ActorCommandExec 6, Movement_0B6C
-    ActorCommandExec 255, Movement_0B6C
-    ActorCommandExec 2, Movement_0B6C
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 3, Movement_0B74
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 4, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 5, Movement_0B50
+    ActorCommandExec 5, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 6, Movement_0B5C
-    ActorCommandExec 255, Movement_0B6C
-    ActorCommandExec 2, Movement_0B6C
-    ActorCommandExec 3, Movement_0B6C
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 4, Movement_0B74
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 5, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 6, Movement_0B50
+    ActorCommandExec 6, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 255, Movement_0B5C
-    ActorCommandExec 2, Movement_0B6C
-    ActorCommandExec 3, Movement_0B6C
-    ActorCommandExec 4, Movement_0B6C
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 5, Movement_0B74
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 6, 12, 0, 47, 0
     VMCall CasteliaCity5_Npc_WaitressCasteliacone
@@ -446,7 +446,7 @@ L_06F1:
     MessageWindowCloseAll
 
 L_06FF:
-    ActorCommandExec 6, Movement_0B8C
+    ActorCommandExec 6, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -454,9 +454,9 @@ L_06FF:
 
 CasteliaCity5_Trigger_ClerkLine:
     ActorsPauseAll
-    ActorCommandExec 6, Movement_0B94
+    ActorCommandExec 6, CasteliaCity5_Movement_ClerkLine_ClerkM67
     VMSleep 3
-    ActorCommandExec 255, Movement_0B8C
+    ActorCommandExec 255, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
     VMStackPushConst 0
@@ -473,59 +473,59 @@ CasteliaCity5_Trigger_ClerkLine:
     // "The line gets reeeally long!\nBut, it's worth lining up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_LineGetsReeeallyLong, 6, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0B8C
+    ActorCommandExec 6, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
-    ActorCommandExec 2, Movement_0B50
+    ActorCommandExec 2, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 3, Movement_0B5C
-    ActorCommandExec 4, Movement_0B6C
-    ActorCommandExec 5, Movement_0B6C
-    ActorCommandExec 6, Movement_0B6C
-    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     ActorCommandWait
     ActorSetGPosition 2, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 3, Movement_0B50
+    ActorCommandExec 3, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 4, Movement_0B5C
-    ActorCommandExec 5, Movement_0B6C
-    ActorCommandExec 6, Movement_0B6C
-    ActorCommandExec 255, Movement_0B6C
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 2, Movement_0B74
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 3, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 4, Movement_0B50
+    ActorCommandExec 4, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 5, Movement_0B5C
-    ActorCommandExec 6, Movement_0B6C
-    ActorCommandExec 255, Movement_0B6C
-    ActorCommandExec 2, Movement_0B6C
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 3, Movement_0B74
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 4, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 5, Movement_0B50
+    ActorCommandExec 5, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 6, Movement_0B5C
-    ActorCommandExec 255, Movement_0B6C
-    ActorCommandExec 2, Movement_0B6C
-    ActorCommandExec 3, Movement_0B6C
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 4, Movement_0B74
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 5, 12, 0, 47, 0
     VMSleep 8
-    ActorCommandExec 6, Movement_0B50
+    ActorCommandExec 6, CasteliaCity5_Movement_ClerkLine_PokefanM
     VMSleep 16
-    ActorCommandExec 255, Movement_0B5C
-    ActorCommandExec 2, Movement_0B6C
-    ActorCommandExec 3, Movement_0B6C
-    ActorCommandExec 4, Movement_0B6C
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 5, Movement_0B74
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     ActorSetGPosition 6, 12, 0, 47, 0
     VMCall CasteliaCity5_Event_BuyCasteliacone
@@ -545,7 +545,7 @@ L_0905:
     MessageWindowCloseAll
 
 L_0913:
-    ActorCommandExec 6, Movement_0B8C
+    ActorCommandExec 6, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -667,14 +667,14 @@ L_0ACF:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B3F
-    ActorCommandExec 255, Movement_0B9C
+    ActorCommandExec 255, CasteliaCity5_Movement_WaitressCasteliacone_Player
     ActorCommandWait
-    ActorCommandExec 2, Movement_0B5C
-    ActorCommandExec 3, Movement_0B6C
-    ActorCommandExec 4, Movement_0B6C
-    ActorCommandExec 5, Movement_0B6C
+    ActorCommandExec 2, CasteliaCity5_Movement_WaitressCasteliacone_PokefanM
+    ActorCommandExec 3, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 4, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
+    ActorCommandExec 5, CasteliaCity5_Movement_WaitressCasteliacone_ClerkF
     VMSleep 4
-    ActorCommandExec 6, Movement_0B74
+    ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
     VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
     VMStackPushConst 1
@@ -690,47 +690,47 @@ L_0B3F:
     VMReturn
     .balign 4, 0
 
-Movement_0B44:
+CasteliaCity5_Movement_ShopSells_ClerkM67:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0B50:
+CasteliaCity5_Movement_ClerkLine_PokefanM:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 12
     MoveEnd
 
-Movement_0B5C:
+CasteliaCity5_Movement_WaitressCasteliacone_PokefanM:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_16F, 2
     MoveEnd
 
-Movement_0B6C:
+CasteliaCity5_Movement_WaitressCasteliacone_ClerkF:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B74:
+CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67:
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
-Movement_0B7C:
+CasteliaCity5_Movement_ShopSells_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0B84:
+CasteliaCity5_Movement_PokefanMTrain_PokefanM:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0B8C:
+CasteliaCity5_Movement_ClerkF_ClerkF:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B94:
+CasteliaCity5_Movement_ClerkLine_ClerkM67:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B9C:
+CasteliaCity5_Movement_WaitressCasteliacone_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1

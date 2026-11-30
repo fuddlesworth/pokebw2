@@ -116,7 +116,7 @@ L_0150:
     VMJump L_017B
 
 L_016D:
-    ActorCommandExec 2, Movement_031C
+    ActorCommandExec 2, DriftveilDrawbridge_Movement_Youngster_Youngster_1
     VMJump L_01DE
 
 L_017B:
@@ -125,7 +125,7 @@ L_017B:
     VMJump L_019C
 
 L_018E:
-    ActorCommandExec 2, Movement_0350
+    ActorCommandExec 2, DriftveilDrawbridge_Movement_Youngster_Youngster_2
     VMJump L_01DE
 
 L_019C:
@@ -134,7 +134,7 @@ L_019C:
     VMJump L_01BD
 
 L_01AF:
-    ActorCommandExec 2, Movement_0384
+    ActorCommandExec 2, DriftveilDrawbridge_Movement_Youngster_Youngster_3
     VMJump L_01DE
 
 L_01BD:
@@ -143,7 +143,7 @@ L_01BD:
     VMJump L_01DE
 
 L_01D0:
-    ActorCommandExec 2, Movement_03B8
+    ActorCommandExec 2, DriftveilDrawbridge_Movement_Youngster_Youngster_4
     VMJump L_01DE
 
 L_01DE:
@@ -183,15 +183,15 @@ DriftveilDrawbridge_Npc_BackersMFreshWater:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027A
-    ActorCommandExec 3, Movement_02F8
+    ActorCommandExec 3, DriftveilDrawbridge_Movement_BackersMFreshWater_BackersM_1
     VMJump L_0282
 
 L_027A:
-    ActorCommandExec 3, Movement_0308
+    ActorCommandExec 3, DriftveilDrawbridge_Movement_BackersMFreshWater_BackersM_2
 
 L_0282:
     VMSleep 20
-    ActorCommandExec 255, Movement_0314
+    ActorCommandExec 255, DriftveilDrawbridge_Movement_BackersMFreshWater_Player
     ActorCommandWait
     ActorDelete 3
     WorkSetConst EVENT_WORK_0x4108, 2
@@ -233,22 +233,22 @@ L_02F1:
     VMHalt
     .balign 4, 0
 
-Movement_02F8:
+DriftveilDrawbridge_Movement_BackersMFreshWater_BackersM_1:
     Move MOVEMENT_STAY_WALK_UP_4F, 4
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 10
     MoveEnd
 
-Movement_0308:
+DriftveilDrawbridge_Movement_BackersMFreshWater_BackersM_2:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 4
     Move MOVEMENT_WALK_LEFT_4F, 10
     MoveEnd
 
-Movement_0314:
+DriftveilDrawbridge_Movement_BackersMFreshWater_Player:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_031C:
+DriftveilDrawbridge_Movement_Youngster_Youngster_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -263,7 +263,7 @@ Movement_031C:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0350:
+DriftveilDrawbridge_Movement_Youngster_Youngster_2:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -278,7 +278,7 @@ Movement_0350:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0384:
+DriftveilDrawbridge_Movement_Youngster_Youngster_3:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -293,7 +293,7 @@ Movement_0384:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_03B8:
+DriftveilDrawbridge_Movement_Youngster_Youngster_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1

@@ -35,7 +35,7 @@ LentimasTown_Init_JuniperBiancaTalk:
     // "Professor Juniper: Well, I suppose\nI should tell you why[f000]븀\u0000\nI brought you out here.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LentimasTown_Text_ProfessorJuniperWellSuppose, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0278
+    ActorCommandExec 2, LentimasTown_Movement_JuniperBiancaTalk_Npc2_1
     ActorCommandWait
     // "Cheren told me that a group of people\ncalling themselves Team Plasma[f000]븀\u0000\nare planning to use legendary Pokémon[f000]븀\u0000\nto take over the Unova region.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LentimasTown_Text_CherenToldGroupPeople, 2, 0, 0
@@ -43,7 +43,7 @@ LentimasTown_Init_JuniperBiancaTalk:
     // "As you may know, in the Unova region,\nthere are two legendary[f000]븀\u0000\nDragon-type Pokémon:[f000]븀\u0000\nZekrom and Reshiram...[f000]븁\u0000"
     ActorMessageVersioned 1024, LentimasTown_Text_MayKnowUnovaRegion_2, LentimasTown_Text_MayKnowUnovaRegion, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0290
+    ActorCommandExec 2, LentimasTown_Movement_JuniperBiancaTalk_Npc2_2
     ActorCommandWait
     // "But two years ago, Reshiram and Zekrom\neach recognized a Trainer as a hero.[f000]븀\u0000\nThey are following those Trainers.[f000]븁\u0000\nSo Team Plasma shouldn't be able\nto use the Dragon-type Pokémon...[f000]븁\u0000"
     // "But two years ago, Zekrom and Reshiram\neach recognized a Trainer as a hero.[f000]븀\u0000\nThey are following those Trainers.[f000]븁\u0000\nSo Team Plasma shouldn't be able\nto use the Dragon-type Pokémon...[f000]븁\u0000"
@@ -52,7 +52,7 @@ LentimasTown_Init_JuniperBiancaTalk:
     // "Bianca: That's true...\nWhat could they be planning?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LentimasTown_Text_BiancaThatsTrueWhat, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0278
+    ActorCommandExec 2, LentimasTown_Movement_JuniperBiancaTalk_Npc2_1
     ActorCommandWait
     // "Professor Juniper: There is much we\ndon't know about Reshiram and Zekrom...[f000]븁\u0000\nThat's why I want to hear what\nOpelucid City's Gym Leader, Drayden,[f000]븀\u0000\nhas to say about this.[f000]븁\u0000\nHe's a Dragon-type Gym Leader,\nso he might know something.[f000]븁\u0000\nSo, we're finally to the reason\nwhy I brought you here.[f000]븁\u0000\nI want you to go to Opelucid City\nand hear what Drayden has to say.[f000]븁\u0000\nAnd, I would also like you\nto help me if something happens!"
     // "Professor Juniper: There is much we\ndon't know about Zekrom and Reshiram...[f000]븁\u0000\nThat's why I want to hear what\nOpelucid City's Gym Leader, Drayden,[f000]븀\u0000\nhas to say about this.[f000]븁\u0000\nHe's a Dragon-type Gym Leader,\nso he might know something.[f000]븁\u0000\nSo, we're finally to the reason\nwhy I brought you here.[f000]븁\u0000\nI want you to go to Opelucid City\nand hear what Drayden has to say.[f000]븁\u0000\nAnd, I would also like you\nto help me if something happens!"
@@ -79,7 +79,7 @@ L_00FC:
     MessageWindowCloseAll
     ActorWalkRoute 5, 626, 306, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_0278
+    ActorCommandExec 255, LentimasTown_Movement_JuniperBiancaTalk_Npc2_1
     ActorCommandWait
     ActorDelete 5
     FlagSet EVENT_FLAG_0x0309
@@ -199,7 +199,7 @@ LentimasTown_Sign_Town:
     VMHalt
     .balign 4, 0
 
-Movement_0278:
+LentimasTown_Movement_JuniperBiancaTalk_Npc2_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -207,6 +207,6 @@ Movement_0278:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0290:
+LentimasTown_Movement_JuniperBiancaTalk_Npc2_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

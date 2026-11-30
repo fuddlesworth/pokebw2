@@ -10,33 +10,33 @@ ChargestoneCave5_Event_TeamPlasmaNScene:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x98000, 0x67000, 0x138000, 1
     EvCameraWait
-    ActorCommandExec 255, Movement_0560
+    ActorCommandExec 255, ChargestoneCave5_Movement_TeamPlasmaNScene_Player
     ActorCommandWait
     FadeInBlackQ
     EvCameraReturn 60
     EvCameraWait
     FadeWait
     VMSleep 45
-    ActorCommandExec 0, Movement_04D8
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_1
     ActorCommandWait
     // "N: [f000]븉\u0001\u0001Thank you, my friend.[f000]븁\u0000\nReturn to the peaceful\nlife you lived before.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_NThankFriendReturn, 0, 1, 0
     MessageWindowCloseAll
     VMSleep 30
-    ActorCommandExec 1, Movement_0528
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0540
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_2
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 1, Movement_04D0
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_3
     ActorCommandWait
     // "Grunt: Lord N.\nWhy are you releasing your Pokémon?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_GruntLordNWhy, 1, 0, 0
     MessageWindowCloseAll
     VMSleep 30
-    ActorCommandExec 0, Movement_0570
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_0508
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_4
     ActorCommandWait
     VMSleep 30
     // "N: [f000]븉\u0001\u0001I can't...[f000]븁\u0000\nI just can't keep Pokémon\nconfined in Poké Balls![f000]븁\u0000\nAlso, if they stay with their Trainers,\nPokémon will battle,[f000]븀\u0000\nand they will be hurt...[f000]븁\u0000\nEven if it is for changing the\nworld to protect Pokémon...[f000]븁\u0000\nIt's too hard for me to put\nthem through such pain...[f000]븉\u0001\u0000[f000]븁\u0000"
@@ -45,48 +45,48 @@ ChargestoneCave5_Event_TeamPlasmaNScene:
     // "Grunt: But...[f000]븁\u0000\nEver since we were young,\nwe've caught Pokémon and[f000]븀\u0000\nmade them battle.[f000]븁\u0000\nThat's just how the world\nworks, isn't it?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_GruntButEverSince, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0518
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_3
     ActorCommandWait
-    ActorCommandExec 0, Movement_0568
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_4
     ActorCommandWait
     // "N: [f000]븉\u0001\u0001Who decided that catching Pokémon\nand making them battle each other[f000]븀\u0000\nis how the world works?[f000]븁\u0000\nThat wasn't how things were\nbefore Poké Balls were invented...[f000]븁\u0000\nThe rules that govern\nthis world are wrong![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_NWhoDecidedCatching, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0530
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_5
     ActorCommandWait
-    ActorCommandExec 1, Movement_0578
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_6
     ActorCommandWait
     // "Grunt: Th-that's true...[f000]븁\u0000\nWell, I guess I'll let\nmy Pokémon go, then.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_GruntThThatsTrue, 1, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 1, 9, 17, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0580
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_5
     ActorCommandWait
     // "N: [f000]븉\u0001\u0001Not yet!\nThe world hasn't changed yet![f000]븁\u0000\nThe time to free your Pokémon\nwill be when I befriend the Unova region's[f000]븀\u0000\nlegendary Dragon-type Pokémon,[f000]븀\u0000\nsurpass the Champion,[f000]븀\u0000\nand become the hero![f000]븉\u0001\u0000[f000]븁\u0000"
     // "N: [f000]븉\u0001\u0001Not yet!\nThe world hasn't changed yet![f000]븁\u0000\nThe time to free your Pokémon\nwill be when I befriend the Unova region's[f000]븀\u0000\nlegendary Dragon-type Pokémon,[f000]븀\u0000\nsurpass the Champion,[f000]븀\u0000\nand become the hero![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessageVersioned 1024, ChargestoneCave5_Text_NNotYetWorld_2, ChargestoneCave5_Text_NNotYetWorld, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0518
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_3
     ActorCommandWait
     // "Grunt: Well then, I'll\nhead to the next destination.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_GruntWellThenIll, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0590
+    ActorCommandExec 1, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_7
     VMSleep 8
-    ActorCommandExec 0, Movement_0510
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_6
     ActorCommandWait
     ActorDelete 1
     // "[f000]븉\u0001\u0001I will separate Pokémon and people, and\nblack and white will be clearly distinct![f000]븁\u0000\nOnly then will Pokémon become\nperfect beings![f000]븁\u0000\nBut then why...[f000]븁\u0000\nWhy did those Pokémon\nseem so sad to leave me?[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_WillSeparatePokemonPeople, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_05A0
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_7
     ActorCommandWait
     WordSetMemoryLinkPlayerName 0, 0
     // "[f000]븉\u0001\u0001[f000]Ā\u0001\u0000![f000]븁\u0000\nIs it because of that Trainer\nthat my heart wavers now?[f000]븁\u0000\nWere the words of the Pokémon\nin Accumula Town really true?[f000]븁\u0000\nDoes that mean [f000]Ā\u0001\u0000\nis an ideal Trainer?[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_BecauseTrainerHeartWavers, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_05AC
+    ActorCommandExec 0, ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_8
     ActorCommandWait
     // "[f000]븉\u0001\u0001The cries of the suffering\nPokémon filling that room...[f000]븁\u0000\nThe borderline between Pokémon\nand humans...[f000]븁\u0000\nI exist on that line.\nI live in the margins between everyone,[f000]븀\u0000\nso I will save them![f000]븀\u0000\nI will change the world![f000]븁\u0000\nAnd to that end, I must\nfight to the finish with [f000]Ā\u0001\u0000![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave5_Text_CriesSufferingPokemonFilling, 0, 1, 0
@@ -287,11 +287,11 @@ L_04C0:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04D0:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_3:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04D8:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_1:
     Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -308,31 +308,31 @@ Movement_04D8:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0508:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_4:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0510:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_6:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0518:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0528:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0530:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_5:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0540:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_2:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_IDLE_8F, 1
@@ -342,39 +342,39 @@ Movement_0540:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0560:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Player:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0568:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_4:
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_0570:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_16F, 2
     MoveEnd
 
-Movement_0578:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_6:
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     MoveEnd
 
-Movement_0580:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_5:
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_0590:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc1_7:
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
-Movement_05A0:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_7:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_05AC:
+ChargestoneCave5_Movement_TeamPlasmaNScene_Npc0_8:
     Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd

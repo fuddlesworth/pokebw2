@@ -211,10 +211,10 @@ L_031F:
     ItemSub 0x8022, 1, 0x8010
     RecordAdd 89, 1
     JoinAvenueRecordActivity 15
-    ActorCommandExec 6, Movement_06E4
+    ActorCommandExec 6, FossilRevival_Movement_Scientist_Npc6_1
     ActorCommandWait
     VMSleep 90
-    ActorCommandExec 6, Movement_06F0
+    ActorCommandExec 6, FossilRevival_Movement_Scientist_Npc6_2
     ActorCommandWait
     VMCall L_05C9
     VMCall L_0368
@@ -442,12 +442,12 @@ L_06E0:
     VMReturn
     .balign 4, 0
 
-Movement_06E4:
+FossilRevival_Movement_Scientist_Npc6_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_06F0:
+FossilRevival_Movement_Scientist_Npc6_2:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 2

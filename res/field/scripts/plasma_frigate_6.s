@@ -67,9 +67,9 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     // "???: That blasted Colress![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_BlastedColress, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0988
+    ActorCommandExec 4, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_1
     ActorCommandWait
-    ActorCommandExec 4, Movement_08A0
+    ActorCommandExec 4, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_2
     VMSleep 24
     SEPlay SEQ_SE_SW_GHETSIS_STICK_01
     SEWait
@@ -89,7 +89,7 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     MessageWindowCloseAll
     ActorWalkRoute 4, 13, 5, 0, 16, 0
     ActorCommandWait
-    ActorCommandExec 4, Movement_08A0
+    ActorCommandExec 4, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_2
     VMSleep 24
     SEPlay SEQ_SE_SW_GHETSIS_STICK_01
     SEWait
@@ -100,7 +100,7 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     EvCameraMoveToDefault 60
     ActorWalkRoute 4, 13, 7, 0, 16, 0
     VMSleep 40
-    ActorCommandExec 255, Movement_0998
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Player_1
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -110,12 +110,12 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     MessageWindowCloseAll
     ActorAdd 1
     FlagSet EVENT_FLAG_0x09fa
-    ActorCommandExec 1, Movement_08AC
+    ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadScene_Npc1
     BGMChangeMap
     ActorCommandWait
-    ActorCommandExec 1, Movement_0998
-    ActorCommandExec 4, Movement_0990
-    ActorCommandExec 255, Movement_0980
+    ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadScene_Player_1
+    ActorCommandExec 4, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_3
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Player_2
     ActorCommandWait
     // "Shadow Triad: Lord Ghetsis.\nKyurem has been transferred![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadLordGhetsis, 1, 0, 0
@@ -123,19 +123,19 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     // "Ghetsis: It's finally here![f000]븁\u0000\nThe wonderful era in which\nI am the absolute ruler of Unova[f000]븀\u0000\nhas finally arrived![f000]븁\u0000\nI'll let you take care of this![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_GhetsisItsFinallyHere, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0384
+    ActorCommandExec 4, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_4
     VMSleep 26
-    ActorCommandExec 1, Movement_0988
-    ActorCommandExec 255, Movement_0988
+    ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_1
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_1
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 4
     SEWait
     ActorAdd 0
-    ActorCommandExec 0, Movement_0374
+    ActorCommandExec 0, PlasmaFrigate6_Movement_ShadowTriadScene_Npc0_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0990
-    ActorCommandExec 255, Movement_0990
+    ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_3
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_3
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Wait...\nYou're one of the Shadow Triad, right?[f000]븁\u0000\nTell me about the Purrloin\nthat was stolen in Aspertia.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_WaitYoureOneShadow, 0, 0, 0
@@ -150,7 +150,7 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     PVWait
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_09A0
+    ActorCommandExec 0, PlasmaFrigate6_Movement_ShadowTriadScene_Npc0_2
     ActorCommandWait
     // "Shadow Triad: I stole this Pokémon\nfive years ago in Aspertia.[f000]븁\u0000\nSo it seems likely that it is the\nPokémon you're talking about.[f000]븁\u0000\nBut now, it only listens to my commands.[f000]븁\u0000\nSuch is the fate of Pokémon\nthat are trapped in Poké Balls![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadStolePokemon, 1, 0, 0
@@ -161,8 +161,8 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     // "Shadow Triad: Ah...\nI feel sorry for Pokémon.[f000]븁\u0000\nThey're ruled by Poké Balls\nand the whims of their Trainers...[f000]븁\u0000\nLord Ghetsis spoke of\nPokémon liberation two years ago[f000]븀\u0000\nsimply for his own ambitions, but...[f000]븁\u0000\nIf his plans had succeeded, many Pokémon\nwould have been saved.[f000]븁\u0000\nThis Liepard--well, you knew it as a\nPurrloin--if it had been released,[f000]븀\u0000\nit might have returned to you.[f000]븁\u0000\nWell then...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadAhFeel, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0988
-    ActorCommandExec 255, Movement_0980
+    ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_1
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Player_2
     ActorCommandWait
     // "You there!\nI won't let you interfere with[f000]븀\u0000\nLord Ghetsis's plans![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ThereWontLetInterfere, 1, 0, 0
@@ -185,8 +185,8 @@ L_0319:
 L_0327:
     ActorAdd 5
     ActorAdd 3
-    ActorCommandExec 5, Movement_08AC
-    ActorCommandExec 3, Movement_08AC
+    ActorCommandExec 5, PlasmaFrigate6_Movement_ShadowTriadScene_Npc1
+    ActorCommandExec 3, PlasmaFrigate6_Movement_ShadowTriadScene_Npc1
     ActorCommandWait
     // "Shadow Triad: You're not done yet..."
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadYoureNot, 5, 0, 0
@@ -202,13 +202,13 @@ L_0327:
     VMHalt
     .balign 4, 0
 
-Movement_0374:
+PlasmaFrigate6_Movement_ShadowTriadScene_Npc0_1:
     Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
     Move MOVEMENT_WALK_UP_4F, 3
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
 
-Movement_0384:
+PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_4:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 3
@@ -333,7 +333,7 @@ L_04E4:
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0525
-    ActorCommandExec 255, Movement_0990
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_3
     VMJump L_0540
 
 L_0525:
@@ -341,7 +341,7 @@ L_0525:
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0540
-    ActorCommandExec 255, Movement_0980
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Player_2
 
 L_0540:
     EvCameraInit
@@ -351,15 +351,15 @@ L_0540:
     ActorCommandWait
     // "Shadow Triad: No matter...[f000]븁\u0000\nThe only thing you can do is\nwatch Lord Ghetsis use Kyurem[f000]븀\u0000\nto freeze Unova solid. That's all...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadNoMatter, 1, 0, 0
-    ActorCommandExec 1, Movement_0990
+    ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_3
     ActorCommandWait
     // "You...\nI'll return this Pokémon to you.[f000]븁\u0000\nConsidering what Lord Ghetsis\nis about to do,[f000]븀\u0000\nI have no further need of it.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_IllReturnPokemonConsidering, 1, 0, 0
     MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x09fa
-    ActorCommandExec 1, Movement_08B4
-    ActorCommandExec 5, Movement_08B4
-    ActorCommandExec 3, Movement_08B4
+    ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1
+    ActorCommandExec 5, PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1
+    ActorCommandExec 3, PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1
     ActorCommandWait
     BGMChangeMap
     ActorDelete 1
@@ -370,7 +370,7 @@ L_0540:
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_05D1
-    ActorCommandExec 255, Movement_0990
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_3
     ActorCommandWait
 
 L_05D1:
@@ -411,7 +411,7 @@ PlasmaFrigate6_Npc_Cheren:
 L_0649:
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0998
+    ActorCommandExec 0, PlasmaFrigate6_Movement_ShadowTriadScene_Player_1
     ActorCommandWait
 
 L_0657:
@@ -434,7 +434,7 @@ L_065D:
 L_0690:
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0998
+    ActorCommandExec 0, PlasmaFrigate6_Movement_ShadowTriadScene_Player_1
     ActorCommandWait
 
 L_069E:
@@ -473,15 +473,15 @@ PlasmaFrigate6_Trigger_ShadowTriad:
     VMStackPushConst 10
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0716
-    ActorCommandExec 5, Movement_076C
+    ActorCommandExec 5, PlasmaFrigate6_Movement_ShadowTriad_Npc5_1
     VMJump L_071E
 
 L_0716:
-    ActorCommandExec 5, Movement_0784
+    ActorCommandExec 5, PlasmaFrigate6_Movement_ShadowTriad_Npc5_2
 
 L_071E:
     VMSleep 46
-    ActorCommandExec 255, Movement_07B4
+    ActorCommandExec 255, PlasmaFrigate6_Movement_ShadowTriad_Player
     ActorCommandWait
     // "Shadow Triad: If you want to go any\nfurther, you'll have to get past us.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadIfWant, 5, 0, 0
@@ -490,11 +490,11 @@ L_071E:
     VMStackPushConst 10
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_075B
-    ActorCommandExec 5, Movement_079C
+    ActorCommandExec 5, PlasmaFrigate6_Movement_ShadowTriad_Npc5_3
     VMJump L_0763
 
 L_075B:
-    ActorCommandExec 5, Movement_07A8
+    ActorCommandExec 5, PlasmaFrigate6_Movement_ShadowTriad_Npc5_4
 
 L_0763:
     ActorCommandWait
@@ -503,7 +503,7 @@ L_0763:
     VMHalt
     .balign 4, 0
 
-Movement_076C:
+PlasmaFrigate6_Movement_ShadowTriad_Npc5_1:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
@@ -511,7 +511,7 @@ Movement_076C:
     Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
-Movement_0784:
+PlasmaFrigate6_Movement_ShadowTriad_Npc5_2:
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
@@ -519,17 +519,17 @@ Movement_0784:
     Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
-Movement_079C:
+PlasmaFrigate6_Movement_ShadowTriad_Npc5_3:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_4F, 1
     MoveEnd
 
-Movement_07A8:
+PlasmaFrigate6_Movement_ShadowTriad_Npc5_4:
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_4F, 1
     MoveEnd
 
-Movement_07B4:
+PlasmaFrigate6_Movement_ShadowTriad_Player:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_UP_4F, 1
@@ -622,16 +622,16 @@ L_0894:
     VMHalt
     .balign 4, 0
 
-Movement_08A0:
+PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_2:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_08AC:
+PlasmaFrigate6_Movement_ShadowTriadScene_Npc1:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
-Movement_08B4:
+PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
@@ -691,23 +691,23 @@ L_093B:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0980:
+PlasmaFrigate6_Movement_ShadowTriadScene_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0988:
+PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0990:
+PlasmaFrigate6_Movement_ShadowTriadScene_Npc4_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0998:
+PlasmaFrigate6_Movement_ShadowTriadScene_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_09A0:
+PlasmaFrigate6_Movement_ShadowTriadScene_Npc0_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

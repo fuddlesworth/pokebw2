@@ -179,7 +179,7 @@ L_0222:
 L_022D:
     InfoMessageClose
     BGMPlay SEQ_BGM_E_BERU
-    ActorCommandExec 255, Movement_0618
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_1
     ActorCommandWait
     ActorGetGPosition 255, 0x8021, 0x8022
     PlayerGetDirection 0x8010
@@ -193,11 +193,11 @@ L_026A:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_028B
-    ActorCommandExec 255, Movement_0634
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_2
     VMJump L_0293
 
 L_028B:
-    ActorCommandExec 255, Movement_0648
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_3
 
 L_0293:
     VMJump L_03E3
@@ -212,11 +212,11 @@ L_02AC:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_02CD
-    ActorCommandExec 255, Movement_0658
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_4
     VMJump L_02D5
 
 L_02CD:
-    ActorCommandExec 255, Movement_066C
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_5
 
 L_02D5:
     VMJump L_03E3
@@ -231,11 +231,11 @@ L_02EE:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_030F
-    ActorCommandExec 255, Movement_05D0
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_6
     VMJump L_0317
 
 L_030F:
-    ActorCommandExec 255, Movement_05B0
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_7
 
 L_0317:
     VMJump L_03E3
@@ -250,11 +250,11 @@ L_0330:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0351
-    ActorCommandExec 255, Movement_067C
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_8
     VMJump L_0359
 
 L_0351:
-    ActorCommandExec 255, Movement_0690
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_9
 
 L_0359:
     VMJump L_03E3
@@ -269,11 +269,11 @@ L_0372:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0393
-    ActorCommandExec 255, Movement_06A0
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_10
     VMJump L_039B
 
 L_0393:
-    ActorCommandExec 255, Movement_06B4
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_11
 
 L_039B:
     VMJump L_03E3
@@ -288,23 +288,23 @@ L_03B4:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_03D5
-    ActorCommandExec 255, Movement_06C4
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_12
     VMJump L_03DD
 
 L_03D5:
-    ActorCommandExec 255, Movement_06D8
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_13
 
 L_03DD:
     VMJump L_03E3
 
 L_03E3:
     ActorCommandWait
-    ActorCommandExec 251, Movement_0628
+    ActorCommandExec 251, Route1_Movement_BiancaBattle_Npc251_1
     ActorCommandWait
     // "I have fond memories of this place...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route1_Text_HaveFondMemoriesPlace, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_05D8
+    ActorCommandExec 251, Route1_Movement_BiancaBattle_Npc251_2
     ActorCommandWait
     WordSetMemoryLinkPlayerName 0, 1
     // "One day...[f000]븁\u0000\n[f000]Ā\u0001\u0001, Cheren, and I\nall gathered right here and took[f000]븀\u0000\nthe first step of our adventure.[f000]븁\u0000\nIt's a very special spot.[f000]븁\u0000"
@@ -312,27 +312,27 @@ L_03E3:
     MessageWindowCloseAll
     ActorWalkRoute 251, 789, 731, 1, 8, 0
     VMSleep 15
-    ActorCommandExec 255, Movement_05E8
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_14
     ActorCommandWait
     WordSetMemoryLinkPlayerName 0, 1
-    ActorCommandExec 251, Movement_05E0
+    ActorCommandExec 251, Route1_Movement_BiancaBattle_Npc251_3
     ActorCommandWait
     // "Bianca: Hey, [f000]Ā\u0001\u0001![f000]븁\u0000\nLet's all take our first step\non Route 1 together![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route1_Text_BiancaHeyLetsAll, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_05D0
-    ActorCommandExec 251, Movement_05D0
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_6
+    ActorCommandExec 251, Route1_Movement_BiancaBattle_Player_6
     ActorCommandWait
     // "One, two![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route1_Text_OneTwo, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0598
-    ActorCommandExec 251, Movement_0598
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_15
+    ActorCommandExec 251, Route1_Movement_BiancaBattle_Player_15
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 251, Movement_05E0
+    ActorCommandExec 251, Route1_Movement_BiancaBattle_Npc251_3
     VMSleep 10
-    ActorCommandExec 255, Movement_05E8
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_14
     ActorCommandWait
     WordSetMemoryLinkPlayerName 0, 1
     // "Ha ha! That's what I said.[f000]븁\u0000\nHey, while we're here,\nhave a Pokémon battle with me![f000]븁\u0000\nTalking about [f000]Ā\u0001\u0001 put me\nin the mood for a Pokémon battle![f000]븁\u0000"
@@ -387,7 +387,7 @@ L_054D:
     MessageWindowCloseAll
     ActorWalkRoute 251, 789, 721, 4, 8, 1
     VMSleep 20
-    ActorCommandExec 255, Movement_05D0
+    ActorCommandExec 255, Route1_Movement_BiancaBattle_Player_6
     ActorCommandWait
     ActorDelete 251
     BGMChangeMap
@@ -399,7 +399,7 @@ L_054D:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0598:
+Route1_Movement_BiancaBattle_Player_15:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -407,7 +407,7 @@ Movement_0598:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_05B0:
+Route1_Movement_BiancaBattle_Player_7:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
@@ -420,19 +420,19 @@ Movement_05B0:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_05D0:
+Route1_Movement_BiancaBattle_Player_6:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_05D8:
+Route1_Movement_BiancaBattle_Npc251_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_05E0:
+Route1_Movement_BiancaBattle_Npc251_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_05E8:
+Route1_Movement_BiancaBattle_Player_14:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     FinishAllEvents
@@ -448,77 +448,77 @@ Movement_05E8:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0618:
+Route1_Movement_BiancaBattle_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0628:
+Route1_Movement_BiancaBattle_Npc251_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0634:
+Route1_Movement_BiancaBattle_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0648:
+Route1_Movement_BiancaBattle_Player_3:
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0658:
+Route1_Movement_BiancaBattle_Player_4:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_066C:
+Route1_Movement_BiancaBattle_Player_5:
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_067C:
+Route1_Movement_BiancaBattle_Player_8:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0690:
+Route1_Movement_BiancaBattle_Player_9:
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06A0:
+Route1_Movement_BiancaBattle_Player_10:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06B4:
+Route1_Movement_BiancaBattle_Player_11:
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06C4:
+Route1_Movement_BiancaBattle_Player_12:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06D8:
+Route1_Movement_BiancaBattle_Player_13:
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1

@@ -7067,10 +7067,10 @@ L_60E5:
 
 CasteliaCity13_Trigger_Survey:
     ActorsPauseAll
-    ActorCommandExec 10, Movement_7940
+    ActorCommandExec 10, CasteliaCity13_Movement_Survey_BackersF_1
     ActorCommandWait
     VMCall L_791B
-    ActorCommandExec 255, Movement_794C
+    ActorCommandExec 255, CasteliaCity13_Movement_Survey_Player_1
     ActorCommandWait
     ActorGetGPosition 255, 0x8008, 0x8009
     WorkCmpConst 0x8008, 6
@@ -7078,7 +7078,7 @@ CasteliaCity13_Trigger_Survey:
     VMJump L_6144
 
 L_6136:
-    ActorCommandExec 255, Movement_7958
+    ActorCommandExec 255, CasteliaCity13_Movement_Survey_Player_2
     VMJump L_618E
 
 L_6144:
@@ -7087,7 +7087,7 @@ L_6144:
     VMJump L_6165
 
 L_6157:
-    ActorCommandExec 255, Movement_7964
+    ActorCommandExec 255, CasteliaCity13_Movement_Survey_Player_3
     VMJump L_618E
 
 L_6165:
@@ -7096,15 +7096,15 @@ L_6165:
     VMJump L_6186
 
 L_6178:
-    ActorCommandExec 255, Movement_7978
+    ActorCommandExec 255, CasteliaCity13_Movement_Survey_Player_4
     VMJump L_618E
 
 L_6186:
-    ActorCommandExec 255, Movement_7958
+    ActorCommandExec 255, CasteliaCity13_Movement_Survey_Player_2
 
 L_618E:
     ActorCommandWait
-    ActorCommandExec 10, Movement_798C
+    ActorCommandExec 10, CasteliaCity13_Movement_Survey_BackersF_2
     ActorCommandWait
     VMCall L_61E5
     FinishAllEvents
@@ -8821,36 +8821,36 @@ L_792B:
     VMReturn
     .balign 4, 0
 
-Movement_7940:
+CasteliaCity13_Movement_Survey_BackersF_1:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
     MoveEnd
 
-Movement_794C:
+CasteliaCity13_Movement_Survey_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_7958:
+CasteliaCity13_Movement_Survey_Player_2:
     Move MOVEMENT_WALK_UP_8F, 7
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_7964:
+CasteliaCity13_Movement_Survey_Player_3:
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_7978:
+CasteliaCity13_Movement_Survey_Player_4:
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_798C:
+CasteliaCity13_Movement_Survey_BackersF_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 

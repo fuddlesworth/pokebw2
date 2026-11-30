@@ -68,7 +68,7 @@ L_00C0:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0114
-    ActorCommandExec 0, Movement_02B8
+    ActorCommandExec 0, CelestialTower2_Movement_JuniperBadgeCheck_Npc0_1
     VMJump L_0171
 
 L_0114:
@@ -76,7 +76,7 @@ L_0114:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0135
-    ActorCommandExec 0, Movement_02D8
+    ActorCommandExec 0, CelestialTower2_Movement_JuniperBadgeCheck_Npc0_2
     VMJump L_0171
 
 L_0135:
@@ -84,7 +84,7 @@ L_0135:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0156
-    ActorCommandExec 0, Movement_0278
+    ActorCommandExec 0, CelestialTower2_Movement_JuniperBadgeCheck_Npc0_3
     VMJump L_0171
 
 L_0156:
@@ -92,7 +92,7 @@ L_0156:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0171
-    ActorCommandExec 0, Movement_0298
+    ActorCommandExec 0, CelestialTower2_Movement_JuniperBadgeCheck_Npc0_4
 
 L_0171:
     ActorCommandWait
@@ -124,14 +124,14 @@ L_0171:
     ActorCommandWait
     ActorWalkRoute 0, 16, 27, 1, 8, 1
     VMSleep 16
-    ActorCommandExec 255, Movement_0434
+    ActorCommandExec 255, CelestialTower2_Movement_JuniperBadgeCheck_Player
     ActorCommandWait
     VMJump L_022C
 
 L_0210:
     ActorWalkRoute 0, 17, 27, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_0434
+    ActorCommandExec 255, CelestialTower2_Movement_JuniperBadgeCheck_Player
     ActorCommandWait
 
 L_022C:
@@ -159,7 +159,7 @@ L_0271:
     VMHalt
     .balign 4, 0
 
-Movement_0278:
+CelestialTower2_Movement_JuniperBadgeCheck_Npc0_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -169,7 +169,7 @@ Movement_0278:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0298:
+CelestialTower2_Movement_JuniperBadgeCheck_Npc0_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -179,7 +179,7 @@ Movement_0298:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02B8:
+CelestialTower2_Movement_JuniperBadgeCheck_Npc0_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -189,7 +189,7 @@ Movement_02B8:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02D8:
+CelestialTower2_Movement_JuniperBadgeCheck_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -228,14 +228,14 @@ CelestialTower2_Npc_WaitressJan:
     VMJumpIf CMP_STACK, L_038A
     ActorWalkRoute 1, 15, 26, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 1, Movement_042C
+    ActorCommandExec 1, CelestialTower2_Movement_WaitressJan_Waitress
     ActorCommandWait
     VMJump L_03A4
 
 L_038A:
     ActorWalkRoute 1, 15, 24, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0434
+    ActorCommandExec 1, CelestialTower2_Movement_JuniperBadgeCheck_Player
     ActorCommandWait
 
 L_03A4:
@@ -295,11 +295,11 @@ L_0428:
 L_042A:
     VMReturn
 
-Movement_042C:
+CelestialTower2_Movement_WaitressJan_Waitress:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0434:
+CelestialTower2_Movement_JuniperBadgeCheck_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

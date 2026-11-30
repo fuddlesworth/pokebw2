@@ -4027,7 +4027,7 @@ ItemBall_PickUp:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2F58
     PlayerSetSpecialSequence 16
-    ActorCommandExec 255, Movement_3018
+    ActorCommandExec 255, Global7000_Movement_ItemBall_PickUp_Player
 
 L_2F58:
     ItemIsTMHM 0x8008, 0x8010
@@ -4084,7 +4084,7 @@ L_2FEB:
     VMReturn
     .balign 4, 0
 
-Movement_3018:
+Global7000_Movement_ItemBall_PickUp_Player:
     Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 

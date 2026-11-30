@@ -290,8 +290,8 @@ L_0370:
     MessagePlaceSignClose
     EvCameraShake 0, 1, 3, 6, 1, 0, 1, 5
     SEPlay SEQ_SE_FLD_126
-    ActorCommandExec 0, Movement_03E0
-    ActorCommandExec 1, Movement_03E0
+    ActorCommandExec 0, AbyssalRuins5_Movement_WallPuzzleSign_Npc0
+    ActorCommandExec 1, AbyssalRuins5_Movement_WallPuzzleSign_Npc0
     ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
@@ -321,7 +321,7 @@ L_03DB:
     VMReturn
     .balign 4, 0
 
-Movement_03E0:
+AbyssalRuins5_Movement_WallPuzzleSign_Npc0:
     Move MOVEMENT_WALK_LEFT_32F, 1
     Move MOVEMENT_WALK_LEFT_16F, 2
     MoveEnd
@@ -344,7 +344,7 @@ AbyssalRuins5_Trigger_ClimbToAbyssalRuins6:
     VMJump L_0440
 
 L_0432:
-    ActorCommandExec 255, Movement_0568
+    ActorCommandExec 255, AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_1
     VMJump L_0482
 
 L_0440:
@@ -353,7 +353,7 @@ L_0440:
     VMJump L_0461
 
 L_0453:
-    ActorCommandExec 255, Movement_0578
+    ActorCommandExec 255, AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_2
     VMJump L_0482
 
 L_0461:
@@ -362,7 +362,7 @@ L_0461:
     VMJump L_0482
 
 L_0474:
-    ActorCommandExec 255, Movement_0580
+    ActorCommandExec 255, AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_3
     VMJump L_0482
 
 L_0482:
@@ -383,7 +383,7 @@ L_04AC:
     VMJump L_04D9
 
 L_04C9:
-    ActorCommandExec 255, Movement_0548
+    ActorCommandExec 255, AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_4
     ActorCommandWait
     VMJump L_0542
 
@@ -393,7 +393,7 @@ L_04D9:
     VMJump L_04FC
 
 L_04EC:
-    ActorCommandExec 255, Movement_0550
+    ActorCommandExec 255, AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_5
     ActorCommandWait
     VMJump L_0542
 
@@ -403,7 +403,7 @@ L_04FC:
     VMJump L_051F
 
 L_050F:
-    ActorCommandExec 255, Movement_0558
+    ActorCommandExec 255, AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_6
     ActorCommandWait
     VMJump L_0542
 
@@ -413,7 +413,7 @@ L_051F:
     VMJump L_0542
 
 L_0532:
-    ActorCommandExec 255, Movement_0560
+    ActorCommandExec 255, AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_7
     ActorCommandWait
     VMJump L_0542
 
@@ -422,33 +422,33 @@ L_0542:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0548:
+AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0550:
+AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_5:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0558:
+AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_6:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0560:
+AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_7:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0568:
+AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0578:
+AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0580:
+AbyssalRuins5_Movement_ClimbToAbyssalRuins6_Player_3:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_UP, 1
@@ -460,13 +460,13 @@ AbyssalRuins5_Event_FadeInAfterClimb:
     SEWait
     FadeInBlackQ
     FadeWait
-    ActorCommandExec 255, Movement_05AC
+    ActorCommandExec 255, AbyssalRuins5_Movement_FadeInAfterClimb_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Movement_05AC:
+AbyssalRuins5_Movement_FadeInAfterClimb_Player:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd

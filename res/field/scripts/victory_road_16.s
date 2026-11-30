@@ -19,7 +19,7 @@ VictoryRoad16_Trigger_RivalBattle:
     // "Wait up![f000]븁\u0000"
     InfoMessage VictoryRoad16_Text_WaitUp, 2
     InfoMessageClose
-    ActorCommandExec 255, Movement_018C
+    ActorCommandExec 255, VictoryRoad16_Movement_RivalBattle_Player
     ActorCommandWait
     WorkAdd 0x8021, 2
     ActorWalkRoute 251, 0x8021, 0x8022, 1, 8, 1
@@ -27,7 +27,7 @@ VictoryRoad16_Trigger_RivalBattle:
     // "[f000]Ā\u0001\u0001: I'll battle with you\nbefore you take on the Pokémon League.[f000]븁\u0000\nThe more Pokémon battles you have,\nthe stronger you get, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad16_Text_IllBattleBeforeTake, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_016C
+    ActorCommandExec 251, VictoryRoad16_Movement_RivalBattle_Npc251_1
     ActorCommandWait
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -61,12 +61,12 @@ L_00E6:
 
 L_00E8:
     VMSleep 8
-    ActorCommandExec 251, Movement_017C
+    ActorCommandExec 251, VictoryRoad16_Movement_RivalBattle_Npc251_2
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: [f000]Ā\u0001\u0000![f000]븁\u0000\nThanks to you, I accomplished what\nI set out to do during my journey![f000]븁\u0000\nI wish I could've shown you\nmy little sister's huge smile![f000]븁\u0000\nThis is my thanks![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad16_Text_ThanksAccomplishedWhatSet, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_01AC
+    ActorCommandExec 251, VictoryRoad16_Movement_RivalBattle_Npc251_3
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -91,19 +91,19 @@ L_00E8:
     VMHalt
     .balign 4, 0
 
-Movement_016C:
+VictoryRoad16_Movement_RivalBattle_Npc251_1:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_017C:
+VictoryRoad16_Movement_RivalBattle_Npc251_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_018C:
+VictoryRoad16_Movement_RivalBattle_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -113,6 +113,6 @@ Movement_018C:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01AC:
+VictoryRoad16_Movement_RivalBattle_Npc251_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd

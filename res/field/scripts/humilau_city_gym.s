@@ -129,12 +129,12 @@ L_0148:
     FlagSet EVENT_FLAG_0x03ea
     HollowRivalSetValue 1, 27
     PlayerGetDirection 0x8020
-    ActorCommandExec 0, Movement_0434
+    ActorCommandExec 0, HumilauCityGym_Movement_Marlon_Npc0_1
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FD
-    ActorCommandExec 255, Movement_043C
+    ActorCommandExec 255, HumilauCityGym_Movement_Marlon_Player_1
     VMJump L_022C
 
 L_01FD:
@@ -147,13 +147,13 @@ L_01FD:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_022C
     VMSleep 4
-    ActorCommandExec 255, Movement_049C
+    ActorCommandExec 255, HumilauCityGym_Movement_Marlon_Player_2
 
 L_022C:
     ActorCommandWait
     ActorJumpToGPosition 0, 16, 65532, 1
     HumilauGymPlayLeaderSplash
-    ActorCommandExec 0, Movement_0454
+    ActorCommandExec 0, HumilauCityGym_Movement_Marlon_Npc0_2
     ActorCommandWait
     VMSleep 35
     HumilauGymPlayLeaderWaves
@@ -162,12 +162,12 @@ L_022C:
 
 L_0250:
     PlayerGetDirection 0x8020
-    ActorCommandExec 0, Movement_0434
+    ActorCommandExec 0, HumilauCityGym_Movement_Marlon_Npc0_1
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027D
-    ActorCommandExec 255, Movement_043C
+    ActorCommandExec 255, HumilauCityGym_Movement_Marlon_Player_1
     VMJump L_02AC
 
 L_027D:
@@ -180,13 +180,13 @@ L_027D:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_02AC
     VMSleep 4
-    ActorCommandExec 255, Movement_049C
+    ActorCommandExec 255, HumilauCityGym_Movement_Marlon_Player_2
 
 L_02AC:
     ActorCommandWait
     ActorJumpToGPosition 0, 16, 65532, 1
     HumilauGymPlayLeaderSplash
-    ActorCommandExec 0, Movement_0454
+    ActorCommandExec 0, HumilauCityGym_Movement_Marlon_Npc0_2
     ActorCommandWait
     VMSleep 35
     HumilauGymPlayLeaderWaves
@@ -195,22 +195,22 @@ L_02AC:
 
 HumilauCityGym_Trigger_GymWarning:
     ActorsPauseAll
-    ActorCommandExec 7, Movement_0310
+    ActorCommandExec 7, HumilauCityGym_Movement_GymWarning_Npc7
     VMSleep 16
-    ActorCommandExec 255, Movement_04A4
+    ActorCommandExec 255, HumilauCityGym_Movement_GymWarning_Player_1
     ActorCommandWait
     // "If you're looking for the Gym Leader,\nhe went swimming off into the ocean[f000]븀\u0000\nyelling about the sea![f000]븁\u0000\nPlease look for him if you'd like."
     ActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_IfYoureLookingGym, 7, 0, 0
     MessageWaitAdvance
     ActorMessageClose
-    ActorCommandExec 7, Movement_04A4
-    ActorCommandExec 255, Movement_045C
+    ActorCommandExec 7, HumilauCityGym_Movement_GymWarning_Player_1
+    ActorCommandExec 255, HumilauCityGym_Movement_GymWarning_Player_2
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Movement_0310:
+HumilauCityGym_Movement_GymWarning_Npc7:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
@@ -307,11 +307,11 @@ L_042A:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0434:
+HumilauCityGym_Movement_Marlon_Npc0_1:
     Move MOVEMENT_WALK_UP_4F, 2
     MoveEnd
 
-Movement_043C:
+HumilauCityGym_Movement_Marlon_Player_1:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
@@ -319,11 +319,11 @@ Movement_043C:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0454:
+HumilauCityGym_Movement_Marlon_Npc0_2:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_045C:
+HumilauCityGym_Movement_GymWarning_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
@@ -344,11 +344,11 @@ Movement_045C:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_049C:
+HumilauCityGym_Movement_Marlon_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04A4:
+HumilauCityGym_Movement_GymWarning_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

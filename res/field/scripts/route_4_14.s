@@ -143,7 +143,7 @@ L_0216:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0279
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0310
+    ActorCommandExec 1, Route4_14_Movement_AttackStatAdvice_AceTrainerM
     ActorCommandWait
     // "Your [f000]ā\u0001\u0000!\nIt truly has the Attack stat I like![f000]븁\u0000\nI'm very happy!\nI'll give you lots of these![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Route414_Text_TrulyHasAttackStat, 0, 0
@@ -168,7 +168,7 @@ L_0279:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02DC
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0310
+    ActorCommandExec 1, Route4_14_Movement_AttackStatAdvice_AceTrainerM
     ActorCommandWait
     // "Your [f000]ā\u0001\u0000!\nI like its Attack stat![f000]븁\u0000\nI'm so happy, so I'll give you this![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Route414_Text_LikeItsAttackStat, 0, 0
@@ -189,7 +189,7 @@ L_0279:
 
 L_02DC:
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0310
+    ActorCommandExec 1, Route4_14_Movement_AttackStatAdvice_AceTrainerM
     ActorCommandWait
     // "That's quite all right! Good things about\nPokémon are not just Attack stats.[f000]븁\u0000\nBut, today I just feel like meeting\na Pokémon whose Attack stat is[f000]븀\u0000\nhigher than [f000]Ȃ\u0001\u0001."
     ParentActorMessage MSGFILE_SCRIPT, Route414_Text_ThatsQuiteAllRight, 0, 0
@@ -210,6 +210,6 @@ L_030A:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0310:
+Route4_14_Movement_AttackStatAdvice_AceTrainerM:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

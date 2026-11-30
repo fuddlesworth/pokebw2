@@ -184,26 +184,26 @@ PlasmaFrigate_Init_CherenDisguise:
     ActorCommandWait
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 0, Movement_1408
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc0_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: This ship...[f000]븁\u0000\nWhy is it so cold?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ShipWhyCold, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_13E4
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     ActorCommandWait
     // "Cheren: And...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_Cheren, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_063C
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc1_2
     ActorCommandWait
     // "It seems like it's disguised\nas an old sailboat...[f000]븀\u0000\nBut that can't be it, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_SeemsLikeItsDisguised, 1, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 2, 13, 29, 1, 8, 1
     VMSleep 16
-    ActorCommandExec 0, Movement_13D4
-    ActorCommandExec 1, Movement_13D4
-    ActorCommandExec 255, Movement_13D4
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
     ActorCommandWait
     ActorCommandWait
     // "Team Plasma: Why should you care?[f000]븁\u0000\nBy the time we're done with you,\nit won't matter anyway![f000]븁\u0000"
@@ -224,10 +224,10 @@ PlasmaFrigate_Init_CherenDisguise:
     MessageWindowCloseAll
     ActorWalkRoute 4, 14, 33, 1, 8, 1
     VMSleep 32
-    ActorCommandExec 1, Movement_13F4
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc1_3
     VMSleep 8
-    ActorCommandExec 0, Movement_13F4
-    ActorCommandExec 255, Movement_13F4
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc1_3
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Npc1_3
     ActorCommandWait
     // "Team Plasma: Correct answer![f000]븁\u0000\nSo that's why, as you can see...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaCorrectAnswer, 4, 0, 0
@@ -248,32 +248,32 @@ PlasmaFrigate_Init_CherenDisguise:
     // "Team Plasma: Ha ha ha! Oooh, I'm\nso scared, big tough guy![f000]븁\u0000\nOK!\nPulverize these punks![f000]븀\u0000\nPlasmaaaa![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaHaHa, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_13D4
-    ActorCommandExec 1, Movement_13E4
-    ActorCommandExec 255, Movement_13EC
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Player_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Hey, just to let you know...[f000]븁\u0000\nI'm about to unleash my rage![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_HeyJustLetKnow, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0678
-    ActorCommandExec 4, Movement_0688
-    ActorCommandExec 0, Movement_06A4
-    ActorCommandExec 1, Movement_0694
-    ActorCommandExec 255, Movement_13DC
+    ActorCommandExec 2, PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_1
+    ActorCommandExec 4, PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_2
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc0_3
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc1_4
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Player_2
     VMSleep 16
-    ActorCommandExec 13, Movement_13E4
-    ActorCommandExec 10, Movement_13E4
-    ActorCommandExec 11, Movement_13E4
+    ActorCommandExec 13, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
+    ActorCommandExec 10, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
+    ActorCommandExec 11, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     ActorCommandWait
     // "Team Plasma: You're first![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaYoureFirst, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_13A4
-    ActorCommandExec 255, Movement_13E4
+    ActorCommandExec 2, PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_3
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     ActorCommandWait
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_5, 0, 0
     VMCall L_1268
-    ActorCommandExec 2, Movement_06AC
+    ActorCommandExec 2, PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_4
     ActorCommandWait
     // "Team Plasma: Next! Next!\nHurry up already![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaNextNext, 2, 0, 0
@@ -281,15 +281,15 @@ PlasmaFrigate_Init_CherenDisguise:
     // "Team Plasma: It's my turn!\nActually, it's Trubbish time![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaItsTurn, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_13AC
-    ActorCommandExec 255, Movement_13EC
+    ActorCommandExec 4, PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_5
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Player_1
     ActorCommandWait
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_6, 0, 0
     VMCall L_1268
     // "Team Plasma: What's with this Trainer?![f000]븁\u0000\nThis reminds me of that Trainer who\nmessed with us two years ago...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaWhatsTrainer, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_06BC
+    ActorCommandExec 4, PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_6
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40f0, 2
     HollowRivalSetValue 0, 0
@@ -301,7 +301,7 @@ PlasmaFrigate_Init_CherenDisguise:
     VMHalt
     .balign 4, 0
 
-Movement_063C:
+PlasmaFrigate_Movement_CherenDisguise_Npc1_2:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_WAIT_16F, 1
@@ -318,34 +318,34 @@ Movement_063C:
     Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
-Movement_0678:
+PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_1:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0688:
+PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0694:
+PlasmaFrigate_Movement_CherenDisguise_Npc1_4:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06A4:
+PlasmaFrigate_Movement_CherenDisguise_Npc0_3:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_06AC:
+PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_4:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_06BC:
+PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_6:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
@@ -384,7 +384,7 @@ L_0701:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_075D
-    ActorCommandExec 255, Movement_08B8
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenMultiBattle_Player_1
     VMJump L_0796
 
 L_075D:
@@ -396,15 +396,15 @@ L_075D:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_078E
-    ActorCommandExec 255, Movement_08C8
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenMultiBattle_Player_2
     VMJump L_0796
 
 L_078E:
-    ActorCommandExec 255, Movement_13DC
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Player_2
 
 L_0796:
-    ActorCommandExec 7, Movement_13B4
-    ActorCommandExec 8, Movement_13B4
+    ActorCommandExec 7, PlasmaFrigate_Movement_CherenMultiBattle_TeamPlasmaGruntM
+    ActorCommandExec 8, PlasmaFrigate_Movement_CherenMultiBattle_TeamPlasmaGruntM
     ActorCommandWait
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -479,13 +479,13 @@ L_08AF:
     VMHalt
     .balign 4, 0
 
-Movement_08B8:
+PlasmaFrigate_Movement_CherenMultiBattle_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_08C8:
+PlasmaFrigate_Movement_CherenMultiBattle_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -507,7 +507,7 @@ PlasmaFrigate_Npc_ZinzolinCheren:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0926
-    ActorCommandExec 1, Movement_13DC
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Player_2
     VMJump L_094F
 
 L_0926:
@@ -515,11 +515,11 @@ L_0926:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0947
-    ActorCommandExec 1, Movement_13E4
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     VMJump L_094F
 
 L_0947:
-    ActorCommandExec 1, Movement_13EC
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Player_1
 
 L_094F:
     ActorCommandWait
@@ -535,7 +535,7 @@ L_094F:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0996
-    ActorCommandExec 255, Movement_0A44
+    ActorCommandExec 255, PlasmaFrigate_Movement_ZinzolinCheren_Player_1
     VMJump L_09CF
 
 L_0996:
@@ -547,22 +547,22 @@ L_0996:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_09C7
-    ActorCommandExec 255, Movement_0A54
+    ActorCommandExec 255, PlasmaFrigate_Movement_ZinzolinCheren_Player_2
     VMJump L_09CF
 
 L_09C7:
-    ActorCommandExec 255, Movement_13D4
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
 
 L_09CF:
-    ActorCommandExec 5, Movement_13BC
-    ActorCommandExec 6, Movement_13BC
-    ActorCommandExec 1, Movement_13D4
+    ActorCommandExec 5, PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_1
+    ActorCommandExec 6, PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_1
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
     ActorCommandWait
     CallTrainerMultiBattle 371, 374, 375, 0
     VMCall L_1268
     WordSetPlayerName 0
-    ActorCommandExec 255, Movement_13E4
-    ActorCommandExec 1, Movement_13EC
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Player_1
     ActorCommandWait
     // "Cheren: Thanks!\nYou've really become much stronger![f000]븁\u0000\nHelp out [f000]Ā\u0001\u0001\nnext, OK?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenThanksYouveReally, 1, 0, 0
@@ -584,13 +584,13 @@ L_0A3C:
     VMHalt
     .balign 4, 0
 
-Movement_0A44:
+PlasmaFrigate_Movement_ZinzolinCheren_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0A54:
+PlasmaFrigate_Movement_ZinzolinCheren_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
@@ -614,7 +614,7 @@ L_0A60:
     // "[f000]Ā\u0001\u0001: That's the last of 'em![f000]븁\u0000\nWell now... Why don't you tell me\neverything you know about Purrloin?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ThatsLastEmWell, 0, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_13E4
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     ActorCommandWait
     // "Cheren: Good idea...[f000]븁\u0000\nThere are a lot of things I want\nto ask about as well.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenGoodIdeaThere, 1, 5, 0
@@ -628,20 +628,20 @@ L_0A60:
     // "???: What is going on?[f000]븁\u0000"
     InfoMessage PlasmaFrigate_Text_WhatGoing, 1
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_13D4
+    ActorCommandExec 1, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
     ActorWalkRoute 16, 13, 30, 1, 8, 1
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xd8000, 0, 0x1f9000, 30
-    ActorCommandExec 5, Movement_0BF8
-    ActorCommandExec 12, Movement_0C10
+    ActorCommandExec 5, PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_2
+    ActorCommandExec 12, PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_3
     VMSleep 10
-    ActorCommandExec 6, Movement_13EC
-    ActorCommandExec 11, Movement_13E4
-    ActorCommandExec 13, Movement_13E4
+    ActorCommandExec 6, PlasmaFrigate_Movement_CherenDisguise_Player_1
+    ActorCommandExec 11, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
+    ActorCommandExec 13, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 16, Movement_0C24
+    ActorCommandExec 16, PlasmaFrigate_Movement_ZinzolinCheren_Npc16_1
     ActorCommandWait
     // "Cheren: Oh, good grief...[f000]븁\u0000\nYou're the person who was\nshivering in the Cold Storage, right?[f000]븁\u0000\nWasn't your name Zinzolin?[f000]븁\u0000\nYou're going to have to tell me what\nyou're planning to do with this ship.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenOhGoodGrief, 1, 6, 0
@@ -649,7 +649,7 @@ L_0A60:
     // "Zinzolin: YOU![f000]븁\u0000\nOnce again, we will use the\nlegendary Dragon-type Pokémon[f000]븀\u0000\nand we will rule the Unova region![f000]븁\u0000\nCurious Trainers, we shall not\nlet you run around as you please![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ZinzolinOnceAgainWe, 16, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 16, Movement_0C30
+    ActorCommandExec 16, PlasmaFrigate_Movement_ZinzolinCheren_Npc16_2
     ActorCommandWait
     // "Shadow Triad!\nGet them out of here![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadGetThem, 16, 5, 0
@@ -657,11 +657,11 @@ L_0A60:
     BGMChangeMap
     EvCameraMoveToDefault 24
     ActorAdd 17
-    ActorCommandExec 17, Movement_0C50
+    ActorCommandExec 17, PlasmaFrigate_Movement_ZinzolinCheren_Npc17
     ActorAdd 18
     ActorAdd 19
-    ActorCommandExec 18, Movement_0C50
-    ActorCommandExec 19, Movement_0C50
+    ActorCommandExec 18, PlasmaFrigate_Movement_ZinzolinCheren_Npc17
+    ActorCommandExec 19, PlasmaFrigate_Movement_ZinzolinCheren_Npc17
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -669,7 +669,7 @@ L_0A60:
     // "Shadow Triad: By the way,\nwe are not your...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ShadowTriadByWay, 17, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 16, Movement_13DC
+    ActorCommandExec 16, PlasmaFrigate_Movement_CherenDisguise_Player_2
     ActorCommandWait
     // "Zinzolin: I know!\nBut kick them out of here now![f000]븁\u0000"
     InfoMessage PlasmaFrigate_Text_ZinzolinKnowButKick, 1
@@ -680,7 +680,7 @@ L_0A60:
     VMReturn
     .balign 4, 0
 
-Movement_0BF8:
+PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -688,19 +688,19 @@ Movement_0BF8:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0C10:
+PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_3:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0C24:
+PlasmaFrigate_Movement_ZinzolinCheren_Npc16_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0C30:
+PlasmaFrigate_Movement_ZinzolinCheren_Npc16_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
@@ -710,7 +710,7 @@ Movement_0C30:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0C50:
+PlasmaFrigate_Movement_ZinzolinCheren_Npc17:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
@@ -923,12 +923,12 @@ PlasmaFrigate_Init_GruntBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 0, Movement_13E4
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Take care of that guy!\nHe's no problem for you, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TakeCareGuyHes, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_13EC
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Player_1
     ActorWalkRoute 14, 10, 30, 1, 8, 1
     ActorCommandWait
     // "Team Plasma: You![f000]븁\u0000\nYou must be friends of Smiley Swimsuit,\nthat guy who lowered the gangplank![f000]븁\u0000\nAaargh! You even got the roadblock\nCrustle out of the way![f000]븁\u0000\nHere I come!\nPlasmaaaa![f000]븁\u0000"
@@ -936,7 +936,7 @@ PlasmaFrigate_Init_GruntBattle:
     MessageWindowCloseAll
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_40, 0, 0
     VMCall L_1268
-    ActorCommandExec 14, Movement_0FC0
+    ActorCommandExec 14, PlasmaFrigate_Movement_GruntBattle_TeamPlasmaGruntM
     ActorCommandWait
     // "Team Plasma: Oh no!\nThe hatch is still open![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_TeamPlasmaOhNo, 14, 0, 0
@@ -967,13 +967,13 @@ L_0F04:
 L_0F40:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 0, Movement_13E4
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: OK!\nThis time we'll check out the ship![f000]븁\u0000\nWhen we were in Driftveil City,\nZinzolin came from this direction![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_OkTimeWellCheck, 0, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 0, 12, 20, 1, 4, 0
-    ActorCommandExec 255, Movement_13D4
+    ActorCommandExec 255, PlasmaFrigate_Movement_CherenDisguise_Npc0_2
     ActorCommandWait
     ActorSetGPosition 0, 18, 0, 16, 0
     VMStackPush 0x8020
@@ -993,7 +993,7 @@ L_0F99:
     VMHalt
     .balign 4, 0
 
-Movement_0FC0:
+PlasmaFrigate_Movement_GruntBattle_TeamPlasmaGruntM:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
@@ -1027,25 +1027,25 @@ PlasmaFrigate_Trigger_ExitToFrigate12:
     VMStackPushConst 16
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_104B
-    ActorCommandExec 0, Movement_13E4
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     VMJump L_1053
 
 L_104B:
-    ActorCommandExec 0, Movement_13EC
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Player_1
 
 L_1053:
     ActorCommandWait
     // "This is the place...[f000]븁\u0000\nOK! I'm going![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_PlaceOkImGoing, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_10A8
+    ActorCommandExec 0, PlasmaFrigate_Movement_ExitToFrigate12_Npc0
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
     ActorWalkRoute 255, 18, 15, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_139C
+    ActorCommandExec 255, PlasmaFrigate_Movement_ExitToFrigate12_Player
     ActorCommandWait
     RTReserveScript 6
     MapChangeWarp ZONE_PLASMA_FRIGATE_12, 11, 15, 1
@@ -1054,7 +1054,7 @@ L_1053:
     VMHalt
     .balign 4, 0
 
-Movement_10A8:
+PlasmaFrigate_Movement_ExitToFrigate12_Npc0:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
@@ -1067,25 +1067,25 @@ PlasmaFrigate_Trigger_ExitToFrigate2:
     VMStackPushConst 16
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10DF
-    ActorCommandExec 0, Movement_13E4
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Npc1_1
     VMJump L_10E7
 
 L_10DF:
-    ActorCommandExec 0, Movement_13EC
+    ActorCommandExec 0, PlasmaFrigate_Movement_CherenDisguise_Player_1
 
 L_10E7:
     ActorCommandWait
     // "This is the place...[f000]븁\u0000\nOK! I'm going![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_PlaceOkImGoing, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_10A8
+    ActorCommandExec 0, PlasmaFrigate_Movement_ExitToFrigate12_Npc0
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
     ActorWalkRoute 255, 18, 15, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_139C
+    ActorCommandExec 255, PlasmaFrigate_Movement_ExitToFrigate12_Player
     ActorCommandWait
     RTReserveScript 9
     MapChangeWarp ZONE_PLASMA_FRIGATE_2, 11, 15, 1
@@ -1096,7 +1096,7 @@ L_10E7:
 PlasmaFrigate_Npc_GruntSleeping:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    ActorCommandExec 22, Movement_1410
+    ActorCommandExec 22, PlasmaFrigate_Movement_GruntSleeping_TeamPlasmaGruntM
     ActorCommandWait
     // "Zzz...\nZzz...[f000]븁\u0000\nLooks like he's asleep."
     InfoMessage PlasmaFrigate_Text_ZzzZzzLooksLike, 1
@@ -1259,23 +1259,23 @@ L_1390:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_139C:
+PlasmaFrigate_Movement_ExitToFrigate12_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_13A4:
+PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_13AC:
+PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_5:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_13B4:
+PlasmaFrigate_Movement_CherenMultiBattle_TeamPlasmaGruntM:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_13BC:
+PlasmaFrigate_Movement_ZinzolinCheren_TeamPlasmaGruntM_1:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -1286,33 +1286,33 @@ Movement_13BC:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_13D4:
+PlasmaFrigate_Movement_CherenDisguise_Npc0_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_13DC:
+PlasmaFrigate_Movement_CherenDisguise_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_13E4:
+PlasmaFrigate_Movement_CherenDisguise_Npc1_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_13EC:
+PlasmaFrigate_Movement_CherenDisguise_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_13F4:
+PlasmaFrigate_Movement_CherenDisguise_Npc1_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_1408:
+PlasmaFrigate_Movement_CherenDisguise_Npc0_1:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_1410:
+PlasmaFrigate_Movement_GruntSleeping_TeamPlasmaGruntM:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

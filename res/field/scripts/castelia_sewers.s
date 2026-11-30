@@ -61,7 +61,7 @@ L_0094:
     VMJumpIf CMP_STACK, L_00DB
     ActorWalkRoute 0, 0x8021, 0x8022, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0918
+    ActorCommandExec 0, CasteliaSewers_Movement_RivalHurry_Npc0
     ActorCommandWait
 
 L_00DB:
@@ -83,7 +83,7 @@ L_00DB:
     PlayerSetSpecialSequence 1
 
 L_0127:
-    ActorCommandExec 255, Movement_08D8
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_1
     ActorCommandWait
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -157,7 +157,7 @@ L_0251:
     // "[f000]Ā\u0001\u0001: C'mon!\nHurry up and get ready![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_CmonHurryUpGet, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_08D0
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_2
     ActorCommandWait
 
 L_0269:
@@ -171,8 +171,8 @@ L_026B:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_029E
-    ActorCommandExec 255, Movement_0900
-    ActorCommandExec 254, Movement_08E8
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_3
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Npc254_1
     VMJump L_02D7
 
 L_029E:
@@ -180,13 +180,13 @@ L_029E:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C7
-    ActorCommandExec 255, Movement_0910
-    ActorCommandExec 254, Movement_08F8
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_4
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Npc254_2
     VMJump L_02D7
 
 L_02C7:
-    ActorCommandExec 255, Movement_0910
-    ActorCommandExec 254, Movement_08F8
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_4
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Npc254_2
 
 L_02D7:
     ActorCommandWait
@@ -202,9 +202,9 @@ L_02D7:
     MessageWindowCloseAll
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 254, 81, 20, 1, 8, 0
-    ActorCommandExec 255, Movement_08D0
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_2
     ActorCommandWait
-    ActorCommandExec 254, Movement_0918
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Npc0
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -224,7 +224,7 @@ L_036A:
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_OkLetsFindTeam, 254, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_08D8
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_1
     ActorCommandWait
     ActorPairSetMoveEnable 0
 
@@ -251,8 +251,8 @@ CasteliaSewers_Trigger_TeamPlasmaBattle:
     // "Hey![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_Hey, 254, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0908
-    ActorCommandExec 2, Movement_0908
+    ActorCommandExec 1, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
+    ActorCommandExec 2, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
     ActorCommandWait
     // "Team Plasma: What do you want?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_TeamPlasmaWhatWant, 1, 3, 0
@@ -269,15 +269,15 @@ CasteliaSewers_Trigger_TeamPlasmaBattle:
     // "Team Plasma: Shaddap!\nHand over your Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_TeamPlasmaShaddapHand, 1, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 254, Movement_0918
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Npc0
     VMSleep 4
-    ActorCommandExec 255, Movement_0910
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_4
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Let's do this, [f000]Ā\u0001\u0000![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_Lets, 254, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 254, Movement_0900
-    ActorCommandExec 255, Movement_0900
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Player_3
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_3
     ActorCommandWait
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -325,12 +325,12 @@ L_052B:
     // "Team Plasma: They're really tough![f000]븁\u0000\nBut whatever!\nWe've got the Pokémon we need![f000]븀\u0000\nNow, we flee![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_TeamPlasmaTheyreReally, 1, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0854
+    ActorCommandExec 1, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_2
     VMSleep 4
-    ActorCommandExec 2, Movement_0864
+    ActorCommandExec 2, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_3
     VMSleep 8
-    ActorCommandExec 255, Movement_0908
-    ActorCommandExec 254, Movement_0908
+    ActorCommandExec 255, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
+    ActorCommandExec 254, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
     ActorCommandWait
     ActorDelete 1
     ActorDelete 2
@@ -340,15 +340,15 @@ L_052B:
     // "???: I don't think that's\nnecessary, you two.[f000]븁\u0000"
     InfoMessage CasteliaSewers_Text_DontThinkThatsNecessary, 1
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0920
-    ActorCommandExec 254, Movement_0920
+    ActorCommandExec 255, CasteliaSewers_Movement_TeamPlasmaBattle_Player
+    ActorCommandExec 254, CasteliaSewers_Movement_TeamPlasmaBattle_Player
     ActorCommandWait
     ActorWalkRoute 20, 51, 7, 0, 8, 0
     VMSleep 40
-    ActorCommandExec 254, Movement_0900
-    ActorCommandExec 255, Movement_0900
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Player_3
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_3
     ActorCommandWait
-    ActorCommandExec 20, Movement_0908
+    ActorCommandExec 20, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Could you be\nGym Leader Burgh?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_CouldGymLeaderBurgh, 254, 4, 0
@@ -365,13 +365,13 @@ L_052B:
     // "[f000]Ā\u0001\u0001: Huh...[f000]븁\u0000\nDidn't you and the other Gym Leaders\nfight Team Plasma two years ago?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_HuhDidntOtherGym, 254, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 254, Movement_0918
-    ActorCommandExec 255, Movement_0910
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Npc0
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_4
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Thanks for your help.\nHere, use this![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_ThanksHelpHereUse, 254, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 254, Movement_08D0
+    ActorCommandExec 254, CasteliaSewers_Movement_RivalHurry_Player_2
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -383,9 +383,9 @@ L_052B:
     // "I'll find those other\nTeam Plasma punks![f000]븁\u0000\nI... I'll never forgive Pokémon thieves!\nNo way![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_IllFindThoseOther, 254, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 254, Movement_0894
+    ActorCommandExec 254, CasteliaSewers_Movement_TeamPlasmaBattle_Npc254
     VMSleep 8
-    ActorCommandExec 255, Movement_0908
+    ActorCommandExec 255, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
     ActorCommandWait
     ActorWalkRoute 20, 50, 8, 0, 8, 0
     ActorCommandWait
@@ -395,44 +395,44 @@ L_052B:
     // "???: You there![f000]븁\u0000"
     InfoMessage CasteliaSewers_Text_There, 1
     InfoMessageClose
-    ActorCommandExec 255, Movement_0920
+    ActorCommandExec 255, CasteliaSewers_Movement_TeamPlasmaBattle_Player
     VMSleep 4
-    ActorCommandExec 20, Movement_0920
+    ActorCommandExec 20, CasteliaSewers_Movement_TeamPlasmaBattle_Player
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorSetGPosition 19, 51, 0, 0, 1
-    ActorCommandExec 20, Movement_0900
+    ActorCommandExec 20, CasteliaSewers_Movement_RivalHurry_Player_3
     VMSleep 4
-    ActorCommandExec 255, Movement_0900
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_3
     VMSleep 4
     SEWait
     ActorCommandWait
-    ActorCommandExec 19, Movement_08A0
+    ActorCommandExec 19, CasteliaSewers_Movement_TeamPlasmaBattle_Npc19_1
     ActorCommandWait
     // "That was an excellent demonstration\nof battling. The way you brought out[f000]븀\u0000\nthe power of your Pokémon against[f000]븀\u0000\nan opponent like Team Plasma...[f000]븁\u0000\nAstounding. Simply astounding.\nInteresting as well. I see...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_ExcellentDemonstrationBattlingWay, 19, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 19, Movement_08A8
+    ActorCommandExec 19, CasteliaSewers_Movement_TeamPlasmaBattle_Npc19_2
     VMSleep 40
-    ActorCommandExec 20, Movement_0908
-    ActorCommandExec 255, Movement_0908
+    ActorCommandExec 20, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
+    ActorCommandExec 255, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
     ActorCommandWait
-    ActorCommandExec 20, Movement_0928
+    ActorCommandExec 20, CasteliaSewers_Movement_TeamPlasmaBattle_Npc20_1
     ActorCommandWait
     // "Burgh: Who...was that?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_BurghWho, 20, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 20, Movement_0918
+    ActorCommandExec 20, CasteliaSewers_Movement_RivalHurry_Npc0
     VMSleep 4
-    ActorCommandExec 255, Movement_0910
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_4
     ActorCommandWait
     // "Well. No matter.\nWhat are you going to do?[f000]븁\u0000\nYou can stay here\nand train your Pokémon.[f000]븁\u0000\nOr maybe you should come\nchallenge me, the Gym Leader![f000]븁\u0000\nBe seeing you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_WellNoMatterWhat, 20, 4, 0
     MessageWindowCloseAll
     EvCameraMoveToDefault 32
-    ActorCommandExec 20, Movement_08B4
+    ActorCommandExec 20, CasteliaSewers_Movement_TeamPlasmaBattle_Npc20_2
     VMSleep 12
-    ActorCommandExec 255, Movement_0908
+    ActorCommandExec 255, CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -462,16 +462,16 @@ L_052B:
 
 CasteliaSewers_Trigger_DroppedSomething:
     ActorsPauseAll
-    ActorCommandExec 21, Movement_0848
+    ActorCommandExec 21, CasteliaSewers_Movement_DroppedSomething_Npc21
     VMSleep 40
-    ActorCommandExec 255, Movement_0900
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_3
     ActorCommandWait
     // "Waitasecond![f000]븁\u0000\nI dropped something here!\nJust wait until I find it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaSewers_Text_WaitasecondDroppedSomethingHere_2, 21, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCommandExec 21, Movement_0918
-    ActorCommandExec 255, Movement_08D0
+    ActorCommandExec 21, CasteliaSewers_Movement_RivalHurry_Npc0
+    ActorCommandExec 255, CasteliaSewers_Movement_RivalHurry_Player_2
     ActorCommandWait
     ActorPairSetMoveEnable 0
     FinishAllEvents
@@ -503,18 +503,18 @@ CasteliaSewers_Npc_ClerkReturned:
     VMHalt
     .balign 4, 0
 
-Movement_0848:
+CasteliaSewers_Movement_DroppedSomething_Npc21:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0854:
+CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 4
     Move MOVEMENT_WALK_RIGHT_4F, 9
     MoveEnd
 
-Movement_0864:
+CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_3:
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 4
     Move MOVEMENT_WALK_RIGHT_4F, 9
@@ -530,21 +530,21 @@ Movement_0864:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0894:
+CasteliaSewers_Movement_TeamPlasmaBattle_Npc254:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 9
     MoveEnd
 
-Movement_08A0:
+CasteliaSewers_Movement_TeamPlasmaBattle_Npc19_1:
     Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
-Movement_08A8:
+CasteliaSewers_Movement_TeamPlasmaBattle_Npc19_2:
     Move MOVEMENT_WALK_DOWN_8F, 5
     Move MOVEMENT_WALK_RIGHT_8F, 10
     MoveEnd
 
-Movement_08B4:
+CasteliaSewers_Movement_TeamPlasmaBattle_Npc20_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 9
     MoveEnd
@@ -553,17 +553,17 @@ Movement_08B4:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_08D0:
+CasteliaSewers_Movement_RivalHurry_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_08D8:
+CasteliaSewers_Movement_RivalHurry_Player_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_08E8:
+CasteliaSewers_Movement_RivalHurry_Npc254_1:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -572,30 +572,30 @@ Movement_08E8:
     .byte 0xfe
     .balign 4, 0
 
-Movement_08F8:
+CasteliaSewers_Movement_RivalHurry_Npc254_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0900:
+CasteliaSewers_Movement_RivalHurry_Player_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0908:
+CasteliaSewers_Movement_TeamPlasmaBattle_TeamPlasmaGruntM_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0910:
+CasteliaSewers_Movement_RivalHurry_Player_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0918:
+CasteliaSewers_Movement_RivalHurry_Npc0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0920:
+CasteliaSewers_Movement_TeamPlasmaBattle_Player:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0928:
+CasteliaSewers_Movement_TeamPlasmaBattle_Npc20_1:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

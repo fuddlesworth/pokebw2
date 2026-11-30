@@ -74,7 +74,7 @@ L_00C6:
     WorkAdd 0x8023, 1
     ActorWalkRoute 2, 0x8022, 0x8023, 1, 8, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_0368
+    ActorCommandExec 255, CasteliaGate_Movement_BiancaDowsingMachine_Player
     ActorCommandWait
     // "When I saw you in the city,\nI just had to catch up with you![f000]븁\u0000\nHere, take this!\nThis is a Dowsing Machine![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaGate_Text_WhenSawCityJust, 2, 0, 0
@@ -89,7 +89,7 @@ L_00C6:
     // "You can use the Dowsing Machine\nto find places where items are hidden.[f000]븁\u0000\nIt's exciting to find an item while\nyou're looking for a Pokémon.[f000]븁\u0000\nOoh, good luck![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaGate_Text_CanUseDowsingMachine, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0340
+    ActorCommandExec 2, CasteliaGate_Movement_BiancaDowsingMachine_Npc2
     ActorCommandWait
     // "Oh![f000]븁\u0000\nIf you often use the Dowsing Machine,\nthe Habitat List, and so on,[f000]븀\u0000\nwhy don't you register them?[f000]븁\u0000\nEr...\nI think it's written in this book...[f000]븁\u0000\nI found it!\nOK. I'll read it.[f000]븁\u0000\n“You can use the registered item\njust by pressing the Y Button!\"[f000]븀\u0000\nSee? OK. Bye![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaGate_Text_OhIfOftenUse, 2, 0, 0
@@ -240,7 +240,7 @@ L_032D:
     VMHalt
     .balign 4, 0
 
-Movement_0340:
+CasteliaGate_Movement_BiancaDowsingMachine_Npc2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -252,6 +252,6 @@ Movement_0340:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0368:
+CasteliaGate_Movement_BiancaDowsingMachine_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

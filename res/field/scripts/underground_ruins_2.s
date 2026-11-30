@@ -11,7 +11,7 @@
 
 UndergroundRuins2_Trigger_ExitToRuins:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0044
+    ActorCommandExec 255, UndergroundRuins2_Movement_ExitToRuins_Player
     VMSleep 4
     FadeOutBlack
     ActorCommandWait
@@ -22,14 +22,14 @@ UndergroundRuins2_Trigger_ExitToRuins:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0044:
+UndergroundRuins2_Movement_ExitToRuins_Player:
     Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
 
 UndergroundRuins2_Event_FadeIn:
     ActorsPauseAll
     FadeInBlack
-    ActorCommandExec 255, Movement_0064
+    ActorCommandExec 255, UndergroundRuins2_Movement_FadeIn_Player
     ActorCommandWait
     FadeWait
     FinishAllEvents
@@ -37,7 +37,7 @@ UndergroundRuins2_Event_FadeIn:
     VMHalt
     .balign 4, 0
 
-Movement_0064:
+UndergroundRuins2_Movement_FadeIn_Player:
     Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 

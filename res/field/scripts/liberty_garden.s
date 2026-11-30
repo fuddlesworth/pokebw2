@@ -85,10 +85,10 @@ LibertyGarden_Init_JuniperVictiniPokedex:
     ActorNew 308, 747, 2, 251, 105, 0
     ActorWalkRoute 251, 299, 747, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 251, Movement_052C
+    ActorCommandExec 251, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_1
     ActorCommandWait
     BGMPlay SEQ_BGM_E_DOCTOR
-    ActorCommandExec 251, Movement_0244
+    ActorCommandExec 251, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_2
     ActorCommandWait
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_0182
@@ -121,20 +121,20 @@ L_01CC:
 
 L_01DE:
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_04B4
+    ActorCommandExec 251, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_3
     ActorCommandWait
     VMSleep 30
     // "In the Unova Pokédex, Victini was\nassigned a special number: zero.[f000]븁\u0000\nI've heard the special number was\nassigned in the hope that Victini's power[f000]븀\u0000\nto bring victory would be shared with the[f000]븀\u0000\nTrainer who travels with this Pokédex...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_UnovaPokedexVictiniAssigned, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_04BC
+    ActorCommandExec 251, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_4
     ActorCommandWait
     // "How do you relate to Pokémon?[f000]븁\u0000\nAs you fill your Pokédex,\nyou'll find your own answer.[f000]븁\u0000\nThat's what I'm hoping for.\nSee you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_HowRelatePokemonFill, 251, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 251, 298, 762, 0, 8, 1
     VMSleep 20
-    ActorCommandExec 255, Movement_04EC
+    ActorCommandExec 255, LibertyGarden_Movement_JuniperVictiniPokedex_Player
     ActorCommandWait
     BGMChangeMap
     ActorDelete 251
@@ -144,7 +144,7 @@ L_01DE:
     VMHalt
     .balign 4, 0
 
-Movement_0244:
+LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     MoveEnd
@@ -160,7 +160,7 @@ LibertyGarden_Event_FadeIn:
     CallPlaceNameDisplay
 
 L_026B:
-    ActorCommandExec 255, Movement_04AC
+    ActorCommandExec 255, LibertyGarden_Movement_FadeIn_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -180,9 +180,9 @@ LibertyGarden_Npc_PilotReturnToCastelia:
     // "We are just about to leave, so please\nget on board and wait a moment.[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, LibertyGarden_Text_WeJustAboutLeave, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_04BC
+    ActorCommandExec 0, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_4
     VMSleep 8
-    ActorCommandExec 255, Movement_04BC
+    ActorCommandExec 255, LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_4
     ActorCommandWait
     RTReserveScript 4
     FadeOutBlackQ
@@ -364,15 +364,15 @@ LibertyGarden_Sign_Lighthouse:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04AC:
+LibertyGarden_Movement_FadeIn_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04B4:
+LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_3:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
 
-Movement_04BC:
+LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -389,7 +389,7 @@ Movement_04BC:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04EC:
+LibertyGarden_Movement_JuniperVictiniPokedex_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     FieldGetContinueFlag 1
@@ -408,7 +408,7 @@ Movement_04EC:
     .byte 0xfe
     .balign 4, 0
 
-Movement_052C:
+LibertyGarden_Movement_JuniperVictiniPokedex_Npc251_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

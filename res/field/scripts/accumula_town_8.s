@@ -42,7 +42,7 @@ L_005F:
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown8_Text_HeeHeeListenClosely, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0480
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_1
     ActorCommandWait
     InteractiveSoundSwitchEnable 1
     VMJump L_00CF
@@ -111,13 +111,13 @@ L_015B:
     MessageWindowCloseAll
     PVPlay 401, 0
     PVWait
-    ActorCommandExec 0, Movement_04A0
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_2
     ActorCommandWait
     VMSleep 8
     // "The cry of that Kricketot with you...[f000]븁\u0000\nDedelee dun dun dun dum! ♪\nIt sounds just like a xylophone![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown8_Text_CryKricketotDedeleeDun, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0480
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_1
     ActorCommandWait
     VMSleep 32
     PlayerGetDirection 0x8020
@@ -126,7 +126,7 @@ L_015B:
     VMJump L_01DB
 
 L_01CD:
-    ActorCommandExec 0, Movement_0488
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_3
     VMJump L_021D
 
 L_01DB:
@@ -135,7 +135,7 @@ L_01DB:
     VMJump L_01FC
 
 L_01EE:
-    ActorCommandExec 0, Movement_0498
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_4
     VMJump L_021D
 
 L_01FC:
@@ -144,7 +144,7 @@ L_01FC:
     VMJump L_021D
 
 L_020F:
-    ActorCommandExec 0, Movement_0490
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_5
     VMJump L_021D
 
 L_021D:
@@ -202,19 +202,19 @@ L_02B0:
     MessageWindowCloseAll
     PVPlay 293, 0
     PVWait
-    ActorCommandExec 0, Movement_04A0
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_2
     ActorCommandWait
     VMSleep 8
     // "The cry of that Whismur with you...[f000]븁\u0000\nIt's wonderfully pianissimo!\nIt reverberates like a sweet murmur!"
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown8_Text_CryWhismurItsWonderfully, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0480
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_1
     ActorCommandWait
     VMSleep 16
-    ActorCommandExec 0, Movement_04A8
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_6
     ActorCommandWait
-    ActorCommandExec 0, Movement_0480
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_1
     ActorCommandWait
     VMSleep 32
     PlayerGetDirection 0x8020
@@ -223,7 +223,7 @@ L_02B0:
     VMJump L_0340
 
 L_0332:
-    ActorCommandExec 0, Movement_0488
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_3
     VMJump L_0382
 
 L_0340:
@@ -232,7 +232,7 @@ L_0340:
     VMJump L_0361
 
 L_0353:
-    ActorCommandExec 0, Movement_0498
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_4
     VMJump L_0382
 
 L_0361:
@@ -241,7 +241,7 @@ L_0361:
     VMJump L_0382
 
 L_0374:
-    ActorCommandExec 0, Movement_0490
+    ActorCommandExec 0, AccumulaTown8_Movement_LadyPiano_Lady_5
     VMJump L_0382
 
 L_0382:
@@ -289,7 +289,7 @@ AccumulaTown8_Npc_DrummerDrum:
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown8_Text_HeartLongHeartBeats, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0488
+    ActorCommandExec 1, AccumulaTown8_Movement_LadyPiano_Lady_3
     ActorCommandWait
     InteractiveSoundSwitchEnable 2
     VMJump L_0440
@@ -330,27 +330,27 @@ AccumulaTown8_Npc_PokemonCryChipKwip:
     VMHalt
     .balign 4, 0
 
-Movement_0480:
+AccumulaTown8_Movement_LadyPiano_Lady_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0488:
+AccumulaTown8_Movement_LadyPiano_Lady_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0490:
+AccumulaTown8_Movement_LadyPiano_Lady_5:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0498:
+AccumulaTown8_Movement_LadyPiano_Lady_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04A0:
+AccumulaTown8_Movement_LadyPiano_Lady_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_04A8:
+AccumulaTown8_Movement_LadyPiano_Lady_6:
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

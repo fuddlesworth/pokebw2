@@ -28,7 +28,7 @@ AbyssalRuins8_Event_FadeInPlaceSign:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
-    ActorCommandExec 255, Movement_006C
+    ActorCommandExec 255, AbyssalRuins8_Movement_FadeInPlaceSign_Player
     FadeInBlack
     FadeWait
     ActorCommandWait
@@ -37,7 +37,7 @@ AbyssalRuins8_Event_FadeInPlaceSign:
     VMHalt
     .balign 4, 0
 
-Movement_006C:
+AbyssalRuins8_Movement_FadeInPlaceSign_Player:
     Move MOVEMENT_WALK_UP_16F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
@@ -119,7 +119,7 @@ AbyssalRuins8_Trigger_ClimbToAbyssalRuins7:
     VMJump L_0177
 
 L_0169:
-    ActorCommandExec 255, Movement_02B4
+    ActorCommandExec 255, AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_1
     VMJump L_01B9
 
 L_0177:
@@ -128,7 +128,7 @@ L_0177:
     VMJump L_0198
 
 L_018A:
-    ActorCommandExec 255, Movement_02C4
+    ActorCommandExec 255, AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_2
     VMJump L_01B9
 
 L_0198:
@@ -137,7 +137,7 @@ L_0198:
     VMJump L_01B9
 
 L_01AB:
-    ActorCommandExec 255, Movement_02CC
+    ActorCommandExec 255, AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_3
     VMJump L_01B9
 
 L_01B9:
@@ -158,7 +158,7 @@ L_01E3:
     VMJump L_0210
 
 L_0200:
-    ActorCommandExec 255, Movement_0294
+    ActorCommandExec 255, AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_4
     ActorCommandWait
     VMJump L_0279
 
@@ -168,7 +168,7 @@ L_0210:
     VMJump L_0233
 
 L_0223:
-    ActorCommandExec 255, Movement_029C
+    ActorCommandExec 255, AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_5
     ActorCommandWait
     VMJump L_0279
 
@@ -178,7 +178,7 @@ L_0233:
     VMJump L_0256
 
 L_0246:
-    ActorCommandExec 255, Movement_02A4
+    ActorCommandExec 255, AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_6
     ActorCommandWait
     VMJump L_0279
 
@@ -188,7 +188,7 @@ L_0256:
     VMJump L_0279
 
 L_0269:
-    ActorCommandExec 255, Movement_02AC
+    ActorCommandExec 255, AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_7
     ActorCommandWait
     VMJump L_0279
 
@@ -201,33 +201,33 @@ L_0279:
     VMHalt
     .balign 4, 0
 
-Movement_0294:
+AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_029C:
+AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_5:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02A4:
+AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_6:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02AC:
+AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_7:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_02B4:
+AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_02C4:
+AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_02CC:
+AbyssalRuins8_Movement_ClimbToAbyssalRuins7_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1

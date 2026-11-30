@@ -327,7 +327,7 @@ VictoryRoad_Trigger_Arrival:
     VMJumpIf CMP_STACK, L_045E
     ActorWalkRoute 255, 31, 44, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_06A0
+    ActorCommandExec 255, VictoryRoad_Movement_Arrival_Player_1
     ActorCommandWait
 
 L_045E:
@@ -339,7 +339,7 @@ L_045E:
     VMJump L_0486
 
 L_047C:
-    ActorCommandExec 255, Movement_06AC
+    ActorCommandExec 255, VictoryRoad_Movement_Arrival_Player_2
     ActorCommandWait
 
 L_0486:
@@ -364,7 +364,7 @@ L_049E:
 
 VictoryRoad_Trigger_NEncounter:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_06C4
+    ActorCommandExec 255, VictoryRoad_Movement_NEncounter_Player
     ActorCommandWait
     ActorWalkRoute 255, 80, 50, 1, 8, 0
     ActorCommandWait
@@ -378,19 +378,19 @@ VictoryRoad_Trigger_NEncounter:
     // "N: [f000]븉\u0001\u0001You came...[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_NCame, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_06DC
+    ActorCommandExec 0, VictoryRoad_Movement_NEncounter_Npc0_1
     ActorCommandWait
     // "[f000]븉\u0001\u0001The Pokémon League is\njust past Victory Road.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_PokemonLeagueJustPast, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_06EC
+    ActorCommandExec 0, VictoryRoad_Movement_NEncounter_Npc0_2
     ActorCommandWait
     // "[f000]븉\u0001\u0001Pokémon battles do nothing\nmore than hurt Pokémon...[f000]븁\u0000\nThat's how I understood it,\nand that's why I hated battles.[f000]븁\u0000\nBut it's not that simple.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_PokemonBattlesNothingMore, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_06BC
+    ActorCommandExec 0, VictoryRoad_Movement_NEncounter_Npc0_3
     ActorCommandWait
-    ActorCommandExec 0, Movement_06CC
+    ActorCommandExec 0, VictoryRoad_Movement_NEncounter_Npc0_4
     ActorCommandWait
     // "[f000]븉\u0001\u0001Pokémon battles decide\nwinners and losers, it's true.[f000]븁\u0000\nYet they do so much more.[f000]븁\u0000\nYour Pokémon! You!\nYour opponents! And their Pokémon![f000]븁\u0000\nEveryone can see what wonderful\nthings the others have to contribute![f000]븁\u0000\nThat's right! Accepting different ideas--\ndifferent beings--changes the world[f000]븀\u0000\nlike a chemical reaction![f000]븁\u0000\nPokémon battles are like a catalyst:\na small component that leads to[f000]븀\u0000\nbig changes![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_PokemonBattlesDecideWinners, 0, 0, 0
@@ -401,7 +401,7 @@ VictoryRoad_Trigger_NEncounter:
     // "[f000]븉\u0001\u0001Here!\nTake this with you![f000]븁\u0000\nThe new Victory Road has areas that\nare only accessible with Waterfall.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_HereTakeNewVictory, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_06CC
+    ActorCommandExec 0, VictoryRoad_Movement_NEncounter_Npc0_4
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -417,7 +417,7 @@ VictoryRoad_Trigger_NEncounter:
     EvCameraMoveToDefault 30
     ActorWalkRoute 0, 81, 56, 1, 8, 0
     VMSleep 16
-    ActorCommandExec 255, Movement_06EC
+    ActorCommandExec 255, VictoryRoad_Movement_NEncounter_Npc0_2
     ActorCommandWait
     ActorDelete 0
     EvCameraWait
@@ -463,7 +463,7 @@ L_0667:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0694
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0698
+    ActorCommandExec 0, VictoryRoad_Movement_NEncounter_Npc0_5
     ActorCommandWait
     // "[f000]븉\u0001\u0001What's this?\nWhy, you're the...[f000]븁\u0000\nYou're the [f000]ā\u0001\u0000 that helped me\nthat time, aren't you?[f000]븀\u0000\nHey, thanks![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VictoryRoad_Text_WhatsWhyYoureYoure, 0, 0, 0
@@ -473,42 +473,42 @@ L_0694:
     VMReturn
     .balign 4, 0
 
-Movement_0698:
+VictoryRoad_Movement_NEncounter_Npc0_5:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_06A0:
+VictoryRoad_Movement_Arrival_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_06AC:
+VictoryRoad_Movement_Arrival_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_06BC:
+VictoryRoad_Movement_NEncounter_Npc0_3:
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_06C4:
+VictoryRoad_Movement_NEncounter_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06CC:
+VictoryRoad_Movement_NEncounter_Npc0_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06DC:
+VictoryRoad_Movement_NEncounter_Npc0_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06EC:
+VictoryRoad_Movement_NEncounter_Npc0_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 

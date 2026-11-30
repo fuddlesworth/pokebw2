@@ -40,7 +40,7 @@ L_007B:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00AE
     VMSleep 16
-    ActorCommandExec 255, Movement_0224
+    ActorCommandExec 255, ReversalMountain13_Movement_BiancaUndella_Player_1
 
 L_00AE:
     ActorCommandWait
@@ -65,7 +65,7 @@ L_00F8:
     ActorMessage MSGFILE_SCRIPT, ReversalMountain13_Text_OkWellThenLets, 254, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_01FC
+    ActorCommandExec 255, ReversalMountain13_Movement_BiancaUndella_Player_2
     ActorCommandWait
     ActorPairSetMoveEnable 0
 
@@ -93,8 +93,8 @@ L_0138:
     VMJump L_0165
 
 L_014F:
-    ActorCommandExec 255, Movement_023C
-    ActorCommandExec 254, Movement_0214
+    ActorCommandExec 255, ReversalMountain13_Movement_Model249_Player_1
+    ActorCommandExec 254, ReversalMountain13_Movement_Model249_Npc254_1
     VMJump L_01E0
 
 L_0165:
@@ -103,8 +103,8 @@ L_0165:
     VMJump L_018E
 
 L_0178:
-    ActorCommandExec 255, Movement_0234
-    ActorCommandExec 254, Movement_021C
+    ActorCommandExec 255, ReversalMountain13_Movement_Model249_Player_2
+    ActorCommandExec 254, ReversalMountain13_Movement_Model249_Npc254_2
     VMJump L_01E0
 
 L_018E:
@@ -113,8 +113,8 @@ L_018E:
     VMJump L_01B7
 
 L_01A1:
-    ActorCommandExec 255, Movement_022C
-    ActorCommandExec 254, Movement_0204
+    ActorCommandExec 255, ReversalMountain13_Movement_Model249_Player_3
+    ActorCommandExec 254, ReversalMountain13_Movement_Model249_Npc254_3
     VMJump L_01E0
 
 L_01B7:
@@ -123,8 +123,8 @@ L_01B7:
     VMJump L_01E0
 
 L_01CA:
-    ActorCommandExec 255, Movement_0224
-    ActorCommandExec 254, Movement_020C
+    ActorCommandExec 255, ReversalMountain13_Movement_BiancaUndella_Player_1
+    ActorCommandExec 254, ReversalMountain13_Movement_Model249_Npc254_4
     VMJump L_01E0
 
 L_01E0:
@@ -137,39 +137,39 @@ L_01E0:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01FC:
+ReversalMountain13_Movement_BiancaUndella_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0204:
+ReversalMountain13_Movement_Model249_Npc254_3:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_020C:
+ReversalMountain13_Movement_Model249_Npc254_4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0214:
+ReversalMountain13_Movement_Model249_Npc254_1:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_021C:
+ReversalMountain13_Movement_Model249_Npc254_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0224:
+ReversalMountain13_Movement_BiancaUndella_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_022C:
+ReversalMountain13_Movement_Model249_Player_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0234:
+ReversalMountain13_Movement_Model249_Player_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_023C:
+ReversalMountain13_Movement_Model249_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

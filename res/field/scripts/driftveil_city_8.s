@@ -29,16 +29,16 @@ DriftveilCity8_Trigger_Sorry:
     VMStackPushConst 6
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0077
-    ActorCommandExec 0, Movement_0154
+    ActorCommandExec 0, DriftveilCity8_Movement_Sorry_Npc0_1
     VMSleep 16
-    ActorCommandExec 255, Movement_01E8
+    ActorCommandExec 255, DriftveilCity8_Movement_Sorry_Player_1
     ActorCommandWait
     VMJump L_008D
 
 L_0077:
-    ActorCommandExec 0, Movement_0148
+    ActorCommandExec 0, DriftveilCity8_Movement_Sorry_Npc0_2
     VMSleep 16
-    ActorCommandExec 255, Movement_01F0
+    ActorCommandExec 255, DriftveilCity8_Movement_Sorry_Player_2
     ActorCommandWait
 
 L_008D:
@@ -65,7 +65,7 @@ L_00E5:
     ActorMessage MSGFILE_SCRIPT, DriftveilCity8_Text_ImVerySorryPokemon, 0, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_01A0
+    ActorCommandExec 255, DriftveilCity8_Movement_Sorry_Player_3
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 7
@@ -79,19 +79,19 @@ L_00E5:
 
 L_0134:
     ActorCommandWait
-    ActorCommandExec 0, Movement_01D8
+    ActorCommandExec 0, DriftveilCity8_Movement_Sorry_Npc0_3
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0148:
+DriftveilCity8_Movement_Sorry_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0154:
+DriftveilCity8_Movement_Sorry_Npc0_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
@@ -122,7 +122,7 @@ DriftveilCity8_Npc_Receptionist:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01A0:
+DriftveilCity8_Movement_Sorry_Player_3:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -141,17 +141,17 @@ Movement_01A0:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_01D8:
+DriftveilCity8_Movement_Sorry_Npc0_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01E8:
+DriftveilCity8_Movement_Sorry_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01F0:
+DriftveilCity8_Movement_Sorry_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

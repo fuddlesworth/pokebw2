@@ -51,14 +51,14 @@ CelestialTower4_Npc_ClerkLana:
     VMJumpIf CMP_STACK, L_00DF
     ActorWalkRoute 1, 17, 21, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0154
+    ActorCommandExec 1, CelestialTower4_Movement_ClerkLana_ClerkF_1
     ActorCommandWait
     VMJump L_00F9
 
 L_00DF:
     ActorWalkRoute 1, 17, 23, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 1, Movement_014C
+    ActorCommandExec 1, CelestialTower4_Movement_ClerkLana_ClerkF_2
     ActorCommandWait
 
 L_00F9:
@@ -95,11 +95,11 @@ L_0147:
     VMReturn
     .balign 4, 0
 
-Movement_014C:
+CelestialTower4_Movement_ClerkLana_ClerkF_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0154:
+CelestialTower4_Movement_ClerkLana_ClerkF_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

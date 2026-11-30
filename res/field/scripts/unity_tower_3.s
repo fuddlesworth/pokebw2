@@ -74,9 +74,9 @@ UnityTower3_Event_Unused:
 UnityTower3_Bg_Exit:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    ActorCommandExec 6, Movement_04DC
+    ActorCommandExec 6, UnityTower3_Movement_Exit_Npc6
     ActorCommandWait
-    ActorCommandExec 255, Movement_04E4
+    ActorCommandExec 255, UnityTower3_Movement_Exit_Player
     ActorCommandWait
     VMCall L_0117
     FinishAllEvents
@@ -285,7 +285,7 @@ L_03CC:
     BMCreateHandleByGPosition 0x8020, 1, 10, 6
     BMHndAudioVisualAnimPlay 0x8020, 0
     BMHndAnimWait 0x8020
-    ActorCommandExec 255, Movement_04A4
+    ActorCommandExec 255, UnityTower3_Movement_Visitor_5_Player_1
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8020, 1
     BMHndAnimWait 0x8020
@@ -304,7 +304,7 @@ L_03FA:
     VMJump L_0441
 
 L_0433:
-    ActorCommandExec 255, Movement_04B8
+    ActorCommandExec 255, UnityTower3_Movement_Visitor_5_Player_2
     VMJump L_0483
 
 L_0441:
@@ -313,7 +313,7 @@ L_0441:
     VMJump L_0462
 
 L_0454:
-    ActorCommandExec 255, Movement_04CC
+    ActorCommandExec 255, UnityTower3_Movement_Visitor_5_Player_3
     VMJump L_0483
 
 L_0462:
@@ -322,7 +322,7 @@ L_0462:
     VMJump L_0483
 
 L_0475:
-    ActorCommandExec 255, Movement_04AC
+    ActorCommandExec 255, UnityTower3_Movement_Visitor_5_Player_4
     VMJump L_0483
 
 L_0483:
@@ -335,32 +335,32 @@ L_0483:
     VMReturn
     .balign 4, 0
 
-Movement_04A4:
+UnityTower3_Movement_Visitor_5_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_04AC:
+UnityTower3_Movement_Visitor_5_Player_4:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04B8:
+UnityTower3_Movement_Visitor_5_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04CC:
+UnityTower3_Movement_Visitor_5_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04DC:
+UnityTower3_Movement_Exit_Npc6:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_04E4:
+UnityTower3_Movement_Exit_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd

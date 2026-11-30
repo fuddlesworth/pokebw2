@@ -79,7 +79,7 @@ PWT_Trigger_ClayBuilding:
     VMStackPushConst 466
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0137
-    ActorCommandExec 255, Movement_025C
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_1
     ActorCommandWait
     VMJump L_018D
 
@@ -88,7 +88,7 @@ L_0137:
     VMStackPushConst 467
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_015A
-    ActorCommandExec 255, Movement_0268
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_2
     ActorCommandWait
     VMJump L_018D
 
@@ -97,7 +97,7 @@ L_015A:
     VMStackPushConst 468
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_017D
-    ActorCommandExec 255, Movement_0274
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_3
     ActorCommandWait
     VMJump L_018D
 
@@ -106,21 +106,21 @@ L_017D:
     ActorCommandWait
 
 L_018D:
-    ActorCommandExec 6, Movement_08C4
-    ActorCommandExec 7, Movement_08C4
+    ActorCommandExec 6, PWT_Movement_ClayBuilding_Npc6_1
+    ActorCommandExec 7, PWT_Movement_ClayBuilding_Npc6_1
     VMStackPush 0x8022
     VMStackPushConst 469
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_01B8
-    ActorCommandExec 255, Movement_08BC
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_4
 
 L_01B8:
     ActorCommandWait
     // "Clay: Here we are![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_ClayHereWe, 7, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_08BC
-    ActorCommandExec 7, Movement_08BC
+    ActorCommandExec 6, PWT_Movement_ClayBuilding_Player_4
+    ActorCommandExec 7, PWT_Movement_ClayBuilding_Player_4
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 8024, 0, 0xed000, 0xc58000, 0, 0x1ce3000, 40
@@ -133,14 +133,14 @@ L_01B8:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 7, Movement_0280
+    ActorCommandExec 7, PWT_Movement_ClayBuilding_Npc7
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 7
     SEWait
-    ActorCommandExec 255, Movement_028C
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_5
     VMSleep 12
-    ActorCommandExec 6, Movement_0294
+    ActorCommandExec 6, PWT_Movement_ClayBuilding_Npc6_2
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40c6, 1
     FlagSet EVENT_FLAG_0x02c7
@@ -153,31 +153,31 @@ L_01B8:
     VMHalt
     .balign 4, 0
 
-Movement_025C:
+PWT_Movement_ClayBuilding_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
-Movement_0268:
+PWT_Movement_ClayBuilding_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
-Movement_0274:
+PWT_Movement_ClayBuilding_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
-Movement_0280:
+PWT_Movement_ClayBuilding_Npc7:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_028C:
+PWT_Movement_ClayBuilding_Player_5:
     Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
-Movement_0294:
+PWT_Movement_ClayBuilding_Npc6_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
@@ -190,35 +190,35 @@ PWT_Init_CherenColressScene:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xc58000, 0, 0x1d48000, 10
-    ActorCommandExec 255, Movement_0490
+    ActorCommandExec 255, PWT_Movement_CherenColressScene_Player
     VMSleep 12
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 6
     SEWait
-    ActorCommandExec 6, Movement_049C
+    ActorCommandExec 6, PWT_Movement_CherenColressScene_Npc6_1
     VMSleep 12
     ActorAdd 8
-    ActorCommandExec 8, Movement_04AC
+    ActorCommandExec 8, PWT_Movement_CherenColressScene_Npc8_1
     EvCameraWait
     ActorCommandWait
     WordSetPlayerName 0
     // "Cheren: I barely recognized\nyou and [f000]Ā\u0001\u0000.[f000]븁\u0000\nYou two are way different from when\nwe battled in Aspertia City![f000]븁\u0000\nTraveling with Pokémon makes\neveryone grow so much...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_CherenBarelyRecognizedTwo, 8, 0, 0
     ActorNew 186, 470, 2, 251, 293, 0
-    ActorCommandExec 251, Movement_04BC
+    ActorCommandExec 251, PWT_Movement_CherenColressScene_Npc251
     VMSleep 48
-    ActorCommandExec 6, Movement_04C8
+    ActorCommandExec 6, PWT_Movement_CherenColressScene_Npc6_2
     ActorCommandWait
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_08C4
-    ActorCommandExec 8, Movement_08C4
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Npc6_1
+    ActorCommandExec 8, PWT_Movement_ClayBuilding_Npc6_1
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: What was that just now?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_WhatJustNow, 6, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_08CC
-    ActorCommandExec 255, Movement_08BC
+    ActorCommandExec 8, PWT_Movement_CherenColressScene_Npc8_2
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_4
     ActorCommandWait
     // "I'm going after him!\n[f000]Ā\u0001\u0000, come with me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_ImGoingAfterHim, 6, 0, 0
@@ -230,10 +230,10 @@ PWT_Init_CherenColressScene:
     ActorAdd 9
     SEWait
     BGMPlay SEQ_BGM_E_ACHROMA
-    ActorCommandExec 9, Movement_04D4
+    ActorCommandExec 9, PWT_Movement_CherenColressScene_Npc9_1
     VMSleep 8
-    ActorCommandExec 6, Movement_08BC
-    ActorCommandExec 8, Movement_08BC
+    ActorCommandExec 6, PWT_Movement_ClayBuilding_Player_4
+    ActorCommandExec 8, PWT_Movement_ClayBuilding_Player_4
     ActorCommandWait
     // "Colress: There's no reason\nfor you to stick your necks into[f000]븀\u0000\nsomething so dangerous![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_ColressTheresNoReason, 9, 0, 0
@@ -243,21 +243,21 @@ PWT_Init_CherenColressScene:
     MessageWindowCloseAll
     ActorWalkRoute 6, 196, 480, 1, 4, 1
     VMSleep 12
-    ActorCommandExec 8, Movement_08C4
-    ActorCommandExec 255, Movement_08C4
+    ActorCommandExec 8, PWT_Movement_ClayBuilding_Npc6_1
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Npc6_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_08BC
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_4
     ActorCommandWait
     // "Cheren: I'm going, too![f000]븁\u0000\nI've got his back![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_CherenImGoingToo, 8, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 8, 196, 480, 1, 8, 1
     VMSleep 24
-    ActorCommandExec 255, Movement_08C4
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Npc6_1
     ActorCommandWait
-    ActorCommandExec 9, Movement_04E4
+    ActorCommandExec 9, PWT_Movement_CherenColressScene_Npc9_2
     VMSleep 8
-    ActorCommandExec 255, Movement_08BC
+    ActorCommandExec 255, PWT_Movement_ClayBuilding_Player_4
     ActorCommandWait
     // "Colress: I don't understand.\nThat's not courage, it's recklessness![f000]븁\u0000\nDoes he think anything is possible simply\nbecause he has Pokémon with him?[f000]븁\u0000\nNo, no...\nThat's not possible.[f000]븁\u0000\nAll Trainers and Pokémon are bound\nto one another by Poké Balls...[f000]븁\u0000\nThen maybe it is this bond that will allow\nTrainers to overcome the impossible if[f000]븀\u0000\nthey trust their partner Pokémon.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_ColressDontUnderstandThats, 9, 0, 0
@@ -285,47 +285,47 @@ PWT_Init_CherenColressScene:
     VMHalt
     .balign 4, 0
 
-Movement_0490:
+PWT_Movement_CherenColressScene_Player:
     Move MOVEMENT_WALK_DOWN_8F, 4
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_049C:
+PWT_Movement_CherenColressScene_Npc6_1:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04AC:
+PWT_Movement_CherenColressScene_Npc8_1:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04BC:
+PWT_Movement_CherenColressScene_Npc251:
     Move MOVEMENT_WALK_RIGHT_4F, 10
     Move MOVEMENT_WALK_DOWN_4F, 10
     MoveEnd
 
-Movement_04C8:
+PWT_Movement_CherenColressScene_Npc6_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_04D4:
+PWT_Movement_CherenColressScene_Npc9_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04E4:
+PWT_Movement_CherenColressScene_Npc9_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 PWT_Event_ShadowTriadChase:
     ActorsPauseAll
-    ActorCommandExec 6, Movement_05A8
+    ActorCommandExec 6, PWT_Movement_ShadowTriadChase_Npc6
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: The Shadow Triad?\nWhat's their deal, anyway![f000]븁\u0000\nAAAAH!\nTeam Plasma! Where did you vanish to![f000]븁\u0000"
@@ -334,12 +334,12 @@ PWT_Event_ShadowTriadChase:
     ActorWalkRoute 6, 196, 476, 1, 4, 1
     ActorCommandWait
     ActorDelete 6
-    ActorCommandExec 8, Movement_08D4
+    ActorCommandExec 8, PWT_Movement_ShadowTriadChase_Npc8_1
     ActorCommandWait
     // "Cheren: The Shadow Triad...[f000]븁\u0000\nWith their superhuman powers, they\ncan immobilize people and then disappear![f000]븁\u0000\nBut I'm more concerned with what\nZinzolin said...[f000]븁\u0000\n“Once again, we will use the\nlegendary Dragon-type Pokémon[f000]븀\u0000\nand we will rule the Unova region!\"[f000]븀\u0000\nWhat could that mean?[f000]븁\u0000\nThe legendary Dragon-type Pokémon\nReshiram and Zekrom[f000]븀\u0000\naren't in Unova anymore...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt_Text_CherenShadowTriadTheir, 8, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_05BC
+    ActorCommandExec 8, PWT_Movement_ShadowTriadChase_Npc8_2
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000.[f000]븁\u0000\nThere's something I want to look into,\nso I'm going to head to Route 6![f000]븁\u0000\nBe careful out there![f000]븁\u0000"
@@ -364,14 +364,14 @@ PWT_Event_ShadowTriadChase:
     VMHalt
     .balign 4, 0
 
-Movement_05A8:
+PWT_Movement_ShadowTriadChase_Npc6:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_05BC:
+PWT_Movement_ShadowTriadChase_Npc8_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
@@ -634,19 +634,19 @@ L_0873:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_08BC:
+PWT_Movement_ClayBuilding_Player_4:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_08C4:
+PWT_Movement_ClayBuilding_Npc6_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_08CC:
+PWT_Movement_CherenColressScene_Npc8_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_08D4:
+PWT_Movement_ShadowTriadChase_Npc8_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

@@ -50,7 +50,7 @@ CasteliaCity28_Npc_PersonFriskUpstairs:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D3
-    ActorCommandExec 0, Movement_03DC
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_1
     VMJump L_00FC
 
 L_00D3:
@@ -58,11 +58,11 @@ L_00D3:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F4
-    ActorCommandExec 0, Movement_0408
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_2
     VMJump L_00FC
 
 L_00F4:
-    ActorCommandExec 0, Movement_0434
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_3
 
 L_00FC:
     // "I need to check you.[f000]븁\u0000\nFrisk, frisk...\nFrisk, frisk... And one more frisk...[f000]븁\u0000"
@@ -73,7 +73,7 @@ L_00FC:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012D
-    ActorCommandExec 0, Movement_03F4
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_4
     VMJump L_0156
 
 L_012D:
@@ -81,11 +81,11 @@ L_012D:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014E
-    ActorCommandExec 0, Movement_0420
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_5
     VMJump L_0156
 
 L_014E:
-    ActorCommandExec 0, Movement_044C
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_6
 
 L_0156:
     ActorCommandWait
@@ -113,7 +113,7 @@ L_0194:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01B7
-    ActorCommandExec 0, Movement_046C
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_7
     ActorCommandWait
 
 L_01B7:
@@ -139,12 +139,12 @@ L_01DD:
 CasteliaCity28_Trigger_FriskUpstairs:
     ActorsPauseAll
     PlayerGetDirection 0x8021
-    ActorCommandExec 0, Movement_03AC
+    ActorCommandExec 0, CasteliaCity28_Movement_FriskUpstairs_Npc0_1
     VMStackPush 0x8021
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_020C
-    ActorCommandExec 255, Movement_0460
+    ActorCommandExec 255, CasteliaCity28_Movement_FriskUpstairs_Player_1
 
 L_020C:
     ActorCommandWait
@@ -165,7 +165,7 @@ L_020C:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_026D
-    ActorCommandExec 0, Movement_03DC
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_1
     VMJump L_0296
 
 L_026D:
@@ -173,11 +173,11 @@ L_026D:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_028E
-    ActorCommandExec 0, Movement_0408
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_2
     VMJump L_0296
 
 L_028E:
-    ActorCommandExec 0, Movement_0434
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_3
 
 L_0296:
     // "I need to check you.[f000]븁\u0000\nFrisk, frisk...\nFrisk, frisk... And one more frisk...[f000]븁\u0000"
@@ -188,7 +188,7 @@ L_0296:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C7
-    ActorCommandExec 0, Movement_03F4
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_4
     VMJump L_02F0
 
 L_02C7:
@@ -196,11 +196,11 @@ L_02C7:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E8
-    ActorCommandExec 0, Movement_0420
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_5
     VMJump L_02F0
 
 L_02E8:
-    ActorCommandExec 0, Movement_044C
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_6
 
 L_02F0:
     ActorCommandWait
@@ -228,14 +228,14 @@ L_032E:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0351
-    ActorCommandExec 0, Movement_046C
+    ActorCommandExec 0, CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_7
     ActorCommandWait
 
 L_0351:
     // "...OK. That's fine, then.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity28_Text_OkThatsFineThen_2, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 255, Movement_0474
+    ActorCommandExec 255, CasteliaCity28_Movement_FriskUpstairs_Player_2
     ActorCommandWait
 
 L_0369:
@@ -249,12 +249,12 @@ L_036F:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0396
-    ActorCommandExec 0, Movement_03BC
+    ActorCommandExec 0, CasteliaCity28_Movement_FriskUpstairs_Npc0_2
     ActorCommandWait
     VMJump L_03A0
 
 L_0396:
-    ActorCommandExec 0, Movement_03D0
+    ActorCommandExec 0, CasteliaCity28_Movement_FriskUpstairs_Npc0_3
     ActorCommandWait
 
 L_03A0:
@@ -263,25 +263,25 @@ L_03A0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_03AC:
+CasteliaCity28_Movement_FriskUpstairs_Npc0_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03BC:
+CasteliaCity28_Movement_FriskUpstairs_Npc0_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03D0:
+CasteliaCity28_Movement_FriskUpstairs_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03DC:
+CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
@@ -289,14 +289,14 @@ Movement_03DC:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 4
     MoveEnd
 
-Movement_03F4:
+CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0408:
+CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
@@ -304,14 +304,14 @@ Movement_0408:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 4
     MoveEnd
 
-Movement_0420:
+CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_5:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0434:
+CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
@@ -319,23 +319,23 @@ Movement_0434:
     Move MOVEMENT_STAY_WALK_UP_8F, 4
     MoveEnd
 
-Movement_044C:
+CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_6:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0460:
+CasteliaCity28_Movement_FriskUpstairs_Player_1:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_046C:
+CasteliaCity28_Movement_PersonFriskUpstairs_Npc0_7:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0474:
+CasteliaCity28_Movement_FriskUpstairs_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 

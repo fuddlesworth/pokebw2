@@ -137,12 +137,12 @@ DriftveilCity6_Event_RoodApology:
     // "I'm [f000]Ā\u0001\u0001.\nFrom Aspertia City...[f000]븁\u0000\nFive years ago, Team Plasma--I mean\nyou--stole my little sister's Pokémon.[f000]븁\u0000\nI'm the pathetic Trainer who wasn't able\nto stop you.[f000]븁\u0000\n“Separated?\" What a joke!\nYOU were the thieves who STOLE them![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_ImFromAspertiaCity, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0A68
+    ActorCommandExec 0, DriftveilCity6_Movement_RoodApology_Npc0_1
     ActorCommandWait
     // "Rood: Is that so...\nMy sincerest apologies...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_RoodSincerestApologies, 0, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_06E4
+    ActorCommandExec 251, DriftveilCity6_Movement_RoodApology_Npc251_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Just an apology?\nThat's it?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_JustApologyThats, 251, 0, 0
@@ -157,23 +157,23 @@ DriftveilCity6_Event_RoodApology:
     // "[f000]Ā\u0001\u0001: Enough already![f000]븁\u0000\nApologizing isn't going to get\nmy sister's Pokémon back![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_EnoughAlreadyApologizingIsnt, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0A60
+    ActorCommandExec 251, DriftveilCity6_Movement_RoodApology_Npc251_2
     VMSleep 4
-    ActorCommandExec 255, Movement_0A58
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Player_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0000!\nI'm going to the Pokémon Gym![f000]븁\u0000\nI'll get stronger and crush every\nsingle member of Team Plasma![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_ImGoingPokemonGym, 251, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 251, 6, 25, 1, 4, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_0A50
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Player_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 251
     SEWait
-    ActorCommandExec 0, Movement_0A78
+    ActorCommandExec 0, DriftveilCity6_Movement_RoodApology_Npc0_2
     VMSleep 8
-    ActorCommandExec 255, Movement_0A48
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Player_3
     ActorCommandWait
     // "Rood: Team Plasma made\nTrainers like him suffer...[f000]븁\u0000\nI feel terrible about it...\nHow foolish we were...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_RoodTeamPlasmaMade, 0, 3, 0
@@ -256,7 +256,7 @@ L_03A6:
     VMJump L_0695
 
 L_03DB:
-    ActorCommandExec 0, Movement_0A60
+    ActorCommandExec 0, DriftveilCity6_Movement_RoodApology_Npc251_2
     ActorCommandWait
     // "Rood: Oh! Thank you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_RoodOhThank, 0, 3, 0
@@ -300,7 +300,7 @@ L_047B:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_04B4
-    ActorCommandExec 0, Movement_0A58
+    ActorCommandExec 0, DriftveilCity6_Movement_RoodApology_Player_1
     VMJump L_051E
 
 L_04B4:
@@ -312,7 +312,7 @@ L_04B4:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_04E5
-    ActorCommandExec 0, Movement_0A48
+    ActorCommandExec 0, DriftveilCity6_Movement_RoodApology_Player_3
     VMJump L_051E
 
 L_04E5:
@@ -324,11 +324,11 @@ L_04E5:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0516
-    ActorCommandExec 0, Movement_0A50
+    ActorCommandExec 0, DriftveilCity6_Movement_RoodApology_Player_2
     VMJump L_051E
 
 L_0516:
-    ActorCommandExec 0, Movement_0A50
+    ActorCommandExec 0, DriftveilCity6_Movement_RoodApology_Player_2
 
 L_051E:
     VMStackPush 0x8021
@@ -339,7 +339,7 @@ L_051E:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_054F
-    ActorCommandExec 1, Movement_0A50
+    ActorCommandExec 1, DriftveilCity6_Movement_RoodApology_Player_2
     VMJump L_0598
 
 L_054F:
@@ -351,13 +351,13 @@ L_054F:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0588
-    ActorCommandExec 1, Movement_0A50
-    ActorCommandExec 255, Movement_0A48
+    ActorCommandExec 1, DriftveilCity6_Movement_RoodApology_Player_2
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Player_3
     VMJump L_0598
 
 L_0588:
-    ActorCommandExec 1, Movement_0A58
-    ActorCommandExec 255, Movement_0A60
+    ActorCommandExec 1, DriftveilCity6_Movement_RoodApology_Player_1
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Npc251_2
 
 L_0598:
     ActorCommandWait
@@ -379,7 +379,7 @@ L_0598:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_05F4
-    ActorCommandExec 255, Movement_0A60
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Npc251_2
     VMJump L_0650
 
 L_05F4:
@@ -391,7 +391,7 @@ L_05F4:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0625
-    ActorCommandExec 255, Movement_0A50
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Player_2
     VMJump L_0650
 
 L_0625:
@@ -403,7 +403,7 @@ L_0625:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0650
-    ActorCommandExec 255, Movement_0A48
+    ActorCommandExec 255, DriftveilCity6_Movement_RoodApology_Player_3
 
 L_0650:
     ActorCommandWait
@@ -442,7 +442,7 @@ L_0695:
     VMReturn
     .balign 4, 0
 
-Movement_06E4:
+DriftveilCity6_Movement_RoodApology_Npc251_1:
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     MoveEnd
 
@@ -747,28 +747,28 @@ L_09F1:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0A48:
+DriftveilCity6_Movement_RoodApology_Player_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0A50:
+DriftveilCity6_Movement_RoodApology_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A58:
+DriftveilCity6_Movement_RoodApology_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0A60:
+DriftveilCity6_Movement_RoodApology_Npc251_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0A68:
+DriftveilCity6_Movement_RoodApology_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0A78:
+DriftveilCity6_Movement_RoodApology_Npc0_2:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

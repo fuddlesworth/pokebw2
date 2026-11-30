@@ -49,11 +49,11 @@ PlasmaFrigate4_Init_ColressBattle:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x78000, 0, 0x2b000, 80
-    ActorCommandExec 255, Movement_04C8
+    ActorCommandExec 255, PlasmaFrigate4_Movement_ColressBattle_Player
     ActorCommandWait
     EvCameraWait
     BGMPlay SEQ_BGM_E_ACHROMA
-    ActorCommandExec 0, Movement_04D0
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressBattle_Npc0_1
     ActorCommandWait
     // "Colress: Welcome![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate4_Text_ColressWelcome, 0, 0, 0
@@ -84,20 +84,20 @@ PlasmaFrigate4_Init_ColressBattle:
     VMHalt
     .balign 4, 0
 
-Movement_0174:
+PlasmaFrigate4_Movement_ColressBattle_Npc0_5:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_017C:
+PlasmaFrigate4_Movement_ColressBattle_Npc0_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0184:
+PlasmaFrigate4_Movement_ColressBattle_Npc0_6:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0190:
+PlasmaFrigate4_Movement_ColressBattle_Npc0_7:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
@@ -132,11 +132,11 @@ L_01FF:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0226
-    ActorCommandExec 0, Movement_0498
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressBattle_Npc0_2
     VMJump L_022E
 
 L_0226:
-    ActorCommandExec 0, Movement_04A0
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressBattle_Npc0_3
 
 L_022E:
     ActorCommandWait
@@ -148,7 +148,7 @@ L_022E:
     VMJump L_025F
 
 L_0251:
-    ActorCommandExec 0, Movement_017C
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressBattle_Npc0_4
     VMJump L_02C2
 
 L_025F:
@@ -157,7 +157,7 @@ L_025F:
     VMJump L_0280
 
 L_0272:
-    ActorCommandExec 0, Movement_0174
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressBattle_Npc0_5
     VMJump L_02C2
 
 L_0280:
@@ -166,7 +166,7 @@ L_0280:
     VMJump L_02A1
 
 L_0293:
-    ActorCommandExec 0, Movement_0184
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressBattle_Npc0_6
     VMJump L_02C2
 
 L_02A1:
@@ -175,7 +175,7 @@ L_02A1:
     VMJump L_02C2
 
 L_02B4:
-    ActorCommandExec 0, Movement_0190
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressBattle_Npc0_7
     VMJump L_02C2
 
 L_02C2:
@@ -231,7 +231,7 @@ L_0356:
     // "Well then...[f000]븁\u0000\nPlease show me you and your\nPokémon's strength once again![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate4_Text_WellThenPleaseShow, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0480
+    ActorCommandExec 0, PlasmaFrigate4_Movement_ColressRematch_Npc0
     ActorCommandWait
     CallTrainerBattle TRAINER_COLRESS_2, 0, 0
     TrainerBattleIsVictory 0x8010
@@ -312,7 +312,7 @@ L_047C:
     VMReturn
     .balign 4, 0
 
-Movement_0480:
+PlasmaFrigate4_Movement_ColressRematch_Npc0:
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -320,11 +320,11 @@ Movement_0480:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0498:
+PlasmaFrigate4_Movement_ColressBattle_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04A0:
+PlasmaFrigate4_Movement_ColressBattle_Npc0_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -339,11 +339,11 @@ Movement_04A0:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_04C8:
+PlasmaFrigate4_Movement_ColressBattle_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04D0:
+PlasmaFrigate4_Movement_ColressBattle_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

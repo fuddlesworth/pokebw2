@@ -63,7 +63,7 @@ L_007E:
     VMJump L_0111
 
 L_00F5:
-    ActorCommandExec 255, Movement_0A70
+    ActorCommandExec 255, HumilauCity6_Movement_Socialite_Player_1
     ActorWalkRoute 0, 5, 4, 0, 8, 0
     VMJump L_016F
 
@@ -73,7 +73,7 @@ L_0111:
     VMJump L_0140
 
 L_0124:
-    ActorCommandExec 255, Movement_0A70
+    ActorCommandExec 255, HumilauCity6_Movement_Socialite_Player_1
     ActorWalkRoute 0, 5, 2, 0, 8, 0
     VMJump L_016F
 
@@ -83,7 +83,7 @@ L_0140:
     VMJump L_016F
 
 L_0153:
-    ActorCommandExec 255, Movement_0A60
+    ActorCommandExec 255, HumilauCity6_Movement_Socialite_Player_2
     ActorWalkRoute 0, 7, 2, 0, 8, 0
     VMJump L_016F
 
@@ -219,7 +219,7 @@ L_0330:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0383
-    ActorCommandExec 0, Movement_0684
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_1
     VMJump L_0633
 
 L_0383:
@@ -235,7 +235,7 @@ L_0383:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_03C4
-    ActorCommandExec 0, Movement_0690
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_2
     VMJump L_0633
 
 L_03C4:
@@ -251,7 +251,7 @@ L_03C4:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0405
-    ActorCommandExec 0, Movement_06A4
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_3
     VMJump L_0633
 
 L_0405:
@@ -267,7 +267,7 @@ L_0405:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0446
-    ActorCommandExec 0, Movement_06B4
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_4
     VMJump L_0633
 
 L_0446:
@@ -283,7 +283,7 @@ L_0446:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0487
-    ActorCommandExec 0, Movement_06C8
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_5
     VMJump L_0633
 
 L_0487:
@@ -299,7 +299,7 @@ L_0487:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_04C8
-    ActorCommandExec 0, Movement_06D8
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_6
     VMJump L_0633
 
 L_04C8:
@@ -315,7 +315,7 @@ L_04C8:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0509
-    ActorCommandExec 0, Movement_06EC
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_7
     VMJump L_0633
 
 L_0509:
@@ -331,7 +331,7 @@ L_0509:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_054A
-    ActorCommandExec 0, Movement_06FC
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_8
     VMJump L_0633
 
 L_054A:
@@ -347,8 +347,8 @@ L_054A:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0593
-    ActorCommandExec 0, Movement_0708
-    ActorCommandExec 255, Movement_0660
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_9
+    ActorCommandExec 255, HumilauCity6_Movement_Socialite_Player_3
     VMJump L_0633
 
 L_0593:
@@ -364,8 +364,8 @@ L_0593:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_05DC
-    ActorCommandExec 0, Movement_0714
-    ActorCommandExec 255, Movement_0674
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_10
+    ActorCommandExec 255, HumilauCity6_Movement_Socialite_Player_4
     VMJump L_0633
 
 L_05DC:
@@ -381,8 +381,8 @@ L_05DC:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0625
-    ActorCommandExec 0, Movement_071C
-    ActorCommandExec 255, Movement_0674
+    ActorCommandExec 0, HumilauCity6_Movement_Socialite_Npc0_11
+    ActorCommandExec 255, HumilauCity6_Movement_Socialite_Player_4
     VMJump L_0633
 
 L_0625:
@@ -403,78 +403,78 @@ L_0633:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0660:
+HumilauCity6_Movement_Socialite_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0674:
+HumilauCity6_Movement_Socialite_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0684:
+HumilauCity6_Movement_Socialite_Npc0_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0690:
+HumilauCity6_Movement_Socialite_Npc0_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06A4:
+HumilauCity6_Movement_Socialite_Npc0_3:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06B4:
+HumilauCity6_Movement_Socialite_Npc0_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06C8:
+HumilauCity6_Movement_Socialite_Npc0_5:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06D8:
+HumilauCity6_Movement_Socialite_Npc0_6:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06EC:
+HumilauCity6_Movement_Socialite_Npc0_7:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06FC:
+HumilauCity6_Movement_Socialite_Npc0_8:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0708:
+HumilauCity6_Movement_Socialite_Npc0_9:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0714:
+HumilauCity6_Movement_Socialite_Npc0_10:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_071C:
+HumilauCity6_Movement_Socialite_Npc0_11:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
@@ -617,7 +617,7 @@ HumilauCity6_Bg_HomeVideo:
     VMJump L_091A
 
 L_08DF:
-    ActorCommandExec 1, Movement_0A38
+    ActorCommandExec 1, HumilauCity6_Movement_HomeVideo_Socialite
     ActorCommandWait
     SEPlay SEQ_SE_SYS_58
     // "Hey, you!"
@@ -625,12 +625,12 @@ L_08DF:
     SEWait
     MessageWaitAdvance
     InfoMessageClose
-    ActorCommandExec 255, Movement_0A60
+    ActorCommandExec 255, HumilauCity6_Movement_Socialite_Player_2
     ActorCommandWait
     // "What are you doing?[f000]븁\u0000\nIn front of my very eyes,\nyou disrupt Mienfoo's walk...[f000]븁\u0000\nOn top of that, you got engrossed\nin watching TV.[f000]븀\u0000\nWhat nerve![f000]븁\u0000\nStop taking a break, and walk\nmy Mienfoo![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingFrontVery, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0A60
+    ActorCommandExec 1, HumilauCity6_Movement_Socialite_Player_2
     ActorCommandWait
 
 L_091A:
@@ -652,7 +652,7 @@ HumilauCity6_Bg_Expensive:
     VMJump L_09A2
 
 L_0949:
-    ActorCommandExec 1, Movement_0A50
+    ActorCommandExec 1, HumilauCity6_Movement_Expensive_Socialite
     ActorCommandWait
     SEPlay SEQ_SE_SYS_58
     // "Hey, you!"
@@ -661,14 +661,14 @@ L_0949:
     MessageWaitAdvance
     InfoMessageClose
     ActorWalkRoute 1, 7, 5, 1, 4, 1
-    ActorCommandExec 255, Movement_0A68
+    ActorCommandExec 255, HumilauCity6_Movement_Expensive_Player
     ActorCommandWait
     // "What are you doing?[f000]븁\u0000\nYou have the audacity to check\nthe trash can in my house.[f000]븁\u0000\nIt's not good for the education of\nmy Mienfoo.[f000]븁\u0000\nNo matter how many times you check,\nthe trash can is empty![f000]븁\u0000\nPlease focus on walking![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingHaveAudacity, 1, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 1, 6, 3, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 1, Movement_0A60
+    ActorCommandExec 1, HumilauCity6_Movement_Socialite_Player_2
     ActorCommandWait
 
 L_09A2:
@@ -679,7 +679,7 @@ L_09A2:
 HumilauCity6_Trigger_Scolding:
     ActorsPauseAll
     SEPlay SEQ_SE_SYS_58
-    ActorCommandExec 1, Movement_0A40
+    ActorCommandExec 1, HumilauCity6_Movement_Scolding_Socialite
     ActorCommandWait
     // "Hey, you!"
     ScreamMessage HumilauCity6_Text_Hey, 2
@@ -687,16 +687,16 @@ HumilauCity6_Trigger_Scolding:
     MessageWaitAdvance
     InfoMessageClose
     ActorWalkRoute 1, 5, 6, 1, 4, 1
-    ActorCommandExec 255, Movement_0A58
+    ActorCommandExec 255, HumilauCity6_Movement_Scolding_Player_1
     ActorCommandWait
     // "What are you doing?[f000]븁\u0000\nI can understand very well\nthat my Mienfoo is so cute[f000]븀\u0000\nthat you want to take it out,[f000]븀\u0000\nbut you can't do that![f000]븁\u0000\nIt's dangerous outside![f000]븁\u0000\nWill you take responsibility\nif my Mienfoo gets hurt?[f000]븁\u0000\nPlease walk INSIDE the room![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, HumilauCity6_Text_WhatDoingCanUnderstand, 1, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
     ActorWalkRoute 1, 6, 3, 1, 8, 0
-    ActorCommandExec 255, Movement_0A20
+    ActorCommandExec 255, HumilauCity6_Movement_Scolding_Player_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_0A60
+    ActorCommandExec 1, HumilauCity6_Movement_Socialite_Player_2
     ActorCommandWait
     ActorPairSetMoveEnable 0
     FinishAllEvents
@@ -706,7 +706,7 @@ HumilauCity6_Trigger_Scolding:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A20:
+HumilauCity6_Movement_Scolding_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -714,11 +714,11 @@ Movement_0A20:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0A38:
+HumilauCity6_Movement_HomeVideo_Socialite:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0A40:
+HumilauCity6_Movement_Scolding_Socialite:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -727,23 +727,23 @@ Movement_0A40:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0A50:
+HumilauCity6_Movement_Expensive_Socialite:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0A58:
+HumilauCity6_Movement_Scolding_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0A60:
+HumilauCity6_Movement_Socialite_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A68:
+HumilauCity6_Movement_Expensive_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0A70:
+HumilauCity6_Movement_Socialite_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

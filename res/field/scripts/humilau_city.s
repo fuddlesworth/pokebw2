@@ -81,12 +81,12 @@ L_010F:
 HumilauCity_Trigger_DnaSplicers:
     ActorsPauseAll
     PlayerGetDirection 0x8020
-    ActorCommandExec 0, Movement_0780
+    ActorCommandExec 0, HumilauCity_Movement_DnaSplicers_Npc0
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_013A
-    ActorCommandExec 255, Movement_0770
+    ActorCommandExec 255, HumilauCity_Movement_DnaSplicers_Player
 
 L_013A:
     ActorCommandWait
@@ -109,16 +109,16 @@ HumilauCity_Trigger_Marlon:
     ActorMessage MSGFILE_SCRIPT, HumilauCity_Text_Uihaa, 251, 0, 0
     MessageWindowCloseAll
     PlayerGetGPosition 0x8021, 0x8022
-    ActorCommandExec 255, Movement_0768
+    ActorCommandExec 255, HumilauCity_Movement_Marlon_Player_1
     VMStackPush 0x8022
     VMStackPushConst 156
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BA
-    ActorCommandExec 251, Movement_0220
+    ActorCommandExec 251, HumilauCity_Movement_Marlon_Npc251_1
     VMJump L_01C2
 
 L_01BA:
-    ActorCommandExec 251, Movement_0228
+    ActorCommandExec 251, HumilauCity_Movement_Marlon_Npc251_2
 
 L_01C2:
     ActorCommandWait
@@ -129,16 +129,16 @@ L_01C2:
     VMStackPushConst 156
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F7
-    ActorCommandExec 251, Movement_0234
+    ActorCommandExec 251, HumilauCity_Movement_Marlon_Npc251_3
     VMSleep 40
     VMJump L_0203
 
 L_01F7:
-    ActorCommandExec 251, Movement_0240
+    ActorCommandExec 251, HumilauCity_Movement_Marlon_Npc251_4
     VMSleep 32
 
 L_0203:
-    ActorCommandExec 255, Movement_0778
+    ActorCommandExec 255, HumilauCity_Movement_Marlon_Player_2
     ActorCommandWait
     ActorDelete 251
     WorkSetConst EVENT_WORK_0x411f, 1
@@ -147,31 +147,31 @@ L_0203:
     VMHalt
     .balign 4, 0
 
-Movement_0220:
+HumilauCity_Movement_Marlon_Npc251_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_0228:
+HumilauCity_Movement_Marlon_Npc251_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_0234:
+HumilauCity_Movement_Marlon_Npc251_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
-Movement_0240:
+HumilauCity_Movement_Marlon_Npc251_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 HumilauCity_Init_MarlonTalk:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_0780
+    ActorCommandExec 0, HumilauCity_Movement_DnaSplicers_Npc0
     ActorCommandWait
     ActorWalkRoute 0, 784, 176, 1, 8, 0
-    ActorCommandExec 255, Movement_0388
+    ActorCommandExec 255, HumilauCity_Movement_MarlonTalk_Player
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: You got all of the Badges!\nYou're really something![f000]븁\u0000\nUsually, you'd go to\nthe Pokémon League now, but...[f000]븀\u0000\ndealing with Team Plasma comes first![f000]븁\u0000"
@@ -181,8 +181,8 @@ HumilauCity_Init_MarlonTalk:
     ActorAdd 1
     ActorWalkRoute 1, 783, 178, 1, 8, 1
     VMSleep 32
-    ActorCommandExec 255, Movement_0778
-    ActorCommandExec 0, Movement_0778
+    ActorCommandExec 255, HumilauCity_Movement_Marlon_Player_2
+    ActorCommandExec 0, HumilauCity_Movement_Marlon_Player_2
     ActorCommandWait
     // "Marlon: Sup yo![f000]븁\u0000\nWhat's this Team Plasma\nyou're talking about do?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, HumilauCity_Text_MarlonSupYoWhats, 1, 6, 0
@@ -211,7 +211,7 @@ L_030F:
     MessageWindowCloseAll
 
 L_031D:
-    ActorCommandExec 1, Movement_0778
+    ActorCommandExec 1, HumilauCity_Movement_Marlon_Player_2
     ActorCommandWait
     // "Well then...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, HumilauCity_Text_WellThen, 1, 6, 0
@@ -234,7 +234,7 @@ L_031D:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0388:
+HumilauCity_Movement_MarlonTalk_Player:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
@@ -342,7 +342,7 @@ HumilauCity_Trigger_FaceBoard:
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_04C3
-    ActorCommandExec 255, Movement_0778
+    ActorCommandExec 255, HumilauCity_Movement_Marlon_Player_2
     ActorCommandWait
 
 L_04C3:
@@ -402,13 +402,13 @@ L_05A0:
     VMStackPushConst 786
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05CF
-    ActorCommandExec 6, Movement_0788
-    ActorCommandExec 251, Movement_07B0
+    ActorCommandExec 6, HumilauCity_Movement_FaceBoard_VeteranM_1
+    ActorCommandExec 251, HumilauCity_Movement_FaceBoard_Npc251_1
     VMJump L_05DF
 
 L_05CF:
-    ActorCommandExec 6, Movement_079C
-    ActorCommandExec 251, Movement_07C4
+    ActorCommandExec 6, HumilauCity_Movement_FaceBoard_VeteranM_2
+    ActorCommandExec 251, HumilauCity_Movement_FaceBoard_Npc251_2
 
 L_05DF:
     ActorCommandWait
@@ -463,17 +463,17 @@ L_069D:
     VMStackPushConst 786
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06D4
-    ActorCommandExec 6, Movement_07D0
-    ActorCommandExec 251, Movement_07F0
+    ActorCommandExec 6, HumilauCity_Movement_FaceBoard_VeteranM_3
+    ActorCommandExec 251, HumilauCity_Movement_FaceBoard_Npc251_3
     VMSleep 16
-    ActorCommandExec 255, Movement_0768
+    ActorCommandExec 255, HumilauCity_Movement_Marlon_Player_1
     VMJump L_06F0
 
 L_06D4:
-    ActorCommandExec 6, Movement_07E0
-    ActorCommandExec 251, Movement_0804
+    ActorCommandExec 6, HumilauCity_Movement_FaceBoard_VeteranM_4
+    ActorCommandExec 251, HumilauCity_Movement_FaceBoard_Npc251_4
     VMSleep 8
-    ActorCommandExec 255, Movement_0768
+    ActorCommandExec 255, HumilauCity_Movement_Marlon_Player_1
 
 L_06F0:
     ActorCommandWait
@@ -525,68 +525,68 @@ HumilauCity_Sign_Gym:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0768:
+HumilauCity_Movement_Marlon_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0770:
+HumilauCity_Movement_DnaSplicers_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0778:
+HumilauCity_Movement_Marlon_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0780:
+HumilauCity_Movement_DnaSplicers_Npc0:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0788:
+HumilauCity_Movement_FaceBoard_VeteranM_1:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_079C:
+HumilauCity_Movement_FaceBoard_VeteranM_2:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_07B0:
+HumilauCity_Movement_FaceBoard_Npc251_1:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_07C4:
+HumilauCity_Movement_FaceBoard_Npc251_2:
     Move MOVEMENT_WALK_RIGHT_8F, 9
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_07D0:
+HumilauCity_Movement_FaceBoard_VeteranM_3:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
-Movement_07E0:
+HumilauCity_Movement_FaceBoard_VeteranM_4:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
-Movement_07F0:
+HumilauCity_Movement_FaceBoard_Npc251_3:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
-Movement_0804:
+HumilauCity_Movement_FaceBoard_Npc251_4:
     Move MOVEMENT_WALK_LEFT_8F, 9
     MoveEnd
 

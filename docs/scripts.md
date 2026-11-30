@@ -245,4 +245,6 @@ and each item ball, `ItemBall_<Zone>_<Item>` in `global_7000.s`, whose flags are
 (`EVENT_FLAG_HIDDEN_ITEM_<ZONE>_<ITEM>`, `EVENT_FLAG_ITEM_BALL_<ZONE>_<ITEM>`). The names came from what runs each
 entry in the zones' events and from the messages it shows; where a name is weak, rename it when the script shows more.
 Branch labels inside a script keep their offsets (`L_015C`). A movement's actions are `MOVEMENT_*` (`include/constants/movements.h`), named after
-the actor action tables of `field/actor/actor_move_data.c`: `Move MOVEMENT_WALK_UP_8F, 2` walks two tiles up.
+the actor action tables of `field/actor/actor_move_data.c`: `Move MOVEMENT_WALK_UP_8F, 2` walks two tiles up. A movement is `<Zone>_Movement_<What>_<Actor>`, after the entry that
+first runs it and the actor it moves (`Player`, `Follower`, the NPC's model, or `Npc<id>` for a model without a
+name), numbered when there are several: `Route4_Movement_ColressBattle_Player_2`.

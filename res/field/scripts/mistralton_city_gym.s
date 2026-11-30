@@ -182,11 +182,11 @@ MistraltonCityGym_Trigger_WindCannon:
     ActorSetGPosition 5, 0x8022, 0, 37, 2
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8022, 0
-    ActorCommandExec 255, Movement_032C
+    ActorCommandExec 255, MistraltonCityGym_Movement_WindCannon_Player_1
     ActorCommandWait
     MistraltonGymFireCannon 5
     VMSleep 30
-    ActorCommandExec 255, Movement_0334
+    ActorCommandExec 255, MistraltonCityGym_Movement_WindCannon_Player_2
     ActorCommandWait
     VMStackPushFlag EVENT_FLAG_0x0070
     VMStackPushConst 0
@@ -206,10 +206,10 @@ MistraltonCityGym_Trigger_WindCannon:
 
 L_02DD:
     ActorWalkRoute 5, 12, 46, 1, 8, 0
-    ActorCommandExec 5, Movement_033C
+    ActorCommandExec 5, MistraltonCityGym_Movement_WindCannon_Npc5
     ActorCommandWait
     ActorWalkRoute 255, 11, 46, 1, 8, 0
-    ActorCommandExec 255, Movement_0344
+    ActorCommandExec 255, MistraltonCityGym_Movement_WindCannon_Player_3
     ActorCommandWait
     VMCall L_034C
     // "This Gym is a wind tunnel![f000]븁\u0000\nWhen the propellers in back start\nspinning quickly, you'll be blown[f000]븀\u0000\naway like a certain someone just was![f000]븁\u0000\nWhen you think the wind will blow,\nstay hidden behind a wall[f000]븀\u0000\nand wait for it to stop.[f000]븁\u0000\nBy the way, Flying-type Pokémon have\nmore weaknesses than you might expect,[f000]븀\u0000\nincluding to Rock-, Electric-, and[f000]븀\u0000\nIce-type moves![f000]븁\u0000"
@@ -223,19 +223,19 @@ L_0326:
     ActorsUnpauseAll
     VMHalt
 
-Movement_032C:
+MistraltonCityGym_Movement_WindCannon_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0334:
+MistraltonCityGym_Movement_WindCannon_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_033C:
+MistraltonCityGym_Movement_WindCannon_Npc5:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0344:
+MistraltonCityGym_Movement_WindCannon_Player_3:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 

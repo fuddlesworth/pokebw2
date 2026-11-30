@@ -344,18 +344,18 @@ L_0507:
     // "Now, the Battle Test begins!\nPlease go inside![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10440_Text_NowBattleTestBegins, 0x8011, 2, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_09C8
+    ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_09D8
+    ActorCommandExec 255, TrialHouse_Movement_Scientist_Player_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_09E8
+    ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_2
     ActorCommandWait
     VMCall L_06E2
-    ActorCommandExec 0, Movement_0A18
+    ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_3
     ActorCommandWait
-    ActorCommandExec 255, Movement_0A24
+    ActorCommandExec 255, TrialHouse_Movement_Scientist_Player_2
     ActorCommandWait
-    ActorCommandExec 0, Movement_0A34
+    ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_4
     ActorCommandWait
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -474,11 +474,11 @@ L_06EE:
     VMJumpIf CMP_STACK, L_075A
     TrialHouseSetTrainer 0x8022, 0x8033
     ActorNew 7, 0, 1, 251, 0x8033, 0
-    ActorCommandExec 251, Movement_09F4
+    ActorCommandExec 251, TrialHouse_Movement_Scientist_Npc251_1
     ActorCommandWait
     TrialHouseMessageDisplay 0, 251
     TrialHouseStartBattle
-    ActorCommandExec 251, Movement_0A08
+    ActorCommandExec 251, TrialHouse_Movement_Scientist_Npc251_2
     ActorCommandWait
     ActorDelete 251
     WorkAdd 0x8022, 1
@@ -497,8 +497,8 @@ L_075A:
 
 L_0762:
     WorkSetConst 0x8034, 0
-    ActorCommandExec 0, Movement_0A40
-    ActorCommandExec 255, Movement_0A4C
+    ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_5
+    ActorCommandExec 255, TrialHouse_Movement_Scientist_Player_3
     ActorCommandWait
     MEPlay SEQ_ME_ASA
     MEWait
@@ -508,8 +508,8 @@ L_0762:
     // "You will be facing opponent No. [f000]Ȁ\u0001\u0000.\nGood luck![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10440_Text_WillFacingOpponentNo, 0x8011, 2, 0
     ActorMessageClose
-    ActorCommandExec 255, Movement_0A54
-    ActorCommandExec 0, Movement_0A5C
+    ActorCommandExec 255, TrialHouse_Movement_Scientist_Player_4
+    ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_6
     ActorCommandWait
     VMReturn
 
@@ -654,66 +654,66 @@ L_09C0:
     WorkSetConst 0x8037, 0
     VMReturn
 
-Movement_09C8:
+TrialHouse_Movement_Scientist_Npc0_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_09D8:
+TrialHouse_Movement_Scientist_Player_1:
     Move MOVEMENT_WALK_UP_8F, 5
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_09E8:
+TrialHouse_Movement_Scientist_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_09F4:
+TrialHouse_Movement_Scientist_Npc251_1:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0A08:
+TrialHouse_Movement_Scientist_Npc251_2:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0A18:
+TrialHouse_Movement_Scientist_Npc0_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0A24:
+TrialHouse_Movement_Scientist_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 5
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0A34:
+TrialHouse_Movement_Scientist_Npc0_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A40:
+TrialHouse_Movement_Scientist_Npc0_5:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0A4C:
+TrialHouse_Movement_Scientist_Player_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A54:
+TrialHouse_Movement_Scientist_Player_4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0A5C:
+TrialHouse_Movement_Scientist_Npc0_6:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1

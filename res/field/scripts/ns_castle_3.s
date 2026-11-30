@@ -41,18 +41,18 @@ NsCastle3_Init_NStory:
     // "[f000]븉\u0001\u0001When I was little, I was abandoned\ndeep in the woods.[f000]븁\u0000\nThe ones who took me in and raised me\nwere the Pokémon who lived there.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_WhenLittleAbandonedDeep, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_028C
+    ActorCommandExec 251, NsCastle3_Movement_NStory_Npc251_1
     ActorCommandWait
     // "[f000]븉\u0001\u0001Then, one day, a man appeared\nbefore me, claiming to be my father.[f000]븁\u0000\nThat...was Ghetsis.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_ThenOneDayMan, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_015C
+    ActorCommandExec 251, NsCastle3_Movement_NStory_Npc251_2
     ActorCommandWait
     // "[f000]븉\u0001\u0001The things he gave me were...\nthe name “Harmonia\"...[f000]븁\u0000\nthe knowledge a king would need...[f000]븁\u0000\nPokémon with their hearts shut so very\ntightly I couldn't even talk to them...[f000]븁\u0000\nand this room...[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_ThingsHeGaveWere, 251, 0, 0
     MessageWindowCloseAll
     VMSleep 8
-    ActorCommandExec 251, Movement_0174
+    ActorCommandExec 251, NsCastle3_Movement_NStory_Npc251_3
     ActorCommandWait
     // "[f000]븉\u0001\u0001I'll be outside...[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle3_Text_IllOutside, 251, 0, 0
@@ -60,7 +60,7 @@ NsCastle3_Init_NStory:
     EvCameraMoveToDefault 40
     ActorWalkRoute 251, 8, 20, 0, 8, 0
     VMSleep 40
-    ActorCommandExec 255, Movement_028C
+    ActorCommandExec 255, NsCastle3_Movement_NStory_Npc251_1
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 251
@@ -75,7 +75,7 @@ NsCastle3_Init_NStory:
     ActorsUnpauseAll
     VMHalt
 
-Movement_015C:
+NsCastle3_Movement_NStory_Npc251_2:
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
@@ -83,7 +83,7 @@ Movement_015C:
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
     MoveEnd
 
-Movement_0174:
+NsCastle3_Movement_NStory_Npc251_3:
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
@@ -214,7 +214,7 @@ NsCastle3_Bg_ToyBox_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_028C:
+NsCastle3_Movement_NStory_Npc251_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

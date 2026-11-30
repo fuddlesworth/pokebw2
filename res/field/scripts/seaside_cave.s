@@ -34,7 +34,7 @@ L_004F:
 SeasideCave_Trigger_RockyBattle:
     ActorsPauseAll
     WorkSetConst EVENT_WORK_0x4152, 1
-    ActorCommandExec 12, Movement_035C
+    ActorCommandExec 12, SeasideCave_Movement_RockyBattle_BlackBelt_1
     ActorCommandWait
     WorkSetConst 0x8020, 0
     PlayerGetDirection 0x8020
@@ -42,11 +42,11 @@ SeasideCave_Trigger_RockyBattle:
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_008C
-    ActorCommandExec 255, Movement_0320
+    ActorCommandExec 255, SeasideCave_Movement_RockyBattle_Player
 
 L_008C:
     WorkSetConst 0x8020, 0
-    ActorCommandExec 12, Movement_0314
+    ActorCommandExec 12, SeasideCave_Movement_RockyBattle_BlackBelt_2
     ActorCommandWait
     VMCall L_00A8
     FinishAllEvents
@@ -188,7 +188,7 @@ L_020D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025D
-    ActorCommandExec 9, Movement_033C
+    ActorCommandExec 9, SeasideCave_Movement_BoulderColressMachine_Npc9_1
     VMJump L_0286
 
 L_025D:
@@ -196,11 +196,11 @@ L_025D:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_027E
-    ActorCommandExec 9, Movement_0344
+    ActorCommandExec 9, SeasideCave_Movement_BoulderColressMachine_Npc9_2
     VMJump L_0286
 
 L_027E:
-    ActorCommandExec 9, Movement_034C
+    ActorCommandExec 9, SeasideCave_Movement_BoulderColressMachine_Npc9_3
 
 L_0286:
     ActorCommandWait
@@ -249,12 +249,12 @@ L_02F0:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0314:
+SeasideCave_Movement_RockyBattle_BlackBelt_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0320:
+SeasideCave_Movement_RockyBattle_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
@@ -266,21 +266,21 @@ Movement_0320:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_033C:
+SeasideCave_Movement_BoulderColressMachine_Npc9_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0344:
+SeasideCave_Movement_BoulderColressMachine_Npc9_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_034C:
+SeasideCave_Movement_BoulderColressMachine_Npc9_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_035C:
+SeasideCave_Movement_RockyBattle_BlackBelt_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

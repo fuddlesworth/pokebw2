@@ -26,16 +26,16 @@ DriftveilCityGym2_Event_LiftArriveClay:
     FadeWait
     DriftveilLiftCallMove 2
     WorkSetConst EVENT_WORK_0x4000, 1
-    ActorCommandExec 251, Movement_01A0
+    ActorCommandExec 251, DriftveilCityGym2_Movement_LiftArriveClay_Npc251_1
     VMSleep 20
-    ActorCommandExec 255, Movement_01A8
+    ActorCommandExec 255, DriftveilCityGym2_Movement_LiftArriveClay_Player_1
     ActorCommandWait
     // "Clay: Good dancers are crucial\nfer puttin' on a good show![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym2_Text_ClayGoodDancersCrucial, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0168
+    ActorCommandExec 251, DriftveilCityGym2_Movement_LiftArriveClay_Npc251_2
     VMSleep 20
-    ActorCommandExec 255, Movement_0198
+    ActorCommandExec 255, DriftveilCityGym2_Movement_LiftArriveClay_Player_2
     ActorCommandWait
     ActorDelete 251
     WorkSetConst EVENT_WORK_0x40c3, 4
@@ -115,7 +115,7 @@ DriftveilCityGym2_Npc_Guide:
     VMHalt
     .balign 4, 0
 
-Movement_0168:
+DriftveilCityGym2_Movement_LiftArriveClay_Npc251_2:
     Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -132,15 +132,15 @@ Movement_0168:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0198:
+DriftveilCityGym2_Movement_LiftArriveClay_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01A0:
+DriftveilCityGym2_Movement_LiftArriveClay_Npc251_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_01A8:
+DriftveilCityGym2_Movement_LiftArriveClay_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

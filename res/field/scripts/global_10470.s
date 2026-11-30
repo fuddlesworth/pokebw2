@@ -98,8 +98,8 @@ AbyssalRuins_Global_WallMovedA:
     VMJumpIf CMP_STACK, L_016F
     EvCameraShake 0, 1, 3, 6, 1, 0, 1, 5
     SEPlay SEQ_SE_FLD_126
-    ActorCommandExec 0, Movement_01D0
-    ActorCommandExec 1, Movement_01D0
+    ActorCommandExec 0, AbyssalRuins_Movement_WallMovedA_Npc0
+    ActorCommandExec 1, AbyssalRuins_Movement_WallMovedA_Npc0
     ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
@@ -122,8 +122,8 @@ AbyssalRuins_Global_WallMovedB:
     VMJumpIf CMP_STACK, L_01C7
     EvCameraShake 0, 1, 3, 6, 1, 0, 1, 5
     SEPlay SEQ_SE_FLD_126
-    ActorCommandExec 0, Movement_01DC
-    ActorCommandExec 1, Movement_01DC
+    ActorCommandExec 0, AbyssalRuins_Movement_WallMovedB_Npc0
+    ActorCommandExec 1, AbyssalRuins_Movement_WallMovedB_Npc0
     ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
@@ -139,12 +139,12 @@ L_01C7:
     VMHalt
     .balign 4, 0
 
-Movement_01D0:
+AbyssalRuins_Movement_WallMovedA_Npc0:
     Move MOVEMENT_WALK_UP_32F, 1
     Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
-Movement_01DC:
+AbyssalRuins_Movement_WallMovedB_Npc0:
     Move MOVEMENT_WALK_RIGHT_32F, 1
     Move MOVEMENT_WALK_RIGHT_16F, 2
     MoveEnd

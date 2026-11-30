@@ -117,11 +117,11 @@ PlasmaFrigate7_Init_DisguiseScene:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A9
-    ActorCommandExec 255, Movement_03E0
+    ActorCommandExec 255, PlasmaFrigate7_Movement_DisguiseScene_Player_1
     VMJump L_01B1
 
 L_01A9:
-    ActorCommandExec 255, Movement_03D4
+    ActorCommandExec 255, PlasmaFrigate7_Movement_DisguiseScene_Player_2
 
 L_01B1:
     ActorCommandWait
@@ -139,7 +139,7 @@ L_01D8:
 
 L_01E4:
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_052C
+    ActorCommandExec 0, PlasmaFrigate7_Movement_DisguiseScene_TeamPlasmaGruntM_1
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -215,17 +215,17 @@ L_02ED:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0322
-    ActorCommandExec 7, Movement_0408
+    ActorCommandExec 7, PlasmaFrigate7_Movement_DisguiseScene_Npc7_1
     VMSleep 4
-    ActorCommandExec 255, Movement_0524
+    ActorCommandExec 255, PlasmaFrigate7_Movement_DisguiseScene_Player_3
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     VMJump L_0338
 
 L_0322:
-    ActorCommandExec 7, Movement_03FC
+    ActorCommandExec 7, PlasmaFrigate7_Movement_DisguiseScene_Npc7_2
     VMSleep 16
-    ActorCommandExec 255, Movement_0514
+    ActorCommandExec 255, PlasmaFrigate7_Movement_DisguiseScene_Player_4
     ActorCommandWait
 
 L_0338:
@@ -241,15 +241,15 @@ L_0351:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0372
-    ActorCommandExec 255, Movement_0514
+    ActorCommandExec 255, PlasmaFrigate7_Movement_DisguiseScene_Player_4
     VMJump L_037A
 
 L_0372:
-    ActorCommandExec 255, Movement_050C
+    ActorCommandExec 255, PlasmaFrigate7_Movement_DisguiseScene_Player_5
 
 L_037A:
     ActorCommandWait
-    ActorCommandExec 0, Movement_053C
+    ActorCommandExec 0, PlasmaFrigate7_Movement_DisguiseScene_TeamPlasmaGruntM_2
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -274,12 +274,12 @@ L_03B7:
     VMHalt
     .balign 4, 0
 
-Movement_03D4:
+PlasmaFrigate7_Movement_DisguiseScene_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03E0:
+PlasmaFrigate7_Movement_DisguiseScene_Player_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -288,12 +288,12 @@ Movement_03E0:
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_03FC:
+PlasmaFrigate7_Movement_DisguiseScene_Npc7_2:
     Move MOVEMENT_WALK_LEFT_4F, 3
     Move MOVEMENT_WALK_DOWN_4F, 7
     MoveEnd
 
-Movement_0408:
+PlasmaFrigate7_Movement_DisguiseScene_Npc7_1:
     Move MOVEMENT_WALK_RIGHT_4F, 3
     Move MOVEMENT_WALK_DOWN_4F, 3
     Move MOVEMENT_WALK_RIGHT_4F, 2
@@ -386,26 +386,26 @@ L_04C4:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_050C:
+PlasmaFrigate7_Movement_DisguiseScene_Player_5:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0514:
+PlasmaFrigate7_Movement_DisguiseScene_Player_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0524:
+PlasmaFrigate7_Movement_DisguiseScene_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_052C:
+PlasmaFrigate7_Movement_DisguiseScene_TeamPlasmaGruntM_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_053C:
+PlasmaFrigate7_Movement_DisguiseScene_TeamPlasmaGruntM_2:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

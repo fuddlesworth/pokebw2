@@ -51,40 +51,40 @@ L_007D:
     VMHalt
 
 L_0083:
-    ActorCommandExec 255, Movement_0498
+    ActorCommandExec 255, PledgeGrove_Movement_SecretSword_Player_1
     ActorCommandWait
     VMCall L_01A1
     PVPlay 647, 0
     PVWait
-    ActorCommandExec 251, Movement_04F0
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Npc251_1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0510
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Npc251_2
     VMSleep 16
-    ActorCommandExec 255, Movement_04A0
+    ActorCommandExec 255, PledgeGrove_Movement_SecretSword_Player_2
     ActorCommandWait
-    ActorCommandExec 251, Movement_052C
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Npc251_3
     VMSleep 16
-    ActorCommandExec 255, Movement_0498
+    ActorCommandExec 255, PledgeGrove_Movement_SecretSword_Player_1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0538
-    ActorCommandExec 255, Movement_04A8
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Npc251_4
+    ActorCommandExec 255, PledgeGrove_Movement_SecretSword_Player_3
     ActorCommandWait
-    ActorCommandExec 251, Movement_055C
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Npc251_5
     VMSleep 60
-    ActorCommandExec 255, Movement_04A0
+    ActorCommandExec 255, PledgeGrove_Movement_SecretSword_Player_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_05BC
+    ActorCommandExec 255, PledgeGrove_Movement_SecretSword_Player_4
     VMSleep 8
-    ActorCommandExec 251, Movement_0498
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Player_1
     ActorCommandWait
     VMSleep 8
-    ActorCommandExec 251, Movement_059C
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Npc251_6
     ActorCommandWait
     PVPlay 647, 0
     PVWait
-    ActorCommandExec 251, Movement_05A8
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Npc251_7
     ActorCommandWait
-    ActorCommandExec 251, Movement_0498
+    ActorCommandExec 251, PledgeGrove_Movement_SecretSword_Player_1
     ActorCommandWait
     PokemonPartyHasMove 0x8010, 548, 0x8020
     VMStackPush 0x8010
@@ -329,15 +329,15 @@ L_0431:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0498:
+PledgeGrove_Movement_SecretSword_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04A0:
+PledgeGrove_Movement_SecretSword_Player_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04A8:
+PledgeGrove_Movement_SecretSword_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -360,7 +360,7 @@ Movement_04A8:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_04F0:
+PledgeGrove_Movement_SecretSword_Npc251_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -370,7 +370,7 @@ Movement_04F0:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0510:
+PledgeGrove_Movement_SecretSword_Npc251_2:
     Move MOVEMENT_WALK_LEFT_4F, 3
     Move MOVEMENT_WALK_UP_4F, 3
     Move MOVEMENT_WAIT_16F, 2
@@ -379,12 +379,12 @@ Movement_0510:
     Move MOVEMENT_WAIT_16F, 2
     MoveEnd
 
-Movement_052C:
+PledgeGrove_Movement_SecretSword_Npc251_3:
     Move MOVEMENT_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_RIGHT_4F, 6
     MoveEnd
 
-Movement_0538:
+PledgeGrove_Movement_SecretSword_Npc251_4:
     Move MOVEMENT_WALK_UP_4F, 2
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -395,7 +395,7 @@ Movement_0538:
     Move MOVEMENT_WAIT_16F, 2
     MoveEnd
 
-Movement_055C:
+PledgeGrove_Movement_SecretSword_Npc251_5:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -413,19 +413,19 @@ Movement_055C:
     Move MOVEMENT_WAIT_16F, 3
     MoveEnd
 
-Movement_059C:
+PledgeGrove_Movement_SecretSword_Npc251_6:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_05A8:
+PledgeGrove_Movement_SecretSword_Npc251_7:
     Move MOVEMENT_WAIT_16F, 3
     Move MOVEMENT_DASH_UP_6F, 1
     Move MOVEMENT_WAIT_16F, 5
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_05BC:
+PledgeGrove_Movement_SecretSword_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd

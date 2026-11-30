@@ -130,10 +130,10 @@ Route5_Trigger_BiancaHiddenGrotto:
     ActorMessageGendered 1024, Route5_Text_BiancaHeeey, Route5_Text_BiancaHey, 251, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0E58
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Player_1
     ActorCommandWait
     PlayerGetGPosition 0x8020, 0x8021
-    ActorCommandExec 251, Movement_0418
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_1
     VMSleep 8
     PlayerGetExState 0x8010
     VMStackPush 0x8010
@@ -150,7 +150,7 @@ L_01E0:
     VMJumpIf CMP_STACK, L_0211
     ActorWalkRoute 255, 372, 438, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0E08
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Player_2
     ActorCommandWait
 
 L_0211:
@@ -158,7 +158,7 @@ L_0211:
     VMStackPushConst 438
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_022E
-    ActorCommandExec 255, Movement_0E08
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Player_2
     ActorCommandWait
 
 L_022E:
@@ -192,46 +192,46 @@ L_0295:
 L_02A1:
     MessageWindowCloseAll
     VMSleep 30
-    ActorCommandExec 251, Movement_0E58
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Player_1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0DF0
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_2
     ActorCommandWait
     // "Wait![f000]븁\u0000\n...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route5_Text_Wait, 251, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 251, 372, 436, 1, 8, 1
     VMSleep 15
-    ActorCommandExec 255, Movement_0DF0
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Npc251_2
     ActorCommandWait
-    ActorCommandExec 251, Movement_0420
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_3
     ActorCommandWait
     VMSleep 20
-    ActorCommandExec 251, Movement_0DF8
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_4
     ActorCommandWait
     // "Over there![f000]븁\u0000\nI heard something from that direction![f000]븁\u0000\nI have good ears.\nHey! Come with me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route5_Text_OverThereHeardSomething, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_04B8
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Player_3
     VMSleep 5
     ActorWalkRoute 251, 369, 425, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 251, Movement_0438
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_5
     ActorCommandWait
     ActorWalkRoute 251, 374, 425, 1, 8, 0
     VMSleep 10
     ActorWalkRoute 255, 373, 425, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 251, Movement_045C
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_6
     ActorCommandWait
     // "The sound is coming from\nsomewhere around here.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route5_Text_SoundComingFromSomewhere, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_047C
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_7
     ActorCommandWait
     // "Wow! Here it is![f000]븁\u0000\nThere's a gap, and it looks like\nwe can fit through![f000]븁\u0000\nC'mon! Let's go have a look![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route5_Text_WowHereTheresGap, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0DF0
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Npc251_2
     ActorCommandWait
     // "Look!\nYou've found a narrow path![f000]븁\u0000\nWill you follow it?"
     SystemMessage Route5_Text_LookYouveFoundNarrow, 2
@@ -241,15 +241,15 @@ L_02A1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03E8
     SystemMessageClose
-    ActorCommandExec 251, Movement_0E00
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_8
     VMSleep 8
-    ActorCommandExec 255, Movement_0E08
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Player_2
     ActorCommandWait
     // "This is too good to pass up! Let's go in![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route5_Text_TooGoodPassUp, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0DF0
-    ActorCommandExec 255, Movement_0DF0
+    ActorCommandExec 251, Route5_Movement_BiancaHiddenGrotto_Npc251_2
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Npc251_2
     ActorCommandWait
     VMJump L_03EA
 
@@ -270,11 +270,11 @@ L_03EA:
     VMHalt
     .balign 4, 0
 
-Movement_0418:
+Route5_Movement_BiancaHiddenGrotto_Npc251_1:
     Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
-Movement_0420:
+Route5_Movement_BiancaHiddenGrotto_Npc251_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -282,7 +282,7 @@ Movement_0420:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0438:
+Route5_Movement_BiancaHiddenGrotto_Npc251_5:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -293,7 +293,7 @@ Movement_0438:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_045C:
+Route5_Movement_BiancaHiddenGrotto_Npc251_6:
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
@@ -303,7 +303,7 @@ Movement_045C:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_047C:
+Route5_Movement_BiancaHiddenGrotto_Npc251_7:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_STAY_WALK_UP_16F, 1
@@ -320,7 +320,7 @@ Movement_047C:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_04B8:
+Route5_Movement_BiancaHiddenGrotto_Player_3:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 10
@@ -647,7 +647,7 @@ Route5_Npc_BikerCharles:
     ActorMessageVersioned 1024, Route5_Text_ImHeartbreakerNameCharles, Route5_Text_ImHeartbreakerNameCharles_6, 8, 0, 0
     LastKeyWait
     ActorMessageClose
-    ActorCommandExec 8, Movement_0E48
+    ActorCommandExec 8, Route5_Movement_BikerCharles_Biker_1
     ActorCommandWait
     VMJump L_09D3
 
@@ -769,14 +769,14 @@ L_0AD0:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 9, Movement_0E20
+    ActorCommandExec 9, Route5_Movement_BikerCharles_AceTrainerM_1
     VMSleep 8
-    ActorCommandExec 255, Movement_0DF8
-    ActorCommandExec 13, Movement_0E08
-    ActorCommandExec 14, Movement_0E08
-    ActorCommandExec 15, Movement_0E08
-    ActorCommandExec 16, Movement_0E08
-    ActorCommandExec 17, Movement_0E08
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Npc251_4
+    ActorCommandExec 13, Route5_Movement_BiancaHiddenGrotto_Player_2
+    ActorCommandExec 14, Route5_Movement_BiancaHiddenGrotto_Player_2
+    ActorCommandExec 15, Route5_Movement_BiancaHiddenGrotto_Player_2
+    ActorCommandExec 16, Route5_Movement_BiancaHiddenGrotto_Player_2
+    ActorCommandExec 17, Route5_Movement_BiancaHiddenGrotto_Player_2
     ActorCommandWait
     // "You were great![f000]븁\u0000\nCharles, too.\nHe was great to some extent, I guess![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route5_Text_WereGreatCharlesToo, 9, 0, 0
@@ -792,14 +792,14 @@ L_0AD0:
     MessageWindowCloseNumber 2
     VMSleep 5
     MessageWindowCloseNumber 3
-    ActorCommandExec 9, Movement_0EAC
-    ActorCommandExec 10, Movement_0EBC
-    ActorCommandExec 11, Movement_0ECC
-    ActorCommandExec 12, Movement_0ED8
-    ActorCommandExec 13, Movement_0EE4
-    ActorCommandExec 14, Movement_0EEC
-    ActorCommandExec 15, Movement_0EF4
-    ActorCommandExec 16, Movement_0EFC
+    ActorCommandExec 9, Route5_Movement_BikerCharles_AceTrainerM_2
+    ActorCommandExec 10, Route5_Movement_BikerCharles_BackersF_1
+    ActorCommandExec 11, Route5_Movement_BikerCharles_BackpackerF_1
+    ActorCommandExec 12, Route5_Movement_BikerCharles_BackpackerM_1
+    ActorCommandExec 13, Route5_Movement_BikerCharles_BackpackerM_2
+    ActorCommandExec 14, Route5_Movement_BikerCharles_Hiker
+    ActorCommandExec 15, Route5_Movement_BikerCharles_BackersF_2
+    ActorCommandExec 16, Route5_Movement_BikerCharles_PkmnBreederF
     VMSleep 30
     FadeEx 3, 0, 16, 4
     ActorCommandWait
@@ -834,18 +834,18 @@ L_0C3A:
     VMReturn
 
 L_0C42:
-    ActorCommandExec 9, Movement_0EA4
-    ActorCommandExec 10, Movement_0E18
-    ActorCommandExec 11, Movement_0E40
-    ActorCommandExec 12, Movement_0E40
-    ActorCommandExec 13, Movement_0E48
-    ActorCommandExec 14, Movement_0E48
-    ActorCommandExec 15, Movement_0E48
-    ActorCommandExec 16, Movement_0E48
+    ActorCommandExec 9, Route5_Movement_BikerCharles_AceTrainerM_3
+    ActorCommandExec 10, Route5_Movement_BikerCharles_BackersF_3
+    ActorCommandExec 11, Route5_Movement_BikerCharles_BackpackerF_2
+    ActorCommandExec 12, Route5_Movement_BikerCharles_BackpackerF_2
+    ActorCommandExec 13, Route5_Movement_BikerCharles_Biker_1
+    ActorCommandExec 14, Route5_Movement_BikerCharles_Biker_1
+    ActorCommandExec 15, Route5_Movement_BikerCharles_Biker_1
+    ActorCommandExec 16, Route5_Movement_BikerCharles_Biker_1
     ActorCommandWait
-    ActorCommandExec 9, Movement_0DF0
-    ActorCommandExec 10, Movement_0DF0
-    ActorCommandExec 17, Movement_0E48
+    ActorCommandExec 9, Route5_Movement_BiancaHiddenGrotto_Npc251_2
+    ActorCommandExec 10, Route5_Movement_BiancaHiddenGrotto_Npc251_2
+    ActorCommandExec 17, Route5_Movement_BikerCharles_Biker_1
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -869,16 +869,16 @@ L_0CFF:
     VMJump L_0D30
 
 L_0D12:
-    ActorCommandExec 255, Movement_0E18
+    ActorCommandExec 255, Route5_Movement_BikerCharles_BackersF_3
     ActorCommandWait
     ActorWalkRoute 255, 342, 433, 0, 8, 0
     VMJump L_0D30
 
 L_0D30:
     VMSleep 8
-    ActorCommandExec 8, Movement_0E48
+    ActorCommandExec 8, Route5_Movement_BikerCharles_Biker_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0E00
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Npc251_8
     ActorCommandWait
     EvCameraWait
     VMReturn
@@ -886,56 +886,56 @@ L_0D30:
 L_0D4C:
     ActorWalkRoute 8, 338, 433, 0, 6, 0
     VMSleep 8
-    ActorCommandExec 13, Movement_0E38
-    ActorCommandExec 14, Movement_0E20
-    ActorCommandExec 15, Movement_0E18
-    ActorCommandExec 16, Movement_0E40
+    ActorCommandExec 13, Route5_Movement_BikerCharles_BackpackerM_3
+    ActorCommandExec 14, Route5_Movement_BikerCharles_AceTrainerM_1
+    ActorCommandExec 15, Route5_Movement_BikerCharles_BackersF_3
+    ActorCommandExec 16, Route5_Movement_BikerCharles_BackpackerF_2
     ActorCommandWait
-    ActorCommandExec 14, Movement_0E38
-    ActorCommandExec 15, Movement_0E40
-    ActorCommandExec 17, Movement_0E40
+    ActorCommandExec 14, Route5_Movement_BikerCharles_BackpackerM_3
+    ActorCommandExec 15, Route5_Movement_BikerCharles_BackpackerF_2
+    ActorCommandExec 17, Route5_Movement_BikerCharles_BackpackerF_2
     ActorCommandWait
     EvCameraMoveTo 9688, 0, 0xed000, 0x1528000, 0, 0x1b18000, 40
     EvCameraWait
     VMReturn
 
 L_0DB6:
-    ActorCommandExec 8, Movement_0E78
+    ActorCommandExec 8, Route5_Movement_BikerCharles_Biker_2
     VMSleep 18
-    ActorCommandExec 13, Movement_0E50
-    ActorCommandExec 14, Movement_0E50
-    ActorCommandExec 15, Movement_0E50
-    ActorCommandExec 16, Movement_0E50
-    ActorCommandExec 17, Movement_0E50
+    ActorCommandExec 13, Route5_Movement_BikerCharles_BackpackerM_4
+    ActorCommandExec 14, Route5_Movement_BikerCharles_BackpackerM_4
+    ActorCommandExec 15, Route5_Movement_BikerCharles_BackpackerM_4
+    ActorCommandExec 16, Route5_Movement_BikerCharles_BackpackerM_4
+    ActorCommandExec 17, Route5_Movement_BikerCharles_BackpackerM_4
     ActorCommandWait
     VMReturn
     .balign 4, 0
 
-Movement_0DF0:
+Route5_Movement_BiancaHiddenGrotto_Npc251_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0DF8:
+Route5_Movement_BiancaHiddenGrotto_Npc251_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0E00:
+Route5_Movement_BiancaHiddenGrotto_Npc251_8:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0E08:
+Route5_Movement_BiancaHiddenGrotto_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0E10:
+Route5_Movement_AceTrainer_AceTrainerM:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 3
     MoveEnd
 
-Movement_0E18:
+Route5_Movement_BikerCharles_BackersF_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0E20:
+Route5_Movement_BikerCharles_AceTrainerM_1:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -943,23 +943,23 @@ Movement_0E20:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0E38:
+Route5_Movement_BikerCharles_BackpackerM_3:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0E40:
+Route5_Movement_BikerCharles_BackpackerF_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0E48:
+Route5_Movement_BikerCharles_Biker_1:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0E50:
+Route5_Movement_BikerCharles_BackpackerM_4:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0E58:
+Route5_Movement_BiancaHiddenGrotto_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
@@ -969,7 +969,7 @@ Movement_0E58:
     Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
-Movement_0E78:
+Route5_Movement_BikerCharles_Biker_2:
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_LEFT_2F, 8
@@ -985,45 +985,45 @@ Movement_0E78:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0EA4:
+Route5_Movement_BikerCharles_AceTrainerM_3:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0EAC:
+Route5_Movement_BikerCharles_AceTrainerM_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     MoveEnd
 
-Movement_0EBC:
+Route5_Movement_BikerCharles_BackersF_1:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 5
     MoveEnd
 
-Movement_0ECC:
+Route5_Movement_BikerCharles_BackpackerF_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 5
     MoveEnd
 
-Movement_0ED8:
+Route5_Movement_BikerCharles_BackpackerM_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 5
     MoveEnd
 
-Movement_0EE4:
+Route5_Movement_BikerCharles_BackpackerM_2:
     Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 
-Movement_0EEC:
+Route5_Movement_BikerCharles_Hiker:
     Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
 
-Movement_0EF4:
+Route5_Movement_BikerCharles_BackersF_2:
     Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
 
-Movement_0EFC:
+Route5_Movement_BikerCharles_PkmnBreederF:
     Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
 
@@ -1035,7 +1035,7 @@ Route5_Npc_AceTrainer:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F41
     SEPlay SEQ_SE_MESSAGE
-    ActorCommandExec 9, Movement_0E10
+    ActorCommandExec 9, Route5_Movement_AceTrainer_AceTrainerM
     ActorCommandWait
     // "Am I going to lose to the heartbreaker?\nI have a girlfriend!"
     ParentActorMessage MSGFILE_SCRIPT, Route5_Text_AmGoingLoseHeartbreaker, 0, 0
@@ -1046,7 +1046,7 @@ Route5_Npc_AceTrainer:
 L_0F41:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    ActorCommandExec 9, Movement_0E58
+    ActorCommandExec 9, Route5_Movement_BiancaHiddenGrotto_Player_1
     ActorCommandWait
     // "You have four Gym Badges...\nYou might be able to defeat Charles![f000]븁\u0000\nPlease beat him for me!"
     ParentActorMessage MSGFILE_SCRIPT, Route5_Text_HaveFourGymBadges, 0, 0
@@ -1237,7 +1237,7 @@ L_1159:
 
 L_115B:
     WordSetMemoryLinkPlayerName 0, 1
-    ActorCommandExec 21, Movement_0DF8
+    ActorCommandExec 21, Route5_Movement_BiancaHiddenGrotto_Npc251_4
     ActorCommandWait
     // "I talked with [f000]Ā\u0001\u0001 here before.[f000]븁\u0000\nWe all have our own brand of strength,\npeople and Pokémon both.[f000]븁\u0000\nThe strength to make our dreams\na reality, the strength to protect[f000]븀\u0000\nwhat we hold most dear...[f000]븀\u0000\nThat's what I said.[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Route5_Text_TalkedHereBeforeWe, 0, 0
@@ -1257,7 +1257,7 @@ L_11AC:
 
 L_11BA:
     VMSleep 20
-    ActorCommandExec 255, Movement_0E08
+    ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Player_2
     ActorCommandWait
     ActorDelete 21
     FlagSet EVENT_FLAG_0x03d2

@@ -294,14 +294,14 @@ PokemonLeague7_Trigger_MarshalPlatform:
     ActorsPauseAll
     DisableRailLines 3
     SetCamera 3
-    ActorCommandExec 255, Movement_043C
+    ActorCommandExec 255, PokemonLeague7_Movement_MarshalPlatform_Player
     ActorCommandWait
     PlayMarshalModel3Animation 1
     SEPlay SEQ_SE_SW_RENBU_03
     VMSleep 30
     CallMarshalPlatformEvent
     VMSleep 30
-    ActorCommandExec 0, Movement_0444
+    ActorCommandExec 0, PokemonLeague7_Movement_MarshalPlatform_Npc0
     ActorCommandWait
     VMSleep 10
     PlayMarshalModel1
@@ -320,10 +320,10 @@ PokemonLeague7_Trigger_WarpPad:
     VMHalt
     .balign 4, 0
 
-Movement_043C:
+PokemonLeague7_Movement_MarshalPlatform_Player:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0444:
+PokemonLeague7_Movement_MarshalPlatform_Npc0:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd

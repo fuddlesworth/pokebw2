@@ -345,13 +345,13 @@ UnityTower2_Trigger_Welcome:
     WorkSetConst 0x8026, 1
     SEPlay SEQ_SE_FLD_124
     SEWait
-    ActorCommandExec 4, Movement_0BC0
+    ActorCommandExec 4, UnityTower2_Movement_Welcome_Policeman_1
     ActorCommandWait
     // "Hey, you over there!\nCome here for a second.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UnityTower2_Text_HeyOverThereCome, 4, 6, 0
     ActorMessageClose
-    ActorCommandExec 4, Movement_0BC8
-    ActorCommandExec 255, Movement_0BD4
+    ActorCommandExec 4, UnityTower2_Movement_Welcome_Policeman_2
+    ActorCommandExec 255, UnityTower2_Movement_Welcome_Player_1
     ActorCommandWait
     VMStackPush EVENT_WORK_0x4086
     VMStackPushConst 0
@@ -512,7 +512,7 @@ L_0685:
     WorkGet EVENT_WORK_0x4086, EVENT_WORK_0x4002
 
 L_06AF:
-    ActorCommandExec 4, Movement_0BDC
+    ActorCommandExec 4, UnityTower2_Movement_Welcome_Policeman_3
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x4001, 0
     FinishAllEvents
@@ -520,14 +520,14 @@ L_06AF:
     VMHalt
 
 L_06C5:
-    ActorCommandExec 0, Movement_074C
+    ActorCommandExec 0, UnityTower2_Movement_Welcome_Npc0_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_075C
+    ActorCommandExec 255, UnityTower2_Movement_Welcome_Player_2
     ActorCommandWait
     BMCreateHandleByGPosition 0x8020, 1, 14, 6
     BMHndAudioVisualAnimPlay 0x8020, 0
     BMHndAnimWait 0x8020
-    ActorCommandExec 255, Movement_0764
+    ActorCommandExec 255, UnityTower2_Movement_Welcome_Player_3
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8020, 1
     BMHndAnimWait 0x8020
@@ -538,42 +538,42 @@ L_0707:
     BMCreateHandleByGPosition 0x8020, 1, 14, 6
     BMHndAudioVisualAnimPlay 0x8020, 0
     BMHndAnimWait 0x8020
-    ActorCommandExec 255, Movement_0770
+    ActorCommandExec 255, UnityTower2_Movement_Welcome_Player_4
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8020, 1
-    ActorCommandExec 255, Movement_0778
+    ActorCommandExec 255, UnityTower2_Movement_Welcome_Player_5
     ActorCommandWait
     BMHndAnimWait 0x8020
     BMReleaseHandle 0x8020
-    ActorCommandExec 0, Movement_0780
+    ActorCommandExec 0, UnityTower2_Movement_Welcome_Npc0_2
     ActorCommandWait
     VMReturn
     .balign 4, 0
 
-Movement_074C:
+UnityTower2_Movement_Welcome_Npc0_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_075C:
+UnityTower2_Movement_Welcome_Player_2:
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
-Movement_0764:
+UnityTower2_Movement_Welcome_Player_3:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0770:
+UnityTower2_Movement_Welcome_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0778:
+UnityTower2_Movement_Welcome_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
-Movement_0780:
+UnityTower2_Movement_Welcome_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -875,20 +875,20 @@ L_0B8C:
 L_0BBE:
     VMReturn
 
-Movement_0BC0:
+UnityTower2_Movement_Welcome_Policeman_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BC8:
+UnityTower2_Movement_Welcome_Policeman_2:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BD4:
+UnityTower2_Movement_Welcome_Player_1:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0BDC:
+UnityTower2_Movement_Welcome_Policeman_3:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd

@@ -30,7 +30,7 @@ L_0042:
     VMJump L_006D
 
 L_005F:
-    ActorCommandExec 255, Movement_00E0
+    ActorCommandExec 255, CasteliaCityGym2_Movement_ExitToGymFade_Player_1
     VMJump L_00D0
 
 L_006D:
@@ -39,7 +39,7 @@ L_006D:
     VMJump L_008E
 
 L_0080:
-    ActorCommandExec 255, Movement_00EC
+    ActorCommandExec 255, CasteliaCityGym2_Movement_ExitToGymFade_Player_2
     VMJump L_00D0
 
 L_008E:
@@ -48,7 +48,7 @@ L_008E:
     VMJump L_00AF
 
 L_00A1:
-    ActorCommandExec 255, Movement_00F8
+    ActorCommandExec 255, CasteliaCityGym2_Movement_ExitToGymFade_Player_3
     VMJump L_00D0
 
 L_00AF:
@@ -57,7 +57,7 @@ L_00AF:
     VMJump L_00D0
 
 L_00C2:
-    ActorCommandExec 255, Movement_0104
+    ActorCommandExec 255, CasteliaCityGym2_Movement_ExitToGymFade_Player_4
     VMJump L_00D0
 
 L_00D0:
@@ -68,22 +68,22 @@ L_00D0:
     VMReturn
     .balign 4, 0
 
-Movement_00E0:
+CasteliaCityGym2_Movement_ExitToGymFade_Player_1:
     Move MOVEMENT_JUMP_LEFT_1_G8F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_00EC:
+CasteliaCityGym2_Movement_ExitToGymFade_Player_2:
     Move MOVEMENT_JUMP_RIGHT_1_G8F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_00F8:
+CasteliaCityGym2_Movement_ExitToGymFade_Player_3:
     Move MOVEMENT_JUMP_UP_2_G16F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0104:
+CasteliaCityGym2_Movement_ExitToGymFade_Player_4:
     Move MOVEMENT_JUMP_DOWN_2_G16F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd

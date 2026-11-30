@@ -159,7 +159,7 @@ L_021F:
 
 L_0225:
     PlayerGetGPosition 0x8025, 0x8026
-    ActorCommandExec 0, Movement_0428
+    ActorCommandExec 0, OpelucidCity9_Movement_TympoleChoir_BackersM_1
     VMSleep 3
     VMStackPush 0x8025
     VMStackPushConst 9
@@ -174,7 +174,7 @@ L_0225:
     VMJump L_027A
 
 L_0270:
-    ActorCommandExec 255, Movement_0428
+    ActorCommandExec 255, OpelucidCity9_Movement_TympoleChoir_BackersM_1
     ActorCommandWait
 
 L_027A:
@@ -204,9 +204,9 @@ L_027A:
     FadeEx 3, 16, 0, 4
     FadeExWait
     VMSleep 32
-    ActorCommandExec 0, Movement_0418
+    ActorCommandExec 0, OpelucidCity9_Movement_TympoleChoir_BackersM_2
     VMSleep 3
-    ActorCommandExec 255, Movement_0420
+    ActorCommandExec 255, OpelucidCity9_Movement_TympoleChoir_Player
     ActorCommandWait
     VMReturn
 
@@ -281,15 +281,15 @@ OpelucidCity9_Npc_PokemonCryE:
     VMHalt
     .balign 4, 0
 
-Movement_0418:
+OpelucidCity9_Movement_TympoleChoir_BackersM_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0420:
+OpelucidCity9_Movement_TympoleChoir_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0428:
+OpelucidCity9_Movement_TympoleChoir_BackersM_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1

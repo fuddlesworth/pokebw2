@@ -65,7 +65,7 @@ L_00E8:
     VMJump L_0109
 
 L_00FB:
-    ActorCommandExec 3, Movement_0BBC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_1
     VMJump L_016C
 
 L_0109:
@@ -74,7 +74,7 @@ L_0109:
     VMJump L_012A
 
 L_011C:
-    ActorCommandExec 3, Movement_0BCC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_2
     VMJump L_016C
 
 L_012A:
@@ -83,7 +83,7 @@ L_012A:
     VMJump L_014B
 
 L_013D:
-    ActorCommandExec 3, Movement_0BDC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_3
     VMJump L_016C
 
 L_014B:
@@ -92,7 +92,7 @@ L_014B:
     VMJump L_016C
 
 L_015E:
-    ActorCommandExec 3, Movement_0B6C
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_4
     VMJump L_016C
 
 L_016C:
@@ -109,7 +109,7 @@ L_0185:
     VMJump L_01A6
 
 L_0198:
-    ActorCommandExec 3, Movement_0BEC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_5
     VMJump L_0209
 
 L_01A6:
@@ -118,7 +118,7 @@ L_01A6:
     VMJump L_01C7
 
 L_01B9:
-    ActorCommandExec 3, Movement_0BBC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_1
     VMJump L_0209
 
 L_01C7:
@@ -127,7 +127,7 @@ L_01C7:
     VMJump L_01E8
 
 L_01DA:
-    ActorCommandExec 3, Movement_0BCC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_2
     VMJump L_0209
 
 L_01E8:
@@ -136,7 +136,7 @@ L_01E8:
     VMJump L_0209
 
 L_01FB:
-    ActorCommandExec 3, Movement_0B80
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_6
     VMJump L_0209
 
 L_0209:
@@ -153,7 +153,7 @@ L_0222:
     VMJump L_0243
 
 L_0235:
-    ActorCommandExec 3, Movement_0BFC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_7
     VMJump L_02A6
 
 L_0243:
@@ -162,7 +162,7 @@ L_0243:
     VMJump L_0264
 
 L_0256:
-    ActorCommandExec 3, Movement_0BEC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_5
     VMJump L_02A6
 
 L_0264:
@@ -171,7 +171,7 @@ L_0264:
     VMJump L_0285
 
 L_0277:
-    ActorCommandExec 3, Movement_0BBC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_1
     VMJump L_02A6
 
 L_0285:
@@ -180,7 +180,7 @@ L_0285:
     VMJump L_02A6
 
 L_0298:
-    ActorCommandExec 3, Movement_0B94
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_8
     VMJump L_02A6
 
 L_02A6:
@@ -197,7 +197,7 @@ L_02BF:
     VMJump L_02E0
 
 L_02D2:
-    ActorCommandExec 3, Movement_0C0C
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_9
     VMJump L_0343
 
 L_02E0:
@@ -206,7 +206,7 @@ L_02E0:
     VMJump L_0301
 
 L_02F3:
-    ActorCommandExec 3, Movement_0BFC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_7
     VMJump L_0343
 
 L_0301:
@@ -215,7 +215,7 @@ L_0301:
     VMJump L_0322
 
 L_0314:
-    ActorCommandExec 3, Movement_0BEC
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_5
     VMJump L_0343
 
 L_0322:
@@ -224,7 +224,7 @@ L_0322:
     VMJump L_0343
 
 L_0335:
-    ActorCommandExec 3, Movement_0BA8
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_10
     VMJump L_0343
 
 L_0343:
@@ -241,7 +241,7 @@ L_035C:
     VMJump L_037D
 
 L_036F:
-    ActorCommandExec 3, Movement_0B1C
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_11
     VMJump L_03E0
 
 L_037D:
@@ -250,7 +250,7 @@ L_037D:
     VMJump L_039E
 
 L_0390:
-    ActorCommandExec 3, Movement_0B30
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_12
     VMJump L_03E0
 
 L_039E:
@@ -259,7 +259,7 @@ L_039E:
     VMJump L_03BF
 
 L_03B1:
-    ActorCommandExec 3, Movement_0B44
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_13
     VMJump L_03E0
 
 L_03BF:
@@ -268,7 +268,7 @@ L_03BF:
     VMJump L_03E0
 
 L_03D2:
-    ActorCommandExec 3, Movement_0B58
+    ActorCommandExec 3, MusicalTheater2_Movement_Unused_14
     VMJump L_03E0
 
 L_03E0:
@@ -760,93 +760,93 @@ L_0A33:
     Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
-Movement_0B1C:
+MusicalTheater2_Movement_Unused_11:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B30:
+MusicalTheater2_Movement_Unused_12:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B44:
+MusicalTheater2_Movement_Unused_13:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B58:
+MusicalTheater2_Movement_Unused_14:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B6C:
+MusicalTheater2_Movement_Unused_4:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B80:
+MusicalTheater2_Movement_Unused_6:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B94:
+MusicalTheater2_Movement_Unused_8:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BA8:
+MusicalTheater2_Movement_Unused_10:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BBC:
+MusicalTheater2_Movement_Unused_1:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BCC:
+MusicalTheater2_Movement_Unused_2:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BDC:
+MusicalTheater2_Movement_Unused_3:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BEC:
+MusicalTheater2_Movement_Unused_5:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0BFC:
+MusicalTheater2_Movement_Unused_7:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0C0C:
+MusicalTheater2_Movement_Unused_9:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1

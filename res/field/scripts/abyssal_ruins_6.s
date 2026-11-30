@@ -160,7 +160,7 @@ AbyssalRuins6_Trigger_ClimbToAbyssalRuins7:
     VMJump L_021A
 
 L_020C:
-    ActorCommandExec 255, Movement_0314
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_1
     VMJump L_023B
 
 L_021A:
@@ -169,7 +169,7 @@ L_021A:
     VMJump L_023B
 
 L_022D:
-    ActorCommandExec 255, Movement_031C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_2
     VMJump L_023B
 
 L_023B:
@@ -190,7 +190,7 @@ L_0265:
     VMJump L_0292
 
 L_0282:
-    ActorCommandExec 255, Movement_047C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_3
     ActorCommandWait
     VMJump L_02FB
 
@@ -200,7 +200,7 @@ L_0292:
     VMJump L_02B5
 
 L_02A5:
-    ActorCommandExec 255, Movement_0484
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_4
     ActorCommandWait
     VMJump L_02FB
 
@@ -210,7 +210,7 @@ L_02B5:
     VMJump L_02D8
 
 L_02C8:
-    ActorCommandExec 255, Movement_048C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_5
     ActorCommandWait
     VMJump L_02FB
 
@@ -220,7 +220,7 @@ L_02D8:
     VMJump L_02FB
 
 L_02EB:
-    ActorCommandExec 255, Movement_0494
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_6
     ActorCommandWait
     VMJump L_02FB
 
@@ -233,11 +233,11 @@ L_02FB:
     VMHalt
     .balign 4, 0
 
-Movement_0314:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_031C:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -261,7 +261,7 @@ AbyssalRuins6_Trigger_ClimbToAbyssalRuins7LooksLike:
     VMJump L_0380
 
 L_0372:
-    ActorCommandExec 255, Movement_049C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7LooksLike_Player_1
     VMJump L_03A1
 
 L_0380:
@@ -270,7 +270,7 @@ L_0380:
     VMJump L_03A1
 
 L_0393:
-    ActorCommandExec 255, Movement_04A4
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7LooksLike_Player_2
     VMJump L_03A1
 
 L_03A1:
@@ -291,7 +291,7 @@ L_03CB:
     VMJump L_03F8
 
 L_03E8:
-    ActorCommandExec 255, Movement_047C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_3
     ActorCommandWait
     VMJump L_0461
 
@@ -301,7 +301,7 @@ L_03F8:
     VMJump L_041B
 
 L_040B:
-    ActorCommandExec 255, Movement_0484
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_4
     ActorCommandWait
     VMJump L_0461
 
@@ -311,7 +311,7 @@ L_041B:
     VMJump L_043E
 
 L_042E:
-    ActorCommandExec 255, Movement_048C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_5
     ActorCommandWait
     VMJump L_0461
 
@@ -321,7 +321,7 @@ L_043E:
     VMJump L_0461
 
 L_0451:
-    ActorCommandExec 255, Movement_0494
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_6
     ActorCommandWait
     VMJump L_0461
 
@@ -334,27 +334,27 @@ L_0461:
     VMHalt
     .balign 4, 0
 
-Movement_047C:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0484:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_4:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_048C:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_5:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0494:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_6:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_049C:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7LooksLike_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04A4:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins7LooksLike_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -364,7 +364,7 @@ AbyssalRuins6_Event_FadeInAfterClimb:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
-    ActorCommandExec 255, Movement_04D0
+    ActorCommandExec 255, AbyssalRuins6_Movement_FadeInAfterClimb_Player
     FadeInBlack
     FadeWait
     ActorCommandWait
@@ -372,7 +372,7 @@ AbyssalRuins6_Event_FadeInAfterClimb:
     ActorsUnpauseAll
     VMHalt
 
-Movement_04D0:
+AbyssalRuins6_Movement_FadeInAfterClimb_Player:
     Move MOVEMENT_WALK_DOWN_16F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -381,7 +381,7 @@ AbyssalRuins6_Event_FadeInAfterClimbDown:
     ActorsPauseAll
     SEPlay SEQ_SE_KAIDAN
     SEWait
-    ActorCommandExec 255, Movement_04F8
+    ActorCommandExec 255, AbyssalRuins6_Movement_FadeInAfterClimbDown_Player
     FadeInBlack
     FadeWait
     ActorCommandWait
@@ -389,7 +389,7 @@ AbyssalRuins6_Event_FadeInAfterClimbDown:
     ActorsUnpauseAll
     VMHalt
 
-Movement_04F8:
+AbyssalRuins6_Movement_FadeInAfterClimbDown_Player:
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
@@ -412,7 +412,7 @@ AbyssalRuins6_Trigger_ClimbToAbyssalRuins5:
     VMJump L_0558
 
 L_054A:
-    ActorCommandExec 255, Movement_0694
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_1
     VMJump L_05BB
 
 L_0558:
@@ -421,7 +421,7 @@ L_0558:
     VMJump L_0579
 
 L_056B:
-    ActorCommandExec 255, Movement_06A4
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_2
     VMJump L_05BB
 
 L_0579:
@@ -434,11 +434,11 @@ L_058C:
     VMStackPushConst 32
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05AD
-    ActorCommandExec 255, Movement_06B0
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_3
     VMJump L_05B5
 
 L_05AD:
-    ActorCommandExec 255, Movement_06BC
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_4
 
 L_05B5:
     VMJump L_05BB
@@ -461,7 +461,7 @@ L_05E5:
     VMJump L_0612
 
 L_0602:
-    ActorCommandExec 255, Movement_047C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_3
     ActorCommandWait
     VMJump L_067B
 
@@ -471,7 +471,7 @@ L_0612:
     VMJump L_0635
 
 L_0625:
-    ActorCommandExec 255, Movement_0484
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_4
     ActorCommandWait
     VMJump L_067B
 
@@ -481,7 +481,7 @@ L_0635:
     VMJump L_0658
 
 L_0648:
-    ActorCommandExec 255, Movement_048C
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_5
     ActorCommandWait
     VMJump L_067B
 
@@ -491,7 +491,7 @@ L_0658:
     VMJump L_067B
 
 L_066B:
-    ActorCommandExec 255, Movement_0494
+    ActorCommandExec 255, AbyssalRuins6_Movement_ClimbToAbyssalRuins7_Player_6
     ActorCommandWait
     VMJump L_067B
 
@@ -504,23 +504,23 @@ L_067B:
     VMHalt
     .balign 4, 0
 
-Movement_0694:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_06A4:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_06B0:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_06BC:
+AbyssalRuins6_Movement_ClimbToAbyssalRuins5_Player_4:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1

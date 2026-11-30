@@ -10,14 +10,14 @@ UnityTower_Event_FadeIn:
     FadeInBlackQ
     FadeWait
     CallPlaceNameDisplay
-    ActorCommandExec 255, Movement_0024
+    ActorCommandExec 255, UnityTower_Movement_FadeIn_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0024:
+UnityTower_Movement_FadeIn_Player:
     Move MOVEMENT_WALK_LEFT_8F, 3
     MoveEnd
 
@@ -49,8 +49,8 @@ L_007C:
     VMJump L_00A9
 
 L_0093:
-    ActorCommandExec 255, Movement_0114
-    ActorCommandExec 0, Movement_0134
+    ActorCommandExec 255, UnityTower_Movement_ShipAttendant_Player_1
+    ActorCommandExec 0, UnityTower_Movement_ShipAttendant_Npc0
     VMJump L_00DE
 
 L_00A9:
@@ -59,13 +59,13 @@ L_00A9:
     VMJump L_00CA
 
 L_00BC:
-    ActorCommandExec 255, Movement_011C
+    ActorCommandExec 255, UnityTower_Movement_ShipAttendant_Player_2
     VMJump L_00DE
 
 L_00CA:
-    ActorCommandExec 255, Movement_0128
+    ActorCommandExec 255, UnityTower_Movement_ShipAttendant_Player_3
     VMSleep 16
-    ActorCommandExec 0, Movement_0134
+    ActorCommandExec 0, UnityTower_Movement_ShipAttendant_Npc0
 
 L_00DE:
     ActorCommandWait
@@ -88,20 +88,20 @@ L_010E:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0114:
+UnityTower_Movement_ShipAttendant_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_011C:
+UnityTower_Movement_ShipAttendant_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0128:
+UnityTower_Movement_ShipAttendant_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
-Movement_0134:
+UnityTower_Movement_ShipAttendant_Npc0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

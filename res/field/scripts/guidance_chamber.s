@@ -45,7 +45,7 @@ L_0092:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C9
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_00E0
+    ActorCommandExec 2, GuidanceChamber_Movement_Cobalion_Artist
     ActorCommandWait
     VMSleep 8
     // "Oh! It's...\nIt's Cobalion![f000]븁\u0000\nNow I understand.[f000]븁\u0000\nYou were able to show it that\nthere are humans and Pokémon[f000]븀\u0000\nthat understand one another[f000]븀\u0000\nand help each other out![f000]븁\u0000\nBut it's not just humans and Pokémon...\nAll living things must accept[f000]븀\u0000\nand trust each other.[f000]븁\u0000\nThat's the best way to look at it."
@@ -66,6 +66,6 @@ L_00D7:
     VMHalt
     .balign 4, 0
 
-Movement_00E0:
+GuidanceChamber_Movement_Cobalion_Artist:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

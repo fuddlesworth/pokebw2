@@ -17,15 +17,15 @@ CasteliaCity2_Trigger_ScientistEncounter:
     VMStackPushConst 18
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004D
-    ActorCommandExec 0, Movement_04EC
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_1
     VMJump L_0055
 
 L_004D:
-    ActorCommandExec 0, Movement_04E4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_2
 
 L_0055:
     ActorCommandWait
-    ActorCommandExec 0, Movement_04F4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_3
     ActorCommandWait
     BGMPlay SEQ_BGM_E_ACHROMA
     // "???: Oh, it's you again![f000]븁\u0000"
@@ -40,7 +40,7 @@ L_0055:
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00A8
-    ActorCommandExec 255, Movement_04E4
+    ActorCommandExec 255, CasteliaCity2_Movement_ScientistEncounter_Npc0_2
     VMJump L_00D3
 
 L_00A8:
@@ -52,7 +52,7 @@ L_00A8:
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00D3
-    ActorCommandExec 255, Movement_04EC
+    ActorCommandExec 255, CasteliaCity2_Movement_ScientistEncounter_Npc0_1
 
 L_00D3:
     ActorCommandWait
@@ -75,11 +75,11 @@ L_0100:
     VMStackPushConst 18
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0137
-    ActorCommandExec 0, Movement_04EC
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_1
     VMJump L_013F
 
 L_0137:
-    ActorCommandExec 0, Movement_04E4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_2
 
 L_013F:
     ActorCommandWait
@@ -115,7 +115,7 @@ L_0188:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01DC
-    ActorCommandExec 0, Movement_04EC
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_1
     VMJump L_0205
 
 L_01DC:
@@ -123,11 +123,11 @@ L_01DC:
     VMStackPushConst 18
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FD
-    ActorCommandExec 0, Movement_04AC
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_4
     VMJump L_0205
 
 L_01FD:
-    ActorCommandExec 0, Movement_04A4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_5
 
 L_0205:
     ActorCommandWait
@@ -142,9 +142,9 @@ L_0205:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0250
-    ActorCommandExec 0, Movement_04F4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_3
     ActorCommandWait
-    ActorCommandExec 0, Movement_04E4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_2
     VMJump L_0279
 
 L_0250:
@@ -152,11 +152,11 @@ L_0250:
     VMStackPushConst 18
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0271
-    ActorCommandExec 0, Movement_0460
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_6
     VMJump L_0279
 
 L_0271:
-    ActorCommandExec 0, Movement_0454
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_7
 
 L_0279:
     ActorCommandWait
@@ -171,7 +171,7 @@ L_0279:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02BA
-    ActorCommandExec 0, Movement_04EC
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_1
     VMJump L_02E3
 
 L_02BA:
@@ -179,11 +179,11 @@ L_02BA:
     VMStackPushConst 18
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02DB
-    ActorCommandExec 0, Movement_0474
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_8
     VMJump L_02E3
 
 L_02DB:
-    ActorCommandExec 0, Movement_046C
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_9
 
 L_02E3:
     ActorCommandWait
@@ -198,7 +198,7 @@ L_02E3:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0324
-    ActorCommandExec 0, Movement_04E4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_2
     VMJump L_034D
 
 L_0324:
@@ -206,11 +206,11 @@ L_0324:
     VMStackPushConst 18
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0345
-    ActorCommandExec 0, Movement_04A4
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_5
     VMJump L_034D
 
 L_0345:
-    ActorCommandExec 0, Movement_04AC
+    ActorCommandExec 0, CasteliaCity2_Movement_ScientistEncounter_Npc0_4
 
 L_034D:
     ActorCommandWait
@@ -297,21 +297,21 @@ L_044B:
     VMHalt
     .balign 4, 0
 
-Movement_0454:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_7:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0460:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_6:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_046C:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_9:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
 
-Movement_0474:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_8:
     Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
     VMStackDiv
@@ -327,11 +327,11 @@ Movement_0474:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04A4:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_5:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04AC:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -350,15 +350,15 @@ Movement_04AC:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04E4:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04EC:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04F4:
+CasteliaCity2_Movement_ScientistEncounter_Npc0_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

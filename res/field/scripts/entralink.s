@@ -84,9 +84,9 @@ L_00D5:
     VMReturn
 
 L_00D9:
-    ActorCommandExec 0, Movement_0198
+    ActorCommandExec 0, Entralink_Movement_FunfestMission_Artist
     ActorCommandWait
-    ActorCommandExec 255, Movement_01A0
+    ActorCommandExec 255, Entralink_Movement_FunfestMission_Player
     ActorCommandWait
     // "Good! You've managed\nto receive a mission.[f000]븁\u0000\nThe first mission is the...\nBerry search, I see.[f000]븁\u0000\nThat should be just\nthe mission for a beginner like you.[f000]븁\u0000\nCities and routes have places\nthat glow.[f000]븁\u0000\nYou should find Berries there.\nSearch carefully![f000]븁\u0000\nAfter the mission, come back here, and\na new power will be granted...[f000]븁\u0000\nThat's it for now.\nGet going![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_GoodYouveManagedReceive, 0, 0, 0
@@ -95,25 +95,25 @@ L_00D9:
 
 Entralink_Init_FirstVisit:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_01D0
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_01DC
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_01B0
+    ActorCommandExec 255, Entralink_Movement_FirstVisit_Player
     ActorCommandWait
     // "Welcome to the Entralink.[f000]븁\u0000\nHmm?[f000]븁\u0000\nJudging by your expression, you don't\nseem to know where you are.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_WelcomeEntralinkHmmJudging, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_01A0
+    ActorCommandExec 0, Entralink_Movement_FunfestMission_Player
     ActorCommandWait
     // "This place is called the Entralink...\nIt's a mysterious place[f000]븀\u0000\nthat links people.[f000]븁\u0000\nIt is also a place where you can hone\nyour skills by helping out[f000]븀\u0000\nnearby adventurers.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_PlaceCalledEntralinkIts, 0, 0, 0
-    ActorCommandExec 0, Movement_01A8
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_3
     // "...Hmm.\nIt's a bit hard to explain with words.[f000]븁\u0000\nAs an adventurer,\nyou should test yourself[f000]븀\u0000\nto learn what it is...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_HmmItsBitHard, 0, 0, 0
     ActorCommandWait
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0198
+    ActorCommandExec 0, Entralink_Movement_FunfestMission_Artist
     ActorCommandWait
     // "As a start, talk to this Entree\nto receive a mission.[f000]븁\u0000\nThen deliver your power to it!"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_StartTalkEntreeReceive, 0, 0, 0
@@ -131,19 +131,19 @@ Entralink_Init_FirstVisit:
     VMHalt
     .balign 4, 0
 
-Movement_0198:
+Entralink_Movement_FunfestMission_Artist:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_01A0:
+Entralink_Movement_FunfestMission_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01A8:
+Entralink_Movement_FirstVisit_Artist_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01B0:
+Entralink_Movement_FirstVisit_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
@@ -156,32 +156,32 @@ Movement_01B0:
     .byte 0xfe
     .balign 4, 0
 
-Movement_01D0:
+Entralink_Movement_FirstVisit_Artist_1:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_01DC:
+Entralink_Movement_FirstVisit_Artist_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Entralink_Init_ReturnPassA:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_01D0
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_01DC
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_01B0
+    ActorCommandExec 255, Entralink_Movement_FirstVisit_Player
     ActorCommandWait
     // "Oh, you're back...[f000]븁\u0000\nWhoa!\nThis is wonderful![f000]븀\u0000\nYou've completed the mission![f000]븁\u0000\nAs I promised, you'll receive a\nnew power...not from me, but[f000]븀\u0000\nfrom this Entree.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_OhYoureBackWhoa, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0198
+    ActorCommandExec 0, Entralink_Movement_FunfestMission_Artist
     ActorCommandWait
     // "The Entree gathers\nwishes from people.[f000]븁\u0000\nThese wishes resonate with each other\nand turn into Pass Powers, which[f000]븀\u0000\nhelp adventurers.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_EntreeGathersWishesFrom, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_01A8
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_3
     ActorCommandWait
     // "Go ahead and receive it.\nTalk to the Entree[f000]븀\u0000\nand receive a Pass Power!"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_GoAheadReceiveTalk, 0, 0, 0
@@ -194,11 +194,11 @@ Entralink_Init_ReturnPassA:
 
 Entralink_Init_ReturnPassB:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_01D0
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_01DC
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_01B0
+    ActorCommandExec 255, Entralink_Movement_FirstVisit_Player
     ActorCommandWait
     // "Oh, you're back...[f000]븁\u0000\nHmm...\nThe mission failed, I see...[f000]븁\u0000\nIt's a bit difficult in the beginning,\nso you need to try again and again.[f000]븀\u0000\nYou'll get better before too long.[f000]븁\u0000\nAnyway, I'll give you these\nfor your hard work![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_OhYoureBackHmm, 0, 0, 0
@@ -213,12 +213,12 @@ Entralink_Init_ReturnPassB:
     // "As I promised, you'll receive\na new power...not from me,[f000]븀\u0000\nbut from this Entree.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_PromisedYoullReceiveNew, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0198
+    ActorCommandExec 0, Entralink_Movement_FunfestMission_Artist
     ActorCommandWait
     // "The Entree gathers\nwishes from people.[f000]븁\u0000\nThese wishes resonate with each other\nand turn into Pass Powers, which[f000]븀\u0000\nhelp adventurers.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_EntreeGathersWishesFrom, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_01A8
+    ActorCommandExec 0, Entralink_Movement_FirstVisit_Artist_3
     ActorCommandWait
     // "Go ahead and receive it.\nTalk to the Entree[f000]븀\u0000\nand receive a Pass Power!"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_GoAheadReceiveTalk, 0, 0, 0
@@ -231,9 +231,9 @@ Entralink_Init_ReturnPassB:
 
 Entralink_Init_PassPower:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_0198
+    ActorCommandExec 0, Entralink_Movement_FunfestMission_Artist
     ActorCommandWait
-    ActorCommandExec 255, Movement_01A0
+    ActorCommandExec 255, Entralink_Movement_FunfestMission_Player
     ActorCommandWait
     // "You've received Pass Power(s), I see.[f000]븁\u0000\nNow you've become a real adventurer.[f000]븁\u0000\nUse your Pass Powers to help\nnearby adventurers![f000]븁\u0000\nTo use a Pass Power, you need a certain\nnumber of Pass Orbs.[f000]븁\u0000\nReceive missions from time to time\nand collect Pass Orbs.[f000]븁\u0000\nThat's all from me.[f000]븁\u0000\nIt is now up to you\nwhat you think and do.[f000]븁\u0000\nI hope you have a wonderful\nadventure waiting for you...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_YouveReceivedPassPower, 0, 0, 0
@@ -519,7 +519,7 @@ Entralink_Event_WarpOut:
     VMJump L_0709
 
 L_06FF:
-    ActorCommandExec 255, Movement_0710
+    ActorCommandExec 255, Entralink_Movement_WarpOut_Player
     ActorCommandWait
 
 L_0709:
@@ -528,6 +528,6 @@ L_0709:
     VMHalt
     .balign 4, 0
 
-Movement_0710:
+Entralink_Movement_WarpOut_Player:
     Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd

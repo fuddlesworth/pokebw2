@@ -101,7 +101,7 @@ L_0149:
     MessageWindowCloseAll
 
 L_015A:
-    ActorCommandExec 7, Movement_06F4
+    ActorCommandExec 7, Dreamyard_Movement_LatiosLatias0_Work00
     ActorCommandWait
     ActorMoveLinear 7, 19, 0, 0x8023, 18
     ActorDelete 7
@@ -302,10 +302,10 @@ L_042E:
     ActorMoveLinear 7, 27, 4, 15, 36
 
 L_0459:
-    ActorCommandExec 7, Movement_06FC
+    ActorCommandExec 7, Dreamyard_Movement_LatiosLatias4_Work00
     ActorCommandWait
     VMSleep 8
-    ActorCommandExec 255, Movement_06F4
+    ActorCommandExec 255, Dreamyard_Movement_LatiosLatias0_Work00
     ActorCommandWait
     VMSleep 16
     VMStackPush 0x8020
@@ -329,7 +329,7 @@ L_049F:
     MessageWindowCloseAll
 
 L_04B0:
-    ActorCommandExec 7, Movement_06F4
+    ActorCommandExec 7, Dreamyard_Movement_LatiosLatias0_Work00
     ActorCommandWait
     VMStackPush 0x8022
     VMStackPushConst 22
@@ -499,11 +499,11 @@ Dreamyard_Npc_HiddenItem:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_06F4:
+Dreamyard_Movement_LatiosLatias0_Work00:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06FC:
+Dreamyard_Movement_LatiosLatias4_Work00:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1

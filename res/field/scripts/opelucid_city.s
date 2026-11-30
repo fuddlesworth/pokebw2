@@ -385,9 +385,9 @@ L_0619:
 OpelucidCity_Trigger_IrisArrival:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
-    ActorCommandExec 11, Movement_246C
+    ActorCommandExec 11, OpelucidCity_Movement_IrisArrival_Npc11_1
     ActorCommandWait
-    ActorCommandExec 11, Movement_2464
+    ActorCommandExec 11, OpelucidCity_Movement_IrisArrival_Npc11_2
     ActorCommandWait
     WorkSub 0x8021, 2
     ActorWalkRoute 11, 0x8021, 0x8022, 0, 8, 1
@@ -397,12 +397,12 @@ OpelucidCity_Trigger_IrisArrival:
     // "Are you here to battle Grandpa?[f000]븁\u0000\nYep! Opelucid City's Gym Leader,\nDrayden, is my grandpa.[f000]븁\u0000\nWe're not really related, though![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_HereBattleGrandpaYep, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_245C
+    ActorCommandExec 11, OpelucidCity_Movement_IrisArrival_Npc11_3
     ActorCommandWait
     // "Oh! The Gym is that way![f000]븁\u0000\nBefore challenging it,\nyou might want to go to Route 9![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_OhGymWayBefore, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_2464
+    ActorCommandExec 11, OpelucidCity_Movement_IrisArrival_Npc11_2
     ActorCommandWait
     // "Still, your Pokémon really respect you![f000]븁\u0000\nI feel how much fun your Pokémon are\nhaving, even from inside their Poké Balls![f000]븁\u0000\nGood luck![f000]븁\u0000"
     // "Still, your Pokémon really respect you![f000]븁\u0000\nI feel how much fun they're having,\neven from inside their Poké Balls![f000]븁\u0000\nGood luck![f000]븁\u0000"
@@ -432,7 +432,7 @@ OpelucidCity_Init_DraydenGuide:
     SEWait
     ActorWalkRoute 0, 405, 145, 0, 8, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
     ActorCommandWait
     EvCameraWait
     // "Drayden: I'll show you the way.\nFollow me.[f000]븁\u0000"
@@ -440,7 +440,7 @@ OpelucidCity_Init_DraydenGuide:
     MessageWindowCloseAll
     ActorWalkRoute 0, 406, 154, 4, 8, 0
     VMSleep 24
-    ActorCommandExec 255, Movement_2454
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_2
     ActorCommandWait
     EvCameraMoveToDefault 24
     EvCameraWait
@@ -477,7 +477,7 @@ OpelucidCity_Trigger_FollowDrayden:
     MessageWindowCloseAll
     ActorWalkRoute 0, 418, 161, 4, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_2434
+    ActorCommandExec 0, OpelucidCity_Movement_FollowDrayden_Npc0
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40d6, 3
     WorkSetConst EVENT_WORK_0x40d9, 1
@@ -496,7 +496,7 @@ OpelucidCity_Trigger_ArriveAtGym:
     BMCreateHandleByGPosition 0x8027, 1, 418, 159
     BMHndAudioVisualAnimPlay 0x8027, 0
     BMHndAnimWait 0x8027
-    ActorCommandExec 0, Movement_2414
+    ActorCommandExec 0, OpelucidCity_Movement_ArriveAtGym_Npc0
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
@@ -566,7 +566,7 @@ OpelucidCity_Event_IceWorldCutscene:
     FadeInBlackQ
     FadeWait
     GameGetVersion 0x8023
-    ActorCommandExec 255, Movement_0E9C
+    ActorCommandExec 255, OpelucidCity_Movement_IceWorldCutscene_Player_1
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -607,16 +607,16 @@ L_09B5:
     PVWait
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0EAC
+    ActorCommandExec 251, OpelucidCity_Movement_IceWorldCutscene_Npc251_1
     VMSleep 2
     SEPlay SEQ_SE_W121_01
     ActorCommandWait
     SEWait
-    ActorCommandExec 251, Movement_2474
+    ActorCommandExec 251, OpelucidCity_Movement_IceWorldCutscene_Npc251_2
     ActorCommandWait
     VMSleep 8
-    ActorCommandExec 19, Movement_2474
-    ActorCommandExec 0, Movement_246C
+    ActorCommandExec 19, OpelucidCity_Movement_IceWorldCutscene_Npc251_2
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_1
     ActorCommandWait
     // "That's enough, Haxorus![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_ThatsEnoughHaxorus, 0, 5, 0
@@ -664,14 +664,14 @@ L_0AF4:
     ActorCommandWait
 
 L_0B44:
-    ActorCommandExec 2, Movement_244C
-    ActorCommandExec 1, Movement_244C
-    ActorCommandExec 4, Movement_244C
+    ActorCommandExec 2, OpelucidCity_Movement_DraydenGuide_Player_1
+    ActorCommandExec 1, OpelucidCity_Movement_DraydenGuide_Player_1
+    ActorCommandExec 4, OpelucidCity_Movement_DraydenGuide_Player_1
     ActorCommandWait
     // "Drayden: I remember you from N's Castle.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_DraydenRememberFromNs, 0, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0D58
+    ActorCommandExec 1, OpelucidCity_Movement_IceWorldCutscene_Npc1
     ActorCommandWait
     // "Zinzolin: It's bitter cold.[f000]븁\u0000\nI'm shivering.\nI'm suffering, but I'm alive![f000]븁\u0000\nIt's what the essence of life feels like!\nIt's proof of my existence![f000]븁\u0000\nBut that's enough of philosophy.\nHere are the facts for your admiration:[f000]븁\u0000\nThis ice was specially created by\nTeam Plasma's technology.[f000]븁\u0000\nAs long as we have our secret weapon,\nyou'll never be able[f000]븀\u0000\nto melt or break this ice![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_ZinzolinItsBitterCold, 1, 4, 0
@@ -706,8 +706,8 @@ L_0C1F:
     ActorDelete 1
     // "Drayden: Those foul villains![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_DraydenThoseFoulVillains, 0, 5, 0
-    ActorCommandExec 19, Movement_2464
-    ActorCommandExec 0, Movement_245C
+    ActorCommandExec 19, OpelucidCity_Movement_IrisArrival_Npc11_2
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_3
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000!\nI want you to help me![f000]븁\u0000\nWe're going to drive Team Plasma\nout of Opelucid City![f000]븁\u0000"
@@ -725,7 +725,7 @@ L_0C7B:
 
 L_0C89:
     VMSleep 16
-    ActorCommandExec 19, Movement_2454
+    ActorCommandExec 19, OpelucidCity_Movement_DraydenGuide_Player_2
     ActorCommandWait
     ActorSetGPosition 0, 424, 0, 175, 0
     ActorSetGPosition 2, 430, 0, 168, 1
@@ -749,7 +749,7 @@ L_0D03:
     ActorSetGPosition 255, 418, 0, 164, 1
 
 L_0D0F:
-    ActorCommandExec 255, Movement_0EA4
+    ActorCommandExec 255, OpelucidCity_Movement_IceWorldCutscene_Player_2
     ActorCommandWait
     EvCameraMoveToDefault 1
     EvCameraWait
@@ -771,7 +771,7 @@ L_0D0F:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0D58:
+OpelucidCity_Movement_IceWorldCutscene_Npc1:
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
@@ -845,15 +845,15 @@ L_0E8C:
 L_0E9A:
     VMReturn
 
-Movement_0E9C:
+OpelucidCity_Movement_IceWorldCutscene_Player_1:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0EA4:
+OpelucidCity_Movement_IceWorldCutscene_Player_2:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0EAC:
+OpelucidCity_Movement_IceWorldCutscene_Npc251_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -876,9 +876,9 @@ L_0ED8:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0F1B
-    ActorCommandExec 0, Movement_245C
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_3
     VMSleep 4
-    ActorCommandExec 255, Movement_2464
+    ActorCommandExec 255, OpelucidCity_Movement_IrisArrival_Npc11_2
     VMJump L_0F83
 
 L_0F1B:
@@ -890,9 +890,9 @@ L_0F1B:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0F58
-    ActorCommandExec 0, Movement_2464
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_2
     VMSleep 4
-    ActorCommandExec 255, Movement_245C
+    ActorCommandExec 255, OpelucidCity_Movement_IrisArrival_Npc11_3
     VMJump L_0F83
 
 L_0F58:
@@ -904,7 +904,7 @@ L_0F58:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0F83
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
 
 L_0F83:
     ActorCommandWait
@@ -922,11 +922,11 @@ L_0F83:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FCE
-    ActorCommandExec 0, Movement_13AC
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_1
     VMJump L_0FD6
 
 L_0FCE:
-    ActorCommandExec 0, Movement_139C
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_2
 
 L_0FD6:
     VMSleep 4
@@ -934,7 +934,7 @@ L_0FD6:
     VMStackPushConst 405
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0FF5
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
 
 L_0FF5:
     ActorCommandWait
@@ -949,11 +949,11 @@ L_0FF5:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1030
-    ActorCommandExec 0, Movement_13B4
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_3
     VMJump L_1038
 
 L_1030:
-    ActorCommandExec 0, Movement_13A4
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_4
 
 L_1038:
     ActorCommandWait
@@ -965,9 +965,9 @@ L_1038:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_1079
-    ActorCommandExec 0, Movement_245C
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_3
     VMSleep 4
-    ActorCommandExec 255, Movement_2464
+    ActorCommandExec 255, OpelucidCity_Movement_IrisArrival_Npc11_2
     ActorCommandWait
     VMJump L_10B2
 
@@ -980,9 +980,9 @@ L_1079:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_10B2
-    ActorCommandExec 0, Movement_2464
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_2
     VMSleep 4
-    ActorCommandExec 255, Movement_245C
+    ActorCommandExec 255, OpelucidCity_Movement_IrisArrival_Npc11_3
     ActorCommandWait
 
 L_10B2:
@@ -1010,7 +1010,7 @@ L_1110:
     ActorSetGPosition 8, 404, 0, 148, 1
 
 L_111C:
-    ActorCommandExec 8, Movement_13C8
+    ActorCommandExec 8, OpelucidCity_Movement_IceWorldCutscene_Npc8_1
     ActorCommandWait
     BGMPlay SEQ_BGM_DARK_TRINITY
     VMStackPush 0x8021
@@ -1021,13 +1021,13 @@ L_111C:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_1163
-    ActorCommandExec 0, Movement_246C
-    ActorCommandExec 255, Movement_13BC
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_1
+    ActorCommandExec 255, OpelucidCity_Movement_IceWorldCutscene_Player_3
     VMJump L_1175
 
 L_1163:
-    ActorCommandExec 255, Movement_13BC
-    ActorCommandExec 0, Movement_13BC
+    ActorCommandExec 255, OpelucidCity_Movement_IceWorldCutscene_Player_3
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Player_3
     ActorCommandWait
 
 L_1175:
@@ -1055,23 +1055,23 @@ L_11D8:
     ActorSetGPosition 10, 408, 0, 147, 2
 
 L_11F0:
-    ActorCommandExec 9, Movement_13C8
-    ActorCommandExec 10, Movement_13C8
+    ActorCommandExec 9, OpelucidCity_Movement_IceWorldCutscene_Npc8_1
+    ActorCommandExec 10, OpelucidCity_Movement_IceWorldCutscene_Npc8_1
     ActorCommandWait
     VMSleep 40
     VMStackPush 0x8023
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1237
-    ActorCommandExec 8, Movement_1450
-    ActorCommandExec 9, Movement_14A4
-    ActorCommandExec 10, Movement_14C8
+    ActorCommandExec 8, OpelucidCity_Movement_IceWorldCutscene_Npc8_2
+    ActorCommandExec 9, OpelucidCity_Movement_IceWorldCutscene_Npc9_1
+    ActorCommandExec 10, OpelucidCity_Movement_IceWorldCutscene_Npc10_1
     VMJump L_124F
 
 L_1237:
-    ActorCommandExec 8, Movement_13E0
-    ActorCommandExec 9, Movement_1420
-    ActorCommandExec 10, Movement_1428
+    ActorCommandExec 8, OpelucidCity_Movement_IceWorldCutscene_Npc8_3
+    ActorCommandExec 9, OpelucidCity_Movement_IceWorldCutscene_Npc9_2
+    ActorCommandExec 10, OpelucidCity_Movement_IceWorldCutscene_Npc10_2
 
 L_124F:
     ActorCommandWait
@@ -1082,7 +1082,7 @@ L_124F:
     VMStackPushConst 405
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1278
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
     ActorCommandWait
 
 L_1278:
@@ -1099,7 +1099,7 @@ L_1278:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_12C1
-    ActorCommandExec 0, Movement_14EC
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_5
     VMJump L_134E
 
 L_12C1:
@@ -1111,7 +1111,7 @@ L_12C1:
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_12F2
-    ActorCommandExec 0, Movement_151C
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_6
     VMJump L_134E
 
 L_12F2:
@@ -1123,7 +1123,7 @@ L_12F2:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_1323
-    ActorCommandExec 0, Movement_1440
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_7
     VMJump L_134E
 
 L_1323:
@@ -1135,7 +1135,7 @@ L_1323:
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_134E
-    ActorCommandExec 0, Movement_1430
+    ActorCommandExec 0, OpelucidCity_Movement_IceWorldCutscene_Npc0_8
 
 L_134E:
     VMStackPush 0x8021
@@ -1143,7 +1143,7 @@ L_134E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_136D
     VMSleep 20
-    ActorCommandExec 255, Movement_2454
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_2
 
 L_136D:
     ActorCommandWait
@@ -1156,38 +1156,38 @@ L_136D:
     VMReturn
     .balign 4, 0
 
-Movement_139C:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_2:
     Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
-Movement_13A4:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_4:
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_13AC:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_1:
     Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
-Movement_13B4:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_3:
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_13BC:
+OpelucidCity_Movement_IceWorldCutscene_Player_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_13C8:
+OpelucidCity_Movement_IceWorldCutscene_Npc8_1:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
-Movement_13D4:
+OpelucidCity_Movement_ShadowTriadBattle_Npc8:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_13E0:
+OpelucidCity_Movement_IceWorldCutscene_Npc8_3:
     Move MOVEMENT_WALK_DOWN_4F, 2
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
@@ -1205,27 +1205,27 @@ Movement_13E0:
     Move MOVEMENT_WALK_DOWN_4F, 5
     MoveEnd
 
-Movement_1420:
+OpelucidCity_Movement_IceWorldCutscene_Npc9_2:
     Move MOVEMENT_WALK_DOWN_4F, 9
     MoveEnd
 
-Movement_1428:
+OpelucidCity_Movement_IceWorldCutscene_Npc10_2:
     Move MOVEMENT_WALK_RIGHT_4F, 6
     MoveEnd
 
-Movement_1430:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_8:
     Move MOVEMENT_WALK_DOWN_4F, 5
     Move MOVEMENT_WALK_LEFT_4F, 3
     Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
-Movement_1440:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_7:
     Move MOVEMENT_WALK_LEFT_4F, 3
     Move MOVEMENT_WALK_DOWN_4F, 5
     Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
-Movement_1450:
+OpelucidCity_Movement_IceWorldCutscene_Npc8_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
@@ -1248,7 +1248,7 @@ Movement_1450:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_14A4:
+OpelucidCity_Movement_IceWorldCutscene_Npc9_1:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
@@ -1259,7 +1259,7 @@ Movement_14A4:
     Move MOVEMENT_WALK_RIGHT_4F, 3
     MoveEnd
 
-Movement_14C8:
+OpelucidCity_Movement_IceWorldCutscene_Npc10_1:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
@@ -1270,7 +1270,7 @@ Movement_14C8:
     Move MOVEMENT_WALK_RIGHT_4F, 2
     MoveEnd
 
-Movement_14EC:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_5:
     Move MOVEMENT_WALK_RIGHT_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 3
     Move MOVEMENT_WALK_UP_6F, 1
@@ -1284,7 +1284,7 @@ Movement_14EC:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_151C:
+OpelucidCity_Movement_IceWorldCutscene_Npc0_6:
     Move MOVEMENT_WALK_DOWN_4F, 4
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_RIGHT_4F, 2
@@ -1321,7 +1321,7 @@ OpelucidCity_Trigger_ShadowTriadBattle:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_15AB
-    ActorCommandExec 255, Movement_2464
+    ActorCommandExec 255, OpelucidCity_Movement_IrisArrival_Npc11_2
     ActorCommandWait
 
 L_15AB:
@@ -1360,7 +1360,7 @@ L_1624:
     VMJump L_1651
 
 L_1643:
-    ActorCommandExec 0, Movement_1A68
+    ActorCommandExec 0, OpelucidCity_Movement_ShadowTriadBattle_Npc0_1
     VMJump L_16D5
 
 L_1651:
@@ -1369,7 +1369,7 @@ L_1651:
     VMJump L_1672
 
 L_1664:
-    ActorCommandExec 0, Movement_1A88
+    ActorCommandExec 0, OpelucidCity_Movement_ShadowTriadBattle_Npc0_2
     VMJump L_16D5
 
 L_1672:
@@ -1378,7 +1378,7 @@ L_1672:
     VMJump L_1693
 
 L_1685:
-    ActorCommandExec 0, Movement_1AA8
+    ActorCommandExec 0, OpelucidCity_Movement_ShadowTriadBattle_Npc0_3
     VMJump L_16D5
 
 L_1693:
@@ -1387,7 +1387,7 @@ L_1693:
     VMJump L_16B4
 
 L_16A6:
-    ActorCommandExec 0, Movement_1AC8
+    ActorCommandExec 0, OpelucidCity_Movement_ShadowTriadBattle_Npc0_4
     VMJump L_16D5
 
 L_16B4:
@@ -1396,12 +1396,12 @@ L_16B4:
     VMJump L_16D5
 
 L_16C7:
-    ActorCommandExec 0, Movement_1AA8
+    ActorCommandExec 0, OpelucidCity_Movement_ShadowTriadBattle_Npc0_3
     VMJump L_16D5
 
 L_16D5:
     VMSleep 16
-    ActorCommandExec 8, Movement_13D4
+    ActorCommandExec 8, OpelucidCity_Movement_ShadowTriadBattle_Npc8
     ActorCommandWait
     ActorDelete 8
     BGMChangeMap
@@ -1418,13 +1418,13 @@ L_1712:
     VMStackPushConst 177
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_173B
-    ActorCommandExec 0, Movement_2454
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 0, OpelucidCity_Movement_DraydenGuide_Player_2
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
     VMJump L_174B
 
 L_173B:
-    ActorCommandExec 0, Movement_244C
-    ActorCommandExec 255, Movement_2454
+    ActorCommandExec 0, OpelucidCity_Movement_DraydenGuide_Player_1
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_2
 
 L_174B:
     ActorCommandWait
@@ -1476,8 +1476,8 @@ L_17DB:
     ActorNew 446, 175, 2, 251, 223, 0
     SEWait
     BGMPlay SEQ_BGM_E_CHEREN
-    ActorCommandExec 0, Movement_2464
-    ActorCommandExec 255, Movement_2464
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_2
+    ActorCommandExec 255, OpelucidCity_Movement_IrisArrival_Npc11_2
     ActorCommandWait
     ActorWalkRoute 251, 442, 0x8022, 4, 4, 0
     ActorCommandWait
@@ -1485,7 +1485,7 @@ L_17DB:
     VMStackPushConst 175
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_183A
-    ActorCommandExec 251, Movement_245C
+    ActorCommandExec 251, OpelucidCity_Movement_IrisArrival_Npc11_3
     ActorCommandWait
 
 L_183A:
@@ -1596,13 +1596,13 @@ L_19A7:
     VMStackPushConst 177
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_19EA
-    ActorCommandExec 0, Movement_2454
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 0, OpelucidCity_Movement_DraydenGuide_Player_2
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
     VMJump L_19FA
 
 L_19EA:
-    ActorCommandExec 0, Movement_244C
-    ActorCommandExec 255, Movement_2454
+    ActorCommandExec 0, OpelucidCity_Movement_DraydenGuide_Player_1
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_2
 
 L_19FA:
     ActorCommandWait
@@ -1634,7 +1634,7 @@ L_1A2D:
     VMReturn
     .balign 4, 0
 
-Movement_1A68:
+OpelucidCity_Movement_ShadowTriadBattle_Npc0_1:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
@@ -1644,7 +1644,7 @@ Movement_1A68:
     Move MOVEMENT_WALK_RIGHT_4F, 7
     MoveEnd
 
-Movement_1A88:
+OpelucidCity_Movement_ShadowTriadBattle_Npc0_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
@@ -1654,7 +1654,7 @@ Movement_1A88:
     Move MOVEMENT_WALK_RIGHT_4F, 4
     MoveEnd
 
-Movement_1AA8:
+OpelucidCity_Movement_ShadowTriadBattle_Npc0_3:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
@@ -1664,7 +1664,7 @@ Movement_1AA8:
     Move MOVEMENT_WALK_RIGHT_4F, 3
     MoveEnd
 
-Movement_1AC8:
+OpelucidCity_Movement_ShadowTriadBattle_Npc0_4:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
@@ -1790,13 +1790,13 @@ OpelucidCity_Npc_ZinzolinBattle:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1CAA
     ActorSetGPosition 0, 405, 0, 145, 1
-    ActorCommandExec 255, Movement_2434
+    ActorCommandExec 255, OpelucidCity_Movement_FollowDrayden_Npc0
     ActorCommandWait
     VMJump L_1CC0
 
 L_1CAA:
     ActorSetGPosition 0, 405, 0, 145, 1
-    ActorCommandExec 255, Movement_2434
+    ActorCommandExec 255, OpelucidCity_Movement_FollowDrayden_Npc0
     ActorCommandWait
 
 L_1CC0:
@@ -2039,7 +2039,7 @@ L_1FC4:
 
 OpelucidCity_Trigger_ReturnToGym:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_246C
+    ActorCommandExec 0, OpelucidCity_Movement_IrisArrival_Npc11_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     PlayerGetDirection 0x8020
@@ -2050,7 +2050,7 @@ OpelucidCity_Trigger_ReturnToGym:
     VMStackPushConst 418
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_2013
-    ActorCommandExec 0, Movement_2454
+    ActorCommandExec 0, OpelucidCity_Movement_DraydenGuide_Player_2
     ActorCommandWait
 
 L_2013:
@@ -2058,7 +2058,7 @@ L_2013:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2030
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
     ActorCommandWait
 
 L_2030:
@@ -2086,9 +2086,9 @@ OpelucidCity_Init_ReturnToGym:
     SEPlay SEQ_SE_KAIDAN
     ActorSetGPosition 0, 418, 0, 159, 1
     SEWait
-    ActorCommandExec 255, Movement_244C
+    ActorCommandExec 255, OpelucidCity_Movement_DraydenGuide_Player_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_240C
+    ActorCommandExec 0, OpelucidCity_Movement_ReturnToGym_Npc0
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8029, 1
     BMHndAnimWait 0x8029
@@ -2394,11 +2394,11 @@ L_2404:
     VMHalt
     .balign 4, 0
 
-Movement_240C:
+OpelucidCity_Movement_ReturnToGym_Npc0:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_2414:
+OpelucidCity_Movement_ArriveAtGym_Npc0:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -2408,7 +2408,7 @@ Movement_2414:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_2434:
+OpelucidCity_Movement_FollowDrayden_Npc0:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -2419,26 +2419,26 @@ Movement_2434:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_244C:
+OpelucidCity_Movement_DraydenGuide_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_2454:
+OpelucidCity_Movement_DraydenGuide_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_245C:
+OpelucidCity_Movement_IrisArrival_Npc11_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_2464:
+OpelucidCity_Movement_IrisArrival_Npc11_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_246C:
+OpelucidCity_Movement_IrisArrival_Npc11_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_2474:
+OpelucidCity_Movement_IceWorldCutscene_Npc251_2:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

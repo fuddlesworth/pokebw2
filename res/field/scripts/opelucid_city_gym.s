@@ -45,9 +45,9 @@ L_0083:
 OpelucidCityGym_Trigger_MoveA:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCommandExec 255, Movement_07CC
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveA_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_07C0
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveA_Player_2
     ActorCommandWait
     OpelucidGymCallMove 0
     FinishAllEvents
@@ -57,9 +57,9 @@ OpelucidCityGym_Trigger_MoveA:
 OpelucidCityGym_Trigger_MoveB:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCommandExec 255, Movement_07DC
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveB_Player
     ActorCommandWait
-    ActorCommandExec 255, Movement_07C0
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveA_Player_2
     ActorCommandWait
     OpelucidGymCallMove 1
     FinishAllEvents
@@ -69,9 +69,9 @@ OpelucidCityGym_Trigger_MoveB:
 OpelucidCityGym_Trigger_MoveC:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCommandExec 255, Movement_07EC
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveC_Player
     ActorCommandWait
-    ActorCommandExec 255, Movement_07C0
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveA_Player_2
     ActorCommandWait
     OpelucidGymCallMove 2
     FinishAllEvents
@@ -81,9 +81,9 @@ OpelucidCityGym_Trigger_MoveC:
 OpelucidCityGym_Trigger_MoveDBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_SW_DRGGYM_06
-    ActorCommandExec 255, Movement_07FC
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveDBattle_Player
     ActorCommandWait
-    ActorCommandExec 255, Movement_07C0
+    ActorCommandExec 255, OpelucidCityGym_Movement_MoveA_Player_2
     ActorCommandWait
     OpelucidGymCallMove 3
     FinishAllEvents
@@ -346,7 +346,7 @@ L_046E:
 
 OpelucidCityGym_Trigger_Welcome:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_080C
+    ActorCommandExec 0, OpelucidCityGym_Movement_Welcome_Npc0_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -356,7 +356,7 @@ OpelucidCityGym_Trigger_Welcome:
     WorkSub 0x8022, 1
     ActorWalkRoute 0, 0x8021, 0x8022, 4, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_081C
+    ActorCommandExec 0, OpelucidCityGym_Movement_Welcome_Npc0_2
     ActorCommandWait
 
 L_04BF:
@@ -382,7 +382,7 @@ L_04BF:
     VMJumpIf CMP_STACK, L_052F
     ActorWalkRoute 0, 25, 51, 4, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_081C
+    ActorCommandExec 0, OpelucidCityGym_Movement_Welcome_Npc0_2
     ActorCommandWait
 
 L_052F:
@@ -591,42 +591,42 @@ L_07B6:
     ActorsUnpauseAll
     VMHalt
 
-Movement_07C0:
+OpelucidCityGym_Movement_MoveA_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_07CC:
+OpelucidCityGym_Movement_MoveA_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_07DC:
+OpelucidCityGym_Movement_MoveB_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_07EC:
+OpelucidCityGym_Movement_MoveC_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_07FC:
+OpelucidCityGym_Movement_MoveDBattle_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_080C:
+OpelucidCityGym_Movement_Welcome_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_081C:
+OpelucidCityGym_Movement_Welcome_Npc0_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

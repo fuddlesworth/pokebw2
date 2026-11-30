@@ -25,7 +25,7 @@ ClayTunnel3_Npc_WorkerRideA:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    ActorCommandExec 8, Movement_037C
+    ActorCommandExec 8, ClayTunnel3_Movement_WorkerRideA_Worker26
     FadeWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -62,7 +62,7 @@ ClayTunnel3_Npc_WorkerRideB:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    ActorCommandExec 13, Movement_037C
+    ActorCommandExec 13, ClayTunnel3_Movement_WorkerRideA_Worker26
     FadeWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -99,7 +99,7 @@ ClayTunnel3_Npc_WorkerRideC:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCommandExec 9, Movement_0394
+    ActorCommandExec 9, ClayTunnel3_Movement_WorkerRideC_Worker26
     FadeExWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -140,7 +140,7 @@ ClayTunnel3_Npc_WorkerRideD:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCommandExec 12, Movement_0394
+    ActorCommandExec 12, ClayTunnel3_Movement_WorkerRideC_Worker26
     FadeExWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -181,7 +181,7 @@ ClayTunnel3_Npc_WorkerRideE:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCommandExec 10, Movement_037C
+    ActorCommandExec 10, ClayTunnel3_Movement_WorkerRideA_Worker26
     FadeExWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -222,7 +222,7 @@ ClayTunnel3_Npc_WorkerRideF:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel3_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCommandExec 11, Movement_0394
+    ActorCommandExec 11, ClayTunnel3_Movement_WorkerRideC_Worker26
     FadeExWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -256,7 +256,7 @@ ClayTunnel3_Event_FadeIn:
     ActorsUnpauseAll
     VMHalt
 
-Movement_037C:
+ClayTunnel3_Movement_WorkerRideA_Worker26:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -264,6 +264,6 @@ Movement_037C:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0394:
+ClayTunnel3_Movement_WorkerRideC_Worker26:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

@@ -172,14 +172,14 @@ L_025D:
 
 NacreneCity2_Trigger_LenoraBurghCutscene:
     ActorsPauseAll
-    ActorCommandExec 9, Movement_08C4
+    ActorCommandExec 9, NacreneCity2_Movement_LenoraBurghCutscene_Npc9_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8022
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0294
-    ActorCommandExec 9, Movement_08EC
+    ActorCommandExec 9, NacreneCity2_Movement_LenoraBurghCutscene_Npc9_2
     ActorCommandWait
     VMJump L_02C7
 
@@ -191,7 +191,7 @@ L_0294:
     VMJumpIf CMP_STACK, L_02C7
     ActorWalkRoute 9, 0x8021, 0x8022, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 9, Movement_08F4
+    ActorCommandExec 9, NacreneCity2_Movement_LenoraBurghCutscene_Npc9_3
     ActorCommandWait
 
 L_02C7:
@@ -215,7 +215,7 @@ NacreneCity2_Init_LenoraBurghCutscene:
     SEPlay SEQ_SE_KAIDAN
     ActorSetGPosition 9, 12, 0, 2, 1
     SEWait
-    ActorCommandExec 255, Movement_08EC
+    ActorCommandExec 255, NacreneCity2_Movement_LenoraBurghCutscene_Npc9_2
     ActorCommandWait
     ActorWalkRoute 9, 12, 4, 4, 8, 1
     ActorCommandWait
@@ -268,7 +268,7 @@ NacreneCity2_Trigger_FossilChoice:
     ActorCommandWait
 
 L_03F2:
-    ActorCommandExec 2, Movement_08DC
+    ActorCommandExec 2, NacreneCity2_Movement_FossilChoice_ScientistM52
     ActorCommandWait
     // "Welcome! I'm Hawes, the\nassistant director.[f000]븁\u0000\nSince you were kind enough to visit,\nI'll give you a tour of the museum.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_WelcomeImHawesAssistant, 2, 0, 0
@@ -278,7 +278,7 @@ L_03F2:
     WorkSub 0x8021, 1
     ActorWalkRoute 251, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_08D4
+    ActorCommandExec 255, NacreneCity2_Movement_FossilChoice_Player_1
     ActorCommandWait
     WordSetPlayerName 0
     // "???: Why, you're [f000]Ā\u0001\u0000, right?\nYou came all the way out here![f000]븁\u0000\nWell now, which do you like better--\nthe Cover Fossil or the Plume Fossil?"
@@ -383,7 +383,7 @@ L_05D0:
     VMJump L_044D
 
 L_05D6:
-    ActorCommandExec 2, Movement_08D4
+    ActorCommandExec 2, NacreneCity2_Movement_FossilChoice_Player_1
     ActorCommandWait
     // "Hawes: Dear![f000]븁\u0000\nSuddenly interrupting my tours\nwill surprise the patrons.[f000]븁\u0000\nOh, and you haven't even\nintroduced yourself yet, have you?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_HawesDearSuddenlyInterrupting, 2, 0, 0
@@ -405,8 +405,8 @@ L_061F:
     ActorWalkRoute 251, 8, 11, 1, 8, 0
     ActorCommandWait
     ActorDelete 251
-    ActorCommandExec 2, Movement_08DC
-    ActorCommandExec 255, Movement_08E4
+    ActorCommandExec 2, NacreneCity2_Movement_FossilChoice_ScientistM52
+    ActorCommandExec 255, NacreneCity2_Movement_FossilChoice_Player_2
     ActorCommandWait
     // "Hawes: Oh, dear...\nWell, let's continue our tour.[f000]븁\u0000\nThis skeleton is of a\nDragon-type Pokémon.[f000]븁\u0000\nThere's a theory that it had an accident\nwhile it was flying around the world, and[f000]븀\u0000\nso it became a Fossil.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_HawesOhDearWell, 2, 0, 0
@@ -414,8 +414,8 @@ L_061F:
     ActorWalkRoute 2, 6, 13, 1, 8, 0
     ActorWalkRoute 255, 6, 14, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 2, Movement_08D4
-    ActorCommandExec 255, Movement_08D4
+    ActorCommandExec 2, NacreneCity2_Movement_FossilChoice_Player_1
+    ActorCommandExec 255, NacreneCity2_Movement_FossilChoice_Player_1
     ActorCommandWait
     // "We learned that Deoxys changes\nits Forme by coming into contact[f000]븀\u0000\nwith the power of meteors.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_WeLearnedDeoxysChanges, 2, 0, 0
@@ -423,7 +423,7 @@ L_061F:
     ActorWalkRoute 2, 7, 11, 1, 8, 1
     ActorWalkRoute 255, 6, 11, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 2, Movement_08E4
+    ActorCommandExec 2, NacreneCity2_Movement_FossilChoice_Player_2
     ActorCommandWait
     // "Oh!\nNow, this is a truly interesting artifact![f000]븁\u0000\nThis is a replica of that Light Stone![f000]븁\u0000\nHave you heard of the\nLight Stone?[f000]븁\u0000\nThis is the form of the legendary\nPokémon Reshiram while it rests...[f000]븁\u0000\nWhat? You've seen Reshiram?\nThat's amazing![f000]븁\u0000\nIn that case, my explanation\nis superfluous, isn't it?[f000]븁\u0000"
     // "Oh!\nNow, this is a truly interesting artifact![f000]븁\u0000\nThis is a replica of that Dark Stone![f000]븁\u0000\nHave you heard of the\nDark Stone?[f000]븁\u0000\nThis is the form of the legendary\nPokémon Zekrom while it rests...[f000]븁\u0000\nWhat? You've seen Zekrom?\nThat's amazing![f000]븁\u0000\nIn that case, my explanation\nis superfluous, isn't it?[f000]븁\u0000"
@@ -432,8 +432,8 @@ L_061F:
     ActorWalkRoute 2, 13, 11, 1, 8, 0
     ActorWalkRoute 255, 12, 11, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 2, Movement_08E4
-    ActorCommandExec 255, Movement_08E4
+    ActorCommandExec 2, NacreneCity2_Movement_FossilChoice_Player_2
+    ActorCommandExec 255, NacreneCity2_Movement_FossilChoice_Player_2
     ActorCommandWait
     // "The library is in the next room.\nBeyond that is the director's room.[f000]븁\u0000\nBy the way, Lenora is a former\nGym Leader!"
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_LibraryNextRoomBeyond, 2, 0, 0
@@ -634,29 +634,29 @@ NacreneCity2_Bg_CarriedBones:
     VMHalt
     .balign 4, 0
 
-Movement_08C4:
+NacreneCity2_Movement_LenoraBurghCutscene_Npc9_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_08D4:
+NacreneCity2_Movement_FossilChoice_Player_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_08DC:
+NacreneCity2_Movement_FossilChoice_ScientistM52:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_08E4:
+NacreneCity2_Movement_FossilChoice_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_08EC:
+NacreneCity2_Movement_LenoraBurghCutscene_Npc9_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_08F4:
+NacreneCity2_Movement_LenoraBurghCutscene_Npc9_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1

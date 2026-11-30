@@ -44,7 +44,7 @@ OpelucidCity5_Npc_MimicGame:
     ParentActorMessage MSGFILE_SCRIPT, OpelucidCity5_Text_OkHereGoes, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0718
+    ActorCommandExec 0, OpelucidCity5_Movement_MimicGame_Npc0
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x4000, 1
     VMCall L_011C
@@ -55,7 +55,7 @@ L_00E0:
     ParentActorMessage MSGFILE_SCRIPT, OpelucidCity5_Text_See, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0718
+    ActorCommandExec 0, OpelucidCity5_Movement_MimicGame_Npc0
     ActorCommandWait
 
 L_00F8:
@@ -66,7 +66,7 @@ L_00FE:
     ParentActorMessage MSGFILE_SCRIPT, OpelucidCity5_Text_WhoMimickedSpeakPerson, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0718
+    ActorCommandExec 0, OpelucidCity5_Movement_MimicGame_Npc0
     ActorCommandWait
 
 L_0116:
@@ -211,7 +211,7 @@ OpelucidCity5_Npc_MimicGameSecond:
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0395
-    ActorCommandExec 2, Movement_0710
+    ActorCommandExec 2, OpelucidCity5_Movement_MimicGameSecond_Npc2
     ActorCommandWait
 
 L_0395:
@@ -294,7 +294,7 @@ OpelucidCity5_Npc_MimicTwinsA:
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_04BB
-    ActorCommandExec 3, Movement_0700
+    ActorCommandExec 3, OpelucidCity5_Movement_MimicTwinsA_Twins
     ActorCommandWait
 
 L_04BB:
@@ -377,7 +377,7 @@ OpelucidCity5_Npc_MimicTwinsB:
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_05E1
-    ActorCommandExec 1, Movement_0708
+    ActorCommandExec 1, OpelucidCity5_Movement_MimicTwinsB_Twins
     ActorCommandWait
 
 L_05E1:
@@ -470,18 +470,18 @@ OpelucidCity5_Npc_PokemonCry:
     VMHalt
     .balign 4, 0
 
-Movement_0700:
+OpelucidCity5_Movement_MimicTwinsA_Twins:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0708:
+OpelucidCity5_Movement_MimicTwinsB_Twins:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0710:
+OpelucidCity5_Movement_MimicGameSecond_Npc2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0718:
+OpelucidCity5_Movement_MimicGame_Npc0:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

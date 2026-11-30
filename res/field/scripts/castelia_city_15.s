@@ -231,13 +231,13 @@ CasteliaCity15_Npc_JanitorBuilding:
 
 CasteliaCity15_Trigger_JanitorExpShare:
     ActorsPauseAll
-    ActorCommandExec 3, Movement_0484
+    ActorCommandExec 3, CasteliaCity15_Movement_JanitorExpShare_Janitor_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
     ActorWalkRoute 3, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 3, Movement_047C
+    ActorCommandExec 3, CasteliaCity15_Movement_JanitorExpShare_Janitor_2
     ActorCommandWait
     // "People who work in this building have\nPokémon battles, not opinion battles.[f000]븁\u0000\nYou appear to be strong, but if you go\nupstairs, please be extra careful.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity15_Text_PeopleWhoWorkBuilding, 3, 0, 0
@@ -266,7 +266,7 @@ CasteliaCity15_Trigger_JanitorExpShare:
     VMStackPushConst 7
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_03EC
-    ActorCommandExec 3, Movement_0474
+    ActorCommandExec 3, CasteliaCity15_Movement_JanitorExpShare_Janitor_3
     ActorCommandWait
 
 L_03EC:
@@ -277,7 +277,7 @@ L_03EC:
     BMCreateHandleByGPosition 0x8025, 1, 7, 1
     BMHndAudioVisualAnimPlay 0x8025, 0
     BMHndAnimWait 0x8025
-    ActorCommandExec 3, Movement_0448
+    ActorCommandExec 3, CasteliaCity15_Movement_JanitorExpShare_Janitor_4
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8025, 1
     BMHndAnimWait 0x8025
@@ -294,7 +294,7 @@ L_03EC:
     VMHalt
     .balign 4, 0
 
-Movement_0448:
+CasteliaCity15_Movement_JanitorExpShare_Janitor_4:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
@@ -307,15 +307,15 @@ Movement_0448:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0474:
+CasteliaCity15_Movement_JanitorExpShare_Janitor_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_047C:
+CasteliaCity15_Movement_JanitorExpShare_Janitor_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0484:
+CasteliaCity15_Movement_JanitorExpShare_Janitor_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 

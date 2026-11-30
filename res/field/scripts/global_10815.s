@@ -242,7 +242,7 @@ L_0348:
     VMReturn
 
 L_034A:
-    ActorCommandExec 255, Movement_0410
+    ActorCommandExec 255, PokestarStudios_Movement_Director_Player_1
     ActorCommandWait
     WorkSetConst 0x8025, 1
 
@@ -288,17 +288,17 @@ L_03F1:
     VMJump L_035A
 
 L_03F7:
-    ActorCommandExec 255, Movement_0418
+    ActorCommandExec 255, PokestarStudios_Movement_Director_Player_2
     ActorCommandWait
     MapChangeWarp ZONE_POKESTAR_STUDIOS_3, 14, 11, 1
     VMReturn
     .balign 4, 0
 
-Movement_0410:
+PokestarStudios_Movement_Director_Player_1:
     Move MOVEMENT_WALK_UP_8F, 6
     MoveEnd
 
-Movement_0418:
+PokestarStudios_Movement_Director_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
 
@@ -465,7 +465,7 @@ L_0655:
     VMJump L_068C
 
 L_067E:
-    ActorCommandExec 255, Movement_06F0
+    ActorCommandExec 255, PokestarStudios_Movement_Director_Player_3
     VMJump L_06CE
 
 L_068C:
@@ -474,7 +474,7 @@ L_068C:
     VMJump L_06AD
 
 L_069F:
-    ActorCommandExec 255, Movement_0700
+    ActorCommandExec 255, PokestarStudios_Movement_Director_Player_4
     VMJump L_06CE
 
 L_06AD:
@@ -483,7 +483,7 @@ L_06AD:
     VMJump L_06CE
 
 L_06C0:
-    ActorCommandExec 255, Movement_070C
+    ActorCommandExec 255, PokestarStudios_Movement_Director_Player_5
     VMJump L_06CE
 
 L_06CE:
@@ -495,34 +495,34 @@ L_06CE:
     MapChangeWarp ZONE_POKESTAR_STUDIOS_2, 15, 16, 0
     VMReturn
 
-Movement_06F0:
+PokestarStudios_Movement_Director_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0700:
+PokestarStudios_Movement_Director_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_070C:
+PokestarStudios_Movement_Director_Player_5:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 L_0714:
     FlagSet EVENT_FLAG_0x0392
     FlagReset EVENT_FLAG_0x0393
-    ActorCommandExec 0, Movement_0730
-    ActorCommandExec 255, Movement_0738
+    ActorCommandExec 0, PokestarStudios_Movement_Director_Npc0
+    ActorCommandExec 255, PokestarStudios_Movement_Director_Player_6
     ActorCommandWait
     VMReturn
 
-Movement_0730:
+PokestarStudios_Movement_Director_Npc0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0738:
+PokestarStudios_Movement_Director_Player_6:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
@@ -840,11 +840,11 @@ PokestarStudios_Global_BrycenArrives:
     // "Hey, boss![f000]븁\u0000\nI brought [f000]Ā\u0001\u0000![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_HeyBossBrought, 1, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0E64
+    ActorCommandExec 2, PokestarStudios_Movement_BrycenArrives_Npc2_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0CAC
+    ActorCommandExec 1, PokestarStudios_Movement_BrycenArrives_Npc1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0CB8
+    ActorCommandExec 255, PokestarStudios_Movement_BrycenArrives_Player
     ActorCommandWait
     // "Well now, thanks for coming![f000]븁\u0000\nFirst, let me reintroduce myself.\nMy name is Stu Deeoh![f000]븀\u0000\nI'm the owner of Pokéstar Studios![f000]븁\u0000\nSo, [f000]Ā\u0001\u0000, dahling,\nI brought you here because I have[f000]븀\u0000\na very important request of you![f000]븁\u0000\nI'll bet you've figured it out,\nbut I want you to be in[f000]븀\u0000\nPokéstar Studios' movies![f000]븁\u0000\nThe scout said you were absolutely,\npositively oozing with star potential![f000]븁\u0000\nAnd when I saw you,\nyour potential struck me[f000]븀\u0000\nlike a lightning bolt![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_WellNowThanksComing, 2, 2, 0
@@ -854,7 +854,7 @@ PokestarStudios_Global_BrycenArrives:
     MessageWindowCloseAll
     // "I know! Isn't it fabulous?![f000]븁\u0000\nI am sure you'll be\na big star, dahling![f000]븁\u0000\nSo I beg of you! Be in a movie![f000]븁\u0000\nToday I've even called on\nan amazing, astounding[f000]븀\u0000\ncostar for you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_KnowIsntFabulousAm, 2, 2, 0
-    ActorCommandExec 2, Movement_0E5C
+    ActorCommandExec 2, PokestarStudios_Movement_BrycenArrives_Npc2_2
     ActorCommandWait
     // "Brycen!\nWould you join us?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_BrycenWouldJoinUs, 2, 2, 0
@@ -862,14 +862,14 @@ PokestarStudios_Global_BrycenArrives:
     SEPlay SEQ_SE_KAIDAN
     SEWait
     ActorNew 14, 11, 1, 251, 91, 0
-    ActorCommandExec 251, Movement_0CC0
+    ActorCommandExec 251, PokestarStudios_Movement_BrycenArrives_Npc251_1
     ActorCommandWait
-    ActorCommandExec 2, Movement_0E74
+    ActorCommandExec 2, PokestarStudios_Movement_BrycenArrives_Npc2_3
     ActorCommandWait
     // "I'm Brycen...\nPleased to meet you...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_ImBrycenPleasedMeet, 251, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0E64
+    ActorCommandExec 2, PokestarStudios_Movement_BrycenArrives_Npc2_1
     ActorCommandWait
     // "Brycen is Pokéstar Studios'\npride and joy--our marquee star![f000]븁\u0000\nI've prepared a positively perfect\nscript for a big, veteran star like him[f000]븀\u0000\nand a fresh, new talent like you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_BrycenPokestarStudiosPride, 2, 2, 0
@@ -877,7 +877,7 @@ PokestarStudios_Global_BrycenArrives:
     // "Those eyes...\nI look forward to acting with you...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_ThoseEyesLookForward, 251, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0CD0
+    ActorCommandExec 251, PokestarStudios_Movement_BrycenArrives_Npc251_2
     ActorCommandWait
     ActorDelete 251
     SEPlay SEQ_SE_KAIDAN
@@ -895,22 +895,22 @@ PokestarStudios_Global_BrycenArrives:
     VMHalt
     .balign 4, 0
 
-Movement_0CAC:
+PokestarStudios_Movement_BrycenArrives_Npc1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0CB8:
+PokestarStudios_Movement_BrycenArrives_Player:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_0CC0:
+PokestarStudios_Movement_BrycenArrives_Npc251_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_0CD0:
+PokestarStudios_Movement_BrycenArrives_Npc251_2:
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
@@ -918,23 +918,23 @@ Movement_0CD0:
 
 PokestarStudios_Global_TriggerLookingForward:
     ActorsPauseAll
-    ActorCommandExec 1, Movement_0E7C
+    ActorCommandExec 1, PokestarStudios_Movement_TriggerLookingForward_Npc1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0E74
+    ActorCommandExec 1, PokestarStudios_Movement_BrycenArrives_Npc2_3
     ActorCommandWait
     WordSetPlayerName 0
     // "Well now, [f000]Ā\u0001\u0000!\nLooking forward to working with you![f000]븁\u0000\nPlease do your best until we make\na movie to release in the theater!"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_WellNowLookingForward, 1, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0D1C
+    ActorCommandExec 255, PokestarStudios_Movement_TriggerLookingForward_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0D1C:
+PokestarStudios_Movement_TriggerLookingForward_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
@@ -978,30 +978,30 @@ PokestarStudios_Global_StageDreams:
 
 PokestarStudios_Global_InitMedal:
     ActorsPauseAll
-    ActorCommandExec 2, Movement_0E34
-    ActorCommandExec 255, Movement_0E64
+    ActorCommandExec 2, PokestarStudios_Movement_InitMedal_Npc2_1
+    ActorCommandExec 255, PokestarStudios_Movement_BrycenArrives_Npc2_1
     ActorCommandWait
     WordSetPlayerName 0
     // "Great! Good work!\nThat was stirring acting![f000]븀\u0000\nI can't wait to see the finished film![f000]븁\u0000\nAnd this is where\nwe're really amazing![f000]븁\u0000\nThe movie you just filmed...\nwill be finished in an instant![f000]븀\u0000\nAnd released on the silver screen![f000]븁\u0000\nCome now, [f000]Ā\u0001\u0000, dahling!\nLet's be off to the theater![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_GreatGoodWorkStirring, 2, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0E3C
+    ActorCommandExec 1, PokestarStudios_Movement_InitMedal_Npc1_1
     ActorCommandWait
     // "Hey! Boss!\nSorry to interrupt, but the time...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_HeyBossSorryInterrupt, 1, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0E64
+    ActorCommandExec 2, PokestarStudios_Movement_BrycenArrives_Npc2_1
     ActorCommandWait
     // "Oh, that's right...\nGot it...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_OhThatsRightGot, 2, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0E5C
+    ActorCommandExec 2, PokestarStudios_Movement_BrycenArrives_Npc2_2
     ActorCommandWait
     // "Boo! So sorry, [f000]Ā\u0001\u0000, dahling!\nI have to hurry off![f000]븁\u0000\nBut, [f000]Ā\u0001\u0000, you should go see\nhow your debut turned out![f000]븁\u0000\nI'm sure it will be an amazing movie.\nYou are in it, after all![f000]븁\u0000\nCiao! See you again soon!\nPokéstar Studios is always[f000]븀\u0000\nwaiting for you, [f000]Ā\u0001\u0000![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10815_Text_BooSorryDahlingHave, 2, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0E44
-    ActorCommandExec 1, Movement_0E4C
+    ActorCommandExec 2, PokestarStudios_Movement_InitMedal_Npc2_2
+    ActorCommandExec 1, PokestarStudios_Movement_InitMedal_Npc1_2
     ActorCommandWait
     FlagSet EVENT_FLAG_0x03c3
     FlagSet EVENT_FLAG_0x03c4
@@ -1019,38 +1019,38 @@ PokestarStudios_Global_InitMedal:
     VMHalt
     .balign 4, 0
 
-Movement_0E34:
+PokestarStudios_Movement_InitMedal_Npc2_1:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_0E3C:
+PokestarStudios_Movement_InitMedal_Npc1_1:
     Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
-Movement_0E44:
+PokestarStudios_Movement_InitMedal_Npc2_2:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0E4C:
+PokestarStudios_Movement_InitMedal_Npc1_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_16F, 3
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_0E5C:
+PokestarStudios_Movement_BrycenArrives_Npc2_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0E64:
+PokestarStudios_Movement_BrycenArrives_Npc2_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0E74:
+PokestarStudios_Movement_BrycenArrives_Npc2_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0E7C:
+PokestarStudios_Movement_TriggerLookingForward_Npc1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

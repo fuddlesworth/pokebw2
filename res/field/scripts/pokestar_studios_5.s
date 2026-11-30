@@ -32,7 +32,7 @@ PokestarStudios5_Event_FirstClassDressingRoom:
     ActorMessage MSGFILE_SCRIPT, PokestarStudios5_Text_FirstClassUltraDeluxe, 0, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_008C
+    ActorCommandExec 0, PokestarStudios5_Movement_FirstClassDressingRoom_Npc0
     ActorCommandWait
     ActorSetGPosition 0, 12, 0, 30, 2
     WorkSetConst EVENT_WORK_0x413c, 2
@@ -41,7 +41,7 @@ PokestarStudios5_Event_FirstClassDressingRoom:
     VMHalt
     .balign 4, 0
 
-Movement_008C:
+PokestarStudios5_Movement_FirstClassDressingRoom_Npc0:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 

@@ -11,7 +11,7 @@
 
 CaveOfBeing_Trigger_JuniperHint:
     ActorsPauseAll
-    ActorCommandExec 0, Movement_0384
+    ActorCommandExec 0, CaveOfBeing_Movement_JuniperHint_Npc0_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -27,7 +27,7 @@ L_0061:
     WorkSub 0x8022, 1
     ActorWalkRoute 0, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0350
+    ActorCommandExec 0, CaveOfBeing_Movement_JuniperHint_Npc0_2
     ActorCommandWait
 
 L_0081:
@@ -35,10 +35,10 @@ L_0081:
     // "Professor Juniper: Why, if it isn't\n[f000]Ā\u0001\u0000![f000]븁\u0000\nThat's someone with a Pokédex for you,\nnoticing a place like this![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CaveOfBeing_Text_ProfessorJuniperWhyIf, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0368
+    ActorCommandExec 0, CaveOfBeing_Movement_JuniperHint_Npc0_3
     ActorCommandWait
     VMSleep 8
-    ActorCommandExec 0, Movement_0350
+    ActorCommandExec 0, CaveOfBeing_Movement_JuniperHint_Npc0_2
     ActorCommandWait
     // "Still...this space...[f000]븁\u0000\nIt's hard to put into words, but\nit feels full of something..."
     ActorMessage MSGFILE_SCRIPT, CaveOfBeing_Text_StillSpaceItsHard, 0, 0, 0
@@ -56,8 +56,8 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     LastKeyWait
     SystemMessageClose
     FlagReset EVENT_FLAG_0x0394
-    ActorCommandExec 0, Movement_0348
-    ActorCommandExec 255, Movement_0358
+    ActorCommandExec 0, CaveOfBeing_Movement_LakeTrioAppear_Npc0
+    ActorCommandExec 255, CaveOfBeing_Movement_LakeTrioAppear_Player_1
     ActorCommandWait
     ActorWalkRoute 255, 18, 17, 1, 8, 0
     ActorCommandWait
@@ -86,9 +86,9 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     PVWait
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0340
+    ActorCommandExec 255, CaveOfBeing_Movement_LakeTrioAppear_Player_2
     VMSleep 3
-    ActorCommandExec 0, Movement_0340
+    ActorCommandExec 0, CaveOfBeing_Movement_LakeTrioAppear_Player_2
     ActorCommandWait
     // "Mesprit...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CaveOfBeing_Text_Mesprit, 0, 0, 0
@@ -103,22 +103,22 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     PVWait
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0338
+    ActorCommandExec 255, CaveOfBeing_Movement_LakeTrioAppear_Player_3
     VMSleep 3
-    ActorCommandExec 0, Movement_0338
+    ActorCommandExec 0, CaveOfBeing_Movement_LakeTrioAppear_Player_3
     ActorCommandWait
     // "And Azelf![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CaveOfBeing_Text_Azelf, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0348
+    ActorCommandExec 255, CaveOfBeing_Movement_LakeTrioAppear_Npc0
     VMSleep 3
-    ActorCommandExec 0, Movement_0348
+    ActorCommandExec 0, CaveOfBeing_Movement_LakeTrioAppear_Npc0
     ActorCommandWait
     VMSleep 32
-    ActorCommandExec 2, Movement_03A8
+    ActorCommandExec 2, CaveOfBeing_Movement_LakeTrioAppear_PokemonUxie_1
     ActorCommandWait
     ActorMoveLinear 2, 19, 0, 20, 16
-    ActorCommandExec 2, Movement_0398
+    ActorCommandExec 2, CaveOfBeing_Movement_LakeTrioAppear_PokemonUxie_2
     ActorCommandWait
     ActorMoveLinear 2, 18, 0, 24, 10
     ActorDelete 2
@@ -126,10 +126,10 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     SystemMessage CaveOfBeing_Text_UxieWentFlyingOff, 2
     SystemMessageClose
     VMSleep 8
-    ActorCommandExec 3, Movement_03A0
+    ActorCommandExec 3, CaveOfBeing_Movement_LakeTrioAppear_PokemonMesprit
     ActorCommandWait
     ActorMoveLinear 3, 15, 0, 20, 12
-    ActorCommandExec 3, Movement_0398
+    ActorCommandExec 3, CaveOfBeing_Movement_LakeTrioAppear_PokemonUxie_2
     ActorCommandWait
     ActorMoveLinear 3, 18, 0, 24, 12
     ActorDelete 3
@@ -137,10 +137,10 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     SystemMessage CaveOfBeing_Text_MespritWentFlyingOff, 2
     SystemMessageClose
     VMSleep 8
-    ActorCommandExec 1, Movement_03A8
+    ActorCommandExec 1, CaveOfBeing_Movement_LakeTrioAppear_PokemonUxie_1
     ActorCommandWait
     ActorMoveLinear 1, 21, 0, 20, 10
-    ActorCommandExec 1, Movement_0398
+    ActorCommandExec 1, CaveOfBeing_Movement_LakeTrioAppear_PokemonUxie_2
     ActorCommandWait
     ActorMoveLinear 1, 18, 0, 24, 12
     ActorDelete 1
@@ -148,7 +148,7 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     SystemMessage CaveOfBeing_Text_AzelfWentFlyingOff, 2
     SystemMessageClose
     VMSleep 16
-    ActorCommandExec 255, Movement_0350
+    ActorCommandExec 255, CaveOfBeing_Movement_JuniperHint_Npc0_2
     ActorCommandWait
     WordSetPlayerName 0
     // "Professor Juniper: Those three are\nUxie, Mesprit, and Azelf.[f000]븁\u0000\nThey're thought to be the Pokémon\nthat gave us knowledge, emotion,[f000]븀\u0000\nand willpower.[f000]븁\u0000\nStill, I wonder where those three went...[f000]븁\u0000\nHey, [f000]Ā\u0001\u0000![f000]븁\u0000\nLook all over the Unova region,\nand try to find them!"
@@ -181,29 +181,29 @@ CaveOfBeing_Npc_JuniperWaiting:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0338:
+CaveOfBeing_Movement_LakeTrioAppear_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0340:
+CaveOfBeing_Movement_LakeTrioAppear_Player_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0348:
+CaveOfBeing_Movement_LakeTrioAppear_Npc0:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0350:
+CaveOfBeing_Movement_JuniperHint_Npc0_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0358:
+CaveOfBeing_Movement_LakeTrioAppear_Player_1:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0368:
+CaveOfBeing_Movement_JuniperHint_Npc0_3:
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -212,21 +212,21 @@ Movement_0368:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0384:
+CaveOfBeing_Movement_JuniperHint_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0398:
+CaveOfBeing_Movement_LakeTrioAppear_PokemonUxie_2:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_03A0:
+CaveOfBeing_Movement_LakeTrioAppear_PokemonMesprit:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_03A8:
+CaveOfBeing_Movement_LakeTrioAppear_PokemonUxie_1:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

@@ -10,10 +10,10 @@ StriatonCity10_Event_GymLeadersTalk:
     EvCameraUnbind
     EvCameraMoveTo 9694, 0, 0xecf27, 0x78000, 0x48000, 0x38000, 1
     EvCameraWait
-    ActorCommandExec 255, Movement_03C4
-    ActorCommandExec 3, Movement_03C4
-    ActorCommandExec 4, Movement_03C4
-    ActorCommandExec 5, Movement_03C4
+    ActorCommandExec 255, StriatonCity10_Movement_GymLeadersTalk_Player
+    ActorCommandExec 3, StriatonCity10_Movement_GymLeadersTalk_Player
+    ActorCommandExec 4, StriatonCity10_Movement_GymLeadersTalk_Player
+    ActorCommandExec 5, StriatonCity10_Movement_GymLeadersTalk_Player
     ActorCommandWait
     FadeInBlackQ
     EvCameraMoveTo 9694, 0, 0xed02b, 0x78000, 0, 0x38000, 60
@@ -43,23 +43,23 @@ StriatonCity10_Event_GymLeadersTalk:
     // "Chili: I understand what you're saying.[f000]븁\u0000\nBut if things go on like this,\nnothing will ever change.[f000]븁\u0000\nEven if we train, the other Gym Leaders\nwill become that much stronger as well.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ChiliUnderstandWhatYoure, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_03F8
+    ActorCommandExec 3, StriatonCity10_Movement_GymLeadersTalk_Npc3_1
     ActorCommandWait
     // "???: Then...\nWe'll battle you.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ThenWellBattle, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_03F8
-    ActorCommandExec 5, Movement_03F8
+    ActorCommandExec 4, StriatonCity10_Movement_GymLeadersTalk_Npc3_1
+    ActorCommandExec 5, StriatonCity10_Movement_GymLeadersTalk_Npc3_1
     ActorCommandWait
     EvCameraMoveTo 9688, 0, 0xed000, 0xa3000, 0, 0x38000, 30
-    ActorCommandExec 0, Movement_03A4
-    ActorCommandExec 2, Movement_03A4
+    ActorCommandExec 0, StriatonCity10_Movement_GymLeadersTalk_Npc0_1
+    ActorCommandExec 2, StriatonCity10_Movement_GymLeadersTalk_Npc0_1
     VMSleep 10
-    ActorCommandExec 1, Movement_03AC
+    ActorCommandExec 1, StriatonCity10_Movement_GymLeadersTalk_Npc1_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_039C
-    ActorCommandExec 2, Movement_039C
-    ActorCommandExec 1, Movement_03CC
+    ActorCommandExec 0, StriatonCity10_Movement_GymLeadersTalk_Npc0_2
+    ActorCommandExec 2, StriatonCity10_Movement_GymLeadersTalk_Npc0_2
+    ActorCommandExec 1, StriatonCity10_Movement_GymLeadersTalk_Npc1_2
     ActorCommandWait
     EvCameraWait
     // "Cress: Based on your appearance,\nyou must be the Shadow Triad.[f000]븀\u0000\nBut why are you here?[f000]븁\u0000"
@@ -68,54 +68,54 @@ StriatonCity10_Event_GymLeadersTalk:
     // "Shadow Triad: We came on a whim...[f000]븁\u0000\nTo vent...[f000]븁\u0000\nTo pass time...[f000]븁\u0000\nIt doesn't matter.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ShadowTriadWeCame, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_039C
+    ActorCommandExec 0, StriatonCity10_Movement_GymLeadersTalk_Npc0_2
     ActorCommandWait
     // "Chili: Three on three![f000]븁\u0000\nThe first one to beat them\nis the strongest among us![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ChiliThreeThreeFirst, 0, 0, 0
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 2
-    ActorCommandExec 0, Movement_0354
-    ActorCommandExec 2, Movement_0354
-    ActorCommandExec 3, Movement_035C
-    ActorCommandExec 4, Movement_035C
-    ActorCommandExec 5, Movement_035C
-    ActorCommandExec 1, Movement_0354
+    ActorCommandExec 0, StriatonCity10_Movement_GymLeadersTalk_Npc0_3
+    ActorCommandExec 2, StriatonCity10_Movement_GymLeadersTalk_Npc0_3
+    ActorCommandExec 3, StriatonCity10_Movement_GymLeadersTalk_Npc3_2
+    ActorCommandExec 4, StriatonCity10_Movement_GymLeadersTalk_Npc3_2
+    ActorCommandExec 5, StriatonCity10_Movement_GymLeadersTalk_Npc3_2
+    ActorCommandExec 1, StriatonCity10_Movement_GymLeadersTalk_Npc0_3
     ActorCommandWait
     FadeExWait
     VMSleep 90
     FadeEx 3, 16, 0, 2
     FadeExWait
-    ActorCommandExec 0, Movement_03B4
-    ActorCommandExec 2, Movement_03B4
-    ActorCommandExec 1, Movement_03B4
+    ActorCommandExec 0, StriatonCity10_Movement_GymLeadersTalk_Npc0_4
+    ActorCommandExec 2, StriatonCity10_Movement_GymLeadersTalk_Npc0_4
+    ActorCommandExec 1, StriatonCity10_Movement_GymLeadersTalk_Npc0_4
     ActorCommandWait
     VMSleep 30
     // "Shadow Triad: Too easy...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ShadowTriadTooEasy, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_038C
+    ActorCommandExec 4, StriatonCity10_Movement_GymLeadersTalk_Npc4
     ActorCommandWait
     // "Shadow Triad: These three aren't worth\nworrying about.[f000]븁\u0000\nWe must focus on the other\nGym Leaders so that next time[f000]븀\u0000\nthey won't get in our way...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ShadowTriadTheseThree, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0384
+    ActorCommandExec 5, StriatonCity10_Movement_GymLeadersTalk_Npc5
     ActorCommandWait
     // "Shadow Triad: Well...\nLord Ghetsis is waiting.[f000]븁\u0000\nWe must catch that Pokémon.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ShadowTriadWellLord, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_0404
-    ActorCommandExec 4, Movement_0404
-    ActorCommandExec 5, Movement_0404
+    ActorCommandExec 3, StriatonCity10_Movement_GymLeadersTalk_Npc3_3
+    ActorCommandExec 4, StriatonCity10_Movement_GymLeadersTalk_Npc3_3
+    ActorCommandExec 5, StriatonCity10_Movement_GymLeadersTalk_Npc3_3
     ActorCommandWait
     EvCameraMoveTo 9694, 0, 0xed02b, 0x78000, 0, 0x38000, 30
     EvCameraWait
     VMSleep 30
-    ActorCommandExec 0, Movement_0394
+    ActorCommandExec 0, StriatonCity10_Movement_GymLeadersTalk_Npc0_5
     ActorCommandWait
     // "Chili: C'mon![f000]븁\u0000\nWhat was that?\nCome back here and say that again![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ChiliCmonWhatCome, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0384
+    ActorCommandExec 1, StriatonCity10_Movement_GymLeadersTalk_Npc5
     ActorCommandWait
     // "Cilan: I mean...\nThey were overwhelmingly strong.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_CilanMeanTheyWere, 1, 0, 0
@@ -126,8 +126,8 @@ StriatonCity10_Event_GymLeadersTalk:
     // "Cilan: You're right.[f000]븁\u0000\nChili. Cress.[f000]븁\u0000\nI think as long as the three of us\nact like the Gym Leaders we are now,[f000]븀\u0000\nnothing will ever change.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_CilanYoureRightChili, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_038C
-    ActorCommandExec 2, Movement_0394
+    ActorCommandExec 0, StriatonCity10_Movement_GymLeadersTalk_Npc4
+    ActorCommandExec 2, StriatonCity10_Movement_GymLeadersTalk_Npc0_5
     ActorCommandWait
     // "Chili: I didn't think\nyou would be the first to say that.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity10_Text_ChiliDidntThinkWould, 0, 0, 0
@@ -160,11 +160,11 @@ StriatonCity10_Event_GymLeadersTalk:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0354:
+StriatonCity10_Movement_GymLeadersTalk_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_035C:
+StriatonCity10_Movement_GymLeadersTalk_Npc3_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -179,41 +179,41 @@ Movement_035C:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0384:
+StriatonCity10_Movement_GymLeadersTalk_Npc5:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_038C:
+StriatonCity10_Movement_GymLeadersTalk_Npc4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0394:
+StriatonCity10_Movement_GymLeadersTalk_Npc0_5:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_039C:
+StriatonCity10_Movement_GymLeadersTalk_Npc0_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_03A4:
+StriatonCity10_Movement_GymLeadersTalk_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_03AC:
+StriatonCity10_Movement_GymLeadersTalk_Npc1_1:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_03B4:
+StriatonCity10_Movement_GymLeadersTalk_Npc0_4:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_STAY_WALK_22F_INIT, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_03C4:
+StriatonCity10_Movement_GymLeadersTalk_Player:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_03CC:
+StriatonCity10_Movement_GymLeadersTalk_Npc1_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
@@ -226,12 +226,12 @@ Movement_03CC:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03F8:
+StriatonCity10_Movement_GymLeadersTalk_Npc3_1:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
-Movement_0404:
+StriatonCity10_Movement_GymLeadersTalk_Npc3_3:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd

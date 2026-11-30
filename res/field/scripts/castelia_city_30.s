@@ -111,7 +111,7 @@ CasteliaCity30_Npc_ScientistFennel:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_017D
-    ActorCommandExec 0, Movement_0264
+    ActorCommandExec 0, CasteliaCity30_Movement_ScientistFennel_ScientistF46_1
     VMJump L_01DA
 
 L_017D:
@@ -119,7 +119,7 @@ L_017D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_019E
-    ActorCommandExec 0, Movement_025C
+    ActorCommandExec 0, CasteliaCity30_Movement_ScientistFennel_ScientistF46_2
     VMJump L_01DA
 
 L_019E:
@@ -127,7 +127,7 @@ L_019E:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BF
-    ActorCommandExec 0, Movement_0274
+    ActorCommandExec 0, CasteliaCity30_Movement_ScientistFennel_ScientistF46_3
     VMJump L_01DA
 
 L_01BF:
@@ -135,7 +135,7 @@ L_01BF:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01DA
-    ActorCommandExec 0, Movement_026C
+    ActorCommandExec 0, CasteliaCity30_Movement_ScientistFennel_ScientistF46_4
 
 L_01DA:
     ActorCommandWait
@@ -177,19 +177,19 @@ L_0249:
     VMHalt
     .balign 4, 0
 
-Movement_025C:
+CasteliaCity30_Movement_ScientistFennel_ScientistF46_2:
     Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
-Movement_0264:
+CasteliaCity30_Movement_ScientistFennel_ScientistF46_1:
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
 
-Movement_026C:
+CasteliaCity30_Movement_ScientistFennel_ScientistF46_4:
     Move MOVEMENT_JUMP_UP_1_G8F, 1
     MoveEnd
 
-Movement_0274:
+CasteliaCity30_Movement_ScientistFennel_ScientistF46_3:
     Move MOVEMENT_JUMP_DOWN_1_G8F, 1
     MoveEnd
 
@@ -205,7 +205,7 @@ CasteliaCity30_Npc_SchoolKidGiveEevee:
     // "Are you a Trainer?[f000]븁\u0000\nDo you use the PC at Pokémon Centers?[f000]븁\u0000\nI am Amanita. I maintain the Box system.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity30_Text_TrainerUsePcPokemon, 1, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0540
+    ActorCommandExec 1, CasteliaCity30_Movement_SchoolKidGiveEevee_SchoolKidF
     ActorCommandWait
     // "Oh!\nYou have a Pal Pad, I see![f000]븁\u0000\nYou can register your friends in your\nPal Pad.[f000]븁\u0000\nAfter you register, you can link with\nthose friends over Nintendo Wi-Fi[f000]븀\u0000\nConnection to do all kinds of fun things![f000]븁\u0000\nYou can trade Pokémon, challenge\nyour friends to a battle, and so on.[f000]븁\u0000\nLet me give you a quick how-to on\nregistering your friends.[f000]븁\u0000\nYou can either input your friend's code\ndirectly by using your Pal Pad...[f000]븁\u0000\nOr you can use the IR Connection\nfeature of the C-Gear.[f000]븁\u0000\nThen, you can register your friend![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity30_Text_OhHavePalPad, 1, 2, 0
@@ -387,6 +387,6 @@ L_053C:
     VMReturn
     .balign 4, 0
 
-Movement_0540:
+CasteliaCity30_Movement_SchoolKidGiveEevee_SchoolKidF:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

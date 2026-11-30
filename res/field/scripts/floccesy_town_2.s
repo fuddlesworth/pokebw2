@@ -29,11 +29,11 @@ L_0057:
 
 FloccesyTown2_Init_AlderLesson:
     ActorsPauseAll
-    ActorCommandExec 2, Movement_02DC
-    ActorCommandExec 255, Movement_02EC
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_1
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Player_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_02F4
-    ActorCommandExec 0, Movement_02F4
+    ActorCommandExec 1, FloccesyTown2_Movement_AlderLesson_SchoolKidM_1
+    ActorCommandExec 0, FloccesyTown2_Movement_AlderLesson_SchoolKidM_1
     ActorCommandWait
     // "Girl: Oh! Are we going to help\ntrain that person, sir?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_GirlOhWeGoing, 0, 0, 0
@@ -44,16 +44,16 @@ FloccesyTown2_Init_AlderLesson:
     // "Alder: That's right! This Trainer may\nbe tough, but you can learn from[f000]븀\u0000\nlosing as well.[f000]븁\u0000\nMore importantly, haven't I been telling\nyou just to enjoy Pokémon battles?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_AlderThatsRightTrainer, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0C9C
-    ActorCommandExec 255, Movement_0CA4
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_2
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Player_2
     ActorCommandWait
     WordSetPlayerName 0
     // "So, [f000]Ā\u0001\u0000!\nPlease be their opponent![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_PleaseTheirOpponent, 2, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 1, 6, 9, 1, 8, 0
-    ActorCommandExec 2, Movement_0C8C
-    ActorCommandExec 255, Movement_0C8C
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_3
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Npc2_3
     ActorCommandWait
     // "I'll show you what's\ncool about my Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_IllShowWhatsCool, 1, 0, 0
@@ -78,7 +78,7 @@ L_013C:
 
 L_0144:
     VMCall L_02B6
-    ActorCommandExec 1, Movement_0300
+    ActorCommandExec 1, FloccesyTown2_Movement_AlderLesson_SchoolKidM_2
     // "That was a fine battle,\nboth of you.[f000]븁\u0000\nWell, next we have...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_FineBattleBothWell, 2, 0, 0
     MessageWindowCloseAll
@@ -90,14 +90,14 @@ L_0144:
     // "Alder: First we have to heal\nyour Pokémon, [f000]Ā\u0001\u0000.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_AlderFirstWeHave, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0C9C
-    ActorCommandExec 255, Movement_0CA4
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_2
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Player_2
     ActorCommandWait
     SEPlay SEQ_SE_RECOVERY
     SEWait
     PokemonPartyRecoverAll
-    ActorCommandExec 2, Movement_0C8C
-    ActorCommandExec 255, Movement_0C8C
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_3
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Npc2_3
     ActorWalkRoute 0, 6, 9, 1, 8, 0
     ActorCommandWait
     // "Girl: Some Pokémon battles are\ndecided by type matchups![f000]븁\u0000"
@@ -126,9 +126,9 @@ L_0213:
     // "Alder: That was truly\na rousing battle![f000]븁\u0000\nI could tell that all of the Pokémon\nwere enjoying themselves as well![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_AlderTrulyRousingBattle, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0C9C
-    ActorCommandExec 255, Movement_0CA4
-    ActorCommandExec 0, Movement_0310
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_2
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Player_2
+    ActorCommandExec 0, FloccesyTown2_Movement_AlderLesson_SchoolKidF
     ActorCommandWait
     WordSetPlayerName 0
     // "How about it, [f000]Ā\u0001\u0000?[f000]븁\u0000\nPokémon types are very important\nin battle, aren't they?[f000]븁\u0000\nWater is strong against Fire...\nFire is strong against Grass...[f000]븀\u0000\nGrass is strong against Water...[f000]븁\u0000\nType matchups don't\ndecide everything, though![f000]븁\u0000"
@@ -175,28 +175,28 @@ L_02D7:
     VMReturn
     .balign 4, 0
 
-Movement_02DC:
+FloccesyTown2_Movement_AlderLesson_Npc2_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02EC:
+FloccesyTown2_Movement_AlderLesson_Player_1:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_02F4:
+FloccesyTown2_Movement_AlderLesson_SchoolKidM_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0300:
+FloccesyTown2_Movement_AlderLesson_SchoolKidM_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0310:
+FloccesyTown2_Movement_AlderLesson_SchoolKidF:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -322,18 +322,18 @@ L_048F:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_04C9
-    ActorCommandExec 2, Movement_0C94
+    ActorCommandExec 2, FloccesyTown2_Movement_Alder_Npc2_1
     ActorCommandWait
 
 L_04C9:
-    ActorCommandExec 2, Movement_0C64
+    ActorCommandExec 2, FloccesyTown2_Movement_Alder_Npc2_2
     ActorCommandWait
     VMSleep 8
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04FA
-    ActorCommandExec 2, Movement_0C8C
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_3
     ActorCommandWait
     VMJump L_053A
 
@@ -342,7 +342,7 @@ L_04FA:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_051D
-    ActorCommandExec 2, Movement_0CA4
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Player_2
     ActorCommandWait
     VMJump L_053A
 
@@ -351,7 +351,7 @@ L_051D:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_053A
-    ActorCommandExec 2, Movement_0C9C
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_2
     ActorCommandWait
 
 L_053A:
@@ -383,7 +383,7 @@ L_0571:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_05B6
-    ActorCommandExec 2, Movement_0C94
+    ActorCommandExec 2, FloccesyTown2_Movement_Alder_Npc2_1
 
 L_05B6:
     ActorWalkRoute 251, 6, 6, 1, 4, 1
@@ -438,7 +438,7 @@ L_063E:
     VMJump L_068D
 
 L_0685:
-    ActorCommandExec 255, Movement_0C94
+    ActorCommandExec 255, FloccesyTown2_Movement_Alder_Npc2_1
 
 L_068D:
     ActorCommandWait
@@ -498,7 +498,7 @@ L_0741:
     VMJumpIf CMP_STACK, L_0782
     ActorWalkRoute 251, 7, 5, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0C8C
+    ActorCommandExec 251, FloccesyTown2_Movement_AlderLesson_Npc2_3
     VMJump L_07BD
 
 L_0782:
@@ -512,11 +512,11 @@ L_0782:
     VMJumpIf CMP_STACK, L_07BD
     ActorWalkRoute 251, 5, 5, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0C8C
+    ActorCommandExec 251, FloccesyTown2_Movement_AlderLesson_Npc2_3
 
 L_07BD:
     ActorCommandWait
-    ActorCommandExec 251, Movement_0CB4
+    ActorCommandExec 251, FloccesyTown2_Movement_Alder_Npc251
     ActorCommandWait
     // "Who's that?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_Whos, 251, 4, 0
@@ -627,7 +627,7 @@ L_0958:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_099B
-    ActorCommandExec 255, Movement_0C8C
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Npc2_3
     VMJump L_0A07
 
 L_099B:
@@ -639,8 +639,8 @@ L_099B:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_09D4
-    ActorCommandExec 2, Movement_0CA4
-    ActorCommandExec 255, Movement_0C9C
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Player_2
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Npc2_2
     VMJump L_0A07
 
 L_09D4:
@@ -652,8 +652,8 @@ L_09D4:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0A07
-    ActorCommandExec 2, Movement_0C9C
-    ActorCommandExec 255, Movement_0CA4
+    ActorCommandExec 2, FloccesyTown2_Movement_AlderLesson_Npc2_2
+    ActorCommandExec 255, FloccesyTown2_Movement_AlderLesson_Player_2
 
 L_0A07:
     ActorCommandWait
@@ -753,11 +753,11 @@ L_0B59:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B8E
-    ActorCommandExec 3, Movement_0C08
+    ActorCommandExec 3, FloccesyTown2_Movement_GiftPokemon_Npc3_1
     VMJump L_0B96
 
 L_0B8E:
-    ActorCommandExec 3, Movement_0C1C
+    ActorCommandExec 3, FloccesyTown2_Movement_GiftPokemon_Npc3_2
 
 L_0B96:
     VMStackPush 0x8020
@@ -765,7 +765,7 @@ L_0B96:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0BB5
     VMSleep 8
-    ActorCommandExec 255, Movement_0C94
+    ActorCommandExec 255, FloccesyTown2_Movement_Alder_Npc2_1
 
 L_0BB5:
     ActorCommandWait
@@ -793,14 +793,14 @@ L_0BDB:
     VMHalt
     .balign 4, 0
 
-Movement_0C08:
+FloccesyTown2_Movement_GiftPokemon_Npc3_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 7
     MoveEnd
 
-Movement_0C1C:
+FloccesyTown2_Movement_GiftPokemon_Npc3_2:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 6
@@ -830,7 +830,7 @@ FloccesyTown2_Npc_SchoolKidM:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0C64:
+FloccesyTown2_Movement_Alder_Npc2_2:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -845,24 +845,24 @@ Movement_0C64:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0C8C:
+FloccesyTown2_Movement_AlderLesson_Npc2_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0C94:
+FloccesyTown2_Movement_Alder_Npc2_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0C9C:
+FloccesyTown2_Movement_AlderLesson_Npc2_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0CA4:
+FloccesyTown2_Movement_AlderLesson_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0CB4:
+FloccesyTown2_Movement_Alder_Npc251:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

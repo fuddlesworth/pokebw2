@@ -56,23 +56,23 @@ L_008E:
     InfoMessageClose
     VMCall L_02ED
     BGMPlay SEQ_BGM_E_INISHIE
-    ActorCommandExec 0x8011, Movement_03B4
+    ActorCommandExec 0x8011, CasteliaCity22_Movement_Meloetta_Actor_1
     StartChase 251
     DebugPrint 1
-    ActorCommandExec 251, Movement_0418
+    ActorCommandExec 251, CasteliaCity22_Movement_Meloetta_Npc251_1
     VMSleep 129
     EvCameraMoveTo 9569, 0, 0xe9cf8, 0x53000, 0x2a000, 0x60000, 120
     VMSleep 437
     VMSleep 8
     ActorCommandWait
     DebugPrint 2
-    ActorCommandExec 251, Movement_0424
-    ActorCommandExec 0x8011, Movement_03BC
+    ActorCommandExec 251, CasteliaCity22_Movement_Meloetta_Npc251_2
+    ActorCommandExec 0x8011, CasteliaCity22_Movement_Meloetta_Actor_2
     VMSleep 261
     ActorCommandWait
     DebugPrint 3
-    ActorCommandExec 251, Movement_042C
-    ActorCommandExec 0x8011, Movement_03C4
+    ActorCommandExec 251, CasteliaCity22_Movement_Meloetta_Npc251_3
+    ActorCommandExec 0x8011, CasteliaCity22_Movement_Meloetta_Actor_3
     WaitChase
     DebugPrint 4
     ActorCommandWait
@@ -80,7 +80,7 @@ L_008E:
     BGMWait
     BGMChangeMap
     PlayFieldEffect 33
-    ActorCommandExec 251, Movement_0438
+    ActorCommandExec 251, CasteliaCity22_Movement_Meloetta_Npc251_4
     ActorCommandWait
     VMStackPush 0x8023
     VMStackPushConst 1
@@ -147,13 +147,13 @@ L_0244:
 L_0254:
     ActorWalkRoute 255, 5, 9, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0448
+    ActorCommandExec 255, CasteliaCity22_Movement_Meloetta_Player_1
     ActorCommandWait
     VMReturn
 
 L_0270:
-    ActorCommandExec 3, Movement_0458
-    ActorCommandExec 4, Movement_0460
+    ActorCommandExec 3, CasteliaCity22_Movement_Meloetta_ClerkM67
+    ActorCommandExec 4, CasteliaCity22_Movement_Meloetta_VeteranF
     ActorCommandWait
     VMReturn
 
@@ -213,7 +213,7 @@ L_0335:
     FadeExWait
     SpecialPokemonWaitAnimEnd 1
     SpecialPokemonJump 1, 5, 3, 7, 3, 8
-    ActorCommandExec 255, Movement_0440
+    ActorCommandExec 255, CasteliaCity22_Movement_Meloetta_Player_2
     ActorCommandWait
     VMReturn
     PlayerGetGPosition 0x8020, 0x8021
@@ -224,15 +224,15 @@ L_0335:
     VMReturn
     .balign 4, 0
 
-Movement_03B4:
+CasteliaCity22_Movement_Meloetta_Actor_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 67
     MoveEnd
 
-Movement_03BC:
+CasteliaCity22_Movement_Meloetta_Actor_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 33
     MoveEnd
 
-Movement_03C4:
+CasteliaCity22_Movement_Meloetta_Actor_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 30
     MoveEnd
     VMStackMul
@@ -257,39 +257,39 @@ Movement_03C4:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0418:
+CasteliaCity22_Movement_Meloetta_Npc251_1:
     Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END, 8
     Move MOVEMENT_DRAW_READY_WAIT_INIT12, 7
     MoveEnd
 
-Movement_0424:
+CasteliaCity22_Movement_Meloetta_Npc251_2:
     Move 192, 11
     MoveEnd
 
-Movement_042C:
+CasteliaCity22_Movement_Meloetta_Npc251_3:
     Move MOVEMENT_DRAW_READY_WAIT_INIT12, 5
     Move MOVEMENT_RESET_DRAW_OFFSET, 1
     MoveEnd
 
-Movement_0438:
+CasteliaCity22_Movement_Meloetta_Npc251_4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0440:
+CasteliaCity22_Movement_Meloetta_Player_2:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_0448:
+CasteliaCity22_Movement_Meloetta_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0458:
+CasteliaCity22_Movement_Meloetta_ClerkM67:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0460:
+CasteliaCity22_Movement_Meloetta_VeteranF:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -302,11 +302,11 @@ Movement_0460:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0480:
+CasteliaCity22_Movement_VeteranFunfest_VeteranF_1:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0488:
+CasteliaCity22_Movement_VeteranFunfest_VeteranF_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
@@ -444,13 +444,13 @@ L_0634:
     VMJump L_0640
 
 L_0640:
-    ActorCommandExec 4, Movement_0480
+    ActorCommandExec 4, CasteliaCity22_Movement_VeteranFunfest_VeteranF_1
     ActorCommandWait
-    ActorCommandExec 4, Movement_0488
+    ActorCommandExec 4, CasteliaCity22_Movement_VeteranFunfest_VeteranF_2
     ActorCommandWait
     ActorWalkRoute 4, 0x8020, 0x8021, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0458
+    ActorCommandExec 255, CasteliaCity22_Movement_Meloetta_ClerkM67
     ActorCommandWait
     // "Thanks to you and Meloetta,\nmemories of my birthplace...[f000]븀\u0000\nmemories of when I was little...[f000]븀\u0000\nmemories of singing together after[f000]븀\u0000\nwe finished gathering Berries...[f000]븀\u0000\nAll these memories came flooding back.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity22_Text_ThanksMeloettaMemoriesBirthplace, 4, 0, 0

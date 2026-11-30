@@ -1051,7 +1051,7 @@ L_0FF8:
     VMReturn
 
 L_0FFA:
-    ActorCommandExec 0x8011, Movement_1088
+    ActorCommandExec 0x8011, Trainer_Movement_Talk_Actor
     ActorCommandWait
     PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
@@ -1093,7 +1093,7 @@ L_1084:
     VMReturn
     .balign 4, 0
 
-Movement_1088:
+Trainer_Movement_Talk_Actor:
     Move MOVEMENT_EXCLAMATION_MARK_2, 1
     MoveEnd
 

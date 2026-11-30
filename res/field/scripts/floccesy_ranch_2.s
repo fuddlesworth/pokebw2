@@ -145,8 +145,8 @@ L_0221:
     ActorAdd 10
     ActorWalkRoute 10, 45, 46, 1, 8, 1
     VMSleep 24
-    ActorCommandExec 255, Movement_0F3C
-    ActorCommandExec 0, Movement_0F3C
+    ActorCommandExec 255, FloccesyRanch2_Movement_RivalBattle_Player
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalBattle_Player
     ActorCommandWait
     // "???: I thought it was lively around here!\nYou were having a Pokémon battle, huh?[f000]븀\u0000\nIsn't it nice to be young![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_ThoughtLivelyAroundHere, 1, 6, 0
@@ -173,7 +173,7 @@ L_0221:
     VMStackPop 0x8000
     ActorWalkRoute 2, 43, 46, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 2, Movement_0F34
+    ActorCommandExec 2, FloccesyRanch2_Movement_RivalBattle_PkmnBreederF
     ActorCommandWait
     // "And one for you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_One, 2, 5, 0
@@ -181,7 +181,7 @@ L_0221:
     VMSleep 12
     ActorWalkRoute 2, 44, 45, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 2, Movement_0F34
+    ActorCommandExec 2, FloccesyRanch2_Movement_RivalBattle_PkmnBreederF
     ActorCommandWait
     // "It's nice to have Potions when\nyou're far away from a Pokémon Center.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_ItsNiceHavePotions, 2, 5, 0
@@ -189,17 +189,17 @@ L_0221:
     // "Owner: By the way, you didn't happen\nto see a Herdier around here, did you?[f000]븁\u0000\nI can't figure out where it went.[f000]븁\u0000\nOur two Herdier are always together\nand this is the first time one has[f000]븀\u0000\nwandered off, so I'm a little worried...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerByWayDidnt, 1, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0F44
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalBattle_Npc0_1
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: You're a little worried?\nAre you KIDDING me?![f000]븁\u0000\nYour Pokémon might be lost forever![f000]븁\u0000\nWhatever! I'll look!\n[f000]Ā\u0001\u0000! Help out![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_YoureLittleWorriedKidding, 0, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0F34
-    ActorCommandExec 0, Movement_040C
+    ActorCommandExec 255, FloccesyRanch2_Movement_RivalBattle_PkmnBreederF
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalBattle_Npc0_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_0F4C
-    ActorCommandExec 255, Movement_0F3C
+    ActorCommandExec 1, FloccesyRanch2_Movement_RivalBattle_PkmnBreederM
+    ActorCommandExec 255, FloccesyRanch2_Movement_RivalBattle_Player
     ActorCommandWait
     // "Owner: Why did he get so mad?[f000]븁\u0000\nI think it's probably just\nplaying somewhere in the ranch.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerWhyDidHe, 1, 6, 0
@@ -226,7 +226,7 @@ L_0221:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_040C:
+FloccesyRanch2_Movement_RivalBattle_Npc0_2:
     Move MOVEMENT_WALK_LEFT_4F, 11
     MoveEnd
 
@@ -237,7 +237,7 @@ FloccesyRanch2_Trigger_HerdierMissing:
     ActorSetGPosition 0, 21, 2, 42, 0
     ActorWalkRoute 0, 0x8021, 0x8022, 1, 8, 0
     VMSleep 24
-    ActorCommandExec 255, Movement_0F2C
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_1
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Did Herdier...\nwander somewhere back here?[f000]븁\u0000\nLet's have a look![f000]븁\u0000"
@@ -247,15 +247,15 @@ FloccesyRanch2_Trigger_HerdierMissing:
     VMStackPushConst 21
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_047C
-    ActorCommandExec 0, Movement_04AC
+    ActorCommandExec 0, FloccesyRanch2_Movement_HerdierMissing_Npc0_1
     VMJump L_0484
 
 L_047C:
-    ActorCommandExec 0, Movement_04B8
+    ActorCommandExec 0, FloccesyRanch2_Movement_HerdierMissing_Npc0_2
 
 L_0484:
     VMSleep 8
-    ActorCommandExec 255, Movement_0F24
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_2
     ActorCommandWait
     ActorSetGPosition 0, 22, 3, 22, 0
     WorkSetConst EVENT_WORK_0x40a7, 2
@@ -264,12 +264,12 @@ L_0484:
     VMHalt
     .balign 4, 0
 
-Movement_04AC:
+FloccesyRanch2_Movement_HerdierMissing_Npc0_1:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 12
     MoveEnd
 
-Movement_04B8:
+FloccesyRanch2_Movement_HerdierMissing_Npc0_2:
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 12
     MoveEnd
@@ -282,7 +282,7 @@ FloccesyRanch2_Trigger_RivalPotion:
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04FD
-    ActorCommandExec 0, Movement_05BC
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalPotion_Npc0_1
     VMSleep 40
     VMJump L_0541
 
@@ -291,7 +291,7 @@ L_04FD:
     VMStackPushConst 12
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0522
-    ActorCommandExec 0, Movement_05C8
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalPotion_Npc0_2
     VMSleep 32
     VMJump L_0541
 
@@ -300,11 +300,11 @@ L_0522:
     VMStackPushConst 13
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0541
-    ActorCommandExec 0, Movement_05D4
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalPotion_Npc0_3
     VMSleep 24
 
 L_0541:
-    ActorCommandExec 255, Movement_0F34
+    ActorCommandExec 255, FloccesyRanch2_Movement_RivalBattle_PkmnBreederF
     ActorCommandWait
     // "Oh! Here! I'll share something\ngood with you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OhHereIllShare, 0, 0, 0
@@ -320,9 +320,9 @@ L_0541:
     // "If your Pokémon is paralyzed,\nuse one of these on it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_IfPokemonParalyzedUse, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_05E0
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalPotion_Npc0_4
     ActorCommandWait
-    ActorCommandExec 0, Movement_0F3C
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalBattle_Player
     ActorCommandWait
     // "Still, Pokémon don't just wander\noff on their own.[f000]븁\u0000\nIn a worst-case scenario,\nit might be involved in some trouble!"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_StillPokemonDontJust, 0, 0, 0
@@ -334,22 +334,22 @@ L_0541:
     VMHalt
     .balign 4, 0
 
-Movement_05BC:
+FloccesyRanch2_Movement_RivalPotion_Npc0_1:
     Move MOVEMENT_WALK_UP_4F, 8
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
 
-Movement_05C8:
+FloccesyRanch2_Movement_RivalPotion_Npc0_2:
     Move MOVEMENT_WALK_UP_4F, 7
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
 
-Movement_05D4:
+FloccesyRanch2_Movement_RivalPotion_Npc0_3:
     Move MOVEMENT_WALK_UP_4F, 6
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
 
-Movement_05E0:
+FloccesyRanch2_Movement_RivalPotion_Npc0_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
@@ -363,7 +363,7 @@ FloccesyRanch2_Trigger_HerdierCry:
     MessageWaitAdvance
     MessageWindowCloseAll
     ActorSetGPosition 0, 35, 2, 11, 3
-    ActorCommandExec 0, Movement_06D0
+    ActorCommandExec 0, FloccesyRanch2_Movement_HerdierCry_Npc0_1
     VMSleep 48
     PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 3
@@ -371,7 +371,7 @@ FloccesyRanch2_Trigger_HerdierCry:
     VMJump L_063C
 
 L_062E:
-    ActorCommandExec 255, Movement_0F34
+    ActorCommandExec 255, FloccesyRanch2_Movement_RivalBattle_PkmnBreederF
     VMJump L_0665
 
 L_063C:
@@ -380,11 +380,11 @@ L_063C:
     VMJump L_065D
 
 L_064F:
-    ActorCommandExec 255, Movement_0F24
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_2
     VMJump L_0665
 
 L_065D:
-    ActorCommandExec 255, Movement_0F24
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_2
 
 L_0665:
     ActorCommandWait
@@ -397,15 +397,15 @@ L_0665:
     VMStackPushConst 12
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_069F
-    ActorCommandExec 0, Movement_06E0
+    ActorCommandExec 0, FloccesyRanch2_Movement_HerdierCry_Npc0_2
     VMJump L_06A7
 
 L_069F:
-    ActorCommandExec 0, Movement_06EC
+    ActorCommandExec 0, FloccesyRanch2_Movement_HerdierCry_Npc0_3
 
 L_06A7:
     VMSleep 16
-    ActorCommandExec 255, Movement_0F3C
+    ActorCommandExec 255, FloccesyRanch2_Movement_RivalBattle_Player
     ActorCommandWait
     // "I'll check this area![f000]븁\u0000\nYou go deeper in the grove\nand look![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_IllCheckAreaGo, 0, 0, 0
@@ -416,18 +416,18 @@ L_06A7:
     VMHalt
     .balign 4, 0
 
-Movement_06D0:
+FloccesyRanch2_Movement_HerdierCry_Npc0_1:
     Move MOVEMENT_WALK_RIGHT_4F, 6
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_06E0:
+FloccesyRanch2_Movement_HerdierCry_Npc0_2:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 5
     MoveEnd
 
-Movement_06EC:
+FloccesyRanch2_Movement_HerdierCry_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_4F, 5
     MoveEnd
 
@@ -439,9 +439,9 @@ FloccesyRanch2_Trigger_HerdierRescue:
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 255, 51, 23, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0F24
-    ActorCommandExec 3, Movement_09A4
-    ActorCommandExec 16, Movement_0EFC
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_2
+    ActorCommandExec 3, FloccesyRanch2_Movement_HerdierRescue_Npc3_1
+    ActorCommandExec 16, FloccesyRanch2_Movement_HerdierRescue_TeamPlasmaGruntM_1
     ActorCommandWait
     EvCameraWait
     PVPlay 507, 0
@@ -454,7 +454,7 @@ FloccesyRanch2_Trigger_HerdierRescue:
     // "[f000]Ā\u0001\u0001: That cry!\nYou found it![f000]븁\u0000\nWhat a relief![f000]븁\u0000\nOK, I'll go call its Trainer,\nso you stay here with it![f000]븁\u0000"
     InfoMessage FloccesyRanch2_Text_CryFoundWhatRelief, 1
     MessageWindowCloseAll
-    ActorCommandExec 16, Movement_0F2C
+    ActorCommandExec 16, FloccesyRanch2_Movement_HerdierMissing_Player_1
     ActorWalkRoute 0, 42, 12, 1, 4, 0
     ActorCommandWait
     // "???: Tch...\nYou little pest![f000]븁\u0000\nI'm a member of a group that strikes\nfear into the hearts of those who[f000]븀\u0000\nstand before it: Team Plasma![f000]븁\u0000\nEver heard of it?"
@@ -495,12 +495,12 @@ L_07BF:
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OkIllUseOpportunity, 16, 5, 0
     MessageWindowCloseAll
     EvCameraMoveToDefault 32
-    ActorCommandExec 16, Movement_09B4
+    ActorCommandExec 16, FloccesyRanch2_Movement_HerdierRescue_TeamPlasmaGruntM_2
     VMSleep 20
-    ActorCommandExec 255, Movement_0F2C
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_1
     ActorCommandWait
-    ActorCommandExec 3, Movement_0A2C
-    ActorCommandExec 255, Movement_0F24
+    ActorCommandExec 3, FloccesyRanch2_Movement_HerdierRescue_Npc3_2
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_2
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -513,40 +513,40 @@ L_07BF:
     MessageWindowCloseAll
     ActorSetGPosition 0, 46, 2, 14, 1
     ActorSetGPosition 1, 46, 2, 15, 1
-    ActorCommandExec 1, Movement_0A5C
+    ActorCommandExec 1, FloccesyRanch2_Movement_HerdierRescue_PkmnBreederM_1
     VMSleep 4
-    ActorCommandExec 0, Movement_0A6C
+    ActorCommandExec 0, FloccesyRanch2_Movement_HerdierRescue_Npc0_1
     VMSleep 80
-    ActorCommandExec 255, Movement_0F2C
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_1
     ActorCommandWait
     WordSetLoadRivalName 1
     // "Owner: Herdier![f000]븁\u0000\nWhat made you come all\nthe way back here?[f000]븁\u0000\nWell, at any rate, I'm really grateful\nfor your help, you two![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerHerdierWhatMade, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_0A8C
+    ActorCommandExec 3, FloccesyRanch2_Movement_HerdierRescue_Npc3_3
     VMSleep 48
-    ActorCommandExec 0, Movement_0F3C
+    ActorCommandExec 0, FloccesyRanch2_Movement_RivalBattle_Player
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: You're awfully calm\nabout this![f000]븁\u0000\nYour Pokémon might have\nbeen gone for good![f000]븁\u0000\nTake better care of it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_YoureAwfullyCalmAbout, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0A04
+    ActorCommandExec 0, FloccesyRanch2_Movement_HerdierRescue_Npc0_2
     VMSleep 8
-    ActorCommandExec 1, Movement_0F34
-    ActorCommandExec 255, Movement_0F34
+    ActorCommandExec 1, FloccesyRanch2_Movement_RivalBattle_PkmnBreederF
+    ActorCommandExec 255, FloccesyRanch2_Movement_RivalBattle_PkmnBreederF
     ActorCommandWait
     ActorDelete 0
     ActorDelete 16
-    ActorCommandExec 255, Movement_0F2C
-    ActorCommandExec 1, Movement_0F24
+    ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_1
+    ActorCommandExec 1, FloccesyRanch2_Movement_HerdierMissing_Player_2
     ActorCommandWait
     // "Owner: Hmm...\nI wonder if something happened to him...[f000]븁\u0000\nIt's like he's afraid of\nlosing Pokémon...[f000]븁\u0000\nCome on, Herdier!\nEveryone's waiting! Let's go home![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerHmmWonderIf, 1, 4, 0
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 4
-    ActorCommandExec 1, Movement_0AEC
+    ActorCommandExec 1, FloccesyRanch2_Movement_HerdierRescue_PkmnBreederM_2
     VMSleep 8
-    ActorCommandExec 3, Movement_0ADC
+    ActorCommandExec 3, FloccesyRanch2_Movement_HerdierRescue_Npc3_4
     ActorCommandWait
     FadeExWait
     ActorSetGPosition 1, 46, 2, 42, 1
@@ -564,13 +564,13 @@ L_07BF:
     VMHalt
     .balign 4, 0
 
-Movement_09A4:
+FloccesyRanch2_Movement_HerdierRescue_Npc3_1:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_09B4:
+FloccesyRanch2_Movement_HerdierRescue_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 7
     Move MOVEMENT_WALK_LEFT_4F, 6
@@ -593,7 +593,7 @@ Movement_09B4:
     Move MOVEMENT_STAY_WALK_UP_8F, 0
     MoveEnd
 
-Movement_0A04:
+FloccesyRanch2_Movement_HerdierRescue_Npc0_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 7
@@ -608,7 +608,7 @@ Movement_0A04:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 0
     MoveEnd
 
-Movement_0A2C:
+FloccesyRanch2_Movement_HerdierRescue_Npc3_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
@@ -626,13 +626,13 @@ Movement_0A2C:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 0
     MoveEnd
 
-Movement_0A5C:
+FloccesyRanch2_Movement_HerdierRescue_PkmnBreederM_1:
     Move MOVEMENT_WALK_DOWN_8F, 12
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0A6C:
+FloccesyRanch2_Movement_HerdierRescue_Npc0_1:
     Move MOVEMENT_WALK_DOWN_8F, 13
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 2
@@ -643,7 +643,7 @@ Movement_0A6C:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 0
     MoveEnd
 
-Movement_0A8C:
+FloccesyRanch2_Movement_HerdierRescue_Npc3_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_STAY_WALK_LEFT_8F, 0
@@ -669,13 +669,13 @@ Movement_0A8C:
     Move MOVEMENT_STAY_WALK_UP_8F, 0
     MoveEnd
 
-Movement_0ADC:
+FloccesyRanch2_Movement_HerdierRescue_Npc3_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
-Movement_0AEC:
+FloccesyRanch2_Movement_HerdierRescue_PkmnBreederM_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 0
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 4
@@ -1008,7 +1008,7 @@ FloccesyRanch2_Event_Sheep:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0EFC:
+FloccesyRanch2_Movement_HerdierRescue_TeamPlasmaGruntM_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -1023,26 +1023,26 @@ Movement_0EFC:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0F24:
+FloccesyRanch2_Movement_HerdierMissing_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F2C:
+FloccesyRanch2_Movement_HerdierMissing_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0F34:
+FloccesyRanch2_Movement_RivalBattle_PkmnBreederF:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0F3C:
+FloccesyRanch2_Movement_RivalBattle_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0F44:
+FloccesyRanch2_Movement_RivalBattle_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0F4C:
+FloccesyRanch2_Movement_RivalBattle_PkmnBreederM:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

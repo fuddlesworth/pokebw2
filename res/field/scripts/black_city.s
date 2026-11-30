@@ -68,7 +68,7 @@ BlackCity_Event_EnterBlackTower:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 59750, 0, 0x239000, 0x1b8000, 0x134000, 0xa9000, 1
-    ActorCommandExec 255, Movement_0578
+    ActorCommandExec 255, BlackCity_Movement_EnterBlackTower_Player
     ActorCommandWait
     EvCameraWait
     MapChangeWarp ZONE_BLACK_TOWER, 7, 14, 0
@@ -78,7 +78,7 @@ BlackCity_Event_EnterBlackTower:
 
 BlackCity_Event_Placeholder:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0570
+    ActorCommandExec 255, BlackCity_Movement_Placeholder_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -438,11 +438,11 @@ L_0567:
     VMHalt
     .balign 4, 0
 
-Movement_0570:
+BlackCity_Movement_Placeholder_Player:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0578:
+BlackCity_Movement_EnterBlackTower_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1

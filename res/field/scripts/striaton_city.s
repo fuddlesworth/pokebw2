@@ -425,12 +425,12 @@ StriatonCity_Npc_RestaurantGuide:
     // "This is a delicious restaurant where\nyou can also enjoy Pokémon battles![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity_Text_DeliciousRestaurantWhereCan, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 23, Movement_0548
+    ActorCommandExec 23, StriatonCity_Movement_RestaurantGuide_Npc23_1
     ActorCommandWait
     BMCreateHandleByGPosition 0x8010, 1, 788, 586
     BMHndAudioVisualAnimPlay 0x8010, 0
     BMHndAnimWait 0x8010
-    ActorCommandExec 23, Movement_0570
+    ActorCommandExec 23, StriatonCity_Movement_RestaurantGuide_Npc23_2
     ActorCommandWait
     ActorDelete 23
     BMHndAudioVisualAnimPlay 0x8010, 1
@@ -442,7 +442,7 @@ StriatonCity_Npc_RestaurantGuide:
     VMHalt
     .balign 4, 0
 
-Movement_0548:
+StriatonCity_Movement_RestaurantGuide_Npc23_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -454,7 +454,7 @@ Movement_0548:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0570:
+StriatonCity_Movement_RestaurantGuide_Npc23_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1

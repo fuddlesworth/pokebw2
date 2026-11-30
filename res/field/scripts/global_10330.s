@@ -1986,19 +1986,19 @@ L_1F21:
     VMReturn
     .balign 4, 0
 
-Movement_1F3C:
+GearStationAgent_Movement_SavePokemonWish_Actor_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1F44:
+GearStationAgent_Movement_SavePokemonWish_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1F4C:
+GearStationAgent_Movement_SavePokemonWish_Actor_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_1F54:
+GearStationAgent_Movement_SavePokemonWish_Player_4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
@@ -2011,8 +2011,8 @@ L_1F5C:
     VMJump L_1F9B
 
 L_1F83:
-    ActorCommandExec 255, Movement_1F44
-    ActorCommandExec 0x8021, Movement_1F3C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_1
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_1
     ActorCommandWait
     VMJump L_1FF1
 
@@ -2022,8 +2022,8 @@ L_1F9B:
     VMJump L_1FC6
 
 L_1FAE:
-    ActorCommandExec 255, Movement_1F3C
-    ActorCommandExec 0x8021, Movement_1F44
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_1
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Player_1
     ActorCommandWait
     VMJump L_1FF1
 
@@ -2033,8 +2033,8 @@ L_1FC6:
     VMJump L_1FF1
 
 L_1FD9:
-    ActorCommandExec 255, Movement_1FF4
-    ActorCommandExec 0x8021, Movement_1F44
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_2
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Player_1
     ActorCommandWait
     VMJump L_1FF1
 
@@ -2042,7 +2042,7 @@ L_1FF1:
     VMReturn
     .balign 4, 0
 
-Movement_1FF4:
+GearStationAgent_Movement_SavePokemonWish_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
@@ -2058,15 +2058,15 @@ L_1FFC:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_2045
-    ActorCommandExec 255, Movement_2048
-    ActorCommandExec 0x8021, Movement_1F4C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_3
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_2
     ActorCommandWait
 
 L_2045:
     VMReturn
     .balign 4, 0
 
-Movement_2048:
+GearStationAgent_Movement_SavePokemonWish_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
@@ -2081,7 +2081,7 @@ L_2050:
     VMJump L_2095
 
 L_2087:
-    ActorCommandExec 0x8021, Movement_219C
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_3
     VMJump L_20DF
 
 L_2095:
@@ -2090,7 +2090,7 @@ L_2095:
     VMJump L_20B6
 
 L_20A8:
-    ActorCommandExec 0x8021, Movement_21AC
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_4
     VMJump L_20DF
 
 L_20B6:
@@ -2099,11 +2099,11 @@ L_20B6:
     VMJump L_20D7
 
 L_20C9:
-    ActorCommandExec 0x8021, Movement_21BC
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_5
     VMJump L_20DF
 
 L_20D7:
-    ActorCommandExec 0x8021, Movement_21CC
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_6
 
 L_20DF:
     ActorCommandWait
@@ -2112,7 +2112,7 @@ L_20DF:
     VMJump L_2102
 
 L_20F4:
-    ActorCommandExec 255, Movement_1F4C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_2
     VMJump L_214C
 
 L_2102:
@@ -2121,7 +2121,7 @@ L_2102:
     VMJump L_2123
 
 L_2115:
-    ActorCommandExec 255, Movement_1F4C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_2
     VMJump L_214C
 
 L_2123:
@@ -2130,11 +2130,11 @@ L_2123:
     VMJump L_2144
 
 L_2136:
-    ActorCommandExec 255, Movement_1F4C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_2
     VMJump L_214C
 
 L_2144:
-    ActorCommandExec 255, Movement_1F44
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_1
 
 L_214C:
     ActorCommandWait
@@ -2157,25 +2157,25 @@ L_2193:
     VMReturn
     .balign 4, 0
 
-Movement_219C:
+GearStationAgent_Movement_SavePokemonWish_Actor_3:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
-Movement_21AC:
+GearStationAgent_Movement_SavePokemonWish_Actor_4:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
-Movement_21BC:
+GearStationAgent_Movement_SavePokemonWish_Actor_5:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_21CC:
+GearStationAgent_Movement_SavePokemonWish_Actor_6:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 5
@@ -2189,7 +2189,7 @@ L_21E0:
     VMJump L_2207
 
 L_21F9:
-    ActorCommandExec 255, Movement_1F44
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_1
     VMJump L_2251
 
 L_2207:
@@ -2198,7 +2198,7 @@ L_2207:
     VMJump L_2228
 
 L_221A:
-    ActorCommandExec 255, Movement_1F3C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_1
     VMJump L_2251
 
 L_2228:
@@ -2207,11 +2207,11 @@ L_2228:
     VMJump L_2249
 
 L_223B:
-    ActorCommandExec 255, Movement_1F54
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_4
     VMJump L_2251
 
 L_2249:
-    ActorCommandExec 255, Movement_1F4C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_2
 
 L_2251:
     ActorCommandWait
@@ -2224,7 +2224,7 @@ L_2251:
     VMJump L_2288
 
 L_227A:
-    ActorCommandExec 255, Movement_1F44
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_1
     VMJump L_22D2
 
 L_2288:
@@ -2233,7 +2233,7 @@ L_2288:
     VMJump L_22A9
 
 L_229B:
-    ActorCommandExec 255, Movement_1F3C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_1
     VMJump L_22D2
 
 L_22A9:
@@ -2242,11 +2242,11 @@ L_22A9:
     VMJump L_22CA
 
 L_22BC:
-    ActorCommandExec 255, Movement_1F54
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_4
     VMJump L_22D2
 
 L_22CA:
-    ActorCommandExec 255, Movement_1F4C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_2
 
 L_22D2:
     ActorCommandWait
@@ -2259,7 +2259,7 @@ L_22D2:
     VMJump L_2309
 
 L_22FB:
-    ActorCommandExec 0x8021, Movement_2364
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_7
     VMJump L_2353
 
 L_2309:
@@ -2268,7 +2268,7 @@ L_2309:
     VMJump L_232A
 
 L_231C:
-    ActorCommandExec 0x8021, Movement_2378
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_8
     VMJump L_2353
 
 L_232A:
@@ -2277,11 +2277,11 @@ L_232A:
     VMJump L_234B
 
 L_233D:
-    ActorCommandExec 0x8021, Movement_238C
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_9
     VMJump L_2353
 
 L_234B:
-    ActorCommandExec 0x8021, Movement_23A0
+    ActorCommandExec 0x8021, GearStationAgent_Movement_SavePokemonWish_Actor_10
 
 L_2353:
     ActorCommandWait
@@ -2290,28 +2290,28 @@ L_2353:
     VMReturn
     .balign 4, 0
 
-Movement_2364:
+GearStationAgent_Movement_SavePokemonWish_Actor_7:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_2378:
+GearStationAgent_Movement_SavePokemonWish_Actor_8:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_238C:
+GearStationAgent_Movement_SavePokemonWish_Actor_9:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 6
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_23A0:
+GearStationAgent_Movement_SavePokemonWish_Actor_10:
     Move MOVEMENT_WALK_LEFT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 6
@@ -2352,13 +2352,13 @@ L_242E:
     VMJump L_2482
 
 L_2451:
-    ActorCommandExec 0x8030, Movement_2578
-    ActorCommandExec 255, Movement_25CC
+    ActorCommandExec 0x8030, GearStationAgent_Movement_SavePokemonWish_Actor_11
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_5
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_247C
-    ActorCommandExec 0x8031, Movement_2648
+    ActorCommandExec 0x8031, GearStationAgent_Movement_SavePokemonWish_Actor_12
 
 L_247C:
     VMJump L_254B
@@ -2369,13 +2369,13 @@ L_2482:
     VMJump L_24C6
 
 L_2495:
-    ActorCommandExec 0x8030, Movement_2584
-    ActorCommandExec 255, Movement_25E4
+    ActorCommandExec 0x8030, GearStationAgent_Movement_SavePokemonWish_Actor_13
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_6
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_24C0
-    ActorCommandExec 0x8031, Movement_266C
+    ActorCommandExec 0x8031, GearStationAgent_Movement_SavePokemonWish_Actor_14
 
 L_24C0:
     VMJump L_254B
@@ -2386,13 +2386,13 @@ L_24C6:
     VMJump L_250A
 
 L_24D9:
-    ActorCommandExec 0x8030, Movement_2590
-    ActorCommandExec 255, Movement_25FC
+    ActorCommandExec 0x8030, GearStationAgent_Movement_SavePokemonWish_Actor_15
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_7
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2504
-    ActorCommandExec 0x8031, Movement_2690
+    ActorCommandExec 0x8031, GearStationAgent_Movement_SavePokemonWish_Actor_16
 
 L_2504:
     VMJump L_254B
@@ -2402,14 +2402,14 @@ L_250A:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2533
-    ActorCommandExec 0x8030, Movement_259C
-    ActorCommandExec 255, Movement_2610
+    ActorCommandExec 0x8030, GearStationAgent_Movement_SavePokemonWish_Actor_17
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_8
     VMJump L_254B
 
 L_2533:
-    ActorCommandExec 0x8030, Movement_25B4
-    ActorCommandExec 255, Movement_2630
-    ActorCommandExec 0x8031, Movement_26AC
+    ActorCommandExec 0x8030, GearStationAgent_Movement_SavePokemonWish_Actor_18
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_9
+    ActorCommandExec 0x8031, GearStationAgent_Movement_SavePokemonWish_Actor_19
 
 L_254B:
     ActorCommandWait
@@ -2423,22 +2423,22 @@ L_254B:
     VMReturn
     .balign 4, 0
 
-Movement_2578:
+GearStationAgent_Movement_SavePokemonWish_Actor_11:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_2584:
+GearStationAgent_Movement_SavePokemonWish_Actor_13:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_2590:
+GearStationAgent_Movement_SavePokemonWish_Actor_15:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_259C:
+GearStationAgent_Movement_SavePokemonWish_Actor_17:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
@@ -2446,7 +2446,7 @@ Movement_259C:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_25B4:
+GearStationAgent_Movement_SavePokemonWish_Actor_18:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 2
@@ -2454,7 +2454,7 @@ Movement_25B4:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_25CC:
+GearStationAgent_Movement_SavePokemonWish_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 2
@@ -2462,7 +2462,7 @@ Movement_25CC:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_25E4:
+GearStationAgent_Movement_SavePokemonWish_Player_6:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 2
@@ -2470,14 +2470,14 @@ Movement_25E4:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_25FC:
+GearStationAgent_Movement_SavePokemonWish_Player_7:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WAIT_4F, 4
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_2610:
+GearStationAgent_Movement_SavePokemonWish_Player_8:
     Move MOVEMENT_WAIT_16F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
@@ -2487,7 +2487,7 @@ Movement_2610:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_2630:
+GearStationAgent_Movement_SavePokemonWish_Player_9:
     Move MOVEMENT_WAIT_16F, 6
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 2
@@ -2495,7 +2495,7 @@ Movement_2630:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_2648:
+GearStationAgent_Movement_SavePokemonWish_Actor_12:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
@@ -2506,7 +2506,7 @@ Movement_2648:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_266C:
+GearStationAgent_Movement_SavePokemonWish_Actor_14:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
@@ -2517,7 +2517,7 @@ Movement_266C:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_2690:
+GearStationAgent_Movement_SavePokemonWish_Actor_16:
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WAIT_4F, 4
@@ -2526,7 +2526,7 @@ Movement_2690:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_26AC:
+GearStationAgent_Movement_SavePokemonWish_Actor_19:
     Move MOVEMENT_WAIT_4F, 6
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
@@ -2570,18 +2570,18 @@ L_2715:
 L_277A:
     VMCall L_2D49
     WorkGet 0x8032, 0x8010
-    ActorCommandExec 0x8032, Movement_2834
+    ActorCommandExec 0x8032, GearStationAgent_Movement_SavePokemonWish_Actor_20
     ActorCommandWait
     FadeInBlackQ
     FadeWait
     VMSleep 30
-    ActorCommandExec 0x8032, Movement_283C
-    ActorCommandExec 255, Movement_2854
+    ActorCommandExec 0x8032, GearStationAgent_Movement_SavePokemonWish_Actor_21
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_10
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_27C3
-    ActorCommandExec 0x8033, Movement_2870
+    ActorCommandExec 0x8033, GearStationAgent_Movement_SavePokemonWish_Actor_22
 
 L_27C3:
     ActorCommandWait
@@ -2591,16 +2591,16 @@ L_27C3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2824
     Tool 24, 0x8033, 0, 0
-    ActorCommandExec 255, Movement_1F4C
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Actor_2
     ActorCommandWait
     WorkSetConst 0x8008, 95
     WorkSetConst 0x8009, 96
     VMCall L_2E8B
     MessageWindowCloseAll
-    ActorCommandExec 0x8033, Movement_2890
+    ActorCommandExec 0x8033, GearStationAgent_Movement_SavePokemonWish_Actor_23
     ActorCommandWait
     VMCall L_2F21
-    ActorCommandExec 255, Movement_1F54
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_4
     ActorCommandWait
 
 L_2824:
@@ -2609,11 +2609,11 @@ L_2824:
     VMReturn
     .balign 4, 0
 
-Movement_2834:
+GearStationAgent_Movement_SavePokemonWish_Actor_20:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_283C:
+GearStationAgent_Movement_SavePokemonWish_Actor_21:
     Move MOVEMENT_WAIT_4F, 5
     Move MOVEMENT_WAIT_16F, 5
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -2621,7 +2621,7 @@ Movement_283C:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_2854:
+GearStationAgent_Movement_SavePokemonWish_Player_10:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_4F, 4
     Move MOVEMENT_WALK_DOWN_8F, 3
@@ -2630,7 +2630,7 @@ Movement_2854:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_2870:
+GearStationAgent_Movement_SavePokemonWish_Actor_22:
     Move MOVEMENT_WAIT_4F, 5
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_4F, 4
@@ -2640,7 +2640,7 @@ Movement_2870:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_2890:
+GearStationAgent_Movement_SavePokemonWish_Actor_23:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 3
     Move MOVEMENT_WALK_LEFT_8F, 5
@@ -3523,8 +3523,8 @@ L_3571:
     VMJump L_35A8
 
 L_3592:
-    ActorCommandExec 0, Movement_2584
-    ActorCommandExec 255, Movement_25E4
+    ActorCommandExec 0, GearStationAgent_Movement_SavePokemonWish_Actor_13
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_6
     VMJump L_360A
 
 L_35A8:
@@ -3533,8 +3533,8 @@ L_35A8:
     VMJump L_35D1
 
 L_35BB:
-    ActorCommandExec 0, Movement_2578
-    ActorCommandExec 255, Movement_25CC
+    ActorCommandExec 0, GearStationAgent_Movement_SavePokemonWish_Actor_11
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_5
     VMJump L_360A
 
 L_35D1:
@@ -3543,13 +3543,13 @@ L_35D1:
     VMJump L_35FA
 
 L_35E4:
-    ActorCommandExec 0, Movement_259C
-    ActorCommandExec 255, Movement_2610
+    ActorCommandExec 0, GearStationAgent_Movement_SavePokemonWish_Actor_17
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_8
     VMJump L_360A
 
 L_35FA:
-    ActorCommandExec 0, Movement_2590
-    ActorCommandExec 255, Movement_25FC
+    ActorCommandExec 0, GearStationAgent_Movement_SavePokemonWish_Actor_15
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_7
 
 L_360A:
     ActorCommandWait
@@ -3566,13 +3566,13 @@ GearStationAgent_Global_ReturnFromSubway:
     Tool 23, 255, 0, 0
     ActorSetGPosition 255, 16, 0, 13, 1
     Tool 13, 255, 1, 0
-    ActorCommandExec 0x803d, Movement_2834
+    ActorCommandExec 0x803d, GearStationAgent_Movement_SavePokemonWish_Actor_20
     ActorCommandWait
     FadeInBlackQ
     FadeWait
     VMSleep 30
-    ActorCommandExec 0x803d, Movement_283C
-    ActorCommandExec 255, Movement_2854
+    ActorCommandExec 0x803d, GearStationAgent_Movement_SavePokemonWish_Actor_21
+    ActorCommandExec 255, GearStationAgent_Movement_SavePokemonWish_Player_10
     ActorCommandWait
     Tool 24, 255, 0, 0
     RTEndGlobal

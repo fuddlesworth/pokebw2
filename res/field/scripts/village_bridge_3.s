@@ -91,7 +91,7 @@ L_0117:
     VMJumpIf CMP_STACK, L_01AB
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_03C8
+    ActorCommandExec 0, VillageBridge3_Movement_BakerChris_Baker
     ActorCommandWait
     // "This [f000]ā\u0001\u0000\nwill gather Honey![f000]븁\u0000\nThank you!\nThis gift is a token of my gratitude![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge3_Text_WillGatherHoneyThank, 0, 0
@@ -152,7 +152,7 @@ L_01DD:
     VMJumpIf CMP_STACK, L_0271
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_03C8
+    ActorCommandExec 0, VillageBridge3_Movement_BakerChris_Baker
     ActorCommandWait
     // "This [f000]ā\u0001\u0000\nwill gather Honey![f000]븁\u0000\nThank you!\nThis gift is a token of my gratitude![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge3_Text_WillGatherHoneyThank_2, 0, 0
@@ -300,6 +300,6 @@ VillageBridge3_Npc_PokemonCry_3:
     ActorsUnpauseAll
     VMHalt
 
-Movement_03C8:
+VillageBridge3_Movement_BakerChris_Baker:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

@@ -38,26 +38,26 @@ GiantChasm4_Trigger_RoodGruntBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 6, Movement_06DC
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Npc6_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Come here.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ComeHere, 6, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 255, 25, 70, 1, 8, 0
-    ActorCommandExec 6, Movement_06E4
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Npc6_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_06EC
+    ActorCommandExec 255, GiantChasm4_Movement_RoodGruntBattle_Player_1
     ActorCommandWait
     // "Wait a sec.[f000]븁\u0000\nHe said he wants to talk to them\nso his old allies won't get hurt.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WaitSecHeSaid, 6, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_06D4
-    ActorCommandExec 6, Movement_06D4
+    ActorCommandExec 255, GiantChasm4_Movement_RoodGruntBattle_Player_2
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Player_2
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1a8000, 0, 0x428000, 40
-    ActorCommandExec 6, Movement_06D4
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Player_2
     ActorCommandWait
     EvCameraWait
     // "Rood: Aah! I will say it as many times\nas it takes until you understand![f000]븁\u0000\nGhetsis's real plan was\nto take over the Unova region![f000]븁\u0000\nLiberating Pokémon was nothing\nmore than an excuse![f000]븁\u0000\nIf anything, it would've made\nPokémon suffer![f000]븁\u0000"
@@ -70,7 +70,7 @@ GiantChasm4_Trigger_RoodGruntBattle:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 6, Movement_04A4
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Npc6_3
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: Well, that didn't work...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_WellDidntWork, 6, 6, 0
@@ -80,14 +80,14 @@ GiantChasm4_Trigger_RoodGruntBattle:
     // "[f000]Ā\u0001\u0001: Hey![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_Hey, 6, 6, 1
     ActorMessageClose
-    ActorCommandExec 4, Movement_06F4
-    ActorCommandExec 7, Movement_06FC
-    ActorCommandExec 8, Movement_06FC
-    ActorCommandExec 12, Movement_06FC
-    ActorCommandExec 5, Movement_06F4
-    ActorCommandExec 2, Movement_054C
-    ActorCommandExec 0, Movement_0540
-    ActorCommandExec 1, Movement_0540
+    ActorCommandExec 4, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_1
+    ActorCommandExec 7, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2
+    ActorCommandExec 8, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2
+    ActorCommandExec 12, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2
+    ActorCommandExec 5, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_1
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Npc2_1
+    ActorCommandExec 0, GiantChasm4_Movement_RoodGruntBattle_Npc0
+    ActorCommandExec 1, GiantChasm4_Movement_RoodGruntBattle_Npc0
     ActorCommandWait
     // "Let me through![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_LetThrough, 6, 6, 0
@@ -101,10 +101,10 @@ GiantChasm4_Trigger_RoodGruntBattle:
     // "Rood!\nEx-Team Plasma![f000]븁\u0000\nWhy do you have\nPokémon by your sides?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodExTeamPlasma, 6, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_06FC
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2
     VMSleep 8
-    ActorCommandExec 0, Movement_06FC
-    ActorCommandExec 1, Movement_06FC
+    ActorCommandExec 0, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2
+    ActorCommandExec 1, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2
     ActorCommandWait
     // "To protect what's important\nto you, right?[f000]븁\u0000\nEven if your precious Pokémon get hurt,\neven if your ideals are damaged,[f000]븀\u0000\nthe time to fight is NOW![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ProtectWhatsImportantRight, 6, 6, 0
@@ -115,16 +115,16 @@ GiantChasm4_Trigger_RoodGruntBattle:
     ActorWalkRoute 4, 28, 69, 1, 8, 0
     ActorWalkRoute 5, 28, 70, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 4, Movement_06E4
-    ActorCommandExec 5, Movement_06E4
+    ActorCommandExec 4, GiantChasm4_Movement_RoodGruntBattle_Npc6_2
+    ActorCommandExec 5, GiantChasm4_Movement_RoodGruntBattle_Npc6_2
     ActorCommandWait
-    ActorCommandExec 6, Movement_06EC
-    ActorCommandExec 255, Movement_06EC
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Player_1
+    ActorCommandExec 255, GiantChasm4_Movement_RoodGruntBattle_Player_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: [f000]Ā\u0001\u0000!\nAs usual, take the other one![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_UsualTakeOtherOne, 6, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_06EC
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Player_1
     ActorWalkRoute 255, 26, 70, 1, 8, 0
     ActorCommandWait
     ActorWalkRoute 4, 27, 69, 1, 8, 0
@@ -150,16 +150,16 @@ L_02EC:
     CallTrainerLose
 
 L_02EE:
-    ActorCommandExec 4, Movement_0530
+    ActorCommandExec 4, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_3
     VMSleep 4
-    ActorCommandExec 5, Movement_0530
+    ActorCommandExec 5, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_3
     ActorCommandWait
-    ActorCommandExec 2, Movement_0500
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Npc2_2
     VMSleep 24
-    ActorCommandExec 6, Movement_06E4
-    ActorCommandExec 255, Movement_06E4
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Npc6_2
+    ActorCommandExec 255, GiantChasm4_Movement_RoodGruntBattle_Npc6_2
     ActorCommandWait
-    ActorCommandExec 2, Movement_06EC
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Player_1
     ActorCommandWait
     // "Rood: Are your Pokémon OK?\nYou should take these with you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodPokemonOkShould, 2, 3, 0
@@ -173,9 +173,9 @@ L_02EE:
     VMStackPop 0x8000
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 2, Movement_0514
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Npc2_3
     ActorCommandWait
-    ActorCommandExec 2, Movement_06EC
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Player_1
     ActorCommandWait
     // "You, too.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_Too, 2, 3, 0
@@ -183,8 +183,8 @@ L_02EE:
     // "[f000]Ā\u0001\u0001: Thanks...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_Thanks, 6, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_06D4
-    ActorCommandExec 255, Movement_06D4
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Player_2
+    ActorCommandExec 255, GiantChasm4_Movement_RoodGruntBattle_Player_2
     ActorCommandWait
     // "I'm passing through![f000]븁\u0000\nOh, it looks like their backup\nhas arrived.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_ImPassingThroughOh, 6, 5, 0
@@ -192,18 +192,18 @@ L_02EE:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1a8000, 0, 0x428000, 40
-    ActorCommandExec 3, Movement_04B0
-    ActorCommandExec 13, Movement_04D8
+    ActorCommandExec 3, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_4
+    ActorCommandExec 13, GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_5
     ActorCommandWait
     EvCameraWait
-    ActorCommandExec 2, Movement_0520
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Npc2_4
     ActorWalkRoute 0, 25, 65, 1, 8, 1
     ActorWalkRoute 1, 27, 65, 1, 8, 1
     ActorCommandWait
     // "Rood: At times like these,\nthose whose hearts weaken,[f000]븀\u0000\nthose whose determination falters,[f000]븀\u0000\ncan accomplish nothing![f000]븁\u0000\nTo save our old allies,\nto protect Unova,[f000]븀\u0000\nwe will fight![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimesLikeThese, 2, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_06DC
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Npc6_1
     ActorCommandWait
     // "Both of you, go![f000]븁\u0000\nNo, just a moment...\n[f000]Ā\u0001\u0001, was it?[f000]븁\u0000\nAbout the Pokémon you're looking for...\nIn all likelihood, it is in the possession[f000]븀\u0000\nof the Shadow Triad--the dark warriors[f000]븀\u0000\nwho appear silently.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_BothGoNoJust, 2, 3, 0
@@ -211,8 +211,8 @@ L_02EE:
     // "[f000]Ā\u0001\u0001: Got it![f000]븁\u0000\nIf I rescue it, that helps you guys\nabsolve your guilt, doesn't it?[f000]븀\u0000\nGuess I'll help you out![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_GotIfRescueHelps, 6, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0558
-    ActorCommandExec 2, Movement_06D4
+    ActorCommandExec 6, GiantChasm4_Movement_RoodGruntBattle_Npc6_4
+    ActorCommandExec 2, GiantChasm4_Movement_RoodGruntBattle_Player_2
     ActorCommandWait
     // "Rood: At that time, I believed\nwe were on the side of justice.[f000]븁\u0000\nBy serving my king, N,\nI was going to make a world without war.[f000]븁\u0000\nBut I was conceited, and I couldn't\nsee the unhappiness we were causing.[f000]븁\u0000\nThat's why I can't let it happen again!"
     ActorMessage MSGFILE_SCRIPT, GiantChasm4_Text_RoodTimeBelievedWe, 2, 3, 0
@@ -237,12 +237,12 @@ L_02EE:
     VMHalt
     .balign 4, 0
 
-Movement_04A4:
+GiantChasm4_Movement_RoodGruntBattle_Npc6_3:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
 
-Movement_04B0:
+GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_4:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
@@ -254,7 +254,7 @@ Movement_04B0:
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_04D8:
+GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_5:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_EXCLAMATION_MARK, 1
@@ -266,41 +266,41 @@ Movement_04D8:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0500:
+GiantChasm4_Movement_RoodGruntBattle_Npc2_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 0
     MoveEnd
 
-Movement_0514:
+GiantChasm4_Movement_RoodGruntBattle_Npc2_3:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 0
     MoveEnd
 
-Movement_0520:
+GiantChasm4_Movement_RoodGruntBattle_Npc2_4:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0530:
+GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_3:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0540:
+GiantChasm4_Movement_RoodGruntBattle_Npc0:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_054C:
+GiantChasm4_Movement_RoodGruntBattle_Npc2_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0558:
+GiantChasm4_Movement_RoodGruntBattle_Npc6_4:
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 2
     Move MOVEMENT_WALK_UP_4F, 5
@@ -447,26 +447,26 @@ GiantChasm4_Npc_PlasmaGruntFreeze:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_06D4:
+GiantChasm4_Movement_RoodGruntBattle_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_06DC:
+GiantChasm4_Movement_RoodGruntBattle_Npc6_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_06E4:
+GiantChasm4_Movement_RoodGruntBattle_Npc6_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_06EC:
+GiantChasm4_Movement_RoodGruntBattle_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_06F4:
+GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_06FC:
+GiantChasm4_Movement_RoodGruntBattle_TeamPlasmaGruntM_2:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

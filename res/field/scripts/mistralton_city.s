@@ -180,12 +180,12 @@ MistraltonCity_Npc_DuckletTreasure:
     // "Oh! You found our treasure![f000]븁\u0000"
     ScreamMessage MistraltonCity_Text_OhFoundOurTreasure, 1
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_09B8
+    ActorCommandExec 255, MistraltonCity_Movement_DuckletTreasure_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0988
-    ActorCommandExec 1, Movement_0958
-    ActorCommandExec 2, Movement_0960
-    ActorCommandExec 8, Movement_0968
+    ActorCommandExec 255, MistraltonCity_Movement_DuckletTreasure_Player_2
+    ActorCommandExec 1, MistraltonCity_Movement_DuckletTreasure_Youngster_1
+    ActorCommandExec 2, MistraltonCity_Movement_DuckletTreasure_Lass_1
+    ActorCommandExec 8, MistraltonCity_Movement_DuckletTreasure_Npc8_1
     ActorCommandWait
     // "Found it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_Found, 2, 6, 0
@@ -208,9 +208,9 @@ MistraltonCity_Npc_DuckletTreasure:
     // "See you! Bye-bye![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_SeeByeBye, 1, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0970
-    ActorCommandExec 2, Movement_0978
-    ActorCommandExec 8, Movement_0980
+    ActorCommandExec 1, MistraltonCity_Movement_DuckletTreasure_Youngster_2
+    ActorCommandExec 2, MistraltonCity_Movement_DuckletTreasure_Lass_2
+    ActorCommandExec 8, MistraltonCity_Movement_DuckletTreasure_Npc8_2
     ActorCommandWait
     ActorDelete 1
     ActorDelete 2
@@ -226,7 +226,7 @@ MistraltonCity_Trigger_JuniperSkylaPokedex:
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 4, 0x8021, 297, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 4, Movement_091C
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_1
     ActorCommandWait
     BGMPlay SEQ_BGM_E_DOCTOR
     PlayerGetGPosition 0x8021, 0x8022
@@ -257,7 +257,7 @@ MistraltonCity_Trigger_JuniperSkylaPokedex:
     // "Juniper: This Master Ball is the most\npowerful kind of Poké Ball.[f000]븁\u0000\nIt can catch any Pokémon without fail.[f000]븁\u0000\nJourneys are about meeting Pokémon.\nDon't let a chance get away![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_JuniperMasterBallMost, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0990
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_2
     ActorCommandWait
     // "Still, I'm amazed how much Pokémon\ndistribution changes in two years.[f000]븁\u0000\nThat means my research will never end.\nStill, you could say that's what[f000]븀\u0000\nmakes it fun...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_StillImAmazedHow, 4, 0, 0
@@ -266,7 +266,7 @@ MistraltonCity_Trigger_JuniperSkylaPokedex:
     // "???: Professor Juniperrrrr![f000]븁\u0000"
     InfoMessage MistraltonCity_Text_ProfessorJuniperrrrr, 1
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0928
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Player
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -279,13 +279,13 @@ MistraltonCity_Trigger_JuniperSkylaPokedex:
     VMJumpIf CMP_STACK, L_0471
     ActorWalkRoute 3, 101, 300, 1, 8, 0
     VMSleep 80
-    ActorCommandExec 4, Movement_09A8
-    ActorCommandExec 255, Movement_09A8
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
-    ActorCommandExec 3, Movement_0990
+    ActorCommandExec 3, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_2
     VMSleep 8
-    ActorCommandExec 4, Movement_0988
-    ActorCommandExec 255, Movement_0988
+    ActorCommandExec 4, MistraltonCity_Movement_DuckletTreasure_Player_2
+    ActorCommandExec 255, MistraltonCity_Movement_DuckletTreasure_Player_2
     ActorCommandWait
     VMJump L_04BF
 
@@ -294,22 +294,22 @@ L_0471:
     WorkSub 0x8021, 1
     ActorWalkRoute 3, 0x8021, 0x8022, 1, 8, 0
     VMSleep 80
-    ActorCommandExec 4, Movement_09A8
-    ActorCommandExec 255, Movement_09A8
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
-    ActorCommandExec 3, Movement_0988
+    ActorCommandExec 3, MistraltonCity_Movement_DuckletTreasure_Player_2
     VMSleep 8
-    ActorCommandExec 4, Movement_0990
-    ActorCommandExec 255, Movement_0990
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_2
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_2
     ActorCommandWait
 
 L_04BF:
     // "Professor Juniper: Why, if it isn't Skyla![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_ProfessorJuniperWhyIf, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_09B0
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_4
     VMSleep 8
-    ActorCommandExec 255, Movement_09A8
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
     // "This is Skyla.\nShe's Mistralton City's Gym Leader.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_SkylaShesMistraltonCitys, 4, 0, 0
@@ -325,15 +325,15 @@ L_04BF:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_053C
-    ActorCommandExec 4, Movement_0988
+    ActorCommandExec 4, MistraltonCity_Movement_DuckletTreasure_Player_2
     VMSleep 8
-    ActorCommandExec 255, Movement_0988
+    ActorCommandExec 255, MistraltonCity_Movement_DuckletTreasure_Player_2
     VMJump L_0550
 
 L_053C:
-    ActorCommandExec 4, Movement_0990
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_2
     VMSleep 8
-    ActorCommandExec 255, Movement_0990
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_2
 
 L_0550:
     ActorCommandWait
@@ -341,9 +341,9 @@ L_0550:
     // "Professor Juniper: Aha ha! You're right.\nBut I have a quick favor to ask first.[f000]븁\u0000\nI want a look at Celestial Tower.\nDo you mind waiting till I'm through?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_ProfessorJuniperAhaHa, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_09B0
+    ActorCommandExec 4, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_4
     VMSleep 8
-    ActorCommandExec 255, Movement_09A8
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
     // "See you, [f000]Ā\u0001\u0000![f000]븁\u0000\nBe sure to always get along\nwith all kinds of Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_SeeSureAlwaysGet, 4, 0, 0
@@ -351,7 +351,7 @@ L_0550:
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 4, 109, 297, 1, 8, 1
     VMSleep 16
-    ActorCommandExec 3, Movement_09A8
+    ActorCommandExec 3, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
     ActorDelete 4
     BGMChangeMap
@@ -363,7 +363,7 @@ L_0550:
     WorkSub 0x8022, 1
     ActorWalkRoute 3, 0x8021, 0x8022, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 3, Movement_09B0
+    ActorCommandExec 3, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_4
     ActorCommandWait
     // "What's next?\nAre you coming to my Gym to challenge me?[f000]븁\u0000\nOr are you going to follow the professor\nto Celestial Tower and do some training?[f000]븁\u0000\nAs long as I get to battle with a strong\nTrainer, I'm fine either way![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_WhatsNextComingGym, 3, 0, 0
@@ -393,7 +393,7 @@ MistraltonCity_Init_SkylaJuniperMeeting:
     VMSleep 15
     ActorWalkRoute 3, 78, 270, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_09A8
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
     // "Skyla: Time for a quick hop in my plane![f000]븁\u0000\nHey, where did Professor Juniper get to?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_SkylaTimeQuickHop, 3, 0, 0
@@ -402,10 +402,10 @@ MistraltonCity_Init_SkylaJuniperMeeting:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_071F
-    ActorCommandExec 4, Movement_0934
+    ActorCommandExec 4, MistraltonCity_Movement_SkylaJuniperMeeting_Npc4_1
     ActorCommandWait
-    ActorCommandExec 3, Movement_0988
-    ActorCommandExec 255, Movement_0988
+    ActorCommandExec 3, MistraltonCity_Movement_DuckletTreasure_Player_2
+    ActorCommandExec 255, MistraltonCity_Movement_DuckletTreasure_Player_2
     ActorCommandWait
     WordSetPlayerName 0
     // "Professor Juniper: Hi there![f000]븁\u0000\nI hope we can get some good\nresearch done on the other side[f000]븀\u0000\nof the mountain as well.[f000]븁\u0000\nThat's right! I want you to\ntake this flight, too![f000]븁\u0000"
@@ -413,13 +413,13 @@ MistraltonCity_Init_SkylaJuniperMeeting:
     // "There's someone I want you to\nmeet in Opelucid City,[f000]븀\u0000\nbut we can't get through[f000]븀\u0000\nTwist Mountain right now.[f000]븁\u0000\nWe'll just make a quick flight\nover to Lentimas Town![f000]븁\u0000\nI'll be waiting for you in\nMistralton Cargo Service![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_TheresSomeoneWantMeet, 4, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0940
+    ActorCommandExec 4, MistraltonCity_Movement_SkylaJuniperMeeting_Npc4_2
     ActorCommandWait
     // "Skyla: Hey! Professor! Wait up![f000]븁\u0000\nHonestly... She just does\neverything at her own pace![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_SkylaHeyProfessorWait, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_09B0
-    ActorCommandExec 255, Movement_09A8
+    ActorCommandExec 3, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_4
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
     // "OK! You come, too![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_OkComeToo, 3, 0, 0
@@ -436,9 +436,9 @@ L_071F:
     FlagReset EVENT_FLAG_0x02ff
 
 L_0731:
-    ActorCommandExec 3, Movement_094C
+    ActorCommandExec 3, MistraltonCity_Movement_SkylaJuniperMeeting_Npc3
     VMSleep 16
-    ActorCommandExec 255, Movement_0988
+    ActorCommandExec 255, MistraltonCity_Movement_DuckletTreasure_Player_2
     ActorCommandWait
     ActorDelete 3
     ActorDelete 4
@@ -475,7 +475,7 @@ MistraltonCity_Init_GoToUndella:
     SEPlay SEQ_SE_KAIDAN
     ActorSetGPosition 3, 78, 0, 268, 1
     SEWait
-    ActorCommandExec 255, Movement_09A8
+    ActorCommandExec 255, MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3
     ActorCommandWait
     ActorWalkRoute 3, 78, 269, 4, 8, 1
     ActorCommandWait
@@ -498,7 +498,7 @@ MistraltonCity_Event_ArriveFromUndella:
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_PleaseKeepSecretFrom, 3, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_0914
+    ActorCommandExec 3, MistraltonCity_Movement_ArriveFromUndella_Npc3
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 3
@@ -596,64 +596,64 @@ MistraltonCity_Npc_GreenhouseWorker:
     VMHalt
     .balign 4, 0
 
-Movement_0914:
+MistraltonCity_Movement_ArriveFromUndella_Npc3:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_091C:
+MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0928:
+MistraltonCity_Movement_JuniperSkylaPokedex_Player:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0934:
+MistraltonCity_Movement_SkylaJuniperMeeting_Npc4_1:
     Move MOVEMENT_WALK_UP_8F, 9
     Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
-Movement_0940:
+MistraltonCity_Movement_SkylaJuniperMeeting_Npc4_2:
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
-Movement_094C:
+MistraltonCity_Movement_SkylaJuniperMeeting_Npc3:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0958:
+MistraltonCity_Movement_DuckletTreasure_Youngster_1:
     Move MOVEMENT_WALK_LEFT_4F, 7
     MoveEnd
 
-Movement_0960:
+MistraltonCity_Movement_DuckletTreasure_Lass_1:
     Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
-Movement_0968:
+MistraltonCity_Movement_DuckletTreasure_Npc8_1:
     Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
-Movement_0970:
+MistraltonCity_Movement_DuckletTreasure_Youngster_2:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0978:
+MistraltonCity_Movement_DuckletTreasure_Lass_2:
     Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
-Movement_0980:
+MistraltonCity_Movement_DuckletTreasure_Npc8_2:
     Move MOVEMENT_WALK_DOWN_3F, 7
     MoveEnd
 
-Movement_0988:
+MistraltonCity_Movement_DuckletTreasure_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0990:
+MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     VMHalt
@@ -664,15 +664,15 @@ Movement_0990:
     Move MOVEMENT_STAY_WALK_LEFT_16F, 1
     MoveEnd
 
-Movement_09A8:
+MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_09B0:
+MistraltonCity_Movement_JuniperSkylaPokedex_Npc4_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_09B8:
+MistraltonCity_Movement_DuckletTreasure_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1

@@ -70,10 +70,10 @@ Route4_16_Trigger_ColressBattle:
     VMStackPushConst 407
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_011E
-    ActorCommandExec 14, Movement_03DC
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_1
     ActorCommandWait
-    ActorCommandExec 14, Movement_03E8
-    ActorCommandExec 255, Movement_040C
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_2
+    ActorCommandExec 255, Route4_16_Movement_ColressBattle_Player_1
     ActorCommandWait
     VMJump L_01DE
 
@@ -83,10 +83,10 @@ L_011E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0161
     ActorWalkRoute 14, 406, 577, 0, 8, 0
-    ActorCommandExec 255, Movement_064C
+    ActorCommandExec 255, Route4_16_Movement_ColressBattle_Player_2
     ActorCommandWait
-    ActorCommandExec 14, Movement_0694
-    ActorCommandExec 255, Movement_069C
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_3
+    ActorCommandExec 255, Route4_16_Movement_ColressBattle_Player_3
     ActorCommandWait
     VMJump L_01DE
 
@@ -95,10 +95,10 @@ L_0161:
     VMStackPushConst 406
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0196
-    ActorCommandExec 14, Movement_03F0
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_4
     ActorCommandWait
-    ActorCommandExec 14, Movement_0694
-    ActorCommandExec 255, Movement_03FC
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_3
+    ActorCommandExec 255, Route4_16_Movement_ColressBattle_Player_4
     ActorCommandWait
     VMJump L_01DE
 
@@ -106,12 +106,12 @@ L_0196:
     WorkSub 0x8022, 1
     ActorWalkRoute 14, 0x8021, 0x8022, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 14, Movement_068C
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_5
     ActorCommandWait
     ActorWalkRoute 14, 406, 577, 4, 8, 0
     ActorWalkRoute 255, 405, 577, 4, 8, 1
     ActorCommandWait
-    ActorCommandExec 14, Movement_0694
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_3
     ActorCommandWait
 
 L_01DE:
@@ -120,51 +120,51 @@ L_01DE:
     // "These are not mere rocks, but\nthe Pokémon known as Crustle.[f000]븁\u0000\nObserve.[f000]븁\u0000\nWith this device I created\nto energize Pokémon, I'll...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route416_Text_TheseNotMereRocks, 14, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 14, Movement_0684
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_6
     VMSleep 4
-    ActorCommandExec 255, Movement_0684
+    ActorCommandExec 255, Route4_16_Movement_ColressBattle_Npc14_6
     ActorCommandWait
     SEPlay SEQ_SE_SHINKA_W025
-    ActorCommandExec 14, Movement_041C
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_7
     ActorCommandWait
     SEWait
-    ActorCommandExec 15, Movement_0430
-    ActorCommandExec 17, Movement_0424
-    ActorCommandExec 18, Movement_068C
+    ActorCommandExec 15, Route4_16_Movement_ColressBattle_Npc15
+    ActorCommandExec 17, Route4_16_Movement_ColressBattle_Npc17
+    ActorCommandExec 18, Route4_16_Movement_ColressBattle_Npc14_5
     VMSleep 4
-    ActorCommandExec 16, Movement_0424
-    ActorCommandExec 19, Movement_068C
+    ActorCommandExec 16, Route4_16_Movement_ColressBattle_Npc17
+    ActorCommandExec 19, Route4_16_Movement_ColressBattle_Npc14_5
     VMSleep 4
-    ActorCommandExec 21, Movement_0424
-    ActorCommandExec 20, Movement_068C
+    ActorCommandExec 21, Route4_16_Movement_ColressBattle_Npc17
+    ActorCommandExec 20, Route4_16_Movement_ColressBattle_Npc14_5
     VMSleep 4
-    ActorCommandExec 22, Movement_068C
+    ActorCommandExec 22, Route4_16_Movement_ColressBattle_Npc14_5
     ActorCommandWait
-    ActorCommandExec 20, Movement_0444
+    ActorCommandExec 20, Route4_16_Movement_ColressBattle_Npc20
     VMSleep 4
-    ActorCommandExec 21, Movement_043C
-    ActorCommandExec 15, Movement_043C
-    ActorCommandExec 16, Movement_043C
+    ActorCommandExec 21, Route4_16_Movement_ColressBattle_Npc21
+    ActorCommandExec 15, Route4_16_Movement_ColressBattle_Npc21
+    ActorCommandExec 16, Route4_16_Movement_ColressBattle_Npc21
     VMSleep 4
-    ActorCommandExec 19, Movement_043C
+    ActorCommandExec 19, Route4_16_Movement_ColressBattle_Npc21
     VMSleep 4
-    ActorCommandExec 17, Movement_043C
+    ActorCommandExec 17, Route4_16_Movement_ColressBattle_Npc21
     VMSleep 4
-    ActorCommandExec 18, Movement_043C
-    ActorCommandExec 22, Movement_043C
+    ActorCommandExec 18, Route4_16_Movement_ColressBattle_Npc21
+    ActorCommandExec 22, Route4_16_Movement_ColressBattle_Npc21
     ActorCommandWait
     // "Colress: Those Crustle...[f000]븁\u0000\nWere they just lying here,\nout of energy, with their[f000]븀\u0000\nboulders on their backs?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route416_Text_ColressThoseCrustleWere, 14, 0, 0
     MessageWindowCloseAll
     BGMPlay SEQ_BGM_E_ACHROMA
-    ActorCommandExec 14, Movement_0694
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_3
     VMSleep 4
-    ActorCommandExec 255, Movement_069C
+    ActorCommandExec 255, Route4_16_Movement_ColressBattle_Player_3
     ActorCommandWait
     // "Team Plasma said we should recognize\nthe potential in Pokémon and[f000]븀\u0000\nliberate them from humans.[f000]븁\u0000\nI disagree.[f000]븁\u0000\nConversely, it should be humans who bring\nout the hidden potential in Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route416_Text_TeamPlasmaSaidWe, 14, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 14, Movement_041C
+    ActorCommandExec 14, Route4_16_Movement_ColressBattle_Npc14_7
     ActorCommandWait
     WordSetPlayerName 0
     // "Now that I think of it,\nI never asked your name.[f000]븁\u0000\n...\n...[f000]븁\u0000\n[f000]Ā\u0001\u0000...\nI'll remember that name.[f000]븁\u0000\nWell then, I will test you to see if\nyou're a Trainer who can bring out[f000]븀\u0000\nthe hidden potential of Pokémon![f000]븁\u0000"
@@ -201,7 +201,7 @@ L_0338:
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 14, 406, 563, 4, 8, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_0684
+    ActorCommandExec 255, Route4_16_Movement_ColressBattle_Npc14_6
     ActorCommandWait
     BGMChangeMap
     ActorDelete 14
@@ -222,51 +222,51 @@ L_0338:
     VMHalt
     .balign 4, 0
 
-Movement_03DC:
+Route4_16_Movement_ColressBattle_Npc14_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03E8:
+Route4_16_Movement_ColressBattle_Npc14_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_03F0:
+Route4_16_Movement_ColressBattle_Npc14_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03FC:
+Route4_16_Movement_ColressBattle_Player_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_040C:
+Route4_16_Movement_ColressBattle_Player_1:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_041C:
+Route4_16_Movement_ColressBattle_Npc14_7:
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_0424:
+Route4_16_Movement_ColressBattle_Npc17:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0430:
+Route4_16_Movement_ColressBattle_Npc15:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_043C:
+Route4_16_Movement_ColressBattle_Npc21:
     Move MOVEMENT_WALK_UP_8F, 12
     MoveEnd
 
-Movement_0444:
+Route4_16_Movement_ColressBattle_Npc20:
     Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
 
@@ -461,7 +461,7 @@ L_063B:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_064C:
+Route4_16_Movement_ColressBattle_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -480,19 +480,19 @@ Movement_064C:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0684:
+Route4_16_Movement_ColressBattle_Npc14_6:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_068C:
+Route4_16_Movement_ColressBattle_Npc14_5:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0694:
+Route4_16_Movement_ColressBattle_Npc14_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_069C:
+Route4_16_Movement_ColressBattle_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

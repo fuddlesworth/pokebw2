@@ -16,7 +16,7 @@ Route22_Trigger_ColressTerrakion:
     // "The one radiating such a\ntremendous presence before you[f000]븀\u0000\nis none other than Terrakion![f000]븁\u0000"
     InfoMessage Route22_Text_OneRadiatingSuchTremendous, 1
     InfoMessageClose
-    ActorCommandExec 255, Movement_0550
+    ActorCommandExec 255, Route22_Movement_ColressTerrakion_Player_1
     ActorCommandWait
     PlayerGetDirection 0x8020
     WorkCmpConst 0x8020, 2
@@ -24,7 +24,7 @@ Route22_Trigger_ColressTerrakion:
     VMJump L_0058
 
 L_004A:
-    ActorCommandExec 255, Movement_0558
+    ActorCommandExec 255, Route22_Movement_ColressTerrakion_Player_2
     VMJump L_0079
 
 L_0058:
@@ -33,7 +33,7 @@ L_0058:
     VMJump L_0079
 
 L_006B:
-    ActorCommandExec 255, Movement_0570
+    ActorCommandExec 255, Route22_Movement_ColressTerrakion_Player_3
     VMJump L_0079
 
 L_0079:
@@ -76,7 +76,7 @@ L_0106:
     VMJumpIf CMP_STACK, L_0133
     ActorWalkRoute 7, 729, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 7, Movement_0560
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_1
     ActorCommandWait
 
 L_0133:
@@ -92,7 +92,7 @@ L_014C:
     VMStackPushConst 724
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0169
-    ActorCommandExec 7, Movement_0568
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_2
     ActorCommandWait
 
 L_0169:
@@ -107,7 +107,7 @@ L_016F:
     VMJump L_019E
 
 L_0190:
-    ActorCommandExec 7, Movement_0570
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Player_3
     VMJump L_01CC
 
 L_019E:
@@ -118,7 +118,7 @@ L_019E:
     VMJump L_01CC
 
 L_01BE:
-    ActorCommandExec 7, Movement_0558
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Player_2
     VMJump L_01CC
 
 L_01CC:
@@ -131,7 +131,7 @@ L_01CC:
     VMJump L_01FD
 
 L_01EF:
-    ActorCommandExec 7, Movement_0560
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_1
     VMJump L_022B
 
 L_01FD:
@@ -142,7 +142,7 @@ L_01FD:
     VMJump L_022B
 
 L_021D:
-    ActorCommandExec 7, Movement_0568
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_2
     VMJump L_022B
 
 L_022B:
@@ -170,7 +170,7 @@ L_0272:
     VMJump L_0293
 
 L_0285:
-    ActorCommandExec 7, Movement_0590
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_3
     VMJump L_02C1
 
 L_0293:
@@ -181,7 +181,7 @@ L_0293:
     VMJump L_02C1
 
 L_02B3:
-    ActorCommandExec 7, Movement_0580
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_4
     VMJump L_02C1
 
 L_02C1:
@@ -206,7 +206,7 @@ L_0308:
     EvCameraMoveTo 9688, 0, 0xed000, 0x2db8000, 0xfffefff1, 0x8a8000, 40
     ActorWalkRoute 7, 730, 138, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 7, Movement_05A8
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_5
     VMJump L_0394
 
 L_033E:
@@ -220,7 +220,7 @@ L_035E:
     EvCameraMoveTo 9688, 0, 0xed000, 0x2d48000, 0, 0x918000, 40
     ActorWalkRoute 7, 724, 144, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 7, Movement_0598
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_6
     VMJump L_0394
 
 L_0394:
@@ -229,7 +229,7 @@ L_0394:
     // "Now that I think about it![f000]븁\u0000\nIn the Seaside Cave on Route 21,\nI saw something that reminded[f000]븀\u0000\nme of when we met on Route 4.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route22_Text_NowThinkAboutSeaside, 7, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_05D8
+    ActorCommandExec 7, Route22_Movement_ColressTerrakion_Npc7_7
     ActorCommandWait
     EvCameraReturn 30
     WorkCmpConst 0x8021, 727
@@ -346,45 +346,45 @@ L_0546:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0550:
+Route22_Movement_ColressTerrakion_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0558:
+Route22_Movement_ColressTerrakion_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0560:
+Route22_Movement_ColressTerrakion_Npc7_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0568:
+Route22_Movement_ColressTerrakion_Npc7_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0570:
+Route22_Movement_ColressTerrakion_Player_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0580:
+Route22_Movement_ColressTerrakion_Npc7_4:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0590:
+Route22_Movement_ColressTerrakion_Npc7_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0598:
+Route22_Movement_ColressTerrakion_Npc7_6:
     Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
 
-Movement_05A8:
+Route22_Movement_ColressTerrakion_Npc7_5:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_16F, 1
@@ -401,7 +401,7 @@ Movement_05A8:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_05D8:
+Route22_Movement_ColressTerrakion_Npc7_7:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 3

@@ -118,14 +118,14 @@ L_0194:
 
 MedalBox_Global_FloccesyIntro:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_07A0
+    ActorCommandExec 255, MedalBox_Movement_FloccesyIntro_Player_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0348
+    ActorCommandExec 1, MedalBox_Movement_FloccesyIntro_Npc1_1
     ActorCommandWait
     ActorWalkRoute 1, 107, 664, 1, 8, 1
     ActorCommandWait
     VMCall L_0299
-    ActorCommandExec 1, Movement_0354
+    ActorCommandExec 1, MedalBox_Movement_FloccesyIntro_Npc1_2
     ActorCommandWait
     ActorDelete 1
     FlagSet EVENT_FLAG_0x02da
@@ -138,7 +138,7 @@ MedalBox_Global_FloccesyIntro:
     ActorSetGPosition 0, 107, 2, 661, 1
     SEWait
     ActorWalkRoute 0, 107, 662, 1, 8, 0
-    ActorCommandExec 255, Movement_07E0
+    ActorCommandExec 255, MedalBox_Movement_FloccesyIntro_Player_2
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8029, 1
     BMHndAnimWait 0x8029
@@ -147,12 +147,12 @@ MedalBox_Global_FloccesyIntro:
     // "Alder: [f000]Ā\u0001\u0000![f000]븁\u0000\nAs for the newly opened Pokémon Gym\nin Aspertia City, I heard a new[f000]븀\u0000\nGym Leader has arrived there.[f000]븁\u0000\nYou should go and test how\nstrong you've become![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10635_Text_AlderNewlyOpenedPokemon, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_07E0
+    ActorCommandExec 0, MedalBox_Movement_FloccesyIntro_Player_2
     ActorCommandWait
     BMCreateHandleByGPosition 0x8029, 1, 107, 661
     BMHndAudioVisualAnimPlay 0x8029, 0
     BMHndAnimWait 0x8029
-    ActorCommandExec 0, Movement_07A8
+    ActorCommandExec 0, MedalBox_Movement_FloccesyIntro_Npc0
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
@@ -215,12 +215,12 @@ L_0335:
     VMReturn
     .balign 4, 0
 
-Movement_0348:
+MedalBox_Movement_FloccesyIntro_Npc1_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0354:
+MedalBox_Movement_FloccesyIntro_Npc1_2:
     Move MOVEMENT_WALK_DOWN_8F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 5
@@ -548,11 +548,11 @@ L_0771:
     VMReturn
     .balign 4, 0
 
-Movement_07A0:
+MedalBox_Movement_FloccesyIntro_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_07A8:
+MedalBox_Movement_FloccesyIntro_Npc0:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -571,7 +571,7 @@ Movement_07A8:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_07E0:
+MedalBox_Movement_FloccesyIntro_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1

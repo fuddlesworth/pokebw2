@@ -48,7 +48,7 @@ CasteliaCityGym_Event_InsectEffect:
     VMJump L_00BD
 
 L_00AF:
-    ActorCommandExec 255, Movement_0280
+    ActorCommandExec 255, CasteliaCityGym_Movement_InsectEffect_Player_1
     VMJump L_00FF
 
 L_00BD:
@@ -57,7 +57,7 @@ L_00BD:
     VMJump L_00DE
 
 L_00D0:
-    ActorCommandExec 255, Movement_02A0
+    ActorCommandExec 255, CasteliaCityGym_Movement_InsectEffect_Player_2
     VMJump L_00FF
 
 L_00DE:
@@ -66,12 +66,12 @@ L_00DE:
     VMJump L_00FF
 
 L_00F1:
-    ActorCommandExec 255, Movement_02C0
+    ActorCommandExec 255, CasteliaCityGym_Movement_InsectEffect_Player_3
     VMJump L_00FF
 
 L_00FF:
     ActorCommandWait
-    ActorCommandExec 255, Movement_0318
+    ActorCommandExec 255, CasteliaCityGym_Movement_InsectEffect_Player_4
     ActorCommandWait
     WorkSetConst 0x8020, 0
     VMHalt
@@ -81,14 +81,14 @@ CasteliaCityGym_Event_Placeholder:
     WorkSetConst 0x8022, 0
     WorkGet 0x8021, 0x8000
     WorkGet 0x8022, 0x8001
-    ActorCommandExec 255, Movement_0320
+    ActorCommandExec 255, CasteliaCityGym_Movement_Placeholder_Player_1
     ActorCommandWait
     WorkCmpConst 0x8022, 1
     VMJumpIf CMP_EQ, L_0148
     VMJump L_0156
 
 L_0148:
-    ActorCommandExec 255, Movement_02E0
+    ActorCommandExec 255, CasteliaCityGym_Movement_Placeholder_Player_2
     VMJump L_0198
 
 L_0156:
@@ -97,7 +97,7 @@ L_0156:
     VMJump L_0177
 
 L_0169:
-    ActorCommandExec 255, Movement_02E8
+    ActorCommandExec 255, CasteliaCityGym_Movement_Placeholder_Player_3
     VMJump L_0198
 
 L_0177:
@@ -106,7 +106,7 @@ L_0177:
     VMJump L_0198
 
 L_018A:
-    ActorCommandExec 255, Movement_02F0
+    ActorCommandExec 255, CasteliaCityGym_Movement_Placeholder_Player_4
     VMJump L_0198
 
 L_0198:
@@ -133,7 +133,7 @@ L_01E3:
 L_01EF:
     FadeInBlackQ
     FadeWait
-    ActorCommandExec 255, Movement_02F8
+    ActorCommandExec 255, CasteliaCityGym_Movement_ExitToGym2_Player
     SEPlay SEQ_SE_GYM_M03
     ActorCommandWait
     WorkSetConst 0x8024, 0
@@ -141,7 +141,7 @@ L_01EF:
     VMHalt
 
 CasteliaCityGym_Event_InsectObject:
-    ActorCommandExec 255, Movement_0320
+    ActorCommandExec 255, CasteliaCityGym_Movement_Placeholder_Player_1
     ActorCommandWait
     VMStackPushFlag EVENT_FLAG_0x0109
     VMStackPushConst 0
@@ -152,13 +152,13 @@ CasteliaCityGym_Event_InsectObject:
     FlagSet EVENT_FLAG_0x0109
 
 L_023A:
-    ActorCommandExec 255, Movement_0300
+    ActorCommandExec 255, CasteliaCityGym_Movement_InsectObject_Player
     SEPlay SEQ_SE_GYM_M03
     ActorCommandWait
     VMHalt
 
 CasteliaCityGym_Event_Placeholder2:
-    ActorCommandExec 255, Movement_030C
+    ActorCommandExec 255, CasteliaCityGym_Movement_Placeholder2_Player
     SEPlay SEQ_SE_GYM_M03
     ActorCommandWait
     VMHalt
@@ -175,7 +175,7 @@ L_025A:
     SEPlay SEQ_SE_GYM_M06
     VMReturn
 
-Movement_0280:
+CasteliaCityGym_Movement_InsectEffect_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_UP_2F, 2
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -185,7 +185,7 @@ Movement_0280:
     Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
-Movement_02A0:
+CasteliaCityGym_Movement_InsectEffect_Player_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_LEFT_2F, 2
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -195,7 +195,7 @@ Movement_02A0:
     Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
-Movement_02C0:
+CasteliaCityGym_Movement_InsectEffect_Player_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_2F, 2
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -205,49 +205,49 @@ Movement_02C0:
     Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
-Movement_02E0:
+CasteliaCityGym_Movement_Placeholder_Player_2:
     Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
-Movement_02E8:
+CasteliaCityGym_Movement_Placeholder_Player_3:
     Move MOVEMENT_WAIT_1F, 1
     MoveEnd
 
-Movement_02F0:
+CasteliaCityGym_Movement_Placeholder_Player_4:
     Move MOVEMENT_WAIT_2F, 1
     MoveEnd
 
-Movement_02F8:
+CasteliaCityGym_Movement_ExitToGym2_Player:
     Move MOVEMENT_JUMP_LEFT_1_G8F, 1
     MoveEnd
 
-Movement_0300:
+CasteliaCityGym_Movement_InsectObject_Player:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
-Movement_030C:
+CasteliaCityGym_Movement_Placeholder2_Player:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_1F, 1
     MoveEnd
 
-Movement_0318:
+CasteliaCityGym_Movement_InsectEffect_Player_4:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0320:
+CasteliaCityGym_Movement_Placeholder_Player_1:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 CasteliaCityGym_Trigger_HarlequinJackBattle:
     ActorsPauseAll
     GymInsectPlayObject 1
-    ActorCommandExec 255, Movement_03B0
+    ActorCommandExec 255, CasteliaCityGym_Movement_HarlequinJackBattle_Player
     VMCall L_025A
     ActorCommandWait
     FlagSet EVENT_FLAG_0x010a
     TrainerBGMPlayPush TRAINER_HARLEQUIN_JACK
-    ActorCommandExec 0, Movement_03B8
+    ActorCommandExec 0, CasteliaCityGym_Movement_HarlequinJackBattle_Harlequin233_1
     ActorCommandWait
     // "When the cocoon breaks open,\nthe one that pops out is--moi![f000]븁\u0000\nOn that note, have a battle with moi![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_WhenCocoonBreaksOpen, 0, 0, 0
@@ -269,7 +269,7 @@ L_038B:
     // "Hiding makes battle instincts dull,\nyou know.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_HidingMakesBattleInstincts, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_03C4
+    ActorCommandExec 0, CasteliaCityGym_Movement_HarlequinJackBattle_Harlequin233_2
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x409d, 1
     FinishAllEvents
@@ -277,16 +277,16 @@ L_038B:
     VMHalt
     .balign 4, 0
 
-Movement_03B0:
+CasteliaCityGym_Movement_HarlequinJackBattle_Player:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_03B8:
+CasteliaCityGym_Movement_HarlequinJackBattle_Harlequin233_1:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_03C4:
+CasteliaCityGym_Movement_HarlequinJackBattle_Harlequin233_2:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1

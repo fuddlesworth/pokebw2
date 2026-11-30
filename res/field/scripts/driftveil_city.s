@@ -87,19 +87,19 @@ DriftveilCity_Init_SetPosition:
 
 DriftveilCity_Init_ClayScene:
     ActorsPauseAll
-    ActorCommandExec 5, Movement_0274
+    ActorCommandExec 5, DriftveilCity_Movement_ClayScene_Npc5_1
     VMSleep 16
     ActorWalkRoute 255, 213, 403, 1, 8, 0
-    ActorCommandExec 6, Movement_0E24
+    ActorCommandExec 6, DriftveilCity_Movement_ClayScene_Npc6_1
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: You got a Gym Badge, too!\nI knew you could do it![f000]븁\u0000\nYou know... My partners are the reason\nI was able to get that Badge.[f000]븁\u0000\nBut I'm sure there's more connecting\nus to each other than Poké Balls![f000]븁\u0000\nIf that's all there is, the stolen\nPurrloin's feelings will never be[f000]븀\u0000\nwhat they were![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_GotGymBadgeToo, 5, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0280
+    ActorCommandExec 6, DriftveilCity_Movement_ClayScene_Npc6_2
     VMSleep 16
-    ActorCommandExec 5, Movement_0E34
-    ActorCommandExec 255, Movement_0E34
+    ActorCommandExec 5, DriftveilCity_Movement_ClayScene_Npc5_2
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Npc5_2
     ActorCommandWait
     // "Clay: Oh, so you two squirts\nknow each other, huh?[f000]븁\u0000\nYa both ain't bad, so\nI wanna show ya somethin'.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_ClayOhTwoSquirts, 6, 3, 0
@@ -116,17 +116,17 @@ DriftveilCity_Init_ClayScene:
     // "Clay: Ya ever heard of the\nPokémon World Tournament?[f000]븁\u0000\nTrainers from all over the world\ngather on up to see who's toughest![f000]븁\u0000\nWell then, I'll be waitin' for you at the\nsouth end of town![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_ClayYaEverHeard, 6, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_029C
+    ActorCommandExec 6, DriftveilCity_Movement_ClayScene_Npc6_3
     ActorCommandWait
-    ActorCommandExec 255, Movement_0E2C
-    ActorCommandExec 5, Movement_0E24
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Player
+    ActorCommandExec 5, DriftveilCity_Movement_ClayScene_Npc6_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: A tournament\nto decide who's strongest, huh?[f000]븁\u0000\nRight on!\nIt's time for some special training![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_TournamentDecideWhosStrongest, 5, 6, 0
     MessageWindowCloseAll
     ActorWalkRoute 5, 202, 405, 1, 4, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_0E34
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Npc5_2
     ActorCommandWait
     ActorDelete 6
     ActorDelete 5
@@ -143,12 +143,12 @@ DriftveilCity_Init_ClayScene:
     VMHalt
     .balign 4, 0
 
-Movement_0274:
+DriftveilCity_Movement_ClayScene_Npc5_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0280:
+DriftveilCity_Movement_ClayScene_Npc6_2:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
@@ -157,7 +157,7 @@ Movement_0280:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_029C:
+DriftveilCity_Movement_ClayScene_Npc6_3:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
@@ -174,7 +174,7 @@ DriftveilCity_Trigger_TeamPlasmaArrival:
     VMStackPushConst 432
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_02E9
-    ActorCommandExec 255, Movement_0E34
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Npc5_2
     ActorCommandWait
 
 L_02E9:
@@ -198,7 +198,7 @@ L_0304:
     ActorWalkRoute 3, 218, 432, 1, 4, 1
     VMSleep 7
     SEPlay SEQ_SE_FLD_04
-    ActorCommandExec 2, Movement_04B0
+    ActorCommandExec 2, DriftveilCity_Movement_TeamPlasmaArrival_Npc2
     ActorCommandWait
     SEWait
     // "Team Plasma: People don't understand\nour just cause![f000]븁\u0000\nDon't they call you a villain\nwho was plotting world domination?[f000]븁\u0000\nEven though you quit Team Plasma, people\nare still really cold to you, right?[f000]븁\u0000\nSo, you might as well just come\nsteal Pokémon with us and[f000]븀\u0000\ntake over the world![f000]븁\u0000\nThe people who are mean to you now\nwill be groveling at your feet[f000]븀\u0000\nand saying how great you are![f000]븁\u0000"
@@ -215,21 +215,21 @@ L_0304:
     // "Hey![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_Hey, 5, 6, 1
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_04A4
-    ActorCommandExec 3, Movement_04A4
-    ActorCommandExec 2, Movement_04A4
+    ActorCommandExec 255, DriftveilCity_Movement_TeamPlasmaArrival_Player_1
+    ActorCommandExec 3, DriftveilCity_Movement_TeamPlasmaArrival_Player_1
+    ActorCommandExec 2, DriftveilCity_Movement_TeamPlasmaArrival_Player_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 5, 219, 432, 1, 4, 0
     VMSleep 28
-    ActorCommandExec 255, Movement_04D0
+    ActorCommandExec 255, DriftveilCity_Movement_TeamPlasmaArrival_Player_2
     VMSleep 20
     SEPlay SEQ_SE_W001_01
-    ActorCommandExec 3, Movement_04C0
-    ActorCommandExec 2, Movement_0E24
+    ActorCommandExec 3, DriftveilCity_Movement_TeamPlasmaArrival_TeamPlasmaGruntM
+    ActorCommandExec 2, DriftveilCity_Movement_ClayScene_Npc6_1
     ActorCommandWait
     SEWait
-    ActorCommandExec 255, Movement_0E34
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Npc5_2
     ActorCommandWait
     WordSetLoadRivalName 1
     // "Start talking, you Team Plasma trash![f000]븁\u0000"
@@ -267,24 +267,24 @@ L_0304:
     VMHalt
     .balign 4, 0
 
-Movement_04A4:
+DriftveilCity_Movement_TeamPlasmaArrival_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04B0:
+DriftveilCity_Movement_TeamPlasmaArrival_Npc2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_04C0:
+DriftveilCity_Movement_TeamPlasmaArrival_TeamPlasmaGruntM:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_4F, 2
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_04D0:
+DriftveilCity_Movement_TeamPlasmaArrival_Player_2:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
@@ -305,7 +305,7 @@ Movement_04D0:
 
 DriftveilCity_Trigger_RoodInvite:
     ActorsPauseAll
-    ActorCommandExec 2, Movement_0E44
+    ActorCommandExec 2, DriftveilCity_Movement_RoodInvite_Npc2
     ActorCommandWait
     // "Ex-Team Plasma: Sir, that's the person\nI was talking about![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_ExTeamPlasmaSir, 2, 5, 0
@@ -314,7 +314,7 @@ DriftveilCity_Trigger_RoodInvite:
     WorkAdd 0x8021, 1
     ActorWalkRoute 2, 0x8021, 0x8022, 1, 8, 1
     VMSleep 16
-    ActorCommandExec 4, Movement_0E2C
+    ActorCommandExec 4, DriftveilCity_Movement_ClayScene_Player
     ActorCommandWait
     // "Over here! This way![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_OverHereWay, 2, 5, 0
@@ -325,7 +325,7 @@ DriftveilCity_Trigger_RoodInvite:
     VMJump L_0587
 
 L_0579:
-    ActorCommandExec 255, Movement_064C
+    ActorCommandExec 255, DriftveilCity_Movement_RoodInvite_Player_1
     VMJump L_05C9
 
 L_0587:
@@ -334,7 +334,7 @@ L_0587:
     VMJump L_05A8
 
 L_059A:
-    ActorCommandExec 255, Movement_065C
+    ActorCommandExec 255, DriftveilCity_Movement_RoodInvite_Player_2
     VMJump L_05C9
 
 L_05A8:
@@ -343,13 +343,13 @@ L_05A8:
     VMJump L_05C9
 
 L_05BB:
-    ActorCommandExec 255, Movement_0668
+    ActorCommandExec 255, DriftveilCity_Movement_RoodInvite_Player_3
     VMJump L_05C9
 
 L_05C9:
     ActorWalkRoute 2, 198, 396, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 2, Movement_0E2C
+    ActorCommandExec 2, DriftveilCity_Movement_ClayScene_Player
     ActorCommandWait
     // "Rood: Oh! So you're interested\nin Team Plasma, are you?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_RoodOhYoureInterested, 4, 3, 0
@@ -380,18 +380,18 @@ L_0644:
     VMHalt
     .balign 4, 0
 
-Movement_064C:
+DriftveilCity_Movement_RoodInvite_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_065C:
+DriftveilCity_Movement_RoodInvite_Player_2:
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0668:
+DriftveilCity_Movement_RoodInvite_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
@@ -459,11 +459,11 @@ L_072F:
     FlagReset EVENT_FLAG_0x02cc
     ActorAdd 5
     ActorSetGPosition 5, 185, 2, 398, 3
-    ActorCommandExec 5, Movement_07DC
+    ActorCommandExec 5, DriftveilCity_Movement_RoodBattle_Npc5_1
     VMSleep 16
-    ActorCommandExec 255, Movement_0E34
-    ActorCommandExec 2, Movement_0E34
-    ActorCommandExec 4, Movement_0E34
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Npc5_2
+    ActorCommandExec 2, DriftveilCity_Movement_ClayScene_Npc5_2
+    ActorCommandExec 4, DriftveilCity_Movement_ClayScene_Npc5_2
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: He got away![f000]븁\u0000"
@@ -472,13 +472,13 @@ L_072F:
     // "Rood: And that is?[f000]븁\u0000\n...[f000]븁\u0000\nYour friend?\nHe may join us.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_RoodFriendHeMay, 4, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0DEC
+    ActorCommandExec 4, DriftveilCity_Movement_RoodBattle_Npc4
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 4
     SEWait
-    ActorCommandExec 255, Movement_07E4
-    ActorCommandExec 5, Movement_07EC
+    ActorCommandExec 255, DriftveilCity_Movement_RoodBattle_Player
+    ActorCommandExec 5, DriftveilCity_Movement_RoodBattle_Npc5_2
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40c3, 3
     FlagSet EVENT_FLAG_0x02cb
@@ -488,15 +488,15 @@ L_072F:
     VMReturn
     .balign 4, 0
 
-Movement_07DC:
+DriftveilCity_Movement_RoodBattle_Npc5_1:
     Move MOVEMENT_WALK_RIGHT_4F, 10
     MoveEnd
 
-Movement_07E4:
+DriftveilCity_Movement_RoodBattle_Player:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_07EC:
+DriftveilCity_Movement_RoodBattle_Npc5_2:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
@@ -968,26 +968,26 @@ DriftveilCity_Trigger_ConstructionBlock:
     VMStackPushConst 397
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0D77
-    ActorCommandExec 20, Movement_0DCC
+    ActorCommandExec 20, DriftveilCity_Movement_ConstructionBlock_Worker44_1
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0D6F
     VMSleep 16
-    ActorCommandExec 255, Movement_0E2C
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Player
 
 L_0D6F:
     ActorCommandWait
     VMJump L_0DA0
 
 L_0D77:
-    ActorCommandExec 20, Movement_0DD8
+    ActorCommandExec 20, DriftveilCity_Movement_ConstructionBlock_Worker44_2
     VMStackPush 0x8020
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0D9E
     VMSleep 16
-    ActorCommandExec 255, Movement_0E24
+    ActorCommandExec 255, DriftveilCity_Movement_ClayScene_Npc6_1
 
 L_0D9E:
     ActorCommandWait
@@ -996,32 +996,32 @@ L_0DA0:
     // "Construction on a shortcut\nto Twist Mountain has started.[f000]븁\u0000\nBut it's going to take a while\n'cause digging's difficult.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity_Text_ConstructionShortcutTwistMountain_2, 20, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0DF4
+    ActorCommandExec 255, DriftveilCity_Movement_ConstructionBlock_Player
     VMSleep 8
-    ActorCommandExec 20, Movement_0E3C
+    ActorCommandExec 20, DriftveilCity_Movement_ConstructionBlock_Worker44_3
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0DCC:
+DriftveilCity_Movement_ConstructionBlock_Worker44_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0DD8:
+DriftveilCity_Movement_ConstructionBlock_Worker44_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0DEC:
+DriftveilCity_Movement_RoodBattle_Npc4:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0DF4:
+DriftveilCity_Movement_ConstructionBlock_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -1038,23 +1038,23 @@ Movement_0DF4:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0E24:
+DriftveilCity_Movement_ClayScene_Npc6_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0E2C:
+DriftveilCity_Movement_ClayScene_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0E34:
+DriftveilCity_Movement_ClayScene_Npc5_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0E3C:
+DriftveilCity_Movement_ConstructionBlock_Worker44_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0E44:
+DriftveilCity_Movement_RoodInvite_Npc2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

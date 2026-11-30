@@ -75,23 +75,23 @@ VirbankCity_Trigger_RoxieIntro:
     // "???: Roxie,\ndon't try to stop me![f000]븁\u0000\nI'm off to Pokéstar Studios\nto live up to my true potential![f000]븁\u0000\nMy dream is to be a ship captain\nand a movie star![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieDontTryStop, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0214
+    ActorCommandExec 1, VirbankCity_Movement_RoxieIntro_Npc1_1
     ActorCommandWait
     // "Roxie: Get real!\nYou're a captain already, aren't you?[f000]븁\u0000\nIf that ship doesn't move,\nyou're going to cause lots of trouble![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieGetRealYoure, 1, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0254
+    ActorCommandExec 0, VirbankCity_Movement_RoxieIntro_Npc0_1
     ActorCommandWait
     // "Captain: Oh, dear daughter.[f000]븁\u0000\nYou split your time between your\nresponsibilities as a Gym Leader and[f000]븀\u0000\nwith your band, right?[f000]븀\u0000\nI can do that, too![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_CaptainOhDearDaughter, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_01E8
+    ActorCommandExec 0, VirbankCity_Movement_RoxieIntro_Npc0_2
     ActorCommandWait
     ActorDelete 0
     // "Roxie: AAAAAAH![f000]븁\u0000\nYou dim-witted...dense...dumb...daft...\ndippy...dorky...doltish DOOFUS![f000]븁\u0000\nDoing double duty isn't the problem!\nYou're causing problems for people![f000]븁\u0000\nKeeping people from getting where\nthey're going because of sheer[f000]븀\u0000\nselfishness is unforgivable![f000]븁\u0000\nI've HAD it!\nI'm going to the Gym![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieAaaaaahDimWitted, 1, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_01FC
+    ActorCommandExec 1, VirbankCity_Movement_RoxieIntro_Npc1_2
     ActorCommandWait
     ActorDelete 1
     EvCameraMoveToDefault 45
@@ -106,36 +106,36 @@ VirbankCity_Trigger_RoxieIntro:
     VMHalt
     .balign 4, 0
 
-Movement_01E8:
+VirbankCity_Movement_RoxieIntro_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_WALK_UP_8F, 10
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     MoveEnd
 
-Movement_01FC:
+VirbankCity_Movement_RoxieIntro_Npc1_2:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0204:
+VirbankCity_Movement_StudioGuard_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_020C:
+VirbankCity_Movement_RoxieMovie_Npc0_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0214:
+VirbankCity_Movement_RoxieIntro_Npc1_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_021C:
+VirbankCity_Movement_PlasmaConfrontation_TeamPlasmaGruntM:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_022C:
+VirbankCity_Movement_StudioGuard_Npc6_6:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -144,33 +144,33 @@ Movement_022C:
     .byte 0xfe
     .balign 4, 0
 
-Movement_023C:
+VirbankCity_Movement_PlasmaGrunt_Npc8_1:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0244:
+VirbankCity_Movement_PlasmaGrunt_Npc8_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_024C:
+VirbankCity_Movement_PlasmaGrunt_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0254:
+VirbankCity_Movement_RoxieIntro_Npc0_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_025C:
+VirbankCity_Movement_StudioGuard_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0264:
+VirbankCity_Movement_RoxieMovie_Npc1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0274:
+VirbankCity_Movement_RoxieMovie_Npc0_1:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_IDLE_8F, 1
@@ -277,9 +277,9 @@ VirbankCity_Trigger_StudioGuard:
     VMJump L_03AE
 
 L_0396:
-    ActorCommandExec 6, Movement_04C4
+    ActorCommandExec 6, VirbankCity_Movement_StudioGuard_Npc6_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_025C
+    ActorCommandExec 255, VirbankCity_Movement_StudioGuard_Player_1
     VMJump L_042F
 
 L_03AE:
@@ -288,9 +288,9 @@ L_03AE:
     VMJump L_03D9
 
 L_03C1:
-    ActorCommandExec 6, Movement_04D4
+    ActorCommandExec 6, VirbankCity_Movement_StudioGuard_Npc6_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_025C
+    ActorCommandExec 255, VirbankCity_Movement_StudioGuard_Player_1
     VMJump L_042F
 
 L_03D9:
@@ -299,9 +299,9 @@ L_03D9:
     VMJump L_0404
 
 L_03EC:
-    ActorCommandExec 6, Movement_04E0
+    ActorCommandExec 6, VirbankCity_Movement_StudioGuard_Npc6_3
     ActorCommandWait
-    ActorCommandExec 255, Movement_0254
+    ActorCommandExec 255, VirbankCity_Movement_RoxieIntro_Npc0_1
     VMJump L_042F
 
 L_0404:
@@ -310,9 +310,9 @@ L_0404:
     VMJump L_042F
 
 L_0417:
-    ActorCommandExec 6, Movement_04EC
+    ActorCommandExec 6, VirbankCity_Movement_StudioGuard_Npc6_4
     ActorCommandWait
-    ActorCommandExec 255, Movement_0254
+    ActorCommandExec 255, VirbankCity_Movement_RoxieIntro_Npc0_1
     VMJump L_042F
 
 L_042F:
@@ -320,14 +320,14 @@ L_042F:
     // "Past here is the charming wonderland--\nPokéstar Studios![f000]븁\u0000\nIt's a movie studio, but right\nnow auditions are in progress...[f000]븁\u0000\nThey're having a look at the captain's\nacting. No unauthorized people allowed![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_PastHereCharmingWonderland_2, 6, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0204
+    ActorCommandExec 255, VirbankCity_Movement_StudioGuard_Player_2
     ActorCommandWait
     WorkCmpConst 0x8020, 215
     VMJumpIf CMP_EQ, L_045C
     VMJump L_046A
 
 L_045C:
-    ActorCommandExec 6, Movement_04FC
+    ActorCommandExec 6, VirbankCity_Movement_StudioGuard_Npc6_5
     VMJump L_04B9
 
 L_046A:
@@ -338,7 +338,7 @@ L_046A:
     VMJump L_0498
 
 L_048A:
-    ActorCommandExec 6, Movement_022C
+    ActorCommandExec 6, VirbankCity_Movement_StudioGuard_Npc6_6
     VMJump L_04B9
 
 L_0498:
@@ -347,7 +347,7 @@ L_0498:
     VMJump L_04B9
 
 L_04AB:
-    ActorCommandExec 6, Movement_0508
+    ActorCommandExec 6, VirbankCity_Movement_StudioGuard_Npc6_7
     VMJump L_04B9
 
 L_04B9:
@@ -357,34 +357,34 @@ L_04B9:
     VMHalt
     .balign 4, 0
 
-Movement_04C4:
+VirbankCity_Movement_StudioGuard_Npc6_1:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04D4:
+VirbankCity_Movement_StudioGuard_Npc6_2:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_04E0:
+VirbankCity_Movement_StudioGuard_Npc6_3:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_04EC:
+VirbankCity_Movement_StudioGuard_Npc6_4:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04FC:
+VirbankCity_Movement_StudioGuard_Npc6_5:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0508:
+VirbankCity_Movement_StudioGuard_Npc6_7:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
@@ -424,7 +424,7 @@ L_0555:
     // "That's right!\nWe're Team Plasma![f000]븁\u0000\nTwo years ago...\nWe were betrayed by the man[f000]븀\u0000\nwe respected as our king and hero![f000]븁\u0000\nSo our conquest of the Unova region\nended in failure![f000]븁\u0000\nHowever! We'll never give up!\nWe will persevere![f000]븁\u0000\nWe already have another\nplan in motion.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_ThatsRightWereTeam, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_0214
+    ActorCommandExec 8, VirbankCity_Movement_RoxieIntro_Npc1_1
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Shut it![f000]븁\u0000\nYou guys are the worst.\nYou talk about saving Pokémon,[f000]븀\u0000\nbut you're just Pokémon thieves![f000]븀\u0000\nDon't think I'll ever forgive you![f000]븁\u0000"
@@ -439,16 +439,16 @@ L_0555:
     // "Team Plasma: Well, it's OK, isn't it?\nIf we steal their Pokémon...[f000]븁\u0000\nOK, kiddos, when you're\nready, give it your best shot![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaWellIts, 9, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_021C
+    ActorCommandExec 9, VirbankCity_Movement_PlasmaConfrontation_TeamPlasmaGruntM
     VMSleep 8
-    ActorCommandExec 11, Movement_021C
-    ActorCommandExec 10, Movement_021C
+    ActorCommandExec 11, VirbankCity_Movement_PlasmaConfrontation_TeamPlasmaGruntM
+    ActorCommandExec 10, VirbankCity_Movement_PlasmaConfrontation_TeamPlasmaGruntM
     ActorCommandWait
     VMSleep 20
-    ActorCommandExec 8, Movement_0214
-    ActorCommandExec 7, Movement_0214
+    ActorCommandExec 8, VirbankCity_Movement_RoxieIntro_Npc1_1
+    ActorCommandExec 7, VirbankCity_Movement_RoxieIntro_Npc1_1
     ActorCommandWait
-    ActorCommandExec 8, Movement_0988
+    ActorCommandExec 8, VirbankCity_Movement_PlasmaConfrontation_Npc8
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: I'll crush you\nand your new plans![f000]븁\u0000\nI can never forgive Team Plasma![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_IllCrushNewPlans, 8, 0, 0
@@ -470,7 +470,7 @@ VirbankCity_Npc_RoxieHelp:
     ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieHelpOut, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_025C
+    ActorCommandExec 7, VirbankCity_Movement_StudioGuard_Player_1
     ActorCommandWait
     VMJump L_0666
 
@@ -558,35 +558,35 @@ L_0769:
     CallTrainerLose
 
 L_076B:
-    ActorCommandExec 8, Movement_023C
-    ActorCommandExec 7, Movement_023C
+    ActorCommandExec 8, VirbankCity_Movement_PlasmaGrunt_Npc8_1
+    ActorCommandExec 7, VirbankCity_Movement_PlasmaGrunt_Npc8_1
     ActorCommandWait
-    ActorCommandExec 9, Movement_09B0
+    ActorCommandExec 9, VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_1
     VMSleep 8
-    ActorCommandExec 11, Movement_09B0
-    ActorCommandExec 10, Movement_09B0
+    ActorCommandExec 11, VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_1
+    ActorCommandExec 10, VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_1
     ActorCommandWait
     // "Team Plasma: I can't believe\nkids like these caught us off guard![f000]븁\u0000\nTch... Let's run![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, VirbankCity_Text_TeamPlasmaCantBelieve, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_09C0
+    ActorCommandExec 9, VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_2
     ActorCommandWait
-    ActorCommandExec 9, Movement_09CC
-    ActorCommandExec 255, Movement_0990
+    ActorCommandExec 9, VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_3
+    ActorCommandExec 255, VirbankCity_Movement_PlasmaGrunt_Player_1
     ActorCommandWait
     ActorWalkRoute 9, 228, 670, 1, 4, 0
     ActorWalkRoute 10, 228, 670, 1, 4, 1
     VMSleep 4
     ActorWalkRoute 11, 228, 670, 1, 4, 1
     VMSleep 16
-    ActorCommandExec 255, Movement_0254
-    ActorCommandExec 7, Movement_0254
-    ActorCommandExec 8, Movement_0254
+    ActorCommandExec 255, VirbankCity_Movement_RoxieIntro_Npc0_1
+    ActorCommandExec 7, VirbankCity_Movement_RoxieIntro_Npc0_1
+    ActorCommandExec 8, VirbankCity_Movement_RoxieIntro_Npc0_1
     ActorCommandWait
     ActorDelete 9
     ActorDelete 10
     ActorDelete 11
-    ActorCommandExec 8, Movement_021C
+    ActorCommandExec 8, VirbankCity_Movement_PlasmaConfrontation_TeamPlasmaGruntM
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Tsk!\nWhat a bunch of creeps![f000]븁\u0000"
@@ -595,7 +595,7 @@ L_076B:
     // "Roxie: Split up! You,\ngo check Route 20![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieSplitUpGo, 7, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_0930
+    ActorCommandExec 7, VirbankCity_Movement_PlasmaGrunt_Npc7
     ActorCommandWait
     ActorWalkRoute 7, 237, 669, 0, 8, 1
     ActorCommandWait
@@ -614,9 +614,9 @@ L_076B:
     ActorDelete 7
     ActorWalkRoute 8, 238, 670, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 8, Movement_0244
+    ActorCommandExec 8, VirbankCity_Movement_PlasmaGrunt_Npc8_2
     VMSleep 8
-    ActorCommandExec 255, Movement_024C
+    ActorCommandExec 255, VirbankCity_Movement_PlasmaGrunt_Player_2
     ActorCommandWait
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: That's...\na Hidden Machine, right?[f000]븀\u0000\nIt's Cut![f000]븁\u0000\nPokémon that know Cut\ncan use it even when they're not[f000]븀\u0000\nin battle to cut down small trees![f000]븁\u0000\nOh! But more importantly,\nlet's go after Team Plasma![f000]븁\u0000\nC’mon! We’re splitting up\nand searching Route 20![f000]븁\u0000"
@@ -624,7 +624,7 @@ L_076B:
     MessageWindowCloseAll
     ActorWalkRoute 8, 228, 670, 0, 4, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_0254
+    ActorCommandExec 255, VirbankCity_Movement_RoxieIntro_Npc0_1
     ActorCommandWait
     ActorDelete 8
     SEWait
@@ -648,7 +648,7 @@ L_0929:
     VMHalt
     .balign 4, 0
 
-Movement_0930:
+VirbankCity_Movement_PlasmaGrunt_Npc7:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 5
     Move MOVEMENT_WALK_LEFT_16F, 1
@@ -674,11 +674,11 @@ Movement_0930:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0988:
+VirbankCity_Movement_PlasmaConfrontation_Npc8:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
 
-Movement_0990:
+VirbankCity_Movement_PlasmaGrunt_Player_1:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
@@ -688,18 +688,18 @@ Movement_0990:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_09B0:
+VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_1:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_09C0:
+VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_2:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 4
     Move MOVEMENT_WALK_LEFT_4F, 1
     MoveEnd
 
-Movement_09CC:
+VirbankCity_Movement_PlasmaGrunt_TeamPlasmaGruntM_3:
     Move MOVEMENT_WALK_LEFT_4F, 2
     MoveEnd
 
@@ -807,7 +807,7 @@ VirbankCity_Trigger_RoxieMovie:
     // "Roxie: I thought your movie\nwas pretty good.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieThoughtMoviePretty, 1, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0274
+    ActorCommandExec 0, VirbankCity_Movement_RoxieMovie_Npc0_1
     ActorCommandWait
     // "Pop Roxie: So you saw it...[f000]븁\u0000\nThat movie was...[f000]븁\u0000\nNo, it wasn't the movie. It was me.\nI was so excited that I didn't really[f000]븀\u0000\nbecome Riolu-Man![f000]븁\u0000\nActing like that won't\nthrill or excite anyone...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_PopRoxieSawMovie, 0, 6, 0
@@ -815,9 +815,9 @@ VirbankCity_Trigger_RoxieMovie:
     // "Roxie: C'mon!\nDon't get down![f000]븁\u0000\nYou can keep trying while\nyou continue on as captain![f000]븁\u0000\nAs long as you don't cause anyone\ntrouble, I won't get mad.[f000]븁\u0000\nI don't know how the Pokéstar Studios\npeople feel about that, though![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_RoxieCmonDontGet, 1, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0254
+    ActorCommandExec 1, VirbankCity_Movement_RoxieIntro_Npc0_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0264
+    ActorCommandExec 1, VirbankCity_Movement_RoxieMovie_Npc1
     ActorCommandWait
     PlayerGetGPosition 0x8020, 0x8021
     WorkCmpConst 0x8021, 669
@@ -855,9 +855,9 @@ L_0B81:
     VMJump L_0BC6
 
 L_0BAA:
-    ActorCommandExec 1, Movement_0244
+    ActorCommandExec 1, VirbankCity_Movement_PlasmaGrunt_Npc8_2
     VMSleep 8
-    ActorCommandExec 255, Movement_024C
+    ActorCommandExec 255, VirbankCity_Movement_PlasmaGrunt_Player_2
     ActorCommandWait
     VMJump L_0C0E
 
@@ -875,9 +875,9 @@ L_0BDF:
     VMJump L_0C0E
 
 L_0BF2:
-    ActorCommandExec 1, Movement_024C
+    ActorCommandExec 1, VirbankCity_Movement_PlasmaGrunt_Player_2
     VMSleep 8
-    ActorCommandExec 255, Movement_0244
+    ActorCommandExec 255, VirbankCity_Movement_PlasmaGrunt_Npc8_2
     ActorCommandWait
     VMJump L_0C0E
 
@@ -916,16 +916,16 @@ L_0C76:
 L_0C82:
     ActorWalkRoute 1, 228, 0x8021, 1, 8, 1
     VMSleep 12
-    ActorCommandExec 255, Movement_0254
+    ActorCommandExec 255, VirbankCity_Movement_RoxieIntro_Npc0_1
     ActorCommandWait
     ActorDelete 1
     // "Pop Roxie: OK! I guess\nI'll do my best as a captain![f000]븁\u0000\nI'll excite and thrill everyone\nby barreling through rough waves![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_PopRoxieOkGuess, 0, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_025C
+    ActorCommandExec 255, VirbankCity_Movement_StudioGuard_Player_1
     ActorWalkRoute 0, 242, 669, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_020C
+    ActorCommandExec 0, VirbankCity_Movement_RoxieMovie_Npc0_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0

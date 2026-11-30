@@ -10,7 +10,7 @@ MusicalTheater3_Event_PropCase:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xe8000, 0x5d000, 0xf8000, 1
     EvCameraWait
-    ActorCommandExec 255, Movement_0214
+    ActorCommandExec 255, MusicalTheater3_Movement_PropCase_Player
     ActorCommandWait
     FadeInBlackQ
     EvCameraReturn 60
@@ -20,37 +20,37 @@ MusicalTheater3_Event_PropCase:
     // "Leaving the Prop Case behind...\nHuh. Did [f000]Ā\u0001\u0000 do that[f000]븀\u0000\naccidentally or on purpose?[f000]븁\u0000\nWhatever the reason, there's no doubt\nthat [f000]Ā\u0001\u0000 had a great talent[f000]븀\u0000\nfor coordinating Pokémon Props![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_LeavingPropCaseBehind, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0194
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_1
     ActorCommandWait
     // "Open the Prop Case--and voilà!\nColorful Props for Pokémon![f000]븁\u0000\nAw, yeah! It is time to play Dress Up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_OpenPropCaseVoil, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_021C
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_2
     ActorCommandWait
     // "The Top Hat is an elegant Prop that\nadds class to any Pokémon's head![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_TopHatElegantProp, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0240
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_3
     ActorCommandWait
     // "How about popping some cute\nBlue Barrettes on a Pokémon's ears?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_HowAboutPoppingSome, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0264
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_4
     ActorCommandWait
     // "The Square Glasses are eye catching.\nThey nicely frame a Pokémon's face![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_SquareGlassesEyeCatching, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_029C
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_5
     ActorCommandWait
     // "Maraca, Maraca, Maraca!\nIt's a sharp look for a Pokémon's arm.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_MaracaMaracaMaracaIts, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_02B8
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_6
     ActorCommandWait
     // "The Umber Belt accentuates a waistline!\nBelts are decorative as well as useful.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_UmberBeltAccentuatesWaistline, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_02E0
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_7
     ActorCommandWait
     // "Putting a Tie on a Pokémon's body makes\nit look dignified or charming--or both![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_PuttingTiePokemonsBody, 0, 0, 0
@@ -59,7 +59,7 @@ MusicalTheater3_Event_PropCase:
     // "In the meantime, we see in you a\nworthy successor to [f000]Ā\u0001\u0000.[f000]븁\u0000\nYes! You'll do!\nWith your talent and this Prop Case,[f000]븀\u0000\nwe foresee the rising of a future star![f000]븁\u0000\nProps to you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater3_Text_MeantimeWeSeeWorthy, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0320
+    ActorCommandExec 0, MusicalTheater3_Movement_PropCase_Npc0_8
     EvCameraMoveTo 9688, 0, 0xed000, 0xe8000, 0x5d000, 0xf8000, 30
     FadeOutBlack
     FadeWait
@@ -94,7 +94,7 @@ L_018C:
     VMHalt
     .balign 4, 0
 
-Movement_0194:
+MusicalTheater3_Movement_PropCase_Npc0_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
@@ -131,11 +131,11 @@ Movement_0194:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0214:
+MusicalTheater3_Movement_PropCase_Player:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_021C:
+MusicalTheater3_Movement_PropCase_Npc0_2:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_LEFT, 1
@@ -146,7 +146,7 @@ Movement_021C:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0240:
+MusicalTheater3_Movement_PropCase_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_LEFT, 1
@@ -157,7 +157,7 @@ Movement_0240:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0264:
+MusicalTheater3_Movement_PropCase_Npc0_4:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_DOWN, 1
@@ -173,7 +173,7 @@ Movement_0264:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_029C:
+MusicalTheater3_Movement_PropCase_Npc0_5:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -182,7 +182,7 @@ Movement_029C:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_02B8:
+MusicalTheater3_Movement_PropCase_Npc0_6:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_UP, 1
@@ -194,7 +194,7 @@ Movement_02B8:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_02E0:
+MusicalTheater3_Movement_PropCase_Npc0_7:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_LEFT, 1
@@ -212,7 +212,7 @@ Movement_02E0:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0320:
+MusicalTheater3_Movement_PropCase_Npc0_8:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_LEFT, 1

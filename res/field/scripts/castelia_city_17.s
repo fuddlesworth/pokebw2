@@ -11,7 +11,7 @@
 
 CasteliaCity17_Trigger_SchoolKidNeilBattle:
     ActorsPauseAll
-    ActorCommandExec 2, Movement_01DC
+    ActorCommandExec 2, CasteliaCity17_Movement_SchoolKidNeilBattle_Janitor_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -21,7 +21,7 @@ CasteliaCity17_Trigger_SchoolKidNeilBattle:
     WorkSub 0x8022, 1
     ActorWalkRoute 2, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 2, Movement_01CC
+    ActorCommandExec 2, CasteliaCity17_Movement_SchoolKidNeilBattle_Janitor_2
     ActorCommandWait
     VMJump L_0081
 
@@ -35,8 +35,8 @@ L_0081:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity17_Text_OhPokemonTrainerMet, 2, 5, 0
     MessageWindowCloseAll
     PlayerGetGPosition 0x8021, 0x8022
-    ActorCommandExec 2, Movement_019C
-    ActorCommandExec 1, Movement_01BC
+    ActorCommandExec 2, CasteliaCity17_Movement_SchoolKidNeilBattle_Janitor_3
+    ActorCommandExec 1, CasteliaCity17_Movement_SchoolKidNeilBattle_SchoolKidM
     ActorCommandWait
     VMStackPush 0x8021
     VMStackPushConst 11
@@ -45,7 +45,7 @@ L_0081:
     WorkSub 0x8022, 1
     ActorWalkRoute 1, 0x8021, 0x8022, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 1, Movement_01CC
+    ActorCommandExec 1, CasteliaCity17_Movement_SchoolKidNeilBattle_Janitor_2
     ActorCommandWait
     VMJump L_00F6
 
@@ -113,7 +113,7 @@ CasteliaCity17_Npc_SchoolKidPresident:
     VMHalt
     .balign 4, 0
 
-Movement_019C:
+CasteliaCity17_Movement_SchoolKidNeilBattle_Janitor_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
@@ -125,19 +125,19 @@ Movement_019C:
     .byte 0xfe
     .balign 4, 0
 
-Movement_01BC:
+CasteliaCity17_Movement_SchoolKidNeilBattle_SchoolKidM:
     Move MOVEMENT_WALK_LEFT_8F, 2
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_01CC:
+CasteliaCity17_Movement_SchoolKidNeilBattle_Janitor_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_01DC:
+CasteliaCity17_Movement_SchoolKidNeilBattle_Janitor_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

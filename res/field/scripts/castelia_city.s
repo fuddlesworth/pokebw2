@@ -40,7 +40,7 @@ CasteliaCity_Trigger_IrisCall:
     VMStackPushConst 11
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00A1
-    ActorCommandExec 0, Movement_0A0C
+    ActorCommandExec 0, CasteliaCity_Movement_IrisCall_Npc0_1
     ActorCommandWait
 
 L_00A1:
@@ -52,11 +52,11 @@ L_00A1:
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00D4
     DebugPrint 300
-    ActorCommandExec 0, Movement_010C
+    ActorCommandExec 0, CasteliaCity_Movement_IrisCall_Npc0_2
     VMJump L_00DC
 
 L_00D4:
-    ActorCommandExec 0, Movement_0114
+    ActorCommandExec 0, CasteliaCity_Movement_IrisCall_Npc0_3
 
 L_00DC:
     ActorCommandWait
@@ -72,11 +72,11 @@ L_00DC:
     ActorsUnpauseAll
     VMHalt
 
-Movement_010C:
+CasteliaCity_Movement_IrisCall_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 12
     MoveEnd
 
-Movement_0114:
+CasteliaCity_Movement_IrisCall_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 
@@ -85,7 +85,7 @@ CasteliaCity_Trigger_IrisHurry:
     // "Iris: This way! This way!\nC'mon! Have a look![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_IrisWayWayCmon, 12, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_015C
+    ActorCommandExec 12, CasteliaCity_Movement_IrisHurry_Npc12
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 12
@@ -99,7 +99,7 @@ CasteliaCity_Trigger_IrisHurry:
     VMHalt
     .balign 4, 0
 
-Movement_015C:
+CasteliaCity_Movement_IrisHurry_Npc12:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
@@ -108,7 +108,7 @@ CasteliaCity_Init_WelcomeToCastelia:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
-    ActorCommandExec 11, Movement_0A2C
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_1
     ActorCommandWait
     PlayerGetRailPosition 0x8024, 0x8025, 0x8026
     VMStackPush 0x8024
@@ -123,7 +123,7 @@ CasteliaCity_Init_WelcomeToCastelia:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01CB
-    ActorCommandExec 11, Movement_08D8
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_2
     VMJump L_03CD
 
 L_01CB:
@@ -139,7 +139,7 @@ L_01CB:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_020C
-    ActorCommandExec 11, Movement_08E4
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_3
     VMJump L_03CD
 
 L_020C:
@@ -155,7 +155,7 @@ L_020C:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_024D
-    ActorCommandExec 11, Movement_08F0
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_4
     VMJump L_03CD
 
 L_024D:
@@ -171,7 +171,7 @@ L_024D:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_028E
-    ActorCommandExec 11, Movement_08FC
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_5
     VMJump L_03CD
 
 L_028E:
@@ -187,7 +187,7 @@ L_028E:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02CF
-    ActorCommandExec 11, Movement_0908
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_6
     VMJump L_03CD
 
 L_02CF:
@@ -203,7 +203,7 @@ L_02CF:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0310
-    ActorCommandExec 11, Movement_0914
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_7
     VMJump L_03CD
 
 L_0310:
@@ -219,7 +219,7 @@ L_0310:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0351
-    ActorCommandExec 11, Movement_091C
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_8
     VMJump L_03CD
 
 L_0351:
@@ -235,7 +235,7 @@ L_0351:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0392
-    ActorCommandExec 11, Movement_0928
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_9
     VMJump L_03CD
 
 L_0392:
@@ -251,7 +251,7 @@ L_0392:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_03CD
-    ActorCommandExec 11, Movement_0934
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_10
 
 L_03CD:
     ActorCommandWait
@@ -281,7 +281,7 @@ L_03CD:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_044E
-    ActorCommandExec 11, Movement_0940
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_11
     VMJump L_0650
 
 L_044E:
@@ -297,7 +297,7 @@ L_044E:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_048F
-    ActorCommandExec 11, Movement_0950
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_12
     VMJump L_0650
 
 L_048F:
@@ -313,7 +313,7 @@ L_048F:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_04D0
-    ActorCommandExec 11, Movement_0960
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_13
     VMJump L_0650
 
 L_04D0:
@@ -329,7 +329,7 @@ L_04D0:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0511
-    ActorCommandExec 11, Movement_0970
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_14
     VMJump L_0650
 
 L_0511:
@@ -345,7 +345,7 @@ L_0511:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0552
-    ActorCommandExec 11, Movement_0980
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_15
     VMJump L_0650
 
 L_0552:
@@ -361,7 +361,7 @@ L_0552:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0593
-    ActorCommandExec 11, Movement_0990
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_16
     VMJump L_0650
 
 L_0593:
@@ -377,7 +377,7 @@ L_0593:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_05D4
-    ActorCommandExec 11, Movement_099C
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_17
     VMJump L_0650
 
 L_05D4:
@@ -393,7 +393,7 @@ L_05D4:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0615
-    ActorCommandExec 11, Movement_09AC
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_18
     VMJump L_0650
 
 L_0615:
@@ -409,7 +409,7 @@ L_0615:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0650
-    ActorCommandExec 11, Movement_09BC
+    ActorCommandExec 11, CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_19
 
 L_0650:
     ActorCommandWait
@@ -619,98 +619,98 @@ CasteliaCity_Sign_BattleCompany:
     VMHalt
     .balign 4, 0
 
-Movement_08D8:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_2:
     Move MOVEMENT_WALK_LEFT_8F, 5
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_08E4:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_3:
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_08F0:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_4:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_08FC:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_5:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0908:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_6:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0914:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_7:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_091C:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_8:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0928:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_9:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0934:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_10:
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0940:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_11:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0950:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_12:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0960:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_13:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0970:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_14:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0980:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_15:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0990:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_16:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_099C:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_17:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_09AC:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_18:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_09BC:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_19:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -735,7 +735,7 @@ Movement_09BC:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0A0C:
+CasteliaCity_Movement_IrisCall_Npc0_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -745,7 +745,7 @@ Movement_0A0C:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0A2C:
+CasteliaCity_Movement_WelcomeToCastelia_Harlequin233_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

@@ -49,7 +49,7 @@ Route13_Sign_TrainerTips:
 Route13_Trigger_CobalionCry:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
-    ActorCommandExec 255, Movement_03B4
+    ActorCommandExec 255, Route13_Movement_CobalionCry_Player
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -59,7 +59,7 @@ Route13_Trigger_CobalionCry:
     VMStackPushConst 187
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00CB
-    ActorCommandExec 21, Movement_03CC
+    ActorCommandExec 21, Route13_Movement_CobalionCry_Npc21
     ActorCommandWait
 
 L_00CB:
@@ -281,7 +281,7 @@ L_038C:
 L_03B2:
     VMReturn
 
-Movement_03B4:
+Route13_Movement_CobalionCry_Player:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -289,7 +289,7 @@ Movement_03B4:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_03CC:
+Route13_Movement_CobalionCry_Npc21:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1

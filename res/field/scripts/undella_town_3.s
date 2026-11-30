@@ -16,22 +16,22 @@ UndellaTown3_Init_CynthiaBattle:
     ActorsPauseAll
     WordSetPlayerName 0
     BGMPlay SEQ_BGM_E_SHIRONA
-    ActorCommandExec 1, Movement_00D4
+    ActorCommandExec 1, UndellaTown3_Movement_CynthiaBattle_Npc1_1
     ActorCommandWait
     // "???: What's this?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown3_Text_Whats, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_00DC
+    ActorCommandExec 1, UndellaTown3_Movement_CynthiaBattle_Npc1_2
     ActorCommandWait
     // "What's your name?[f000]븁\u0000\n...[f000]븁\u0000\nOK. I'll remember that!\n[f000]Ā\u0001\u0000, nice to meet you.[f000]븁\u0000\nI'm Cynthia.\nI'm a Pokémon Trainer, too, like you.[f000]븁\u0000\nI have an insatiable curiosity for\nresearching Pokémon myths.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown3_Text_WhatsNameOkIll, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_00E4
+    ActorCommandExec 1, UndellaTown3_Movement_CynthiaBattle_Npc1_3
     ActorCommandWait
     // "I'm sure you know about Undella Bay's\nAbyssal Ruins, right?[f000]븁\u0000\nI'm staying here at my friend's villa\nso I can investigate them.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, UndellaTown3_Text_ImSureKnowAbout, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_00EC
+    ActorCommandExec 1, UndellaTown3_Movement_CynthiaBattle_Npc1_4
     ActorCommandWait
     // "In order to get to know each other\nbetter as Pokémon Trainers,[f000]븀\u0000\nI would like our Pokémon to have a match.[f000]븁\u0000\nWould you care to be my opponent?"
     ActorMessage MSGFILE_SCRIPT, UndellaTown3_Text_OrderGetKnowEach, 1, 0, 0
@@ -58,19 +58,19 @@ L_00CC:
     VMHalt
     .balign 4, 0
 
-Movement_00D4:
+UndellaTown3_Movement_CynthiaBattle_Npc1_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_00DC:
+UndellaTown3_Movement_CynthiaBattle_Npc1_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_00E4:
+UndellaTown3_Movement_CynthiaBattle_Npc1_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_00EC:
+UndellaTown3_Movement_CynthiaBattle_Npc1_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 

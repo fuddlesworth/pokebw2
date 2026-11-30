@@ -34,7 +34,7 @@ L_006E:
 
 VictoryRoad22_Trigger_FleeingPokemon:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_012C
+    ActorCommandExec 255, VictoryRoad22_Movement_FleeingPokemon_Player
     ActorCommandWait
     PVPlay 571, 0
     // "Kwaaaaan!"
@@ -44,7 +44,7 @@ VictoryRoad22_Trigger_FleeingPokemon:
     MessageWindowCloseAll
     ActorWalkRoute 9, 44, 19, 1, 6, 0
     ActorCommandWait
-    ActorCommandExec 9, Movement_0114
+    ActorCommandExec 9, VictoryRoad22_Movement_FleeingPokemon_Npc9
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
@@ -64,7 +64,7 @@ VictoryRoad22_Trigger_FleeingPokemon_2:
     MessageWindowCloseAll
     ActorWalkRoute 9, 35, 32, 1, 6, 0
     ActorCommandWait
-    ActorCommandExec 9, Movement_0114
+    ActorCommandExec 9, VictoryRoad22_Movement_FleeingPokemon_Npc9
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
@@ -76,7 +76,7 @@ VictoryRoad22_Trigger_FleeingPokemon_2:
     VMHalt
     .balign 4, 0
 
-Movement_0114:
+VictoryRoad22_Movement_FleeingPokemon_Npc9:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -84,7 +84,7 @@ Movement_0114:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_012C:
+VictoryRoad22_Movement_FleeingPokemon_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 

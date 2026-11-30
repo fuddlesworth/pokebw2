@@ -5,7 +5,7 @@
 
 ReversalMountain2_Event_Unused:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0038
+    ActorCommandExec 255, ReversalMountain2_Movement_Unused_Player
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x4120, 1
     FinishAllEvents
@@ -19,7 +19,7 @@ ReversalMountain2_Event_Unused:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0038:
+ReversalMountain2_Movement_Unused_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1

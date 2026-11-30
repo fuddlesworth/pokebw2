@@ -77,22 +77,22 @@ L_0113:
     // "Behind Lacunosa Town,\nthere's a mighty big hole.[f000]븁\u0000\nHave you heard of the Giant Chasm?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_BehindLacunosaTownTheres, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0320
+    ActorCommandExec 2, LacunosaTown3_Movement_MeteoriteStory_Npc2_1
     VMSleep 3
-    ActorCommandExec 255, Movement_0318
+    ActorCommandExec 255, LacunosaTown3_Movement_MeteoriteStory_Player_1
     ActorCommandWait
     // "Bianca: Oh, I've heard that around the\nGiant Chasm, there have been brief[f000]븀\u0000\ntemperature readings of -58° F![f000]븁\u0000\nThat's what Cheren told me, anyway![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_BiancaOhIveHeard, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0318
+    ActorCommandExec 1, LacunosaTown3_Movement_MeteoriteStory_Player_1
     ActorCommandWait
     // "Professor Juniper: The road is blocked,\nso we can't get there right now...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_ProfessorJuniperRoadBlocked, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0328
-    ActorCommandExec 2, Movement_0328
+    ActorCommandExec 1, LacunosaTown3_Movement_MeteoriteStory_Npc1_1
+    ActorCommandExec 2, LacunosaTown3_Movement_MeteoriteStory_Npc1_1
     VMSleep 3
-    ActorCommandExec 255, Movement_0328
+    ActorCommandExec 255, LacunosaTown3_Movement_MeteoriteStory_Npc1_1
     ActorCommandWait
     // "A long, long time ago, the\nGiant Chasm was created when[f000]븀\u0000\na big meteorite fell from the sky.[f000]븁\u0000\nA really scary Pokémon was\nhidden inside that meteorite...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_LongLongTimeAgo, 0, 0, 0
@@ -103,7 +103,7 @@ L_0113:
     // "When darkness falls over the land,\nthis Pokémon appears.[f000]븀\u0000\nA frigid wind follows it.[f000]븁\u0000\nIt freezes everything around\nand eats people and Pokémon...[f000]븁\u0000\nThat's why everyone was afraid.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_WhenDarknessFallsOver, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0338
+    ActorCommandExec 2, LacunosaTown3_Movement_MeteoriteStory_Npc2_2
     ActorCommandWait
     // "Bianca: The Pokémon ate p-people?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_BiancaPokemonAteP, 2, 0, 0
@@ -114,18 +114,18 @@ L_0113:
     // "Professor Juniper: A fascinating story!\nI'll add it to my research records.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_ProfessorJuniperFascinatingStory, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0318
+    ActorCommandExec 1, LacunosaTown3_Movement_MeteoriteStory_Player_1
     VMSleep 8
-    ActorCommandExec 2, Movement_0350
-    ActorCommandExec 255, Movement_0350
+    ActorCommandExec 2, LacunosaTown3_Movement_MeteoriteStory_Npc2_3
+    ActorCommandExec 255, LacunosaTown3_Movement_MeteoriteStory_Npc2_3
     ActorCommandWait
     // "Everyone, we should be going.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown3_Text_EveryoneWeShouldGoing, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_02EC
-    ActorCommandExec 2, Movement_0300
+    ActorCommandExec 1, LacunosaTown3_Movement_MeteoriteStory_Npc1_2
+    ActorCommandExec 2, LacunosaTown3_Movement_MeteoriteStory_Npc2_4
     VMSleep 16
-    ActorCommandExec 255, Movement_0330
+    ActorCommandExec 255, LacunosaTown3_Movement_MeteoriteStory_Player_2
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 1
@@ -193,14 +193,14 @@ LacunosaTown3_Npc_BlackBelt:
     VMHalt
     .balign 4, 0
 
-Movement_02EC:
+LacunosaTown3_Movement_MeteoriteStory_Npc1_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 0
     MoveEnd
 
-Movement_0300:
+LacunosaTown3_Movement_MeteoriteStory_Npc2_4:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -208,23 +208,23 @@ Movement_0300:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 0
     MoveEnd
 
-Movement_0318:
+LacunosaTown3_Movement_MeteoriteStory_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0320:
+LacunosaTown3_Movement_MeteoriteStory_Npc2_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0328:
+LacunosaTown3_Movement_MeteoriteStory_Npc1_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0330:
+LacunosaTown3_Movement_MeteoriteStory_Player_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0338:
+LacunosaTown3_Movement_MeteoriteStory_Npc2_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -232,7 +232,7 @@ Movement_0338:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0350:
+LacunosaTown3_Movement_MeteoriteStory_Npc2_3:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
     Move MOVEMENT_FACE_RIGHT, 1

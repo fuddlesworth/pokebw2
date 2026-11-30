@@ -29,7 +29,7 @@ Route18_Npc_Model281Battle:
     VMJump L_0083
 
 L_0075:
-    ActorCommandExec 2, Movement_0224
+    ActorCommandExec 2, Route18_Movement_Model281Battle_Npc2_1
     VMJump L_00A4
 
 L_0083:
@@ -38,7 +38,7 @@ L_0083:
     VMJump L_00A4
 
 L_0096:
-    ActorCommandExec 2, Movement_0234
+    ActorCommandExec 2, Route18_Movement_Model281Battle_Npc2_2
     VMJump L_00A4
 
 L_00A4:
@@ -82,16 +82,16 @@ L_011A:
     VMJump L_014D
 
 L_0131:
-    ActorCommandExec 2, Movement_01D4
+    ActorCommandExec 2, Route18_Movement_Model281Battle_Npc2_3
     VMSleep 10
-    ActorCommandExec 255, Movement_023C
+    ActorCommandExec 255, Route18_Movement_Model281Battle_Player
     ActorCommandWait
     VMJump L_014D
 
 L_014D:
     ActorWalkRoute 2, 632, 711, 1, 8, 0
     VMSleep 10
-    ActorCommandExec 255, Movement_01D4
+    ActorCommandExec 255, Route18_Movement_Model281Battle_Npc2_3
     VMSleep 15
     FadeEx 3, 0, 16, 4
     FadeExWait
@@ -123,7 +123,7 @@ Route18_Npc_Model110:
     VMHalt
     .balign 4, 0
 
-Movement_01D4:
+Route18_Movement_Model281Battle_Npc2_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -145,7 +145,7 @@ Movement_01D4:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0224:
+Route18_Movement_Model281Battle_Npc2_1:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -154,11 +154,11 @@ Movement_0224:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0234:
+Route18_Movement_Model281Battle_Npc2_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_023C:
+Route18_Movement_Model281Battle_Player:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 1

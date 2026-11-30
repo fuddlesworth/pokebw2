@@ -31,9 +31,9 @@ AspertiaCityPokemonCenter_Event_BiancaTutorial:
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_BiancaOkIllShow, 8, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 255, 7, 12, 1, 8, 0
-    ActorCommandExec 8, Movement_024C
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_1
     ActorCommandWait
-    ActorCommandExec 8, Movement_0300
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_2
     ActorCommandWait
     // "The Pokémon Center heals\nPokémon for free![f000]븁\u0000\nYou should bring your Pokémon here\nanytime they are weak.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_PokemonCenterHealsPokemon, 8, 0, 0
@@ -42,60 +42,60 @@ AspertiaCityPokemonCenter_Event_BiancaTutorial:
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_IllHealPokemonHand, 6, 0, 0
     MessageWindowCloseAll
     PlayerSetSpecialSequence 64
-    ActorCommandExec 255, Movement_0360
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_1
     ActorCommandWait
     PlayerSetSpecialSequence 8
-    ActorCommandExec 255, Movement_0368
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_2
     ActorCommandWait
     VMCall L_0378
     PokemonPartyRecoverAll
     RecordAdd 11, 1
     PlayerSetSpecialSequence 64
-    ActorCommandExec 255, Movement_0370
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_3
     ActorCommandWait
     PlayerSetSpecialSequence 8
-    ActorCommandExec 8, Movement_0310
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_3
     VMSleep 8
-    ActorCommandExec 255, Movement_0310
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_3
     ActorCommandWait
     // "Next, I'll explain the PC![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_NextIllExplainPc, 8, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 255, 4, 12, 1, 8, 0
-    ActorCommandExec 8, Movement_025C
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_4
     ActorCommandWait
-    ActorCommandExec 255, Movement_0300
-    ActorCommandExec 8, Movement_0300
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_2
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_2
     ActorCommandWait
     // "This square thing is a PC!\nAny Trainer is free to use it![f000]븁\u0000\nYou can deposit Pokémon in it.[f000]븁\u0000\nAlso, you can withdraw\nPokémon from it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_SquareThingPcAny, 8, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_0308
-    ActorCommandExec 255, Movement_0308
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_5
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_5
     ActorCommandWait
     // "The next thing is over here![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_NextThingOverHere, 8, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 8, 4, 13, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 8, Movement_0300
-    ActorCommandExec 255, Movement_02E8
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_2
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_4
     ActorCommandWait
-    ActorCommandExec 8, Movement_0330
-    ActorCommandExec 255, Movement_0320
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_6
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_5
     ActorCommandWait
     ActorWalkRoute 8, 9, 17, 1, 8, 0
     VMSleep 4
     ActorWalkRoute 255, 9, 16, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0318
-    ActorCommandExec 8, Movement_0318
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_6
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_6
     ActorCommandWait
     // "This is the Poké Mart![f000]븁\u0000\nHere you can buy and\nsell many different items![f000]븁\u0000\nThe Poké Balls you use\nto catch Pokémon can also[f000]븀\u0000\nbe bought at the Poké Mart![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_PokeMartHereCan, 8, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_0300
-    ActorCommandExec 255, Movement_0308
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_2
+    ActorCommandExec 255, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_5
     ActorCommandWait
     WordSetPlayerName 0
     // "Here, [f000]Ā\u0001\u0000,\nI'll give you some Poké Balls![f000]븁\u0000"
@@ -112,7 +112,7 @@ AspertiaCityPokemonCenter_Event_BiancaTutorial:
     // "Bianca: Next up![f000]븁\u0000\nI'll show you how\nto use those Poké Balls![f000]븀\u0000\nFollow me![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCityPokemonCenter_Text_BiancaNextUpIll, 8, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_0278
+    ActorCommandExec 8, AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_7
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 8
@@ -127,13 +127,13 @@ AspertiaCityPokemonCenter_Event_BiancaTutorial:
     ActorsUnpauseAll
     VMHalt
 
-Movement_024C:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_1:
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_025C:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_4:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
@@ -144,7 +144,7 @@ Movement_025C:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0278:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_7:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
@@ -181,7 +181,7 @@ AspertiaCityPokemonCenter_Npc_NurseCounterLeft:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_02E8:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
@@ -192,29 +192,29 @@ Movement_02E8:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0300:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0308:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_5:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0310:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0318:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_6:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0320:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0330:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Npc8_6:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     VMStackMul
@@ -230,25 +230,25 @@ Movement_0330:
     Move MOVEMENT_WAIT_15F, 1
     MoveEnd
 
-Movement_0360:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_1:
     Move MOVEMENT_STAY_WALK_16F_41F, 1
     MoveEnd
 
-Movement_0368:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0370:
+AspertiaCityPokemonCenter_Movement_BiancaTutorial_Player_3:
     Move MOVEMENT_STEP_DOWN_FACE_RIGHT_8F, 1
     MoveEnd
 
 L_0378:
     WorkSetConst 0x8020, 0
-    ActorCommandExec 6, Movement_03A4
+    ActorCommandExec 6, AspertiaCityPokemonCenter_Movement_NurseCounterLeft_Npc6_1
     ActorCommandWait
     PokemonPartyGetCount 0x8020, 1
     PokecenPlayHealingSequence 0x8020
-    ActorCommandExec 6, Movement_03AC
+    ActorCommandExec 6, AspertiaCityPokemonCenter_Movement_NurseCounterLeft_Npc6_2
     ActorCommandWait
     VMReturn
     .byte 0x28
@@ -257,11 +257,11 @@ L_0378:
     .byte 0x80
     .balign 4, 0
 
-Movement_03A4:
+AspertiaCityPokemonCenter_Movement_NurseCounterLeft_Npc6_1:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_03AC:
+AspertiaCityPokemonCenter_Movement_NurseCounterLeft_Npc6_2:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 

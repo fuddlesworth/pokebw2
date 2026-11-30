@@ -88,7 +88,7 @@ NuvemaTownLab_Npc_JuniperPermit:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F7
-    ActorCommandExec 1, Movement_0208
+    ActorCommandExec 1, NuvemaTownLab_Movement_JuniperPermit_Npc1
     ActorCommandWait
     // "I have something I'd be delighted to\ngive you if you meet every Pokémon[f000]븀\u0000\nregistered in the Unova Pokédex![f000]븁\u0000\nCheck every corner of the Unova region\nfor Pokémon! Do your best!"
     ParentActorMessage MSGFILE_SCRIPT, NuvemaTownLab_Text_HaveSomethingIdDelighted, 0, 0
@@ -134,7 +134,7 @@ L_0159:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B8
-    ActorCommandExec 0, Movement_0208
+    ActorCommandExec 0, NuvemaTownLab_Movement_JuniperPermit_Npc1
     ActorCommandWait
     // "Oh, that's right! I completely forgot\nto give this to you in Aspertia![f000]븁\u0000\nHere, this is the Super Rod![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NuvemaTownLab_Text_OhThatsRightCompletely, 0, 0
@@ -187,6 +187,6 @@ NuvemaTownLab_Npc_PokemonCry_2:
     VMHalt
     .balign 4, 0
 
-Movement_0208:
+NuvemaTownLab_Movement_JuniperPermit_Npc1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

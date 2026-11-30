@@ -25,7 +25,7 @@
 GearStation_Init_PlaceName:
     ActorsPauseAll
     CallPlaceNameDisplay
-    ActorCommandExec 255, Movement_006C
+    ActorCommandExec 255, GearStation_Movement_PlaceName_Player
     ActorCommandWait
     PlayerSetRailPosition 2, 0, 1
     WorkSetConst EVENT_WORK_0x417c, 0
@@ -33,14 +33,14 @@ GearStation_Init_PlaceName:
     ActorsUnpauseAll
     VMHalt
 
-Movement_006C:
+GearStation_Movement_PlaceName_Player:
     Move MOVEMENT_WALK_LEFT_8F, 10
     MoveEnd
 
 GearStation_Trigger_WarpToNimbasa:
     ActorsPauseAll
     PlayerSetRailPosition 6, 0, 0
-    ActorCommandExec 255, Movement_00A0
+    ActorCommandExec 255, GearStation_Movement_WarpToNimbasa_Player
     ActorCommandWait
     RTReserveScript 7
     LensFlareRequest
@@ -50,7 +50,7 @@ GearStation_Trigger_WarpToNimbasa:
     VMHalt
     .balign 4, 0
 
-Movement_00A0:
+GearStation_Movement_WarpToNimbasa_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 

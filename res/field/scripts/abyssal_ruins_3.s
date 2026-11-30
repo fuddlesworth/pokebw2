@@ -24,7 +24,7 @@ AbyssalRuins3_Init_UnderwaterEffect:
 
 AbyssalRuins3_Trigger_Dive:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0050
+    ActorCommandExec 255, AbyssalRuins3_Movement_Dive_Player
     ActorCommandWait
     FieldSetNextZone 240, 1, 816, 5, 290
     CallDiving 1
@@ -33,6 +33,6 @@ AbyssalRuins3_Trigger_Dive:
     VMHalt
     .balign 4, 0
 
-Movement_0050:
+AbyssalRuins3_Movement_Dive_Player:
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd

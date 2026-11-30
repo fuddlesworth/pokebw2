@@ -55,7 +55,7 @@ PokemonLeague_Npc_VeteranPrepare:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00AC
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_01F0
+    ActorCommandExec 0, PokemonLeague_Movement_VeteranPrepare_VeteranM_1
     ActorCommandWait
 
 L_00AC:
@@ -63,7 +63,7 @@ L_00AC:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_MightWantPrepareHere, 0, 1, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_01E8
+    ActorCommandExec 0, PokemonLeague_Movement_VeteranPrepare_VeteranM_2
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -71,14 +71,14 @@ L_00AC:
 
 PokemonLeague_Trigger_ChallengeWarning:
     ActorsPauseAll
-    ActorCommandExec 1, Movement_01D8
+    ActorCommandExec 1, PokemonLeague_Movement_ChallengeWarning_VeteranM_1
     ActorCommandWait
     PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00F9
-    ActorCommandExec 255, Movement_01E0
+    ActorCommandExec 255, PokemonLeague_Movement_ChallengeWarning_Player_1
     ActorCommandWait
 
 L_00F9:
@@ -110,7 +110,7 @@ L_0134:
     VMStackPushConst 31
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0180
-    ActorCommandExec 1, Movement_0200
+    ActorCommandExec 1, PokemonLeague_Movement_ChallengeWarning_VeteranM_2
     VMJump L_01A9
 
 L_0180:
@@ -118,11 +118,11 @@ L_0180:
     VMStackPushConst 32
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A1
-    ActorCommandExec 1, Movement_0210
+    ActorCommandExec 1, PokemonLeague_Movement_ChallengeWarning_VeteranM_3
     VMJump L_01A9
 
 L_01A1:
-    ActorCommandExec 1, Movement_0224
+    ActorCommandExec 1, PokemonLeague_Movement_ChallengeWarning_VeteranM_4
 
 L_01A9:
     ActorCommandWait
@@ -133,7 +133,7 @@ L_01B7:
     // "Don't neglect preparation![f000]븁\u0000\nGo through the entrance there, and\nprepare as much as possible. Make sure[f000]븀\u0000\nyour Pokémon are fully recovered![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_DontNeglectPreparationGo, 1, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0234
+    ActorCommandExec 255, PokemonLeague_Movement_ChallengeWarning_Player_2
     ActorCommandWait
 
 L_01CF:
@@ -142,44 +142,44 @@ L_01CF:
     VMHalt
     .balign 4, 0
 
-Movement_01D8:
+PokemonLeague_Movement_ChallengeWarning_VeteranM_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_01E0:
+PokemonLeague_Movement_ChallengeWarning_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_01E8:
+PokemonLeague_Movement_VeteranPrepare_VeteranM_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_01F0:
+PokemonLeague_Movement_VeteranPrepare_VeteranM_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0200:
+PokemonLeague_Movement_ChallengeWarning_VeteranM_2:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0210:
+PokemonLeague_Movement_ChallengeWarning_VeteranM_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0224:
+PokemonLeague_Movement_ChallengeWarning_VeteranM_4:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0234:
+PokemonLeague_Movement_ChallengeWarning_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
@@ -202,7 +202,7 @@ PokemonLeague_Event_CameraPlaceName:
     FadeEx 3, 16, 0, 4
     EvCameraMoveToDefault 60
     VMSleep 40
-    ActorCommandExec 255, Movement_02D4
+    ActorCommandExec 255, PokemonLeague_Movement_CameraPlaceName_Player
     EvCameraWait
     ActorCommandWait
     FadeExWait
@@ -214,6 +214,6 @@ PokemonLeague_Event_CameraPlaceName:
     VMHalt
     .balign 4, 0
 
-Movement_02D4:
+PokemonLeague_Movement_CameraPlaceName_Player:
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd

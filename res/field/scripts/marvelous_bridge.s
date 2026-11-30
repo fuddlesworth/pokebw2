@@ -250,15 +250,15 @@ MarvelousBridge_Npc_ThirstyBackersM:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_039D
-    ActorCommandExec 1, Movement_041C
+    ActorCommandExec 1, MarvelousBridge_Movement_ThirstyBackersM_BackersM_1
     VMJump L_03A5
 
 L_039D:
-    ActorCommandExec 1, Movement_0430
+    ActorCommandExec 1, MarvelousBridge_Movement_ThirstyBackersM_BackersM_2
 
 L_03A5:
     VMSleep 20
-    ActorCommandExec 255, Movement_0440
+    ActorCommandExec 255, MarvelousBridge_Movement_ThirstyBackersM_Player
     ActorCommandWait
     ActorDelete 1
     WorkSetConst EVENT_WORK_0x4108, 5
@@ -300,20 +300,20 @@ L_0414:
     VMHalt
     .balign 4, 0
 
-Movement_041C:
+MarvelousBridge_Movement_ThirstyBackersM_BackersM_1:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 4
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 5
     Move MOVEMENT_WALK_RIGHT_2F, 8
     MoveEnd
 
-Movement_0430:
+MarvelousBridge_Movement_ThirstyBackersM_BackersM_2:
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     Move MOVEMENT_WALK_RIGHT_4F, 5
     Move MOVEMENT_WALK_RIGHT_2F, 8
     MoveEnd
 
-Movement_0440:
+MarvelousBridge_Movement_ThirstyBackersM_Player:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
@@ -329,9 +329,9 @@ MarvelousBridge_Trigger_CresseliaAppears:
     MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x0381
     WorkSetConst EVENT_WORK_0x4073, 2
-    ActorCommandExec 255, Movement_05DC
+    ActorCommandExec 255, MarvelousBridge_Movement_CresseliaAppears_Player_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_05E4
+    ActorCommandExec 255, MarvelousBridge_Movement_CresseliaAppears_Player_2
     ActorCommandWait
     VMSleep 30
     PVPlay 488, 0
@@ -340,16 +340,16 @@ MarvelousBridge_Trigger_CresseliaAppears:
     PVWait
     MessageWaitAdvance
     InfoMessageClose
-    ActorCommandExec 255, Movement_05D4
+    ActorCommandExec 255, MarvelousBridge_Movement_CresseliaAppears_Player_3
     PlayerGetGPosition 0x8021, 0x8022
     ActorAdd 2
     ActorSetGPosition 2, 110, 2, 14, 3
     WorkAdd 0x8021, 2
     ActorMoveLinear 2, 0x8021, 0, 0x8022, 64
     ActorSetGPosition 2, 0x8021, 0, 0x8022, 2
-    ActorCommandExec 2, Movement_05CC
+    ActorCommandExec 2, MarvelousBridge_Movement_CresseliaAppears_Npc2
     ActorCommandWait
-    ActorCommandExec 255, Movement_05C4
+    ActorCommandExec 255, MarvelousBridge_Movement_CresseliaAppears_Player_4
     ActorCommandWait
     VMSleep 16
     VMJump L_04F8
@@ -425,32 +425,32 @@ L_05BC:
     VMHalt
     .balign 4, 0
 
-Movement_05C4:
+MarvelousBridge_Movement_CresseliaAppears_Player_4:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_05CC:
+MarvelousBridge_Movement_CresseliaAppears_Npc2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_05D4:
+MarvelousBridge_Movement_CresseliaAppears_Player_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_05DC:
+MarvelousBridge_Movement_CresseliaAppears_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_05E4:
+MarvelousBridge_Movement_CresseliaAppears_Player_2:
     Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 
 MarvelousBridge_Trigger_RemoveBackersM:
     ActorsPauseAll
-    ActorCommandExec 3, Movement_062C
+    ActorCommandExec 3, MarvelousBridge_Movement_RemoveBackersM_Lass
     ActorCommandWait
     ActorDelete 3
-    ActorCommandExec 4, Movement_0694
+    ActorCommandExec 4, MarvelousBridge_Movement_RemoveBackersM_BackersM
     ActorCommandWait
     // "Huh... Wha...\nD-did she just disappear?"
     ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_HuhWhaDDid, 4, 0, 0
@@ -464,7 +464,7 @@ MarvelousBridge_Trigger_RemoveBackersM:
     VMHalt
     .balign 4, 0
 
-Movement_062C:
+MarvelousBridge_Movement_RemoveBackersM_Lass:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_4F, 1
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
@@ -492,7 +492,7 @@ Movement_062C:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0694:
+MarvelousBridge_Movement_RemoveBackersM_BackersM:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

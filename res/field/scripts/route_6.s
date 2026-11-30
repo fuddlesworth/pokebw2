@@ -26,7 +26,7 @@ Route6_Trigger_CherenIntro:
     VMJump L_006B
 
 L_005D:
-    ActorCommandExec 8, Movement_0184
+    ActorCommandExec 8, Route6_Movement_CherenIntro_Npc8_1
     VMJump L_00F7
 
 L_006B:
@@ -35,7 +35,7 @@ L_006B:
     VMJump L_008C
 
 L_007E:
-    ActorCommandExec 8, Movement_0190
+    ActorCommandExec 8, Route6_Movement_CherenIntro_Npc8_2
     VMJump L_00F7
 
 L_008C:
@@ -44,7 +44,7 @@ L_008C:
     VMJump L_00AD
 
 L_009F:
-    ActorCommandExec 8, Movement_019C
+    ActorCommandExec 8, Route6_Movement_CherenIntro_Npc8_3
     VMJump L_00F7
 
 L_00AD:
@@ -53,7 +53,7 @@ L_00AD:
     VMJump L_00CE
 
 L_00C0:
-    ActorCommandExec 8, Movement_01A4
+    ActorCommandExec 8, Route6_Movement_CherenIntro_Npc8_4
     VMJump L_00F7
 
 L_00CE:
@@ -62,8 +62,8 @@ L_00CE:
     VMJump L_00F7
 
 L_00E1:
-    ActorCommandExec 8, Movement_01B0
-    ActorCommandExec 255, Movement_04A4
+    ActorCommandExec 8, Route6_Movement_CherenIntro_Npc8_5
+    ActorCommandExec 255, Route6_Movement_CherenIntro_Player_1
     VMJump L_00F7
 
 L_00F7:
@@ -79,12 +79,12 @@ L_00F7:
     BMHndAudioVisualAnimPlay 0x8023, 0
     BMHndAnimWait 0x8023
     WorkSetConst 0x8023, 0
-    ActorCommandExec 8, Movement_047C
+    ActorCommandExec 8, Route6_Movement_CherenIntro_Npc8_6
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 8
     SEWait
-    ActorCommandExec 255, Movement_01BC
+    ActorCommandExec 255, Route6_Movement_CherenIntro_Player_2
     ActorCommandWait
     BGMChangeMap
     WorkSetConst EVENT_WORK_0x40c9, 2
@@ -96,31 +96,31 @@ L_00F7:
     VMHalt
     .balign 4, 0
 
-Movement_0184:
+Route6_Movement_CherenIntro_Npc8_1:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_0190:
+Route6_Movement_CherenIntro_Npc8_2:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_019C:
+Route6_Movement_CherenIntro_Npc8_3:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_01A4:
+Route6_Movement_CherenIntro_Npc8_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_01B0:
+Route6_Movement_CherenIntro_Npc8_5:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_01BC:
+Route6_Movement_CherenIntro_Player_2:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
@@ -140,11 +140,11 @@ Route6_Trigger_CobalionAppear:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_020E
-    ActorCommandExec 255, Movement_04B4
+    ActorCommandExec 255, Route6_Movement_CobalionAppear_Player_1
     ActorCommandWait
 
 L_020E:
-    ActorCommandExec 255, Movement_04D4
+    ActorCommandExec 255, Route6_Movement_CobalionAppear_Player_2
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     ActorAnimationInit 251
@@ -180,7 +180,7 @@ L_020E:
     VMStackPushConst 102
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C9
-    ActorCommandExec 255, Movement_0398
+    ActorCommandExec 255, Route6_Movement_CobalionAppear_Player_3
     VMJump L_02F2
 
 L_02C9:
@@ -188,11 +188,11 @@ L_02C9:
     VMStackPushConst 104
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02EA
-    ActorCommandExec 255, Movement_03A4
+    ActorCommandExec 255, Route6_Movement_CobalionAppear_Player_4
     VMJump L_02F2
 
 L_02EA:
-    ActorCommandExec 255, Movement_04BC
+    ActorCommandExec 255, Route6_Movement_CobalionAppear_Player_5
 
 L_02F2:
     ActorCommandWait
@@ -210,7 +210,7 @@ L_02F2:
     // "When people fight, there's no peace for\nPokémon, either.[f000]븁\u0000\nThe three legends learned that\nthe deeds of humans could lead[f000]븀\u0000\nto dire consequences for their world.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route6_Text_WhenPeopleFightTheres, 9, 4, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_04DC
+    ActorCommandExec 9, Route6_Movement_CobalionAppear_Artist
     ActorCommandWait
     // "But... Why did it show up\nin front of people?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route6_Text_ButWhyDidShow, 9, 4, 0
@@ -220,7 +220,7 @@ L_02F2:
     // "Rood: Unforgivable...[f000]븁\u0000\nSo the reach of Ghetsis's ambition\nand malice is growing ever wider and[f000]븀\u0000\nwarping the lives of all it touches...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route6_Text_RoodUnforgivableReachGhetsiss, 10, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 10, Movement_047C
+    ActorCommandExec 10, Route6_Movement_CherenIntro_Npc8_6
     ActorCommandWait
     // "Did Cobalion appear in front of you\nmerely by accident?[f000]븁\u0000\nOr to plead with you to solve a problem?[f000]븁\u0000\nUnlike Lord N, I don't have the ability\nto understand the minds of Pokémon.[f000]븁\u0000\nTherefore, I don't know\nwhat that Pokémon is thinking.[f000]븁\u0000\nBut if you can befriend Cobalion,\nit will be a great asset to you[f000]븀\u0000\non your journey."
     ActorMessage MSGFILE_SCRIPT, Route6_Text_DidCobalionAppearFront, 10, 6, 0
@@ -233,12 +233,12 @@ L_02F2:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0398:
+Route6_Movement_CobalionAppear_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03A4:
+Route6_Movement_CobalionAppear_Player_4:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
@@ -328,7 +328,7 @@ Route6_Sign_ResearchLab:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_047C:
+Route6_Movement_CherenIntro_Npc8_6:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -340,17 +340,17 @@ Movement_047C:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_04A4:
+Route6_Movement_CherenIntro_Player_1:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_04B4:
+Route6_Movement_CobalionAppear_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04BC:
+Route6_Movement_CobalionAppear_Player_5:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -358,10 +358,10 @@ Movement_04BC:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04D4:
+Route6_Movement_CobalionAppear_Player_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_04DC:
+Route6_Movement_CobalionAppear_Artist:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

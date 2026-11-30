@@ -307,10 +307,10 @@ L_03D8:
 
 L_040A:
     PlayerSetSpecialSequence 64
-    ActorCommandExec 255, Movement_05A0
+    ActorCommandExec 255, PokemonCenter_Movement_Nurse_Player_1
     ActorCommandWait
     PlayerSetSpecialSequence 8
-    ActorCommandExec 255, Movement_05A8
+    ActorCommandExec 255, PokemonCenter_Movement_Nurse_Player_2
     ActorCommandWait
     // "OK, I'll take your Pokémon for\na few seconds."
     ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_OkIllTakePokemon, 0, 0
@@ -319,7 +319,7 @@ L_040A:
     RecordAdd 11, 1
     ActorMessageClose
     PlayerSetSpecialSequence 64
-    ActorCommandExec 255, Movement_05B0
+    ActorCommandExec 255, PokemonCenter_Movement_Nurse_Player_3
     ActorCommandWait
     PlayerSetSpecialSequence 8
     PokemonPartyCheckPokerus 0x8020
@@ -403,7 +403,7 @@ L_0570:
     VMReturn
 
 L_0578:
-    ActorCommandExec 0x8011, Movement_0594
+    ActorCommandExec 0x8011, PokemonCenter_Movement_Nurse_Actor_1
     ActorCommandWait
     // "We hope to see you again!"
     ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_WeHopeSeeAgain, 0, 0
@@ -412,27 +412,27 @@ L_0578:
     VMReturn
     .balign 4, 0
 
-Movement_0594:
+PokemonCenter_Movement_Nurse_Actor_1:
     Move MOVEMENT_STAY_WALK_32F_40F, 1
     Move MOVEMENT_WAIT_15F, 1
     MoveEnd
 
-Movement_05A0:
+PokemonCenter_Movement_Nurse_Player_1:
     Move MOVEMENT_STAY_WALK_16F_41F, 1
     MoveEnd
 
-Movement_05A8:
+PokemonCenter_Movement_Nurse_Player_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_05B0:
+PokemonCenter_Movement_Nurse_Player_3:
     Move MOVEMENT_STEP_DOWN_FACE_RIGHT_8F, 1
     MoveEnd
 
 L_05B8:
     // "Hello, and welcome to\nthe Pokémon Center.[f000]븁\u0000\nWe restore your tired Pokémon\nto full health.[f000]븁\u0000\nWould you like to...[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_HelloWelcomePokemonCenter_3, 0, 0
-    ActorCommandExec 0x8011, Movement_05E0
+    ActorCommandExec 0x8011, PokemonCenter_Movement_Nurse_Actor_2
     ActorCommandWait
     ActorMessageClose
     WordSetPlayerName 0
@@ -441,7 +441,7 @@ L_05B8:
     VMReturn
     .balign 4, 0
 
-Movement_05E0:
+PokemonCenter_Movement_Nurse_Actor_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
@@ -466,11 +466,11 @@ L_0623:
 
 L_0625:
     WorkSetConst 0x8029, 0
-    ActorCommandExec 0x8011, Movement_0654
+    ActorCommandExec 0x8011, PokemonCenter_Movement_Nurse_Actor_3
     ActorCommandWait
     PokemonPartyGetCount 0x8029, 1
     PokecenPlayHealingSequence 0x8029
-    ActorCommandExec 0x8011, Movement_065C
+    ActorCommandExec 0x8011, PokemonCenter_Movement_Nurse_Actor_4
     ActorCommandWait
     VMReturn
     .byte 0x28
@@ -481,11 +481,11 @@ L_0625:
     .byte 0x00
     .balign 4, 0
 
-Movement_0654:
+PokemonCenter_Movement_Nurse_Actor_3:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_065C:
+PokemonCenter_Movement_Nurse_Actor_4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
@@ -714,15 +714,15 @@ L_09CD:
     PlayerGetGPosition 0x802f, 0x8030
     WorkSub 0x8030, 3
     BMCreateHandleByGPosition 0x8031, 5, 0x802f, 0x8030
-    ActorCommandExec 0x8011, Movement_0A94
+    ActorCommandExec 0x8011, PokemonCenter_Movement_EnterAnimation_Actor
     VMSleep 16
-    ActorCommandExec 255, Movement_0AA4
+    ActorCommandExec 255, PokemonCenter_Movement_EnterAnimation_Player_1
     ActorCommandWait
     SEPlay SEQ_SE_FLD_22
     BMHndAudioVisualAnimPlay 0x8031, 0
     BMHndAnimWait 0x8031
     SEWait
-    ActorCommandExec 255, Movement_0AAC
+    ActorCommandExec 255, PokemonCenter_Movement_EnterAnimation_Player_2
     ActorCommandWait
     SEPlay SEQ_SE_FLD_22
     BMHndAudioVisualAnimPlay 0x8031, 1
@@ -767,17 +767,17 @@ L_09CD:
     .byte 0x80
     .balign 4, 0
 
-Movement_0A94:
+PokemonCenter_Movement_EnterAnimation_Actor:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0AA4:
+PokemonCenter_Movement_EnterAnimation_Player_1:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0AAC:
+PokemonCenter_Movement_EnterAnimation_Player_2:
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
@@ -817,7 +817,7 @@ L_0ADA:
 L_0B51:
     EvCameraInit
     EvCameraUnbind
-    ActorCommandExec 255, Movement_0C50
+    ActorCommandExec 255, PokemonCenter_Movement_LeaveAnimation_Player_1
     ActorCommandWait
     PlayerGetGPosition 0x8034, 0x8035
     BMCreateHandleByGPosition 0x8037, 6, 0x8034, 0x8035
@@ -839,7 +839,7 @@ L_0B96:
     BMHndAudioVisualAnimPlay 0x8037, 0
     PlayerMoveToYAsync_0248 1, 40, 64, 0
     VMSleep 2
-    ActorCommandExec 255, Movement_0C58
+    ActorCommandExec 255, PokemonCenter_Movement_LeaveAnimation_Player_2
     ActorCommandWait
     BMHndAnimWait 0x8037
     SEStop
@@ -851,9 +851,9 @@ L_0B96:
     SEWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 255, Movement_0C70
+    ActorCommandExec 255, PokemonCenter_Movement_LeaveAnimation_Player_3
     ActorCommandWait
-    ActorCommandExec 0x8011, Movement_0C64
+    ActorCommandExec 0x8011, PokemonCenter_Movement_LeaveAnimation_Actor
     ActorCommandWait
     SEPlay SEQ_SE_FLD_22
     BMHndAudioVisualAnimPlay 0x8038, 1
@@ -905,21 +905,21 @@ L_0C29:
     .byte 0x80
     .balign 4, 0
 
-Movement_0C50:
+PokemonCenter_Movement_LeaveAnimation_Player_1:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0C58:
+PokemonCenter_Movement_LeaveAnimation_Player_2:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0C64:
+PokemonCenter_Movement_LeaveAnimation_Actor:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0C70:
+PokemonCenter_Movement_LeaveAnimation_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
@@ -1193,7 +1193,7 @@ L_100F:
     WorkSetConst 0x803a, 0
     WorkSetConst 0x803b, 0
     GetMatchState 0, 0x803a
-    ActorCommandExec 255, Movement_10D0
+    ActorCommandExec 255, PokemonCenter_Movement_BattlePoints_Player
     ActorCommandWait
     VMStackPush 0x803a
     VMStackPushConst 1
@@ -1241,6 +1241,6 @@ L_10C0:
     WorkSetConst 0x803a, 0
     VMReturn
 
-Movement_10D0:
+PokemonCenter_Movement_BattlePoints_Player:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd

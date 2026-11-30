@@ -315,11 +315,11 @@ L_0452:
 
 L_0460:
     WorkSetConst 0x8027, 0
-    ActorCommandExec 0, Movement_0504
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc0_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0514
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_051C
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc0_2
     ActorCommandWait
     BMCreateHandleByGPosition 0x8027, 9, 10, 3
     SEPlay SEQ_SE_FLD_125
@@ -327,7 +327,7 @@ L_0460:
     BMHndAnimWait 0x8027
     BMHndAnimPlay 0x8027, 1
     SEWait
-    ActorCommandExec 0, Movement_0534
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc0_3
     ActorCommandWait
     // "Well, let's begin! Allons-y![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_WellLetsBeginAllons, 0, 0, 0
@@ -341,32 +341,32 @@ L_0460:
 L_04CA:
     FadeInBlackQ
     FadeWait
-    ActorCommandExec 255, Movement_0544
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_2
     ActorCommandWait
-    ActorCommandExec 0, Movement_054C
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc0_4
     ActorCommandWait
-    ActorCommandExec 255, Movement_0558
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_3
     ActorCommandWait
     VMReturn
 
 L_04EE:
-    ActorCommandExec 255, Movement_0544
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_2
     ActorCommandWait
-    ActorCommandExec 0, Movement_054C
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc0_4
     ActorCommandWait
     VMReturn
 
-Movement_0504:
+PokeTransferLab_Movement_TransferIntro_Npc0_1:
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0514:
+PokeTransferLab_Movement_TransferIntro_Player_1:
     Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
-Movement_051C:
+PokeTransferLab_Movement_TransferIntro_Npc0_2:
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_4F, 1
@@ -374,22 +374,22 @@ Movement_051C:
     Move MOVEMENT_STAY_WALK_UP_4F, 1
     MoveEnd
 
-Movement_0534:
+PokeTransferLab_Movement_TransferIntro_Npc0_3:
     Move MOVEMENT_WALK_LEFT_4F, 3
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_STAY_WALK_UP_4F, 1
     MoveEnd
 
-Movement_0544:
+PokeTransferLab_Movement_TransferIntro_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_054C:
+PokeTransferLab_Movement_TransferIntro_Npc0_4:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_0558:
+PokeTransferLab_Movement_TransferIntro_Player_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
@@ -401,7 +401,7 @@ L_0560:
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0593
-    ActorCommandExec 1, Movement_0800
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_1
     VMJump L_05BC
 
 L_0593:
@@ -409,18 +409,18 @@ L_0593:
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05B4
-    ActorCommandExec 1, Movement_0814
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_2
     VMJump L_05BC
 
 L_05B4:
-    ActorCommandExec 1, Movement_0828
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_3
 
 L_05BC:
     ActorCommandWait
     // "Hi, hello![f000]븁\u0000\nYou came here.\nThat means you are a visitor?[f000]븁\u0000\nHuh? No?\nYou came all the way here?[f000]븁\u0000\nAh, you are a Trainer?\nAre you in the middle of your journey?[f000]븁\u0000\nAh, this is your Trainer Card?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_HiHelloCameHere, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_08D8
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_4
     ActorCommandWait
     // "W-w-what? You!\nYou have all the Gym Badges?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_WWWhatHave, 1, 0, 1
@@ -428,7 +428,7 @@ L_05BC:
     // "Great!\nYou may be able to...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_GreatMayAble, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_08E0
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_5
     ActorCommandWait
     // "Professor Paaaaaark![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_ProfessorPaaaaaark, 1, 0, 0
@@ -437,13 +437,13 @@ L_05BC:
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_064B
-    ActorCommandExec 1, Movement_085C
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_6
     ActorCommandWait
     // "Quick, quick![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_0894
-    ActorCommandExec 255, Movement_0834
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_7
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_4
     VMJump L_06B4
 
 L_064B:
@@ -451,44 +451,44 @@ L_064B:
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_068C
-    ActorCommandExec 1, Movement_0870
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_8
     ActorCommandWait
     // "Quick, quick![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_0894
-    ActorCommandExec 255, Movement_0844
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_7
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_5
     VMJump L_06B4
 
 L_068C:
-    ActorCommandExec 1, Movement_0884
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_9
     ActorCommandWait
     // "Quick, quick![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_QuickQuick, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_0894
-    ActorCommandExec 255, Movement_0854
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_7
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_6
 
 L_06B4:
     ActorCommandWait
     // "Oh, there you are![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_OhThere, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_08D0
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_10
     ActorCommandWait
     // "Professor![f000]븁\u0000\nDo you have a minute?\nI think you do. Listen![f000]븁\u0000\nThis kid is a Trainer who has all the\nGym Badges. All of them![f000]븁\u0000\nI am sure this Trainer can operate it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_ProfessorHaveMinuteThink, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_08A0
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_11
     ActorCommandWait
-    ActorCommandExec 255, Movement_08B8
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_7
     ActorCommandWait
     // "I have told you many times.[f000]븁\u0000\nThis invention is great indeed, but\nwithout a professional Trainer...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_HaveToldManyTimes, 0, 4, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_08D8
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc1_4
     ActorCommandWait
-    ActorCommandExec 0, Movement_08E8
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc0_5
     ActorCommandWait
     // "What? You have the Gym Badges?\nALL of them?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_WhatHaveGymBadges, 0, 0, 1
@@ -499,7 +499,7 @@ L_06B4:
     // "Yahoooooooooooooooo![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_Yahoooooooooooooooo, 0, 0, 1
     ActorMessageClose
-    ActorCommandExec 0, Movement_08F4
+    ActorCommandExec 0, PokeTransferLab_Movement_TransferIntro_Npc0_6
     ActorCommandWait
     // "What a great day! Great! Unbelievable!\nHi, I am Professor Andrew Park![f000]븁\u0000\nYou!\nEr...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_WhatGreatDayGreat, 0, 0, 0
@@ -511,15 +511,15 @@ L_06B4:
     // "[f000]Ā\u0001\u0000! Are you willing to\nparticipate in an ambitious experiment[f000]븀\u0000\nthat will make history?[f000]븁\u0000\nThis device is called Poké Transfer.[f000]븁\u0000\nIt connects...blah blah blah...\n...called DS system...meanwhile...[f000]븁\u0000\n...blah blah...of molecules...and then...\n...while evoking...blah blah...[f000]븁\u0000\n...ergo, energy particles will...\n...blah blah...and if the frequency...[f000]븁\u0000\n...as you see...with faraway Pokémon...\n...the Alpha waves...blah blah...[f000]븁\u0000\n...following which...reach convergence...\n...blah blah...spectacular results![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_WillingParticipateAmbitiousExperiment, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_08C0
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_12
     ActorCommandWait
-    ActorCommandExec 255, Movement_08C8
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Player_8
     ActorCommandWait
     // "To put it more simply, if you use this\ndevice, you may be able to bring Pokémon[f000]븀\u0000\nhere from other regions.[f000]븁\u0000\nBut just for safety's sake, the Pokémon\nyou're transferring shouldn't be holding[f000]븀\u0000\nanything! So make sure to take their[f000]븀\u0000\nitems first.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_PutMoreSimplyIf, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_08D0
-    ActorCommandExec 255, Movement_08D0
+    ActorCommandExec 1, PokeTransferLab_Movement_TransferIntro_Npc1_10
+    ActorCommandExec 255, PokeTransferLab_Movement_TransferIntro_Npc1_10
     ActorCommandWait
     VMReturn
 
@@ -560,67 +560,67 @@ PokeTransferLab_Global_ScientistMMonitoring:
     VMHalt
     .balign 4, 0
 
-Movement_0800:
+PokeTransferLab_Movement_TransferIntro_Npc1_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0814:
+PokeTransferLab_Movement_TransferIntro_Npc1_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0828:
+PokeTransferLab_Movement_TransferIntro_Npc1_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0834:
+PokeTransferLab_Movement_TransferIntro_Player_4:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 12
     MoveEnd
 
-Movement_0844:
+PokeTransferLab_Movement_TransferIntro_Player_5:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 12
     MoveEnd
 
-Movement_0854:
+PokeTransferLab_Movement_TransferIntro_Player_6:
     Move MOVEMENT_WALK_UP_8F, 13
     MoveEnd
 
-Movement_085C:
+PokeTransferLab_Movement_TransferIntro_Npc1_6:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_0870:
+PokeTransferLab_Movement_TransferIntro_Npc1_8:
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_0884:
+PokeTransferLab_Movement_TransferIntro_Npc1_9:
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_0894:
+PokeTransferLab_Movement_TransferIntro_Npc1_7:
     Move MOVEMENT_WALK_UP_4F, 12
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_08A0:
+PokeTransferLab_Movement_TransferIntro_Npc1_11:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -628,36 +628,36 @@ Movement_08A0:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_08B8:
+PokeTransferLab_Movement_TransferIntro_Player_7:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_08C0:
+PokeTransferLab_Movement_TransferIntro_Npc1_12:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_08C8:
+PokeTransferLab_Movement_TransferIntro_Player_8:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_08D0:
+PokeTransferLab_Movement_TransferIntro_Npc1_10:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_08D8:
+PokeTransferLab_Movement_TransferIntro_Npc1_4:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_08E0:
+PokeTransferLab_Movement_TransferIntro_Npc1_5:
     Move MOVEMENT_STAY_WALK_UP_4F, 1
     MoveEnd
 
-Movement_08E8:
+PokeTransferLab_Movement_TransferIntro_Npc0_5:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 3
     MoveEnd
 
-Movement_08F4:
+PokeTransferLab_Movement_TransferIntro_Npc0_6:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1

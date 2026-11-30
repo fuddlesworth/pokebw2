@@ -319,12 +319,12 @@ L_0543:
 L_055B:
     Tool 12, 0, 0, 16416
     ActorNew 0, 4, 3, 224, 162, 0
-    ActorCommandExec 224, Movement_0580
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_1
     ActorCommandWait
     VMReturn
     .balign 4, 0
 
-Movement_0580:
+BattleSubway_Movement_Challenge2_Npc224_1:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     MoveEnd
@@ -342,7 +342,7 @@ L_058C:
     VMJumpIf CMP_STACK, L_05FF
     Tool 411, 0, 0, 16416
     ActorNew 0, 4, 3, 224, 162, 0
-    ActorCommandExec 224, Movement_0654
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_2
     ActorCommandWait
     Tool 412, 0, 0, 16417
     ActorNew 0, 4, 3, 225, 163, 0
@@ -351,31 +351,31 @@ L_058C:
 L_05FF:
     Tool 12, 0, 0, 16416
     ActorNew 0, 4, 3, 224, 162, 0
-    ActorCommandExec 224, Movement_0654
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_2
     ActorCommandWait
     Tool 31, 0, 0, 16417
     ActorNew 0, 4, 3, 225, 163, 0
 
 L_0639:
-    ActorCommandExec 224, Movement_0660
-    ActorCommandExec 225, Movement_0670
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_3
+    ActorCommandExec 225, BattleSubway_Movement_Challenge2_Npc225_1
     ActorCommandWait
     WorkSetConst 0x8029, 0
     VMReturn
     .balign 4, 0
 
-Movement_0654:
+BattleSubway_Movement_Challenge2_Npc224_2:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0660:
+BattleSubway_Movement_Challenge2_Npc224_3:
     Move MOVEMENT_WALK_RIGHT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0670:
+BattleSubway_Movement_Challenge2_Npc225_1:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 4
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -695,13 +695,13 @@ L_0B0F:
     VMReturn
     .balign 4, 0
 
-Movement_0B4C:
+BattleSubway_Movement_Challenge2_Npc226_1:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B5C:
+BattleSubway_Movement_Challenge2_Npc226_2:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -709,69 +709,69 @@ Movement_0B5C:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B74:
+BattleSubway_Movement_Challenge2_Npc227:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0B84:
+BattleSubway_Movement_Challenge2_Npc224_6:
     Move MOVEMENT_WAIT_16F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 8
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0B94:
+BattleSubway_Movement_Challenge2_Player_3:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WAIT_16F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0BA8:
+BattleSubway_Movement_Challenge2_Npc224_7:
     Move MOVEMENT_WAIT_16F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 8
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0BB8:
+BattleSubway_Movement_Challenge2_Npc225_3:
     Move MOVEMENT_WAIT_16F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 7
     Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
-Movement_0BC8:
+BattleSubway_Movement_Challenge2_Player_4:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WAIT_16F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0BDC:
+BattleSubway_Movement_Challenge2_Npc224_4:
     Move MOVEMENT_WAIT_16F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_0BEC:
+BattleSubway_Movement_Challenge2_Player_1:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WAIT_16F, 3
     Move MOVEMENT_WALK_DOWN_3F, 4
     MoveEnd
 
-Movement_0BFC:
+BattleSubway_Movement_Challenge2_Npc224_5:
     Move MOVEMENT_WAIT_16F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 6
     Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
-Movement_0C0C:
+BattleSubway_Movement_Challenge2_Player_2:
     Move MOVEMENT_WAIT_15F, 1
     Move MOVEMENT_WAIT_16F, 4
     Move MOVEMENT_WALK_DOWN_3F, 4
     MoveEnd
 
-Movement_0C1C:
+BattleSubway_Movement_Challenge2_Npc225_2:
     Move MOVEMENT_WAIT_16F, 4
     Move MOVEMENT_WALK_RIGHT_8F, 5
     Move MOVEMENT_WAIT_16F, 3
@@ -779,34 +779,34 @@ Movement_0C1C:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
-Movement_0C34:
+BattleSubway_Movement_Challenge2_Npc224_8:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
     MoveEnd
 
-Movement_0C44:
+BattleSubway_Movement_Challenge2_Npc225_4:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
     MoveEnd
 
-Movement_0C54:
+BattleSubway_Movement_Challenge2_Player_5:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 L_0C5C:
-    ActorCommandExec 226, Movement_0B4C
-    ActorCommandExec 224, Movement_0BDC
-    ActorCommandExec 255, Movement_0BEC
+    ActorCommandExec 226, BattleSubway_Movement_Challenge2_Npc226_1
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_4
+    ActorCommandExec 255, BattleSubway_Movement_Challenge2_Player_1
     VMReturn
 
 L_0C76:
-    ActorCommandExec 226, Movement_0B5C
-    ActorCommandExec 227, Movement_0B74
-    ActorCommandExec 224, Movement_0BFC
-    ActorCommandExec 225, Movement_0C1C
-    ActorCommandExec 255, Movement_0C0C
+    ActorCommandExec 226, BattleSubway_Movement_Challenge2_Npc226_2
+    ActorCommandExec 227, BattleSubway_Movement_Challenge2_Npc227
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_5
+    ActorCommandExec 225, BattleSubway_Movement_Challenge2_Npc225_2
+    ActorCommandExec 255, BattleSubway_Movement_Challenge2_Player_2
     VMReturn
 
 L_0CA0:
@@ -1204,31 +1204,31 @@ L_132C:
     VMReturn
 
 L_1340:
-    ActorCommandExec 226, Movement_0B4C
-    ActorCommandExec 224, Movement_0B84
-    ActorCommandExec 255, Movement_0B94
+    ActorCommandExec 226, BattleSubway_Movement_Challenge2_Npc226_1
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_6
+    ActorCommandExec 255, BattleSubway_Movement_Challenge2_Player_3
     ActorCommandWait
     VMReturn
 
 L_135C:
-    ActorCommandExec 226, Movement_0B5C
-    ActorCommandExec 227, Movement_0B74
-    ActorCommandExec 224, Movement_0BA8
-    ActorCommandExec 225, Movement_0BB8
-    ActorCommandExec 255, Movement_0BC8
+    ActorCommandExec 226, BattleSubway_Movement_Challenge2_Npc226_2
+    ActorCommandExec 227, BattleSubway_Movement_Challenge2_Npc227
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_7
+    ActorCommandExec 225, BattleSubway_Movement_Challenge2_Npc225_3
+    ActorCommandExec 255, BattleSubway_Movement_Challenge2_Player_4
     ActorCommandWait
     VMReturn
 
 L_1388:
-    ActorCommandExec 224, Movement_0C34
-    ActorCommandExec 255, Movement_0C54
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_8
+    ActorCommandExec 255, BattleSubway_Movement_Challenge2_Player_5
     ActorCommandWait
     VMReturn
 
 L_139C:
-    ActorCommandExec 224, Movement_0C34
-    ActorCommandExec 225, Movement_0C44
-    ActorCommandExec 255, Movement_0C54
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_8
+    ActorCommandExec 225, BattleSubway_Movement_Challenge2_Npc225_4
+    ActorCommandExec 255, BattleSubway_Movement_Challenge2_Player_5
     ActorCommandWait
     VMReturn
 
@@ -1695,24 +1695,24 @@ L_1B5B:
     VMReturn
 
 L_1B6F:
-    ActorCommandExec 224, Movement_1BA8
-    ActorCommandExec 226, Movement_1BB0
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_9
+    ActorCommandExec 226, BattleSubway_Movement_Challenge2_Npc226_3
     ActorCommandWait
     VMReturn
 
 L_1B83:
-    ActorCommandExec 224, Movement_1BA8
-    ActorCommandExec 225, Movement_1BA8
-    ActorCommandExec 226, Movement_1BB0
-    ActorCommandExec 227, Movement_1BB0
+    ActorCommandExec 224, BattleSubway_Movement_Challenge2_Npc224_9
+    ActorCommandExec 225, BattleSubway_Movement_Challenge2_Npc224_9
+    ActorCommandExec 226, BattleSubway_Movement_Challenge2_Npc226_3
+    ActorCommandExec 227, BattleSubway_Movement_Challenge2_Npc226_3
     ActorCommandWait
     VMReturn
     .balign 4, 0
 
-Movement_1BA8:
+BattleSubway_Movement_Challenge2_Npc224_9:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1BB0:
+BattleSubway_Movement_Challenge2_Npc226_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd

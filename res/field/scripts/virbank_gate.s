@@ -21,9 +21,9 @@ VirbankGate_Bg_BulletinBoard:
 VirbankGate_Trigger_AudinoCheck:
     ActorsPauseAll
     PlayerGetGPosition 0x8021, 0x8022
-    ActorCommandExec 0, Movement_01E8
+    ActorCommandExec 0, VirbankGate_Movement_AudinoCheck_Npc0
     VMSleep 4
-    ActorCommandExec 255, Movement_01C8
+    ActorCommandExec 255, VirbankGate_Movement_AudinoCheck_Player
     ActorCommandWait
     VMStackPush 0x8022
     VMStackPushConst 4
@@ -138,7 +138,7 @@ VirbankGate_Npc_Lass:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_01C8:
+VirbankGate_Movement_AudinoCheck_Player:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -148,7 +148,7 @@ Movement_01C8:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01E8:
+VirbankGate_Movement_AudinoCheck_Npc0:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

@@ -170,7 +170,7 @@ L_0214:
     VMJump L_0266
 
 L_0258:
-    ActorCommandExec 4, Movement_0744
+    ActorCommandExec 4, VirbankCityGym2_Movement_RoxieBattle_Npc4_1
     VMJump L_02A8
 
 L_0266:
@@ -179,7 +179,7 @@ L_0266:
     VMJump L_0287
 
 L_0279:
-    ActorCommandExec 4, Movement_075C
+    ActorCommandExec 4, VirbankCityGym2_Movement_RoxieBattle_Npc4_2
     VMJump L_02A8
 
 L_0287:
@@ -188,7 +188,7 @@ L_0287:
     VMJump L_02A8
 
 L_029A:
-    ActorCommandExec 4, Movement_0754
+    ActorCommandExec 4, VirbankCityGym2_Movement_RoxieBattle_Npc4_3
     VMJump L_02A8
 
 L_02A8:
@@ -425,15 +425,15 @@ VirbankCityGym2_Trigger_AfterGym:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05A8
-    ActorCommandExec 3, Movement_06C0
+    ActorCommandExec 3, VirbankCityGym2_Movement_AfterGym_Npc3_1
     VMJump L_05B0
 
 L_05A8:
-    ActorCommandExec 3, Movement_06C8
+    ActorCommandExec 3, VirbankCityGym2_Movement_AfterGym_Npc3_2
 
 L_05B0:
     ActorCommandWait
-    ActorCommandExec 255, Movement_077C
+    ActorCommandExec 255, VirbankCityGym2_Movement_AfterGym_Player_1
     ActorCommandWait
     // "Hey you![f000]븁\u0000\nI felt like you were something special\nduring your battle with Roxie.[f000]븁\u0000\nPlease come with me to Pokéstar Studios![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, VirbankCityGym2_Text_HeyFeltLikeWere, 3, 0, 0
@@ -442,12 +442,12 @@ L_05B0:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05EF
-    ActorCommandExec 3, Movement_06D0
+    ActorCommandExec 3, VirbankCityGym2_Movement_AfterGym_Npc3_3
     VMSleep 10
     VMJump L_05FB
 
 L_05EF:
-    ActorCommandExec 3, Movement_06D8
+    ActorCommandExec 3, VirbankCityGym2_Movement_AfterGym_Npc3_4
     VMSleep 10
 
 L_05FB:
@@ -457,12 +457,12 @@ L_05FB:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0622
     VMSleep 30
-    ActorCommandExec 4, Movement_06E0
+    ActorCommandExec 4, VirbankCityGym2_Movement_AfterGym_Npc4_1
     VMJump L_062E
 
 L_0622:
     VMSleep 30
-    ActorCommandExec 4, Movement_06F8
+    ActorCommandExec 4, VirbankCityGym2_Movement_AfterGym_Npc4_2
 
 L_062E:
     ActorCommandWait
@@ -473,7 +473,7 @@ L_062E:
     VMJump L_0653
 
 L_0649:
-    ActorCommandExec 255, Movement_0774
+    ActorCommandExec 255, VirbankCityGym2_Movement_AfterGym_Player_2
     ActorCommandWait
 
 L_0653:
@@ -484,13 +484,13 @@ L_0653:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0682
-    ActorCommandExec 4, Movement_0710
+    ActorCommandExec 4, VirbankCityGym2_Movement_AfterGym_Npc4_3
     VMJump L_0696
 
 L_0682:
-    ActorCommandExec 4, Movement_0718
+    ActorCommandExec 4, VirbankCityGym2_Movement_AfterGym_Npc4_4
     VMSleep 20
-    ActorCommandExec 255, Movement_077C
+    ActorCommandExec 255, VirbankCityGym2_Movement_AfterGym_Player_1
 
 L_0696:
     ActorCommandWait
@@ -506,23 +506,23 @@ L_0696:
     VMHalt
     .balign 4, 0
 
-Movement_06C0:
+VirbankCityGym2_Movement_AfterGym_Npc3_1:
     Move MOVEMENT_WALK_LEFT_8F, 9
     MoveEnd
 
-Movement_06C8:
+VirbankCityGym2_Movement_AfterGym_Npc3_2:
     Move MOVEMENT_WALK_LEFT_8F, 8
     MoveEnd
 
-Movement_06D0:
+VirbankCityGym2_Movement_AfterGym_Npc3_3:
     Move MOVEMENT_WALK_RIGHT_8F, 10
     MoveEnd
 
-Movement_06D8:
+VirbankCityGym2_Movement_AfterGym_Npc3_4:
     Move MOVEMENT_WALK_RIGHT_8F, 9
     MoveEnd
 
-Movement_06E0:
+VirbankCityGym2_Movement_AfterGym_Npc4_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
@@ -530,7 +530,7 @@ Movement_06E0:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_06F8:
+VirbankCityGym2_Movement_AfterGym_Npc4_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 4
@@ -538,11 +538,11 @@ Movement_06F8:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0710:
+VirbankCityGym2_Movement_AfterGym_Npc4_3:
     Move MOVEMENT_WALK_RIGHT_8F, 10
     MoveEnd
 
-Movement_0718:
+VirbankCityGym2_Movement_AfterGym_Npc4_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 10
     MoveEnd
@@ -555,17 +555,17 @@ Movement_0718:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0744:
+VirbankCityGym2_Movement_RoxieBattle_Npc4_1:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0754:
+VirbankCityGym2_Movement_RoxieBattle_Npc4_3:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_075C:
+VirbankCityGym2_Movement_RoxieBattle_Npc4_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
@@ -573,11 +573,11 @@ Movement_075C:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0774:
+VirbankCityGym2_Movement_AfterGym_Player_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_077C:
+VirbankCityGym2_Movement_AfterGym_Player_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

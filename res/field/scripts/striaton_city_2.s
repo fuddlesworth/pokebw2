@@ -438,9 +438,9 @@ L_0690:
     // "That's that, then!\nI'm going to show you what[f000]븀\u0000\nme and my blazing Fire types can do![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ThatsThenImGoing, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 10, Movement_1D18
-    ActorCommandExec 9, Movement_1D20
-    ActorCommandExec 11, Movement_1D20
+    ActorCommandExec 10, StriatonCity2_Movement_Chili_Npc10_1
+    ActorCommandExec 9, StriatonCity2_Movement_Chili_Npc9_1
+    ActorCommandExec 11, StriatonCity2_Movement_Chili_Npc9_1
     VMJump L_0734
 
 L_06BA:
@@ -452,9 +452,9 @@ L_06CD:
     // "That is correct![f000]븁\u0000\nIt shall be I and my esteemed Water\ntypes that you must face in battle![f000]븁\u0000\nLet us begin, then![f000]븁\u0000\nEn garde, user of Grass-type Pokémon--\nCilan--and of Fire-type Pokémon--Chili![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_CorrectShallEsteemedWater, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 9, Movement_1D18
-    ActorCommandExec 10, Movement_1D20
-    ActorCommandExec 11, Movement_1D20
+    ActorCommandExec 9, StriatonCity2_Movement_Chili_Npc10_1
+    ActorCommandExec 10, StriatonCity2_Movement_Chili_Npc9_1
+    ActorCommandExec 11, StriatonCity2_Movement_Chili_Npc9_1
     VMJump L_0734
 
 L_06F7:
@@ -466,13 +466,13 @@ L_070A:
     // "OK... So, um,\nI'm Cilan, I like Grass-type Pokémon,[f000]븀\u0000\nand this is my partner here![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkUmImCilan, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_1D18
-    ActorCommandExec 10, Movement_1D20
-    ActorCommandExec 9, Movement_1D20
+    ActorCommandExec 11, StriatonCity2_Movement_Chili_Npc10_1
+    ActorCommandExec 10, StriatonCity2_Movement_Chili_Npc9_1
+    ActorCommandExec 9, StriatonCity2_Movement_Chili_Npc9_1
     VMJump L_0734
 
 L_0734:
-    ActorCommandExec 255, Movement_1D18
+    ActorCommandExec 255, StriatonCity2_Movement_Chili_Npc10_1
     ActorCommandWait
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_0751
@@ -527,8 +527,8 @@ L_07E7:
     VMJump L_0810
 
 L_07FA:
-    ActorCommandExec 9, Movement_1DA0
-    ActorCommandExec 11, Movement_1DA0
+    ActorCommandExec 9, StriatonCity2_Movement_Chili_Npc9_2
+    ActorCommandExec 11, StriatonCity2_Movement_Chili_Npc9_2
     VMJump L_0862
 
 L_0810:
@@ -537,8 +537,8 @@ L_0810:
     VMJump L_0839
 
 L_0823:
-    ActorCommandExec 10, Movement_1DA0
-    ActorCommandExec 11, Movement_1DA0
+    ActorCommandExec 10, StriatonCity2_Movement_Chili_Npc9_2
+    ActorCommandExec 11, StriatonCity2_Movement_Chili_Npc9_2
     VMJump L_0862
 
 L_0839:
@@ -547,8 +547,8 @@ L_0839:
     VMJump L_0862
 
 L_084C:
-    ActorCommandExec 10, Movement_1DA0
-    ActorCommandExec 9, Movement_1DA0
+    ActorCommandExec 10, StriatonCity2_Movement_Chili_Npc9_2
+    ActorCommandExec 9, StriatonCity2_Movement_Chili_Npc9_2
     VMJump L_0862
 
 L_0862:
@@ -559,7 +559,7 @@ L_0862:
     VMJump L_0895
 
 L_087B:
-    ActorCommandExec 10, Movement_0B48
+    ActorCommandExec 10, StriatonCity2_Movement_Chili_Npc10_2
     ActorCommandWait
     // "I was good, too,\nbut you aren't half bad![f000]븁\u0000\nHow about it,\nCilan and Cress?[f000]븁\u0000\nOut of the three of us,\nI'm the strongest Trainer, right?!"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_GoodTooButArent, 0, 0
@@ -571,7 +571,7 @@ L_0895:
     VMJump L_08C2
 
 L_08A8:
-    ActorCommandExec 9, Movement_0B48
+    ActorCommandExec 9, StriatonCity2_Movement_Chili_Npc10_2
     ActorCommandWait
     // "My attacks flow like water.[f000]븁\u0000\nYou were blessed with an\namazing partner."
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_AttacksFlowLikeWater, 0, 0
@@ -583,7 +583,7 @@ L_08C2:
     VMJump L_08EF
 
 L_08D5:
-    ActorCommandExec 11, Movement_0B78
+    ActorCommandExec 11, StriatonCity2_Movement_Chili_Npc11
     ActorCommandWait
     // "OK... So, um,\nI'm Cilan, I like Grass-type Pokémon,[f000]븀\u0000\nand this was my partner here!"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkUmImCilan_2, 0, 0
@@ -740,7 +740,7 @@ L_0B3F:
     VMReturn
     .balign 4, 0
 
-Movement_0B48:
+StriatonCity2_Movement_Chili_Npc10_2:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -754,7 +754,7 @@ Movement_0B48:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0B78:
+StriatonCity2_Movement_Chili_Npc11:
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -1036,13 +1036,13 @@ L_0F26:
 
 L_0F31:
     DebugPrint EVENT_WORK_0x418e
-    ActorCommandExec 0, Movement_21F4
+    ActorCommandExec 0, StriatonCity2_Movement_ShowStart_BackersF_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     WorkSub 0x8022, 1
     ActorWalkRoute 0, 0x8021, 0x8022, 0, 8, 0
     VMSleep 16
-    ActorCommandExec 255, Movement_1D48
+    ActorCommandExec 255, StriatonCity2_Movement_ShowStart_Player_1
     ActorCommandWait
     // "Huh? Aren't you going to guess which\n[f000]ā\u0001\u0001 has the Big Mushroom?"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HuhArentGoingGuess, 0, 0, 0
@@ -1055,22 +1055,22 @@ L_0F31:
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_SeeWellComeTalk, 0, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 0, 9, 2, 0, 8, 0
-    ActorCommandExec 1, Movement_1D08
-    ActorCommandExec 2, Movement_1D08
-    ActorCommandExec 3, Movement_1D08
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_Work00_1
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_Work00_1
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_Work00_1
     ActorCommandWait
     ActorSetGPosition 1, 10, 1, 1, 1
     ActorSetGPosition 2, 11, 1, 1, 1
     ActorSetGPosition 3, 12, 1, 1, 1
-    ActorCommandExec 1, Movement_1E8C
-    ActorCommandExec 3, Movement_1EA4
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_Work00_2
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_Work02
     VMSleep 16
-    ActorCommandExec 2, Movement_1E98
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_Work01
     ActorCommandWait
     ActorDelete 1
     ActorDelete 2
     ActorDelete 3
-    ActorCommandExec 0, Movement_1D50
+    ActorCommandExec 0, StriatonCity2_Movement_ShowStart_BackersF_2
     ActorCommandWait
     FlagSet EVENT_FLAG_0x03ae
     WorkSetConst EVENT_WORK_0x400c, 0
@@ -1084,8 +1084,8 @@ L_102E:
     MessageWindowCloseAll
     ActorWalkRoute 0, 9, 2, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 0, Movement_1D50
-    ActorCommandExec 255, Movement_1D10
+    ActorCommandExec 0, StriatonCity2_Movement_ShowStart_BackersF_2
+    ActorCommandExec 255, StriatonCity2_Movement_ShowStart_Player_2
     ActorCommandWait
 
 L_1060:
@@ -1207,29 +1207,29 @@ L_11C5:
     MessageWindowCloseAll
     ActorWalkRoute 255, 11, 3, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 255, Movement_1D48
-    ActorCommandExec 0, Movement_1DD0
+    ActorCommandExec 255, StriatonCity2_Movement_ShowStart_Player_1
+    ActorCommandExec 0, StriatonCity2_Movement_ShowHost_BackersF
     ActorCommandWait
     // "Ready all [f000]ā\u0001\u0001!\nEveryone, gather up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ReadyAllEveryoneGather, 0, 0, 1
     ActorMessageClose
-    ActorCommandExec 0, Movement_1DD0
+    ActorCommandExec 0, StriatonCity2_Movement_ShowHost_BackersF
     VMSleep 10
     VMCall L_1389
     FlagReset EVENT_FLAG_0x03ae
     ActorAdd 1
     ActorAdd 2
     ActorAdd 3
-    ActorCommandExec 1, Movement_1E5C
-    ActorCommandExec 2, Movement_1E6C
-    ActorCommandExec 3, Movement_1E78
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_1
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work01_1
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_1
     PVWait
     ActorCommandWait
-    ActorCommandExec 1, Movement_1E14
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_2
     VMSleep 8
-    ActorCommandExec 2, Movement_1E14
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_2
     VMSleep 8
-    ActorCommandExec 3, Movement_1E14
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_2
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
@@ -1246,12 +1246,12 @@ L_11C5:
     VMJump L_12E9
 
 L_12B3:
-    ActorCommandExec 1, Movement_1D70
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_3
     ActorCommandWait
     // "This--the [f000]ā\u0001\u0001 that's\nabsolutely raring to go![f000]븁\u0000\nIt's holding a [f000]ĉ\u0001\u0000!\nReady, set, go![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ThatsAbsolutelyRaringGo, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_1D88
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_4
     ActorCommandWait
     VMCall L_1389
     PVWait
@@ -1264,12 +1264,12 @@ L_12E9:
     VMJump L_1332
 
 L_12FC:
-    ActorCommandExec 2, Movement_1D70
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_3
     ActorCommandWait
     // "This--the [f000]ā\u0001\u0001 with the\ncute round eyes![f000]븁\u0000\nIt's holding a [f000]ĉ\u0001\u0000!\nReady, set, go![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_CuteRoundEyesIts, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_1D88
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_4
     ActorCommandWait
     VMCall L_1389
     PVWait
@@ -1282,12 +1282,12 @@ L_1332:
     VMJump L_137B
 
 L_1345:
-    ActorCommandExec 3, Movement_1D70
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_3
     ActorCommandWait
     // "This--the [f000]ā\u0001\u0001 with the\npretty tail![f000]븁\u0000\nIt's holding a [f000]ĉ\u0001\u0000!\nReady, set, go![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_PrettyTailItsHolding, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_1D88
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_4
     ActorCommandWait
     VMCall L_1389
     PVWait
@@ -1367,41 +1367,41 @@ L_1447:
     VMJump L_1556
 
 L_1466:
-    ActorCommandExec 1, Movement_1F18
-    ActorCommandExec 2, Movement_1F18
-    ActorCommandExec 3, Movement_1EF0
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_5
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_5
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_1FB0
-    ActorCommandExec 2, Movement_1EF0
-    ActorCommandExec 3, Movement_1EC8
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_6
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_2
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_3
     ActorCommandWait
-    ActorCommandExec 1, Movement_1F64
-    ActorCommandExec 2, Movement_1EC8
-    ActorCommandExec 3, Movement_1F64
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_7
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_3
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_7
     ActorCommandWait
-    ActorCommandExec 1, Movement_2044
-    ActorCommandExec 2, Movement_208C
-    ActorCommandExec 3, Movement_1FF4
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_8
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work01_2
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_4
     ActorCommandWait
-    ActorCommandExec 1, Movement_211C
-    ActorCommandExec 2, Movement_1FF4
-    ActorCommandExec 3, Movement_20D4
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_9
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_4
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_5
     ActorCommandWait
-    ActorCommandExec 1, Movement_1FF4
-    ActorCommandExec 2, Movement_2044
-    ActorCommandExec 3, Movement_208C
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_4
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_8
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work01_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_21D0
-    ActorCommandExec 2, Movement_21D0
-    ActorCommandExec 3, Movement_2164
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_6
     ActorCommandWait
-    ActorCommandExec 1, Movement_2164
-    ActorCommandExec 2, Movement_21D0
-    ActorCommandExec 3, Movement_21D0
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_6
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_10
     ActorCommandWait
-    ActorCommandExec 1, Movement_21D0
-    ActorCommandExec 2, Movement_2164
-    ActorCommandExec 3, Movement_21D0
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_6
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_10
     ActorCommandWait
     VMJump L_175C
 
@@ -1411,41 +1411,41 @@ L_1556:
     VMJump L_1659
 
 L_1569:
-    ActorCommandExec 1, Movement_1FB0
-    ActorCommandExec 2, Movement_1F18
-    ActorCommandExec 3, Movement_1F64
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_6
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_5
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_7
     ActorCommandWait
-    ActorCommandExec 1, Movement_1EC8
-    ActorCommandExec 2, Movement_1F64
-    ActorCommandExec 3, Movement_1F64
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_3
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_7
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_7
     ActorCommandWait
-    ActorCommandExec 1, Movement_1F64
-    ActorCommandExec 2, Movement_1F64
-    ActorCommandExec 3, Movement_1EC8
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_7
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_7
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_3
     ActorCommandWait
-    ActorCommandExec 1, Movement_1FF4
-    ActorCommandExec 2, Movement_2044
-    ActorCommandExec 3, Movement_208C
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_4
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_8
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work01_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_211C
-    ActorCommandExec 2, Movement_1FF4
-    ActorCommandExec 3, Movement_20D4
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_9
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_4
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_5
     ActorCommandWait
-    ActorCommandExec 1, Movement_2044
-    ActorCommandExec 2, Movement_208C
-    ActorCommandExec 3, Movement_1FF4
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_8
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work01_2
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_4
     ActorCommandWait
-    ActorCommandExec 1, Movement_21D0
-    ActorCommandExec 2, Movement_2164
-    ActorCommandExec 3, Movement_21D0
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_6
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_10
     ActorCommandWait
-    ActorCommandExec 1, Movement_21D0
-    ActorCommandExec 2, Movement_21D0
-    ActorCommandExec 3, Movement_2164
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_6
     ActorCommandWait
-    ActorCommandExec 1, Movement_2164
-    ActorCommandExec 2, Movement_21D0
-    ActorCommandExec 3, Movement_21D0
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_6
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_10
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_10
     ActorCommandWait
     VMJump L_175C
 
@@ -1455,54 +1455,54 @@ L_1659:
     VMJump L_175C
 
 L_166C:
-    ActorCommandExec 1, Movement_1EC8
-    ActorCommandExec 2, Movement_1FB0
-    ActorCommandExec 3, Movement_1EF0
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_3
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_6
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_1EF0
-    ActorCommandExec 2, Movement_1F18
-    ActorCommandExec 3, Movement_1F18
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_2
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_5
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_5
     ActorCommandWait
-    ActorCommandExec 1, Movement_1EC8
-    ActorCommandExec 2, Movement_1F64
-    ActorCommandExec 3, Movement_1F64
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_3
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_7
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_7
     ActorCommandWait
-    ActorCommandExec 1, Movement_208C
-    ActorCommandExec 2, Movement_1FF4
-    ActorCommandExec 3, Movement_2044
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work01_2
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_4
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_8
     ActorCommandWait
-    ActorCommandExec 1, Movement_2044
-    ActorCommandExec 2, Movement_1FF4
-    ActorCommandExec 3, Movement_208C
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_8
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_4
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work01_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_208C
-    ActorCommandExec 2, Movement_1FF4
-    ActorCommandExec 3, Movement_2044
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work01_2
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_4
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_8
     ActorCommandWait
-    ActorCommandExec 1, Movement_21AC
-    ActorCommandExec 2, Movement_21AC
-    ActorCommandExec 3, Movement_2188
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_11
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_11
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work02_7
     ActorCommandWait
-    ActorCommandExec 1, Movement_21AC
-    ActorCommandExec 2, Movement_2188
-    ActorCommandExec 3, Movement_21AC
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_11
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work02_7
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_11
     ActorCommandWait
-    ActorCommandExec 1, Movement_2188
-    ActorCommandExec 2, Movement_21AC
-    ActorCommandExec 3, Movement_21AC
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work02_7
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_11
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_11
     ActorCommandWait
     VMJump L_175C
 
 L_175C:
-    ActorCommandExec 1, Movement_1DB0
-    ActorCommandExec 2, Movement_1DB0
-    ActorCommandExec 3, Movement_1DB0
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_12
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_12
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_12
     ActorCommandWait
-    ActorCommandExec 1, Movement_1E14
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_2
     VMSleep 8
-    ActorCommandExec 2, Movement_1E14
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_2
     VMSleep 8
-    ActorCommandExec 3, Movement_1E14
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_2
     ActorCommandWait
     // "OK! Find the [f000]ā\u0001\u0001 that\nI asked you to follow!"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_OkFindAskedFollow, 0, 0, 0
@@ -1573,7 +1573,7 @@ L_1858:
 
 L_1863:
     WordSetItemName 0, 87
-    ActorCommandExec 0, Movement_1D28
+    ActorCommandExec 0, StriatonCity2_Movement_ShowQuiz_BackersF
     ActorCommandWait
     // "That [f000]ā\u0001\u0001 is holding\na [f000]ĉ\u0001\u0000, right?"
     ActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HoldingRight, 0, 0, 0
@@ -1585,17 +1585,17 @@ L_1863:
     MessageWindowCloseAll
     ActorWalkRoute 255, 11, 3, 0, 8, 1
     VMSleep 16
-    ActorCommandExec 0, Movement_1D50
-    ActorCommandExec 1, Movement_1D50
-    ActorCommandExec 2, Movement_1D50
-    ActorCommandExec 3, Movement_1D50
+    ActorCommandExec 0, StriatonCity2_Movement_ShowStart_BackersF_2
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_BackersF_2
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_BackersF_2
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_BackersF_2
     ActorCommandWait
     PlayerGetDirection 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_18EC
-    ActorCommandExec 255, Movement_1D48
+    ActorCommandExec 255, StriatonCity2_Movement_ShowStart_Player_1
     ActorCommandWait
 
 L_18EC:
@@ -1654,7 +1654,7 @@ L_1975:
     VMCall L_13E8
     ActorWalkRoute 13, 10, 3, 0, 4, 1
     VMSleep 16
-    ActorCommandExec 255, Movement_1D58
+    ActorCommandExec 255, StriatonCity2_Movement_ShowQuiz_Player
     ActorCommandWait
     PVWait
     VMStackPush 0x8000
@@ -1665,9 +1665,9 @@ L_1975:
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMCall L_13E8
-    ActorCommandExec 13, Movement_1EB4
+    ActorCommandExec 13, StriatonCity2_Movement_ShowQuiz_Work03
     VMSleep 16
-    ActorCommandExec 255, Movement_1D48
+    ActorCommandExec 255, StriatonCity2_Movement_ShowStart_Player_1
     ActorCommandWait
     PVWait
     ActorDelete 13
@@ -1712,9 +1712,9 @@ L_1A5E:
     VMJump L_1A97
 
 L_1A7F:
-    ActorCommandExec 1, Movement_1D08
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_Work00_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_1D70
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_3
     VMJump L_1AED
 
 L_1A97:
@@ -1723,9 +1723,9 @@ L_1A97:
     VMJump L_1AC2
 
 L_1AAA:
-    ActorCommandExec 2, Movement_1D08
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_Work00_1
     ActorCommandWait
-    ActorCommandExec 2, Movement_1D70
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_3
     VMJump L_1AED
 
 L_1AC2:
@@ -1734,9 +1734,9 @@ L_1AC2:
     VMJump L_1AED
 
 L_1AD5:
-    ActorCommandExec 3, Movement_1D08
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_Work00_1
     ActorCommandWait
-    ActorCommandExec 3, Movement_1D70
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_3
     VMJump L_1AED
 
 L_1AED:
@@ -1780,8 +1780,8 @@ L_1B51:
     VMJump L_1B88
 
 L_1B72:
-    ActorCommandExec 2, Movement_1D08
-    ActorCommandExec 3, Movement_1D08
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_Work00_1
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_Work00_1
     VMJump L_1C0B
 
 L_1B88:
@@ -1790,8 +1790,8 @@ L_1B88:
     VMJump L_1BB1
 
 L_1B9B:
-    ActorCommandExec 1, Movement_1D08
-    ActorCommandExec 3, Movement_1D08
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_Work00_1
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_Work00_1
     VMJump L_1C0B
 
 L_1BB1:
@@ -1800,8 +1800,8 @@ L_1BB1:
     VMJump L_1BDA
 
 L_1BC4:
-    ActorCommandExec 1, Movement_1D08
-    ActorCommandExec 2, Movement_1D08
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_Work00_1
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_Work00_1
     VMJump L_1C0B
 
 L_1BDA:
@@ -1810,9 +1810,9 @@ L_1BDA:
     VMJump L_1C0B
 
 L_1BED:
-    ActorCommandExec 1, Movement_1D08
-    ActorCommandExec 2, Movement_1D08
-    ActorCommandExec 3, Movement_1D08
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_Work00_1
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_Work00_1
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_Work00_1
     VMJump L_1C0B
 
 L_1C0B:
@@ -1820,14 +1820,14 @@ L_1C0B:
     ActorSetGPosition 1, 10, 1, 1, 1
     ActorSetGPosition 2, 11, 1, 1, 1
     ActorSetGPosition 3, 12, 1, 1, 1
-    ActorCommandExec 1, Movement_1E14
-    ActorCommandExec 2, Movement_1E14
-    ActorCommandExec 3, Movement_1E14
+    ActorCommandExec 1, StriatonCity2_Movement_ShowHost_Work00_2
+    ActorCommandExec 2, StriatonCity2_Movement_ShowHost_Work00_2
+    ActorCommandExec 3, StriatonCity2_Movement_ShowHost_Work00_2
     ActorCommandWait
-    ActorCommandExec 1, Movement_1E8C
-    ActorCommandExec 3, Movement_1EA4
+    ActorCommandExec 1, StriatonCity2_Movement_ShowStart_Work00_2
+    ActorCommandExec 3, StriatonCity2_Movement_ShowStart_Work02
     VMSleep 16
-    ActorCommandExec 2, Movement_1E98
+    ActorCommandExec 2, StriatonCity2_Movement_ShowStart_Work01
     ActorCommandWait
     ActorDelete 1
     ActorDelete 2
@@ -1890,23 +1890,23 @@ StriatonCity2_Npc_Triplets:
     VMHalt
     .balign 4, 0
 
-Movement_1D08:
+StriatonCity2_Movement_ShowStart_Work00_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1D10:
+StriatonCity2_Movement_ShowStart_Player_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1D18:
+StriatonCity2_Movement_Chili_Npc10_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1D20:
+StriatonCity2_Movement_Chili_Npc9_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_1D28:
+StriatonCity2_Movement_ShowQuiz_BackersF:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
@@ -1919,15 +1919,15 @@ Movement_1D28:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_1D48:
+StriatonCity2_Movement_ShowStart_Player_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1D50:
+StriatonCity2_Movement_ShowStart_BackersF_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1D58:
+StriatonCity2_Movement_ShowQuiz_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -1935,7 +1935,7 @@ Movement_1D58:
     Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
-Movement_1D70:
+StriatonCity2_Movement_ShowHost_Work00_3:
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_JUMP_UP_1_G8F, 1
@@ -1943,7 +1943,7 @@ Movement_1D70:
     Move MOVEMENT_JUMP_DOWN_1_G8F, 1
     MoveEnd
 
-Movement_1D88:
+StriatonCity2_Movement_ShowHost_Work00_4:
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1
@@ -1951,13 +1951,13 @@ Movement_1D88:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_1DA0:
+StriatonCity2_Movement_Chili_Npc9_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_SET_ANIM10, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_1DB0:
+StriatonCity2_Movement_ShowHost_Work00_12:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
@@ -1968,7 +1968,7 @@ Movement_1DB0:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1DD0:
+StriatonCity2_Movement_ShowHost_BackersF:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_UP, 1
@@ -1987,7 +1987,7 @@ Movement_1DD0:
     Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
-Movement_1E14:
+StriatonCity2_Movement_ShowHost_Work00_2:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_UP, 1
@@ -2007,48 +2007,48 @@ Movement_1E14:
     Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
 
-Movement_1E5C:
+StriatonCity2_Movement_ShowHost_Work00_1:
     Move MOVEMENT_WAIT_16F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1E6C:
+StriatonCity2_Movement_ShowHost_Work01_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1E78:
+StriatonCity2_Movement_ShowHost_Work02_1:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1E8C:
+StriatonCity2_Movement_ShowStart_Work00_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_1E98:
+StriatonCity2_Movement_ShowStart_Work01:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_1EA4:
+StriatonCity2_Movement_ShowStart_Work02:
     Move MOVEMENT_WAIT_1F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_1EB4:
+StriatonCity2_Movement_ShowQuiz_Work03:
     Move MOVEMENT_WALK_LEFT_4F, 2
     Move MOVEMENT_WALK_UP_4F, 2
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_1EC8:
+StriatonCity2_Movement_ShowHost_Work02_3:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 2
     Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -2060,7 +2060,7 @@ Movement_1EC8:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_1EF0:
+StriatonCity2_Movement_ShowHost_Work02_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 2
     Move MOVEMENT_WAIT_1F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -2072,7 +2072,7 @@ Movement_1EF0:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_1F18:
+StriatonCity2_Movement_ShowHost_Work00_5:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 2
     Move MOVEMENT_JUMP_DOWN_2_G16F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -2093,7 +2093,7 @@ Movement_1F18:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_1F64:
+StriatonCity2_Movement_ShowHost_Work00_7:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 2
     Move MOVEMENT_JUMP_UP_2_G16F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -2114,7 +2114,7 @@ Movement_1F64:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_1FB0:
+StriatonCity2_Movement_ShowHost_Work00_6:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 4
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2133,7 +2133,7 @@ Movement_1FB0:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_1FF4:
+StriatonCity2_Movement_ShowHost_Work02_4:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
@@ -2155,7 +2155,7 @@ Movement_1FF4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_2044:
+StriatonCity2_Movement_ShowHost_Work00_8:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2175,7 +2175,7 @@ Movement_2044:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_208C:
+StriatonCity2_Movement_ShowHost_Work01_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2195,7 +2195,7 @@ Movement_208C:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_20D4:
+StriatonCity2_Movement_ShowHost_Work02_5:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2215,7 +2215,7 @@ Movement_20D4:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_211C:
+StriatonCity2_Movement_ShowHost_Work00_9:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2235,7 +2235,7 @@ Movement_211C:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_2164:
+StriatonCity2_Movement_ShowHost_Work02_6:
     Move MOVEMENT_WAIT_2F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2246,7 +2246,7 @@ Movement_2164:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_2188:
+StriatonCity2_Movement_ShowHost_Work02_7:
     Move MOVEMENT_WAIT_1F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2257,7 +2257,7 @@ Movement_2188:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_21AC:
+StriatonCity2_Movement_ShowHost_Work00_11:
     Move MOVEMENT_JUMP_DOWN_2_G16F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2268,7 +2268,7 @@ Movement_21AC:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_21D0:
+StriatonCity2_Movement_ShowHost_Work00_10:
     Move MOVEMENT_JUMP_UP_2_G16F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -2279,6 +2279,6 @@ Movement_21D0:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_21F4:
+StriatonCity2_Movement_ShowStart_BackersF_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

@@ -347,7 +347,7 @@ VillageBridge_Trigger_StonewallBattle:
     VMJump L_0435
 
 L_0427:
-    ActorCommandExec 8, Movement_0C14
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_1
     VMJump L_0456
 
 L_0435:
@@ -356,12 +356,12 @@ L_0435:
     VMJump L_0456
 
 L_0448:
-    ActorCommandExec 8, Movement_0C0C
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_2
     VMJump L_0456
 
 L_0456:
     ActorCommandWait
-    ActorCommandExec 8, Movement_0C88
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_3
     ActorCommandWait
     PlayerGetRailPosition 0x8023, 0x8024, 0x8025
     WorkCmpConst 0x8025, 5
@@ -369,7 +369,7 @@ L_0456:
     VMJump L_048B
 
 L_047D:
-    ActorCommandExec 8, Movement_0AD4
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_4
     VMJump L_056A
 
 L_048B:
@@ -378,7 +378,7 @@ L_048B:
     VMJump L_04AC
 
 L_049E:
-    ActorCommandExec 8, Movement_0AE0
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_5
     VMJump L_056A
 
 L_04AC:
@@ -387,7 +387,7 @@ L_04AC:
     VMJump L_04CD
 
 L_04BF:
-    ActorCommandExec 8, Movement_0AEC
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_6
     VMJump L_056A
 
 L_04CD:
@@ -404,7 +404,7 @@ L_04E6:
     VMJump L_0507
 
 L_04F9:
-    ActorCommandExec 8, Movement_0AF8
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_7
     VMJump L_056A
 
 L_0507:
@@ -413,7 +413,7 @@ L_0507:
     VMJump L_0528
 
 L_051A:
-    ActorCommandExec 8, Movement_0B04
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_8
     VMJump L_056A
 
 L_0528:
@@ -422,7 +422,7 @@ L_0528:
     VMJump L_0549
 
 L_053B:
-    ActorCommandExec 8, Movement_0B10
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_9
     VMJump L_056A
 
 L_0549:
@@ -431,7 +431,7 @@ L_0549:
     VMJump L_056A
 
 L_055C:
-    ActorCommandExec 8, Movement_0B1C
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_10
     VMJump L_056A
 
 L_056A:
@@ -442,7 +442,7 @@ L_056A:
     VMJump L_0591
 
 L_0583:
-    ActorCommandExec 8, Movement_0BDC
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_11
     VMJump L_05B2
 
 L_0591:
@@ -451,7 +451,7 @@ L_0591:
     VMJump L_05B2
 
 L_05A4:
-    ActorCommandExec 8, Movement_0BE4
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_12
     VMJump L_05B2
 
 L_05B2:
@@ -479,7 +479,7 @@ L_05B2:
     VMJump L_0632
 
 L_0624:
-    ActorCommandExec 8, Movement_0B60
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_13
     VMJump L_0711
 
 L_0632:
@@ -488,7 +488,7 @@ L_0632:
     VMJump L_0653
 
 L_0645:
-    ActorCommandExec 8, Movement_0B6C
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_14
     VMJump L_0711
 
 L_0653:
@@ -497,7 +497,7 @@ L_0653:
     VMJump L_0674
 
 L_0666:
-    ActorCommandExec 8, Movement_0B78
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_15
     VMJump L_0711
 
 L_0674:
@@ -506,7 +506,7 @@ L_0674:
     VMJump L_0695
 
 L_0687:
-    ActorCommandExec 8, Movement_0B84
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_16
     VMJump L_0711
 
 L_0695:
@@ -515,7 +515,7 @@ L_0695:
     VMJump L_06B6
 
 L_06A8:
-    ActorCommandExec 8, Movement_0B90
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_17
     VMJump L_0711
 
 L_06B6:
@@ -524,7 +524,7 @@ L_06B6:
     VMJump L_06D7
 
 L_06C9:
-    ActorCommandExec 8, Movement_0B9C
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_18
     VMJump L_0711
 
 L_06D7:
@@ -533,7 +533,7 @@ L_06D7:
     VMJump L_06F8
 
 L_06EA:
-    ActorCommandExec 8, Movement_0BA8
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_19
     VMJump L_0711
 
 L_06F8:
@@ -559,8 +559,8 @@ L_0719:
     VMJump L_0756
 
 L_0740:
-    ActorCommandExec 8, Movement_0BCC
-    ActorCommandExec 255, Movement_0BCC
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_20
+    ActorCommandExec 255, VillageBridge_Movement_StonewallBattle_Gentleman_20
     VMJump L_077F
 
 L_0756:
@@ -569,8 +569,8 @@ L_0756:
     VMJump L_077F
 
 L_0769:
-    ActorCommandExec 8, Movement_0BD4
-    ActorCommandExec 255, Movement_0BD4
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_21
+    ActorCommandExec 255, VillageBridge_Movement_StonewallBattle_Gentleman_21
     VMJump L_077F
 
 L_077F:
@@ -580,7 +580,7 @@ L_077F:
     VMJump L_07A2
 
 L_0794:
-    ActorCommandExec 8, Movement_0BF4
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_22
     VMJump L_07C3
 
 L_07A2:
@@ -589,7 +589,7 @@ L_07A2:
     VMJump L_07C3
 
 L_07B5:
-    ActorCommandExec 8, Movement_0BEC
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_23
     VMJump L_07C3
 
 L_07C3:
@@ -600,7 +600,7 @@ L_07C3:
     VMJump L_07EE
 
 L_07E0:
-    ActorCommandExec 8, Movement_0B28
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_24
     VMJump L_08CD
 
 L_07EE:
@@ -609,7 +609,7 @@ L_07EE:
     VMJump L_080F
 
 L_0801:
-    ActorCommandExec 8, Movement_0B30
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_25
     VMJump L_08CD
 
 L_080F:
@@ -618,7 +618,7 @@ L_080F:
     VMJump L_0830
 
 L_0822:
-    ActorCommandExec 8, Movement_0B38
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_26
     VMJump L_08CD
 
 L_0830:
@@ -635,7 +635,7 @@ L_0849:
     VMJump L_086A
 
 L_085C:
-    ActorCommandExec 8, Movement_0B40
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_27
     VMJump L_08CD
 
 L_086A:
@@ -644,7 +644,7 @@ L_086A:
     VMJump L_088B
 
 L_087D:
-    ActorCommandExec 8, Movement_0B48
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_28
     VMJump L_08CD
 
 L_088B:
@@ -653,7 +653,7 @@ L_088B:
     VMJump L_08AC
 
 L_089E:
-    ActorCommandExec 8, Movement_0B50
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_29
     VMJump L_08CD
 
 L_08AC:
@@ -662,7 +662,7 @@ L_08AC:
     VMJump L_08CD
 
 L_08BF:
-    ActorCommandExec 8, Movement_0B58
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_30
     VMJump L_08CD
 
 L_08CD:
@@ -672,7 +672,7 @@ L_08CD:
     VMJump L_08F0
 
 L_08E2:
-    ActorCommandExec 8, Movement_0C60
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_31
     VMJump L_0911
 
 L_08F0:
@@ -681,7 +681,7 @@ L_08F0:
     VMJump L_0911
 
 L_0903:
-    ActorCommandExec 8, Movement_0C58
+    ActorCommandExec 8, VillageBridge_Movement_StonewallBattle_Gentleman_32
     VMJump L_0911
 
 L_0911:
@@ -775,15 +775,15 @@ VillageBridge_Npc_ThirstyRunner:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A31
-    ActorCommandExec 18, Movement_0AB0
+    ActorCommandExec 18, VillageBridge_Movement_ThirstyRunner_BackersM_1
     VMJump L_0A39
 
 L_0A31:
-    ActorCommandExec 18, Movement_0AC0
+    ActorCommandExec 18, VillageBridge_Movement_ThirstyRunner_BackersM_2
 
 L_0A39:
     VMSleep 20
-    ActorCommandExec 255, Movement_0ACC
+    ActorCommandExec 255, VillageBridge_Movement_ThirstyRunner_Player
     ActorCommandWait
     ActorDelete 18
     WorkSetConst EVENT_WORK_0x4108, 4
@@ -825,115 +825,115 @@ L_0AA8:
     VMHalt
     .balign 4, 0
 
-Movement_0AB0:
+VillageBridge_Movement_ThirstyRunner_BackersM_1:
     Move MOVEMENT_STAY_WALK_UP_4F, 4
     Move MOVEMENT_WALK_UP_4F, 1
     Move MOVEMENT_WALK_RIGHT_4F, 13
     MoveEnd
 
-Movement_0AC0:
+VillageBridge_Movement_ThirstyRunner_BackersM_2:
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     Move MOVEMENT_WALK_RIGHT_4F, 13
     MoveEnd
 
-Movement_0ACC:
+VillageBridge_Movement_ThirstyRunner_Player:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0AD4:
+VillageBridge_Movement_StonewallBattle_Gentleman_4:
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     Move MOVEMENT_WALK_UP_4F, 3
     MoveEnd
 
-Movement_0AE0:
+VillageBridge_Movement_StonewallBattle_Gentleman_5:
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     Move MOVEMENT_WALK_UP_4F, 2
     MoveEnd
 
-Movement_0AEC:
+VillageBridge_Movement_StonewallBattle_Gentleman_6:
     Move MOVEMENT_STAY_WALK_UP_4F, 2
     Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
-Movement_0AF8:
+VillageBridge_Movement_StonewallBattle_Gentleman_7:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_0B04:
+VillageBridge_Movement_StonewallBattle_Gentleman_8:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 2
     MoveEnd
 
-Movement_0B10:
+VillageBridge_Movement_StonewallBattle_Gentleman_9:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 3
     MoveEnd
 
-Movement_0B1C:
+VillageBridge_Movement_StonewallBattle_Gentleman_10:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 2
     Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
-Movement_0B28:
+VillageBridge_Movement_StonewallBattle_Gentleman_24:
     Move MOVEMENT_WALK_DOWN_4F, 3
     MoveEnd
 
-Movement_0B30:
+VillageBridge_Movement_StonewallBattle_Gentleman_25:
     Move MOVEMENT_WALK_DOWN_4F, 2
     MoveEnd
 
-Movement_0B38:
+VillageBridge_Movement_StonewallBattle_Gentleman_26:
     Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
-Movement_0B40:
+VillageBridge_Movement_StonewallBattle_Gentleman_27:
     Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
-Movement_0B48:
+VillageBridge_Movement_StonewallBattle_Gentleman_28:
     Move MOVEMENT_WALK_UP_4F, 2
     MoveEnd
 
-Movement_0B50:
+VillageBridge_Movement_StonewallBattle_Gentleman_29:
     Move MOVEMENT_WALK_UP_4F, 3
     MoveEnd
 
-Movement_0B58:
+VillageBridge_Movement_StonewallBattle_Gentleman_30:
     Move MOVEMENT_WALK_UP_4F, 4
     MoveEnd
 
-Movement_0B60:
+VillageBridge_Movement_StonewallBattle_Gentleman_13:
     Move MOVEMENT_WALK_DOWN_8F, 7
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B6C:
+VillageBridge_Movement_StonewallBattle_Gentleman_14:
     Move MOVEMENT_WALK_DOWN_8F, 6
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B78:
+VillageBridge_Movement_StonewallBattle_Gentleman_15:
     Move MOVEMENT_WALK_DOWN_8F, 5
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B84:
+VillageBridge_Movement_StonewallBattle_Gentleman_16:
     Move MOVEMENT_WALK_DOWN_8F, 4
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B90:
+VillageBridge_Movement_StonewallBattle_Gentleman_17:
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0B9C:
+VillageBridge_Movement_StonewallBattle_Gentleman_18:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0BA8:
+VillageBridge_Movement_StonewallBattle_Gentleman_19:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
@@ -944,27 +944,27 @@ Movement_0BA8:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0BCC:
+VillageBridge_Movement_StonewallBattle_Gentleman_20:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0BD4:
+VillageBridge_Movement_StonewallBattle_Gentleman_21:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0BDC:
+VillageBridge_Movement_StonewallBattle_Gentleman_11:
     Move MOVEMENT_WALK_RIGHT_4F, 1
     MoveEnd
 
-Movement_0BE4:
+VillageBridge_Movement_StonewallBattle_Gentleman_12:
     Move MOVEMENT_WALK_LEFT_4F, 1
     MoveEnd
 
-Movement_0BEC:
+VillageBridge_Movement_StonewallBattle_Gentleman_23:
     Move MOVEMENT_WALK_RIGHT_4F, 2
     MoveEnd
 
-Movement_0BF4:
+VillageBridge_Movement_StonewallBattle_Gentleman_22:
     Move MOVEMENT_WALK_LEFT_4F, 2
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -972,11 +972,11 @@ Movement_0BF4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0C0C:
+VillageBridge_Movement_StonewallBattle_Gentleman_2:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0C14:
+VillageBridge_Movement_StonewallBattle_Gentleman_1:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
     VMStackDiv
@@ -997,11 +997,11 @@ Movement_0C14:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0C58:
+VillageBridge_Movement_StonewallBattle_Gentleman_32:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0C60:
+VillageBridge_Movement_StonewallBattle_Gentleman_31:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -1013,7 +1013,7 @@ Movement_0C60:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0C88:
+VillageBridge_Movement_StonewallBattle_Gentleman_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

@@ -140,7 +140,7 @@ L_01C6:
     VMJump L_024E
 
 L_0206:
-    ActorCommandExec 1, Movement_0860
+    ActorCommandExec 1, MistraltonCity3_Movement_WaitressSweetHeart_Waitress
     ActorCommandWait
     // "Yaaaay!\nI have a lot of your heart![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_YaaaayHaveLotHeart, 1, 0, 0
@@ -186,7 +186,7 @@ L_0266:
     VMJump L_02EE
 
 L_02A6:
-    ActorCommandExec 1, Movement_0860
+    ActorCommandExec 1, MistraltonCity3_Movement_WaitressSweetHeart_Waitress
     ActorCommandWait
     // "Yaaaay!\nI have a lot of your heart![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_YaaaayHaveLotHeart, 1, 0, 0
@@ -292,7 +292,7 @@ L_0407:
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_HeeHeeReadyTakeoff, 4, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0840
+    ActorCommandExec 2, MistraltonCity3_Movement_SkylaPlaneDeparture_Npc2
     ActorCommandWait
     // "OK, Skyla, we're ready.\nPlease take us to Lentimas Town![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_OkSkylaWereReady, 2, 0, 0
@@ -303,14 +303,14 @@ L_0407:
     SEWait
     ActorWalkRoute 3, 18, 21, 1, 4, 1
     ActorCommandWait
-    ActorCommandExec 3, Movement_0848
+    ActorCommandExec 3, MistraltonCity3_Movement_SkylaPlaneDeparture_Npc3
     PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 0
     VMJumpIf CMP_EQ, L_0483
     VMJump L_0491
 
 L_0483:
-    ActorCommandExec 255, Movement_0850
+    ActorCommandExec 255, MistraltonCity3_Movement_SkylaPlaneDeparture_Player
     VMJump L_04BA
 
 L_0491:
@@ -319,12 +319,12 @@ L_0491:
     VMJump L_04BA
 
 L_04A4:
-    ActorCommandExec 255, Movement_0850
-    ActorCommandExec 4, Movement_0850
+    ActorCommandExec 255, MistraltonCity3_Movement_SkylaPlaneDeparture_Player
+    ActorCommandExec 4, MistraltonCity3_Movement_SkylaPlaneDeparture_Player
     VMJump L_04BA
 
 L_04BA:
-    ActorCommandExec 2, Movement_0850
+    ActorCommandExec 2, MistraltonCity3_Movement_SkylaPlaneDeparture_Player
     ActorCommandWait
     // "Bianca: Waaaaaaaaaaait![f000]븁\u0000\nYou guys! Wait, wait, wait, wait!\nHff...pff...I want to fly, too![f000]븁\u0000\nI want to do some research\nin Reversal Mountain...hff...pff...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_BiancaWaaaaaaaaaaaitGuysWait, 3, 0, 0
@@ -479,7 +479,7 @@ L_06A5:
     // "This is Mistralton Cargo Service.\n“Deliver a lot of cargo quickly!\"[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_MistraltonCargoServiceDeliver, 6, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0858
+    ActorCommandExec 6, MistraltonCity3_Movement_CargoService_Npc6
     ActorCommandWait
     // "Oh!\nThat's a Permit![f000]븁\u0000\nThat lets you enter the\nNature Preserve, which is far,[f000]븀\u0000\nfar away from the Unova region![f000]븁\u0000\nWould you like to go to the\nNature Preserve, then?"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_OhThatsPermitLets, 6, 2, 0
@@ -577,23 +577,23 @@ L_0816:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0840:
+MistraltonCity3_Movement_SkylaPlaneDeparture_Npc2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0848:
+MistraltonCity3_Movement_SkylaPlaneDeparture_Npc3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0850:
+MistraltonCity3_Movement_SkylaPlaneDeparture_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0858:
+MistraltonCity3_Movement_CargoService_Npc6:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0860:
+MistraltonCity3_Movement_WaitressSweetHeart_Waitress:
     Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1

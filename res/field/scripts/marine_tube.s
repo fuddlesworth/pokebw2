@@ -55,15 +55,15 @@ MarineTube_Npc_ThirstyBackersM:
     VMStackPushConst 22
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EC
-    ActorCommandExec 4, Movement_016C
+    ActorCommandExec 4, MarineTube_Movement_ThirstyBackersM_BackersM_1
     VMJump L_00F4
 
 L_00EC:
-    ActorCommandExec 4, Movement_017C
+    ActorCommandExec 4, MarineTube_Movement_ThirstyBackersM_BackersM_2
 
 L_00F4:
     VMSleep 20
-    ActorCommandExec 255, Movement_0188
+    ActorCommandExec 255, MarineTube_Movement_ThirstyBackersM_Player
     ActorCommandWait
     ActorDelete 4
     WorkSetConst EVENT_WORK_0x4108, 6
@@ -105,18 +105,18 @@ L_0163:
     VMHalt
     .balign 4, 0
 
-Movement_016C:
+MarineTube_Movement_ThirstyBackersM_BackersM_1:
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_DOWN_4F, 13
     MoveEnd
 
-Movement_017C:
+MarineTube_Movement_ThirstyBackersM_BackersM_2:
     Move MOVEMENT_STAY_WALK_DOWN_4F, 4
     Move MOVEMENT_WALK_DOWN_4F, 13
     MoveEnd
 
-Movement_0188:
+MarineTube_Movement_ThirstyBackersM_Player:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 

@@ -53,7 +53,7 @@ L_0080:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00C1
-    ActorCommandExec 0, Movement_0268
+    ActorCommandExec 0, NsCastle4_Movement_EnterCastle_Npc0_1
     ActorCommandWait
     VMJump L_0187
 
@@ -66,7 +66,7 @@ L_00C1:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00F4
-    ActorCommandExec 0, Movement_0268
+    ActorCommandExec 0, NsCastle4_Movement_EnterCastle_Npc0_1
     ActorCommandWait
     VMJump L_0187
 
@@ -79,7 +79,7 @@ L_00F4:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0127
-    ActorCommandExec 0, Movement_0270
+    ActorCommandExec 0, NsCastle4_Movement_EnterCastle_Npc0_2
     ActorCommandWait
     VMJump L_0187
 
@@ -92,7 +92,7 @@ L_0127:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_015A
-    ActorCommandExec 0, Movement_0268
+    ActorCommandExec 0, NsCastle4_Movement_EnterCastle_Npc0_1
     ActorCommandWait
     VMJump L_0187
 
@@ -105,7 +105,7 @@ L_015A:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0187
-    ActorCommandExec 0, Movement_0270
+    ActorCommandExec 0, NsCastle4_Movement_EnterCastle_Npc0_2
     ActorCommandWait
 
 L_0187:
@@ -116,10 +116,10 @@ L_0187:
     VMStackPush 0x8024
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01B0
-    ActorCommandExec 0, Movement_0278
+    ActorCommandExec 0, NsCastle4_Movement_EnterCastle_Npc0_3
 
 L_01B0:
-    ActorCommandExec 255, Movement_0240
+    ActorCommandExec 255, NsCastle4_Movement_EnterCastle_Player
     ActorCommandWait
     VMReturn
 
@@ -141,7 +141,7 @@ L_01BC:
     // "[f000]븉\u0001\u0001This is our destination...\nGo inside.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle4_Text_OurDestinationGoInside, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0240
+    ActorCommandExec 255, NsCastle4_Movement_EnterCastle_Player
     ActorCommandWait
     VMReturn
 
@@ -157,7 +157,7 @@ NsCastle4_Event_Unused:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0240:
+NsCastle4_Movement_EnterCastle_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -172,15 +172,15 @@ Movement_0240:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0268:
+NsCastle4_Movement_EnterCastle_Npc0_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0270:
+NsCastle4_Movement_EnterCastle_Npc0_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0278:
+NsCastle4_Movement_EnterCastle_Npc0_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1

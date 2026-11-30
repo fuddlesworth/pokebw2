@@ -90,7 +90,7 @@ L_0143:
     // "Ghetsis: The Giant Chasm![f000]븁\u0000\nThis is the spot where\nKyurem's power resonates.[f000]븁\u0000\nHere, Kyurem can use the\nfull extent of its power[f000]븀\u0000\nand easily cover all of Unova in ice![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_GhetsisGiantChasmSpot, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_06AC
+    ActorCommandExec 0, GiantChasm6_Movement_GhetsisKyurem_Npc0_1
     VMSleep 76
     SEPlay SEQ_SE_SW_GHETSIS_STICK_01
     SEWait
@@ -112,7 +112,7 @@ L_0143:
     // "Ghetsis: I have a memory that\nhas continued to haunt me.[f000]븀\u0000\nJust one.[f000]븁\u0000\nThat unpleasant look in your eyes\nreminds me of it.[f000]븁\u0000\nThat aside, this is my gift to you\nto show my respect for making[f000]븀\u0000\nit this far.[f000]븁\u0000\nI'll freeze you solid right here\nso you can watch my glorious ascent![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_GhetsisHaveMemoryHas, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_06BC
+    ActorCommandExec 0, GiantChasm6_Movement_GhetsisKyurem_Npc0_2
     VMSleep 30
     SEPlay SEQ_SE_SW_GHETSIS_STICK_01
     SEWait
@@ -236,10 +236,10 @@ L_03B3:
     // "But I still haven't forgotten that even\nthough I was kind enough to find you[f000]븀\u0000\nwhen you were living in the forest with[f000]븀\u0000\nPokémon, and take you in, and care[f000]븀\u0000\nfor you, in the end you were selfish[f000]븀\u0000\nand disrupted my plans.[f000]븁\u0000\nI was supposed to use your\nabilities to rule Unova![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_ButStillHaventForgotten, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_1190
+    ActorCommandExec 0, GiantChasm6_Movement_GhetsisKyurem_Npc0_3
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 0, Movement_1180
+    ActorCommandExec 0, GiantChasm6_Movement_GhetsisKyurem_Npc0_4
     ActorCommandWait
     // "But I'll forgive you for that as well.[f000]븁\u0000\nReshiram, which you were kind enough\nto bring with you, can melt ice![f000]븁\u0000\nNow you've saved me the work\nof searching for it![f000]븁\u0000\nWell, actually, I knew you'd appear\nif we fired ice missiles into Opelucid City[f000]븀\u0000\nand you noticed the change![f000]븁\u0000"
     // "But I'll forgive you for that as well.[f000]븁\u0000\nZekrom, which you were kind enough\nto bring with you, can shatter ice![f000]븁\u0000\nNow you've saved me the work\nof searching for it![f000]븁\u0000\nWell, actually, I knew you'd appear\nif we fired ice missiles into Opelucid City[f000]븀\u0000\nand you noticed the change![f000]븁\u0000"
@@ -255,7 +255,7 @@ L_03B3:
     BGMPlay SEQ_BGM_EV_GIANTHOLE_02
     EvCameraMoveTo 9688, 0, 0xed000, 0xf8000, 0, 0xf0000, 35
     VMSleep 20
-    ActorCommandExec 0, Movement_06D4
+    ActorCommandExec 0, GiantChasm6_Movement_GhetsisKyurem_Npc0_5
     VMSleep 23
     SEPlay SEQ_SE_SW_GHETSIS_STICK_02
     BGMAmbienceResume
@@ -383,12 +383,12 @@ L_05D7:
     // "Come now, Trainer.\nThis time no one will save you![f000]븁\u0000\nBut to make things interesting,\nI'll give you a chance.[f000]븁\u0000\nLet's see if you can stop\nTHIS Kyurem![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_ComeNowTrainerTime, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_11A0
+    ActorCommandExec 0, GiantChasm6_Movement_GhetsisKyurem_Npc0_6
     ActorCommandWait
     // "What's this?\nYour Poké Balls are trembling.[f000]븁\u0000\nCould your Pokémon\nbe shaking with rage?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_WhatsPokeBallsTrembling, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_06D4
+    ActorCommandExec 0, GiantChasm6_Movement_GhetsisKyurem_Npc0_5
     VMSleep 25
     SEPlay SEQ_SE_SW_GHETSIS_STICK_01
     SEWait
@@ -406,13 +406,13 @@ L_05D7:
     VMHalt
     .balign 4, 0
 
-Movement_06AC:
+GiantChasm6_Movement_GhetsisKyurem_Npc0_1:
     Move MOVEMENT_WALK_RIGHT_16F, 3
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_06BC:
+GiantChasm6_Movement_GhetsisKyurem_Npc0_2:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
@@ -420,7 +420,7 @@ Movement_06BC:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_06D4:
+GiantChasm6_Movement_GhetsisKyurem_Npc0_5:
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -469,7 +469,7 @@ L_0755:
     MessageWaitAdvance
     InfoMessageClose
     CallFieldFadeIn 1, 0
-    ActorCommandExec 255, Movement_1190
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisKyurem_Npc0_3
     ActorCommandWait
     // "Ghetsis: I can't believe it!\nThe White Kyurem I went to[f000]븀\u0000\nall the trouble of preparing![f000]븁\u0000\nHow irritating![f000]븁\u0000\nNow I have to go recapture\nKyurem, don't I?[f000]븁\u0000\nBut first, I'll take down this disgusting\nTrainer with my own hand![f000]븁\u0000\nThis time I WILL succeed!\nNo matter what they try,[f000]븀\u0000\nno one will be able to stop me![f000]븁\u0000"
     // "Ghetsis: I can't believe it!\nThe Black Kyurem I went to[f000]븀\u0000\nall the trouble of preparing![f000]븁\u0000\nHow irritating![f000]븁\u0000\nNow I have to go recapture\nKyurem, don't I?[f000]븁\u0000\nBut first, I'll take down this disgusting\nTrainer with my own hand![f000]븁\u0000\nThis time I WILL succeed!\nNo matter what they try,[f000]븀\u0000\nno one will be able to stop me![f000]븁\u0000"
@@ -502,7 +502,7 @@ L_07C3:
     VMJump L_07E4
 
 L_07D6:
-    ActorCommandExec 255, Movement_0888
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisBattle_Player_1
     VMJump L_0868
 
 L_07E4:
@@ -511,7 +511,7 @@ L_07E4:
     VMJump L_0805
 
 L_07F7:
-    ActorCommandExec 255, Movement_0894
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisBattle_Player_2
     VMJump L_0868
 
 L_0805:
@@ -520,7 +520,7 @@ L_0805:
     VMJump L_0826
 
 L_0818:
-    ActorCommandExec 255, Movement_08A4
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisBattle_Player_3
     VMJump L_0868
 
 L_0826:
@@ -529,7 +529,7 @@ L_0826:
     VMJump L_0847
 
 L_0839:
-    ActorCommandExec 255, Movement_08B4
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisBattle_Player_4
     VMJump L_0868
 
 L_0847:
@@ -538,7 +538,7 @@ L_0847:
     VMJump L_0868
 
 L_085A:
-    ActorCommandExec 255, Movement_08C4
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisBattle_Player_5
     VMJump L_0868
 
 L_0868:
@@ -553,30 +553,30 @@ L_0868:
     VMHalt
     .balign 4, 0
 
-Movement_0888:
+GiantChasm6_Movement_GhetsisBattle_Player_1:
     Move MOVEMENT_WALK_UP_8F, 7
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_0894:
+GiantChasm6_Movement_GhetsisBattle_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 7
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_08A4:
+GiantChasm6_Movement_GhetsisBattle_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 7
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_08B4:
+GiantChasm6_Movement_GhetsisBattle_Player_4:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_UP_8F, 7
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_08C4:
+GiantChasm6_Movement_GhetsisBattle_Player_5:
     Move MOVEMENT_WALK_LEFT_8F, 4
     Move MOVEMENT_WALK_UP_8F, 7
     Move MOVEMENT_WALK_RIGHT_8F, 2
@@ -598,7 +598,7 @@ L_08D4:
     ActorSetGPosition 255, 15, 0, 16, 3
     ActorSetGPosition 5, 17, 0, 16, 2
     ActorSetGPosition 3, 15, 0, 22, 0
-    ActorCommandExec 4, Movement_1158
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc4_1
     ActorCommandWait
     CallTrainerBattleEnd
     VMJump L_0943
@@ -607,12 +607,12 @@ L_0941:
     CallTrainerLose
 
 L_0943:
-    ActorCommandExec 5, Movement_0C6C
+    ActorCommandExec 5, GiantChasm6_Movement_GhetsisBattle_Npc5_1
     ActorCommandWait
     // "Ghetsis: How can this be?[f000]븁\u0000\nI'm the creator of Team Plasma!\nI'm perfect![f000]븁\u0000\nI'm the absolute ruler\nwho will change the world![f000]븁\u0000\nAnd I've lost to some unknown\nTrainer not once, but TWICE?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_GhetsisHowCanIm, 5, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0C58
+    ActorCommandExec 5, GiantChasm6_Movement_GhetsisBattle_Npc5_2
     ActorCommandWait
     // "I can't accept this!\nThis isn't possible![f000]븁\u0000\nI can't be bested by\nfools who can't even[f000]븀\u0000\nuse Pokémon correctly![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_CantAcceptIsntPossible, 5, 5, 0
@@ -621,13 +621,13 @@ L_0943:
     // "N: [f000]븉\u0001\u0001It's hard to call you this, but...[f000]븁\u0000\nFather!\nPlease understand.[f000]븁\u0000\nPokémon are not tools.[f000]븁\u0000\nPokémon and humans take\neach other to greater heights.[f000]븀\u0000\nThey are our wonderful partners.[f000]븁\u0000\nSome humans understand this.[f000]븁\u0000\nWhy can't you?[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_NItsHardCall, 4, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_1178
+    ActorCommandExec 5, GiantChasm6_Movement_GhetsisBattle_Npc5_3
     ActorCommandWait
     // "Ghetsis: Shut your mouth![f000]븁\u0000\nShut up! Shut up! Shut UP![f000]븁\u0000\nDon't talk like a person, you freak!\nNo real person could talk to Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_GhetsisShutMouthShut, 5, 5, 1
     MessageWindowCloseAll
     ActorNew 18, 17, 1, 251, 182, 0
-    ActorCommandExec 251, Movement_0C7C
+    ActorCommandExec 251, GiantChasm6_Movement_GhetsisBattle_Npc251_1
     ActorCommandWait
     // "Shadow Triad: Lord Ghetsis has...\nlost control...[f000]븁\u0000\nWe'll take it from here...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_ShadowTriadLordGhetsis, 251, 5, 0
@@ -638,23 +638,23 @@ L_0943:
     // "Shadow Triad: Farewell...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_ShadowTriadFarewell, 251, 5, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_1178
+    ActorCommandExec 251, GiantChasm6_Movement_GhetsisBattle_Npc5_3
     ActorCommandWait
-    ActorCommandExec 251, Movement_0C84
+    ActorCommandExec 251, GiantChasm6_Movement_GhetsisBattle_Npc251_2
     VMSleep 2
     ActorDelete 5
     ActorCommandWait
     ActorDelete 251
     ActorAdd 6
     VMSleep 16
-    ActorCommandExec 4, Movement_0C90
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc4_2
     VMSleep 8
-    ActorCommandExec 255, Movement_1180
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisKyurem_Npc0_4
     ActorCommandWait
     // "N: [f000]븉\u0001\u0001On behalf of everyone...[f000]븁\u0000\nThank you.[f000]븁\u0000\nKyurem is fine.[f000]븁\u0000\nNow, it has lost its power,\nbut it will come here again.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_NBehalfEveryoneThank, 4, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_1180
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisKyurem_Npc0_4
     ActorCommandWait
     GameGetVersion 0x8020
     VMStackPush 0x8020
@@ -678,16 +678,16 @@ L_0A63:
     MessageWindowCloseAll
 
 L_0A74:
-    ActorCommandExec 4, Movement_1178
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc5_3
     ActorCommandWait
     // "N: [f000]븉\u0001\u0001Reshiram says thank you as well![f000]븁\u0000\nThat's right...\nI can talk with Pokémon.[f000]븉\u0001\u0000[f000]븁\u0000"
     // "N: [f000]븉\u0001\u0001Zekrom says thank you as well![f000]븁\u0000\nThat's right...\nI can talk with Pokémon.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessageVersioned 1024, GiantChasm6_Text_NReshiramSaysThank, GiantChasm6_Text_NZekromSaysThank, 4, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_1190
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisKyurem_Npc0_3
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 4, Movement_1178
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc5_3
     ActorCommandWait
     MemoryLinkIsPlayerLinked 0, EVENT_WORK_0x400f
     VMStackPush EVENT_WORK_0x400f
@@ -708,7 +708,7 @@ L_0AE3:
     // "[f000]븉\u0001\u0001By being with Pokémon, humans\ncan continue toward new horizons.[f000]븁\u0000\nBy being with humans, Pokémon\ncan exhibit their true power.[f000]븁\u0000\nThat's what Zekrom taught me:\nthe ideal for Pokémon and me.[f000]븁\u0000\nAnd someday both ideals and truth\nwill come together...[f000]븁\u0000\nThen Pokémon and humans will be\nfree from the oppression of Poké Balls.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessageVersioned 1024, GiantChasm6_Text_ByBeingPokemonHumans_2, GiantChasm6_Text_ByBeingPokemonHumans, 4, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_1140
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc4_3
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]븉\u0001\u0001You![f000]븁\u0000\nWhat are you and your Pokémon\nstriving for?[f000]븁\u0000\nYou should head to the Pokémon League\nand put your truths to the test![f000]븉\u0001\u0000[f000]븁\u0000"
@@ -716,9 +716,9 @@ L_0AE3:
     ActorMessageVersioned 1024, GiantChasm6_Text_WhatPokemonStrivingShould_2, GiantChasm6_Text_WhatPokemonStrivingShould, 4, 6, 0
     MessageWindowCloseAll
     FadeEx 3, 0, 16, 4
-    ActorCommandExec 4, Movement_0C9C
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc4_4
     VMSleep 8
-    ActorCommandExec 255, Movement_0C9C
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisBattle_Npc4_4
     ActorCommandWait
     FadeExWait
     ActorDelete 4
@@ -736,7 +736,7 @@ L_0AE3:
     BGMChangeMap
     ActorWalkRoute 11, 15, 18, 1, 8, 1
     ActorCommandWait
-    ActorCommandExec 11, Movement_1190
+    ActorCommandExec 11, GiantChasm6_Movement_GhetsisKyurem_Npc0_3
     ActorCommandWait
     // "Team Plasma's ship flew away...\nIs it over?"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_TeamPlasmasShipFlew, 11, 0, 0
@@ -755,12 +755,12 @@ L_0BBD:
 
 L_0BC9:
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_1180
+    ActorCommandExec 11, GiantChasm6_Movement_GhetsisKyurem_Npc0_4
     ActorCommandWait
     // "I'm...gonna make sure Purrloin\ngets back to my sister![f000]븁\u0000\nStill can't take it out of\nthe Poké Ball yet, though...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_ImGonnaMakeSure, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_0CA8
+    ActorCommandExec 11, GiantChasm6_Movement_GhetsisBattle_Npc11
     ActorCommandWait
     // "What are you gonna do?[f000]븁\u0000\n...\n...[f000]븁\u0000\nHe said go to the Pokémon League?\nThat's a good idea![f000]븁\u0000\nI mean, now you're the\nstrongest in Unova, right?[f000]븀\u0000\nGo prove it![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_WhatGonnaHeSaid, 11, 0, 0
@@ -787,39 +787,39 @@ L_0BC9:
     VMReturn
     .balign 4, 0
 
-Movement_0C58:
+GiantChasm6_Movement_GhetsisBattle_Npc5_2:
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_WALK_RIGHT_16F, 2
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0C6C:
+GiantChasm6_Movement_GhetsisBattle_Npc5_1:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0C7C:
+GiantChasm6_Movement_GhetsisBattle_Npc251_1:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
-Movement_0C84:
+GiantChasm6_Movement_GhetsisBattle_Npc251_2:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0C90:
+GiantChasm6_Movement_GhetsisBattle_Npc4_2:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0C9C:
+GiantChasm6_Movement_GhetsisBattle_Npc4_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_DOWN_16F, 2
     MoveEnd
 
-Movement_0CA8:
+GiantChasm6_Movement_GhetsisBattle_Npc11:
     Move MOVEMENT_DASH_UP_6F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
@@ -885,7 +885,7 @@ L_0D29:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DA5
-    ActorCommandExec 1, Movement_0EE0
+    ActorCommandExec 1, GiantChasm6_Movement_KyuremBattle_Work02_1
     ActorCommandWait
     // "Bazzakyurom!"
     ScreamMessage GiantChasm6_Text_Bazzakyurom, 2
@@ -897,7 +897,7 @@ L_0D29:
     VMJump L_0DCA
 
 L_0DA5:
-    ActorCommandExec 1, Movement_0ED8
+    ActorCommandExec 1, GiantChasm6_Movement_KyuremBattle_Work02_2
     ActorCommandWait
     // "Preeeahkyuram!"
     ScreamMessage GiantChasm6_Text_Preeeahkyuram, 2
@@ -933,7 +933,7 @@ L_0DCA:
     ActorSetGPosition 255, 15, 0, 16, 0
     ActorSetGPosition 3, 15, 0, 22, 0
     ActorSetGPosition 0, 17, 0, 16, 2
-    ActorCommandExec 4, Movement_1158
+    ActorCommandExec 4, GiantChasm6_Movement_GhetsisBattle_Npc4_1
     ActorCommandWait
     ResetLCDToBlack
     VMJump L_0E87
@@ -984,11 +984,11 @@ L_0EC5:
     VMHalt
     .balign 4, 0
 
-Movement_0ED8:
+GiantChasm6_Movement_KyuremBattle_Work02_2:
     Move 191, 1
     MoveEnd
 
-Movement_0EE0:
+GiantChasm6_Movement_KyuremBattle_Work02_1:
     Move 191, 1
     MoveEnd
 
@@ -1103,7 +1103,7 @@ L_102B:
     VMSleep 4
     ActorWalkRoute 10, 14, 18, 0, 8, 0
     VMSleep 40
-    ActorCommandExec 255, Movement_1180
+    ActorCommandExec 255, GiantChasm6_Movement_GhetsisKyurem_Npc0_4
     ActorCommandWait
     WordSetPlayerName 0
     // "Cheren: [f000]Ā\u0001\u0000!\nThat was Kyurem just now, right?[f000]븁\u0000\nSo that's the legendary Pokémon\nTeam Plasma, or should I say Ghetsis,[f000]븀\u0000\nwas using...[f000]븁\u0000"
@@ -1116,7 +1116,7 @@ L_102B:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10B3
     MessageWindowCloseAll
-    ActorCommandExec 10, Movement_1198
+    ActorCommandExec 10, GiantChasm6_Movement_KyuremAfter_Npc10
     ActorCommandWait
     // "Hey now! Your Pokédex should be\npretty full, right?[f000]븁\u0000\nI'm sure Professor Juniper will\nbe really happy if you show her![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_HeyNowPokedexShould, 10, 4, 0
@@ -1160,7 +1160,7 @@ L_1136:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_1140:
+GiantChasm6_Movement_GhetsisBattle_Npc4_3:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_RIGHT_8F, 1
@@ -1168,7 +1168,7 @@ Movement_1140:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_1158:
+GiantChasm6_Movement_GhetsisBattle_Npc4_1:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
@@ -1181,24 +1181,24 @@ Movement_1158:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_1178:
+GiantChasm6_Movement_GhetsisBattle_Npc5_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1180:
+GiantChasm6_Movement_GhetsisKyurem_Npc0_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_1190:
+GiantChasm6_Movement_GhetsisKyurem_Npc0_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_1198:
+GiantChasm6_Movement_KyuremAfter_Npc10:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_11A0:
+GiantChasm6_Movement_GhetsisKyurem_Npc0_6:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

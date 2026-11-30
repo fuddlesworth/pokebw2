@@ -9,11 +9,11 @@ CasteliaCity11_Event_RoyalUnovaFinish:
     ActorsPauseAll
     FadeInBlack
     FadeWait
-    ActorCommandExec 0, Movement_0204
+    ActorCommandExec 0, CasteliaCity11_Movement_RoyalUnovaFinish_Npc0_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_022C
+    ActorCommandExec 255, CasteliaCity11_Movement_RoyalUnovaFinish_Player
     ActorCommandWait
-    ActorCommandExec 0, Movement_0220
+    ActorCommandExec 0, CasteliaCity11_Movement_RoyalUnovaFinish_Npc0_2
     ActorCommandWait
     VMStackPush EVENT_WORK_0x417b
     VMStackPushConst 2
@@ -138,7 +138,7 @@ L_01E8:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0204:
+CasteliaCity11_Movement_RoyalUnovaFinish_Npc0_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -147,12 +147,12 @@ Movement_0204:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0220:
+CasteliaCity11_Movement_RoyalUnovaFinish_Npc0_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_022C:
+CasteliaCity11_Movement_RoyalUnovaFinish_Player:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
@@ -300,7 +300,7 @@ L_0424:
     VMHalt
     .balign 4, 0
 
-Movement_042C:
+CasteliaCity11_Movement_AttendantRoyalUnova_Npc0:
     Move MOVEMENT_FACE_DOWN, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_UP_8F, 1
@@ -308,7 +308,7 @@ Movement_042C:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0444:
+CasteliaCity11_Movement_AttendantRoyalUnova_Player:
     Move MOVEMENT_RISE_INIT, 1
     Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
@@ -332,8 +332,8 @@ L_0450:
     PlayerSetSpecialSequence 1
 
 L_048B:
-    ActorCommandExec 0, Movement_042C
-    ActorCommandExec 255, Movement_0444
+    ActorCommandExec 0, CasteliaCity11_Movement_AttendantRoyalUnova_Npc0
+    ActorCommandExec 255, CasteliaCity11_Movement_AttendantRoyalUnova_Player
     ActorCommandWait
     RecordAdd 126, 1
     WorkSetConst EVENT_WORK_0x417b, 0

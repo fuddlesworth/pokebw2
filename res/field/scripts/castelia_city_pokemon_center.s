@@ -66,7 +66,7 @@ CasteliaCityPokemonCenter_Npc_SmasherGeonet:
     VMJump L_0109
 
 L_00FB:
-    ActorCommandExec 8, Movement_01D8
+    ActorCommandExec 8, CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_1
     VMJump L_012A
 
 L_0109:
@@ -75,7 +75,7 @@ L_0109:
     VMJump L_012A
 
 L_011C:
-    ActorCommandExec 8, Movement_01E8
+    ActorCommandExec 8, CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_2
     VMJump L_012A
 
 L_012A:
@@ -116,7 +116,7 @@ L_0179:
     VMJump L_01CC
 
 L_01B2:
-    ActorCommandExec 8, Movement_01F8
+    ActorCommandExec 8, CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_3
     ActorCommandWait
     // "You see the globe on the second floor\nof this Pokémon Center?[f000]븁\u0000\nThat is Geonet.[f000]븁\u0000\nIf you check on Geonet, you can register\nthe place where you live!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCityPokemonCenter_Text_SeeGlobeSecondFloor, 8, 2, 0
@@ -130,19 +130,19 @@ L_01CC:
     VMHalt
     .balign 4, 0
 
-Movement_01D8:
+CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
-Movement_01E8:
+CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
-Movement_01F8:
+CasteliaCityPokemonCenter_Movement_SmasherGeonet_Smasher_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

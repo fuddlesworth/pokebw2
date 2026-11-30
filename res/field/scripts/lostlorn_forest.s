@@ -47,14 +47,14 @@ L_005B:
     VMJumpIf CMP_STACK, L_00CE
     ActorWalkRoute 7, 9, 15, 1, 8, 0
     VMSleep 16
-    ActorCommandExec 255, Movement_0170
+    ActorCommandExec 255, LostlornForest_Movement_BackpackerZoroark_Player_1
     ActorCommandWait
     VMJump L_00EA
 
 L_00CE:
     ActorWalkRoute 7, 8, 14, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_0170
+    ActorCommandExec 255, LostlornForest_Movement_BackpackerZoroark_Player_1
     ActorCommandWait
 
 L_00EA:
@@ -72,7 +72,7 @@ L_0119:
 
 L_0127:
     VMSleep 6
-    ActorCommandExec 255, Movement_0190
+    ActorCommandExec 255, LostlornForest_Movement_BackpackerZoroark_Player_2
     PVPlay 571, 0
     // "Growwwwf!"
     ActorMessage MSGFILE_SCRIPT, LostlornForest_Text_Growwwwf, 251, 0, 0
@@ -80,7 +80,7 @@ L_0127:
     MessageWaitAdvance
     ActorMessageClose
     ActorCommandWait
-    ActorCommandExec 251, Movement_0188
+    ActorCommandExec 251, LostlornForest_Movement_BackpackerZoroark_Npc251
     ActorCommandWait
     ActorDelete 251
     FlagSet EVENT_FLAG_0x03c7
@@ -91,7 +91,7 @@ L_0127:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0170:
+LostlornForest_Movement_BackpackerZoroark_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -99,11 +99,11 @@ Movement_0170:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0188:
+LostlornForest_Movement_BackpackerZoroark_Npc251:
     Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
-Movement_0190:
+LostlornForest_Movement_BackpackerZoroark_Player_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

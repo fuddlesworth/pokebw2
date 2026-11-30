@@ -11,14 +11,14 @@ StrangeHouse3_Trigger_DarkDream:
     VMSleep 16
     FlagReset EVENT_FLAG_0x0382
     ActorAdd 0
-    ActorCommandExec 0, Movement_0084
+    ActorCommandExec 0, StrangeHouse3_Movement_DarkDream_Lass_1
     ActorCommandWait
     VMSleep 8
     // "An everlasting dark dream...\nAn endless dream of darkness...[f000]븁\u0000\nDad, Mom, Abra...\nWhere are you...?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, StrangeHouse3_Text_EverlastingDarkDreamEndless, 0, 0, 0
     MessageWindowCloseAll
     VMSleep 16
-    ActorCommandExec 0, Movement_00D8
+    ActorCommandExec 0, StrangeHouse3_Movement_DarkDream_Lass_2
     ActorCommandWait
     ActorDelete 0
     FlagSet EVENT_FLAG_0x0382
@@ -49,7 +49,7 @@ StrangeHouse3_Bg_Wall:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0084:
+StrangeHouse3_Movement_DarkDream_Lass_1:
     Move MOVEMENT_EXCLAMATION_MARK, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_8F, 1
@@ -72,7 +72,7 @@ Movement_0084:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_00D8:
+StrangeHouse3_Movement_DarkDream_Lass_2:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_WAIT_8F, 4
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1

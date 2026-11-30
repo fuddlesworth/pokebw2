@@ -41,7 +41,7 @@ Route23_Trigger_AzelfAppears:
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_009B
-    ActorCommandExec 255, Movement_01B0
+    ActorCommandExec 255, Route23_Movement_AzelfAppears_Player
     ActorCommandWait
 
 L_009B:
@@ -58,7 +58,7 @@ L_009B:
     WorkSub 0x8021, 2
     ActorMoveLinear 16, 0x8021, 6, 0x8022, 32
     ActorSetGPosition 16, 0x8021, 6, 0x8022, 2
-    ActorCommandExec 16, Movement_01C0
+    ActorCommandExec 16, Route23_Movement_AzelfAppears_PokemonAzelf
     ActorCommandWait
     VMSleep 16
     VMJump L_00FA
@@ -128,12 +128,12 @@ L_01A1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01B0:
+Route23_Movement_AzelfAppears_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_01C0:
+Route23_Movement_AzelfAppears_PokemonAzelf:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

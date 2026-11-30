@@ -25,9 +25,9 @@ DragonspiralTower2_Trigger_CedricJuniper:
     // "We still don't know anything about it.[f000]븁\u0000\nCould the Dragonspiral Tower somehow\nsymbolize ideals?[f000]븀\u0000\nCould it somehow represent truth?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DragonspiralTower2_Text_WeStillDontKnow, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0248
+    ActorCommandExec 1, DragonspiralTower2_Movement_CedricJuniper_Npc1_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0260
+    ActorCommandExec 1, DragonspiralTower2_Movement_CedricJuniper_Npc1_2
     ActorCommandWait
     PlayerGetGPosition 0x8020, 0x8021
     WorkSub 0x8021, 1
@@ -42,20 +42,20 @@ L_0089:
     // "Cedric Juniper: So you came\nhere as well![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DragonspiralTower2_Text_CedricJuniperCameHere, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0240
+    ActorCommandExec 1, DragonspiralTower2_Movement_CedricJuniper_Npc1_3
     ActorCommandWait
     VMSleep 20
     // "It was two years ago...[f000]븁\u0000\nIn this tower, a certain man and\na certain Pokémon came face-to-face.[f000]븁\u0000\nThis man sought the truth\nso he could change the world.[f000]븁\u0000"
     // "It was two years ago...[f000]븁\u0000\nIn this tower, a certain man and\na certain Pokémon came face-to-face.[f000]븁\u0000\nThis man pursued his ideals\nso he could change the world.[f000]븁\u0000"
     ActorMessageVersioned 1024, DragonspiralTower2_Text_TwoYearsAgoTower_2, DragonspiralTower2_Text_TwoYearsAgoTower, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0248
+    ActorCommandExec 1, DragonspiralTower2_Movement_CedricJuniper_Npc1_1
     ActorCommandWait
     // "That's right. This building\nrising serenely into the sky[f000]븀\u0000\nis the Dragonspiral Tower.[f000]븁\u0000\nIt has towered over this land\nsince before Unova was founded.[f000]븁\u0000\nOn the highest floor, the legendary\nDragon-type Pokémon was waiting for[f000]븀\u0000\nthe appearance of a person seeking[f000]븀\u0000\nthe truth...[f000]븁\u0000\nIt was exactly how the legends said\nit would be...[f000]븁\u0000"
     // "That's right. This building\nrising serenely into the sky[f000]븀\u0000\nis the Dragonspiral Tower.[f000]븁\u0000\nIt has towered over this land\nsince before Unova was founded.[f000]븁\u0000\nOn the highest floor, the legendary\nDragon-type Pokémon was waiting for[f000]븀\u0000\nthe appearance of a person seeking[f000]븀\u0000\nhis or her ideals...[f000]븁\u0000\nIt was exactly how the legends said\nit would be...[f000]븁\u0000"
     ActorMessageVersioned 1024, DragonspiralTower2_Text_ThatsRightBuildingRising_2, DragonspiralTower2_Text_ThatsRightBuildingRising, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0260
+    ActorCommandExec 1, DragonspiralTower2_Movement_CedricJuniper_Npc1_2
     ActorCommandWait
     // "Ah!\nThe Light Stone![f000]븁\u0000\nIf that's the case, you must\nbe headed to the top floor.[f000]븁\u0000\nChanging the world...[f000]븁\u0000\nThat's an outrageous idea,\nbut it is possible to change yourself.[f000]븀\u0000\n...As long as you seek the truth.[f000]븁\u0000"
     // "Ah!\nThe Dark Stone![f000]븁\u0000\nIf that's the case, you must\nbe headed to the top floor.[f000]븁\u0000\nChanging the world...[f000]븁\u0000\nThat's an outrageous idea,\nbut it is possible to change yourself.[f000]븀\u0000\n...As long as you pursue your ideals.[f000]븁\u0000"
@@ -82,7 +82,7 @@ L_0089:
     VMJump L_0168
 
 L_0150:
-    ActorCommandExec 1, Movement_0210
+    ActorCommandExec 1, DragonspiralTower2_Movement_CedricJuniper_Npc1_4
     ActorCommandWait
     ActorWalkRoute 1, 22, 0x8021, 2, 8, 1
 
@@ -123,7 +123,7 @@ L_01D2:
     VMJump L_01DC
 
 L_01DC:
-    ActorCommandExec 255, Movement_0248
+    ActorCommandExec 255, DragonspiralTower2_Movement_CedricJuniper_Npc1_1
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 1
@@ -138,7 +138,7 @@ L_01DC:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0210:
+DragonspiralTower2_Movement_CedricJuniper_Npc1_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -155,11 +155,11 @@ Movement_0210:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0240:
+DragonspiralTower2_Movement_CedricJuniper_Npc1_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0248:
+DragonspiralTower2_Movement_CedricJuniper_Npc1_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -167,7 +167,7 @@ Movement_0248:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0260:
+DragonspiralTower2_Movement_CedricJuniper_Npc1_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

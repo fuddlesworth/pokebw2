@@ -512,7 +512,7 @@ L_076F:
     // "[f000]ķ\u0001\u0001\nI'm [f000]Ā\u0001\u0000![f000]븁\u0000\nWhen it comes to reorganizing things,\nleave it to me![f000]븁\u0000\nPC Boxes and Record Rankings!\nChanging the roles of assistants![f000]븀\u0000\nChanging the order of shops![f000]븀\u0000\nPlease talk to me when you[f000]븀\u0000\nwant to reorganize things.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue2_Text_ImWhenComesReorganizing, 0x8022, 0, 0
     ActorMessageClose
-    ActorCommandExec 255, Movement_0C7C
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_1
     ActorCommandWait
     // "Keep up the good work![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue2_Text_KeepUpGoodWork, 1, 0, 0
@@ -536,7 +536,7 @@ L_07F3:
     // "[f000]ķ\u0001\u0001\nI'm [f000]Ā\u0001\u0000![f000]븁\u0000\nPlease talk to me when you want to rest\nyour tired Pokémon.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue2_Text_ImPleaseTalkWhen, 0x8022, 0, 0
     ActorMessageClose
-    ActorCommandExec 255, Movement_0C7C
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_1
     ActorCommandWait
     // "Keep up the good work![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue2_Text_KeepUpGoodWork_2, 1, 0, 0
@@ -569,8 +569,8 @@ L_0877:
     GetValue 37, 0x8023
     SetWord 0, 3, 0x8023, 0
     SetWord 6, 3, 0x8023, 1
-    ActorCommandExec 255, Movement_0C84
-    ActorCommandExec 0x8022, Movement_0C74
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_2
+    ActorCommandExec 0x8022, JoinAvenue2_Movement_ShopOwnerThanks_Actor_1
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 0
@@ -590,7 +590,7 @@ L_0960:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 255, Movement_0C7C
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_1
     ActorCommandWait
     // "Keep up the good work![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue2_Text_KeepUpGoodWork_3, 1, 0, 0
@@ -617,8 +617,8 @@ L_0996:
     GetValue 38, 0x8023
     SetWord 0, 3, 0x8023, 0
     SetWord 6, 3, 0x8023, 1
-    ActorCommandExec 255, Movement_0C8C
-    ActorCommandExec 0x8022, Movement_0C7C
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_3
+    ActorCommandExec 0x8022, JoinAvenue2_Movement_ShopOwnerThanks_Player_1
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 0
@@ -638,7 +638,7 @@ L_0A4D:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 255, Movement_0C7C
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_1
     ActorCommandWait
     // "Keep up the good work![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, JoinAvenue2_Text_KeepUpGoodWork_4, 1, 0, 0
@@ -718,10 +718,10 @@ L_0BB9:
     VMReturn
 
 L_0BCB:
-    ActorCommandExec 255, Movement_0C04
-    ActorCommandExec 1, Movement_0C18
-    ActorCommandExec 2, Movement_0C24
-    ActorCommandExec 3, Movement_0C34
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_4
+    ActorCommandExec 1, JoinAvenue2_Movement_ShopOwnerThanks_ClerkM67
+    ActorCommandExec 2, JoinAvenue2_Movement_ShopOwnerThanks_ClerkF_1
+    ActorCommandExec 3, JoinAvenue2_Movement_ShopOwnerThanks_ClerkF_2
     ActorCommandWait
     ActorDelete 2
     ActorDelete 3
@@ -731,25 +731,25 @@ L_0BCB:
     VMReturn
     .balign 4, 0
 
-Movement_0C04:
+JoinAvenue2_Movement_ShopOwnerThanks_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_FACE_DOWN, 2
     MoveEnd
 
-Movement_0C18:
+JoinAvenue2_Movement_ShopOwnerThanks_ClerkM67:
     Move MOVEMENT_WALK_DOWN_8F, 9
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0C24:
+JoinAvenue2_Movement_ShopOwnerThanks_ClerkF_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0C34:
+JoinAvenue2_Movement_ShopOwnerThanks_ClerkF_2:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 9
@@ -757,33 +757,33 @@ Movement_0C34:
     MoveEnd
 
 L_0C48:
-    ActorCommandExec 0x8022, Movement_0C5C
-    ActorCommandExec 255, Movement_0C68
+    ActorCommandExec 0x8022, JoinAvenue2_Movement_ShopOwnerThanks_Actor_2
+    ActorCommandExec 255, JoinAvenue2_Movement_ShopOwnerThanks_Player_5
     ActorCommandWait
     VMReturn
 
-Movement_0C5C:
+JoinAvenue2_Movement_ShopOwnerThanks_Actor_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0C68:
+JoinAvenue2_Movement_ShopOwnerThanks_Player_5:
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0C74:
+JoinAvenue2_Movement_ShopOwnerThanks_Actor_1:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0C7C:
+JoinAvenue2_Movement_ShopOwnerThanks_Player_1:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0C84:
+JoinAvenue2_Movement_ShopOwnerThanks_Player_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0C8C:
+JoinAvenue2_Movement_ShopOwnerThanks_Player_3:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd

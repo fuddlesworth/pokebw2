@@ -48,18 +48,18 @@ PWT2_Event_ClayCherenScene:
     ActorAdd 5
     SEWait
     ActorCommandWait
-    ActorCommandExec 255, Movement_04DC
-    ActorCommandExec 5, Movement_0508
+    ActorCommandExec 255, PWT2_Movement_ClayCherenScene_Player
+    ActorCommandExec 5, PWT2_Movement_ClayCherenScene_Npc5_1
     ActorCommandWait
     // "Clay: This time, I'm gonna have ya\nparticipate in the Driftveil Tournament.[f000]븁\u0000\nAnything goes in this here tournament![f000]븁\u0000\nEight people will be participatin', and if\nya win three times, yer the champion![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayTimeImGonna, 13, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 14, Movement_04BC
+    ActorCommandExec 14, PWT2_Movement_ClayCherenScene_Npc14_1
     ActorCommandWait
     // "Cheren: Why did you call me, too?\nI'm busy looking into something![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_CherenWhyDidCall, 14, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 13, Movement_04C4
+    ActorCommandExec 13, PWT2_Movement_ClayCherenScene_Npc13_1
     ActorCommandWait
     // "Clay: Ya know somethin', Cheren.\nThe one who's gotta show everyone[f000]븀\u0000\nwhat Pokémon battlin' means--is you.[f000]븁\u0000\nAnd yer pal ain't here, either![f000]븁\u0000\nI'm countin' on the power of youth,\n'cause everyone likes[f000]븀\u0000\nup-and-comin' stars![f000]븁\u0000\nOK! Whenever yer ready,\nget on over to reception![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayYaKnowSomethin, 13, 0, 0
@@ -67,30 +67,30 @@ PWT2_Event_ClayCherenScene:
     // "Cheren: Man oh man...\nYou never change, Clay.[f000]븁\u0000\nBut the tournament itself\ndoes look pretty fun![f000]븁\u0000\nOK!\nI'll go register![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_CherenManOhMan, 14, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 14, Movement_04E4
+    ActorCommandExec 14, PWT2_Movement_ClayCherenScene_Npc14_2
     VMSleep 8
-    ActorCommandExec 13, Movement_04CC
+    ActorCommandExec 13, PWT2_Movement_ClayCherenScene_Npc13_2
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Me, too![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_Too, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_04C4
+    ActorCommandExec 5, PWT2_Movement_ClayCherenScene_Npc13_1
     VMSleep 3
-    ActorCommandExec 255, Movement_04BC
+    ActorCommandExec 255, PWT2_Movement_ClayCherenScene_Npc14_1
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000. C'mon! Let's have some fun.\nWe'll battle, plain and simple![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_CmonLetsHaveSome, 5, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0518
+    ActorCommandExec 5, PWT2_Movement_ClayCherenScene_Npc5_2
     VMSleep 8
-    ActorCommandExec 255, Movement_04CC
+    ActorCommandExec 255, PWT2_Movement_ClayCherenScene_Npc13_2
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 0, Movement_04EC
+    ActorCommandExec 0, PWT2_Movement_ClayCherenScene_Npc0
     VMSleep 16
-    ActorCommandExec 14, Movement_04E4
-    ActorCommandExec 5, Movement_0528
+    ActorCommandExec 14, PWT2_Movement_ClayCherenScene_Npc14_2
+    ActorCommandExec 5, PWT2_Movement_ClayCherenScene_Npc5_3
     ActorCommandWait
     ActorDelete 14
     ActorDelete 5
@@ -112,33 +112,33 @@ PWT2_Event_ClayRoxieScene:
     MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x037e
     ActorAdd 16
-    ActorCommandExec 16, Movement_0530
+    ActorCommandExec 16, PWT2_Movement_ClayRoxieScene_Npc16_1
     VMSleep 32
-    ActorCommandExec 255, Movement_04BC
-    ActorCommandExec 13, Movement_04BC
+    ActorCommandExec 255, PWT2_Movement_ClayCherenScene_Npc14_1
+    ActorCommandExec 13, PWT2_Movement_ClayCherenScene_Npc14_1
     VMSleep 3
-    ActorCommandExec 5, Movement_04BC
-    ActorCommandExec 14, Movement_04BC
+    ActorCommandExec 5, PWT2_Movement_ClayCherenScene_Npc14_1
+    ActorCommandExec 14, PWT2_Movement_ClayCherenScene_Npc14_1
     ActorCommandWait
     WordSetPlayerName 0
     // "Roxie: Hey! You two![f000]븁\u0000\nHaven't you got any wild and crazy\nPokémon battles to show me?![f000]븁\u0000\nGuess I'll have to enter the\ntournament myself and rock the[f000]븀\u0000\naudience right outta their seats![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_RoxieHeyTwoHavent, 16, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 16, Movement_053C
+    ActorCommandExec 16, PWT2_Movement_ClayRoxieScene_Npc16_2
     VMSleep 24
-    ActorCommandExec 13, Movement_04CC
+    ActorCommandExec 13, PWT2_Movement_ClayCherenScene_Npc13_2
     VMSleep 3
-    ActorCommandExec 255, Movement_04D4
+    ActorCommandExec 255, PWT2_Movement_ClayRoxieScene_Player
     VMSleep 3
-    ActorCommandExec 5, Movement_04D4
-    ActorCommandExec 14, Movement_04CC
+    ActorCommandExec 5, PWT2_Movement_ClayRoxieScene_Player
+    ActorCommandExec 14, PWT2_Movement_ClayCherenScene_Npc13_2
     ActorCommandWait
     // "Clay: See what I mean?\nPeople are pourin' in already![f000]븁\u0000\nIf the strongest Trainers from\nall over join in, it'll raise up[f000]븀\u0000\neverybody's level of skill![f000]븁\u0000\nAn' then, li'l ol' Driftveil City\nwill grow even more and make[f000]븀\u0000\na heap of money![f000]븁\u0000\nSo keep on bustin' those battles\nand rilin' everybody up! See ya![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClaySeeWhatMean, 13, 0, 0
     MessageWindowCloseAll
     ActorWalkRoute 13, 15, 19, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 14, Movement_04D4
+    ActorCommandExec 14, PWT2_Movement_ClayRoxieScene_Player
     ActorCommandWait
     ActorDelete 16
     ActorDelete 13
@@ -352,31 +352,31 @@ PWT2_Npc_Model75B:
     VMHalt
     .balign 4, 0
 
-Movement_04BC:
+PWT2_Movement_ClayCherenScene_Npc14_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04C4:
+PWT2_Movement_ClayCherenScene_Npc13_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04CC:
+PWT2_Movement_ClayCherenScene_Npc13_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04D4:
+PWT2_Movement_ClayRoxieScene_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04DC:
+PWT2_Movement_ClayCherenScene_Player:
     Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
 
-Movement_04E4:
+PWT2_Movement_ClayCherenScene_Npc14_2:
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
-Movement_04EC:
+PWT2_Movement_ClayCherenScene_Npc0:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -385,27 +385,27 @@ Movement_04EC:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0508:
+PWT2_Movement_ClayCherenScene_Npc5_1:
     Move MOVEMENT_WALK_UP_8F, 11
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0518:
+PWT2_Movement_ClayCherenScene_Npc5_2:
     Move MOVEMENT_WALK_UP_8F, 6
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0528:
+PWT2_Movement_ClayCherenScene_Npc5_3:
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
-Movement_0530:
+PWT2_Movement_ClayRoxieScene_Npc16_1:
     Move MOVEMENT_WALK_UP_8F, 5
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_053C:
+PWT2_Movement_ClayRoxieScene_Npc16_2:
     Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd

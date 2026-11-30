@@ -14,7 +14,7 @@ IcebergChamber_Init_Flags:
 
 IcebergChamber_Trigger_WarpOut:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0048
+    ActorCommandExec 255, IcebergChamber_Movement_WarpOut_Player
     VMSleep 4
     FadeOutBlack
     ActorCommandWait
@@ -26,14 +26,14 @@ IcebergChamber_Trigger_WarpOut:
     VMHalt
     .balign 4, 0
 
-Movement_0048:
+IcebergChamber_Movement_WarpOut_Player:
     Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
 
 IcebergChamber_Event_FadeIn:
     ActorsPauseAll
     FadeInBlack
-    ActorCommandExec 255, Movement_0068
+    ActorCommandExec 255, IcebergChamber_Movement_FadeIn_Player
     ActorCommandWait
     FadeWait
     FinishAllEvents
@@ -41,7 +41,7 @@ IcebergChamber_Event_FadeIn:
     VMHalt
     .balign 4, 0
 
-Movement_0068:
+IcebergChamber_Movement_FadeIn_Player:
     Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
@@ -79,7 +79,7 @@ IcebergChamber_Npc_Regice:
     VMJump L_00CD
 
 L_00BF:
-    ActorCommandExec 0, Movement_01D4
+    ActorCommandExec 0, IcebergChamber_Movement_Regice_Npc0_1
     VMJump L_0130
 
 L_00CD:
@@ -88,7 +88,7 @@ L_00CD:
     VMJump L_00EE
 
 L_00E0:
-    ActorCommandExec 0, Movement_01CC
+    ActorCommandExec 0, IcebergChamber_Movement_Regice_Npc0_2
     VMJump L_0130
 
 L_00EE:
@@ -97,7 +97,7 @@ L_00EE:
     VMJump L_010F
 
 L_0101:
-    ActorCommandExec 0, Movement_01E4
+    ActorCommandExec 0, IcebergChamber_Movement_Regice_Npc0_3
     VMJump L_0130
 
 L_010F:
@@ -106,7 +106,7 @@ L_010F:
     VMJump L_0130
 
 L_0122:
-    ActorCommandExec 0, Movement_01DC
+    ActorCommandExec 0, IcebergChamber_Movement_Regice_Npc0_4
     VMJump L_0130
 
 L_0130:
@@ -161,18 +161,18 @@ L_01C5:
     VMHalt
     .balign 4, 0
 
-Movement_01CC:
+IcebergChamber_Movement_Regice_Npc0_2:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_01D4:
+IcebergChamber_Movement_Regice_Npc0_1:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_01DC:
+IcebergChamber_Movement_Regice_Npc0_4:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_01E4:
+IcebergChamber_Movement_Regice_Npc0_3:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

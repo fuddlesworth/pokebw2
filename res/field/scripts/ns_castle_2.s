@@ -65,19 +65,19 @@ L_00D1:
     VMStackPush 0x8024
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00EE
-    ActorCommandExec 0, Movement_04EC
+    ActorCommandExec 0, NsCastle2_Movement_NIntroduction_Npc0_1
     ActorCommandWait
 
 L_00EE:
     // "N: [f000]븉\u0001\u0001You came...[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_NCame, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_04F4
+    ActorCommandExec 0, NsCastle2_Movement_NIntroduction_Npc0_2
     ActorCommandWait
     // "[f000]븉\u0001\u0001This...[f000]븁\u0000\nThis is Team Plasma's castle.[f000]븁\u0000\nThe ruins of Ghetsis's dreams...[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_TeamPlasmasCastleRuins, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_04EC
+    ActorCommandExec 0, NsCastle2_Movement_NIntroduction_Npc0_1
     ActorCommandWait
     // "[f000]븉\u0001\u0001The deepest chamber of this castle...[f000]븁\u0000\nIt's a place that holds a special\nmeaning to me...[f000]븀\u0000\nI have to face you there![f000]븁\u0000\nFollow me![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_DeepestChamberCastleIts, 0, 0, 0
@@ -99,7 +99,7 @@ L_00EE:
     PlayerSetSpecialSequence 1
 
 L_0176:
-    ActorCommandExec 255, Movement_04AC
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_1
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -134,7 +134,7 @@ L_01FF:
     // "[f000]븉\u0001\u0001Fine...\nI'll be waiting here for you, then.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_FineIllWaitingHere, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_04B4
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_2
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x400f, 1
 
@@ -148,8 +148,8 @@ L_021F:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_024F
-    ActorCommandExec 255, Movement_04DC
-    ActorCommandExec 254, Movement_04C4
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_3
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_1
     VMJump L_02B1
 
 L_024F:
@@ -157,8 +157,8 @@ L_024F:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0278
-    ActorCommandExec 255, Movement_04EC
-    ActorCommandExec 254, Movement_04D4
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Npc0_1
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_2
     VMJump L_02B1
 
 L_0278:
@@ -166,13 +166,13 @@ L_0278:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02A1
-    ActorCommandExec 255, Movement_04F4
-    ActorCommandExec 254, Movement_04CC
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Npc0_2
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_3
     VMJump L_02B1
 
 L_02A1:
-    ActorCommandExec 255, Movement_04E4
-    ActorCommandExec 254, Movement_04BC
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_4
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_4
 
 L_02B1:
     ActorCommandWait
@@ -195,8 +195,8 @@ L_02B1:
     VMStackPop 0x8000
     ActorWalkRoute 254, 12, 14, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 254, Movement_04EC
-    ActorCommandExec 255, Movement_04B4
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc0_1
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_2
     ActorCommandWait
     FlagReset EVENT_FLAG_0x038f
     ActorAdd 0
@@ -209,7 +209,7 @@ L_033E:
     ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_FineThenTakeDeepest, 254, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_04AC
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_1
     ActorCommandWait
     ActorPairSetMoveEnable 0
 
@@ -223,8 +223,8 @@ NsCastle2_Trigger_NothingMore:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_038D
-    ActorCommandExec 255, Movement_04DC
-    ActorCommandExec 254, Movement_04C4
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_3
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_1
     VMJump L_03EF
 
 L_038D:
@@ -232,8 +232,8 @@ L_038D:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03B6
-    ActorCommandExec 255, Movement_04EC
-    ActorCommandExec 254, Movement_04D4
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Npc0_1
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_2
     VMJump L_03EF
 
 L_03B6:
@@ -241,13 +241,13 @@ L_03B6:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03DF
-    ActorCommandExec 255, Movement_04F4
-    ActorCommandExec 254, Movement_04CC
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Npc0_2
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_3
     VMJump L_03EF
 
 L_03DF:
-    ActorCommandExec 255, Movement_04E4
-    ActorCommandExec 254, Movement_04BC
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_4
+    ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc254_4
 
 L_03EF:
     ActorCommandWait
@@ -255,7 +255,7 @@ L_03EF:
     ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_TheresNothingMoreInterest, 254, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_049C
+    ActorCommandExec 255, NsCastle2_Movement_NothingMore_Player
     ActorCommandWait
     ActorPairSetMoveEnable 0
     FinishAllEvents
@@ -264,7 +264,7 @@ L_03EF:
 
 NsCastle2_Init_FollowN:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_04EC
+    ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Npc0_1
     ActorCommandWait
     // "[f000]븉\u0001\u0001You lead and I'll follow![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle2_Text_LeadIllFollow, 0, 0, 0
@@ -286,7 +286,7 @@ NsCastle2_Init_FollowN:
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_049C
+    ActorCommandExec 255, NsCastle2_Movement_NothingMore_Player
     ActorCommandWait
     ActorPairSetMoveEnable 0
     WorkSetConst EVENT_WORK_0x4113, 3
@@ -296,49 +296,49 @@ NsCastle2_Init_FollowN:
     VMHalt
     .balign 4, 0
 
-Movement_049C:
+NsCastle2_Movement_NothingMore_Player:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04AC:
+NsCastle2_Movement_NIntroduction_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04B4:
+NsCastle2_Movement_NIntroduction_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04BC:
+NsCastle2_Movement_NIntroduction_Npc254_4:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_04C4:
+NsCastle2_Movement_NIntroduction_Npc254_1:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_04CC:
+NsCastle2_Movement_NIntroduction_Npc254_3:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_04D4:
+NsCastle2_Movement_NIntroduction_Npc254_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_04DC:
+NsCastle2_Movement_NIntroduction_Player_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04E4:
+NsCastle2_Movement_NIntroduction_Player_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04EC:
+NsCastle2_Movement_NIntroduction_Npc0_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04F4:
+NsCastle2_Movement_NIntroduction_Npc0_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

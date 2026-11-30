@@ -46,7 +46,7 @@ VirbankCityGym_Trigger_GymEntrance:
     VMJump L_00B1
 
 L_00A1:
-    ActorCommandExec 0, Movement_01F4
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_1
     ActorCommandWait
     VMJump L_0101
 
@@ -56,7 +56,7 @@ L_00B1:
     VMJump L_00D4
 
 L_00C4:
-    ActorCommandExec 0, Movement_0200
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_2
     ActorCommandWait
     VMJump L_0101
 
@@ -66,16 +66,16 @@ L_00D4:
     VMJump L_00F7
 
 L_00E7:
-    ActorCommandExec 0, Movement_020C
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_3
     ActorCommandWait
     VMJump L_0101
 
 L_00F7:
-    ActorCommandExec 0, Movement_01F4
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_1
     ActorCommandWait
 
 L_0101:
-    ActorCommandExec 255, Movement_0238
+    ActorCommandExec 255, VirbankCityGym_Movement_GymEntrance_Player
     ActorCommandWait
     VMStackPushFlag EVENT_FLAG_0x0074
     VMStackPushConst 0
@@ -99,7 +99,7 @@ L_0150:
     VMJump L_0173
 
 L_0163:
-    ActorCommandExec 0, Movement_0218
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_4
     ActorCommandWait
     VMJump L_01DC
 
@@ -109,7 +109,7 @@ L_0173:
     VMJump L_0196
 
 L_0186:
-    ActorCommandExec 0, Movement_0220
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_5
     ActorCommandWait
     VMJump L_01DC
 
@@ -119,7 +119,7 @@ L_0196:
     VMJump L_01B9
 
 L_01A9:
-    ActorCommandExec 0, Movement_022C
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_6
     ActorCommandWait
     VMJump L_01DC
 
@@ -129,7 +129,7 @@ L_01B9:
     VMJump L_01DC
 
 L_01CC:
-    ActorCommandExec 0, Movement_0218
+    ActorCommandExec 0, VirbankCityGym_Movement_GymEntrance_Npc0_4
     ActorCommandWait
     VMJump L_01DC
 
@@ -143,36 +143,36 @@ L_01E2:
     ActorsUnpauseAll
     VMHalt
 
-Movement_01F4:
+VirbankCityGym_Movement_GymEntrance_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0200:
+VirbankCityGym_Movement_GymEntrance_Npc0_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_020C:
+VirbankCityGym_Movement_GymEntrance_Npc0_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
-Movement_0218:
+VirbankCityGym_Movement_GymEntrance_Npc0_4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0220:
+VirbankCityGym_Movement_GymEntrance_Npc0_5:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_022C:
+VirbankCityGym_Movement_GymEntrance_Npc0_6:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0238:
+VirbankCityGym_Movement_GymEntrance_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 

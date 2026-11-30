@@ -183,20 +183,20 @@ L_0214:
 
 EntreeForest_Global_TriggerChangeMapA:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_025C
+    ActorCommandExec 255, EntreeForest_Movement_TriggerChangeMapA_Player
     ActorCommandWait
     MapChangeEntreeForest 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
-Movement_025C:
+EntreeForest_Movement_TriggerChangeMapA_Player:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 EntreeForest_Global_TriggerChangeMapB:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_027C
+    ActorCommandExec 255, EntreeForest_Movement_TriggerChangeMapB_Player
     ActorCommandWait
     MapChangeEntreeForest 1
     FinishAllEvents
@@ -204,13 +204,13 @@ EntreeForest_Global_TriggerChangeMapB:
     VMHalt
     .balign 4, 0
 
-Movement_027C:
+EntreeForest_Movement_TriggerChangeMapB_Player:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 EntreeForest_Global_TriggerChangeMapC:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_029C
+    ActorCommandExec 255, EntreeForest_Movement_TriggerChangeMapC_Player
     ActorCommandWait
     MapChangeEntreeForest 2
     FinishAllEvents
@@ -218,13 +218,13 @@ EntreeForest_Global_TriggerChangeMapC:
     VMHalt
     .balign 4, 0
 
-Movement_029C:
+EntreeForest_Movement_TriggerChangeMapC_Player:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 EntreeForest_Global_TriggerChangeMapD:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_02BC
+    ActorCommandExec 255, EntreeForest_Movement_TriggerChangeMapD_Player
     ActorCommandWait
     MapChangeEntreeForest 3
     FinishAllEvents
@@ -232,6 +232,6 @@ EntreeForest_Global_TriggerChangeMapD:
     VMHalt
     .balign 4, 0
 
-Movement_02BC:
+EntreeForest_Movement_TriggerChangeMapD_Player:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

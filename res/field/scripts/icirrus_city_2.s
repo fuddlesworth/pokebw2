@@ -169,7 +169,7 @@ L_0218:
     VMJump L_024B
 
 L_023D:
-    ActorCommandExec 10, Movement_05F8
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_1
     VMJump L_02AE
 
 L_024B:
@@ -178,7 +178,7 @@ L_024B:
     VMJump L_026C
 
 L_025E:
-    ActorCommandExec 10, Movement_0600
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_2
     VMJump L_02AE
 
 L_026C:
@@ -187,7 +187,7 @@ L_026C:
     VMJump L_028D
 
 L_027F:
-    ActorCommandExec 10, Movement_05F0
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_3
     VMJump L_02AE
 
 L_028D:
@@ -196,7 +196,7 @@ L_028D:
     VMJump L_02AE
 
 L_02A0:
-    ActorCommandExec 10, Movement_0608
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_4
     VMJump L_02AE
 
 L_02AE:
@@ -210,7 +210,7 @@ L_02AE:
     VMJump L_02E3
 
 L_02D5:
-    ActorCommandExec 10, Movement_0608
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_4
     VMJump L_0346
 
 L_02E3:
@@ -219,7 +219,7 @@ L_02E3:
     VMJump L_0304
 
 L_02F6:
-    ActorCommandExec 10, Movement_05F8
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_1
     VMJump L_0346
 
 L_0304:
@@ -228,7 +228,7 @@ L_0304:
     VMJump L_0325
 
 L_0317:
-    ActorCommandExec 10, Movement_0600
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_2
     VMJump L_0346
 
 L_0325:
@@ -237,7 +237,7 @@ L_0325:
     VMJump L_0346
 
 L_0338:
-    ActorCommandExec 10, Movement_05F0
+    ActorCommandExec 10, IcirrusCity2_Movement_BrycenThanks_Npc10_3
     VMJump L_0346
 
 L_0346:
@@ -267,13 +267,13 @@ L_0375:
     VMJumpIf CMP_STACK, L_03BE
     ActorWalkRoute 10, 16, 23, 1, 8, 0
     VMSleep 16
-    ActorCommandExec 255, Movement_0608
+    ActorCommandExec 255, IcirrusCity2_Movement_BrycenThanks_Npc10_4
     VMJump L_03D8
 
 L_03BE:
     ActorWalkRoute 10, 17, 23, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_0608
+    ActorCommandExec 255, IcirrusCity2_Movement_BrycenThanks_Npc10_4
 
 L_03D8:
     ActorCommandWait
@@ -456,18 +456,18 @@ IcirrusCity2_Trigger_Ice8:
     VMHalt
     .balign 4, 0
 
-Movement_05F0:
+IcirrusCity2_Movement_BrycenThanks_Npc10_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_05F8:
+IcirrusCity2_Movement_BrycenThanks_Npc10_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0600:
+IcirrusCity2_Movement_BrycenThanks_Npc10_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0608:
+IcirrusCity2_Movement_BrycenThanks_Npc10_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

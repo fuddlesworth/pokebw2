@@ -53,12 +53,12 @@ Route11_Sign_VillageBridge:
 
 Route11_Trigger_VirizionAppears:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_028C
+    ActorCommandExec 255, Route11_Movement_VirizionAppears_Player_1
     ActorCommandWait
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1d53000, 0, 0xa99000, 32
-    ActorCommandExec 255, Movement_027C
+    ActorCommandExec 255, Route11_Movement_VirizionAppears_Player_2
     ActorCommandWait
     EvCameraWait
     VMSleep 32
@@ -69,7 +69,7 @@ Route11_Trigger_VirizionAppears:
     VMStackPushConst 173
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0102
-    ActorCommandExec 255, Movement_0274
+    ActorCommandExec 255, Route11_Movement_VirizionAppears_Player_3
     ActorCommandWait
     VMJump L_0124
 
@@ -77,11 +77,11 @@ L_0102:
     WorkSub 0x8021, 2
     ActorWalkRoute 0, 0x8021, 0x8022, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_0274
+    ActorCommandExec 255, Route11_Movement_VirizionAppears_Player_3
     ActorCommandWait
 
 L_0124:
-    ActorCommandExec 0, Movement_026C
+    ActorCommandExec 0, Route11_Movement_VirizionAppears_Npc0
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -182,20 +182,20 @@ L_025E:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_026C:
+Route11_Movement_VirizionAppears_Npc0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0274:
+Route11_Movement_VirizionAppears_Player_3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_027C:
+Route11_Movement_VirizionAppears_Player_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_028C:
+Route11_Movement_VirizionAppears_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

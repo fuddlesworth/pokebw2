@@ -45,7 +45,7 @@ PlasmaFrigate5_Trigger_ZinzolinScene:
     FlagReset EVENT_FLAG_0x0347
     PlayerGetGPosition 0x8022, 0x8023
     BGMPlayPush SEQ_BGM_E_7_SAGE
-    ActorCommandExec 4, Movement_0488
+    ActorCommandExec 4, PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_1
     ActorCommandWait
     // "Zinzolin: You're an impressive\nTrainer to have made it this far.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_ZinzolinYoureImpressiveTrainer, 1, 3, 0
@@ -54,7 +54,7 @@ PlasmaFrigate5_Trigger_ZinzolinScene:
     VMStackPushConst 11
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C2
-    ActorCommandExec 255, Movement_039C
+    ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Player_1
     VMJump L_00DD
 
 L_00C2:
@@ -62,16 +62,16 @@ L_00C2:
     VMStackPushConst 13
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00DD
-    ActorCommandExec 255, Movement_03A8
+    ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Player_2
 
 L_00DD:
     ActorCommandWait
-    ActorCommandExec 1, Movement_0488
+    ActorCommandExec 1, PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_1
     ActorCommandWait
     // "Since you went to such trouble\nto come here, I'll show you something.[f000]븁\u0000\nThis is...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_SinceWentSuchTrouble, 1, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_03C0
+    ActorCommandExec 1, PlasmaFrigate5_Movement_ZinzolinScene_Npc1
     ActorCommandWait
     // "The legendary Pokémon of ice!\nIts name is Kyurem![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_LegendaryPokemonIceIts, 1, 3, 1
@@ -94,21 +94,21 @@ L_00DD:
     // "The ice missiles we fired\ninto Opelucid City were[f000]븀\u0000\ncreated with Kyurem's power[f000]븀\u0000\nand Team Plasma's technology![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_IceMissilesWeFired, 1, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0488
+    ActorCommandExec 1, PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_1
     ActorCommandWait
     // "Well...[f000]븁\u0000\nYou could become a\nthreat to Team Plasma,[f000]븀\u0000\nso we will eliminate you here![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_WellCouldBecomeThreat, 1, 3, 0
     MessageWindowCloseAll
     VMSleep 12
     ActorNew 12, 20, 0, 251, 291, 0
-    ActorCommandExec 251, Movement_03F8
+    ActorCommandExec 251, PlasmaFrigate5_Movement_ZinzolinScene_Npc251_1
     ActorCommandWait
     // "Not with me around, you won't![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_NotAroundWont, 251, 6, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0490
+    ActorCommandExec 251, PlasmaFrigate5_Movement_ZinzolinScene_Npc251_2
     VMSleep 4
-    ActorCommandExec 255, Movement_0498
+    ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Player_3
     ActorCommandWait
     // "Thanks for removing the barrier!\nThat was a big help![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_ThanksRemovingBarrierBig, 251, 6, 0
@@ -116,11 +116,11 @@ L_00DD:
     // "Zinzolin: Hmph!\nWe'll simply eliminate both of you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_ZinzolinHmphWellSimply, 1, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0480
-    ActorCommandExec 255, Movement_0480
-    ActorCommandExec 4, Movement_03E0
+    ActorCommandExec 251, PlasmaFrigate5_Movement_ZinzolinScene_Npc251_3
+    ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Npc251_3
+    ActorCommandExec 4, PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_2
     ActorCommandWait
-    ActorCommandExec 255, Movement_03A8
+    ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Player_2
     ActorCommandWait
     VMStackPush EVENT_WORK_0x4030
     VMStackPushConst 0
@@ -147,7 +147,7 @@ L_0242:
     MessageWindowCloseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    ActorCommandExec 251, Movement_04A0
+    ActorCommandExec 251, PlasmaFrigate5_Movement_ZinzolinScene_Npc251_4
     ActorCommandWait
     // "That Pokémon...[f000]븁\u0000\nIt's so icy...[f000]븁\u0000\nCould that be the source of\nthe attack on Opelucid City?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate5_Text_PokemonItsIcyCould, 251, 6, 0
@@ -174,11 +174,11 @@ L_0242:
     MessageWindowCloseAll
     ActorAdd 2
     ActorAdd 3
-    ActorCommandExec 2, Movement_042C
-    ActorCommandExec 3, Movement_042C
+    ActorCommandExec 2, PlasmaFrigate5_Movement_ZinzolinScene_Npc2
+    ActorCommandExec 3, PlasmaFrigate5_Movement_ZinzolinScene_Npc2
     VMSleep 8
-    ActorCommandExec 255, Movement_0490
-    ActorCommandExec 251, Movement_0498
+    ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Npc251_2
+    ActorCommandExec 251, PlasmaFrigate5_Movement_ZinzolinScene_Player_3
     ActorCommandWait
     FlagSet EVENT_FLAG_0x0346
     FlagSet EVENT_FLAG_0x0347
@@ -225,12 +225,12 @@ L_0398:
     VMReturn
     .balign 4, 0
 
-Movement_039C:
+PlasmaFrigate5_Movement_ZinzolinScene_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03A8:
+PlasmaFrigate5_Movement_ZinzolinScene_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
@@ -238,7 +238,7 @@ Movement_03A8:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_03C0:
+PlasmaFrigate5_Movement_ZinzolinScene_Npc1:
     Move MOVEMENT_FACE_RIGHT, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_16F, 1
@@ -248,7 +248,7 @@ Movement_03C0:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03E0:
+PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_2:
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
@@ -259,7 +259,7 @@ Movement_03E0:
     .byte 0xfe
     .balign 4, 0
 
-Movement_03F8:
+PlasmaFrigate5_Movement_ZinzolinScene_Npc251_1:
     Move MOVEMENT_CLEAR_HIDDEN_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_UP_4F, 2
@@ -274,7 +274,7 @@ Movement_03F8:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_042C:
+PlasmaFrigate5_Movement_ZinzolinScene_Npc2:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
@@ -300,23 +300,23 @@ Movement_042C:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0480:
+PlasmaFrigate5_Movement_ZinzolinScene_Npc251_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0488:
+PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0490:
+PlasmaFrigate5_Movement_ZinzolinScene_Npc251_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0498:
+PlasmaFrigate5_Movement_ZinzolinScene_Player_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04A0:
+PlasmaFrigate5_Movement_ZinzolinScene_Npc251_4:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

@@ -92,7 +92,7 @@ NsCastle5_Trigger_NDragonScene:
     // "[f000]븉\u0001\u0001That's the place![f000]븉\u0001\u0000[f000]븁\u0000"
     InfoMessage NsCastle5_Text_ThatsPlace, 2
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0A90
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_1
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -113,14 +113,14 @@ L_017C:
     VMStackPushConst 17
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_01BD
-    ActorCommandExec 0, Movement_0AA0
-    ActorCommandExec 255, Movement_0A98
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_1
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_2
     ActorCommandWait
     VMJump L_01CF
 
 L_01BD:
-    ActorCommandExec 0, Movement_0A98
-    ActorCommandExec 255, Movement_0AA0
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Player_2
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Npc0_1
     ActorCommandWait
 
 L_01CF:
@@ -138,9 +138,9 @@ L_01CF:
     VMJump L_0234
 
 L_021A:
-    ActorCommandExec 0, Movement_03D0
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_2
     VMSleep 8
-    ActorCommandExec 255, Movement_041C
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_3
     VMJump L_02E8
 
 L_0234:
@@ -149,9 +149,9 @@ L_0234:
     VMJump L_0261
 
 L_0247:
-    ActorCommandExec 0, Movement_03E0
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_3
     VMSleep 8
-    ActorCommandExec 255, Movement_042C
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_4
     VMJump L_02E8
 
 L_0261:
@@ -160,9 +160,9 @@ L_0261:
     VMJump L_028E
 
 L_0274:
-    ActorCommandExec 0, Movement_03EC
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_4
     VMSleep 16
-    ActorCommandExec 255, Movement_043C
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_5
     VMJump L_02E8
 
 L_028E:
@@ -171,9 +171,9 @@ L_028E:
     VMJump L_02BB
 
 L_02A1:
-    ActorCommandExec 0, Movement_0400
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_5
     VMSleep 8
-    ActorCommandExec 255, Movement_0444
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_6
     VMJump L_02E8
 
 L_02BB:
@@ -182,16 +182,16 @@ L_02BB:
     VMJump L_02E8
 
 L_02CE:
-    ActorCommandExec 0, Movement_03EC
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_4
     VMSleep 8
-    ActorCommandExec 255, Movement_0454
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_7
     VMJump L_02E8
 
 L_02E8:
     ActorCommandWait
     EvCameraWait
     ActorAdd 2
-    ActorCommandExec 255, Movement_0464
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_8
     ActorCommandWait
     ActorSetGPosition 255, 16, 0, 36, 1
     // "[f000]븉\u0001\u0001Accepting different ideas...[f000]븁\u0000\nI want to see if you're a Trainer whose\nheart is strong enough to do that.[f000]븉\u0001\u0000[f000]븁\u0000"
@@ -200,7 +200,7 @@ L_02E8:
     // "[f000]븉\u0001\u0001Zekrom, come![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessageVersioned 1024, NsCastle5_Text_ReshiramCome, NsCastle5_Text_ZekromCome, 0, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0AA0
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_1
     ActorCommandWait
     VMCall L_0474
     GameGetVersion 0x8023
@@ -225,13 +225,13 @@ L_0360:
     InfoMessageClose
 
 L_0371:
-    ActorCommandExec 0, Movement_0A90
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Player_1
     ActorCommandWait
     // "[f000]븉\u0001\u0001Reshiram also wants to know\nwhich truths you seek[f000]븀\u0000\nand how good a Trainer you are.[f000]븉\u0001\u0000[f000]븁\u0000"
     // "[f000]븉\u0001\u0001Zekrom also wants to know\nwhat ideals you seek[f000]븀\u0000\nand how good a Trainer you are.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessageVersioned 1024, NsCastle5_Text_ReshiramAlsoWantsKnow, NsCastle5_Text_ZekromAlsoWantsKnow, 0, 3, 0
     ActorSetGPosition 255, 16, 0, 38, 0
-    ActorCommandExec 255, Movement_046C
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_9
     ActorCommandWait
     ActorDelete 2
     WorkSetConst EVENT_WORK_0x4114, 2
@@ -246,25 +246,25 @@ L_0371:
     VMHalt
     .balign 4, 0
 
-Movement_03D0:
+NsCastle5_Movement_NDragonScene_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 6
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03E0:
+NsCastle5_Movement_NDragonScene_Npc0_3:
     Move MOVEMENT_WALK_UP_8F, 6
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03EC:
+NsCastle5_Movement_NDragonScene_Npc0_4:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 5
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0400:
+NsCastle5_Movement_NDragonScene_Npc0_5:
     Move MOVEMENT_WALK_UP_8F, 6
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
@@ -273,39 +273,39 @@ Movement_0400:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_041C:
+NsCastle5_Movement_NDragonScene_Player_3:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_042C:
+NsCastle5_Movement_NDragonScene_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_043C:
+NsCastle5_Movement_NDragonScene_Player_5:
     Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
-Movement_0444:
+NsCastle5_Movement_NDragonScene_Player_6:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0454:
+NsCastle5_Movement_NDragonScene_Player_7:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_UP_8F, 4
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0464:
+NsCastle5_Movement_NDragonScene_Player_8:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_046C:
+NsCastle5_Movement_NDragonScene_Player_9:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
@@ -459,7 +459,7 @@ L_0646:
     // "[f000]븉\u0001\u0001Battling with you reminded\nme of two years ago...[f000]븁\u0000\nIt may just be a little,\nbut I know you better...[f000]븀\u0000\nThat's how I feel.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NsCastle5_Text_BattlingRemindedTwoYears, 0, 3, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0AA0
+    ActorCommandExec 0, NsCastle5_Movement_NDragonScene_Npc0_1
     ActorCommandWait
     VMStackPush 0x8025
     VMStackPushConst 0
@@ -499,7 +499,7 @@ L_06DF:
     MessageWindowCloseAll
 
 L_06F7:
-    ActorCommandExec 0, Movement_0A2C
+    ActorCommandExec 0, NsCastle5_Movement_NBattle_Npc0_1
     ActorCommandWait
     // "[f000]븉\u0001\u0001I know. I'll miss you, too...[f000]븁\u0000\nBut your task is to help\nhumans who seek the truth.[f000]븁\u0000\nI've learned so much from you.[f000]븁\u0000\nI'll do my best to tell everyone\nelse what I learned on my own.[f000]븁\u0000\nI'll be OK!\nI can talk to Pokémon![f000]븁\u0000\nI'll become the bridge\nbetween Pokémon and humans![f000]븀\u0000\nThat's my truth![f000]븉\u0001\u0000[f000]븁\u0000"
     // "[f000]븉\u0001\u0001I know. I'll miss you, too...[f000]븁\u0000\nBut your task is to help\nhumans who seek ideals.[f000]븁\u0000\nI've learned so much from you.[f000]븁\u0000\nI'll do my best to tell everyone\nelse what I learned on my own.[f000]븁\u0000\nI'll be OK!\nI can talk to Pokémon![f000]븁\u0000\nI'll become the bridge\nbetween Pokémon and humans![f000]븀\u0000\nThat's my ideal![f000]븉\u0001\u0000[f000]븁\u0000"
@@ -525,12 +525,12 @@ L_0766:
     FadeEx 12, 16, 0, 4
     FadeExWait
     VMSleep 8
-    ActorCommandExec 0, Movement_0A58
+    ActorCommandExec 0, NsCastle5_Movement_NBattle_Npc0_2
     ActorCommandWait
     VMSleep 16
     ActorDelete 251
     VMSleep 8
-    ActorCommandExec 0, Movement_0A3C
+    ActorCommandExec 0, NsCastle5_Movement_NBattle_Npc0_3
     ActorCommandWait
     // "[f000]븉\u0001\u0001[f000]Ā\u0001\u0000![f000]븁\u0000\nI'll entrust you\nwith this Light Stone![f000]븉\u0001\u0000[f000]븁\u0000"
     // "[f000]븉\u0001\u0001[f000]Ā\u0001\u0000![f000]븁\u0000\nI'll entrust you\nwith this Dark Stone![f000]븉\u0001\u0000[f000]븁\u0000"
@@ -651,7 +651,7 @@ L_0964:
     VMSleep 16
 
 L_0976:
-    ActorCommandExec 255, Movement_0A90
+    ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_1
     ActorCommandWait
     ActorDelete 0
     RTCGetDate 0x8028, EVENT_WORK_0x400f
@@ -699,13 +699,13 @@ L_0A28:
 L_0A2A:
     VMReturn
 
-Movement_0A2C:
+NsCastle5_Movement_NBattle_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0A3C:
+NsCastle5_Movement_NBattle_Npc0_3:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
@@ -714,7 +714,7 @@ Movement_0A3C:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0A58:
+NsCastle5_Movement_NBattle_Npc0_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_LEFT_8F, 1
@@ -733,15 +733,15 @@ Movement_0A58:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0A90:
+NsCastle5_Movement_NDragonScene_Player_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0A98:
+NsCastle5_Movement_NDragonScene_Player_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0AA0:
+NsCastle5_Movement_NDragonScene_Npc0_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_6F, 1

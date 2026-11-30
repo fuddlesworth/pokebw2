@@ -29,7 +29,7 @@ PokemonLeague9_Trigger_ChampionEntrance:
     HideChampionActorShadow 255
     SEPlay SEQ_SE_SW_CHAMPIRIS_01
     VMSleep 60
-    ActorCommandExec 0, Movement_044C
+    ActorCommandExec 0, PokemonLeague9_Movement_ChampionEntrance_Npc0
     ActorCommandWait
     // "I've been waiting for this!"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_IveBeenWaiting, 0, 1, 0
@@ -44,7 +44,7 @@ L_0093:
     MessageWindowCloseAll
 
 L_00A1:
-    ActorCommandExec 255, Movement_04C4
+    ActorCommandExec 255, PokemonLeague9_Movement_ChampionEntrance_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -64,7 +64,7 @@ PokemonLeague9_Npc_IrisBattle:
     VMJump L_00FC
 
 L_00EE:
-    ActorCommandExec 255, Movement_0414
+    ActorCommandExec 255, PokemonLeague9_Movement_IrisBattle_Player_1
     VMJump L_013E
 
 L_00FC:
@@ -73,7 +73,7 @@ L_00FC:
     VMJump L_011D
 
 L_010F:
-    ActorCommandExec 255, Movement_0400
+    ActorCommandExec 255, PokemonLeague9_Movement_IrisBattle_Player_2
     VMJump L_013E
 
 L_011D:
@@ -82,7 +82,7 @@ L_011D:
     VMJump L_013E
 
 L_0130:
-    ActorCommandExec 255, Movement_0428
+    ActorCommandExec 255, PokemonLeague9_Movement_IrisBattle_Player_3
     VMJump L_013E
 
 L_013E:
@@ -91,7 +91,7 @@ L_013E:
     EvCameraWait
     ActorCommandWait
     EvCameraEnd
-    ActorCommandExec 0, Movement_04AC
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_1
     ActorCommandWait
     VMSleep 30
     SetChampionRoomOpen
@@ -102,8 +102,8 @@ L_013E:
     // "Know what?[f000]븁\u0000\nI really look forward to having\nserious battles with strong Trainers![f000]븁\u0000\nI mean, come on! The Trainers who\nmake it here are Trainers who desire[f000]븀\u0000\nvictory with every fiber of their being![f000]븁\u0000\nAnd they are battling alongside\nPokémon that have been through[f000]븀\u0000\ncountless difficult battles![f000]븁\u0000\nIf I battle with people like that,\nnot only will I get stronger,[f000]븀\u0000\nmy Pokémon will, too![f000]븁\u0000\nAnd we'll get to know\neach other even better![f000]븁\u0000\nOK! Brace yourself![f000]븁\u0000\nI'm Iris, the Pokémon League Champion,\nand I'm going to defeat you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_KnowWhatReallyLook, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_04D4
-    ActorCommandExec 255, Movement_04CC
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_2
+    ActorCommandExec 255, PokemonLeague9_Movement_IrisBattle_Player_4
     ActorCommandWait
     WorkSetConst 0x8027, 0
     GameGetDifficulty 0x8027
@@ -138,8 +138,8 @@ L_01FF:
     // "The Trainers who come here\nare Trainers who desire victory[f000]븀\u0000\nwith every fiber of their being![f000]븁\u0000\nAnd they are battling alongside\nPokémon that have been through[f000]븀\u0000\ncountless difficult battles![f000]븁\u0000\nIf I battle with people like that,\nnot only will I get stronger,[f000]븀\u0000\nmy Pokémon will, too![f000]븁\u0000\nAnd we'll get to know\neach other even better![f000]븁\u0000\nOK! Brace yourself![f000]븁\u0000\nI'm Iris, the Pokémon League Champion,\nand I'm going to defeat you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_TrainersWhoComeHere, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_04D4
-    ActorCommandExec 255, Movement_04CC
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_2
+    ActorCommandExec 255, PokemonLeague9_Movement_IrisBattle_Player_4
     ActorCommandWait
     WorkSetConst 0x8028, 0
     GameGetDifficulty 0x8028
@@ -173,9 +173,9 @@ L_027F:
     ActorMessage MSGFILE_SCRIPT, PokemonLeague9_Text_IrisImUpsetCouldnt, 0, 1, 0
     MessageWindowCloseAll
     EvCameraReturn 60
-    ActorCommandExec 0, Movement_049C
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_3
     VMSleep 8
-    ActorCommandExec 251, Movement_049C
+    ActorCommandExec 251, PokemonLeague9_Movement_IrisBattle_Npc0_3
     ActorCommandWait
     EvCameraWait
     EvCameraRebind
@@ -191,26 +191,26 @@ L_027F:
     SEPlay SEQ_SE_SW_CHAMPIRIS_05
     VMSleep 58
     VMSleep 16
-    ActorCommandExec 0, Movement_04D4
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_2
     VMSleep 8
-    ActorCommandExec 251, Movement_04B4
+    ActorCommandExec 251, PokemonLeague9_Movement_IrisBattle_Npc251_1
     ActorCommandWait
     // "OK! Go on ahead! Hurry![f000]븁\u0000"
     // "OK! Go on ahead! Hurry![f000]븁\u0000"
     ActorMessageGendered 1024, PokemonLeague9_Text_OkGoAheadHurry, PokemonLeague9_Text_OkGoAheadHurry_2, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_048C
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_4
     VMSleep 2
-    ActorCommandExec 251, Movement_048C
+    ActorCommandExec 251, PokemonLeague9_Movement_IrisBattle_Npc0_4
     ActorCommandWait
-    ActorCommandExec 0, Movement_047C
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_5
     VMSleep 6
-    ActorCommandExec 251, Movement_04A4
+    ActorCommandExec 251, PokemonLeague9_Movement_IrisBattle_Npc251_2
     ActorCommandWait
-    ActorCommandExec 251, Movement_0444
-    ActorCommandExec 255, Movement_0444
+    ActorCommandExec 251, PokemonLeague9_Movement_IrisBattle_Npc251_3
+    ActorCommandExec 255, PokemonLeague9_Movement_IrisBattle_Npc251_3
     VMSleep 2
-    ActorCommandExec 0, Movement_0474
+    ActorCommandExec 0, PokemonLeague9_Movement_IrisBattle_Npc0_6
     ActorCommandWait
     ShowChampionActorShadow 0
     ShowChampionActorShadow 255
@@ -223,7 +223,7 @@ L_027F:
 
 L_036B:
     ActorSetGPosition 255, 16, 13, 40, 3
-    ActorCommandExec 255, Movement_04DC
+    ActorCommandExec 255, PokemonLeague9_Movement_IrisBattle_Player_5
     ActorCommandWait
     TrainerCardGetSex 0x8026
     WorkCmpConst 0x8026, 0
@@ -254,21 +254,21 @@ L_03D3:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0400:
+PokemonLeague9_Movement_IrisBattle_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0414:
+PokemonLeague9_Movement_IrisBattle_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 3
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0428:
+PokemonLeague9_Movement_IrisBattle_Player_3:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
@@ -277,11 +277,11 @@ Movement_0428:
     Move MOVEMENT_WALK_UP_8F, 21
     MoveEnd
 
-Movement_0444:
+PokemonLeague9_Movement_IrisBattle_Npc251_3:
     Move MOVEMENT_WALK_UP_8F, 21
     MoveEnd
 
-Movement_044C:
+PokemonLeague9_Movement_ChampionEntrance_Npc0:
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
     VMStackDiv
@@ -295,52 +295,52 @@ Movement_044C:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0474:
+PokemonLeague9_Movement_IrisBattle_Npc0_6:
     Move MOVEMENT_WALK_UP_8F, 20
     MoveEnd
 
-Movement_047C:
+PokemonLeague9_Movement_IrisBattle_Npc0_5:
     Move MOVEMENT_WALK_DOWN_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_048C:
+PokemonLeague9_Movement_IrisBattle_Npc0_4:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_049C:
+PokemonLeague9_Movement_IrisBattle_Npc0_3:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04A4:
+PokemonLeague9_Movement_IrisBattle_Npc251_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04AC:
+PokemonLeague9_Movement_IrisBattle_Npc0_1:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04B4:
+PokemonLeague9_Movement_IrisBattle_Npc251_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_04C4:
+PokemonLeague9_Movement_ChampionEntrance_Player:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_04CC:
+PokemonLeague9_Movement_IrisBattle_Player_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_04D4:
+PokemonLeague9_Movement_IrisBattle_Npc0_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_04DC:
+PokemonLeague9_Movement_IrisBattle_Player_5:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd

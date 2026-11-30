@@ -10,14 +10,14 @@ OpelucidCity12_Event_IrisDraydenScene:
     EvCameraUnbind
     EvCameraMoveTo 9694, 0, 0xecf8c, 0x98000, 0x54000, 0x98000, 1
     EvCameraWait
-    ActorCommandExec 255, Movement_02C0
+    ActorCommandExec 255, OpelucidCity12_Movement_IrisDraydenScene_Player
     ActorCommandWait
     ActorNew 10, 9, 2, 251, 337, 0
     FadeInBlackQ
     EvCameraReturn 60
     EvCameraWait
     FadeWait
-    ActorCommandExec 251, Movement_02D0
+    ActorCommandExec 251, OpelucidCity12_Movement_IrisDraydenScene_Npc251_1
     ActorCommandWait
     // "Iris: Yay! I did it!\nHaxorus, thank you![f000]븀\u0000\nI won because of you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_IrisYayDidHaxorus, 251, 0, 0
@@ -34,17 +34,17 @@ OpelucidCity12_Event_IrisDraydenScene:
     // "Iris: Yep!\nI was the strongest![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_IrisYepStrongest, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0288
+    ActorCommandExec 0, OpelucidCity12_Movement_IrisDraydenScene_Npc0_1
     ActorCommandWait
     // "Drayden: Yes.\nI was surprised.[f000]븁\u0000\nYou were one with your Pokémon\nand battling with so much joy.[f000]븁\u0000\nJust watching you made me smile.[f000]븁\u0000\nYour opponents felt disappointed by\ntheir defeat, but at the same time[f000]븀\u0000\nthey enjoyed the battle.[f000]븁\u0000\nIt was completely natural for me\nto decide I wanted to make you[f000]븀\u0000\nmy successor.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_DraydenYesSurprisedWere, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0258
+    ActorCommandExec 251, OpelucidCity12_Movement_IrisDraydenScene_Npc251_2
     ActorCommandWait
     // "Iris: I'm so glad I came to Unova![f000]븁\u0000\nThere are many different people\nand so many different Pokémon![f000]븁\u0000\nAnd you know what...[f000]븁\u0000\nIn the Village of Dragons, people take\nliving alongside Pokémon for granted.[f000]븁\u0000\nI was surprised some people\nin Unova didn't think that way![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_IrisImGladCame, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0298
+    ActorCommandExec 0, OpelucidCity12_Movement_IrisDraydenScene_Npc0_2
     ActorCommandWait
     // "Drayden: I found your reactions\nto be a breath of fresh air.[f000]븁\u0000\nAnd as a condition to leave the\nVillage of Dragons, you wanted[f000]븀\u0000\nto broaden your experiences[f000]븀\u0000\nand become the Champion...[f000]븁\u0000\nSo as I promised,\nI've been training you as a Trainer[f000]븀\u0000\nand as a Gym Leader.[f000]븁\u0000\nAn order directly from Alder\ncame as I was training you.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_DraydenFoundReactionsBreath, 0, 0, 0
@@ -63,20 +63,20 @@ OpelucidCity12_Event_IrisDraydenScene:
     // "You're the Champion, now.\nIt's all right to dress up a little.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_YoureChampionNowIts, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0338
+    ActorCommandExec 0, OpelucidCity12_Movement_IrisDraydenScene_Npc0_3
     ActorCommandWait
-    ActorCommandExec 0, Movement_0344
+    ActorCommandExec 0, OpelucidCity12_Movement_IrisDraydenScene_Npc0_4
     ActorCommandWait
-    ActorCommandExec 251, Movement_02A0
+    ActorCommandExec 251, OpelucidCity12_Movement_IrisDraydenScene_Npc251_3
     ActorCommandWait
     // "Iris: Are these new clothes?\nOK. I'll change into them right now![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_IrisTheseNewClothes, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_02D8
+    ActorCommandExec 251, OpelucidCity12_Movement_IrisDraydenScene_Npc251_4
     ActorCommandWait
     ActorDelete 251
     ActorNew 10, 9, 2, 251, 338, 0
-    ActorCommandExec 251, Movement_02D8
+    ActorCommandExec 251, OpelucidCity12_Movement_IrisDraydenScene_Npc251_4
     ActorCommandWait
     // "Iris: Wooow!\nIt's such a flowing dress![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_IrisWooowItsSuch, 251, 0, 0
@@ -88,7 +88,7 @@ OpelucidCity12_Event_IrisDraydenScene:
     MessageWindowCloseAll
     // "Iris: But you were fine, right?[f000]븁\u0000\nI can tell![f000]븁\u0000\nYour Haxorus loves you very much![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_IrisButWereFine, 251, 0, 0
-    ActorCommandExec 251, Movement_0318
+    ActorCommandExec 251, OpelucidCity12_Movement_IrisDraydenScene_Npc251_5
     ActorCommandWait
     // "I've already decided!\nI know what kind of Champion I will be![f000]븁\u0000\nThere's a myth in Sinnoh that says\nthe reason why Pokémon jump out[f000]븀\u0000\nis because they want to thank people.[f000]븁\u0000\nI'm sure that we and Pokémon have helped\neach other and enriched the world[f000]븀\u0000\nsince ancient times.[f000]븁\u0000\nThese memories have been engraved in\neach Pokémon's heart![f000]븁\u0000\nSo, I want Pokémon and people\nto get closer and closer![f000]븁\u0000\nAs the Champion,\nI want to tell that to everybody![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity12_Text_IveAlreadyDecidedKnow, 251, 0, 0
@@ -128,7 +128,7 @@ OpelucidCity12_Event_IrisDraydenScene:
     Move MOVEMENT_JUMP_DOWN_1_G8F, 1
     MoveEnd
 
-Movement_0258:
+OpelucidCity12_Movement_IrisDraydenScene_Npc251_2:
     Move MOVEMENT_JUMP_UP_1_G8F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -145,17 +145,17 @@ Movement_0258:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0288:
+OpelucidCity12_Movement_IrisDraydenScene_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0298:
+OpelucidCity12_Movement_IrisDraydenScene_Npc0_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02A0:
+OpelucidCity12_Movement_IrisDraydenScene_Npc251_3:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
@@ -165,17 +165,17 @@ Movement_02A0:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_02C0:
+OpelucidCity12_Movement_IrisDraydenScene_Player:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_02D0:
+OpelucidCity12_Movement_IrisDraydenScene_Npc251_1:
     Move MOVEMENT_JUMP_UP_1_G8F, 2
     MoveEnd
 
-Movement_02D8:
+OpelucidCity12_Movement_IrisDraydenScene_Npc251_4:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -193,7 +193,7 @@ Movement_02D8:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0318:
+OpelucidCity12_Movement_IrisDraydenScene_Npc251_5:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -203,12 +203,12 @@ Movement_0318:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0338:
+OpelucidCity12_Movement_IrisDraydenScene_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_16F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0344:
+OpelucidCity12_Movement_IrisDraydenScene_Npc0_4:
     Move MOVEMENT_WALK_LEFT_16F, 1
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

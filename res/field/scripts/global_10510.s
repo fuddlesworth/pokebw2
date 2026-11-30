@@ -126,7 +126,7 @@ L_0161:
     VMStackPop 0x8000
     ActorMessageClose
     BGMPlay SEQ_BGM_E_KANRANSYA
-    ActorCommandExec 0x8011, Movement_09E4
+    ActorCommandExec 0x8011, DroppedItem_Movement_ReturnLostItem_Actor_1
     ActorCommandWait
     WorkSetConst 0x8028, 9
     WorkAdd 0x8028, 0x8026
@@ -194,7 +194,7 @@ L_028E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0314
     VMSleep 20
-    ActorCommandExec 255, Movement_0CE0
+    ActorCommandExec 255, DroppedItem_Movement_ReturnLostItem_Player
 
 L_0314:
     ActorCommandWait
@@ -564,7 +564,7 @@ L_08BE:
     VMStackPop 0x8000
     ActorMessageClose
     BGMPlay SEQ_BGM_E_KANRANSYA
-    ActorCommandExec 0x8011, Movement_09E4
+    ActorCommandExec 0x8011, DroppedItem_Movement_ReturnLostItem_Actor_1
     ActorCommandWait
     WorkGet 0x8037, 0x8021
     WorkAdd 0x8037, 1
@@ -615,7 +615,7 @@ L_09CD:
     VMReturn
     .balign 4, 0
 
-Movement_09E4:
+DroppedItem_Movement_ReturnLostItem_Actor_1:
     Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
     WorkSetConst 0x8026, 0
@@ -708,7 +708,7 @@ L_0B62:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WordSetPlayerName 0
-    ActorCommandExec 0x8011, Movement_0CF0
+    ActorCommandExec 0x8011, DroppedItem_Movement_ReturnLostItem_Actor_2
     ActorCommandWait
     // "No! I'm not who you think![f000]븁\u0000\n...What?\nYou're [f000]Ā\u0001\u0000?[f000]븁\u0000\nI'm so sorry![f000]븁\u0000\nI thought you were someone else.[f000]븁\u0000\nWell, uh...\nIt's nice to meet you.[f000]븁\u0000\nI'm Yancy![f000]븁\u0000\nYou were different than I imagined,\nso I was a little surprised...[f000]븁\u0000\nAh ha ha...[f000]븁\u0000\n...[f000]븁\u0000\nI suppose so!\nWe can just talk normally![f000]븁\u0000\nHee hee![f000]븁\u0000"
     // "No! I'm not who you think![f000]븁\u0000\n...What?\nYou're [f000]Ā\u0001\u0000?[f000]븁\u0000\nI'm so sorry![f000]븁\u0000\nI thought you were someone else.[f000]븁\u0000\nWell, uh...\nI guess, um, nice to meet you![f000]븁\u0000\nI'm Curtis![f000]븁\u0000\nYou were different than I imagined,\nso I was a little surprised...[f000]븁\u0000\nAh ha ha...[f000]븁\u0000\n...[f000]븁\u0000\nI suppose so!\nWe can just talk normally![f000]븁\u0000"
@@ -801,7 +801,7 @@ L_0CA8:
 
 L_0CB6:
     VMSleep 20
-    ActorCommandExec 255, Movement_0CE0
+    ActorCommandExec 255, DroppedItem_Movement_ReturnLostItem_Player
     ActorCommandWait
     ActorDelete 0x8011
     WorkSetConst 0x803d, 0
@@ -811,12 +811,12 @@ L_0CB6:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0CE0:
+DroppedItem_Movement_ReturnLostItem_Player:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0CF0:
+DroppedItem_Movement_ReturnLostItem_Actor_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

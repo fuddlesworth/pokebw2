@@ -51,9 +51,9 @@ Elevator_Global_DriftveilMenu1:
 
 Data_00A8:
     VMNop2
-    ActorCommandExec 3, Movement_00B2
+    ActorCommandExec 3, Elevator_Movement_DriftveilMenu1_Npc3
 
-Movement_00B2:
+Elevator_Movement_DriftveilMenu1_Npc3:
     VMReturn
     .byte 0x1f
     .byte 0x02
@@ -567,32 +567,32 @@ L_045C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04A7
-    ActorCommandExec 255, Movement_04D4
+    ActorCommandExec 255, Elevator_Movement_CasteliaMenu7_Player_1
     VMJump L_04AF
 
 L_04A7:
-    ActorCommandExec 255, Movement_04CC
+    ActorCommandExec 255, Elevator_Movement_CasteliaMenu7_Player_2
 
 L_04AF:
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8023, 1
     BMHndAnimWait 0x8023
     BMReleaseHandle 0x8023
-    ActorCommandExec 255, Movement_04E0
+    ActorCommandExec 255, Elevator_Movement_CasteliaMenu7_Player_3
     ActorCommandWait
     VMReturn
     .balign 4, 0
 
-Movement_04CC:
+Elevator_Movement_CasteliaMenu7_Player_2:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_04D4:
+Elevator_Movement_CasteliaMenu7_Player_1:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_04E0:
+Elevator_Movement_CasteliaMenu7_Player_3:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
@@ -602,7 +602,7 @@ L_04E8:
     BMCreateHandleByGPosition 0x8023, 1, 0x8021, 0x8022
     BMHndAudioVisualAnimPlay 0x8023, 0
     BMHndAnimWait 0x8023
-    ActorCommandExec 255, Movement_0524
+    ActorCommandExec 255, Elevator_Movement_CasteliaMenu7_Player_4
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8023, 1
     BMHndAnimWait 0x8023
@@ -610,6 +610,6 @@ L_04E8:
     VMReturn
     .balign 4, 0
 
-Movement_0524:
+Elevator_Movement_CasteliaMenu7_Player_4:
     Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd

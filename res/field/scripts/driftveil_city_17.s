@@ -10,7 +10,7 @@ DriftveilCity17_Event_GruntsConversation:
     EvCameraUnbind
     EvCameraMoveTo 9690, 0, 0xecfe0, 0x78000, 0x3f000, 0x128000, 1
     EvCameraWait
-    ActorCommandExec 255, Movement_0330
+    ActorCommandExec 255, DriftveilCity17_Movement_GruntsConversation_Player
     ActorCommandWait
     FadeInBlack
     EvCameraReturn 60
@@ -19,7 +19,7 @@ DriftveilCity17_Event_GruntsConversation:
     // "Grunt 1: Did you hear?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt1DidHear, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0310
+    ActorCommandExec 1, DriftveilCity17_Movement_GruntsConversation_Npc1_1
     ActorCommandWait
     // "Grunt 2: Did I hear what?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt2DidHear, 1, 1, 0
@@ -27,7 +27,7 @@ DriftveilCity17_Event_GruntsConversation:
     // "Grunt 1: Well, I ran into some of\nour old allies.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt1WellRan, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0308
+    ActorCommandExec 1, DriftveilCity17_Movement_GruntsConversation_Npc1_2
     ActorCommandWait
     // "Grunt 2: Oh! Those who are still\nin Team Plasma?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt2OhThose, 1, 1, 0
@@ -35,12 +35,12 @@ DriftveilCity17_Event_GruntsConversation:
     // "Grunt 1: They tried to convince me\nto rejoin Team Plasma.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt1TheyTried, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0318
+    ActorCommandExec 1, DriftveilCity17_Movement_GruntsConversation_Npc1_3
     ActorCommandWait
     // "Grunt 2: Seriously?[f000]븁\u0000\nWell, quite a few of them\nare still in Team Plasma.[f000]븁\u0000\nLord Ghetsis... No, just Ghetsis.[f000]븁\u0000\nI guess he was actually pretty good.[f000]븁\u0000\nHe's awesome!\nHaha. Just kidding![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt2SeriouslyWell, 1, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0338
+    ActorCommandExec 0, DriftveilCity17_Movement_GruntsConversation_Npc0_1
     ActorCommandWait
     // "Grunt 1: What? How dare you say that?[f000]븁\u0000\nHow can you say such a thing even after\nyou know what he's done to Lord N?![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt1WhatHow, 0, 1, 0
@@ -57,11 +57,11 @@ DriftveilCity17_Event_GruntsConversation:
     // "Grunt 1: Stupid, stupid, stupid![f000]븁\u0000\nAnd did I mention stupid?[f000]븁\u0000\nIt all adds up to nincompoop![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt1StupidStupid, 0, 1, 1
     ActorMessageClose
-    ActorCommandExec 0, Movement_0344
+    ActorCommandExec 0, DriftveilCity17_Movement_GruntsConversation_Npc0_2
     SEPlay SEQ_SE_FLD_04
     ActorCommandWait
     SEWait
-    ActorCommandExec 0, Movement_0344
+    ActorCommandExec 0, DriftveilCity17_Movement_GruntsConversation_Npc0_2
     VMSleep 4
     SEPlay SEQ_SE_FLD_04
     ActorCommandWait
@@ -69,12 +69,12 @@ DriftveilCity17_Event_GruntsConversation:
     // "Ouch, ouch, ouch, ouch, ouch!\nOwwwww![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_OuchOuchOuchOuch, 1, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0358
+    ActorCommandExec 0, DriftveilCity17_Movement_GruntsConversation_Npc0_3
     ActorCommandWait
     // "Grunt 1: We have to do something\nfor Pokémon. Did you forget that?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt1WeHave, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0360
+    ActorCommandExec 1, DriftveilCity17_Movement_GruntsConversation_Npc1_4
     ActorCommandWait
     // "Grunt 2: Honestly, I'm sorry.[f000]븁\u0000\nBut Pokémon have a hard time, too.\nDon't you think?[f000]븁\u0000\nOnce they are in Poké Balls, that's it...[f000]븁\u0000\nThat might happen. Still, do they really\nlike their Trainers?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt2HonestlyIm, 1, 1, 0
@@ -85,25 +85,25 @@ DriftveilCity17_Event_GruntsConversation:
     // "Grunt 2: Lord N...\nI wonder where he is...[f000]븁\u0000\nNow, let's go find the Pokémon\nin N's Castle.[f000]븀\u0000\nWe have to protect them.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_Grunt2LordN, 1, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0368
+    ActorCommandExec 0, DriftveilCity17_Movement_GruntsConversation_Npc0_4
     VMSleep 8
-    ActorCommandExec 1, Movement_0374
+    ActorCommandExec 1, DriftveilCity17_Movement_GruntsConversation_Npc1_5
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 2, Movement_0380
+    ActorCommandExec 2, DriftveilCity17_Movement_GruntsConversation_Npc2_1
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 2, Movement_02E8
+    ActorCommandExec 2, DriftveilCity17_Movement_GruntsConversation_Npc2_2
     ActorCommandWait
     // "N: [f000]븉\u0001\u0001I'm here, though...[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_NImHereThough, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_038C
+    ActorCommandExec 2, DriftveilCity17_Movement_GruntsConversation_Npc2_3
     ActorCommandWait
     // "[f000]븉\u0001\u0001I've been worried about\nthe people who believed in me...[f000]븁\u0000\nBut it seems they know\nwhat they can do for Pokémon[f000]븀\u0000\nin their own ways.[f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_IveBeenWorriedAbout, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0280
+    ActorCommandExec 2, DriftveilCity17_Movement_GruntsConversation_Npc2_4
     ActorCommandWait
     // "[f000]븉\u0001\u0001Compared to them...\nWhat was I doing?[f000]븁\u0000\nWhat I really should have done was\ntell people about how Pokémon feel...![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_ComparedThemWhatDoing, 2, 1, 0
@@ -115,17 +115,17 @@ DriftveilCity17_Event_GruntsConversation:
     // "[f000]븉\u0001\u0001It's not necessary...[f000]븁\u0000\nSeparating black from white\nand humans from Pokémon![f000]븁\u0000\nIf you think in terms of each\nindividual life, this world was in a state[f000]븀\u0000\nthat couldn't be divided any further.[f000]븁\u0000\nPossibilities are born out of\ncombining and fusing these[f000]븀\u0000\ndifferent lives![f000]븁\u0000\nThere are some things we can\nunderstand only by doing this.[f000]븁\u0000\nIt will give form to unseen things.[f000]븁\u0000\nThese formulae will restructure\nthe world and make it richer![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_ItsNotNecessarySeparating, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_02E8
+    ActorCommandExec 2, DriftveilCity17_Movement_GruntsConversation_Npc2_2
     ActorCommandWait
     // "[f000]븉\u0001\u0001From their Poké Balls, I can hear the\nmany different feelings Pokémon have[f000]븀\u0000\nabout their Trainers![f000]븁\u0000\nMore than anything, I can hear their joy\nthat they met people who need them![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_FromTheirPokeBalls, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_02F0
+    ActorCommandExec 2, DriftveilCity17_Movement_GruntsConversation_Npc2_5
     ActorCommandWait
     // "[f000]븉\u0001\u0001I'll go...[f000]븁\u0000\nFor Pokémon,\nfor Trainers,[f000]븀\u0000\nand for all lives...[f000]븁\u0000\nAnd for my friends\nwho saved me![f000]븉\u0001\u0000[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, DriftveilCity17_Text_IllGoPokemonTrainers, 2, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_03A0
+    ActorCommandExec 2, DriftveilCity17_Movement_GruntsConversation_Npc2_6
     EvCameraMoveTo 9690, 0, 0xecfe0, 0x78000, 0x3f000, 0x128000, 30
     FadeOutBlack
     FadeWait
@@ -140,7 +140,7 @@ DriftveilCity17_Event_GruntsConversation:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0280:
+DriftveilCity17_Movement_GruntsConversation_Npc2_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_WALK_UP_8F, 1
@@ -171,11 +171,11 @@ Movement_0280:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_02E8:
+DriftveilCity17_Movement_GruntsConversation_Npc2_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_02F0:
+DriftveilCity17_Movement_GruntsConversation_Npc2_5:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -183,15 +183,15 @@ Movement_02F0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0308:
+DriftveilCity17_Movement_GruntsConversation_Npc1_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0310:
+DriftveilCity17_Movement_GruntsConversation_Npc1_1:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_0318:
+DriftveilCity17_Movement_GruntsConversation_Npc1_3:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -199,52 +199,52 @@ Movement_0318:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0330:
+DriftveilCity17_Movement_GruntsConversation_Player:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0338:
+DriftveilCity17_Movement_GruntsConversation_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     MoveEnd
 
-Movement_0344:
+DriftveilCity17_Movement_GruntsConversation_Npc0_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_4F, 1
     Move MOVEMENT_WALK_LEFT_4F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0358:
+DriftveilCity17_Movement_GruntsConversation_Npc0_3:
     Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     MoveEnd
 
-Movement_0360:
+DriftveilCity17_Movement_GruntsConversation_Npc1_4:
     Move MOVEMENT_STAY_WALK_LEFT_4F, 4
     MoveEnd
 
-Movement_0368:
+DriftveilCity17_Movement_GruntsConversation_Npc0_4:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0374:
+DriftveilCity17_Movement_GruntsConversation_Npc1_5:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_0380:
+DriftveilCity17_Movement_GruntsConversation_Npc2_1:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
-Movement_038C:
+DriftveilCity17_Movement_GruntsConversation_Npc2_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
-Movement_03A0:
+DriftveilCity17_Movement_GruntsConversation_Npc2_6:
     Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd

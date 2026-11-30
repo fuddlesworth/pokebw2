@@ -76,7 +76,7 @@ AspertiaCity2_Event_ComeHome:
     SEWait
     ActorWalkRoute 0, 5, 8, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0988
+    ActorCommandExec 0, AspertiaCity2_Movement_ComeHome_Npc0
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000!\nI'm home![f000]븁\u0000"
@@ -86,7 +86,7 @@ AspertiaCity2_Event_ComeHome:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    ActorCommandExec 255, Movement_0978
+    ActorCommandExec 255, AspertiaCity2_Movement_ComeHome_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -114,14 +114,14 @@ L_019A:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F1
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0990
+    ActorCommandExec 0, AspertiaCity2_Movement_BiancaJuniperVisit_Npc0_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0928
+    ActorCommandExec 0, AspertiaCity2_Movement_BiancaJuniperVisit_Npc0_2
     ActorCommandWait
     // "What?!\nThat's a shock![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_WhatThatsShock, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0938
+    ActorCommandExec 0, AspertiaCity2_Movement_BiancaJuniperVisit_Npc0_3
     ActorCommandWait
     // "I'll ask you again.[f000]븁\u0000\nDo you want a Pokémon?"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_IllAskAgainWant, 0, 1, 0
@@ -202,7 +202,7 @@ L_02F8:
 L_0308:
     ActorWalkRoute 0, 8, 7, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0978
+    ActorCommandExec 0, AspertiaCity2_Movement_ComeHome_Player
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x40a0, 1
     HollowRivalSetFlag 4
@@ -213,7 +213,7 @@ L_0308:
 AspertiaCity2_Trigger_HallOfFameReturn:
     ActorsPauseAll
     WordSetPlayerName 0
-    ActorCommandExec 0, Movement_0990
+    ActorCommandExec 0, AspertiaCity2_Movement_BiancaJuniperVisit_Npc0_1
     ActorCommandWait
     ActorWalkRoute 0, 9, 8, 1, 8, 1
     ActorCommandWait
@@ -225,8 +225,8 @@ AspertiaCity2_Trigger_HallOfFameReturn:
     ActorWalkRoute 255, 5, 6, 1, 8, 0
     ActorWalkRoute 0, 4, 6, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0978
-    ActorCommandExec 255, Movement_0978
+    ActorCommandExec 0, AspertiaCity2_Movement_ComeHome_Player
+    ActorCommandExec 255, AspertiaCity2_Movement_ComeHome_Player
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorNew 5, 10, 0, 251, 104, 0
@@ -240,7 +240,7 @@ AspertiaCity2_Trigger_HallOfFameReturn:
     // "Mom: It's been a long time,\nProfessor Juniper![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomItsBeenLong, 0, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0998
+    ActorCommandExec 251, AspertiaCity2_Movement_HallOfFameReturn_Npc251_1
     ActorCommandWait
     // "Cedric Juniper: Has it been that long?\nI can't remember...[f000]븁\u0000\nWell, that's not really why I came.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_CedricJuniperHasBeen, 251, 2, 0
@@ -258,7 +258,7 @@ AspertiaCity2_Trigger_HallOfFameReturn:
     MessageWaitAdvance
     MessageWindowCloseAll
     PokemonDexGiveNational
-    ActorCommandExec 251, Movement_0940
+    ActorCommandExec 251, AspertiaCity2_Movement_HallOfFameReturn_Npc251_2
     ActorCommandWait
     // "Cedric Juniper: I'll tell you what\nI upgraded, so why don't you ask?[f000]븁\u0000\nWell, actually, it's really simple![f000]븁\u0000\nI made it so you can register\nall of the National Pokédex Pokémon.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_CedricJuniperIllTell, 251, 2, 0
@@ -277,9 +277,9 @@ AspertiaCity2_Trigger_HallOfFameReturn:
     ActorDelete 251
     SEWait
     BGMChangeMap
-    ActorCommandExec 0, Movement_0988
+    ActorCommandExec 0, AspertiaCity2_Movement_ComeHome_Npc0
     VMSleep 8
-    ActorCommandExec 255, Movement_0980
+    ActorCommandExec 255, AspertiaCity2_Movement_HallOfFameReturn_Player
     ActorCommandWait
     // "Mom: He left...[f000]븁\u0000\nOh, that's right! [f000]Ā\u0001\u0000!\nI have a present for you, too![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomHeLeftOh, 0, 1, 0
@@ -685,17 +685,17 @@ AspertiaCity2_Bg_DarumakaDoll:
     Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
-Movement_0928:
+AspertiaCity2_Movement_BiancaJuniperVisit_Npc0_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0938:
+AspertiaCity2_Movement_BiancaJuniperVisit_Npc0_3:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0940:
+AspertiaCity2_Movement_HallOfFameReturn_Npc251_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
@@ -714,22 +714,22 @@ Movement_0940:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0978:
+AspertiaCity2_Movement_ComeHome_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0980:
+AspertiaCity2_Movement_HallOfFameReturn_Player:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0988:
+AspertiaCity2_Movement_ComeHome_Npc0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0990:
+AspertiaCity2_Movement_BiancaJuniperVisit_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0998:
+AspertiaCity2_Movement_HallOfFameReturn_Npc251_1:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

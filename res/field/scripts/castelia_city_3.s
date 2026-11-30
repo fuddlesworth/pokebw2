@@ -30,8 +30,8 @@ CasteliaCity3_Npc_GymGuideBurghMissing:
     InfoMessage CasteliaCity3_Text_HuhBurghVanishedAgain, 2
     MessageWindowCloseAll
     ActorWalkRoute 251, 21, 48, 0, 8, 1
-    ActorCommandExec 0, Movement_0288
-    ActorCommandExec 255, Movement_0210
+    ActorCommandExec 0, CasteliaCity3_Movement_GymGuideBurghMissing_Npc0_1
+    ActorCommandExec 255, CasteliaCity3_Movement_GymGuideBurghMissing_Player_1
     ActorCommandWait
     // "Clyde: Oh! Hello, Iris.[f000]븁\u0000\nSomething came up, and Burgh\nisn't here right now.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity3_Text_ClydeOhHelloIris, 0, 0, 0
@@ -41,24 +41,24 @@ CasteliaCity3_Npc_GymGuideBurghMissing:
     // "Hi there! Who are you?[f000]븁\u0000\n...[f000]븁\u0000\nLooking for Team Plasma?[f000]븁\u0000\nBut Team Plasma disbanded\ntwo years ago![f000]븁\u0000\nI guess that doesn't matter!\nYou're having problems,[f000]븀\u0000\nso I'll help you out![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity3_Text_HiThereWhoLooking, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0270
+    ActorCommandExec 251, CasteliaCity3_Movement_GymGuideBurghMissing_Npc251_1
     ActorCommandWait
     // "Hmm... Now where would\nsuspicious people go to hide?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity3_Text_HmmNowWhereWould, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0288
+    ActorCommandExec 251, CasteliaCity3_Movement_GymGuideBurghMissing_Npc0_1
     ActorCommandWait
     // "That's it!\nThat might be where they are![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity3_Text_ThatsMightWhereThey, 251, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0220
+    ActorCommandExec 251, CasteliaCity3_Movement_GymGuideBurghMissing_Npc251_2
     VMSleep 6
-    ActorCommandExec 0, Movement_0270
-    ActorCommandExec 255, Movement_0270
+    ActorCommandExec 0, CasteliaCity3_Movement_GymGuideBurghMissing_Npc251_1
+    ActorCommandExec 255, CasteliaCity3_Movement_GymGuideBurghMissing_Npc251_1
     ActorCommandWait
     ActorDelete 251
-    ActorCommandExec 0, Movement_0278
-    ActorCommandExec 255, Movement_0280
+    ActorCommandExec 0, CasteliaCity3_Movement_GymGuideBurghMissing_Npc0_2
+    ActorCommandExec 255, CasteliaCity3_Movement_GymGuideBurghMissing_Player_2
     ActorCommandWait
     // "Clyde: Good grief...\nBurgh and Iris are so similar.[f000]븁\u0000\nIt looks like she went around the corner,\ntoward the Pokémon Center.[f000]븁\u0000\nDo you know where the Pokémon Center is?[f000]븁\u0000\nIf you keep following the street\nthat goes around Castelia City,[f000]븀\u0000\nit's right there!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity3_Text_ClydeGoodGriefBurgh, 0, 0, 0
@@ -156,13 +156,13 @@ CasteliaCity3_Sign_PokemonGym:
     ActorsUnpauseAll
     VMHalt
 
-Movement_0210:
+CasteliaCity3_Movement_GymGuideBurghMissing_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WAIT_16F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0220:
+CasteliaCity3_Movement_GymGuideBurghMissing_Npc251_2:
     Move MOVEMENT_WALK_DOWN_4F, 8
     MoveEnd
     Move MOVEMENT_WALK_DOWN_8F, 1
@@ -187,19 +187,19 @@ Movement_0220:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0270:
+CasteliaCity3_Movement_GymGuideBurghMissing_Npc251_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0278:
+CasteliaCity3_Movement_GymGuideBurghMissing_Npc0_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0280:
+CasteliaCity3_Movement_GymGuideBurghMissing_Player_2:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0288:
+CasteliaCity3_Movement_GymGuideBurghMissing_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

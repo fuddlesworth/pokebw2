@@ -769,23 +769,23 @@ L_0B9A:
     VMReturn
 
 L_0B9C:
-    ActorCommandExec 0, Movement_0BF8
+    ActorCommandExec 0, Musical_Movement_WirelessWelcome_Npc0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0C28
+    ActorCommandExec 255, Musical_Movement_WirelessWelcome_Player_1
     ActorCommandWait
     VMReturn
 
 L_0BB2:
-    ActorCommandExec 15, Movement_0C10
+    ActorCommandExec 15, Musical_Movement_WirelessWelcome_Npc15
     ActorCommandWait
-    ActorCommandExec 255, Movement_0C44
+    ActorCommandExec 255, Musical_Movement_WirelessWelcome_Player_2
     ActorCommandWait
     VMReturn
 
 L_0BC8:
-    ActorCommandExec 16, Movement_0BF8
+    ActorCommandExec 16, Musical_Movement_WirelessWelcome_Npc0
     ActorCommandWait
-    ActorCommandExec 255, Movement_0C60
+    ActorCommandExec 255, Musical_Movement_WirelessWelcome_Player_3
     ActorCommandWait
     VMReturn
 
@@ -794,7 +794,7 @@ L_0BDE:
     ActorSetGPosition 255, 18, 0, 12, 0
     VMReturn
 
-Movement_0BF8:
+Musical_Movement_WirelessWelcome_Npc0:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_RIGHT, 1
@@ -802,7 +802,7 @@ Movement_0BF8:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0C10:
+Musical_Movement_WirelessWelcome_Npc15:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_FACE_LEFT, 1
@@ -810,7 +810,7 @@ Movement_0C10:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0C28:
+Musical_Movement_WirelessWelcome_Player_1:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_FACE_LEFT, 1
@@ -819,7 +819,7 @@ Movement_0C28:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0C44:
+Musical_Movement_WirelessWelcome_Player_2:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_UP_8F, 2
     Move MOVEMENT_FACE_RIGHT, 1
@@ -828,7 +828,7 @@ Movement_0C44:
     Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
-Movement_0C60:
+Musical_Movement_WirelessWelcome_Player_3:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd

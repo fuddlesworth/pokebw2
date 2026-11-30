@@ -79,28 +79,28 @@ L_0101:
 
 NimbasaCity17_Event_Unused1:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0118
+    ActorCommandExec 255, NimbasaCity17_Movement_Unused1_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0118:
+NimbasaCity17_Movement_Unused1_Player:
     Move MOVEMENT_JUMP_LEFT_2_G16F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 NimbasaCity17_Event_Unused2:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_0138
+    ActorCommandExec 255, NimbasaCity17_Movement_Unused2_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_0138:
+NimbasaCity17_Movement_Unused2_Player:
     Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
@@ -178,7 +178,7 @@ L_01E7:
 
 NimbasaCity17_Event_CoasterRideIntro:
     ActorsPauseAll
-    ActorCommandExec 255, Movement_03B0
+    ActorCommandExec 255, NimbasaCity17_Movement_CoasterRideIntro_Player_1
     ActorCommandWait
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
@@ -201,8 +201,8 @@ L_0239:
     VMHalt
 
 L_024B:
-    ActorCommandExec 255, Movement_03C0
-    ActorCommandExec 1, Movement_03B8
+    ActorCommandExec 255, NimbasaCity17_Movement_CoasterRideIntro_Player_2
+    ActorCommandExec 1, NimbasaCity17_Movement_CoasterRideIntro_RichBoy
     ActorCommandWait
     // "Hey there!\nAre you cool riding a roller coaster?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity17_Text_HeyThereCoolRiding, 1, 0, 0
@@ -210,8 +210,8 @@ L_024B:
     VMReturn
 
 L_026D:
-    ActorCommandExec 255, Movement_03C0
-    ActorCommandExec 0, Movement_03B8
+    ActorCommandExec 255, NimbasaCity17_Movement_CoasterRideIntro_Player_2
+    ActorCommandExec 0, NimbasaCity17_Movement_CoasterRideIntro_RichBoy
     ActorCommandWait
     // "Your roller-coaster ride is finally\nnearing its finale.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity17_Text_RollerCoasterRideFinally, 0, 0, 0
@@ -244,7 +244,7 @@ L_02D0:
 
 L_02E2:
     TrainerBGMPlayPush TRAINER_RICH_BOY_ROLAN
-    ActorCommandExec 1, Movement_03D0
+    ActorCommandExec 1, NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_1
     ActorCommandWait
     // "I'm going to overwhelm you with the speed\nI learned riding the roller coaster![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity17_Text_ImGoingOverwhelmSpeed, 1, 0, 0
@@ -266,14 +266,14 @@ L_032B:
     // "Your way of battling...\nIt's elegant! You've got style![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity17_Text_WayBattlingItsElegant, 1, 0, 0
     ActorMessageClose
-    ActorCommandExec 1, Movement_03D8
+    ActorCommandExec 1, NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_2
     ActorCommandWait
     FlagSet EVENT_FLAG_0x0179
     VMReturn
 
 L_0349:
     TrainerBGMPlayPush TRAINER_LADY_COLETTE
-    ActorCommandExec 0, Movement_03D0
+    ActorCommandExec 0, NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_1
     ActorCommandWait
     // "I'm also a Pokémon Trainer who was\ntoughened up by Ms. Elesa.[f000]븀\u0000\nI won't give up easily![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity17_Text_ImAlsoPokemonTrainer, 0, 0, 0
@@ -295,30 +295,30 @@ L_0392:
     // "It pleases me to be the opponent of a\nstrong and honorable Trainer like you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity17_Text_PleasesOpponentStrongHonorable, 0, 0, 0
     ActorMessageClose
-    ActorCommandExec 0, Movement_03D8
+    ActorCommandExec 0, NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_2
     ActorCommandWait
     FlagSet EVENT_FLAG_0x017a
     VMReturn
 
-Movement_03B0:
+NimbasaCity17_Movement_CoasterRideIntro_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_03B8:
+NimbasaCity17_Movement_CoasterRideIntro_RichBoy:
     Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
-Movement_03C0:
+NimbasaCity17_Movement_CoasterRideIntro_Player_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_4F, 2
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_03D0:
+NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_03D8:
+NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_2:
     Move MOVEMENT_FACE_LEFT, 1
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1

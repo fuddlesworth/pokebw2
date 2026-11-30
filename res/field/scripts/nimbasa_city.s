@@ -116,14 +116,14 @@ L_01C3:
 NimbasaCity_Event_PlaceName:
     ActorsPauseAll
     CallPlaceNameDisplay
-    ActorCommandExec 255, Movement_01DC
+    ActorCommandExec 255, NimbasaCity_Movement_PlaceName_Player
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
 
-Movement_01DC:
+NimbasaCity_Movement_PlaceName_Player:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
     WorkSetConst 0x8024, 0
@@ -342,18 +342,18 @@ NimbasaCity_Trigger_PlasmaEncounter:
     // "[f000]Ā\u0001\u0001: Hold it!\nWhat are you guys up to here anyway?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_HoldWhatGuysUp, 3, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0FC8
+    ActorCommandExec 0, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     VMSleep 6
-    ActorCommandExec 1, Movement_0FD0
+    ActorCommandExec 1, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2
     ActorCommandWait
     VMSleep 40
-    ActorCommandExec 0, Movement_0F94
-    ActorCommandExec 1, Movement_0F94
+    ActorCommandExec 0, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_3
+    ActorCommandExec 1, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_3
     ActorCommandWait
     // "Team Plasma: Nothing...\nWe're just standing here.[f000]븁\u0000\nSo what did we do to you that\nyou're bothering us with questions?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_TeamPlasmaNothingWere, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_0F74
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaEncounter_Npc3_1
     ActorCommandWait
     // "[f000]Ā\u0001\u0001: You didn't do anything.\nNot to me, at least...[f000]븁\u0000\nBut I can never forgive\nPokémon thieves like you![f000]븁\u0000\nJust to let you know...[f000]븁\u0000\nYou're about to feel my rage![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_DidntAnythingNotLeast, 3, 0, 0
@@ -361,25 +361,25 @@ NimbasaCity_Trigger_PlasmaEncounter:
     // "Team Plasma: Yeesh...\nTrainers sure are unruly these days.[f000]븁\u0000\nIs that it? You're mistaking your\nPokémon's strength for your own?[f000]븁\u0000\nI couldn't care less about a runt like\nyou, but I don't like being messed with![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_TeamPlasmaYeeshTrainers, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0F9C
+    ActorCommandExec 4, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_4
     VMSleep 3
-    ActorCommandExec 2, Movement_0F9C
+    ActorCommandExec 2, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_4
     ActorCommandWait
-    ActorCommandExec 4, Movement_0FD0
+    ActorCommandExec 4, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2
     VMSleep 3
-    ActorCommandExec 2, Movement_0FC8
+    ActorCommandExec 2, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     ActorCommandWait
-    ActorCommandExec 3, Movement_0FB4
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaEncounter_Npc3_2
     ActorCommandWait
     VMSleep 8
-    ActorCommandExec 3, Movement_0FE0
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0001: [f000]Ā\u0001\u0000!\nCover me!"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_Cover, 3, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_0FC8
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     ActorCommandWait
     EvCameraReturn 20
     EvCameraWait
@@ -399,7 +399,7 @@ NimbasaCity_Npc_RivalCover:
     // "[f000]Ā\u0001\u0001: [f000]Ā\u0001\u0000!\nCover me![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_Cover_2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 3, Movement_0FC8
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -452,17 +452,17 @@ L_0589:
     MessageWindowCloseAll
     ActorWalkRoute 0, 405, 439, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0FE0
+    ActorCommandExec 0, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     ActorWalkRoute 4, 405, 437, 1, 8, 0
     VMSleep 3
-    ActorCommandExec 3, Movement_0FD8
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
-    ActorCommandExec 4, Movement_0FE0
+    ActorCommandExec 4, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     TrainerBGMPlayPush TRAINER_TEAM_PLASMA_GRUNT_47
-    ActorCommandExec 255, Movement_0FD0
-    ActorCommandExec 2, Movement_0FC8
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2
+    ActorCommandExec 2, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     ActorCommandWait
     // "Team Plasma: Looks like I'm up next!\nJust to warn you, I show no mercy![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_TeamPlasmaLooksLike, 2, 0, 0
@@ -487,7 +487,7 @@ L_062E:
     MessageWindowCloseAll
     ActorWalkRoute 2, 405, 440, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 2, Movement_0FE0
+    ActorCommandExec 2, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     VMCall L_0828
     FinishAllEvents
@@ -530,13 +530,13 @@ L_06CA:
     MessageWindowCloseAll
     ActorWalkRoute 2, 405, 440, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 2, Movement_0FE0
+    ActorCommandExec 2, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     ActorWalkRoute 4, 405, 437, 1, 8, 0
     VMSleep 3
-    ActorCommandExec 3, Movement_0FD8
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
-    ActorCommandExec 4, Movement_0FE0
+    ActorCommandExec 4, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     TrainerBGMPlayPush TRAINER_TEAM_PLASMA_GRUNT_4
     PlayerGetGPosition 0x8021, 0x8022
@@ -559,8 +559,8 @@ L_0759:
     VMJump L_0786
 
 L_0770:
-    ActorCommandExec 255, Movement_0FC8
-    ActorCommandExec 0, Movement_0FD0
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
+    ActorCommandExec 0, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2
     VMJump L_07AF
 
 L_0786:
@@ -569,8 +569,8 @@ L_0786:
     VMJump L_07AF
 
 L_0799:
-    ActorCommandExec 255, Movement_0FD8
-    ActorCommandExec 0, Movement_0FE0
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
+    ActorCommandExec 0, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     VMJump L_07AF
 
 L_07AF:
@@ -598,7 +598,7 @@ L_07F4:
     MessageWindowCloseAll
     ActorWalkRoute 0, 405, 439, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 0, Movement_0FE0
+    ActorCommandExec 0, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     VMCall L_0828
     FinishAllEvents
@@ -610,7 +610,7 @@ L_0828:
     WorkSetConst EVENT_WORK_0x40c0, 4
     ActorWalkRoute 1, 405, 438, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 1, Movement_0FE0
+    ActorCommandExec 1, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -630,7 +630,7 @@ L_0883:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08A4
-    ActorCommandExec 255, Movement_0FD8
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
 
 L_08A4:
@@ -650,7 +650,7 @@ L_08A4:
     FadeEx 3, 16, 0, 4
     FadeExWait
     VMSleep 45
-    ActorCommandExec 3, Movement_0FAC
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaGruntFBattle_Npc3
     ActorCommandWait
     BGMPlay SEQ_BGM_E_EMOTION
     WordSetLoadRivalName 1
@@ -659,7 +659,7 @@ L_08A4:
     MessageWindowCloseAll
     ActorWalkRoute 3, 406, 439, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 3, Movement_0FE0
+    ActorCommandExec 3, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     // "Good work! I knew you\nhad good instincts![f000]븁\u0000\nWell then...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_GoodWorkKnewHad, 3, 0, 0
@@ -678,7 +678,7 @@ L_08A4:
     MessageWindowCloseAll
     ActorWalkRoute 3, 411, 440, 1, 8, 1
     VMSleep 20
-    ActorCommandExec 255, Movement_0FE0
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     ActorWalkRoute 3, 411, 447, 1, 8, 1
     ActorCommandWait
@@ -721,20 +721,20 @@ L_09E4:
     // "Thanks![f000]븁\u0000\nOh! The name's Nate![f000]븁\u0000\nPokémon-fan synergy can create a\ncombination that's better than perfect![f000]븁\u0000"
     ActorMessageGendered 1024, NimbasaCity_Text_ThanksOhNamesRosa, NimbasaCity_Text_ThanksOhNamesNate, 5, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0FC8
+    ActorCommandExec 5, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     VMSleep 8
-    ActorCommandExec 255, Movement_0FC8
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     ActorCommandWait
     // "So I'll have you challenge the\nSubway Bosses with me, then![f000]븁\u0000"
     // "So I'll have you help me battle\nthe Subway Bosses, then![f000]븁\u0000"
     ActorMessageGendered 1024, NimbasaCity_Text_IllHaveChallengeSubway, NimbasaCity_Text_IllHaveHelpBattle, 5, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 6, Movement_0FE0
-    ActorCommandExec 7, Movement_0FD8
+    ActorCommandExec 6, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
+    ActorCommandExec 7, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
     VMSleep 30
-    ActorCommandExec 6, Movement_0FD0
-    ActorCommandExec 7, Movement_0FD0
+    ActorCommandExec 6, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2
+    ActorCommandExec 7, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2
     ActorCommandWait
     FadeEx 3, 0, 16, 2
     FadeExWait
@@ -763,10 +763,10 @@ L_0ACE:
     // "Emmet: Follow the rules and drive safely![f000]븁\u0000\nWe're headed for victory!\nAll aboard![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_EmmetFollowRulesDrive, 7, 1, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0F6C
-    ActorCommandExec 5, Movement_0F6C
-    ActorCommandExec 6, Movement_0F74
-    ActorCommandExec 7, Movement_0F74
+    ActorCommandExec 255, NimbasaCity_Movement_SubwayBossChallenge_Player
+    ActorCommandExec 5, NimbasaCity_Movement_SubwayBossChallenge_Player
+    ActorCommandExec 6, NimbasaCity_Movement_PlasmaEncounter_Npc3_1
+    ActorCommandExec 7, NimbasaCity_Movement_PlasmaEncounter_Npc3_1
     ActorCommandWait
     TrainerCardGetSex 0x8023
     VMStackPush EVENT_WORK_0x4030
@@ -860,7 +860,7 @@ L_0C83:
     // "Ingo: Bravo![f000]븁\u0000\nThe combination of you and your\nPokémon is truly fantastic![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_IngoBravoCombinationPokemon, 6, 2, 0
     MessageWindowCloseAll
-    ActorCommandExec 7, Movement_0FD8
+    ActorCommandExec 7, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
     // "Emmet: I'm Emmet.[f000]븁\u0000\nWhile I may have lost to you...[f000]븁\u0000\nI had a good time!\nLet's play again sometime![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_EmmetImEmmetWhile, 7, 1, 0
@@ -872,10 +872,10 @@ L_0C83:
     VMSleep 2
     ActorWalkRoute 6, 422, 460, 1, 8, 1
     VMSleep 16
-    ActorCommandExec 5, Movement_0F7C
-    ActorCommandExec 255, Movement_0F7C
+    ActorCommandExec 5, NimbasaCity_Movement_SubwayBossChallenge_Work00
+    ActorCommandExec 255, NimbasaCity_Movement_SubwayBossChallenge_Work00
     ActorCommandWait
-    ActorCommandExec 6, Movement_0F7C
+    ActorCommandExec 6, NimbasaCity_Movement_SubwayBossChallenge_Work00
     ActorCommandWait
     ActorDelete 7
     ActorWalkRoute 6, 422, 459, 1, 8, 1
@@ -886,9 +886,9 @@ L_0C83:
     VMSleep 15
     ActorWalkRoute 5, 422, 461, 1, 8, 0
     ActorCommandWait
-    ActorCommandExec 5, Movement_0FD8
+    ActorCommandExec 5, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     VMSleep 10
-    ActorCommandExec 255, Movement_0FE0
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
     ActorCommandWait
     WordSetPlayerName 0
     // "They were so tough, even when they were\nholding back for us![f000]븀\u0000\nThat's the Subway Bosses for you![f000]븁\u0000\nI want to get even stronger and\nbattle the Subway Bosses when[f000]븀\u0000\nthey're giving it their all![f000]븁\u0000\nThanks, [f000]Ā\u0001\u0000!\nThis is a token of my appreciation![f000]븀\u0000\nPlease take it![f000]븁\u0000"
@@ -908,7 +908,7 @@ L_0C83:
     MessageWindowCloseAll
     ActorWalkRoute 5, 422, 459, 1, 8, 1
     VMSleep 8
-    ActorCommandExec 255, Movement_0F7C
+    ActorCommandExec 255, NimbasaCity_Movement_SubwayBossChallenge_Work00
     ActorCommandWait
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 5
@@ -926,7 +926,7 @@ L_0DC0:
     ActorMessageGendered 1024, NimbasaCity_Text_OhSeeArentPrepared, NimbasaCity_Text_OhSeeArentReady, 5, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0FC8
+    ActorCommandExec 5, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     ActorCommandWait
 
 L_0DDC:
@@ -966,8 +966,8 @@ NimbasaCity_Npc_DepotAgent:
     ParentActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_WhatTrainerAnvilleTown, 0, 0
     MessageWindowCloseAll
     VMSleep 4
-    ActorCommandExec 9, Movement_0FE0
-    ActorCommandExec 8, Movement_0FD8
+    ActorCommandExec 9, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
+    ActorCommandExec 8, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
     // "You sure have come a long way.[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NimbasaCity_Text_SureHaveComeLong, 0, 0
@@ -978,7 +978,7 @@ NimbasaCity_Npc_DepotAgent:
     VMJump L_0E75
 
 L_0E67:
-    ActorCommandExec 9, Movement_0FD0
+    ActorCommandExec 9, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2
     VMJump L_0E96
 
 L_0E75:
@@ -987,7 +987,7 @@ L_0E75:
     VMJump L_0E96
 
 L_0E88:
-    ActorCommandExec 9, Movement_0FD8
+    ActorCommandExec 9, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     VMJump L_0E96
 
 L_0E96:
@@ -1004,7 +1004,7 @@ L_0E96:
     ActorWalkRoute 9, 417, 437, 1, 8, 0
     ActorWalkRoute 8, 418, 437, 1, 8, 0
     VMSleep 8
-    ActorCommandExec 255, Movement_0FD8
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
     VMJump L_0F19
 
@@ -1012,7 +1012,7 @@ L_0EEF:
     ActorWalkRoute 9, 417, 438, 1, 8, 1
     ActorWalkRoute 8, 418, 438, 1, 8, 1
     VMSleep 16
-    ActorCommandExec 255, Movement_0FD8
+    ActorCommandExec 255, NimbasaCity_Movement_PlasmaGruntMBattle_Npc3
     ActorCommandWait
 
 L_0F19:
@@ -1041,23 +1041,23 @@ NimbasaCity_Npc_PokemonCry:
     VMHalt
     .balign 4, 0
 
-Movement_0F5C:
+NimbasaCity_Movement_VsRecorder_Npc251_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0F64:
+NimbasaCity_Movement_VsRecorder_Npc251_2:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F6C:
+NimbasaCity_Movement_SubwayBossChallenge_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0F74:
+NimbasaCity_Movement_PlasmaEncounter_Npc3_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0F7C:
+NimbasaCity_Movement_SubwayBossChallenge_Work00:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
     Move MOVEMENT_FACE_DOWN, 1
@@ -1068,11 +1068,11 @@ Movement_0F7C:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0F94:
+NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_3:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0F9C:
+NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_4:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
     VMStackMul
@@ -1080,30 +1080,30 @@ Movement_0F9C:
     .byte 0xfe
     .balign 4, 0
 
-Movement_0FAC:
+NimbasaCity_Movement_PlasmaGruntFBattle_Npc3:
     Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
 
-Movement_0FB4:
+NimbasaCity_Movement_PlasmaEncounter_Npc3_2:
     Move MOVEMENT_WAIT_8F, 1
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     Move MOVEMENT_WAIT_8F, 1
     MoveEnd
 
-Movement_0FC8:
+NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0FD0:
+NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_2:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0FD8:
+NimbasaCity_Movement_PlasmaGruntMBattle_Npc3:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0FE0:
+NimbasaCity_Movement_PlasmaEncounter_Npc3_3:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -1111,13 +1111,13 @@ Movement_0FE0:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0FF8:
+NimbasaCity_Movement_VsRecorder_Player_2:
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_1008:
+NimbasaCity_Movement_VsRecorder_Player_1:
     Move MOVEMENT_FACE_UP, 1
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
@@ -1157,10 +1157,10 @@ NimbasaCity_Trigger_VsRecorder:
     BMHndAudioVisualAnimPlay 0x8025, 0
     BMHndAnimWait 0x8025
     ActorNew 399, 467, 1, 251, 31, 0
-    ActorCommandExec 255, Movement_1008
+    ActorCommandExec 255, NimbasaCity_Movement_VsRecorder_Player_1
     ActorCommandWait
-    ActorCommandExec 251, Movement_0F5C
-    ActorCommandExec 255, Movement_0FF8
+    ActorCommandExec 251, NimbasaCity_Movement_VsRecorder_Npc251_1
+    ActorCommandExec 255, NimbasaCity_Movement_VsRecorder_Player_2
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8025, 1
     BMHndAnimWait 0x8025
@@ -1196,11 +1196,11 @@ L_112B:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1172
     MessageWindowCloseAll
-    ActorCommandExec 251, Movement_0FC8
+    ActorCommandExec 251, NimbasaCity_Movement_PlasmaEncounter_TeamPlasmaGruntM_1
     ActorCommandWait
     BMHndAudioVisualAnimPlay 0x8025, 0
     BMHndAnimWait 0x8025
-    ActorCommandExec 251, Movement_0F64
+    ActorCommandExec 251, NimbasaCity_Movement_VsRecorder_Npc251_2
     ActorCommandWait
     ActorDelete 251
     BMHndAudioVisualAnimPlay 0x8025, 1

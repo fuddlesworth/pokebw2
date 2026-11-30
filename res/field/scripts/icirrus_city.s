@@ -277,11 +277,11 @@ L_031D:
     VMJump L_0347
 
 L_0347:
-    ActorCommandExec 10, Movement_0828
-    ActorCommandExec 11, Movement_0828
-    ActorCommandExec 12, Movement_0828
+    ActorCommandExec 10, IcirrusCity_Movement_GhetsisBattle_Npc10_1
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc10_1
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_1
     ActorCommandWait
-    ActorCommandExec 255, Movement_0808
+    ActorCommandExec 255, IcirrusCity_Movement_GhetsisBattle_Player_1
     ActorCommandWait
     BGMPlay SEQ_BGM_DARK_TRINITY
     VMStackPushFlag EVENT_FLAG_0x0196
@@ -307,7 +307,7 @@ L_03A4:
     // "I'll win! That is the only way\nto regain his lost heart![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity_Text_IllWinOnlyWay, 10, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 10, Movement_07C0
+    ActorCommandExec 10, IcirrusCity_Movement_GhetsisBattle_Npc10_2
     ActorCommandWait
     CallTrainerBattle TRAINER_TEAM_PLASMA_SHADOW_5, 0, 0
     TrainerBattleIsVictory 0x8010
@@ -323,10 +323,10 @@ L_0400:
     CallTrainerLose
 
 L_0408:
-    ActorCommandExec 10, Movement_0844
+    ActorCommandExec 10, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 10
-    ActorCommandExec 11, Movement_0844
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     WorkCmpConst 0x8023, 195
     VMJumpIf CMP_EQ, L_0433
@@ -346,7 +346,7 @@ L_0458:
     VMJump L_046A
 
 L_046A:
-    ActorCommandExec 11, Movement_0838
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc11
     ActorCommandWait
     FlagSet EVENT_FLAG_0x039d
     WorkSetConst 0x8024, 0
@@ -365,7 +365,7 @@ L_046A:
     // "Battle for Ghetsis![f000]븁\u0000\nThat is the only proof\nthat I'm living now.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity_Text_BattleGhetsisOnlyProof, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_07C0
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc10_2
     ActorCommandWait
     CallTrainerBattle TRAINER_TEAM_PLASMA_SHADOW_6, 0, 0
     TrainerBattleIsVictory 0x8010
@@ -381,11 +381,11 @@ L_04F9:
     CallTrainerLose
 
 L_0501:
-    ActorCommandExec 11, Movement_0844
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 11
     FlagSet EVENT_FLAG_0x039e
-    ActorCommandExec 12, Movement_0844
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     WorkCmpConst 0x8023, 195
     VMJumpIf CMP_EQ, L_0530
@@ -405,7 +405,7 @@ L_0555:
     VMJump L_0567
 
 L_0567:
-    ActorCommandExec 12, Movement_0838
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc11
     ActorCommandWait
     PokemonPartyGetCount 0x8024, 2
     VMStackPush 0x8024
@@ -422,7 +422,7 @@ L_0567:
     // "We, the Shadow Triad,\nwere, are, and will be the[f000]븀\u0000\nroyal servants of Ghetsis![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity_Text_WeShadowTriadWere, 12, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_07C0
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_2
     ActorCommandWait
     CallTrainerBattle TRAINER_TEAM_PLASMA_SHADOW_7, 0, 0
     TrainerBattleIsVictory 0x8010
@@ -438,7 +438,7 @@ L_05EC:
     CallTrainerLose
 
 L_05F4:
-    ActorCommandExec 12, Movement_0844
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 12
     FlagSet EVENT_FLAG_0x039f
@@ -448,7 +448,7 @@ L_060C:
     // "I see...[f000]븁\u0000\nWhen the season changes,\nI'll battle you.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity_Text_SeeWhenSeasonChanges_2, 12, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_0844
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 12
     FlagSet EVENT_FLAG_0x039f
@@ -460,7 +460,7 @@ L_0632:
     // "The next is me...[f000]븁\u0000\nBut you don't have enough Pokémon\nfor a Rotation Battle.[f000]븁\u0000\nI'll battle you when the season changes.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity_Text_NextButDontHave_2, 12, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 12, Movement_0844
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 12
     FlagSet EVENT_FLAG_0x039f
@@ -472,8 +472,8 @@ L_0658:
     // "I see...[f000]븁\u0000\nWhen the season changes,\nI'll battle you.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity_Text_SeeWhenSeasonChanges, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_0844
-    ActorCommandExec 12, Movement_0844
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc10_3
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 11
     ActorDelete 12
@@ -487,8 +487,8 @@ L_068E:
     // "The next is me...[f000]븁\u0000\nBut you don't have enough Pokémon\nfor a Triple Battle.[f000]븁\u0000\nI'll battle you when the season changes.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity_Text_NextButDontHave, 11, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 11, Movement_0844
-    ActorCommandExec 12, Movement_0844
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc10_3
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 11
     ActorDelete 12
@@ -503,14 +503,14 @@ L_06C4:
     FlagSet EVENT_FLAG_0x039d
     FlagSet EVENT_FLAG_0x039e
     FlagSet EVENT_FLAG_0x039f
-    ActorCommandExec 10, Movement_0844
-    ActorCommandExec 11, Movement_0844
-    ActorCommandExec 12, Movement_0844
+    ActorCommandExec 10, IcirrusCity_Movement_GhetsisBattle_Npc10_3
+    ActorCommandExec 11, IcirrusCity_Movement_GhetsisBattle_Npc10_3
+    ActorCommandExec 12, IcirrusCity_Movement_GhetsisBattle_Npc10_3
     ActorCommandWait
     ActorDelete 10
     ActorDelete 11
     ActorDelete 12
-    ActorCommandExec 255, Movement_07B8
+    ActorCommandExec 255, IcirrusCity_Movement_GhetsisBattle_Player_2
     ActorCommandWait
 
 L_0702:
@@ -572,11 +572,11 @@ L_0792:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_07B8:
+IcirrusCity_Movement_GhetsisBattle_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_07C0:
+IcirrusCity_Movement_GhetsisBattle_Npc10_2:
     Move MOVEMENT_WALK_LEFT_4F, 1
     MoveEnd
     Move MOVEMENT_FACE_UP, 1
@@ -599,7 +599,7 @@ Movement_07C0:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0808:
+IcirrusCity_Movement_GhetsisBattle_Player_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
@@ -609,18 +609,18 @@ Movement_0808:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0828:
+IcirrusCity_Movement_GhetsisBattle_Npc10_1:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
     MoveEnd
 
-Movement_0838:
+IcirrusCity_Movement_GhetsisBattle_Npc11:
     Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
-Movement_0844:
+IcirrusCity_Movement_GhetsisBattle_Npc10_3:
     Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd

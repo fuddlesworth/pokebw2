@@ -447,7 +447,7 @@ ItemGet_Global_SpecialSequence:
 
 L_05CF:
     PlayerSetSpecialSequence 16
-    ActorCommandExec 255, Movement_05E4
+    ActorCommandExec 255, ItemGet_Movement_SpecialSequence_Player
     VMReturn
 
 L_05DD:
@@ -455,7 +455,7 @@ L_05DD:
     VMReturn
     .balign 4, 0
 
-Movement_05E4:
+ItemGet_Movement_SpecialSequence_Player:
     Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 

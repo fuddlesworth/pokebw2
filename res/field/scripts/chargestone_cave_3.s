@@ -71,7 +71,7 @@ ChargestoneCave3_Event_NuggetMan:
     VMJump L_00D3
 
 L_00C5:
-    ActorCommandExec 2, Movement_01D8
+    ActorCommandExec 2, ChargestoneCave3_Movement_NuggetMan_PokefanM_1
     VMJump L_00F4
 
 L_00D3:
@@ -80,7 +80,7 @@ L_00D3:
     VMJump L_00F4
 
 L_00E6:
-    ActorCommandExec 2, Movement_01E0
+    ActorCommandExec 2, ChargestoneCave3_Movement_NuggetMan_PokefanM_2
     VMJump L_00F4
 
 L_00F4:
@@ -93,7 +93,7 @@ L_00F4:
     VMJump L_0125
 
 L_0117:
-    ActorCommandExec 1, Movement_01D8
+    ActorCommandExec 1, ChargestoneCave3_Movement_NuggetMan_PokefanM_1
     VMJump L_0146
 
 L_0125:
@@ -102,7 +102,7 @@ L_0125:
     VMJump L_0146
 
 L_0138:
-    ActorCommandExec 1, Movement_01E0
+    ActorCommandExec 1, ChargestoneCave3_Movement_NuggetMan_PokefanM_2
     VMJump L_0146
 
 L_0146:
@@ -141,11 +141,11 @@ L_0146:
     FlagSet EVENT_FLAG_0x0128
     VMReturn
 
-Movement_01D8:
+ChargestoneCave3_Movement_NuggetMan_PokefanM_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_01E0:
+ChargestoneCave3_Movement_NuggetMan_PokefanM_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_UP_8F, 1

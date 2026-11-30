@@ -105,14 +105,14 @@ CelestialTower_Trigger_MespritAppear:
     WorkAdd 0x8022, 2
     ActorMoveLinear 0, 0x8021, 5, 0x8022, 48
     ActorSetGPosition 0, 0x8021, 5, 0x8022, 2
-    ActorCommandExec 0, Movement_0270
+    ActorCommandExec 0, CelestialTower_Movement_MespritAppear_PokemonMesprit
     VMSleep 8
     PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_01A4
-    ActorCommandExec 255, Movement_0278
+    ActorCommandExec 255, CelestialTower_Movement_MespritAppear_Player
 
 L_01A4:
     ActorCommandWait
@@ -186,10 +186,10 @@ L_0259:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0270:
+CelestialTower_Movement_MespritAppear_PokemonMesprit:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0278:
+CelestialTower_Movement_MespritAppear_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

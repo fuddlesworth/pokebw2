@@ -832,7 +832,7 @@ AnvilleTown_Npc_SchoolKidM:
     // "Trains are so cooooool![f000]븁\u0000\nMy mom brought me, but now she's\ntaking pictures somewhere.[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_TrainsCoooooolMomBrought, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 4, Movement_0F80
+    ActorCommandExec 4, AnvilleTown_Movement_SchoolKidM_SchoolKidM
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -845,7 +845,7 @@ AnvilleTown_Npc_WantedGetPicture:
     // "I wanted to get a picture from\nthis angle![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_WantedGetPictureFrom, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 5, Movement_0F88
+    ActorCommandExec 5, AnvilleTown_Movement_WantedGetPicture_Npc5
     ActorCommandWait
     FinishAllEvents
     ActorsUnpauseAll
@@ -1022,7 +1022,7 @@ AnvilleTown_Npc_DepotAgentGoToNimbasa:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DDD
-    ActorCommandExec 255, Movement_0F90
+    ActorCommandExec 255, AnvilleTown_Movement_DepotAgentGoToNimbasa_Player_1
     ActorCommandWait
     VMJump L_0E22
 
@@ -1031,16 +1031,16 @@ L_0DDD:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E0C
-    ActorCommandExec 255, Movement_0F9C
+    ActorCommandExec 255, AnvilleTown_Movement_DepotAgentGoToNimbasa_Player_2
     VMSleep 24
-    ActorCommandExec 2, Movement_0FB8
+    ActorCommandExec 2, AnvilleTown_Movement_DepotAgentGoToNimbasa_DepotAgent
     ActorCommandWait
     VMJump L_0E22
 
 L_0E0C:
-    ActorCommandExec 255, Movement_0FAC
+    ActorCommandExec 255, AnvilleTown_Movement_DepotAgentGoToNimbasa_Player_3
     VMSleep 8
-    ActorCommandExec 2, Movement_0FB8
+    ActorCommandExec 2, AnvilleTown_Movement_DepotAgentGoToNimbasa_DepotAgent
     ActorCommandWait
 
 L_0E22:
@@ -1152,30 +1152,30 @@ AnvilleTown_Npc_PokemonCryOok:
     VMHalt
     .balign 4, 0
 
-Movement_0F80:
+AnvilleTown_Movement_SchoolKidM_SchoolKidM:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0F88:
+AnvilleTown_Movement_WantedGetPicture_Npc5:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0F90:
+AnvilleTown_Movement_DepotAgentGoToNimbasa_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0F9C:
+AnvilleTown_Movement_DepotAgentGoToNimbasa_Player_2:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0FAC:
+AnvilleTown_Movement_DepotAgentGoToNimbasa_Player_3:
     Move MOVEMENT_WALK_DOWN_8F, 2
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0FB8:
+AnvilleTown_Movement_DepotAgentGoToNimbasa_DepotAgent:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

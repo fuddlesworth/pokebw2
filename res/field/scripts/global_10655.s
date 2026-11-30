@@ -767,16 +767,16 @@ L_0AD2:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B07
-    ActorCommandExec 0x8011, Movement_0B40
+    ActorCommandExec 0x8011, WorldTournament_Movement_Receptionist_Actor_1
     ActorCommandWait
     VMJump L_0B11
 
 L_0B07:
-    ActorCommandExec 0x8011, Movement_0B50
+    ActorCommandExec 0x8011, WorldTournament_Movement_Receptionist_Actor_2
     ActorCommandWait
 
 L_0B11:
-    ActorCommandExec 255, Movement_0B60
+    ActorCommandExec 255, WorldTournament_Movement_Receptionist_Player
     FadeOutBlack
     ActorCommandWait
     FadeWait
@@ -787,19 +787,19 @@ L_0B11:
     VMReturn
     .balign 4, 0
 
-Movement_0B40:
+WorldTournament_Movement_Receptionist_Actor_1:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0B50:
+WorldTournament_Movement_Receptionist_Actor_2:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0B60:
+WorldTournament_Movement_Receptionist_Player:
     Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
@@ -1033,9 +1033,9 @@ WorldTournament_Global_TournamentResult:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F1B
     WorkSetConst 0x8011, 0
-    ActorCommandExec 255, Movement_1038
+    ActorCommandExec 255, WorldTournament_Movement_TournamentResult_Player_1
     ActorCommandWait
-    ActorCommandExec 0x8011, Movement_1050
+    ActorCommandExec 0x8011, WorldTournament_Movement_TournamentResult_Actor_1
     ActorCommandWait
     VMJump L_0F48
 
@@ -1045,9 +1045,9 @@ L_0F1B:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F48
     WorkSetConst 0x8011, 8
-    ActorCommandExec 255, Movement_1044
+    ActorCommandExec 255, WorldTournament_Movement_TournamentResult_Player_2
     ActorCommandWait
-    ActorCommandExec 0x8011, Movement_105C
+    ActorCommandExec 0x8011, WorldTournament_Movement_TournamentResult_Actor_2
     ActorCommandWait
 
 L_0F48:
@@ -1116,22 +1116,22 @@ L_1032:
     ActorsUnpauseAll
     VMHalt
 
-Movement_1038:
+WorldTournament_Movement_TournamentResult_Player_1:
     Move MOVEMENT_WALK_DOWN_8F, 7
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1044:
+WorldTournament_Movement_TournamentResult_Player_2:
     Move MOVEMENT_WALK_DOWN_8F, 7
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_1050:
+WorldTournament_Movement_TournamentResult_Actor_1:
     Move MOVEMENT_WALK_LEFT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_105C:
+WorldTournament_Movement_TournamentResult_Actor_2:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd

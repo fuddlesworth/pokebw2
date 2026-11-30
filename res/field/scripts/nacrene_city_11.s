@@ -10,15 +10,15 @@ NacreneCity11_Event_LenoraBurghCutscene:
     EvCameraUnbind
     EvCameraMoveTo 9698, 0, 0xecf56, 0x58000, 0x5500f, 0x58000, 1
     EvCameraWait
-    ActorCommandExec 255, Movement_0340
+    ActorCommandExec 255, NacreneCity11_Movement_LenoraBurghCutscene_Player
     ActorCommandWait
     FadeInBlackQ
     EvCameraReturn 60
     EvCameraWait
     FadeWait
-    ActorCommandExec 1, Movement_02C8
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc1_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0320
+    ActorCommandExec 0, NacreneCity11_Movement_LenoraBurghCutscene_Npc0_1
     ActorCommandWait
     // "Lenora: Why hello, Burgh.[f000]븁\u0000\nWhat's up?\nSuffering from artist's block again?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_LenoraWhyHelloBurgh, 0, 0, 0
@@ -26,7 +26,7 @@ NacreneCity11_Event_LenoraBurghCutscene:
     // "Burgh: Hmm...\nBones, perhaps...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_BurghHmmBonesPerhaps, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0328
+    ActorCommandExec 0, NacreneCity11_Movement_LenoraBurghCutscene_Npc0_2
     ActorCommandWait
     // "Lenora: Bones...?[f000]븁\u0000\nThis is a museum,\nso of course we have bones.[f000]븁\u0000\nWhat are you looking for?\nYour next motif?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_LenoraBonesMuseumCourse, 0, 0, 0
@@ -49,9 +49,9 @@ NacreneCity11_Event_LenoraBurghCutscene:
     // "???: Hey there!\nWhat's everyone all gathered up for?[f000]븁\u0000"
     InfoMessage NacreneCity11_Text_HeyThereWhatsEveryone, 1
     InfoMessageClose
-    ActorCommandExec 2, Movement_02C8
+    ActorCommandExec 2, NacreneCity11_Movement_LenoraBurghCutscene_Npc1_1
     ActorCommandWait
-    ActorCommandExec 1, Movement_0310
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc1_2
     ActorCommandWait
     // "Burgh: What brings you here?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_BurghWhatBringsHere, 1, 0, 0
@@ -62,7 +62,7 @@ NacreneCity11_Event_LenoraBurghCutscene:
     // "Burgh: Clay.\nWhat do bones mean to you?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_BurghClayWhatBones, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0318
+    ActorCommandExec 2, NacreneCity11_Movement_LenoraBurghCutscene_Npc2_1
     ActorCommandWait
     // "Clay: Hmm?\nWell now...[f000]븁\u0000\nNo matter who ya are or when ya die,\nbones are all that'll be left of ya.[f000]븁\u0000\nWhen ya think about it, it's amazin'.\nEven if ya die, ya can make money![f000]븀\u0000\nSome Fossils are worth a lot, ya know![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_ClayHmmWellNow, 2, 0, 0
@@ -70,23 +70,23 @@ NacreneCity11_Event_LenoraBurghCutscene:
     // "Lenora: I can't tell if you're kidding,\nbut of course you would think that way.[f000]븁\u0000\nBurgh is trying hard to think\nabout what bones mean to him.[f000]븁\u0000\nDon't be so flippant![f000]븁\u0000\nSo what kind of Fossil have you got\nthere? Let me see.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_LenoraCantTellIf, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_02F8
+    ActorCommandExec 2, NacreneCity11_Movement_LenoraBurghCutscene_Npc2_2
     VMSleep 8
-    ActorCommandExec 1, Movement_02F8
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc2_2
     ActorCommandWait
     // "Clay: Here ya go![f000]븁\u0000\nWhaddaya think?[f000]븁\u0000\nIt's gotta be worth a mint\nas a specimen or as a collectible![f000]븀\u0000\nWhich is it?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_ClayHereYaGo, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0358
+    ActorCommandExec 0, NacreneCity11_Movement_LenoraBurghCutscene_Npc0_3
     ActorCommandWait
-    ActorCommandExec 2, Movement_0310
-    ActorCommandExec 1, Movement_0310
+    ActorCommandExec 2, NacreneCity11_Movement_LenoraBurghCutscene_Npc1_2
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc1_2
     ActorCommandWait
     VMSleep 60
     // "Lenora: Well, I mean this in a good way,\nbut it's an ordinary Fossil.[f000]븁\u0000\nIf it isn't worth much as a specimen,\nyou can't sell it for much.[f000]븁\u0000\nBut I'm curious about the soil\nattached to the Fossil...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_LenoraWellMeanGood, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0328
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc0_2
     ActorCommandWait
     // "Burgh: What do you mean?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_BurghWhatMean, 1, 0, 0
@@ -94,15 +94,15 @@ NacreneCity11_Event_LenoraBurghCutscene:
     // "Lenora: It's very subtle,\nbut it's a bit different from the soil[f000]븀\u0000\nI usually see from Twist Mountain.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_LenoraItsVerySubtle, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0308
+    ActorCommandExec 2, NacreneCity11_Movement_LenoraBurghCutscene_Npc2_3
     ActorCommandWait
     // "Clay: That so?[f000]븁\u0000\nGuess my Twist Mountain\nstill has unlimited potential![f000]븁\u0000\nAll right!\nI'll keep on diggin' my Clay Tunnel![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_ClayGuessTwistMountain, 2, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 2, Movement_0368
+    ActorCommandExec 2, NacreneCity11_Movement_LenoraBurghCutscene_Npc2_4
     VMSleep 10
-    ActorCommandExec 0, Movement_0300
-    ActorCommandExec 1, Movement_0300
+    ActorCommandExec 0, NacreneCity11_Movement_LenoraBurghCutscene_Npc0_4
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc0_4
     ActorCommandWait
     EvCameraMoveTo 9688, 0, 0xed000, 0x58000, 0, 0x98000, 30
     EvCameraWait
@@ -110,12 +110,12 @@ NacreneCity11_Event_LenoraBurghCutscene:
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_HereBurghPlainOl, 2, 2, 0
     MessageWindowCloseAll
     EvCameraReturn 30
-    ActorCommandExec 2, Movement_0348
+    ActorCommandExec 2, NacreneCity11_Movement_LenoraBurghCutscene_Npc2_5
     ActorCommandWait
     EvCameraWait
     VMSleep 30
-    ActorCommandExec 0, Movement_0318
-    ActorCommandExec 1, Movement_0310
+    ActorCommandExec 0, NacreneCity11_Movement_LenoraBurghCutscene_Npc2_1
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc1_2
     ActorCommandWait
     // "Burgh: Thank you, Lenora.[f000]븁\u0000\nI guess it's OK that I have\nmy own perspective on what[f000]븀\u0000\nbones mean to me, right?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_BurghThankLenoraGuess, 1, 0, 0
@@ -126,10 +126,10 @@ NacreneCity11_Event_LenoraBurghCutscene:
     // "Burgh: I know.[f000]븁\u0000\nI'll thank this Fossil\nby using it as a motif[f000]븀\u0000\nfor one of my works.[f000]븁\u0000\nSee you, Lenora.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity11_Text_BurghKnowIllThank, 1, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 1, Movement_0350
+    ActorCommandExec 1, NacreneCity11_Movement_LenoraBurghCutscene_Npc1_3
     EvCameraMoveTo 9698, 0, 0xecf56, 0x58000, 0x5500f, 0x58000, 30
     VMSleep 8
-    ActorCommandExec 0, Movement_0300
+    ActorCommandExec 0, NacreneCity11_Movement_LenoraBurghCutscene_Npc0_4
     FadeOutBlack
     FadeWait
     ActorCommandWait
@@ -151,7 +151,7 @@ NacreneCity11_Event_LenoraBurghCutscene:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_02C8:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc1_1:
     Move MOVEMENT_WALK_UP_8F, 6
     MoveEnd
     Move MOVEMENT_WALK_DOWN_16F, 1
@@ -168,31 +168,31 @@ Movement_02C8:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_02F8:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc2_2:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0300:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc0_4:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0308:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc2_3:
     Move MOVEMENT_STAY_WALK_DOWN_16F, 1
     MoveEnd
 
-Movement_0310:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc1_2:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0318:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc2_1:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0320:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc0_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
-Movement_0328:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc0_2:
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
     Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
@@ -200,25 +200,25 @@ Movement_0328:
     Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
-Movement_0340:
+NacreneCity11_Movement_LenoraBurghCutscene_Player:
     Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
-Movement_0348:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc2_5:
     Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
-Movement_0350:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc1_3:
     Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
 
-Movement_0358:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc0_3:
     Move MOVEMENT_WALK_LEFT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 3
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0368:
+NacreneCity11_Movement_LenoraBurghCutscene_Npc2_4:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 1

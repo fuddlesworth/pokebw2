@@ -46,7 +46,7 @@ ReversalMountain10_Init_BiancaMeeting:
     PlayerSetSpecialSequence 1
 
 L_0094:
-    ActorCommandExec 13, Movement_01D4
+    ActorCommandExec 13, ReversalMountain10_Movement_BiancaMeeting_Npc13_1
     ActorCommandWait
     // "Bianca: Heeey! [f000]Ā\u0001\u0000![f000]븁\u0000"
     // "Bianca: Hi there, [f000]Ā\u0001\u0000![f000]븁\u0000"
@@ -54,12 +54,12 @@ L_0094:
     // "Um, you know what?[f000]븁\u0000\nThere's something I want to investigate\nhere in Reversal Mountain.[f000]븁\u0000\nBut the wild Pokémon here are really\ntough, and I'm having trouble with them![f000]븁\u0000\nCould you come with me? Please?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_UmKnowWhatTheres, 13, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 13, Movement_0550
+    ActorCommandExec 13, ReversalMountain10_Movement_BiancaMeeting_Npc13_2
     ActorCommandWait
     // "Oh! Don't worry![f000]븁\u0000\nI'll take care of healing\nour Pokémon, OK?[f000]븁\u0000\nReady? Let's go![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OhDontWorryIll, 13, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0500
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaMeeting_Player
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -91,12 +91,12 @@ L_013C:
     PlayerSetSpecialSequence 1
 
 L_0157:
-    ActorCommandExec 13, Movement_01D4
+    ActorCommandExec 13, ReversalMountain10_Movement_BiancaMeeting_Npc13_1
     ActorCommandWait
     // "There's still something I want to\nlook for in Reversal Mountain.[f000]븀\u0000\nCome with me![f000]븁\u0000\nDon't worry. I'll take care of healing\nour Pokémon, OK?[f000]븁\u0000\nOK, here we go![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_TheresStillSomethingWant, 13, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 255, Movement_0500
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaMeeting_Player
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -123,7 +123,7 @@ L_01C3:
     VMHalt
     .balign 4, 0
 
-Movement_01D4:
+ReversalMountain10_Movement_BiancaMeeting_Npc13_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
@@ -159,7 +159,7 @@ L_0251:
     MessageWindowCloseAll
     ActorWalkRoute 254, 8, 9, 0, 8, 0
     ActorCommandWait
-    ActorCommandExec 254, Movement_0540
+    ActorCommandExec 254, ReversalMountain10_Movement_BiancaLeave_Npc254
     ActorCommandWait
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -172,7 +172,7 @@ L_0251:
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_02B8
-    ActorCommandExec 255, Movement_0508
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaLeave_Player
     ActorCommandWait
     RTReserveScript 1
     MapChangeWarp ZONE_REVERSAL_MOUNTAIN_8, 29, 4, 2
@@ -185,7 +185,7 @@ L_02BE:
     ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OkThenLetsLittle, 254, 0, 0
     MessageWindowCloseAll
     ActorPairSetMoveEnable 1
-    ActorCommandExec 255, Movement_0500
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaMeeting_Player
     ActorCommandWait
     ActorPairSetMoveEnable 0
 
@@ -198,31 +198,31 @@ ReversalMountain10_Trigger_BiancaHere:
     ActorsPauseAll
     WordSetPlayerName 0
     PlayerGetDirection 0x8020
-    ActorCommandExec 254, Movement_0550
+    ActorCommandExec 254, ReversalMountain10_Movement_BiancaMeeting_Npc13_2
     VMSleep 8
     VMStackPush 0x8020
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0318
-    ActorCommandExec 255, Movement_0540
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaLeave_Npc254
     VMJump L_0320
 
 L_0318:
-    ActorCommandExec 255, Movement_0548
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaHere_Player
 
 L_0320:
     ActorCommandWait
-    ActorCommandExec 254, Movement_0530
+    ActorCommandExec 254, ReversalMountain10_Movement_BiancaHere_Npc254
     ActorCommandWait
     VMStackPush 0x8020
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034D
-    ActorCommandExec 254, Movement_0548
+    ActorCommandExec 254, ReversalMountain10_Movement_BiancaHere_Player
     VMJump L_0355
 
 L_034D:
-    ActorCommandExec 254, Movement_0540
+    ActorCommandExec 254, ReversalMountain10_Movement_BiancaLeave_Npc254
 
 L_0355:
     ActorCommandWait
@@ -254,8 +254,8 @@ L_038F:
     VMJump L_03BC
 
 L_03A6:
-    ActorCommandExec 255, Movement_0548
-    ActorCommandExec 254, Movement_0520
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaHere_Player
+    ActorCommandExec 254, ReversalMountain10_Movement_Model249_Npc254_1
     VMJump L_0437
 
 L_03BC:
@@ -264,8 +264,8 @@ L_03BC:
     VMJump L_03E5
 
 L_03CF:
-    ActorCommandExec 255, Movement_0540
-    ActorCommandExec 254, Movement_0528
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaLeave_Npc254
+    ActorCommandExec 254, ReversalMountain10_Movement_Model249_Npc254_2
     VMJump L_0437
 
 L_03E5:
@@ -274,8 +274,8 @@ L_03E5:
     VMJump L_040E
 
 L_03F8:
-    ActorCommandExec 255, Movement_0538
-    ActorCommandExec 254, Movement_0510
+    ActorCommandExec 255, ReversalMountain10_Movement_Model249_Player
+    ActorCommandExec 254, ReversalMountain10_Movement_Model249_Npc254_3
     VMJump L_0437
 
 L_040E:
@@ -284,8 +284,8 @@ L_040E:
     VMJump L_0437
 
 L_0421:
-    ActorCommandExec 255, Movement_0530
-    ActorCommandExec 254, Movement_0518
+    ActorCommandExec 255, ReversalMountain10_Movement_BiancaHere_Npc254
+    ActorCommandExec 254, ReversalMountain10_Movement_Model249_Npc254_4
     VMJump L_0437
 
 L_0437:
@@ -351,47 +351,47 @@ L_04E9:
     Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0500:
+ReversalMountain10_Movement_BiancaMeeting_Player:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0508:
+ReversalMountain10_Movement_BiancaLeave_Player:
     Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0510:
+ReversalMountain10_Movement_Model249_Npc254_3:
     Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
-Movement_0518:
+ReversalMountain10_Movement_Model249_Npc254_4:
     Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
-Movement_0520:
+ReversalMountain10_Movement_Model249_Npc254_1:
     Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
-Movement_0528:
+ReversalMountain10_Movement_Model249_Npc254_2:
     Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
-Movement_0530:
+ReversalMountain10_Movement_BiancaHere_Npc254:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0538:
+ReversalMountain10_Movement_Model249_Player:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
-Movement_0540:
+ReversalMountain10_Movement_BiancaLeave_Npc254:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0548:
+ReversalMountain10_Movement_BiancaHere_Player:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_0550:
+ReversalMountain10_Movement_BiancaMeeting_Npc13_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1

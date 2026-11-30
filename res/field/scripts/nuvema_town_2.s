@@ -19,9 +19,9 @@ NuvemaTown2_Init_MomWelcomeHome:
     // "Welcome home, dear.[f000]븁\u0000\nDid you find the friend you\nwere looking for?[f000]븁\u0000\nWasn't his name something like N?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NuvemaTown2_Text_WelcomeHomeDearDid, 0, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 0, Movement_0288
+    ActorCommandExec 0, NuvemaTown2_Movement_MomWelcomeHome_Npc0_1
     ActorCommandWait
-    ActorCommandExec 0, Movement_02A0
+    ActorCommandExec 0, NuvemaTown2_Movement_MomWelcomeHome_Npc0_2
     ActorCommandWait
     // "Huh...?[f000]븁\u0000\nExcuse me![f000]븁\u0000\nHow embarrassing!\nMistaking a visitor for my own child![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NuvemaTown2_Text_HuhExcuseHowEmbarrassing, 0, 0, 0
@@ -33,7 +33,7 @@ NuvemaTown2_Init_MomWelcomeHome:
     EvCameraRebind
     EvCameraEnd
     VMSleep 16
-    ActorCommandExec 0, Movement_02B0
+    ActorCommandExec 0, NuvemaTown2_Movement_MomWelcomeHome_Npc0_3
     ActorCommandWait
     WordSetPlayerName 0
     // "You're [f000]Ā\u0001\u0000?"
@@ -59,7 +59,7 @@ L_00D2:
     MessageWindowCloseAll
     ActorWalkRoute 0, 6, 5, 0, 8, 1
     ActorCommandWait
-    ActorCommandExec 0, Movement_0288
+    ActorCommandExec 0, NuvemaTown2_Movement_MomWelcomeHome_Npc0_1
     ActorCommandWait
     WorkSetConst EVENT_WORK_0x407d, 1
     FinishAllEvents
@@ -174,7 +174,7 @@ NuvemaTown2_Event_RestAtHome:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
-Movement_0288:
+NuvemaTown2_Movement_MomWelcomeHome_Npc0_1:
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
@@ -182,13 +182,13 @@ Movement_0288:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
-Movement_02A0:
+NuvemaTown2_Movement_MomWelcomeHome_Npc0_2:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
     Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
-Movement_02B0:
+NuvemaTown2_Movement_MomWelcomeHome_Npc0_3:
     Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
     Move MOVEMENT_STAY_IDLE_8F, 1

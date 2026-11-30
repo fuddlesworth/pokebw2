@@ -31,15 +31,15 @@ ClayTunnel_Npc_WorkerDigHelp:
 
 L_0065:
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_022C
+    ActorCommandExec 8, ClayTunnel_Movement_WorkerDigHelp_Worker26_1
     ActorCommandWait
     // "All right! We can break all the rocks\nif we work together![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel_Text_AllRightWeCan, 0, 0
     MessageWindowCloseAll
-    ActorCommandExec 8, Movement_01D4
+    ActorCommandExec 8, ClayTunnel_Movement_WorkerDigHelp_Worker26_2
     VMSleep 5
-    ActorCommandExec 7, Movement_01D4
-    ActorCommandExec 6, Movement_01D4
+    ActorCommandExec 7, ClayTunnel_Movement_WorkerDigHelp_Worker26_2
+    ActorCommandExec 6, ClayTunnel_Movement_WorkerDigHelp_Worker26_2
     VMSleep 10
     FadeEx 3, 0, 16, 2
     FadeExWait
@@ -57,11 +57,11 @@ L_0065:
     VMSleep 60
     FadeEx 3, 16, 0, 2
     FadeExWait
-    ActorCommandExec 8, Movement_01CC
+    ActorCommandExec 8, ClayTunnel_Movement_WorkerDigHelp_Worker26_3
     VMSleep 5
-    ActorCommandExec 7, Movement_01CC
+    ActorCommandExec 7, ClayTunnel_Movement_WorkerDigHelp_Worker26_3
     VMSleep 5
-    ActorCommandExec 6, Movement_01CC
+    ActorCommandExec 6, ClayTunnel_Movement_WorkerDigHelp_Worker26_3
     ActorCommandWait
     // "Hooray! All right! Now, the tunnel\nis connected to Twist Mountain![f000]븁\u0000\nI'll call the guy who's in charge of\nthe cart and go home![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel_Text_HoorayAllRightNow, 1, 0
@@ -72,10 +72,10 @@ L_0065:
     VMJump L_014A
 
 L_0128:
-    ActorCommandExec 8, Movement_01E0
+    ActorCommandExec 8, ClayTunnel_Movement_WorkerDigHelp_Worker26_4
     VMSleep 12
-    ActorCommandExec 6, Movement_01F8
-    ActorCommandExec 7, Movement_01E8
+    ActorCommandExec 6, ClayTunnel_Movement_WorkerDigHelp_Worker26_5
+    ActorCommandExec 7, ClayTunnel_Movement_WorkerDigHelp_Worker26_6
     VMJump L_01B4
 
 L_014A:
@@ -84,10 +84,10 @@ L_014A:
     VMJump L_017F
 
 L_015D:
-    ActorCommandExec 8, Movement_0204
-    ActorCommandExec 6, Movement_021C
+    ActorCommandExec 8, ClayTunnel_Movement_WorkerDigHelp_Worker26_7
+    ActorCommandExec 6, ClayTunnel_Movement_WorkerDigHelp_Worker26_8
     VMSleep 12
-    ActorCommandExec 7, Movement_0210
+    ActorCommandExec 7, ClayTunnel_Movement_WorkerDigHelp_Worker26_9
     VMJump L_01B4
 
 L_017F:
@@ -96,10 +96,10 @@ L_017F:
     VMJump L_01B4
 
 L_0192:
-    ActorCommandExec 8, Movement_01E0
+    ActorCommandExec 8, ClayTunnel_Movement_WorkerDigHelp_Worker26_4
     VMSleep 12
-    ActorCommandExec 6, Movement_01F8
-    ActorCommandExec 7, Movement_01E8
+    ActorCommandExec 6, ClayTunnel_Movement_WorkerDigHelp_Worker26_5
+    ActorCommandExec 7, ClayTunnel_Movement_WorkerDigHelp_Worker26_6
     VMJump L_01B4
 
 L_01B4:
@@ -114,47 +114,47 @@ L_01C6:
     ActorsUnpauseAll
     VMHalt
 
-Movement_01CC:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_3:
     Move MOVEMENT_JUMP_UP_1_G8F, 2
     MoveEnd
 
-Movement_01D4:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_2:
     Move MOVEMENT_JUMP_UP_1_G8F, 1
     Move MOVEMENT_STAY_WALK_LEFT_2F, 20
     MoveEnd
 
-Movement_01E0:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_4:
     Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
-Movement_01E8:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_6:
     Move MOVEMENT_WALK_DOWN_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
-Movement_01F8:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_5:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
-Movement_0204:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_7:
     Move MOVEMENT_WALK_RIGHT_8F, 1
     Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
-Movement_0210:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_9:
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
-Movement_021C:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_8:
     Move MOVEMENT_WALK_UP_8F, 1
     Move MOVEMENT_WALK_RIGHT_8F, 2
     Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
-Movement_022C:
+ClayTunnel_Movement_WorkerDigHelp_Worker26_1:
     Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
@@ -195,7 +195,7 @@ ClayTunnel_Npc_WorkerRideToTunnel2:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    ActorCommandExec 16, Movement_0400
+    ActorCommandExec 16, ClayTunnel_Movement_WorkerRideToTunnel2_Worker26
     FadeWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -232,7 +232,7 @@ ClayTunnel_Npc_WorkerRideToTunnel3A:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    ActorCommandExec 18, Movement_03E8
+    ActorCommandExec 18, ClayTunnel_Movement_WorkerRideToTunnel3A_Worker26
     FadeWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -269,7 +269,7 @@ ClayTunnel_Npc_WorkerRideToTunnel3B:
     ParentActorMessage MSGFILE_SCRIPT, ClayTunnel_Text_OhLetsGoBy, 0, 0
     MessageWindowCloseAll
     FadeOutBlack
-    ActorCommandExec 17, Movement_0400
+    ActorCommandExec 17, ClayTunnel_Movement_WorkerRideToTunnel2_Worker26
     FadeWait
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
@@ -300,7 +300,7 @@ ClayTunnel_Event_FadeIn:
     VMHalt
     .balign 4, 0
 
-Movement_03E8:
+ClayTunnel_Movement_WorkerRideToTunnel3A_Worker26:
     Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     Move MOVEMENT_STAY_WALK_DOWN_8F, 1
@@ -308,6 +308,6 @@ Movement_03E8:
     Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
-Movement_0400:
+ClayTunnel_Movement_WorkerRideToTunnel2_Worker26:
     Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
