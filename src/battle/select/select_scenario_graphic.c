@@ -452,7 +452,7 @@ static void BattleScenarioGraphic_LoadIconResources(BattleScenarioWork *work) {
         CellActorSystem_LoadPlttEx(arc, PokemonIcon_GetPaletteFile(), 1, 0, work->param->heapId);
     work->cells[BATTLE_SCENARIO_RESOURCE_ICON] = CellActorSystem_LoadCellAnims(
         arc, PokemonIcon_GetCellFile_Sub(), getOBJTileMapping_SubEng(), work->param->heapId);
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         if (i < work->castCount) {
             PokemonParty_GetPkm(work->param->party, i);
             work->chars[BATTLE_SCENARIO_CHARS_ICON + i] = CellActorSystem_LoadChars(

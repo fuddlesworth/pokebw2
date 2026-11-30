@@ -143,7 +143,7 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *dat
         }
         break;
     case STEP_COPY_PICKED:
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < PARTY_SIZE; i++) {
             if (work->pokemonList.picked[i] != 0) {
                 PokemonParty_AddPkm(select->pickedParty,
                                     PokemonParty_GetPkm(select->party, work->pokemonList.picked[i] - 1));

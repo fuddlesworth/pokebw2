@@ -593,7 +593,7 @@ void BattleSubwayScript_PackBattleMon(BSubwayPokemon *dst, PartyPkm *pkm) {
     dst->id = PokemonParty_GetParam(pkm, PKM_PARAM_ID, NULL);
     dst->personality = PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL);
     dst->ivs.all = PokemonParty_GetParam(pkm, PKM_PARAM_IVS_ALL, NULL);
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < STAT_COUNT; i++) {
         dst->evs[i] = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + i, NULL);
     }
     dst->ability = PokemonParty_GetParam(pkm, PKM_PARAM_ABILITY, NULL);

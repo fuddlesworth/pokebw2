@@ -5676,7 +5676,7 @@ BOOL ServerControl_GiveExp(BattleServerFlow *flow, BattleParty *party, const Bat
     u32 message;
     BOOL result = FALSE;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         const BattleFlowExpEntry *entry = &entries[i];
         if (entries[i].exp != 0) {
             BattleMon *mon = BattleParty_GetMon(party, i);

@@ -4,6 +4,7 @@
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/graphics/graphics_bg_system.h"
 #include "gfl/heap/heap.h"
+#include "pml/pml_pokemon_party.h"
 #include "system/ui/ui_palette_anim.h"
 
 // The battle party list's buttons (b_plist_anm.c, named by the ROM's embedded string): the pieces of each button in
@@ -261,7 +262,7 @@ void BattlePartyListAnim_PutPageButtons(BattlePartyListWork *work, u8 page) {
 
     switch (page) {
     case BATTLE_PARTY_LIST_PAGE_PARTY:
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < PARTY_SIZE; i++) {
             state = BattlePartyListMain_CheckPosition(work, i);
             if (state == BATTLE_PARTY_LIST_POSITION_EMPTY) {
                 BattlePartyListAnim_PutButton(work, i, BATTLE_PARTY_LIST_BUTTON_DISABLED,
@@ -283,7 +284,7 @@ void BattlePartyListAnim_PutPageButtons(BattlePartyListWork *work, u8 page) {
         }
         break;
     case BATTLE_PARTY_LIST_PAGE_SWITCH_POSITION:
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < PARTY_SIZE; i++) {
             state = BattlePartyListMain_CheckPosition(work, i);
             if (state == BATTLE_PARTY_LIST_POSITION_EMPTY) {
                 BattlePartyListAnim_PutButton(work, i, BATTLE_PARTY_LIST_BUTTON_DISABLED,

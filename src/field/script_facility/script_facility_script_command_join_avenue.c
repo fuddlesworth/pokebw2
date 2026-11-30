@@ -635,7 +635,7 @@ BOOL ScriptCommand_JoinAvenue_ChangeEffortValue(VM *vm, FieldScriptEnv *env) {
         change *= -1;
     }
     total = 0;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < STAT_COUNT; i++) {
         total += PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + i, NULL);
         if (i == stat) {
             current = PokemonParty_GetParam(pkm, PKM_PARAM_EV_HP + i, NULL);

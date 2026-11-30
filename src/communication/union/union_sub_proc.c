@@ -616,7 +616,7 @@ static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field 
         tmpParty = PokemonParty_Create(HEAPID_UNION);
         PokemonParty_Copy(party, tmpParty);
         PokemonParty_Init(party);
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < PARTY_SIZE; i++) {
             if (param->list.picked[i] == 0) {
                 break;
             }

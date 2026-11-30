@@ -315,7 +315,7 @@ u32 PokemonList_ShowItemResult(PokemonListWork *work, u32 move) {
         PokemonParty_GetParam(work->pkm, PKM_PARAM_NICKNAME, name);
         GameBeaconSystem_SendNickname(name);
         GFL_StringBufFree(name);
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < STAT_COUNT; i++) {
             work->previousStats[i] = PokemonParty_GetParam(work->pkm, sStatParams[i], NULL);
         }
         break;
@@ -452,7 +452,7 @@ void PokemonList_UpdateLevelUp(PokemonListWork *work) {
         BmpWindow_DrawFrame(work->statsWindow, WINDOW_FRAME_TRANSFER_VBLANK, 1, 12);
         GFL_BitmapFill(BmpWindow_GetBitmap(work->statsWindow), 15);
         BmpWindow_Transfer(work->statsWindow);
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < STAT_COUNT; i++) {
             u32 gain = PokemonParty_GetParam(work->pkm, sStatParams[i], NULL) - work->previousStats[i];
             StringBuf *name;
             StringBuf *format;
@@ -507,7 +507,7 @@ void PokemonList_UpdateLevelUp(PokemonListWork *work) {
         u8 i;
 
         GFL_BitmapFillArea(BmpWindow_GetBitmap(work->statsWindow), 80, 0, 32, 96, 15);
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < STAT_COUNT; i++) {
             u32 stat = PokemonParty_GetParam(work->pkm, sStatParams[i], NULL);
             StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, PartyList_Text_Empty_52);
             StringBuf *str = GFL_StringBufCreate(32, work->heapId);

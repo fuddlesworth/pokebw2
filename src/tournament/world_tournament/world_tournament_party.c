@@ -363,7 +363,7 @@ void WorldTournamentParty_MakeRentalParty(WorldTournamentSystem *sys, u32 rental
         GFL_MessageDataLoadStringBuffer(messageData, WorldTournamentParty_Text_Empty, name);
         GFL_MessageDataFree(messageData);
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         pkm = PokemonParty_GetPkm(sys->initialParty, i);
         PokemonParty_SetupMetData(pkm, 0, playerInfo, placeName, heapId);
         PokemonParty_SetParam(pkm, PKM_PARAM_OT_NAME, (u32)name);

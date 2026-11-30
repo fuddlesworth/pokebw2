@@ -212,7 +212,7 @@ static PokemonListPartner *PokemonListBattle_CreatePartner(PokemonListWork *work
     u8 count = PokemonParty_GetPkmCount(partnerParam->party);
     StringBuf *name;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         if (i < count) {
             u8 col = x + (i % 2) * (spacing + 5);
             u8 row = y + (i / 2) * 6 + 4;

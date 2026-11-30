@@ -153,7 +153,7 @@ BOOL ScriptCommand_PokemonMisc_TrainerCardSaveGymVictoryParty(VM *vm, FieldScrip
     int i;
     int count;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         species[i] = 0;
     }
     for (i = 0, count = 0; i < PokemonParty_GetPkmCount(party); i++) {

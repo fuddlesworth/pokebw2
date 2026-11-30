@@ -129,7 +129,7 @@ static BOOL WifiBattleMatchList_Exit(GameProc *proc, u32 *state, void *param, vo
     WifiBattleMatchListWork *work = data;
     u8 i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         if (work->pokemonList.picked[i] != 0) {
             PokemonParty_AddPkm(list->selected, PokemonParty_GetPkm(list->party, work->pokemonList.picked[i] - 1));
         }

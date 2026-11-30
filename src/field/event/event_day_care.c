@@ -835,7 +835,7 @@ static void makeIVSet(EggParents *parents, EggData *egg, EggRandom *rnd) {
     DayCareStatParamTable ivParams = sInheritedIVParams;
     int i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < STAT_COUNT; i++) {
         BOOL set = FALSE;
 
         if (egg->ivFromParent1[i] != 0) {
@@ -1031,7 +1031,7 @@ static void createEggPkm(PartyPkm *pkm, const EggData *egg, PlayerInfo *info, u3
     if (egg->abilitySlot == ABILITY_SLOT_HIDDEN) {
         PokemonParty_SetHiddenAbil(pkm, egg->species, egg->form);
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < STAT_COUNT; i++) {
         PokemonParty_SetParam(pkm, ivParams.values[i], egg->ivs[i]);
     }
     PokemonParty_SetParam(pkm, PKM_PARAM_MOVE1, egg->moves[0]);

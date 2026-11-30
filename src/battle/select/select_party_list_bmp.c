@@ -14,6 +14,7 @@
 #include "gfl/text/text_string_buffer.h"
 #include "pml/pml_item.h"
 #include "pml/pml_move_tool.h"
+#include "pml/pml_pokemon_party.h"
 #include "system/ui/ui_app_menu_common.h"
 #include "system/ui/ui_bmp_window_frame.h"
 #include "system/ui/ui_gf_font.h"
@@ -902,7 +903,7 @@ static void BattlePartyListBmp_DrawPartyPage(BattlePartyListWork *work) {
     s16 i;
 
     work->flushList = sBattlePartyListPartyPageFlushOrder;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         u8 idx;
 
         GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[i].window), 0);

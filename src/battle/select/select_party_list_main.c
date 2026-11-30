@@ -1197,7 +1197,7 @@ static void BattlePartyListMain_InitPokemon(BattlePartyListWork *work) {
     u32 i;
 
     if (work->param->isMulti == FALSE) {
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < PARTY_SIZE; i++) {
             if (i < PokemonParty_GetPkmCount(work->param->party)) {
                 BattlePartyListMain_SetPokemon(work, PokemonParty_GetPkm(work->param->party, i), &work->pokemon[i]);
             } else {
@@ -1555,11 +1555,11 @@ static void BattlePartyListMain_InitOrder(BattlePartyListWork *work) {
     u32 i;
 
     if (work->param->isMulti == TRUE) {
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < PARTY_SIZE; i++) {
             work->partyOrder[i] = sBattlePartyListMultiBattlePartyOrder[work->param->multiTrainerIndex][i];
         }
     } else {
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < PARTY_SIZE; i++) {
             work->partyOrder[i] = i;
         }
     }

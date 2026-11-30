@@ -2683,7 +2683,7 @@ void PokemonCon_StoreClientSrcParty(BattlePokemonCon *pokemonCon, BattleMainModu
     party = GetPartyData(pokemonCon, clientId);
     count = PokemonParty_GetPkmCount(srcParty);
     PokemonParty_Init(mainModule->tempParty);
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         disguiseSlots[i] = BATTLE_SLOT_NONE;
     }
     for (i = 0; i < count; i++) {

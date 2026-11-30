@@ -141,7 +141,7 @@ static void BattlePartyListObj_LoadPokemonIconResource(BattlePartyListWork *work
     u32 *res = work->charResource;
     u16 i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         if (work->pokemon[i].species != 0) {
             res[i] =
                 CellActorSystem_LoadChars(arc, PokemonIcon_GetFileOfPkm(PokemonParty_ToBoxPkm(work->pokemon[i].pkm)),
@@ -386,7 +386,7 @@ void BattlePartyListObj_SetPage(BattlePartyListWork *work, u8 page) {
 static void BattlePartyListObj_ShowList(BattlePartyListWork *work) {
     s16 i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         u8 slot = BattlePartyListMain_GetPartySlot(work, i);
         if (work->pokemon[slot].species != 0) {
             CellActorPosition pos;
@@ -596,7 +596,7 @@ static u16 BattlePartyListObj_GetPokemonIconAnim(BattlePartyListPokemon *pkm) {
 void BattlePartyListObj_UpdatePokemonIconAnims(BattlePartyListWork *work) {
     u16 i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         u8 slot = BattlePartyListMain_GetPartySlot(work, i);
         if (work->pokemon[slot].species != 0) {
             u16 seq = BattlePartyListObj_GetPokemonIconAnim(&work->pokemon[slot]);

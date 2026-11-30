@@ -56,6 +56,8 @@ struct PartyPkm {
 
 // The party: its Pokémon, and a flag of each slot
 #define PARTY_SIZE 6
+// The six stats: HP, Attack, Defense, Speed, Special Attack and Special Defense
+#define STAT_COUNT 6
 
 struct PokemonParty {
     s32 capacity;

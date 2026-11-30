@@ -507,7 +507,7 @@ void AddExpAndEVs(BattleServerFlow *flow, BattleParty *party, BattleMon *defeate
     if (BattleSetup_GetBattleType(flow->mainModule) == BTL_TYPE_TRAINER) {
         baseExp = baseExp * 15 / 10;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         MI_CpuFill8(&entries[i], 0, sizeof(BattleFlowExpEntry));
     }
     // An Exp. Share takes half the experience, split among the mons that hold one

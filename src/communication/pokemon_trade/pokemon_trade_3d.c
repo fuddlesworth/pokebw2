@@ -730,7 +730,7 @@ static void PokemonTrade3D_FillTexturePage(u16 *tex, const u8 (*boxes)[30], int 
 static void PokemonTrade3D_FillTextureHeader(u16 *tex, const u8 *party, int unused) {
     int i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         PokemonTrade3D_FillTextureCell(tex, i % 2 + 2, i / 2 + 1, party[i]);
     }
 }

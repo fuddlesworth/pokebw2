@@ -9,6 +9,7 @@
 #include "gfl/heap/heap.h"
 #include "gfl/text/text_message_data.h"
 #include "gfl/text/text_string_buffer.h"
+#include "pml/pml_pokemon_party.h"
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_trainer_game_info.h"
 #include "text/script/castelia_city_13.h"
@@ -195,7 +196,7 @@ u32 subCashFromTotal(TrainerGameInfoSave *info, u32 amount) {
 void SetGymDefeatPartyData(TrainerGameInfoSave *info, u32 gym, const u16 *species) {
     int i;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < PARTY_SIZE; i++) {
         info->gymParties[gym][i] = species[i];
     }
 }
