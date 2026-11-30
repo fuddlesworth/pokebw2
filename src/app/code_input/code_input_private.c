@@ -45,14 +45,6 @@ enum {
 
 typedef BOOL (*CodeInputStateFunction)(CodeInputWork *work);
 
-// A key's center and half its size
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 halfWidth;
-    s16 halfHeight;
-} CodeInputKeyRect;
-
 static void CodeInput_SetFocus(CodeInputWork *work, int focus);
 static void CodeInput_SetState(CodeInputWork *work, int state);
 static BOOL CodeInput_StateInit(CodeInputWork *work);

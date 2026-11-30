@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "app/battle_recorder/battle_recorder_code_input.h"
+#include "app/code_input/code_input_private.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/graphics/graphics_cell_actor.h"
 #include "gfl/heap/heap.h"
@@ -74,14 +75,6 @@ enum {
     BATTLE_RECORDER_CODE_INPUT_NEXT_WAIT = 0xff,
 };
 
-// An actor's movement: the step of each frame, the frames left and the index of its next scale
-typedef struct {
-    s16 x;
-    s16 y;
-    u8 wait;
-    u8 scale;
-} BattleRecorderCodeInputMove;
-
 typedef struct {
     // A digit: 0 while empty, or its value plus 1. A bar: the index of the digit before it. The code's cursor: the
     // index of its digit. Another cursor: its animation. A button: 1 once it was touched
@@ -93,7 +86,7 @@ typedef struct {
     CellActor *actor;
     TouchRect *rect;
     // The key's cursor keeps its column and row in x and y
-    BattleRecorderCodeInputMove move;
+    CodeInputMove move;
 } BattleRecorderCodeInputObj;
 
 // The digits of a group, from start up to end

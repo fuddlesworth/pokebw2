@@ -20,14 +20,6 @@
 
 typedef BOOL (*BattleRecorderCodeInputStateFunction)(BattleRecorderCodeInputWork *work);
 
-// A key's center and half its size
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 halfWidth;
-    s16 halfHeight;
-} BattleRecorderCodeInputKeyRect;
-
 static void BattleRecorderCodeInput_SetFocus(BattleRecorderCodeInputWork *work, int focus);
 static void BattleRecorderCodeInput_SetState(BattleRecorderCodeInputWork *work, int state);
 // Move-state steps; FINISH is reached by increment and handled by the existing default branch.
@@ -354,7 +346,7 @@ void BattleRecorderCodeInput_InitButtons(BattleRecorderCodeInputWork *work) {
         work->code[i].rect = &work->rects[i];
     }
     {
-        BattleRecorderCodeInputKeyRect keys[BATTLE_RECORDER_CODE_INPUT_KEY_COUNT] = {
+        CodeInputKeyRect keys[BATTLE_RECORDER_CODE_INPUT_KEY_COUNT] = {
             { 32, 80, 20, 20 },   { 80, 80, 20, 20 },   { 128, 80, 20, 20 }, { 176, 80, 20, 20 },
             { 224, 80, 20, 20 },  { 32, 128, 20, 20 },  { 80, 128, 20, 20 }, { 128, 128, 20, 20 },
             { 176, 128, 20, 20 }, { 224, 128, 20, 20 }, { 80, 168, 48, 16 }, { 176, 168, 48, 16 },

@@ -148,4 +148,12 @@ void BattleRecorderBallEffect_Start(BattleRecorderBallEffect *p_work, u32 type, 
 BOOL BattleRecorderBallEffect_IsEnd(const BattleRecorderBallEffect *cp_work);
 void BattleRecorderBallEffect_SetAnimSequence(BattleRecorderBallEffect *p_work, u32 seq);
 
+// A rectangle of the screen, in pixels
+typedef struct {
+    u32 left;
+    u32 top;
+    u32 right;
+    u32 bottom;
+} BattleRecorderRect;
+
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_UTIL_H

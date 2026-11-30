@@ -115,13 +115,6 @@ typedef struct {
     u32 messageID;
 } BattleRecorderBattleVideoSearchMessageWindowData;
 
-typedef struct {
-    u32 left;
-    u32 top;
-    u32 right;
-    u32 bottom;
-} BattleRecorderBattleVideoSearchRect;
-
 static BOOL BattleRecorderBattleVideoSearch_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoSearch_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoSearch_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
@@ -205,7 +198,7 @@ static const BattleRecorderBattleVideoSearchPageFuncs
           BattleRecorderBattleVideoSearch_AreaExit },
     };
 
-static const BattleRecorderBattleVideoSearchRect
+static const BattleRecorderRect
     sBattleRecorderBattleVideoSearchMenuRects[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX] = {
         { 24, 16, 232, 40 },
         { 24, 56, 232, 80 },
@@ -921,7 +914,7 @@ static u32 BattleRecorderBattleVideoSearch_GetTrgMenu(void) {
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
         for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
-            const BattleRecorderBattleVideoSearchRect *rect = &sBattleRecorderBattleVideoSearchMenuRects[i];
+            const BattleRecorderRect *rect = &sBattleRecorderBattleVideoSearchMenuRects[i];
 
             if ((u32)(x - rect->left) <= (u32)(rect->right - rect->left) &&
                 (u32)(y - rect->top) <= (u32)(rect->bottom - rect->top)) {

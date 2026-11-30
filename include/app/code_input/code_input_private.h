@@ -189,4 +189,12 @@ void CodeInputDisplay_CreateMessageWindow(BmpWindow **window, u32 messageId, int
 void CodeInputDisplay_DrawMessage(BmpWindow *window, u32 messageId, Font *font, int number);
 void CodeInputDisplay_DrawErrorMessage(BmpWindow *window, u32 mode, Font *font, int number);
 
+// A key's center and half its size
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 halfWidth;
+    s16 halfHeight;
+} CodeInputKeyRect;
+
 #endif // POKEBW2_APP_CODE_INPUT_CODE_INPUT_PRIVATE_H

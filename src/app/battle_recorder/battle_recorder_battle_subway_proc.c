@@ -121,13 +121,6 @@ typedef struct {
     u32 messageID;
 } BattleRecorderBattleSubwayMessageWindowData;
 
-typedef struct {
-    u32 left;
-    u32 top;
-    u32 right;
-    u32 bottom;
-} BattleRecorderBattleSubwayRect;
-
 static BOOL BattleRecorderBattleSubway_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleSubway_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleSubway_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
@@ -216,7 +209,7 @@ static const BattleRecorderBattleSubwayMessageWindowData sBattleRecorderBattleSu
 
 // The lines of the menu on the sub screen. The first, of no line, is never hit
 // clang-format off
-static const BattleRecorderBattleSubwayRect sBattleRecorderBattleSubwayMenuRects[BATTLE_RECORDER_BTLSUBWAY_PAGE_MAX] = {
+static const BattleRecorderRect sBattleRecorderBattleSubwayMenuRects[BATTLE_RECORDER_BTLSUBWAY_PAGE_MAX] = {
     { 0, 0, 0, 0 },
     { 24, 8, 232, 32 },
     { 24, 40, 232, 64 },
@@ -828,7 +821,7 @@ static u32 BattleRecorderBattleSubway_GetTrgMenu(BattleRecorderBattleSubwayWork 
 
     for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_PAGE_MAX; i++) {
         if (i != select) {
-            const BattleRecorderBattleSubwayRect *rect = &sBattleRecorderBattleSubwayMenuRects[i];
+            const BattleRecorderRect *rect = &sBattleRecorderBattleSubwayMenuRects[i];
 
             if ((u32)(x - rect->left) <= (u32)(rect->right - rect->left) &&
                 (u32)(y - rect->top) <= (u32)(rect->bottom - rect->top)) {
