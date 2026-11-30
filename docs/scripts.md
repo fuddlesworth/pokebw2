@@ -239,9 +239,9 @@ The scripts are source now, edited by hand: their entries are named, so running 
 names. An entry is `<Zone>_<Kind>_<What>`: the zone is the file's name (`route_4.s` gives `Route4`, `route_4_16.s`
 `Route4_16`), the kind is what starts it (`Npc`, `Sign`, `Bg` for another background event, `Trigger`, `Init` for the
 zone's map scripts, `Event` for one that code or another script starts), and the rest says what it does:
-`Route4_Trigger_ColressBattle`. A global file's entries take the file's subject and `Global`
-(`Trainer_Global_Talk`), except two that data names: each hidden item, `HiddenItem_<Zone>_<Item>` in `global_8000.s`,
-and each item ball, `ItemBall_<Zone>_<Item>` in `global_7000.s`, whose flags are named the same way
+`Route4_Trigger_ColressBattle`. A global file, `global_<subject>.s` (`SCRIPTS_GLOBAL_<SUBJECT>`), gives its entries its subject and `Global`
+(`Trainer_Global_Talk`), except two that data names: each hidden item, `HiddenItem_<Zone>_<Item>` in `global_hidden_item.s`,
+and each item ball, `ItemBall_<Zone>_<Item>` in `global_item_ball.s`, whose flags are named the same way
 (`EVENT_FLAG_HIDDEN_ITEM_<ZONE>_<ITEM>`, `EVENT_FLAG_ITEM_BALL_<ZONE>_<ITEM>`). The names came from what runs each
 entry in the zones' events and from the messages it shows; where a name is weak, rename it when the script shows more.
 Branch labels inside a script keep their offsets (`L_015C`). A movement's actions are `MOVEMENT_*` (`include/constants/movements.h`), named after

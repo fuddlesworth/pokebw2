@@ -312,8 +312,12 @@ def file_names() -> dict[str, dict[int, str]]:
         scripts[file] = f"SCRIPTS_{zone.upper()}"
         scripts[init] = f"SCRIPTS_INIT_{zone.upper()}"
         script_text[text] = f"SCRIPT_TEXT_{zone.upper()}"
+    from tools.data.gen_constants import load
+
+    # A global script file named after its subject keeps the name; the others are named after their first script ID
+    named = {v: k for k, v in load("field_scripts").items() if k.startswith("SCRIPTS_GLOBAL_")}
     for entry in json.loads((root / "tools/script/field_commands.json").read_text())["global_scripts"]:
-        scripts[entry["file"]] = f"SCRIPTS_GLOBAL_{entry['first']}"
+        scripts[entry["file"]] = named.get(entry["file"], f"SCRIPTS_GLOBAL_{entry['first']}")
         script_text.setdefault(entry["text_file"], f"SCRIPT_TEXT_GLOBAL_{entry['first']}")
     field_scripts = sorted(int(path.stem[:4]) for path in (root / "res/field/scripts").glob("*.s"))
     for number in field_scripts:
@@ -603,7 +607,7 @@ def main():
     if args.files:
         descriptions = {
             "field_scripts": "Field script files: each zone's scripts and map scripts, by the zone, and the global "
-                             "scripts, by the first script ID of their range",
+                             "scripts, by their subject",
             "script_text_banks": "Script message files (text archive a/0/0/3): each zone's, by the zone, the global "
                                  "scripts', and the others by their names or numbers",
             "text_banks": "System message files (text archive a/0/0/2), by what they hold, or by their numbers until "

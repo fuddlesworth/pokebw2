@@ -168,7 +168,7 @@ what it is, rename it.
 gives: the saved flags from 1, among them each trainer's from 0x5f0 (`EVENT_FLAG_TRAINER_LEADER_CHEREN`,
 `TrainerFlagGet`), the ones set on first arriving at a place, which let the player fly there, from 0x9a5
 (`EVENT_FLAG_ARRIVED_NUVEMA_TOWN`, from the town map's places and the respawn table), the daily ones from 0xaa0 to 0xb03
-(`EventWork_ResetDailyFlags`) and the hidden items' from 0xb04, named after their zone and item from their scripts in `global_8000.s` and their zones'
+(`EventWork_ResetDailyFlags`) and the hidden items' from 0xb04, named after their zone and item from their scripts in `global_hidden_item.s` and their zones'
 events (`EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_STARDUST`), then 64 temporary flags
 from 0x4000; and the variables from 0x4000 to 0x41ae. The game
 names none of them, so the rest are placeholders by value, as pokeplatinum's are (`EVENT_FLAG_0x0404`,
@@ -249,7 +249,7 @@ The game encrypts each message with a key that depends on its ID, which `text_da
 are named after their constants, which give their order in the archive: a system message file after its `TEXT_BANK_*` in
 `generated/text_banks.txt` (`species_names.txt` for `TEXT_BANK_SPECIES_NAMES`), and a script message file after its
 `SCRIPT_TEXT_*` in `script_text_banks.txt`, which names a zone's after the zone (`black_city.txt`) and a global script
-file's after its first script ID (`global_10885.txt`). A system message file is named after what it holds, which the
+file's after its first script ID (`global_10885.txt`), which may hold the messages of several global script files. A system message file is named after what it holds, which the
 word set function that loads it or its contents show (`move_names.txt`, `natures.txt`), or else after the screen whose
 code loads it, in English with Game Freak's abbreviations spelled out (`delete_save.txt`, `battle_bag.txt` for
 `battle/select/select_bag_main.c`), with the index the code picks it by where it loads one of a run (`pokewood_briefing_movie_00.txt` for
