@@ -1815,7 +1815,7 @@ static BOOL GameSync_ProcInit(GameProc *proc, u32 *state, void *param, void *dat
         }
         if (pParent->gameSyncResult != GAME_SYNC_RESULT_NO_POKEMON) {
             work->http = NHttpRap_Create(HEAPID_GAME_SYNC, profileID, pParent->loginBuffer);
-            DWCRap_SetErrorFunc(GameSync_OnDwcError, work);
+            DWCWrapper_SetErrorFunc(GameSync_OnDwcError, work);
         }
     }
     work->disp = GameSyncDisplay_Create(work->heapId);
@@ -1845,7 +1845,7 @@ static BOOL GameSync_ProcMain(GameProc *proc, u32 *state, void *param, void *dat
         }
         Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
         Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
-        DWCRapCommon_CheckError(1, 0);
+        DWCWrapperCommon_CheckError(1, 0);
         work->param->gameSyncResult = GAME_SYNC_RESULT_RETRY_LOGIN;
         return TRUE;
     }
@@ -1896,11 +1896,11 @@ static BOOL GameSync_ProcExit(GameProc *proc, u32 *state, void *param, void *dat
         GFL_HeapFree(work->auxBuffer);
     }
     if (GFL_NetIsInitialized()) {
-        DWCRap_SetEventFunc(NULL, NULL);
+        DWCWrapper_SetEventFunc(NULL, NULL);
     }
     if (work->http != NULL) {
         NHttpRap_Destroy(work->http);
-        DWCRap_SetErrorFunc(NULL, NULL);
+        DWCWrapper_SetErrorFunc(NULL, NULL);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_HeapDelete(HEAPID_GAME_SYNC);

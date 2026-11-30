@@ -297,16 +297,16 @@ static BOOL WifiBattleMatchSystem_BattleProcMain(GameProc *proc, u32 *state, voi
                 return TRUE;
             }
         } else {
-            switch (DWCRapCommon_CheckError(TRUE, TRUE)) {
-            case DWCRAP_RESULT_OK:
+            switch (DWCWrapperCommon_CheckError(TRUE, TRUE)) {
+            case DWC_WRAPPER_RESULT_OK:
                 break;
-            case DWCRAP_RESULT_DISCONNECTED:
-            case DWCRAP_RESULT_FAILED:
-            case DWCRAP_RESULT_NET_ERROR:
+            case DWC_WRAPPER_RESULT_DISCONNECTED:
+            case DWC_WRAPPER_RESULT_FAILED:
+            case DWC_WRAPPER_RESULT_NET_ERROR:
             default:
                 battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_ERROR;
                 return TRUE;
-            case DWCRAP_RESULT_TIMEOUT:
+            case DWC_WRAPPER_RESULT_TIMEOUT:
                 battle->result = WIFIBATTLEMATCH_BATTLE_RESULT_WIFI_TIMEOUT;
                 return TRUE;
             }

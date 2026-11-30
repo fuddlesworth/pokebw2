@@ -80,33 +80,33 @@ static s32 shopDecision(BmpMenu *menu) {
     }
     if (keys & menu->cancelKeys) {
         GFL_SoundSEPlay(SEQ_SE_CANCEL1);
-        return BMPMENU_CANCEL;
+        return BMP_MENU_CANCEL;
     }
     if (keys & PAD_KEY_UP) {
         if (BmpMenu_MoveCursor(menu, DIR_UP, SEQ_SE_SELECT1) == TRUE) {
             menu->moveDirection = DIR_UP + 1;
         }
-        return BMPMENU_NULL;
+        return BMP_MENU_NULL;
     }
     if (keys & PAD_KEY_DOWN) {
         if (BmpMenu_MoveCursor(menu, DIR_DOWN, SEQ_SE_SELECT1) == TRUE) {
             menu->moveDirection = DIR_DOWN + 1;
         }
-        return BMPMENU_NULL;
+        return BMP_MENU_NULL;
     }
     if (keys & PAD_KEY_LEFT) {
         if (BmpMenu_MoveCursor(menu, DIR_LEFT, SEQ_SE_SELECT1) == TRUE) {
             menu->moveDirection = DIR_LEFT + 1;
         }
-        return BMPMENU_NULL;
+        return BMP_MENU_NULL;
     }
     if (keys & PAD_KEY_RIGHT) {
         if (BmpMenu_MoveCursor(menu, DIR_RIGHT, SEQ_SE_SELECT1) == TRUE) {
             menu->moveDirection = DIR_RIGHT + 1;
         }
-        return BMPMENU_NULL;
+        return BMP_MENU_NULL;
     }
-    return BMPMENU_NULL;
+    return BMP_MENU_NULL;
 }
 
 // Moves the cursor a step in dir, erasing it where it was and drawing it again; FALSE if it can't move
@@ -126,7 +126,7 @@ static BOOL BmpMenu_MoveCursor(BmpMenu *menu, u8 dir, u16 se) {
 }
 
 // Moves the cursor's position a step in dir, wrapping around if the menu loops,
-// but never onto a BMPMENU_DUMMY option
+// but never onto a BMP_MENU_DUMMY option
 static BOOL BmpMenu_NextCursorPosition(BmpMenu *menu, u8 dir) {
     s8 pos;
 
@@ -179,7 +179,7 @@ static BOOL BmpMenu_NextCursorPosition(BmpMenu *menu, u8 dir) {
             pos = menu->cursorPos + menu->header.yCount;
         }
     }
-    if (menu->header.options[pos].value == BMPMENU_DUMMY) {
+    if (menu->header.options[pos].value == BMP_MENU_DUMMY) {
         return FALSE;
     }
     menu->cursorPos = pos;
@@ -223,7 +223,7 @@ static void BmpMenu_PrintOptions(BmpMenu *menu) {
 static void BmpMenu_DrawCursor(BmpMenu *menu) {
     u8 x, y;
 
-    if (menu->header.cursorDisplay != BMPMENU_CURSOR_HIDE) {
+    if (menu->header.cursorDisplay != BMP_MENU_CURSOR_HIDE) {
         BmpMenu_GetCursorXY(menu, &x, &y, menu->cursorPos);
         BmpCursor_Print(menu->cursor, x, y, menu->header.printWindow, menu->header.queue, menu->header.font);
     }
@@ -245,7 +245,7 @@ BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameCh
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_YESNO, heapId);
     options = ListMenuCore_CreateOptionList(2, heapId);
     ListMenuCore_AppendMessageOption(options, messageData, MESSAGE_YESNO_YES, CONFIRM_DIALOG_RESULT_YES, heapId);
-    ListMenuCore_AppendMessageOption(options, messageData, MESSAGE_YESNO_NUMBER, BMPMENU_CANCEL, heapId);
+    ListMenuCore_AppendMessageOption(options, messageData, MESSAGE_YESNO_NUMBER, BMP_MENU_CANCEL, heapId);
     GFL_MessageDataFree(messageData);
 
     MI_CpuFill8(&header, 0, sizeof(header));
@@ -254,7 +254,7 @@ BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameCh
     header.xCount = 1;
     header.yCount = 2;
     header.lineSpacing = 1;
-    header.cursorDisplay = BMPMENU_CURSOR_SHOW;
+    header.cursorDisplay = BMP_MENU_CURSOR_SHOW;
     header.loop = FALSE;
     header.printWindow = GFL_HeapAllocate(heapId, sizeof(PrintWindow), TRUE, "bmp_menu.c", 611);
     header.wait = YESNO_WAIT;
@@ -290,12 +290,12 @@ u32 ConfirmDialog_Update(BmpMenu *menu) {
             BmpMenu_DrawCursor(menu);
             BmpWindow_FlushChar(menu->header.printWindow->window);
         }
-        result = BMPMENU_NULL;
+        result = BMP_MENU_NULL;
     } else {
         result = shopDecision(menu);
     }
     ConfirmDialog_IsPrinted(menu);
-    if (result != BMPMENU_NULL) {
+    if (result != BMP_MENU_NULL) {
         ConfirmDialog_Free(menu);
     }
     return result;

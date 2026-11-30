@@ -50,8 +50,8 @@ enum {
 };
 
 // How an error ends for the player, as WifiBattleMatchNet_CheckError returns it: nothing, the Wi-Fi connection lost,
-// the competition failed or the game's network error. They are what DWCRapCommon_CheckError and the error converters
-// answer
+// the competition failed or the game's network error. They are what DWCWrapperCommon_CheckError and the error
+// converters answer
 typedef enum {
     WIFI_BATTLE_MATCH_RESULT_OK,
     WIFI_BATTLE_MATCH_RESULT_DISCONNECTED,

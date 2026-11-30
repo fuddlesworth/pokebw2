@@ -211,7 +211,7 @@ GameEvent *EventWildBattleCall_CreateStatic(EncounterSystem *system, u16 species
     if (flags & 1) {
         BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_LEGENDARY);
     } else if (flags & 0x80) {
-        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_80);
+        BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_AMBUSH);
     }
     if (flags & 0x100) {
         BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_200);

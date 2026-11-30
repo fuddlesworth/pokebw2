@@ -12,7 +12,7 @@
 #define MEMORY_LINK_FLAG_COUNT 16
 #define MEMORY_LINK_VAR_COUNT 3
 #define MEMORY_LINK_MEMORY_COUNT 8
-#define MEMORY_LINK_UNK2C_COUNT 6
+#define MEMORY_LINK_HALL_OF_FAME_POKEMON_COUNT 6
 
 // The player of a Black or White save
 typedef struct {
@@ -35,7 +35,7 @@ typedef struct {
     // The points of all the musical's shows and the shows played, from the save's musical block (MusicalSave)
     u16 musicalTotalPoints;
     u16 musicalShowCount;
-    u8 unk2C[MEMORY_LINK_UNK2C_COUNT][0x3c];
+    u8 hallOfFameTeam[MEMORY_LINK_HALL_OF_FAME_POKEMON_COUNT][0x3c];
 } MemoryLinkMemories; // size: 0x194
 
 // The summary of a Black or White save that is linked (ov332's wb_save_convert.c makes it)
@@ -45,7 +45,7 @@ typedef struct {
 } MemoryLinkData; // size: 0x1ac
 
 // The Memory Link's data in the save. Each player is the one whose save gave a part of the memories: the flags and
-// variables, the musical props, and unk2C
+// variables, the musical props, and hallOfFameTeam
 typedef struct MemoryLinkSave {
     MemoryLinkPlayer players[MEMORY_LINK_PLAYER_COUNT];
     MemoryLinkMemories memories;
@@ -55,9 +55,10 @@ typedef struct MemoryLinkSave {
 enum {
     MEMORY_LINK_KIND_MUSICAL_TOTAL_POINTS,
     MEMORY_LINK_KIND_MUSICAL_SHOW_COUNT,
-    // Copies an entry of unk2C to dest
-    MEMORY_LINK_KIND_UNK2C_0,
-    MEMORY_LINK_KIND_UNK2C_5 = MEMORY_LINK_KIND_UNK2C_0 + MEMORY_LINK_UNK2C_COUNT - 1,
+    // Copies an entry of hallOfFameTeam to dest
+    MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0,
+    MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_5 = MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0 +
+        MEMORY_LINK_HALL_OF_FAME_POKEMON_COUNT - 1,
     // Copies a player to dest, if there is one
     MEMORY_LINK_KIND_PLAYER_0,
     MEMORY_LINK_KIND_PLAYER_2 = MEMORY_LINK_KIND_PLAYER_0 + MEMORY_LINK_PLAYER_COUNT - 1,

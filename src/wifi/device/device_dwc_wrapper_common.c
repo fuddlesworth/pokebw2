@@ -14,10 +14,10 @@
 #include "wifi/device/device_dwc_wrapper_common.h"
 #include "wifi/net/net_wfc_user_info_warning.h"
 
-// The group ID of the second heap's blocks, which tells DWCRapCommon_Free which heap a block is from
-#define DWCRAP_SUB_HEAP_GROUP_ID 0xea
+// The group ID of the second heap's blocks, which tells DWCWrapperCommon_Free which heap a block is from
+#define DWC_WRAPPER_SUB_HEAP_GROUP_ID 0xea
 
-typedef struct DWCRapCommonWork {
+typedef struct DWCWrapperCommonWork {
     NNSFndHeapHandle heap;
     void *heapPtr;
     // A second heap for an application, which the library allocates from while it is set
@@ -28,27 +28,27 @@ typedef struct DWCRapCommonWork {
     u32 subMinSize;
     int destroySub;
     u16 subHeapId;
-} DWCRapCommonWork;
+} DWCWrapperCommonWork;
 
-static DWCRapCommonWork *pDwcWrapperWork;
+static DWCWrapperCommonWork *pDwcWrapperWork;
 
-static void DWCRapCommon_DestroySubHeap(void);
-static int DWCRapCommon_Init(HeapID heapId);
-static void DWCRapCommon_ShutdownLibrary(void);
+static void DWCWrapperCommon_DestroySubHeap(void);
+static int DWCWrapperCommon_Init(HeapID heapId);
+static void DWCWrapperCommon_ShutdownLibrary(void);
 
-void DWCRapCommon_StartLibrary(u32 heapId) {
-    if (DWCRapCommon_Init(heapId) == DWC_INIT_RESULT_DESTROY_OTHER_SETTING) {
+void DWCWrapperCommon_StartLibrary(u32 heapId) {
+    if (DWCWrapperCommon_Init(heapId) == DWC_INIT_RESULT_DESTROY_OTHER_SETTING) {
         GFL_OvlLoad(OVERLAY_WFC_USER_INFO_WARNING);
         WFCUserInfoWarning_Show();
         GFL_OvlUnload(OVERLAY_WFC_USER_INFO_WARNING);
     }
 }
 
-void DWCRapCommon_SetSubHeap(u32 name, u32 size, HeapID heapId) {
-    DWCRapCommon_SetSubHeapEx(name, size, 0, heapId);
+void DWCWrapperCommon_SetSubHeap(u32 name, u32 size, HeapID heapId) {
+    DWCWrapperCommon_SetSubHeapEx(name, size, 0, heapId);
 }
 
-void DWCRapCommon_SetSubHeapEx(u32 name, u32 size, u32 minSize, HeapID heapId) {
+void DWCWrapperCommon_SetSubHeapEx(u32 name, u32 size, u32 minSize, HeapID heapId) {
     // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
     if (!(pDwcWrapperWork != NULL)) {
         GFL_DebugAssertFail("", 0, "pDwcRapWork != NULL");
@@ -67,11 +67,11 @@ void DWCRapCommon_SetSubHeapEx(u32 name, u32 size, u32 minSize, HeapID heapId) {
         NNS_FndCreateExpHeapEx((void *)(((u32)pDwcWrapperWork->heapPtrSub + 0x1f) & ~0x1f), size - 0xc0, 0);
     pDwcWrapperWork->subName = name;
     NNS_FndSetAllocModeForExpHeap(pDwcWrapperWork->headHandleSub, 1);
-    NNS_FndSetGroupIDForExpHeap(pDwcWrapperWork->headHandleSub, DWCRAP_SUB_HEAP_GROUP_ID);
+    NNS_FndSetGroupIDForExpHeap(pDwcWrapperWork->headHandleSub, DWC_WRAPPER_SUB_HEAP_GROUP_ID);
     pDwcWrapperWork->subMinSize = minSize;
 }
 
-void DWCRapCommon_EndSubHeap(void) {
+void DWCWrapperCommon_EndSubHeap(void) {
     // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
     if (!(pDwcWrapperWork)) {
         GFL_DebugAssertFail("", 0, "pDwcRapWork");
@@ -82,11 +82,11 @@ void DWCRapCommon_EndSubHeap(void) {
         NetState_RecordError(0, 0, 0, 0x3ee);
         pDwcWrapperWork->destroySub = TRUE;
     } else {
-        DWCRapCommon_DestroySubHeap();
+        DWCWrapperCommon_DestroySubHeap();
     }
 }
 
-static void DWCRapCommon_DestroySubHeap(void) {
+static void DWCWrapperCommon_DestroySubHeap(void) {
     if (pDwcWrapperWork->heapPtrSub != NULL) {
         NNS_FndDestroyExpHeap(pDwcWrapperWork->headHandleSub);
         GFL_HeapFree(pDwcWrapperWork->heapPtrSub);
@@ -99,11 +99,11 @@ static void DWCRapCommon_DestroySubHeap(void) {
     }
 }
 
-void DWCRapCommon_SetSubHeapOwner(HeapID heapId) {
+void DWCWrapperCommon_SetSubHeapOwner(HeapID heapId) {
     pDwcWrapperWork->subHeapId = heapId;
 }
 
-void *DWCRapCommon_Alloc(DWCAllocType name, u32 size, int align) {
+void *DWCWrapperCommon_Alloc(DWCAllocType name, u32 size, int align) {
     void *ptr;
     u32 mask;
 
@@ -127,11 +127,11 @@ void *DWCRapCommon_Alloc(DWCAllocType name, u32 size, int align) {
     return ptr;
 }
 
-void DWCRapCommon_Free(DWCAllocType name, void *ptr, u32 size) {
+void DWCWrapperCommon_Free(DWCAllocType name, void *ptr, u32 size) {
     u32 mask;
 
     if (ptr != NULL) {
-        if (NNS_FndGetGroupIDForMBlockExpHeap(ptr) == DWCRAP_SUB_HEAP_GROUP_ID) {
+        if (NNS_FndGetGroupIDForMBlockExpHeap(ptr) == DWC_WRAPPER_SUB_HEAP_GROUP_ID) {
             if (pDwcWrapperWork->headHandleSub != NULL) {
                 mask = OS_DisableInterrupts();
                 NNS_FndFreeToExpHeap(pDwcWrapperWork->headHandleSub, ptr);
@@ -148,7 +148,7 @@ void DWCRapCommon_Free(DWCAllocType name, void *ptr, u32 size) {
     }
 }
 
-void DWCRapCommon_Create(HeapID heapId, u32 size) {
+void DWCWrapperCommon_Create(HeapID heapId, u32 size) {
     // clang-format off
     // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
     if (!(pDwcWrapperWork==NULL)) {
@@ -156,21 +156,21 @@ void DWCRapCommon_Create(HeapID heapId, u32 size) {
     }
     // clang-format on
 
-    pDwcWrapperWork = GFL_HeapAllocate(HEAPID_SYSTEM, sizeof(DWCRapCommonWork), TRUE, "dwc_rapcommon.c", 332);
+    pDwcWrapperWork = GFL_HeapAllocate(HEAPID_SYSTEM, sizeof(DWCWrapperCommonWork), TRUE, "dwc_rapcommon.c", 332);
     pDwcWrapperWork->heapPtr = GFL_HeapAllocate(heapId, size - 0x80, FALSE, "dwc_rapcommon.c", 333);
     pDwcWrapperWork->heap =
         NNS_FndCreateExpHeapEx((void *)(((u32)pDwcWrapperWork->heapPtr + 0x1f) & ~0x1f), size - 0xc0, 0);
     pDwcWrapperWork->subHeapId = 0;
 }
 
-void DWCRapCommon_Delete(void) {
+void DWCWrapperCommon_Delete(void) {
     // GFL_ASSERT written out: the game prints the names this code had before, for pDwcWrapperWork (pDwcRapWork)
     if (!(pDwcWrapperWork)) {
         GFL_DebugAssertFail("", 0, "pDwcRapWork");
     }
 
     if (pDwcWrapperWork->destroySub == TRUE || pDwcWrapperWork->heapPtrSub != NULL) {
-        DWCRapCommon_DestroySubHeap();
+        DWCWrapperCommon_DestroySubHeap();
     }
     NNS_FndDestroyExpHeap(pDwcWrapperWork->heap);
     GFL_HeapFree(pDwcWrapperWork->heapPtr);
@@ -178,16 +178,16 @@ void DWCRapCommon_Delete(void) {
     pDwcWrapperWork = NULL;
 }
 
-static int DWCRapCommon_Init(HeapID heapId) {
+static int DWCWrapperCommon_Init(HeapID heapId) {
     int result;
 
-    DWCRapCommon_Create(heapId, 0x40000);
-    result = DWC_InitForProduction("syachi2ds", 0x4952414a, DWCRapCommon_Alloc, DWCRapCommon_Free);
-    DWCRapCommon_Delete();
+    DWCWrapperCommon_Create(heapId, 0x40000);
+    result = DWC_InitForProduction("syachi2ds", 0x4952414a, DWCWrapperCommon_Alloc, DWCWrapperCommon_Free);
+    DWCWrapperCommon_Delete();
     return result;
 }
 
-void DWCRapCommon_ResetUserData(DWCUserData *userData) {
+void DWCWrapperCommon_ResetUserData(DWCUserData *userData) {
     MIi_CpuClearFast(0, userData, sizeof(DWCUserData));
     if (!DWC_CheckUserData(userData)) {
         DWC_CreateUserData(userData);
@@ -195,13 +195,13 @@ void DWCRapCommon_ResetUserData(DWCUserData *userData) {
     }
 }
 
-static void DWCRapCommon_ShutdownLibrary(void) {
+static void DWCWrapperCommon_ShutdownLibrary(void) {
     NetState_ClearWifiError();
     NetState_ClearError();
     DWC_ClearError();
 }
 
-int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
+int DWCWrapperCommon_CheckError(u32 hasSession, u32 keepError) {
     GFLNetErrorInfo *error;
     int type;
 
@@ -212,10 +212,10 @@ int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
             case DWC_ETYPE_LIGHT:
             case DWC_ETYPE_SHOW_ERROR:
                 if (hasSession == 0) {
-                    DWCRapCommon_ShutdownLibrary();
+                    DWCWrapperCommon_ShutdownLibrary();
                     GFL_NetErrorShowScreen();
                     GFL_NetErrorClear();
-                    return DWCRAP_RESULT_DISCONNECTED;
+                    return DWC_WRAPPER_RESULT_DISCONNECTED;
                 }
                 DWC_ClearError();
                 // fall through
@@ -224,13 +224,13 @@ int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
             case DWC_ETYPE_SHUTDOWN_ND:
                 GFL_NetErrorMarkShown();
                 GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
-                return DWCRAP_RESULT_FAILED;
+                return DWC_WRAPPER_RESULT_FAILED;
             case DWC_ETYPE_DISCONNECT:
                 GFL_NetErrorMarkShown();
-                return DWCRAP_RESULT_FAILED;
+                return DWC_WRAPPER_RESULT_FAILED;
             case DWC_ETYPE_FATAL:
                 GFL_NetErrorShowWifi(WifiError_Text_NintendoWiFiConnection_3);
-                return DWCRAP_RESULT_NET_ERROR;
+                return DWC_WRAPPER_RESULT_NET_ERROR;
             }
         }
 
@@ -238,34 +238,34 @@ int DWCRapCommon_CheckError(u32 hasSession, u32 keepError) {
         if (type == 0x3f0 || type == 0x3f1) {
             if (keepError != 0) {
                 GFL_NetErrorRecord();
-                DWCRapCommon_ShutdownLibrary();
+                DWCWrapperCommon_ShutdownLibrary();
                 NetState_WifiDisconnect(TRUE);
                 GFL_NetErrorShowScreen();
                 GFL_NetErrorClear();
-                return DWCRAP_RESULT_TIMEOUT;
+                return DWC_WRAPPER_RESULT_TIMEOUT;
             }
             NetState_ClearWifiError();
             GFL_NetErrorClear();
             NetState_ClearError();
             NetState_WifiDisconnect(TRUE);
-            return DWCRAP_RESULT_OK;
+            return DWC_WRAPPER_RESULT_OK;
         }
         if (type == 0x3f2 || type == 0x3f3 || type == 0x3f4 || type == 0x3f6) {
             if (hasSession == 0) {
-                DWCRapCommon_ShutdownLibrary();
+                DWCWrapperCommon_ShutdownLibrary();
                 GFL_NetErrorShowScreen();
                 GFL_NetErrorClear();
-                return DWCRAP_RESULT_DISCONNECTED;
+                return DWC_WRAPPER_RESULT_DISCONNECTED;
             }
             GFL_NetErrorMarkShown();
             GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
-            return DWCRAP_RESULT_FAILED;
+            return DWC_WRAPPER_RESULT_FAILED;
         }
         if (type == 0x3ee || type == 0x3f7 || type == 0x3f5) {
             GFL_NetErrorMarkShown();
             GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
-            return DWCRAP_RESULT_FAILED;
+            return DWC_WRAPPER_RESULT_FAILED;
         }
     }
-    return DWCRAP_RESULT_OK;
+    return DWC_WRAPPER_RESULT_OK;
 }

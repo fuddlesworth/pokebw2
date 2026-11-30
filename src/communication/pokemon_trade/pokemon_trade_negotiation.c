@@ -1256,7 +1256,7 @@ static void PokemonTradeNegotiation_StepSendCheckResult(PokemonTradeWork *work) 
     if (GFL_NetSendCommand(handle, TRADE_NET_COMMAND_CHECK_RESULT, 1, &work->checkResult)) {
         NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x15, 8);
         if (work->type == TRADE_TYPE_WIFICLUB) {
-            DWCRap_SetMic(FALSE);
+            DWCWrapper_SetMic(FALSE);
         }
         PokemonTrade_SetState(work, PokemonTradeNegotiation_StepWaitReadySync);
     }
@@ -1268,7 +1268,7 @@ static void PokemonTradeNegotiation_AbortHttpRequest(void *arg, int code, int ty
         NHttpRap_EndRequest(work->http);
         NHttpRap_Destroy(work->http);
         work->http = NULL;
-        DWCRapCommon_EndSubHeap();
+        DWCWrapperCommon_EndSubHeap();
     }
 }
 
@@ -1338,8 +1338,8 @@ static void PokemonTradeNegotiation_StepPollMonCheck(PokemonTradeWork *work) {
         NHttpRap_FreePostData(work->http);
         NHttpRap_Destroy(work->http);
         work->http = NULL;
-        DWCRapCommon_EndSubHeap();
-        DWCRap_SetErrorFunc(NULL, NULL);
+        DWCWrapperCommon_EndSubHeap();
+        DWCWrapper_SetErrorFunc(NULL, NULL);
     }
 }
 
@@ -1347,9 +1347,9 @@ static void PokemonTradeNegotiation_StepPollMonCheck(PokemonTradeWork *work) {
 static void PokemonTradeNegotiation_StepStartMonCheck(PokemonTradeWork *work) {
     int i;
     int count = 0;
-    DWCRapCommon_SetSubHeap(13, 0x10000, work->heapId);
+    DWCWrapperCommon_SetSubHeap(13, 0x10000, work->heapId);
     work->http = NHttpRap_Create(work->heapId, PlayerInfo_GetProfileId(work->myInfo), work->param->buffer);
-    DWCRap_SetErrorFunc(PokemonTradeNegotiation_AbortHttpRequest, work);
+    DWCWrapper_SetErrorFunc(PokemonTradeNegotiation_AbortHttpRequest, work);
     for (i = 0; i < 3; i++) {
         if (PokemonTrade_IsMonValid((u8 *)work->negotiationPkm[1][i])) {
             count++;
@@ -1385,7 +1385,7 @@ static void PokemonTradeNegotiation_StepRetryMonCheck(PokemonTradeWork *work) {
 static void PokemonTradeNegotiation_StepBeginMonCheckWipe(PokemonTradeWork *work) {
     GFL_WipeSet(WIPE_MODE_SUB, WIPE_TYPE_FADE_OUT, WIPE_TYPE_FADE_OUT, 0, 6, 1, work->heapId);
     if (work->type == TRADE_TYPE_WIFICLUB) {
-        DWCRap_SetMic(TRUE);
+        DWCWrapper_SetMic(TRUE);
     }
     PokemonTrade_SetState(work, PokemonTradeNegotiation_StepRetryMonCheck);
 }

@@ -675,10 +675,10 @@ static void JoinAvenueShop_TryBuy(JoinAvenueShopWork *work) {
 static void JoinAvenueShop_UpdateItemList(JoinAvenueShopWork *work) {
     s32 result = BmpMenuList_Update(work->list);
 
-    if (result == BMPMENULIST_NULL) {
+    if (result == BMP_MENU_LIST_NULL) {
         return;
     }
-    if (result == BMPMENULIST_CANCEL) {
+    if (result == BMP_MENU_LIST_CANCEL) {
         work->selected = NULL;
         work->state = JOIN_AVENUE_BUY_STATE_FINISH;
         return;
@@ -690,10 +690,10 @@ static void JoinAvenueShop_UpdateItemList(JoinAvenueShopWork *work) {
 static void JoinAvenueShop_UpdateRecordList(JoinAvenueShopWork *work) {
     s32 result = BmpMenuList_Update(work->list);
 
-    if (result == BMPMENULIST_NULL) {
+    if (result == BMP_MENU_LIST_NULL) {
         return;
     }
-    if (result == BMPMENULIST_CANCEL) {
+    if (result == BMP_MENU_LIST_CANCEL) {
         work->selected = NULL;
         work->state = JOIN_AVENUE_SELECT_STATE_FINISH;
         return;
@@ -708,10 +708,10 @@ static void JoinAvenueShop_UpdateRecordList(JoinAvenueShopWork *work) {
 static void JoinAvenueShop_UpdateOrderList(JoinAvenueShopWork *work) {
     s32 result = BmpMenuList_Update(work->list);
 
-    if (result == BMPMENULIST_NULL) {
+    if (result == BMP_MENU_LIST_NULL) {
         return;
     }
-    if (result == BMPMENULIST_CANCEL) {
+    if (result == BMP_MENU_LIST_CANCEL) {
         if (!work->moving) {
             work->selected = NULL;
             work->state = JOIN_AVENUE_REORDER_STATE_FINISH;
@@ -853,14 +853,14 @@ static BOOL JoinAvenueShop_UpdateShop(GameSystem *gsys, JoinAvenueShopWork *work
         break;
     case JOIN_AVENUE_BUY_STATE_WAIT_CONFIRM:
         result = ConfirmDialog_Update(work->confirmDialog);
-        if (result != BMPMENU_NULL) {
+        if (result != BMP_MENU_NULL) {
             if (result == CONFIRM_DIALOG_RESULT_YES) {
                 work->state = JOIN_AVENUE_BUY_STATE_BUY;
                 JoinAvenueShop_ClearListScreen(1);
                 BmpMenuList_Redraw(work->list);
                 BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
                 GFL_BGSystemQueueScriptLoad(1);
-            } else if (result == BMPMENU_CANCEL) {
+            } else if (result == BMP_MENU_CANCEL) {
                 work->state = JOIN_AVENUE_BUY_STATE_RESTORE_LIST;
             }
         }
@@ -972,14 +972,14 @@ static BOOL JoinAvenueShop_UpdateRecords(GameSystem *gsys, JoinAvenueShopWork *w
         break;
     case JOIN_AVENUE_SELECT_STATE_WAIT_CONFIRM:
         result = ConfirmDialog_Update(work->confirmDialog);
-        if (result != BMPMENU_NULL) {
+        if (result != BMP_MENU_NULL) {
             if (result == CONFIRM_DIALOG_RESULT_YES) {
                 work->state = JOIN_AVENUE_SELECT_STATE_ACCEPT;
                 JoinAvenueShop_ClearListScreen(1);
                 BmpMenuList_Redraw(work->list);
                 BmpWindow_FlushMap(work->windows[JOIN_AVENUE_SHOP_WINDOW_LIST]);
                 GFL_BGSystemQueueScriptLoad(1);
-            } else if (result == BMPMENU_CANCEL) {
+            } else if (result == BMP_MENU_CANCEL) {
                 work->state = JOIN_AVENUE_SELECT_STATE_RESTORE_LIST;
             }
         }
@@ -1077,10 +1077,10 @@ static BOOL JoinAvenueShop_UpdateOrder(GameSystem *gsys, JoinAvenueShopWork *wor
         break;
     case JOIN_AVENUE_REORDER_STATE_WAIT_CONFIRM:
         result = ConfirmDialog_Update(work->confirmDialog);
-        if (result != BMPMENU_NULL) {
+        if (result != BMP_MENU_NULL) {
             if (result == CONFIRM_DIALOG_RESULT_YES) {
                 work->state = JOIN_AVENUE_REORDER_STATE_SWAP;
-            } else if (result == BMPMENU_CANCEL) {
+            } else if (result == BMP_MENU_CANCEL) {
                 work->state = JOIN_AVENUE_REORDER_STATE_RESTORE_LIST;
             }
         }
@@ -1144,7 +1144,7 @@ static void JoinAvenueShop_MakeItemEntries(JoinAvenueShopWork *work, u8 mode, u8
         n++;
     }
     work->entryCount = n;
-    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMP_MENU_LIST_CANCEL, work->heapId);
     GFL_MessageDataFree(itemDescriptions);
     GFL_MessageDataFree(scriptMessageData);
     GFL_MessageDataFree(itemNames);
@@ -1211,7 +1211,7 @@ static void JoinAvenueShop_MakeRecordEntries(JoinAvenueShopWork *work, u8 mode, 
         n++;
     }
     work->entryCount = count;
-    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMP_MENU_LIST_CANCEL, work->heapId);
 }
 
 // The avenue's people, from the last
@@ -1243,7 +1243,7 @@ static void JoinAvenueShop_MakePersonEntries(JoinAvenueShopWork *work, u8 mode, 
         n++;
     }
     work->entryCount = count;
-    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[n], work->messageData, 12, BMP_MENU_LIST_CANCEL, work->heapId);
 }
 
 // Swaps the moved record with the one it was put on, and remakes the list
@@ -1285,7 +1285,7 @@ static void JoinAvenueShop_SwapRecordEntries(JoinAvenueShopWork *work, u8 mode, 
         GFL_StringBufFree(labelFormat);
         ListMenuCore_AppendStringBufOption(&work->options[i], work->entries[i].label, i, work->heapId);
     }
-    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, 12, BMP_MENU_LIST_CANCEL, work->heapId);
 }
 
 // The same for the people
@@ -1304,7 +1304,7 @@ static void JoinAvenueShop_SwapPersonEntries(JoinAvenueShopWork *work, u8 mode, 
                                        &work->entries[i]);
         ListMenuCore_AppendStringBufOption(&work->options[i], work->entries[i].label, i, work->heapId);
     }
-    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, 12, BMPMENULIST_CANCEL, work->heapId);
+    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, 12, BMP_MENU_LIST_CANCEL, work->heapId);
 }
 
 static void JoinAvenueShop_FreeEntries(JoinAvenueShopWork *work) {
@@ -1582,9 +1582,9 @@ static void JoinAvenueShop_CreateList(JoinAvenueShopWork *work, BmpMenuListCurso
     header.shadowColor = 13;
     header.letterSpacing = 0;
     header.lineSpacing = 0;
-    header.pageSkip = BMPMENULIST_SKIP_LR_KEY;
+    header.pageSkip = BMP_MENU_LIST_SKIP_LR_KEY;
     header.fontId = 0;
-    header.cursorDisplay = BMPMENULIST_CURSOR_HIDE;
+    header.cursorDisplay = BMP_MENU_LIST_CURSOR_HIDE;
     header.work = work;
     header.fontSizeX = 12;
     header.fontSizeY = 16;
@@ -1612,7 +1612,7 @@ static void JoinAvenueShop_PrintPrice(BmpMenuList *list, s32 value, u8 y) {
     s32 width;
     u32 windowWidth;
 
-    if (value == BMPMENULIST_CANCEL) {
+    if (value == BMP_MENU_LIST_CANCEL) {
         return;
     }
     if (JoinAvenueShop_GetFlag(work->flags, work->entries[value].id)) {
@@ -1910,7 +1910,7 @@ static void JoinAvenueShop_UpdateMoveArrow(JoinAvenueShopWork *work) {
     int y;
 
     BmpMenuList_GetPosition(work->list, &top, &cursor);
-    rowHeight = BmpMenuList_GetParam(work->list, BMPMENULIST_PARAM_ROW_HEIGHT);
+    rowHeight = BmpMenuList_GetParam(work->list, BMP_MENU_LIST_PARAM_ROW_HEIGHT);
     row = work->moveCursor + work->moveTop - top;
     y = row * rowHeight;
     pos.x = 172;

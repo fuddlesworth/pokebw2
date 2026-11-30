@@ -115,7 +115,7 @@ static const GameCommFuncs sGameCommFuncs[GAME_COMM_NO_COUNT] = {
         NULL,
         NULL,
     },
-    [GAME_COMM_NO_UNK5] = {
+    [GAME_COMM_NO_BEACON_SEARCH_UNUSED] = {
         GameBeaconSearch_Init,
         GameBeaconSearch_InitWait,
         GameBeaconSearch_Main,

@@ -1826,9 +1826,9 @@ static BOOL CommEntryMenu_UpdateLeaderListInput(CommEntryMenu *menu) {
     s32 index = ListMenuUI_Update(list->menu);
 
     switch (index) {
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         return FALSE;
-    case BMPMENULIST_NULL:
+    case BMP_MENU_LIST_NULL:
         break;
     default:
         if (list->leaders[index].valid == TRUE) {

@@ -23,11 +23,13 @@ enum {
     WEATHER_GUSTY_RAIN,
     WEATHER_DIAMOND_DUST,
     WEATHER_TINT_9,
-    WEATHER_TINT_10,
-    WEATHER_TINT_11,
+    WEATHER_ENTRALINK_WHITE,
+    WEATHER_ENTRALINK_BLACK,
     WEATHER_SANDSTORM_2,
-    WEATHER_TINT_13,
-    WEATHER_TINT_14,
+    // For an Entralink zone whose place flag (0x9aa to 0x9b5, the flags the Pokedex's habitat map lists places by) is
+    // unset; the four Entralink weathers differ only in their light
+    WEATHER_ENTRALINK_WHITE_UNVISITED,
+    WEATHER_ENTRALINK_BLACK_UNVISITED,
     WEATHER_COUNT,
 };
 

@@ -93,7 +93,7 @@ struct ItemData {
     u8 workType;
     // The item's kind, which the bag sorts by first
     u8 kind;
-    u8 unkE;
+    u8 consumedWhenUsed;
     // The item's place in the bag's sort within its kind
     u8 sortIndex;
     union {
@@ -130,7 +130,7 @@ enum {
     ITEM_PARAM_BATTLE_POCKET,
     ITEM_PARAM_WORK_TYPE,
     ITEM_PARAM_KIND,
-    ITEM_PARAM_UNK_E,
+    ITEM_PARAM_CONSUMED_WHEN_USED,
     ITEM_PARAM_SORT_INDEX,
     ITEM_PARAM_SLEEP_HEAL,
     ITEM_PARAM_POISON_HEAL,

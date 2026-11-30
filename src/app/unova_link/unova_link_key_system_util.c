@@ -563,7 +563,7 @@ s32 KeySystemMenu_Update(KeySystemMenu *menu) {
 
     KeySystemMenu_UpdatePrint(menu);
     result = BmpMenuList_Update(menu->list);
-    if (result == BMPMENULIST_CANCEL) {
+    if (result == BMP_MENU_LIST_CANCEL) {
         result = menu->cancelValue;
     }
     return result;

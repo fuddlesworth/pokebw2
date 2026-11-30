@@ -921,10 +921,10 @@ static void ShopUI_UpdateItemBrowse(ShopUIWork *work) {
         work->listShown++;
     }
     index = BmpMenuList_Update(work->list);
-    if (index == BMPMENULIST_NULL) {
+    if (index == BMP_MENU_LIST_NULL) {
         return;
     }
-    if (index == BMPMENULIST_CANCEL) {
+    if (index == BMP_MENU_LIST_CANCEL) {
         work->state = SHOP_UI_SEQUENCE_EXIT;
         return;
     }
@@ -1020,7 +1020,7 @@ static BOOL ShopUI_Update(GameSystem *gsys, ShopUIWork *work, u32 shopId, u32 su
         break;
     case SHOP_UI_SEQUENCE_WAIT_CONFIRM:
         result = ConfirmDialog_Update(work->confirmDialog);
-        if (result == BMPMENU_NULL) {
+        if (result == BMP_MENU_NULL) {
             break;
         }
         if (result == CONFIRM_DIALOG_RESULT_YES) {
@@ -1033,7 +1033,7 @@ static BOOL ShopUI_Update(GameSystem *gsys, ShopUIWork *work, u32 shopId, u32 su
             BmpMenuList_Redraw(work->list);
             BmpWindow_FlushMap(work->windows[2]);
             GFL_BGSystemQueueScriptLoad(1);
-        } else if (result == BMPMENU_CANCEL) {
+        } else if (result == BMP_MENU_CANCEL) {
             work->state = SHOP_UI_SEQUENCE_RETURN_TO_LIST;
         }
         break;
@@ -1143,7 +1143,7 @@ static void ShopUI_LoadPokemonMartItems(ShopUIWork *work, u32 shopId, u32 fileId
     }
     work->entryCount = i;
     ShopUI_CheckSellingTMHM(work->entries, work->entryCount);
-    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, ScrcmdShop_Text_Cancel, BMPMENULIST_CANCEL,
+    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, ScrcmdShop_Text_Cancel, BMP_MENU_LIST_CANCEL,
                                      work->heapId);
     GFL_HeapFree(items);
     GFL_HeapFree(counts);
@@ -1165,7 +1165,7 @@ static void ShopUI_LoadBPShopItems(ShopUIWork *work, u32 index) {
         work->entries[i].price = items[i].price;
     }
     work->entryCount = i;
-    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, ScrcmdShop_Text_Cancel, BMPMENULIST_CANCEL,
+    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, ScrcmdShop_Text_Cancel, BMP_MENU_LIST_CANCEL,
                                      work->heapId);
     GFL_MessageDataFree(messageData);
 }
@@ -1213,7 +1213,7 @@ static void ShopUI_LoadMoveTutorItems(ShopUIWork *work, u32 tutor) {
         work->tutorMoveIndices[index] = i;
     }
     work->entryCount = i;
-    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, ScrcmdShop_Text_Cancel, BMPMENULIST_CANCEL,
+    ListMenuCore_AppendMessageOption(&work->options[i], work->messageData, ScrcmdShop_Text_Cancel, BMP_MENU_LIST_CANCEL,
                                      work->heapId);
     GFL_MessageDataFree(messageData);
 }
@@ -1514,9 +1514,9 @@ static void ShopUI_SetupMenuList(ShopUIWork *work) {
     header.shadowColor = 13;
     header.letterSpacing = 0;
     header.lineSpacing = 0;
-    header.pageSkip = BMPMENULIST_SKIP_LR_KEY;
+    header.pageSkip = BMP_MENU_LIST_SKIP_LR_KEY;
     header.fontId = 0;
-    header.cursorDisplay = BMPMENULIST_CURSOR_HIDE;
+    header.cursorDisplay = BMP_MENU_LIST_CURSOR_HIDE;
     header.work = work;
     header.fontSizeX = 12;
     header.fontSizeY = 16;
@@ -1544,7 +1544,7 @@ static void ShopUI_PrintPrice(BmpMenuList *list, s32 value, u8 y) {
     s32 width;
     u32 windowWidth;
 
-    if (value == BMPMENULIST_CANCEL) {
+    if (value == BMP_MENU_LIST_CANCEL) {
         return;
     }
     WordSetNumber(work->wordSet, 1, work->entries[value].price, 5, NUMBER_PAD_NONE, 1);
@@ -1561,7 +1561,7 @@ static void ShopUI_PrintTMPrice(BmpMenuList *list, s32 value, u8 y) {
     s32 width;
     u32 windowWidth;
 
-    if (value == BMPMENULIST_CANCEL) {
+    if (value == BMP_MENU_LIST_CANCEL) {
         return;
     }
     if (BagSave_CheckAmount(work->bag, work->entries[value].item, 1, work->heapId)) {

@@ -403,8 +403,31 @@ static const BGSetup sGeonetTextBGSetup = { 0, 0, 0x800, 0, 1, 0, 14, 0, 0x4000,
 static const BGSetup sGeonetBackBGSetup = { 0, 0, 0x800, 0, 1, 0, 15, 1, 0x4000, 0, 3, 0, 0 };
 
 static const BmpMenuListHeader sGeonetMenuHeader = {
-    NULL, NULL, NULL, 3,    3,    0,    12,   0,  0, 1, 15, 2, 0, 0, BMPMENULIST_SKIP_NONE, 0, BMPMENULIST_CURSOR_SHOW,
-    NULL, 0,    0,    NULL, NULL, NULL, NULL, 20,
+    NULL,
+    NULL,
+    NULL,
+    3,
+    3,
+    0,
+    12,
+    0,
+    0,
+    1,
+    15,
+    2,
+    0,
+    0,
+    BMP_MENU_LIST_SKIP_NONE,
+    0,
+    BMP_MENU_LIST_CURSOR_SHOW,
+    NULL,
+    0,
+    0,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    20,
 };
 
 static const BmpMenuListHeader sGeonetListHeader = {
@@ -422,9 +445,9 @@ static const BmpMenuListHeader sGeonetListHeader = {
     2,
     0,
     0,
-    BMPMENULIST_SKIP_LR_KEY,
+    BMP_MENU_LIST_SKIP_LR_KEY,
     0,
-    BMPMENULIST_CURSOR_SHOW,
+    BMP_MENU_LIST_CURSOR_SHOW,
     NULL,
     0,
     0,
@@ -564,7 +587,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         if (PrintQueue_IsEmpty(work->queue)) {
             u32 choice = BmpMenuList_Update(work->list);
 
-            if (choice != BMPMENULIST_NULL) {
+            if (choice != BMP_MENU_LIST_NULL) {
                 Geonet_FreeList(work);
                 switch (choice) {
                 default:
@@ -577,7 +600,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     break;
                 case MENU_CANCEL:
-                case BMPMENULIST_CANCEL:
+                case BMP_MENU_LIST_CANCEL:
                     *state = SEQUENCE_FADE_OUT;
                     GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     break;
@@ -602,7 +625,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                 *state = SEQUENCE_COUNTRY_LIST;
             }
             break;
-        case BMPMENU_CANCEL:
+        case BMP_MENU_CANCEL:
             *state = SEQUENCE_MENU_MESSAGE;
             break;
         }
@@ -621,7 +644,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         if (PrintQueue_IsEmpty(work->queue)) {
             u32 choice = BmpMenuList_Update(work->list);
 
-            if (choice != BMPMENULIST_NULL) {
+            if (choice != BMP_MENU_LIST_NULL) {
                 Geonet_FreeList(work);
                 switch (choice) {
                 default:
@@ -634,7 +657,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                     }
                     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     break;
-                case BMPMENULIST_CANCEL:
+                case BMP_MENU_LIST_CANCEL:
                     *state = SEQUENCE_MENU_MESSAGE;
                     GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     break;
@@ -662,7 +685,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
         if (PrintQueue_IsEmpty(work->queue)) {
             u32 choice = BmpMenuList_Update(work->list);
 
-            if (choice != BMPMENULIST_NULL) {
+            if (choice != BMP_MENU_LIST_NULL) {
                 Geonet_FreeList(work);
                 switch (choice) {
                 default:
@@ -670,7 +693,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
                     *state = SEQUENCE_PLACE_SHOW;
                     GFL_SoundSEPlay(SEQ_SE_DECIDE1);
                     break;
-                case BMPMENULIST_CANCEL:
+                case BMP_MENU_LIST_CANCEL:
                     GFL_SoundSEPlay(SEQ_SE_CANCEL1);
                     if (work->isJapan == TRUE) {
                         *state = SEQUENCE_MENU_MESSAGE;
@@ -703,7 +726,7 @@ static BOOL Geonet_Main(GeonetWork *work, u32 *state) {
             work->myRegion = work->selectRegion;
             *state = SEQUENCE_EARTH_INIT;
             break;
-        case BMPMENU_CANCEL:
+        case BMP_MENU_CANCEL:
             Geonet_ClosePlaceWindow(work);
             *state = SEQUENCE_MENU_MESSAGE;
             break;

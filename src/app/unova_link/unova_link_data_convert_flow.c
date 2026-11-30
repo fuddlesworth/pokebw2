@@ -409,7 +409,7 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
         break;
     case MEMORY_WIRELESS_STEP_SELECT:
         result = KeySystemMenu_Update(work->menu);
-        if (result == BMPMENULIST_NULL) {
+        if (result == BMP_MENU_LIST_NULL) {
             break;
         }
         KeySystem_FreeMenu(work);
@@ -562,7 +562,7 @@ static void DataConvert_SequenceWireless(KeySystemSequence *seq, int *state, voi
         break;
     case MEMORY_WIRELESS_STEP_SELECT_REPLACE:
         result = KeySystemMenu_Update(work->menu);
-        if (result == BMPMENULIST_NULL) {
+        if (result == BMP_MENU_LIST_NULL) {
             break;
         }
         KeySystemMenu_Free(work->menu);
@@ -853,7 +853,7 @@ static void DataConvert_SequenceWifi(KeySystemSequence *seq, int *state, void *d
         break;
     case MEMORY_WIFI_STEP_SELECT_REPLACE:
         result = KeySystemMenu_Update(work->menu);
-        if (result == BMPMENULIST_NULL) {
+        if (result == BMP_MENU_LIST_NULL) {
             break;
         }
         KeySystemMenu_Free(work->menu);

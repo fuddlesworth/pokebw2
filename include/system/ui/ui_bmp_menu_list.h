@@ -20,22 +20,22 @@ typedef void (*BmpMenuListPrintCallback)(BmpMenuList *list, s32 value, u8 y);
 // BmpMenuList_Update's results when nothing was chosen and when the menu was cancelled, and the value of a label: an
 // option printed at labelX that the cursor skips
 enum {
-    BMPMENULIST_NULL = -1,
-    BMPMENULIST_CANCEL = -2,
-    BMPMENULIST_LABEL = -3,
+    BMP_MENU_LIST_NULL = -1,
+    BMP_MENU_LIST_CANCEL = -2,
+    BMP_MENU_LIST_LABEL = -3,
 };
 
 // The keys that move the cursor a page
 enum {
-    BMPMENULIST_SKIP_NONE,
-    BMPMENULIST_SKIP_LR_KEY,
-    BMPMENULIST_SKIP_LR_BUTTON,
+    BMP_MENU_LIST_SKIP_NONE,
+    BMP_MENU_LIST_SKIP_LR_KEY,
+    BMP_MENU_LIST_SKIP_LR_BUTTON,
 };
 
 // The header's cursorDisplay: whether the cursor is drawn. 2 and 3 hide it too
 enum {
-    BMPMENULIST_CURSOR_SHOW,
-    BMPMENULIST_CURSOR_HIDE,
+    BMP_MENU_LIST_CURSOR_SHOW,
+    BMP_MENU_LIST_CURSOR_HIDE,
 };
 
 typedef struct {
@@ -72,31 +72,32 @@ typedef struct {
 
 // BmpMenuList_GetParam's parameters, in the order of the header's fields from the callbacks on. 4 and 18 give -1
 enum {
-    BMPMENULIST_PARAM_CURSOR_CALLBACK,
-    BMPMENULIST_PARAM_PRINT_CALLBACK,
-    BMPMENULIST_PARAM_COUNT,
-    BMPMENULIST_PARAM_MAX_SHOWN,
-    BMPMENULIST_PARAM_4,
-    BMPMENULIST_PARAM_LABEL_X,
-    BMPMENULIST_PARAM_ITEM_X,
-    BMPMENULIST_PARAM_CURSOR_X,
-    BMPMENULIST_PARAM_Y,
-    BMPMENULIST_PARAM_ROW_HEIGHT,
-    BMPMENULIST_PARAM_FG_COLOR,
-    BMPMENULIST_PARAM_BG_COLOR,
-    BMPMENULIST_PARAM_SHADOW_COLOR,
-    BMPMENULIST_PARAM_LETTER_SPACING,
-    BMPMENULIST_PARAM_LINE_SPACING,
-    BMPMENULIST_PARAM_PAGE_SKIP,
-    BMPMENULIST_PARAM_FONT_ID,
-    BMPMENULIST_PARAM_CURSOR_DISPLAY,
-    BMPMENULIST_PARAM_18,
-    BMPMENULIST_PARAM_WORK,
+    BMP_MENU_LIST_PARAM_CURSOR_CALLBACK,
+    BMP_MENU_LIST_PARAM_PRINT_CALLBACK,
+    BMP_MENU_LIST_PARAM_COUNT,
+    BMP_MENU_LIST_PARAM_MAX_SHOWN,
+    BMP_MENU_LIST_PARAM_4,
+    BMP_MENU_LIST_PARAM_LABEL_X,
+    BMP_MENU_LIST_PARAM_ITEM_X,
+    BMP_MENU_LIST_PARAM_CURSOR_X,
+    BMP_MENU_LIST_PARAM_Y,
+    BMP_MENU_LIST_PARAM_ROW_HEIGHT,
+    BMP_MENU_LIST_PARAM_FG_COLOR,
+    BMP_MENU_LIST_PARAM_BG_COLOR,
+    BMP_MENU_LIST_PARAM_SHADOW_COLOR,
+    BMP_MENU_LIST_PARAM_LETTER_SPACING,
+    BMP_MENU_LIST_PARAM_LINE_SPACING,
+    BMP_MENU_LIST_PARAM_PAGE_SKIP,
+    BMP_MENU_LIST_PARAM_FONT_ID,
+    BMP_MENU_LIST_PARAM_CURSOR_DISPLAY,
+    // Gives -1, as PARAM_4 does; nothing asks for it
+    BMP_MENU_LIST_PARAM_18,
+    BMP_MENU_LIST_PARAM_WORK,
 };
 
 // A list showing the options from listTop, with the cursor on cursorRow of the window
 BmpMenuList *BmpMenuList_Create(const BmpMenuListHeader *header, u16 listTop, u16 cursorRow, HeapID heapId);
-// Reads the keys and moves the cursor; returns the chosen option's value, BMPMENULIST_CANCEL or BMPMENULIST_NULL
+// Reads the keys and moves the cursor; returns the chosen option's value, BMP_MENU_LIST_CANCEL or BMP_MENU_LIST_NULL
 s32 BmpMenuList_Update(BmpMenuList *list);
 // Frees the list, giving back where it was
 void BmpMenuList_Free(BmpMenuList *list, u16 *listTop, u16 *cursorRow);

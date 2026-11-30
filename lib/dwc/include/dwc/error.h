@@ -45,8 +45,8 @@ typedef enum DWCError {
 } DWCError;
 
 // What a caller does about an error, which DWC_GetLastErrorEx gives from the error: the SDK's DWCErrorType, in its
-// order. The callers (DWCRap_HandleError) confirm 1 (they clear it and go on), 3 (they end the friends match), 5 (they
-// end the download of files) and treat 6 like 3; 2, 4 and 7 are named by the SDK's order
+// order. The callers (DWCWrapper_HandleError) confirm 1 (they clear it and go on), 3 (they end the friends match), 5
+// (they end the download of files) and treat 6 like 3; 2, 4 and 7 are named by the SDK's order
 typedef enum DWCErrorType {
     DWC_ETYPE_NO_ERROR = 0,
     // Ends by itself, once the caller has cleared it

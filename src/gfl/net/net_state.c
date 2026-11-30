@@ -40,7 +40,7 @@ struct NetState {
     // Set when the other machine asked to disconnect (base command 11)
     u8 disconnectReceived;
     // Set when a Wi-Fi disconnect was asked for on a machine other than the server, which then only checks for the
-    // close (DWCRap_RequestClose's checkOnly) instead of requesting it
+    // close (DWCWrapper_RequestClose's checkOnly) instead of requesting it
     u8 disconnectAsChild;
     u8 unk4C;
     u8 errorFlag;

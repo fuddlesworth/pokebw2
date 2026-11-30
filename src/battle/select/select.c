@@ -189,7 +189,7 @@ static BOOL BattleSelect_Main(GameProc *proc, u32 *state, void *param, void *dat
     // Outside the screens, a lost connection ends the selection
     if (GFL_NetIsInitialized() && work->state != STEP_LIST && work->state != STEP_LIST_DONE &&
         work->state != STEP_STATUS && work->state != STEP_STATUS_DONE) {
-        if (DWCRapCommon_CheckError(1, 1)) {
+        if (DWCWrapperCommon_CheckError(1, 1)) {
             select->result = 1;
             return TRUE;
         }

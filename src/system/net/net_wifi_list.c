@@ -40,7 +40,7 @@ void initWifi(WifiList *wifiList) {
     GFL_OvlUnload(OVERLAY_ID(27));
     GFL_OvlLoad(OVERLAY_ID(29));
     GFL_OvlLoad(OVERLAY_DWC_WRAPPER);
-    DWCRapCommon_ResetUserData(&wifiList->myUserData);
+    DWCWrapperCommon_ResetUserData(&wifiList->myUserData);
     GFL_OvlUnload(OVERLAY_DWC_WRAPPER);
     GFL_OvlUnload(OVERLAY_ID(29));
     GFL_OvlLoad(OVERLAY_ID(12));

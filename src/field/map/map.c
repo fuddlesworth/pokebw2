@@ -1291,7 +1291,7 @@ u32 Field_GetCommKind(GameCommSystem *comm) {
         return state;
     case GAME_COMM_NO_BEACON_SEARCH:
     case GAME_COMM_NO_INTRUDE:
-    case GAME_COMM_NO_UNK5:
+    case GAME_COMM_NO_BEACON_SEARCH_UNUSED:
         return state;
     }
     return GAME_COMM_NO_INTRUDE;

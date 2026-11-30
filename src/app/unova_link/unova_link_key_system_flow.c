@@ -407,7 +407,7 @@ static void KeySystemFlow_SequenceExchange(KeySystemSequence *seq, int *state, v
         break;
     case KEY_EXCHANGE_STEP_SELECT:
         result = KeySystemMenu_Update(work->menu);
-        if (result == BMPMENULIST_NULL) {
+        if (result == BMP_MENU_LIST_NULL) {
             break;
         }
         KeySystemSequence_Push(seq, KeySystem_SequenceEndScene);

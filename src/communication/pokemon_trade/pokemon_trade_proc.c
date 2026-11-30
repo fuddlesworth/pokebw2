@@ -1578,7 +1578,7 @@ static void PokemonTrade_StepRestoreBrowseScene(PokemonTradeWork *work) {
             PokemonTradeNegotiation_ClearOfferSlots(work);
             PokemonTradeNegotiation_ExitMarkers(work);
             if (work->type == TRADE_TYPE_WIFICLUB) {
-                DWCRap_SetMic(FALSE);
+                DWCWrapper_SetMic(FALSE);
             }
             GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_PleaseChoosePokemonOffer_2,
                                             work->stringBuffer);
@@ -1700,7 +1700,7 @@ static void PokemonTrade_StepAfterWipeLoadBox(PokemonTradeWork *work) {
 static void PokemonTrade_StepRestartNetSession(PokemonTradeWork *work) {
     GFL_NetSetIconScreen(TRUE, work->heapId);
     if (work->type == TRADE_TYPE_WIFICLUB) {
-        DWCRap_SetMic(TRUE);
+        DWCWrapper_SetMic(TRUE);
     }
     GFL_MessageDataLoadStringBuffer(work->messageData, PokemonTrade_Text_CommunicatingPleaseStandBy,
                                     work->stringBuffer);
@@ -3031,11 +3031,11 @@ static BOOL PokemonTrade_ProcMain(GameProc *proc, u32 *state, void *param, void 
             NHttpRap_EndRequest(work->http);
             NHttpRap_Destroy(work->http);
             work->http = NULL;
-            DWCRap_SetErrorFunc(NULL, NULL);
-            DWCRapCommon_EndSubHeap();
+            DWCWrapper_SetErrorFunc(NULL, NULL);
+            DWCWrapperCommon_EndSubHeap();
         }
         if (GFL_NetIsWifi()) {
-            DWCRapCommon_CheckError(1, 1);
+            DWCWrapperCommon_CheckError(1, 1);
         } else if (work->type != TRADE_TYPE_UNION) {
             GFL_NetErrorMarkShown();
         }

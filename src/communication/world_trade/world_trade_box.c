@@ -871,7 +871,7 @@ static int Box_SubSequenceSelectWait(WorldTradeWork *work) {
         }
         break;
     case BOX_DEPOSIT_CANCEL:
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
         BmpWindow_ClearFrame(work->messageWindow, 0);
@@ -932,7 +932,7 @@ static int Box_SubSequenceExchangeSelectWait(WorldTradeWork *work) {
         }
         break;
     case BOX_EXCHANGE_CANCEL:
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
         BmpWindow_ClearFrame(work->messageWindow, 0);

@@ -252,7 +252,7 @@ void KeySystemNet_SetMode(KeySystemNet *net, u32 mode) {
             break;
         case KEY_SYSTEM_NET_MODE_WIFI:
             GFL_OvlLoad(OVERLAY_ID(189));
-            DWCRap_SetErrorFunc(KeySystemNet_OnWifiError, net);
+            DWCWrapper_SetErrorFunc(KeySystemNet_OnWifiError, net);
             break;
         }
     }
@@ -922,7 +922,7 @@ static void KeySystemNet_Stop(KeySystemNet *net) {
         }
         break;
     case KEY_SYSTEM_NET_MODE_WIFI:
-        DWCRap_SetErrorFunc(NULL, NULL);
+        DWCWrapper_SetErrorFunc(NULL, NULL);
         if (net->http != NULL) {
             NHttpRap_EndRequest(net->http);
             NHttpRap_Destroy(net->http);

@@ -789,7 +789,7 @@ static u16 BattleViewUpperScreen_GetWildEncounterMessage(BattleViewUpperScreen *
     if (BattleSetup_IsBattleType(upperScreen->mainModule, BATTLE_SETUP_FLAG_N_POKEMON)) {
         return 200;
     }
-    if (BattleSetup_IsBattleType(upperScreen->mainModule, BATTLE_SETUP_FLAG_80)) {
+    if (BattleSetup_IsBattleType(upperScreen->mainModule, BATTLE_SETUP_FLAG_AMBUSH)) {
         return 4;
     }
     if (BattleSetup_IsBattleType(upperScreen->mainModule, BATTLE_SETUP_FLAG_DREAM)) {

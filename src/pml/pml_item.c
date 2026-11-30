@@ -926,8 +926,8 @@ s32 PML_ItemGetParam(ItemData *data, u32 param) {
         return data->workType;
     case ITEM_PARAM_KIND:
         return data->kind;
-    case ITEM_PARAM_UNK_E:
-        return data->unkE;
+    case ITEM_PARAM_CONSUMED_WHEN_USED:
+        return data->consumedWhenUsed;
     case ITEM_PARAM_SORT_INDEX:
         return data->sortIndex;
     default:

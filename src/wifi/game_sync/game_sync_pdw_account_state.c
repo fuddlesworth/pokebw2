@@ -310,7 +310,7 @@ static BOOL PdwAcc_ProcInit(GameProc *proc, u32 *state, void *param, void *data)
     work->profileId = PlayerInfo_GetProfileId(GetGameDataPlayerInfo(pdwParam->gameData));
     if (GFL_NetIsInitialized()) {
         work->http = NHttpRap_Create(pdwParam->heapId, work->profileId, pdwParam->loginBuffer);
-        DWCRap_SetErrorFunc(PdwAcc_OnDwcError, work);
+        DWCWrapper_SetErrorFunc(PdwAcc_OnDwcError, work);
     }
     work->disp = PdwAccDisplay_Create(work->heapId);
     work->msg = PdwAccMessage_Create(work->heapId, TEXT_BANK_0107);
@@ -354,7 +354,7 @@ static BOOL PdwAcc_ProcMain(GameProc *proc, u32 *state, void *param, void *data)
             }
             Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
             Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
-            DWCRapCommon_CheckError(1, 0);
+            DWCWrapperCommon_CheckError(1, 0);
             pdwParam->disconnected = TRUE;
             done = TRUE;
         }
@@ -383,7 +383,7 @@ static BOOL PdwAcc_ProcExit(GameProc *proc, u32 *state, void *param, void *data)
         work->http = NULL;
     }
     if (GFL_NetIsInitialized()) {
-        DWCRap_SetErrorFunc(NULL, NULL);
+        DWCWrapper_SetErrorFunc(NULL, NULL);
     }
     GFL_ProcReleaseSubsystem(proc);
     GFL_OvlUnload(OVERLAY_ID(189));

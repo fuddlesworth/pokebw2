@@ -13,7 +13,7 @@ static BOOL MapTile_IsSandD(u32 tileClass);
 static const u8 TILE_CLASS_BATTLE_TERRAINS[40][2] = {
     { TILE_CLASS_NORMAL, 4 },
     { TILE_CLASS_PUDDLE, 2 },
-    { TILE_CLASS_03, 1 },
+    { TILE_CLASS_GROUND, 1 },
     { TILE_CLASS_GRASS, 5 },
     { TILE_CLASS_GRASS_B, 5 },
     { TILE_CLASS_GRASS_DOUBLE, 5 },
@@ -33,11 +33,11 @@ static const u8 TILE_CLASS_BATTLE_TERRAINS[40][2] = {
     { TILE_CLASS_16, 14 },
     { TILE_CLASS_SPLASH_WATER, 12 },
     { TILE_CLASS_ICE, 13 },
-    { TILE_CLASS_SAND_19, 8 },
+    { TILE_CLASS_BEACH_SAND, 8 },
     { TILE_CLASS_MIRROR_FLOOR, 4 },
     { TILE_CLASS_SWAMP, 9 },
     { TILE_CLASS_MUD, 3 },
-    { TILE_CLASS_1F, 0 },
+    { TILE_CLASS_SHORT_GRASS, 0 },
     { TILE_CLASS_BRIDGE, 4 },
     { TILE_CLASS_GRASS_C, 5 },
     { TILE_CLASS_GRASS_DOUBLE_C, 5 },
@@ -45,7 +45,7 @@ static const u8 TILE_CLASS_BATTLE_TERRAINS[40][2] = {
     { TILE_CLASS_FALLEN_LEAVES, 17 },
     { TILE_CLASS_26, 4 },
     { TILE_CLASS_ELECTRIC_FIELD, 10 },
-    { TILE_CLASS_WATER_3D, 6 },
+    { TILE_CLASS_STILL_WATER, 6 },
     { TILE_CLASS_WATER, 6 },
     { TILE_CLASS_WATER_43, 6 },
     { TILE_CLASS_QUICKSAND, 8 },
@@ -360,7 +360,7 @@ BOOL MapTile_IsSwamp(u32 tileClass) {
 }
 
 static BOOL MapTile_IsSandD(u32 tileClass) {
-    if (tileClass == TILE_CLASS_SAND_19) {
+    if (tileClass == TILE_CLASS_BEACH_SAND) {
         return TRUE;
     }
     return FALSE;
@@ -381,7 +381,7 @@ BOOL MapTile_IsAnySand(u32 tileClass) {
 }
 
 BOOL IsTileSurfWater(u16 tileClass) {
-    if (tileClass == TILE_CLASS_WATER_3D || tileClass == TILE_CLASS_WATER_3E || tileClass == TILE_CLASS_WATER ||
+    if (tileClass == TILE_CLASS_STILL_WATER || tileClass == TILE_CLASS_WATER_3E || tileClass == TILE_CLASS_WATER ||
         tileClass == TILE_CLASS_WATER_42 || tileClass == TILE_CLASS_WATER_43) {
         return TRUE;
     }
@@ -550,7 +550,7 @@ u32 MapTile_GetEncounterEffectKind(u32 tileType) {
         return ENCOUNTER_EFFECT_REALLY_TALL_GRASS;
     case TILE_CLASS_CAVE:
         return ENCOUNTER_EFFECT_DUST_CLOUD;
-    case TILE_CLASS_WATER_3D:
+    case TILE_CLASS_STILL_WATER:
         return ENCOUNTER_EFFECT_WATER_0;
     case TILE_CLASS_WATER:
     case TILE_CLASS_WATER_43:

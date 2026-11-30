@@ -43,7 +43,7 @@ typedef struct {
     SaveControl *save;
     // What the player chose in the Wi-Fi Club
     u32 mode;
-    // The connected friend's zero-based index from DWCRap_GetFriendIndex
+    // The connected friend's zero-based index from DWCWrapper_GetFriendIndex
     u32 friendListIndex;
     PokemonParty *parties[2];
     Regulation *regulation;

@@ -646,7 +646,7 @@ void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *work, int side, 
         }
     }
     if (work->type == TRADE_TYPE_WIFICLUB) {
-        DWCRap_SetMic(TRUE);
+        DWCWrapper_SetMic(TRUE);
     }
     if (front) {
         work->multiCellSprite[side] =
@@ -656,7 +656,7 @@ void PokemonTrade3D_AddPokemonMultiCellSprite(PokemonTradeWork *work, int side, 
             MultiCellSpriteSystem_AddPartyPkm(work->multiCellSpriteSystem, pkm, 1, x[side], FX32_CONST(-28), 0);
     }
     if (work->type == TRADE_TYPE_WIFICLUB) {
-        DWCRap_SetMic(FALSE);
+        DWCWrapper_SetMic(FALSE);
     }
     MultiCellSprite_SetLoopAnimation(work->multiCellSprite[side]);
     MultiCellSprite_SetScale(work->multiCellSprite[side], &scale);

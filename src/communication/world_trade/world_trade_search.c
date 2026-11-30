@@ -1015,14 +1015,14 @@ static int Search_SubSequencePokenameSelectWait(WorldTradeWork *work) {
     int sexSelection;
 
     switch (ret) {
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         Search_BgBlendSet(0);
         work->subprocessSequence = SEARCH_SEQUENCE_START;
         WorldTrade_SelectNameListBackup(&work->selectListPosition,
                                         work->dw->headwordListPosition + work->dw->headwordPosition,
                                         work->dw->nameListPosition, work->dw->namePosition);
         break;
-    case BMPMENULIST_NULL:
+    case BMP_MENU_LIST_NULL:
         break;
     default:
         Search_BgBlendSet(0);
@@ -1066,7 +1066,7 @@ static int Search_SubSequenceSexSelectWait(WorldTradeWork *work) {
     BmpWindow *win;
 
     switch (ret) {
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         Search_BgBlendSet(0);
         BmpWindow_ClearFrame(work->messageWindow, 0);
         win = work->messageWindow;
@@ -1108,11 +1108,11 @@ static int Search_SubSequenceLevelSelectWait(WorldTradeWork *work) {
 
     switch (ret) {
     case SEARCH_LEVEL_SELECT_NUMBER:
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         Search_BgBlendSet(0);
         work->subprocessSequence = SEARCH_SEQUENCE_START;
         break;
-    case BMPMENULIST_NULL:
+    case BMP_MENU_LIST_NULL:
         break;
     default:
         Search_BgBlendSet(0);
@@ -1144,8 +1144,8 @@ static int Search_SubSequenceCountrySelectWait(WorldTradeWork *work) {
     u32 ret = WorldTrade_Input_Main(work->inputWork);
     BmpWindow *win;
 
-    if (ret != BMPMENULIST_NULL) {
-        if (ret == BMPMENULIST_CANCEL || ret == WorldTrade_CountryListNumber + 1) {
+    if (ret != BMP_MENU_LIST_NULL) {
+        if (ret == BMP_MENU_LIST_CANCEL || ret == WorldTrade_CountryListNumber + 1) {
             Search_BgBlendSet(0);
             BmpWindow_ClearFrame(work->messageWindow, 0);
             win = work->messageWindow;

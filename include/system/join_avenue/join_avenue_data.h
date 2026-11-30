@@ -69,8 +69,9 @@ enum {
 #define JOIN_AVENUE_VISITOR_ID_NONE 0xffffffff
 
 // A field of a person, which joinAveTextHandler reads and JoinAvenuePerson_SetParam writes, as overlay 137's people
-// do through their data. Entries and records have some of them. The UNK selectors are those no caller passes: the
-// fields they reach, if any, have no other reader or writer
+// do through their data. Entries and records have some of them. The UNK selectors reach fields nothing uses: no
+// caller passes 29, 36 or 39, the daily reset only clears 30, and 32's getter always gives 0 to the script value
+// selector 7 that no script asks for
 typedef enum {
     JOIN_AVENUE_PARAM_SLOT = 0,
     JOIN_AVENUE_PARAM_ROW = 1,

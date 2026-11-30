@@ -622,7 +622,7 @@ static void MysteryNet_WifiDownload(MysteryNetSequence *seq, int *state, void *w
 
     switch (*state) {
     case DOWNLOAD_STATE_INIT:
-        DWCRap_SetEventFunc(MysteryNet_OnDwcEvent, download);
+        DWCWrapper_SetEventFunc(MysteryNet_OnDwcEvent, download);
         MI_CpuFill8(download, 0, sizeof(MysteryNetDownload));
         download->cancel = FALSE;
         download->cancelled = FALSE;
@@ -759,7 +759,7 @@ static void MysteryNet_WifiDownload(MysteryNetSequence *seq, int *state, void *w
         break;
     case DOWNLOAD_STATE_END:
         download->initialized = FALSE;
-        DWCRap_SetEventFunc(NULL, NULL);
+        DWCWrapper_SetEventFunc(NULL, NULL);
         MysteryNetSequence_SetNext(seq, MysteryNet_WifiEnd);
         break;
     case DOWNLOAD_WAIT:

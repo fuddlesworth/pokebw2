@@ -726,7 +726,7 @@ static u32 StartMenu_Continue(StartMenuWork *work) {
                 work->seq = CONTINUE_CLOSE_CGEAR_WARNING;
             }
             break;
-        case BMPMENU_CANCEL:
+        case BMP_MENU_CANCEL:
             StartMenu_Print(work, 37);
             work->seq = CONTINUE_WAIT_CGEAR_OFF_QUESTION;
             break;
@@ -760,7 +760,7 @@ static u32 StartMenu_Continue(StartMenuWork *work) {
             work->cgearOff = TRUE;
             work->seq = CONTINUE_CLOSE_CGEAR_WARNING;
             break;
-        case BMPMENU_CANCEL:
+        case BMP_MENU_CANCEL:
             StartMenu_Print(work, 36);
             work->seq = CONTINUE_WAIT_CGEAR_WARNING;
             break;

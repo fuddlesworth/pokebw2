@@ -246,7 +246,7 @@ static const ListMenuRow sMenuLauncher[3] = {
 static const ListMenuRow sMenuPlayers[3] = {
     { UnionRoomMessages_Text_BattlesTwo, { .sub = sMenuTwo } },
     { UnionRoomMessages_Text_BattlesFour, { .sub = sMenuFour } },
-    { UnionRoomMessages_Text_Cancel_4, { BMPMENULIST_CANCEL } },
+    { UnionRoomMessages_Text_Cancel_4, { BMP_MENU_LIST_CANCEL } },
 };
 
 static const ListMenuRow sMenuFourRules[3] = {
@@ -732,7 +732,7 @@ static s32 UnionMessage_UpdateMenu(UnionSystem *unisys, Field *field) {
         GFL_DebugAssertFail("", 0, "fldmsg_bg != NULL");
     }
     if (fieldMessage_bg != NULL && !MessageBGPrinter_IsPrintQueFinished(fieldMessage_bg)) {
-        return BMPMENULIST_NULL;
+        return BMP_MENU_LIST_NULL;
     }
     // GFL_ASSERT written out: the game prints the names this code had before, for fldmenu_function (fldmenu_func)
     if (!(unisys->fieldMenuFunction != NULL)) {
@@ -819,9 +819,9 @@ u32 UnionMessage_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSelec
     ret = UnionMessage_UpdateMenu(unisys, field);
 
     switch (ret) {
-    case BMPMENULIST_NULL:
+    case BMP_MENU_LIST_NULL:
         return ret;
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         if (ruleSelect[3] == UNION_RULE_MENU_PLAYERS) {
             return ret;
         }

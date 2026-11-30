@@ -503,7 +503,7 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
     case SEQUENCE_SAVE_YESNO: {
         u32 choice = ConfirmDialog_Update(work->yesNumber);
 
-        if (choice != BMPMENU_NULL) {
+        if (choice != BMP_MENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
                 // With a video saved already, show it and ask whether to overwrite it
@@ -527,7 +527,7 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
     case SEQUENCE_NO_SAVE_YESNO: {
         u32 choice = ConfirmDialog_Update(work->yesNumber);
 
-        if (choice != BMPMENU_NULL) {
+        if (choice != BMP_MENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
                 BattleRecordSelect_StopTimer(prm, work);
@@ -545,7 +545,7 @@ static BOOL BattleRecordSelectProc_Main(GameProc *proc, u32 *state, void *param,
     case SEQUENCE_OVERWRITE_YESNO: {
         u32 choice = ConfirmDialog_Update(work->yesNumber);
 
-        if (choice != BMPMENU_NULL) {
+        if (choice != BMP_MENU_NULL) {
             GCTX_HIDSetUsingTouch(FALSE);
             if (choice == CONFIRM_DIALOG_RESULT_YES) {
                 work->hideNextSequence = SEQUENCE_SAVE_MESSAGE;

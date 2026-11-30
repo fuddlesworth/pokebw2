@@ -121,8 +121,31 @@ static const BGSetup sBgSetup = {
 static const u32 sActorX[ACTORS] = { 0x80, 0xa, 0xf6 };
 
 static const BmpMenuListHeader sListHeader = {
-    NULL, NULL, NULL, 0,    5,    0,    13,   0, 8, 1, 15, 2, 0, 0, BMPMENULIST_SKIP_NONE, 0, BMPMENULIST_CURSOR_HIDE,
-    NULL, 12,   16,   NULL, NULL, NULL, NULL, 0,
+    NULL,
+    NULL,
+    NULL,
+    0,
+    5,
+    0,
+    13,
+    0,
+    8,
+    1,
+    15,
+    2,
+    0,
+    0,
+    BMP_MENU_LIST_SKIP_NONE,
+    0,
+    BMP_MENU_LIST_CURSOR_HIDE,
+    NULL,
+    12,
+    16,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    0,
 };
 
 static void FreeList(ShortcutMenuList *menu, u16 *listTop, u16 *cursorRow);
@@ -254,10 +277,10 @@ void ShortcutMenu_Main(ShortcutMenuApp *work) {
         ReadInput(&work->menu);
         input = GetInput(&work->menu);
         switch (input) {
-        case BMPMENULIST_NULL:
+        case BMP_MENU_LIST_NULL:
             work->code = SHORTCUT_MENU_RESULT_NONE;
             break;
-        case BMPMENULIST_CANCEL:
+        case BMP_MENU_LIST_CANCEL:
             work->code = SHORTCUT_MENU_RESULT_CANCELLED;
             break;
         default:
@@ -350,7 +373,7 @@ static void FreeMenu(ShortcutMenuList *menu, ShortcutMenuPosition *listPosition)
 
 static void OnCursorUp(ShortcutMenuList *menu, u16 value, u32 count, u32 *handled) {
     if (value == 0) {
-        s32 maxShown = BmpMenuList_GetParam(menu->list, BMPMENULIST_PARAM_MAX_SHOWN);
+        s32 maxShown = BmpMenuList_GetParam(menu->list, BMP_MENU_LIST_PARAM_MAX_SHOWN);
 
         FreeList(menu, NULL, NULL);
         CreateList(menu, (count - 1) - (maxShown - 1), maxShown - 1, menu->heapId);
@@ -395,7 +418,7 @@ static void OnCursorDown(ShortcutMenuList *menu, u16 value, u32 count, u32 *hand
 }
 
 static void ReadInput(ShortcutMenuList *menu) {
-    s32 result = BMPMENULIST_NULL;
+    s32 result = BMP_MENU_LIST_NULL;
     BOOL toggle = FALSE;
     u32 handled = FALSE;
     u16 cursorIndex;
@@ -408,7 +431,7 @@ static void ReadInput(ShortcutMenuList *menu) {
 
     GCTX_HIDSetUsingTouch(FALSE);
     BmpMenuList_GetCursorIndex(menu->list, &cursorIndex);
-    count = BmpMenuList_GetParam(menu->list, BMPMENULIST_PARAM_COUNT);
+    count = BmpMenuList_GetParam(menu->list, BMP_MENU_LIST_PARAM_COUNT);
 
     if (GCTX_HIDGetTypedKeys() & PAD_KEY_UP) {
         OnCursorUp(menu, cursorIndex, count, &handled);
@@ -418,9 +441,9 @@ static void ReadInput(ShortcutMenuList *menu) {
     if (!handled) {
         result = BmpMenuList_Update(menu->list);
     }
-    if (result == BMPMENULIST_NULL) {
+    if (result == BMP_MENU_LIST_NULL) {
         if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_X) {
-            result = BMPMENULIST_CANCEL;
+            result = BMP_MENU_LIST_CANCEL;
             GFL_SoundSEPlay(SEQ_SE_CANCEL1);
         } else if (GCTX_HIDGetPressedKeys() & PAD_BUTTON_Y) {
             BmpMenuList_GetCursorIndex(menu->list, &buttonIndex);
@@ -435,9 +458,9 @@ static void ReadInput(ShortcutMenuList *menu) {
     if (menu->mode == LIST_MODE_SELECT) {
         menu->input = result;
     } else if (menu->mode == LIST_MODE_REORDER) {
-        if (result == BMPMENULIST_CANCEL) {
+        if (result == BMP_MENU_LIST_CANCEL) {
             toggle = TRUE;
-        } else if (result != BMPMENULIST_NULL) {
+        } else if (result != BMP_MENU_LIST_NULL) {
             result = BmpMenuList_GetOptionValue(menu->list, menu->listTop + menu->cursorRow);
             BmpMenuList_GetCursorIndex(menu->list, &index);
             if (menu->scrollDirection != 0) {
@@ -454,7 +477,7 @@ static void ReadInput(ShortcutMenuList *menu) {
         }
     }
     if ((GCTX_HIDGetPressedKeys() & PAD_BUTTON_SELECT) && menu->mode == LIST_MODE_SELECT &&
-        (u32)BmpMenuList_GetParam(menu->list, BMPMENULIST_PARAM_COUNT) > 1) {
+        (u32)BmpMenuList_GetParam(menu->list, BMP_MENU_LIST_PARAM_COUNT) > 1) {
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         toggle = TRUE;
     }
@@ -502,7 +525,7 @@ static s32 GetInput(ShortcutMenuList *menu) {
 }
 
 static void OnListCursor(BmpMenuList *list, s32 value, u8 init) {
-    ShortcutMenuList *menu = (ShortcutMenuList *)BmpMenuList_GetParam(list, BMPMENULIST_PARAM_WORK);
+    ShortcutMenuList *menu = (ShortcutMenuList *)BmpMenuList_GetParam(list, BMP_MENU_LIST_PARAM_WORK);
 
     menu->cursorMoved = TRUE;
 }
@@ -510,9 +533,9 @@ static void OnListCursor(BmpMenuList *list, s32 value, u8 init) {
 // Paints the cursor's row in the highlight's palette, and moves the actors beside it. Both callers pass 0 for the
 // arguments, which it doesn't use
 static void RedrawHighlight(BmpMenuList *list, u8 unused1, u8 unused2) {
-    ShortcutMenuList *menu = (ShortcutMenuList *)BmpMenuList_GetParam(list, BMPMENULIST_PARAM_WORK);
+    ShortcutMenuList *menu = (ShortcutMenuList *)BmpMenuList_GetParam(list, BMP_MENU_LIST_PARAM_WORK);
     u16 cursorY = BmpMenuList_GetCursorY(list) >> 3;
-    u32 rowHeight = (u32)BmpMenuList_GetParam(list, BMPMENULIST_PARAM_ROW_HEIGHT) >> 3;
+    u32 rowHeight = (u32)BmpMenuList_GetParam(list, BMP_MENU_LIST_PARAM_ROW_HEIGHT) >> 3;
 
     if (menu->mode == LIST_MODE_SELECT) {
         GFL_BGSystemSetScriptPaletteNumber(BG, 1, 0xc, 0x1e, 0xc, 0xb);
@@ -527,15 +550,15 @@ static void RedrawHighlight(BmpMenuList *list, u8 unused1, u8 unused2) {
 
         GFL_BGSystemSetScriptPaletteNumber(BG, 1, 0xc, 0x1e, 0xc, 0xb);
         BmpMenuList_GetPosition(list, &listTop, &cursorRow);
-        listY = BmpMenuList_GetParam(list, BMPMENULIST_PARAM_Y);
+        listY = BmpMenuList_GetParam(list, BMP_MENU_LIST_PARAM_Y);
         y = listY +
-            (menu->cursorRow + menu->listTop - listTop) * BmpMenuList_GetParam(list, BMPMENULIST_PARAM_ROW_HEIGHT);
+            (menu->cursorRow + menu->listTop - listTop) * BmpMenuList_GetParam(list, BMP_MENU_LIST_PARAM_ROW_HEIGHT);
         GFL_BGSystemSetScriptPaletteNumber(BG, 1, y / 8 + 0xc, 0x1e, rowHeight, 0xc);
         GFL_BGSystemSetScriptPaletteNumber(BG, 0, 0xb, 0x20, 1, 0xa);
         GFL_BGSystemQueueScriptLoad(BG);
     }
     if (menu->scrollDirection == 1) {
-        u16 maxShown = BmpMenuList_GetParam(menu->list, BMPMENULIST_PARAM_MAX_SHOWN);
+        u16 maxShown = BmpMenuList_GetParam(menu->list, BMP_MENU_LIST_PARAM_MAX_SHOWN);
         u16 rowY = BmpMenuList_GetRowY(menu->list, maxShown) >> 3;
 
         SetActorsY(menu, (rowY + 0xc) * 8);

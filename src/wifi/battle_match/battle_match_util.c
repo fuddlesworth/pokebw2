@@ -305,7 +305,7 @@ s32 WifiBattleMatchMenu_Update(WifiBattleMatchMenu *menu) {
 
     PrintWindow_Flush(&menu->printWindow, menu->queue);
     result = BmpMenuList_Update(menu->list);
-    if (result == BMPMENULIST_CANCEL) {
+    if (result == BMP_MENU_LIST_CANCEL) {
         result = menu->cancelValue;
     }
     return result;

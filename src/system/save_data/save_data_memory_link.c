@@ -12,7 +12,7 @@
 enum {
     MEMORY_LINK_PART_EVENTS,
     MEMORY_LINK_PART_MUSICAL,
-    MEMORY_LINK_PART_UNK2C,
+    MEMORY_LINK_PART_HALL_OF_FAME,
 };
 
 // What unlocks a memory: a flag of the memories, or a player's slot being linked
@@ -150,11 +150,11 @@ static u32 mergeData(MemoryLinkSave *link, const MemoryLinkData *data, SaveContr
         }
     }
     if (src->flags[0] & 1) {
-        if (GFL_STD_MemCmp(src->unk2C, dest->unk2C, sizeof(src->unk2C)) != 0) {
+        if (GFL_STD_MemCmp(src->hallOfFameTeam, dest->hallOfFameTeam, sizeof(src->hallOfFameTeam)) != 0) {
             if (apply) {
-                MI_CpuCopy8(src->unk2C, dest->unk2C, sizeof(src->unk2C));
+                MI_CpuCopy8(src->hallOfFameTeam, dest->hallOfFameTeam, sizeof(src->hallOfFameTeam));
             }
-            changed[MEMORY_LINK_PART_UNK2C] = TRUE;
+            changed[MEMORY_LINK_PART_HALL_OF_FAME] = TRUE;
         }
     }
     if (apply) {
@@ -166,7 +166,7 @@ static u32 mergeData(MemoryLinkSave *link, const MemoryLinkData *data, SaveContr
         }
     }
     return changed[MEMORY_LINK_PART_EVENTS] | (changed[MEMORY_LINK_PART_MUSICAL] << 1) |
-           (changed[MEMORY_LINK_PART_UNK2C] << 2);
+           (changed[MEMORY_LINK_PART_HALL_OF_FAME] << 2);
 }
 
 u32 MemoryLinkSave_GetValue(MemoryLinkSave *link, u32 kind, void *dest) {
@@ -175,14 +175,14 @@ u32 MemoryLinkSave_GetValue(MemoryLinkSave *link, u32 kind, void *dest) {
         return link->memories.musicalTotalPoints;
     case MEMORY_LINK_KIND_MUSICAL_SHOW_COUNT:
         return link->memories.musicalShowCount;
-    case MEMORY_LINK_KIND_UNK2C_0:
-    case MEMORY_LINK_KIND_UNK2C_0 + 1:
-    case MEMORY_LINK_KIND_UNK2C_0 + 2:
-    case MEMORY_LINK_KIND_UNK2C_0 + 3:
-    case MEMORY_LINK_KIND_UNK2C_0 + 4:
-    case MEMORY_LINK_KIND_UNK2C_5:
-        MI_CpuCopy8(link->memories.unk2C[(u16)(kind - MEMORY_LINK_KIND_UNK2C_0)], dest,
-                    sizeof(link->memories.unk2C[0]));
+    case MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0:
+    case MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0 + 1:
+    case MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0 + 2:
+    case MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0 + 3:
+    case MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0 + 4:
+    case MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_5:
+        MI_CpuCopy8(link->memories.hallOfFameTeam[(u16)(kind - MEMORY_LINK_KIND_HALL_OF_FAME_POKEMON_0)], dest,
+                    sizeof(link->memories.hallOfFameTeam[0]));
         return 0;
     case MEMORY_LINK_KIND_PLAYER_0:
     case MEMORY_LINK_KIND_PLAYER_0 + 1:

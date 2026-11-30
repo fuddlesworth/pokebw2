@@ -2917,7 +2917,7 @@ Narrowing shifts, reloads, recomputed addresses and folded constants.
   clears merge (0x118 against 0x11c). The game's libVCT is 1.4.1 (`vct_version.c`).
 - A field set to a different constant at the end of each arm of an `if`/`else` is cross-jumped at its store: each
   arm loads the base and builds its constant in the same registers, and the first ends in `b` to the other's `str`.
-  `wifi/device/device_dwc_wrapper.c`'s `DWCRap_Connect` stores `_dWork->matchType` so after each arm's call; a local set in each arm and
+  `wifi/device/device_dwc_wrapper.c`'s `DWCWrapper_Connect` stores `_dWork->matchType` so after each arm's call; a local set in each arm and
   stored once after the join gives another frame and other registers (8 bytes long).
 - A load that both arms of an `if`/`else` begin with is hoisted above the branch, between the test and the `beq`.
   When the original loads it first in each arm, after the branch, one arm began with another statement that the

@@ -417,7 +417,7 @@ void CygnusFlow_SequenceMenu(KeySystemSequence *seq, int *state, void *data) {
         break;
     case MENU_SEQUENCE_SELECT:
         result = KeySystemMenu_Update(work->menu);
-        if (result == BMPMENULIST_NULL) {
+        if (result == BMP_MENU_LIST_NULL) {
             break;
         }
         KeySystem_FreeMenu(work);

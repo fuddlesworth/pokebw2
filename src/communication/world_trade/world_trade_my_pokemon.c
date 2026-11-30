@@ -406,7 +406,7 @@ static int MyPokemon_SubSequenceSelectWait(WorldTradeWork *work) {
         MyPokemon_SubSequenceMessagePrint(work, 6, 1, 0, 0xf0f, pkm);
         WorldTrade_SetNextSequence(work, MY_POKEMON_SEQUENCE_MESSAGE_WAIT, MY_POKEMON_SEQUENCE_YESNO);
         MyPokemon_WantPokemonPrintReWrite(work);
-    } else if (ret == MY_POKEMON_MENU_QUIT || ret == BMPMENULIST_CANCEL) {
+    } else if (ret == MY_POKEMON_MENU_QUIT || ret == BMP_MENU_LIST_CANCEL) {
         WorldTrade_SelectBoxEnd(work);
         ListMenuCore_FreeOptionList(work->menuList);
         work->subprocessSequence = MY_POKEMON_SEQUENCE_END;

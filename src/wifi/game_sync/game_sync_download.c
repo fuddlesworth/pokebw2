@@ -70,7 +70,7 @@ GameSyncDownload *GameSyncDownload_Create(HeapID heapId, u32 size) {
 
 void GameSyncDownload_Free(GameSyncDownload *dl) {
     if (_pDLWork != NULL) {
-        DWCRap_SetEventFunc(NULL, NULL);
+        DWCWrapper_SetEventFunc(NULL, NULL);
         GFL_HeapFree(dl->buffer);
         GFL_HeapFree(dl);
         _pDLWork = NULL;
@@ -98,7 +98,7 @@ BOOL GameSyncDownload_Init(GameSyncDownload *dl) {
     if (!DWC_NdInitAsync(GameSyncDownload_OnNdEvent, "IRAO", "WX9x7Zh6J3aBC4zQ")) {
         return FALSE;
     }
-    DWCRap_SetEventFunc(GameSyncDownload_OnDwcError, dl);
+    DWCWrapper_SetEventFunc(GameSyncDownload_OnDwcError, dl);
     return TRUE;
 }
 

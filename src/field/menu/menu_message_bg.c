@@ -774,14 +774,14 @@ s32 ListMenuUI_Update(ListMenuUI *menu) {
     s32 result;
 
     if (!MessageBGPrinter_IsPrintQueFinished(menu->sys)) {
-        return BMPMENULIST_NULL;
+        return BMP_MENU_LIST_NULL;
     }
     result = BmpMenuList_Update(menu->list);
-    if (result == BMPMENULIST_NULL) {
-        return BMPMENULIST_NULL;
+    if (result == BMP_MENU_LIST_NULL) {
+        return BMP_MENU_LIST_NULL;
     }
-    if (result == BMPMENULIST_CANCEL) {
-        return BMPMENULIST_CANCEL;
+    if (result == BMP_MENU_LIST_CANCEL) {
+        return BMP_MENU_LIST_CANCEL;
     }
     return result;
 }
@@ -919,10 +919,10 @@ ListMenuUI *MessageBGPrinter_CreateYesNoMenu(FieldMessageBG *sys, u32 cursorRow)
 u32 MessageBGPrinter_YesNoMenuMain(ListMenuUI *menu) {
     s32 result = ListMenuUI_Update(menu);
 
-    if (result == BMPMENULIST_NULL) {
+    if (result == BMP_MENU_LIST_NULL) {
         return MESSAGE_BG_YES_NO_WAITING;
     }
-    if (result == BMPMENULIST_CANCEL) {
+    if (result == BMP_MENU_LIST_CANCEL) {
         return MESSAGE_BG_YES_NO_NUMBER;
     }
     return result;

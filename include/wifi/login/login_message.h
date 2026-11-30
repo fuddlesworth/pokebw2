@@ -35,7 +35,7 @@ typedef struct {
     AppTaskMenuResource *res;
     AppTaskMenu *taskMenu;
     BmpMenu *dialog;
-    // The confirm dialog's result, BMPMENU_NULL until picked
+    // The confirm dialog's result, BMP_MENU_NULL until picked
     s32 result;
 } WifiLoginMessageMenu;
 

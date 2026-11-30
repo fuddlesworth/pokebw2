@@ -16,6 +16,7 @@
 enum {
     TOURNAMENT_FIELD_VERSION_MASK = 1,
     TOURNAMENT_FIELD_CUP_ID,
+    // Copied whole from a downloaded tournament and never read: what the server sets it to is unknown
     TOURNAMENT_FIELD_UNK154,
     TOURNAMENT_FIELD_START_YEAR,
     TOURNAMENT_FIELD_START_MONTH,

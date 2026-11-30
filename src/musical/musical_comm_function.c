@@ -39,6 +39,7 @@ enum {
 
 // The small messages of MUSICAL_COMM_COMMAND_MESSAGE
 enum {
+    // Never sent; receiving it sets a flag nothing reads
     MUSICAL_MESSAGE_UNK0,
     MUSICAL_MESSAGE_POSITIONS,
     MUSICAL_MESSAGE_PLAYER_VALUE,

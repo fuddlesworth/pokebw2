@@ -842,7 +842,7 @@ BSubwayScoreData *GameData_GetBSubwayScoreData(GameData *gameData) {
 }
 
 BSubwayWifiData *GameData_GetBSubwayWifiData(GameData *gameData) {
-    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_BATTLE_SUBWAY_3A);
+    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_BATTLE_SUBWAY_WIFI);
 }
 
 TrainerCardSave *getTrainerCardDataBlkAddress(GameData *gameData) {
@@ -878,7 +878,7 @@ TimeSigSave *getTimeSigSaveBlock(GameData *gameData) {
 }
 
 HallOfFameTeam *GameData_GetHallOfFameTeam(GameData *gameData) {
-    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_40);
+    return SaveControl_GetBlockPtr(gameData->saveControl, SAVE_BLOCK_FIRST_HALL_OF_FAME_TEAM);
 }
 
 void GameData_SetMusicalCommWork(GameData *gameData, MusicalCommWork *work) {

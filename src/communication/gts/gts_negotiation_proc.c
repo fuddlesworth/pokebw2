@@ -843,9 +843,9 @@ static void GtsNegotiation_StateStartSearch(GtsNegotiationWork *work) {
             key->keyId = DWC_AddMatchKeyInt(key->keyId, key->key, &key->value);
         }
         STD_TSPrintf(work->query, "ty=%d And db=%d", work->mode, 1);
-        if (DWCRap_StartMatchQuery(work->query, 2, GtsNegotiation_EvalMatch, work)) {
+        if (DWCWrapper_StartMatchQuery(work->query, 2, GtsNegotiation_EvalMatch, work)) {
             NetState_WaitGtsMatch();
-            DWCRap_SetVoiceChatEnabled(0);
+            DWCWrapper_SetVoiceChatEnabled(0);
             GtsNegotiationMessage_CreateCancelButton(work->msg, GtsNegotiation_OnCancelButton, work);
             GtsNegotiation_ChangeState(work, GtsNegotiation_StateSearching, 1163);
         } else {
@@ -1611,18 +1611,18 @@ static BOOL GtsNegotiationProc_Main(GameProc *proc, u32 *state, void *param, voi
     GtsNegotiationMessage_Update(work->msg);
     if (GFL_NetIsInitialized()) {
         if (GFL_NetErrorCheck()) {
-            switch (DWCRapCommon_CheckError(TRUE, TRUE)) {
-            case DWCRAP_RESULT_DISCONNECTED:
-            case DWCRAP_RESULT_TIMEOUT:
+            switch (DWCWrapperCommon_CheckError(TRUE, TRUE)) {
+            case DWC_WRAPPER_RESULT_DISCONNECTED:
+            case DWC_WRAPPER_RESULT_TIMEOUT:
                 GtsNegotiation_HandleDisconnect(work);
                 break;
-            case DWCRAP_RESULT_FAILED:
+            case DWC_WRAPPER_RESULT_FAILED:
                 work->param->result = GTS_NEGOTIATION_RESULT_RETRY_LOGIN;
                 done = TRUE;
                 Wipe_SetScreenCovered(0, WIPE_COLOR_BLACK);
                 Wipe_SetScreenCovered(1, WIPE_COLOR_BLACK);
                 break;
-            case DWCRAP_RESULT_NET_ERROR:
+            case DWC_WRAPPER_RESULT_NET_ERROR:
                 GFL_NetErrorShowFatal();
                 break;
             }

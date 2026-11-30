@@ -22,7 +22,7 @@ enum GameCommNumber {
     // The musical (overlay 211)
     GAME_COMM_NO_MUSICAL,
     // Runs the beacon search's callbacks too
-    GAME_COMM_NO_UNK5,
+    GAME_COMM_NO_BEACON_SEARCH_UNUSED,
     GAME_COMM_NO_COUNT,
 };
 

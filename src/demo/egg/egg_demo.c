@@ -726,7 +726,7 @@ static void EggDemo_UpdateDialog(EggDemoParam *param, EggDemoWork *work) {
         break;
     case DIALOG_OPEN:
         result = ConfirmDialog_Update(work->dialog);
-        if (result != BMPMENU_NULL) {
+        if (result != BMP_MENU_NULL) {
             work->answer = result == CONFIRM_DIALOG_RESULT_YES ? ANSWER_YES : ANSWER_NUMBER;
             work->dialogState = DIALOG_ANSWERED;
         }

@@ -190,10 +190,10 @@ u32 LocalXtransceiverCallData_GetZoneObject(LocalXtransceiverCallData *data, u16
     switch (GetWeatherAll(data->gsys, zoneId)) {
     case WEATHER_SUNNY:
     case WEATHER_TINT_9:
-    case WEATHER_TINT_10:
-    case WEATHER_TINT_11:
-    case WEATHER_TINT_13:
-    case WEATHER_TINT_14:
+    case WEATHER_ENTRALINK_WHITE:
+    case WEATHER_ENTRALINK_BLACK:
+    case WEATHER_ENTRALINK_WHITE_UNVISITED:
+    case WEATHER_ENTRALINK_BLACK_UNVISITED:
         return LOCAL_XTRANSCEIVER_OBJECT_NONE;
     case WEATHER_FLAKE:
     case WEATHER_BLIZZARD:

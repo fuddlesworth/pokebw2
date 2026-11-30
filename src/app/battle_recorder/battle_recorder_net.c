@@ -116,12 +116,12 @@ BattleRecorderNet *BattleRecorderNet_Init(GameData *gameData, u32 loginBuffer, H
     net->profile = GdsProfile_Create(heapId);
     GdsProfile_SetFromGameData(net->profile, gameData);
     net->seq = BattleRecorderNetSequence_Init(net, BattleRecorderNet_SequenceIdle, heapId);
-    DWCRap_SetEventFunc(BattleRecorderNet_EventFunction, net);
+    DWCWrapper_SetEventFunc(BattleRecorderNet_EventFunction, net);
     return net;
 }
 
 void BattleRecorderNet_Exit(BattleRecorderNet *net) {
-    DWCRap_SetEventFunc(NULL, NULL);
+    DWCWrapper_SetEventFunc(NULL, NULL);
     BattleRecorderNetSequence_Exit(net->seq);
     GdsProfile_Free(net->profile);
     if (net->isOpen) {
@@ -356,15 +356,15 @@ u32 BattleRecorderNet_CheckError(BattleRecorderNet *net) {
 
     // TRUE is also BATTLE_RECORDER_NET_ERROR_DISCONNECTED
     ret = TRUE;
-    switch (DWCRapCommon_CheckError(TRUE, FALSE)) {
-    case DWCRAP_RESULT_DISCONNECTED:
+    switch (DWCWrapperCommon_CheckError(TRUE, FALSE)) {
+    case DWC_WRAPPER_RESULT_DISCONNECTED:
         GFL_SoundStop();
         return ret;
-    case DWCRAP_RESULT_FAILED:
+    case DWC_WRAPPER_RESULT_FAILED:
         GFL_SoundStop();
         net->isFailed = ret;
         return BATTLE_RECORDER_NET_ERROR_FAILED;
-    case DWCRAP_RESULT_NET_ERROR:
+    case DWC_WRAPPER_RESULT_NET_ERROR:
         GFL_SoundStop();
         GFL_NetErrorShowFatal();
         break;
@@ -540,7 +540,7 @@ static u32 BattleRecorderNet_EventFunction(void *data, int code, int errorType, 
             GdsWrapper_Exit(&net->gdsrap);
             net->isOpen = FALSE;
         }
-        DWCRap_SetEventFunc(NULL, NULL);
+        DWCWrapper_SetEventFunc(NULL, NULL);
     }
     return FALSE;
 }

@@ -481,7 +481,7 @@ static int Deposit_SubSequenceHeadwordSelectWait(WorldTradeWork *work) {
         work->subprocessSequence = DEPOSIT_SEQUENCE_POKENAME_SELECT_LIST;
         GFL_SoundSEPlay(SEQ_SE_DECIDE1);
         break;
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         BmpMenuList_Free(work->bmpListWork, &work->dw->headwordListPosition, &work->dw->headwordPosition);
         ListMenuCore_FreeOptionList(work->menuList);
         WorldTrade_ClearWindow(work->menuWindow[0], WT_WINDOW_TRANSFER_NOW);
@@ -526,7 +526,7 @@ static int Deposit_SubSequencePokemonNameSelectWait(WorldTradeWork *work) {
     int sexSelection;
 
     switch (ret) {
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         BmpWindow_ClearFrame(work->messageWindow, 0);
         WorldTrade_SubProcessChange(work, WORLD_TRADE_MY_BOX, WT_MODE_DEPOSIT_SELECT);
         work->subprocessSequence = DEPOSIT_SEQUENCE_END;
@@ -534,7 +534,7 @@ static int Deposit_SubSequencePokemonNameSelectWait(WorldTradeWork *work) {
                                         work->dw->headwordListPosition + work->dw->headwordPosition,
                                         work->dw->nameListPosition, work->dw->namePosition);
         break;
-    case BMPMENULIST_NULL:
+    case BMP_MENU_LIST_NULL:
         break;
     default:
         work->want.characterNo = ret;
@@ -576,7 +576,7 @@ static int Deposit_SubSequenceSexSelectWait(WorldTradeWork *work) {
     u32 ret = WorldTrade_Input_Main(work->inputWork);
 
     switch (ret) {
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         BmpWindow_ClearFrame(work->messageWindow, 0);
         work->subprocessSequence = DEPOSIT_SEQUENCE_START;
         break;
@@ -610,7 +610,7 @@ static int Deposit_SubSequenceLevelSelectWait(WorldTradeWork *work) {
 
     switch (ret) {
     case LEVEL_SELECT_NUMBER:
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         BmpWindow_ClearFrame(work->messageWindow, 0);
         if (WorldTrade_SexSelectionCheck(&work->want, work->dw->sexSelection)) {
             work->subprocessSequence = DEPOSIT_SEQUENCE_START;
@@ -618,7 +618,7 @@ static int Deposit_SubSequenceLevelSelectWait(WorldTradeWork *work) {
             work->subprocessSequence = DEPOSIT_SEQUENCE_SEX_SELECT_MES;
         }
         break;
-    case BMPMENULIST_NULL:
+    case BMP_MENU_LIST_NULL:
         break;
     default:
         WorldTrade_LevelMinMaxSet(&work->want, ret, LEVEL_PRINT_TABLE_DEPOSIT);
@@ -776,7 +776,7 @@ WorldTradeSelectItem WorldTrade_SexSelectTable[] = {
     { 0x82, WT_INPUT_SEX_ANY },
     { 0x83, WT_INPUT_SEX_MALE },
     { 0x84, WT_INPUT_SEX_FEMALE },
-    { 0x85, BMPMENULIST_CANCEL },
+    { 0x85, BMP_MENU_LIST_CANCEL },
 };
 
 static const WorldTradeLevelTerm sSearchLevelMinMaxTable[SEARCH_LEVEL_SELECT_NUMBER] = {
@@ -1001,7 +1001,7 @@ static int Deposit_PokemonNameSortListMake(ListMenuOption **menuList, MessageDat
                                              HEAPID_WORLD_TRADE);
         }
     }
-    ListMenuCore_AppendMessageOption(*menuList, messageManager, 0x85, BMPMENULIST_CANCEL, HEAPID_WORLD_TRADE);
+    ListMenuCore_AppendMessageOption(*menuList, messageManager, 0x85, BMP_MENU_LIST_CANCEL, HEAPID_WORLD_TRADE);
     return count + 1;
 }
 

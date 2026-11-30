@@ -359,7 +359,7 @@ BOOL ScriptCommand_BattleSubway_Tool(VM *vm, FieldScriptEnv *env) {
     BSubwayPlayData *playData = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_PLAY);
     u32 mode = BSubwayPlayData_GetData(playData, BATTLE_SUBWAY_PLAY_MODE, NULL);
     BSubwayScoreData *score = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
-    void *data3A = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_3A);
+    void *data3A = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_WIFI);
     Field *field = GSYS_GetField(gsys);
     u16 cmd = VM_Read16(vm);
     u16 operand0 = ScriptReadAny(vm, env);
@@ -1344,7 +1344,8 @@ static void BSubway_PlacePassengers(BSubwayScriptWork *bsw, GameData *gameData, 
     if (mode == BATTLE_SUBWAY_MODE_WIFI) {
         const BSubwayActorPosition *pos = sActorPositions;
         BSubwayWifiLeader *list = BSubwayWifiData_AllocLeaders(
-            SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAME_EVENT);
+            SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_WIFI),
+            HEAPID_GAME_EVENT);
         int count = BSubwayWifiLeader_CountList(list);
         BSubwayWifiLeader *record;
         FieldActor *actor;

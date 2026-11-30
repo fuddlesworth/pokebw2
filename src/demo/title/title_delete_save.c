@@ -182,7 +182,7 @@ static void DeleteSave_Ask(DeleteSaveWork *work, u32 *state) {
         DeleteSave_Print(work, MESSAGE_NO_WAY_TO_RECOVER);
         *state = STATE_PRINT_WARNING;
         break;
-    case BMPMENU_CANCEL:
+    case BMP_MENU_CANCEL:
         DeleteSave_WipeOut();
         *state = STATE_WAIT_WIPE_OUT;
         break;
@@ -202,7 +202,7 @@ static void DeleteSave_AskAgain(DeleteSaveWork *work, u32 *state) {
         DeleteSave_Print(work, MESSAGE_DELETING);
         *state = STATE_DELETE;
         break;
-    case BMPMENU_CANCEL:
+    case BMP_MENU_CANCEL:
         DeleteSave_WipeOut();
         *state = STATE_WAIT_WIPE_OUT;
         break;

@@ -79,7 +79,9 @@ typedef enum {
     PASS_POWER_EFFECT_EXP_DOWN,
     PASS_POWER_EFFECT_PRIZE_MONEY,
     PASS_POWER_EFFECT_CAPTURE,
+    // Only the empty Pass Power 46 has this effect, and its message is empty: an unused slot
     PASS_POWER_EFFECT_11,
+    // Only the empty Pass Powers 47 and 48 have this effect, and its message is empty: an unused slot
     PASS_POWER_EFFECT_12,
     PASS_POWER_EFFECT_EXPLORING,
     PASS_POWER_EFFECT_GROTTO,

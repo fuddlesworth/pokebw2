@@ -55,8 +55,8 @@ typedef DWCstAccFriendData DWCFriendData;
 #define DWC_ACC_FRIENDDATA_GS_PROFILE_ID 3
 
 // The flags above the kind. Only a profile ID gets the first, once the server has confirmed it. The second marks a
-// buddy, a friend whose status DWCRap reads (DWCRap_UpdateFriendStatus does it for confirmed profile IDs with it); the
-// code sets and clears the other two one by one
+// buddy, a friend whose status DWCRap reads (DWCWrapper_UpdateFriendStatus does it for confirmed profile IDs with it);
+// the code sets and clears the other two one by one
 #define DWC_ACC_FRIENDDATA_ISBUDDY 0x4
 #define DWC_FRIEND_FLAG_BUDDY 0x8
 #define DWC_FRIEND_FLAG_4 0x10

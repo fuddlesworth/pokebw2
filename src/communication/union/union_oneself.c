@@ -143,26 +143,26 @@ static const UnionSituStep sUnionSituSteps[] = {
     { NULL, UnionOneself_StepAnswerMember, NULL }, // UNION_STEP_ANSWER_MEMBER
     { NULL, UnionOneself_StepCardRun, NULL }, // UNION_STEP_CARD
     { NULL, UnionOneself_StepJoinRun, NULL }, // UNION_STEP_JOIN_DRAW
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_0
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_1
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_2
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_3
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_4
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_5
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_6
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_7
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_8
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_9
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_10
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_11
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_12
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_13
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_14
-    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_BATTLE_15
-    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI_0
-    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI_1
-    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI_2
-    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI_3
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_SINGLE
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_SINGLE_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_SINGLE_FLAT
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_SINGLE_FLAT_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_DOUBLE
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_DOUBLE_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_DOUBLE_FLAT
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_DOUBLE_FLAT_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_TRIPLE
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_TRIPLE_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_TRIPLE_FLAT
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_TRIPLE_FLAT_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_ROTATION
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_ROTATION_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_ROTATION_FLAT
+    { NULL, UnionOneself_StepColosseumChildRun, NULL }, // UNION_STEP_JOIN_ROTATION_FLAT_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI
+    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI_NO_LAUNCHER
+    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI_FLAT
+    { NULL, UnionOneself_StepColosseumParentRun, NULL }, // UNION_STEP_JOIN_MULTI_FLAT_NO_LAUNCHER
     { NULL, UnionOneself_StepTradeRun, NULL }, // UNION_STEP_TRADE
     { NULL, UnionOneself_StepJoinRun, NULL }, // UNION_STEP_JOIN_SPIN_TRADE
     { NULL, UnionOneself_StepLeaveRun, NULL }, // UNION_STEP_LEAVE_2
@@ -1926,16 +1926,16 @@ static BOOL UnionOneself_StepRecruitRun(UnionSystem *unisys, UnionSelf *situ, Fi
                     situ->mycomm.joinedRecruit = 1;
                     switch (situ->mycomm.chosenActivity) {
                     case UNION_ACTIVITY_MULTI:
-                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI_0);
+                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI);
                         break;
                     case UNION_ACTIVITY_MULTI_NO_LAUNCHER:
-                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI_1);
+                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI_NO_LAUNCHER);
                         break;
                     case UNION_ACTIVITY_MULTI_FLAT:
-                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI_2);
+                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI_FLAT);
                         break;
                     case UNION_ACTIVITY_MULTI_FLAT_NO_LAUNCHER:
-                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI_3);
+                        UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_MULTI_FLAT_NO_LAUNCHER);
                         break;
                     case UNION_ACTIVITY_DRAW:
                         UnionOneself_SetNextStep(unisys, UNION_STEP_JOIN_DRAW);

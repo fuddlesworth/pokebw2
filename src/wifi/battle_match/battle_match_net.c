@@ -590,14 +590,14 @@ WifiBattleMatchNet *WifiBattleMatchNet_Create(WifiBattleMatchNetData *data, Game
     }
     NetCommand_AddTable(WIFI_BATTLE_MATCH_NET_COMMAND_INFO, sNetCommands, NELEMS(sNetCommands), work);
     GFL_NetSetMPSendEnabled(0);
-    DWCRap_SetErrorFunc(WifiBattleMatchNet_OnDwcError, work);
-    DWCRap_SetEventFunc(WifiBattleMatchNet_OnDwcEvent, work);
+    DWCWrapper_SetErrorFunc(WifiBattleMatchNet_OnDwcError, work);
+    DWCWrapper_SetEventFunc(WifiBattleMatchNet_OnDwcEvent, work);
     return work;
 }
 
 void WifiBattleMatchNet_Delete(WifiBattleMatchNet *work) {
-    DWCRap_SetEventFunc(NULL, NULL);
-    DWCRap_SetErrorFunc(NULL, NULL);
+    DWCWrapper_SetEventFunc(NULL, NULL);
+    DWCWrapper_SetErrorFunc(NULL, NULL);
     NetCommand_RemoveTable(WIFI_BATTLE_MATCH_NET_COMMAND_INFO);
     GFL_HeapFree(work->record);
     GFL_HeapFree(work);
@@ -629,20 +629,20 @@ u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *work, u32 deferErrorScreen
                 GFL_NetErrorShowWifi(0x29);
             }
         }
-        switch (DWCRapCommon_CheckError(deferErrorScreen, reportPeerDisconnect)) {
-        case DWCRAP_RESULT_OK:
+        switch (DWCWrapperCommon_CheckError(deferErrorScreen, reportPeerDisconnect)) {
+        case DWC_WRAPPER_RESULT_OK:
             result = WIFI_BATTLE_MATCH_RESULT_OK;
             break;
-        case DWCRAP_RESULT_DISCONNECTED:
+        case DWC_WRAPPER_RESULT_DISCONNECTED:
             result = WIFI_BATTLE_MATCH_RESULT_DISCONNECTED;
             break;
-        case DWCRAP_RESULT_FAILED:
+        case DWC_WRAPPER_RESULT_FAILED:
             result = WIFI_BATTLE_MATCH_RESULT_FAILED;
             break;
-        case DWCRAP_RESULT_NET_ERROR:
+        case DWC_WRAPPER_RESULT_NET_ERROR:
             result = WIFI_BATTLE_MATCH_RESULT_NET_ERROR;
             break;
-        case DWCRAP_RESULT_TIMEOUT:
+        case DWC_WRAPPER_RESULT_TIMEOUT:
             result = WIFI_BATTLE_MATCH_RESULT_TIMEOUT;
             break;
         }
@@ -795,9 +795,9 @@ void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *work, u32 mode, u32 modeO
 u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *work) {
     switch (work->matchState) {
     case WIFI_BATTLE_MATCH_MATCH_SEQUENCE_START_QUERY:
-        if (DWCRap_StartMatchQuery(work->matchQuery, 2, work->evalFunction, work)) {
+        if (DWCWrapper_StartMatchQuery(work->matchQuery, 2, work->evalFunction, work)) {
             NetState_WaitWifiMatch();
-            DWCRap_SetVoiceChatEnabled(0);
+            DWCWrapper_SetVoiceChatEnabled(0);
             work->matchState = WIFI_BATTLE_MATCH_MATCH_SEQUENCE_QUERY_STARTED;
         } else {
             NetState_WifiDisconnect(TRUE);
@@ -936,7 +936,7 @@ BOOL WifiBattleMatchNet_EndMain(WifiBattleMatchNet *work) {
 }
 
 BOOL WifiBattleMatchNet_SendCancelSearch(WifiBattleMatchNet *work) {
-    if (DWCRap_IsConnected()) {
+    if (DWCWrapper_IsConnected()) {
         return GFL_NetSendCommand(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_NET_COMMAND_CANCEL_SEARCH, 4,
                                   &sCancelSearchData);
     }

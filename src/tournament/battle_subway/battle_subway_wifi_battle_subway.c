@@ -868,7 +868,7 @@ static void WifiBSubwayUpload_OnError(void *data, int code, int type, int error)
 static void WifiBSubwayUpload_CheckPokemon(WifiBSubwayUpload *upload, WifiBSubwayError *error, void *loginBuffer,
                                            HeapID heapId) {
     upload->nhttp = NHttpRap_Create(heapId, PlayerInfo_GetProfileId(upload->playerInfo), loginBuffer);
-    DWCRap_SetErrorFunc(WifiBSubwayUpload_OnError, upload);
+    DWCWrapper_SetErrorFunc(WifiBSubwayUpload_OnError, upload);
     NHttpRap_BeginPost(upload->nhttp, heapId, sizeof(upload->player.pokemon), 4);
     NHttpRap_AddPostData(upload->nhttp, upload->player.pokemon, sizeof(upload->player.pokemon));
     upload->pokemonCount = TEAM_POKEMON_COUNT;
@@ -892,7 +892,7 @@ static u32 WifiBSubwayUpload_WaitCheckPokemon(WifiBSubwayUpload *upload, WifiBSu
         NHttpRap_FreePostData(upload->nhttp);
         NHttpRap_Destroy(upload->nhttp);
         upload->nhttp = NULL;
-        DWCRap_SetErrorFunc(NULL, NULL);
+        DWCWrapper_SetErrorFunc(NULL, NULL);
         return CHECK_RESULT_NG;
     }
     if (poll != 0) {
@@ -932,7 +932,7 @@ static u32 WifiBSubwayUpload_WaitCheckPokemon(WifiBSubwayUpload *upload, WifiBSu
         NHttpRap_FreePostData(upload->nhttp);
         NHttpRap_Destroy(upload->nhttp);
         upload->nhttp = NULL;
-        DWCRap_SetErrorFunc(NULL, NULL);
+        DWCWrapper_SetErrorFunc(NULL, NULL);
     }
     return result;
 }
@@ -946,7 +946,7 @@ static void WifiBSubwayUpload_ResetNickname(WifiBSubwayUpload *upload, int index
 
 static void WifiBSubwayUpload_CancelCheck(WifiBSubwayUpload *upload) {
     if (upload->nhttp != NULL) {
-        DWCRap_SetErrorFunc(NULL, NULL);
+        DWCWrapper_SetErrorFunc(NULL, NULL);
         NHttpRap_FreePostData(upload->nhttp);
         NHttpRap_Destroy(upload->nhttp);
         upload->nhttp = NULL;
@@ -1400,7 +1400,7 @@ static u32 WifiBSubway_DownloadTrainMain(WifiBSubwayWork *work, HeapID heapId) {
 
         if (result == CONFIRM_DIALOG_RESULT_YES) {
             return MODE_RESULT_CANCEL;
-        } else if (result == BMPMENU_CANCEL) {
+        } else if (result == BMP_MENU_CANCEL) {
             work->seq = TRAIN_PRINT_ROOM_PROMPT;
         }
         break;
@@ -1550,7 +1550,7 @@ static u32 WifiBSubway_DownloadLeadersMain(WifiBSubwayWork *work, HeapID heapId)
 
         if (result == CONFIRM_DIALOG_RESULT_YES) {
             return MODE_RESULT_CANCEL;
-        } else if (result == BMPMENU_CANCEL) {
+        } else if (result == BMP_MENU_CANCEL) {
             WifiBSubwayRoom_Init(&work->room);
             work->seq = LEADERS_PRINT_RANK_PROMPT;
         }
@@ -1604,7 +1604,7 @@ static BOOL WifiBSubway_WaitDisconnect(WifiBSubwayWork *work) {
 // Prints the message of the screen's own error and returns TRUE; an error of the Wi-Fi library or the network is left
 // to the error screen
 static BOOL WifiBSubway_PrintError(WifiBSubwayWork *work) {
-    if (DWCRapCommon_CheckError(TRUE, FALSE)) {
+    if (DWCWrapperCommon_CheckError(TRUE, FALSE)) {
         return FALSE;
     }
     if (GFL_NetErrorCheck()) {
@@ -1827,13 +1827,13 @@ static void WifiBSubwayView_StartYesNumber(WifiBSubwayView *view) {
         ShopUI_CreateConfirmDialog(&sWifiBSubwayYesNoSetup, view->yesNoFrameChars, FRAME_PALETTE, 0, view->heapId);
 }
 
-// Returns 0 for yes, BMPMENU_CANCEL for no, also when there is no menu, and BMPMENU_NULL until the player answers
+// Returns 0 for yes, BMP_MENU_CANCEL for no, also when there is no menu, and BMP_MENU_NULL until the player answers
 static u32 WifiBSubwayView_UpdateYesNumber(WifiBSubwayView *view) {
-    u32 result = BMPMENU_CANCEL;
+    u32 result = BMP_MENU_CANCEL;
 
     if (view->yesNumber != NULL) {
         result = ConfirmDialog_Update(view->yesNumber);
-        if (result != BMPMENU_NULL) {
+        if (result != BMP_MENU_NULL) {
             view->yesNumber = NULL;
         }
     }

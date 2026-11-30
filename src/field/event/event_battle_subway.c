@@ -601,7 +601,7 @@ GameEvent *EventBSubwayLeaderMessage_Create(GameSystem *gsys, u16 index, u16 act
     data->pos.y += offset.y;
     data->pos.z += offset.z;
     leaders = BSubwayWifiData_AllocLeaders(
-        SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_3A), HEAPID_GAME_EVENT);
+        SaveControl_GetBlockPtr(GameData_GetSaveControl(gameData), SAVE_BLOCK_BATTLE_SUBWAY_WIFI), HEAPID_GAME_EVENT);
     data->stringBuffer = EasyChatData_ToString(&leaders[index].message, HEAPID_GAME_EVENT);
     GFL_HeapFree(leaders);
     ActorMessageWindow_GetBalloonTailParams(windowPosition, &windowX, &windowY);

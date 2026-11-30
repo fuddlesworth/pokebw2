@@ -497,7 +497,7 @@ u32 MysteryYesNo_Update(MysteryYesNumber *menu) {
 
     PrintWindow_Flush(&menu->printWindow, menu->queue);
     result = BmpMenuList_Update(menu->menu);
-    if (result == BMPMENULIST_CANCEL) {
+    if (result == BMP_MENU_LIST_CANCEL) {
         result = BmpMenuList_GetParam(menu->menu, 2) - 1;
     }
     return result;

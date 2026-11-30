@@ -152,7 +152,8 @@ u32 GetTileTypeAtPosition(FieldG3DMapper *mapper, const VecFx32 *position);
 enum {
     TILE_CLASS_NORMAL = 0x00,
     TILE_CLASS_PUDDLE = 0x02,
-    TILE_CLASS_03 = 0x03,
+    // Battle terrain 1, ground (Camouflage makes the user Ground-type), in caves and on routes
+    TILE_CLASS_GROUND = 0x03,
     // Grass, a single and a double battle's, each in three kinds (swan's A, B and C, the first unlettered); B's
     // effect changes in winter
     TILE_CLASS_GRASS = 0x04,
@@ -176,13 +177,15 @@ enum {
     TILE_CLASS_16 = 0x16,
     TILE_CLASS_SPLASH_WATER = 0x17,
     TILE_CLASS_ICE = 0x18,
-    TILE_CLASS_SAND_19 = 0x19,
+    // Sand's footsteps without sand's battle intro, on the beaches of Routes 13, 18, 21 and 22 and Humilau City
+    TILE_CLASS_BEACH_SAND = 0x19,
     TILE_CLASS_MIRROR_FLOOR = 0x1b,
     TILE_CLASS_SWAMP = 0x1c,
     // A hole that Strength's boulders fill
     TILE_CLASS_STRENGTH_HOLE = 0x1d,
     TILE_CLASS_MUD = 0x1e,
-    TILE_CLASS_1F = 0x1f,
+    // Battle terrain 0, grass, where the tall grass classes have 5, and no encounters
+    TILE_CLASS_SHORT_GRASS = 0x1f,
     // The bridges, where flying Pokémon's shadows appear
     TILE_CLASS_BRIDGE = 0x20,
     TILE_CLASS_GRASS_C = 0x21,
@@ -196,7 +199,7 @@ enum {
     TILE_CLASS_ELECTRIC_FIELD = 0x30,
     TILE_CLASS_ELECTRIC_ROCK = 0x32,
     // Water to surf on: the sea's and the rivers' (TILE_CLASS_WATER), the caves' and ponds' (0x3d) and others
-    TILE_CLASS_WATER_3D = 0x3d,
+    TILE_CLASS_STILL_WATER = 0x3d,
     TILE_CLASS_WATER_3E = 0x3e,
     TILE_CLASS_WATER = 0x3f,
     TILE_CLASS_WATERFALL = 0x40,

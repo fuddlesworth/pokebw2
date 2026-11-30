@@ -522,7 +522,7 @@ BOOL KeySystemMessageWindowGroup_IsDone(KeySystemMessageWindowGroup *group);
 KeySystemMenu *KeySystemMenu_Create(const KeySystemMenuSetup *setup, HeapID heapId);
 KeySystemMenu *KeySystemMenu_CreateAt(const KeySystemMenuSetup *setup, u8 x, u8 y, u8 width, u8 height, HeapID heapId);
 void KeySystemMenu_Free(KeySystemMenu *menu);
-// Returns the chosen item, the cancel value or BMPMENULIST_NULL
+// Returns the chosen item, the cancel value or BMP_MENU_LIST_NULL
 s32 KeySystemMenu_Update(KeySystemMenu *menu);
 BOOL KeySystemMenu_UpdatePrint(KeySystemMenu *menu);
 KeySystemList *KeySystemList_Create(const KeySystemListSetup *setup, HeapID heapId);

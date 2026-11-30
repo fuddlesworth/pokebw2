@@ -20,41 +20,42 @@
 
 #define _MATCHSTRINGNUM 0x80
 #define MYDWC_STATUS_DATA_SIZE_MAX 0x20
-#define DWCRAP_FRIEND_MAX 32
-#define DWCRAP_NETID_MAX 2
+#define DWC_WRAPPER_FRIEND_MAX 32
+#define DWC_WRAPPER_NETID_MAX 2
 
 // The states of the connection, in the work's state
 typedef enum {
-    DWCRAP_STATE_INIT,
-    DWCRAP_STATE_INET,
-    DWCRAP_STATE_LOGIN_WAIT,
-    DWCRAP_STATE_LOGIN,
-    DWCRAP_STATE_SERVERS,
-    DWCRAP_STATE_FRIENDS,
-    DWCRAP_STATE_READY,
-    DWCRAP_STATE_MATCHING,
-    DWCRAP_STATE_MATCH_CANCEL,
-    DWCRAP_STATE_CONNECTED,
-    DWCRAP_STATE_CONNECTED_IDLE,
-    DWCRAP_STATE_MATCH_ENDED,
-    DWCRAP_STATE_MATCH_FAILED,
-    DWCRAP_STATE_MATCH_FAILED_END,
-    DWCRAP_STATE_ERROR,
-    DWCRAP_STATE_15,
-    DWCRAP_STATE_SERVER_ERROR,
-    DWCRAP_STATE_KICKED,
-    DWCRAP_STATE_CLOSED,
-    DWCRAP_STATE_ENDING,
-    DWCRAP_STATE_ENDED,
-} DWCRapState;
+    DWC_WRAPPER_STATE_INIT,
+    DWC_WRAPPER_STATE_INET,
+    DWC_WRAPPER_STATE_LOGIN_WAIT,
+    DWC_WRAPPER_STATE_LOGIN,
+    DWC_WRAPPER_STATE_SERVERS,
+    DWC_WRAPPER_STATE_FRIENDS,
+    DWC_WRAPPER_STATE_READY,
+    DWC_WRAPPER_STATE_MATCHING,
+    DWC_WRAPPER_STATE_MATCH_CANCEL,
+    DWC_WRAPPER_STATE_CONNECTED,
+    DWC_WRAPPER_STATE_CONNECTED_IDLE,
+    DWC_WRAPPER_STATE_MATCH_ENDED,
+    DWC_WRAPPER_STATE_MATCH_FAILED,
+    DWC_WRAPPER_STATE_MATCH_FAILED_END,
+    DWC_WRAPPER_STATE_ERROR,
+    // Never set or tested
+    DWC_WRAPPER_STATE_15,
+    DWC_WRAPPER_STATE_SERVER_ERROR,
+    DWC_WRAPPER_STATE_KICKED,
+    DWC_WRAPPER_STATE_CLOSED,
+    DWC_WRAPPER_STATE_ENDING,
+    DWC_WRAPPER_STATE_ENDED,
+} DWCWrapperState;
 
 // How the match was started, in the work's matchType: with anybody (a query or a key), as the server of a friends'
 // match, or as a friend joining one
 typedef enum {
-    DWCRAP_MATCH_ANYBODY,
-    DWCRAP_MATCH_SERVER,
-    DWCRAP_MATCH_FRIEND,
-} DWCRapMatchType;
+    DWC_WRAPPER_MATCH_ANYBODY,
+    DWC_WRAPPER_MATCH_SERVER,
+    DWC_WRAPPER_MATCH_FRIEND,
+} DWCWrapperMatchType;
 
 // The work of the connection, 0x7ac bytes
 typedef struct {
@@ -70,29 +71,29 @@ typedef struct {
     DWCInetControl inetControl;
     void *recvBuf[2];
     // Errors that came up in the library, until they are given to the game
-    int pendingCode[DWCRAP_FRIEND_MAX];
-    int pendingParam[DWCRAP_FRIEND_MAX];
+    int pendingCode[DWC_WRAPPER_FRIEND_MAX];
+    int pendingParam[DWC_WRAPPER_FRIEND_MAX];
     GFLNetRecvFunction parentRecvFunction;
     GFLNetRecvFunction childRecvFunction;
-    DWCRapDisconnectFunc disconnectFunction;
+    DWCWrapperDisconnectFunc disconnectFunction;
     void *disconnectWork;
-    DWCRapErrorFunc errorFunction;
+    DWCWrapperErrorFunc errorFunction;
     void *errorWork;
-    DWCRapEventFunc eventFunction;
+    DWCWrapperEventFunc eventFunction;
     void *eventWork;
-    DWCRapConnectFunc connectFunction;
+    DWCWrapperConnectFunc connectFunction;
     void *connectWork;
-    DWCRapRequestFunc requestFunction;
+    DWCWrapperRequestFunc requestFunction;
     void (*kickFunction)(int code);
     char randommatchQuery[_MATCHSTRINGNUM];
     // What the library says of each friend, and the data they share about where they are
-    u8 friendStatus[DWCRAP_FRIEND_MAX];
-    char friendStatusData[DWCRAP_FRIEND_MAX][MYDWC_STATUS_DATA_SIZE_MAX];
+    u8 friendStatus[DWC_WRAPPER_FRIEND_MAX];
+    char friendStatusData[DWC_WRAPPER_FRIEND_MAX][MYDWC_STATUS_DATA_SIZE_MAX];
     u32 friendCheckIndex;
     int connectResult;
-    DWCRapState state;
+    DWCWrapperState state;
     int errorCode;
-    DWCRapMatchType matchType;
+    DWCWrapperMatchType matchType;
     int sending;
     int maxPlayers;
     u32 lastConnectBits;
@@ -103,7 +104,7 @@ typedef struct {
     int vctMode;
     s16 lastIndex;
     s16 vctEnabled;
-    int idleFrames[DWCRAP_NETID_MAX];
+    int idleFrames[DWC_WRAPPER_NETID_MAX];
     int retryCount;
     // Whether the peer's voice chat is on, from the bit 8 of its packets' headers, and this side's, sent there
     int peerVctReady;
@@ -131,72 +132,73 @@ typedef struct {
     u8 connected;
     u8 friendsMatchActive;
     u8 padding7AA[2];
-} DWCRapWork;
+} DWCWrapperWork;
 
-static DWCRapWork *_dWork;
+static DWCWrapperWork *_dWork;
 
 static const char sQueryFormat[] = "%s = '%s'";
 
-static void DWCRap_SetState(DWCRapState state);
-static void DWCRap_Delete(void);
-static u32 DWCRap_UpdateLogin(void);
-static void DWCRap_NewClientCallback(int index, void *param);
-static BOOL DWCRap_AttemptCallback(void *param);
-static void DWCRap_MatchFailed(void);
-static BOOL DWCRap_SendAck(const void *data, int size);
-static void DWCRap_FlushAck(void);
-static void DWCRap_LoginCallback(DWCError error, int profileId, void *param);
-static void DWCRap_TimeoutCallback(u8 aid, void *param);
-static void DWCRap_UpdateServersCallback(DWCError error, BOOL isChanged, void *param);
-static void DWCRap_FriendStatusCallback(int index, u8 status, const char *location, void *param);
-static void DWCRap_DeleteFriendCallback(int deleteIndex, int srcIndex, void *param);
-static void DWCRap_BuddyCallback(int index, void *param);
-static void DWCRap_ResetIdleFrames(void);
-static void DWCRap_SetRecvTimeouts(void);
-static void DWCRap_OnMatched(int index);
-static void DWCRap_MatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index, void *param);
-static int DWCRap_EvalCallback(int index, void *param);
-static void DWCRap_SendCallback(int size, u8 aid, void *param);
-static void DWCRap_SetPeerVctReady(u32 header);
-static void DWCRap_RecvCallback(u8 aid, u8 *data, int size, void *param);
-static void DWCRap_ClosedCallback(DWCError error, BOOL isLocal, BOOL isServer, u8 aid, int index, void *param);
-static u32 DWCRap_HandleError(void);
-static BOOL DWCRap_CanPing(void);
-static BOOL DWCRap_SendIdlePing(int index);
-static u32 DWCRap_Update(void);
-static void DWCRap_VctEndCallback(void);
-static void DWCRap_StartVct(HeapID heapId);
-static void DWCRap_UpdateFriendStatus(void);
-static void DWCRap_AnybodyMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index,
-                                          void *param);
-static void DWCRap_FriendMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index, void *param);
-static void DWCRap_ConnectedCallback(int index, void *param);
-static void DWCRap_FreeRecvBuffer(int aid);
-static void DWCRap_AllocRecvBuffer(int aid);
-static void DWCRap_FreeRecvBuffers(void);
-static void DWCRap_FlushPendingErrors(void);
+static void DWCWrapper_SetState(DWCWrapperState state);
+static void DWCWrapper_Delete(void);
+static u32 DWCWrapper_UpdateLogin(void);
+static void DWCWrapper_NewClientCallback(int index, void *param);
+static BOOL DWCWrapper_AttemptCallback(void *param);
+static void DWCWrapper_MatchFailed(void);
+static BOOL DWCWrapper_SendAck(const void *data, int size);
+static void DWCWrapper_FlushAck(void);
+static void DWCWrapper_LoginCallback(DWCError error, int profileId, void *param);
+static void DWCWrapper_TimeoutCallback(u8 aid, void *param);
+static void DWCWrapper_UpdateServersCallback(DWCError error, BOOL isChanged, void *param);
+static void DWCWrapper_FriendStatusCallback(int index, u8 status, const char *location, void *param);
+static void DWCWrapper_DeleteFriendCallback(int deleteIndex, int srcIndex, void *param);
+static void DWCWrapper_BuddyCallback(int index, void *param);
+static void DWCWrapper_ResetIdleFrames(void);
+static void DWCWrapper_SetRecvTimeouts(void);
+static void DWCWrapper_OnMatched(int index);
+static void DWCWrapper_MatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index, void *param);
+static int DWCWrapper_EvalCallback(int index, void *param);
+static void DWCWrapper_SendCallback(int size, u8 aid, void *param);
+static void DWCWrapper_SetPeerVctReady(u32 header);
+static void DWCWrapper_RecvCallback(u8 aid, u8 *data, int size, void *param);
+static void DWCWrapper_ClosedCallback(DWCError error, BOOL isLocal, BOOL isServer, u8 aid, int index, void *param);
+static u32 DWCWrapper_HandleError(void);
+static BOOL DWCWrapper_CanPing(void);
+static BOOL DWCWrapper_SendIdlePing(int index);
+static u32 DWCWrapper_Update(void);
+static void DWCWrapper_VctEndCallback(void);
+static void DWCWrapper_StartVct(HeapID heapId);
+static void DWCWrapper_UpdateFriendStatus(void);
+static void DWCWrapper_AnybodyMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index,
+                                              void *param);
+static void DWCWrapper_FriendMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index,
+                                             void *param);
+static void DWCWrapper_ConnectedCallback(int index, void *param);
+static void DWCWrapper_FreeRecvBuffer(int aid);
+static void DWCWrapper_AllocRecvBuffer(int aid);
+static void DWCWrapper_FreeRecvBuffers(void);
+static void DWCWrapper_FlushPendingErrors(void);
 
-static void DWCRap_SetState(DWCRapState state) {
+static void DWCWrapper_SetState(DWCWrapperState state) {
     _dWork->state = state;
 }
 
-BOOL DWCRap_IsInitialized(void) {
+BOOL DWCWrapper_IsInitialized(void) {
     if (_dWork) {
         return TRUE;
     }
     return FALSE;
 }
 
-int DWCRap_Init(DWCUserData *userData, DWCFriendData *friendList) {
+int DWCWrapper_Init(DWCUserData *userData, DWCFriendData *friendList) {
     GFLNetInitData *netInit = GFL_NetGetInitData();
     int i;
 
     GFL_ASSERT(_dWork == NULL);
-    _dWork = allocConfigDSSoftwareFeature(netInit->heapId, sizeof(DWCRapWork), "dwc_rap.c", 302);
-    for (i = 0; i < DWCRAP_FRIEND_MAX; i++) {
+    _dWork = allocConfigDSSoftwareFeature(netInit->heapId, sizeof(DWCWrapperWork), "dwc_rap.c", 302);
+    for (i = 0; i < DWC_WRAPPER_FRIEND_MAX; i++) {
         _dWork->pendingCode[i] = -1;
     }
-    DWCRap_SetState(DWCRAP_STATE_INIT);
+    DWCWrapper_SetState(DWC_WRAPPER_STATE_INIT);
     _dWork->vctMode = 0;
     _dWork->friendIndex = -1;
     _dWork->maxPlayers = netInit->maxConnectNumber;
@@ -209,22 +211,22 @@ int DWCRap_Init(DWCUserData *userData, DWCFriendData *friendList) {
     _dWork->userData = userData;
     _dWork->friendList = friendList;
     _dWork->connectArmed = 1;
-    for (i = 0; i < DWCRAP_FRIEND_MAX; i++) {
+    for (i = 0; i < DWC_WRAPPER_FRIEND_MAX; i++) {
         _dWork->friendStatus[i] = 0;
     }
     if (!DWC_CheckHasProfile(_dWork->userData)) {
-        return DWCRAP_INIT_NO_PROFILE;
+        return DWC_WRAPPER_INIT_NO_PROFILE;
     }
     if (!DWC_CheckValidConsole(_dWork->userData)) {
-        return DWCRAP_INIT_INVALID_CONSOLE;
+        return DWC_WRAPPER_INIT_INVALID_CONSOLE;
     }
-    return DWCRAP_INIT_OK;
+    return DWC_WRAPPER_INIT_OK;
 }
 
-static void DWCRap_Delete(void) {
+static void DWCWrapper_Delete(void) {
     if (_dWork != NULL) {
         GFL_NetGetInitData();
-        DWCRap_FreeRecvBuffers();
+        DWCWrapper_FreeRecvBuffers();
         GFL_NetFreeAligned32(_dWork);
         _dWork = NULL;
     }
@@ -232,34 +234,34 @@ static void DWCRap_Delete(void) {
 }
 
 // Connects to the internet, logs in, and updates the friend list
-static u32 DWCRap_UpdateLogin(void) {
+static u32 DWCWrapper_UpdateLogin(void) {
     OSOwnerInfo owner;
     DWCFriendData *friendList;
     int friendListLen;
     u32 result;
 
     switch (_dWork->state) {
-    case DWCRAP_STATE_INIT:
+    case DWC_WRAPPER_STATE_INIT:
         GFL_NetGetInitData();
         DWC_InitInetEx(&_dWork->inetControl, 2, 1, 20);
         DWC_ConnectInetAsync();
-        DWCRap_SetState(DWCRAP_STATE_INET);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_INET);
         _dWork->vctActive = 0;
         // fall through
-    case DWCRAP_STATE_INET:
+    case DWC_WRAPPER_STATE_INET:
         if (DWC_CheckInet()) {
             if (DWC_GetInetStatus() == DWC_CONNECTINET_STATE_CONNECTED) {
-                DWCRap_SetState(DWCRAP_STATE_LOGIN_WAIT);
+                DWCWrapper_SetState(DWC_WRAPPER_STATE_LOGIN_WAIT);
             } else {
-                DWCRap_SetState(DWCRAP_STATE_ERROR);
+                DWCWrapper_SetState(DWC_WRAPPER_STATE_ERROR);
             }
         } else {
             DWC_ProcessInet();
             break;
         }
         // fall through
-    case DWCRAP_STATE_LOGIN_WAIT:
-        result = DWCRap_HandleError();
+    case DWC_WRAPPER_STATE_LOGIN_WAIT:
+        result = DWCWrapper_HandleError();
         if (result != 0) {
             return result;
         }
@@ -274,65 +276,66 @@ static u32 DWCRap_UpdateLogin(void) {
             u16 name[2] = { 0, 0 };
 
             OS_GetOwnerInfo(&owner);
-            DWC_LoginAsync(name, NULL, DWCRap_LoginCallback, NULL);
+            DWC_LoginAsync(name, NULL, DWCWrapper_LoginCallback, NULL);
         }
-        DWCRap_SetState(DWCRAP_STATE_LOGIN);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_LOGIN);
         // fall through
-    case DWCRAP_STATE_LOGIN:
+    case DWC_WRAPPER_STATE_LOGIN:
         DWC_ProcessFriendsMatch();
         break;
-    case DWCRAP_STATE_SERVERS:
+    case DWC_WRAPPER_STATE_SERVERS:
         if (_dWork->friendList != NULL) {
-            if (!DWC_UpdateServersAsync(NULL, DWCRap_UpdateServersCallback, _dWork->userData,
-                                        DWCRap_FriendStatusCallback, &_dWork, DWCRap_DeleteFriendCallback, &_dWork)) {
+            if (!DWC_UpdateServersAsync(NULL, DWCWrapper_UpdateServersCallback, _dWork->userData,
+                                        DWCWrapper_FriendStatusCallback, &_dWork, DWCWrapper_DeleteFriendCallback,
+                                        &_dWork)) {
                 NetState_RecordError(0, 0, 0, 0x3ee);
             } else {
-                DWC_SetBuddyFriendCallback(DWCRap_BuddyCallback, NULL);
+                DWC_SetBuddyFriendCallback(DWCWrapper_BuddyCallback, NULL);
                 DWC_ProcessFriendsMatch();
             }
         }
-        DWCRap_SetState(DWCRAP_STATE_FRIENDS);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_FRIENDS);
         break;
-    case DWCRAP_STATE_FRIENDS:
+    case DWC_WRAPPER_STATE_FRIENDS:
         DWC_ProcessFriendsMatch();
         if (_dWork->friendList == NULL) {
-            DWCRap_SetState(DWCRAP_STATE_READY);
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         }
         break;
-    case DWCRAP_STATE_READY:
+    case DWC_WRAPPER_STATE_READY:
         DWC_ProcessFriendsMatch();
         _dWork->errorCode = 0x3ef;
         return 0x3ef;
     }
-    return DWCRap_HandleError();
+    return DWCWrapper_HandleError();
 }
 
-void DWCRap_SetRecvFuncs(GFLNetRecvFunction parentFunction, GFLNetRecvFunction childFunction) {
+void DWCWrapper_SetRecvFuncs(GFLNetRecvFunction parentFunction, GFLNetRecvFunction childFunction) {
     _dWork->parentRecvFunction = parentFunction;
     _dWork->childRecvFunction = childFunction;
 }
 
-void DWCRap_SetRequestFunc(DWCRapRequestFunc func) {
+void DWCWrapper_SetRequestFunc(DWCWrapperRequestFunc func) {
     _dWork->requestFunction = func;
 }
 
-static void DWCRap_NewClientCallback(int index, void *param) {
+static void DWCWrapper_NewClientCallback(int index, void *param) {
 }
 
-static BOOL DWCRap_AttemptCallback(void *param) {
+static BOOL DWCWrapper_AttemptCallback(void *param) {
     return _dWork->acceptConnect;
 }
 
 // clang-format off
-BOOL DWCRap_StartMatch(const char *key, int numEntry, BOOL useQuery, int unused) {
+BOOL DWCWrapper_StartMatch(const char *key, int numEntry, BOOL useQuery, int unused) {
     int i;
     int ret;
 
     GFL_ASSERT(_dWork != NULL);
-    if (_dWork->state != DWCRAP_STATE_READY) {
+    if (_dWork->state != DWC_WRAPPER_STATE_READY) {
         return FALSE;
     }
-    DWCRap_FreeRecvBuffers();
+    DWCWrapper_FreeRecvBuffers();
     ret = DWC_AddMatchKeyString(0, "a", key);
     GFL_ASSERT(ret!=0);
     MI_CpuFill8(_dWork->randommatchQuery, 0, _MATCHSTRINGNUM);
@@ -345,47 +348,47 @@ BOOL DWCRap_StartMatch(const char *key, int numEntry, BOOL useQuery, int unused)
         DWC_AddMatchKeyString(1, _dWork->randommatchQuery, _dWork->randommatchQuery);
     }
     for (i = 0; i < numEntry; i++) {
-        DWCRap_AllocRecvBuffer(i);
+        DWCWrapper_AllocRecvBuffer(i);
     }
-    DWCRap_SetState(DWCRAP_STATE_MATCHING);
+    DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCHING);
     _dWork->maxPlayers = numEntry;
-    if (!DWC_ConnectToAnybodyAsync(2, numEntry, _dWork->randommatchQuery, DWCRap_MatchedCallback, GFL_NetGetWork(),
-                             DWCRap_NewClientCallback, GFL_NetGetWork(), DWCRap_EvalCallback, GFL_NetGetWork(),
-                             DWCRap_AttemptCallback, &_dWork->connectResult, GFL_NetGetWork())) {
+    if (!DWC_ConnectToAnybodyAsync(2, numEntry, _dWork->randommatchQuery, DWCWrapper_MatchedCallback, GFL_NetGetWork(),
+                             DWCWrapper_NewClientCallback, GFL_NetGetWork(), DWCWrapper_EvalCallback, GFL_NetGetWork(),
+                             DWCWrapper_AttemptCallback, &_dWork->connectResult, GFL_NetGetWork())) {
         return FALSE;
     }
-    _dWork->matchType = DWCRAP_MATCH_ANYBODY;
-    DWC_SetUserSendCallback(DWCRap_SendCallback, 0);
-    DWC_SetUserRecvCallback(DWCRap_RecvCallback, 0);
-    DWC_SetConnectionClosedCallback(DWCRap_ClosedCallback, 0);
-    DWC_SetUserRecvTimeoutCallback(DWCRap_TimeoutCallback, 0);
+    _dWork->matchType = DWC_WRAPPER_MATCH_ANYBODY;
+    DWC_SetUserSendCallback(DWCWrapper_SendCallback, 0);
+    DWC_SetUserRecvCallback(DWCWrapper_RecvCallback, 0);
+    DWC_SetConnectionClosedCallback(DWCWrapper_ClosedCallback, 0);
+    DWC_SetUserRecvTimeoutCallback(DWCWrapper_TimeoutCallback, 0);
     _dWork->sending = 0;
     _dWork->connectArmed = 1;
     return TRUE;
 }
 
-BOOL DWCRap_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallback evalFunction, void *evalWork) {
+BOOL DWCWrapper_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallback evalFunction, void *evalWork) {
     int i;
 
     GFL_ASSERT(_dWork != NULL);
-    if (_dWork->state != DWCRAP_STATE_READY) {
+    if (_dWork->state != DWC_WRAPPER_STATE_READY) {
         return FALSE;
     }
-    DWCRap_FreeRecvBuffers();
+    DWCWrapper_FreeRecvBuffers();
     for (i = 0; i < numEntry; i++) {
-        DWCRap_AllocRecvBuffer(i);
+        DWCWrapper_AllocRecvBuffer(i);
     }
-    DWCRap_SetState(DWCRAP_STATE_MATCHING);
+    DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCHING);
     _dWork->maxPlayers = numEntry;
-    if (!DWC_ConnectToAnybodyAsync(1, numEntry, query, DWCRap_MatchedCallback, NULL, DWCRap_NewClientCallback, NULL,
+    if (!DWC_ConnectToAnybodyAsync(1, numEntry, query, DWCWrapper_MatchedCallback, NULL, DWCWrapper_NewClientCallback, NULL,
                              evalFunction, evalWork, NULL, NULL, NULL)) {
         return FALSE;
     }
-    _dWork->matchType = DWCRAP_MATCH_ANYBODY;
-    DWC_SetUserSendCallback(DWCRap_SendCallback, 0);
-    DWC_SetUserRecvCallback(DWCRap_RecvCallback, 0);
-    DWC_SetConnectionClosedCallback(DWCRap_ClosedCallback, 0);
-    DWC_SetUserRecvTimeoutCallback(DWCRap_TimeoutCallback, 0);
+    _dWork->matchType = DWC_WRAPPER_MATCH_ANYBODY;
+    DWC_SetUserSendCallback(DWCWrapper_SendCallback, 0);
+    DWC_SetUserRecvCallback(DWCWrapper_RecvCallback, 0);
+    DWC_SetConnectionClosedCallback(DWCWrapper_ClosedCallback, 0);
+    DWC_SetUserRecvTimeoutCallback(DWCWrapper_TimeoutCallback, 0);
     _dWork->sending = 0;
     _dWork->connectArmed = 1;
     _dWork->errorCode = 0x3ef;
@@ -393,84 +396,84 @@ BOOL DWCRap_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCallba
 }
 // clang-format on
 
-static void DWCRap_MatchFailed(void) {
-    if (_dWork->state == DWCRAP_STATE_MATCH_FAILED) {
-        DWCRap_SetState(DWCRAP_STATE_MATCH_FAILED_END);
+static void DWCWrapper_MatchFailed(void) {
+    if (_dWork->state == DWC_WRAPPER_STATE_MATCH_FAILED) {
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCH_FAILED_END);
     } else {
-        DWCRap_SetState(DWCRAP_STATE_MATCH_ENDED);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCH_ENDED);
     }
 }
 
-int DWCRap_Process(int cancelMatch) {
+int DWCWrapper_Process(int cancelMatch) {
     u32 result;
 
-    DWCRap_FlushAck();
+    DWCWrapper_FlushAck();
     switch (_dWork->state) {
-    case DWCRAP_STATE_INIT:
-    case DWCRAP_STATE_INET:
-    case DWCRAP_STATE_LOGIN_WAIT:
-    case DWCRAP_STATE_LOGIN:
-    case DWCRAP_STATE_SERVERS:
-    case DWCRAP_STATE_FRIENDS:
-        return DWCRap_UpdateLogin();
-    case DWCRAP_STATE_MATCHING:
+    case DWC_WRAPPER_STATE_INIT:
+    case DWC_WRAPPER_STATE_INET:
+    case DWC_WRAPPER_STATE_LOGIN_WAIT:
+    case DWC_WRAPPER_STATE_LOGIN:
+    case DWC_WRAPPER_STATE_SERVERS:
+    case DWC_WRAPPER_STATE_FRIENDS:
+        return DWCWrapper_UpdateLogin();
+    case DWC_WRAPPER_STATE_MATCHING:
         if (cancelMatch != 0) {
-            DWCRap_SetState(DWCRAP_STATE_MATCH_CANCEL);
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCH_CANCEL);
         }
-        if (_dWork->matchType == DWCRAP_MATCH_FRIEND && _dWork->friendIndex >= 0 &&
-            _dWork->friendStatus[_dWork->friendIndex] != DWCRAP_FRIEND_STATUS_JOINABLE) {
-            DWCRap_SetState(DWCRAP_STATE_MATCH_FAILED);
+        if (_dWork->matchType == DWC_WRAPPER_MATCH_FRIEND && _dWork->friendIndex >= 0 &&
+            _dWork->friendStatus[_dWork->friendIndex] != DWC_WRAPPER_FRIEND_STATUS_JOINABLE) {
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCH_FAILED);
         }
         break;
-    case DWCRAP_STATE_MATCH_CANCEL:
-    case DWCRAP_STATE_MATCH_FAILED:
+    case DWC_WRAPPER_STATE_MATCH_CANCEL:
+    case DWC_WRAPPER_STATE_MATCH_FAILED:
         DWC_CloseAllConnectionsHard();
-        DWCRap_MatchFailed();
+        DWCWrapper_MatchFailed();
         break;
-    case DWCRAP_STATE_CONNECTED: {
+    case DWC_WRAPPER_STATE_CONNECTED: {
         GFLNetInitData *netInit = GFL_NetGetInitData();
 
         if (_dWork->vctEnabled != 0) {
-            DWCRap_StartVct(netInit->heapId);
+            DWCWrapper_StartVct(netInit->heapId);
         }
         _dWork->vctReady = 0;
-        DWCRap_SetState(DWCRAP_STATE_CONNECTED_IDLE);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_CONNECTED_IDLE);
         _dWork->errorCode = 1000;
         return 1000;
     }
-    case DWCRAP_STATE_MATCH_ENDED:
-        DWCRap_SetState(DWCRAP_STATE_READY);
+    case DWC_WRAPPER_STATE_MATCH_ENDED:
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         _dWork->sending = 0;
         _dWork->lastNetId = -1;
         _dWork->errorCode = 0x3e9;
         return 0x3e9;
-    case DWCRAP_STATE_MATCH_FAILED_END:
-        DWCRap_SetState(DWCRAP_STATE_READY);
+    case DWC_WRAPPER_STATE_MATCH_FAILED_END:
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         _dWork->sending = 0;
         _dWork->lastNetId = -1;
         _dWork->errorCode = 0x3ea;
         return 0x3ea;
-    case DWCRAP_STATE_ERROR:
-        return DWCRap_HandleError();
-    case DWCRAP_STATE_CLOSED:
+    case DWC_WRAPPER_STATE_ERROR:
+        return DWCWrapper_HandleError();
+    case DWC_WRAPPER_STATE_CLOSED:
         if (_dWork->vctActive == 0) {
             DWC_CloseAllConnectionsHard();
-            DWCRap_SetState(DWCRAP_STATE_ENDING);
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_ENDING);
             break;
         }
         // fall through
-    case DWCRAP_STATE_READY:
-        result = DWCRap_Update();
+    case DWC_WRAPPER_STATE_READY:
+        result = DWCWrapper_Update();
         if (result == 0) {
             _dWork->errorCode = 0x3ef;
             return 0x3ef;
         }
         return result;
     }
-    return DWCRap_Update();
+    return DWCWrapper_Update();
 }
 
-BOOL DWCRap_SendPacket(const void *data, int size, int type) {
+BOOL DWCWrapper_SendPacket(const void *data, int size, int type) {
     u16 netIds;
 
     if (size >= 0x100) {
@@ -492,18 +495,18 @@ BOOL DWCRap_SendPacket(const void *data, int size, int type) {
     return TRUE;
 }
 
-static BOOL DWCRap_SendAck(const void *data, int size) {
-    if (DWCRap_SendPacket(data, size, DWCRAP_PACKET_ACK)) {
+static BOOL DWCWrapper_SendAck(const void *data, int size) {
+    if (DWCWrapper_SendPacket(data, size, DWC_WRAPPER_PACKET_ACK)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL DWCRap_Send(const void *data, int size) {
+BOOL DWCWrapper_Send(const void *data, int size) {
     if (_dWork->sendReady == 0) {
         return FALSE;
     }
-    if (!DWCRap_SendPacket(data, size, DWCRAP_PACKET_DATA)) {
+    if (!DWCWrapper_SendPacket(data, size, DWC_WRAPPER_PACKET_DATA)) {
         return FALSE;
     }
     _dWork->sendReady = 0;
@@ -513,54 +516,54 @@ BOOL DWCRap_Send(const void *data, int size) {
     return TRUE;
 }
 
-static void DWCRap_FlushAck(void) {
+static void DWCWrapper_FlushAck(void) {
     if (_dWork->ackPending != 0) {
         u32 data = 0;
 
-        if (DWCRap_SendAck(&data, 4)) {
+        if (DWCWrapper_SendAck(&data, 4)) {
             _dWork->ackPending = 0;
         }
     }
 }
 
-static void DWCRap_LoginCallback(DWCError error, int profileId, void *param) {
+static void DWCWrapper_LoginCallback(DWCError error, int profileId, void *param) {
     if (DWC_CheckDirtyFlag(_dWork->userData)) {
         DWC_ClearDirtyFlag(_dWork->userData);
         _dWork->userDataDirty = 1;
     }
     if (error == 0) {
-        DWCRap_SetState(DWCRAP_STATE_SERVERS);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_SERVERS);
     } else {
-        DWCRap_SetState(DWCRAP_STATE_ERROR);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_ERROR);
     }
 }
 
-static void DWCRap_TimeoutCallback(u8 aid, void *param) {
-    if (aid < DWCRAP_NETID_MAX) {
+static void DWCWrapper_TimeoutCallback(u8 aid, void *param) {
+    if (aid < DWC_WRAPPER_NETID_MAX) {
         if (_dWork->connected != 0) {
             DWC_CloseAllConnectionsHard();
             _dWork->lastNetId = -1;
-            DWCRap_SetState(DWCRAP_STATE_ENDED);
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_ENDED);
         }
     }
 }
 
-static void DWCRap_UpdateServersCallback(DWCError error, BOOL isChanged, void *param) {
+static void DWCWrapper_UpdateServersCallback(DWCError error, BOOL isChanged, void *param) {
     if (error == 0) {
-        DWCRap_SetState(DWCRAP_STATE_READY);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
     } else {
-        DWCRap_SetState(DWCRAP_STATE_ERROR);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_ERROR);
     }
 }
 
-static void DWCRap_FriendStatusCallback(int index, u8 status, const char *location, void *param) {
+static void DWCWrapper_FriendStatusCallback(int index, u8 status, const char *location, void *param) {
 }
 
-static void DWCRap_DeleteFriendCallback(int deleteIndex, int srcIndex, void *param) {
+static void DWCWrapper_DeleteFriendCallback(int deleteIndex, int srcIndex, void *param) {
     int i;
 
     GFL_NetGetInitData();
-    for (i = 0; i < DWCRAP_FRIEND_MAX; i++) {
+    for (i = 0; i < DWC_WRAPPER_FRIEND_MAX; i++) {
         if (_dWork->pendingCode[i] == -1) {
             _dWork->pendingCode[i] = deleteIndex;
             _dWork->pendingParam[i] = srcIndex;
@@ -568,18 +571,18 @@ static void DWCRap_DeleteFriendCallback(int deleteIndex, int srcIndex, void *par
     }
 }
 
-static void DWCRap_BuddyCallback(int index, void *param) {
+static void DWCWrapper_BuddyCallback(int index, void *param) {
 }
 
-static void DWCRap_ResetIdleFrames(void) {
+static void DWCWrapper_ResetIdleFrames(void) {
     MI_CpuFill8(_dWork->idleFrames, 0, sizeof(_dWork->idleFrames));
 }
 
 // clang-format off
-static void DWCRap_SetRecvTimeouts(void) {
+static void DWCWrapper_SetRecvTimeouts(void) {
     int i;
 
-    for (i = 0; i < DWCRAP_NETID_MAX; i++) {
+    for (i = 0; i < DWC_WRAPPER_NETID_MAX; i++) {
         DWC_SetRecvTimeoutTime(i, 0);
     }
     if (DWC_GetMyAID() == 0) {
@@ -592,42 +595,42 @@ static void DWCRap_SetRecvTimeouts(void) {
         GFL_ASSERT_MESSAGE(DWC_SetRecvTimeoutTime(0, 10000), "DWC_SetRecvTimeoutTime\n");
     }
     _dWork->connected = 1;
-    DWCRap_ResetIdleFrames();
+    DWCWrapper_ResetIdleFrames();
 }
 // clang-format on
 
-static void DWCRap_OnMatched(int index) {
-    DWCRap_SetState(DWCRAP_STATE_CONNECTED);
-    DWCRap_SetRecvTimeouts();
+static void DWCWrapper_OnMatched(int index) {
+    DWCWrapper_SetState(DWC_WRAPPER_STATE_CONNECTED);
+    DWCWrapper_SetRecvTimeouts();
 }
 
-static void DWCRap_MatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index, void *param) {
+static void DWCWrapper_MatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index, void *param) {
     if (error == 0) {
         if (cancel == 0) {
-            DWCRap_OnMatched(index);
+            DWCWrapper_OnMatched(index);
         } else {
-            DWCRap_MatchFailed();
+            DWCWrapper_MatchFailed();
         }
     } else {
-        DWCRap_SetState(DWCRAP_STATE_ERROR);
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_ERROR);
     }
     if (_dWork->connectFunction != NULL) {
         _dWork->connectFunction(DWC_GetMyAID(), _dWork->connectWork);
     }
 }
 
-static int DWCRap_EvalCallback(int index, void *param) {
+static int DWCWrapper_EvalCallback(int index, void *param) {
     return 1;
 }
 
-static void DWCRap_SendCallback(int size, u8 aid, void *param) {
-    if (aid < DWCRAP_NETID_MAX) {
+static void DWCWrapper_SendCallback(int size, u8 aid, void *param) {
+    if (aid < DWC_WRAPPER_NETID_MAX) {
         _dWork->sending = 0;
         _dWork->idleFrames[aid] = 0;
     }
 }
 
-static void DWCRap_SetPeerVctReady(u32 header) {
+static void DWCWrapper_SetPeerVctReady(u32 header) {
     if (header & 0x100) {
         _dWork->peerVctReady = 1;
     } else {
@@ -636,21 +639,21 @@ static void DWCRap_SetPeerVctReady(u32 header) {
 }
 
 // clang-format off
-static void DWCRap_RecvCallback(u8 aid, u8 *data, int size, void *param) {
+static void DWCWrapper_RecvCallback(u8 aid, u8 *data, int size, void *param) {
     u32 header = (data[3] << 24) | (data[2] << 16) | (data[1] << 8) | data[0];
 
     GFL_ASSERT(aid < 2);
-    if (aid < DWCRAP_NETID_MAX) {
+    if (aid < DWC_WRAPPER_NETID_MAX) {
         _dWork->connected = 1;
-        if ((u8)header == DWCRAP_PACKET_DATA) {
-            DWCRap_SetPeerVctReady(header);
+        if ((u8)header == DWC_WRAPPER_PACKET_DATA) {
+            DWCWrapper_SetPeerVctReady(header);
             _dWork->recvSequence = data[2];
             _dWork->ackPending = 1;
-        } else if ((u8)header == DWCRAP_PACKET_ACK) {
+        } else if ((u8)header == DWC_WRAPPER_PACKET_ACK) {
             _dWork->sendReady = 1;
             return;
         } else {
-            if (DWCRapVoiceChat_ReceivePacket(aid, data, size)) {
+            if (DWCWrapperVoiceChat_ReceivePacket(aid, data, size)) {
                 return;
             }
             return;
@@ -668,22 +671,22 @@ static void DWCRap_RecvCallback(u8 aid, u8 *data, int size, void *param) {
 }
 // clang-format on
 
-static void DWCRap_ClosedCallback(DWCError error, BOOL isLocal, BOOL isServer, u8 aid, int index, void *param) {
-    if (aid < DWCRAP_NETID_MAX) {
+static void DWCWrapper_ClosedCallback(DWCError error, BOOL isLocal, BOOL isServer, u8 aid, int index, void *param) {
+    if (aid < DWC_WRAPPER_NETID_MAX) {
         _dWork->sending = 0;
         _dWork->retryCount = 0;
         _dWork->matchingBusy = 0;
         if (error == 0) {
             if (_dWork->connectArmed == 1 && DWC_GetNumConnectionHost() == 1) {
-                if (_dWork->state != DWCRAP_STATE_MATCH_CANCEL) {
-                    DWCRap_SetState(DWCRAP_STATE_CLOSED);
+                if (_dWork->state != DWC_WRAPPER_STATE_MATCH_CANCEL) {
+                    DWCWrapper_SetState(DWC_WRAPPER_STATE_CLOSED);
                 }
                 if (_dWork->vctActive != 0) {
-                    DWCRap_ResetVoiceChat();
+                    DWCWrapper_ResetVoiceChat();
                 }
             }
             if (isLocal == 0) {
-                DWCRap_SetState(DWCRAP_STATE_CLOSED);
+                DWCWrapper_SetState(DWC_WRAPPER_STATE_CLOSED);
             }
         }
         if (_dWork->reportError != 0) {
@@ -701,7 +704,7 @@ static void DWCRap_ClosedCallback(DWCError error, BOOL isLocal, BOOL isServer, u
 }
 
 // Asks the library about its error and the game's functions what to do about it, and returns the error's kind
-static u32 DWCRap_HandleError(void) {
+static u32 DWCWrapper_HandleError(void) {
     int code;
     DWCErrorType type;
     DWCError error;
@@ -728,16 +731,16 @@ static u32 DWCRap_HandleError(void) {
     switch (type) {
     case DWC_ETYPE_LIGHT:
         DWC_ClearError();
-        if (_dWork != NULL && _dWork->state == DWCRAP_STATE_ERROR) {
-            DWCRap_SetState(DWCRAP_STATE_READY);
+        if (_dWork != NULL && _dWork->state == DWC_WRAPPER_STATE_ERROR) {
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         }
         break;
     case DWC_ETYPE_SHOW_ERROR:
         if (code <= -40000 && code >= -41999) {
             Gdb_Shutdown();
         }
-        if (_dWork != NULL && _dWork->state == DWCRAP_STATE_ERROR) {
-            DWCRap_SetState(DWCRAP_STATE_READY);
+        if (_dWork != NULL && _dWork->state == DWC_WRAPPER_STATE_ERROR) {
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         }
         break;
     case DWC_ETYPE_SHUTDOWN_GHTTP:
@@ -754,25 +757,25 @@ static u32 DWCRap_HandleError(void) {
     case DWC_ETYPE_DISCONNECT:
         if (_dWork != NULL) {
             switch (_dWork->state) {
-            case DWCRAP_STATE_LOGIN:
-            case DWCRAP_STATE_READY:
-            case DWCRAP_STATE_MATCHING:
-            case DWCRAP_STATE_MATCH_CANCEL:
-            case DWCRAP_STATE_CONNECTED:
-            case DWCRAP_STATE_CONNECTED_IDLE:
-            case DWCRAP_STATE_MATCH_ENDED:
-            case DWCRAP_STATE_ERROR:
-            case DWCRAP_STATE_CLOSED:
-            case DWCRAP_STATE_ENDING:
-            case DWCRAP_STATE_ENDED:
+            case DWC_WRAPPER_STATE_LOGIN:
+            case DWC_WRAPPER_STATE_READY:
+            case DWC_WRAPPER_STATE_MATCHING:
+            case DWC_WRAPPER_STATE_MATCH_CANCEL:
+            case DWC_WRAPPER_STATE_CONNECTED:
+            case DWC_WRAPPER_STATE_CONNECTED_IDLE:
+            case DWC_WRAPPER_STATE_MATCH_ENDED:
+            case DWC_WRAPPER_STATE_ERROR:
+            case DWC_WRAPPER_STATE_CLOSED:
+            case DWC_WRAPPER_STATE_ENDING:
+            case DWC_WRAPPER_STATE_ENDED:
                 if (_dWork->friendsMatchActive == 1) {
                     DWC_ShutdownFriendsMatch();
                     _dWork->friendsMatchActive = 0;
                 }
                 // fall through
-            case DWCRAP_STATE_INIT:
-            case DWCRAP_STATE_INET:
-            case DWCRAP_STATE_LOGIN_WAIT:
+            case DWC_WRAPPER_STATE_INIT:
+            case DWC_WRAPPER_STATE_INET:
+            case DWC_WRAPPER_STATE_LOGIN_WAIT:
                 DWC_CleanupInet();
                 break;
             default:
@@ -780,12 +783,12 @@ static u32 DWCRap_HandleError(void) {
             }
         }
         if (_dWork != NULL) {
-            DWCRap_SetState(DWCRAP_STATE_SERVER_ERROR);
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_SERVER_ERROR);
         }
         break;
     case DWC_ETYPE_FATAL:
         if (_dWork != NULL) {
-            DWCRap_SetState(DWCRAP_STATE_KICKED);
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_KICKED);
             if (_dWork->kickFunction != NULL) {
                 _dWork->kickFunction(-code);
             }
@@ -795,7 +798,7 @@ static u32 DWCRap_HandleError(void) {
     if (_dWork->forceFatalError != 0) {
         result = 0x3ee;
         NetState_RecordError(code, type, error, result);
-    } else if (_dWork->state == DWCRAP_STATE_ENDED) {
+    } else if (_dWork->state == DWC_WRAPPER_STATE_ENDED) {
         result = 0x3f0;
         NetState_RecordError(code, type, error, result);
     } else if (error != 0) {
@@ -804,7 +807,7 @@ static u32 DWCRap_HandleError(void) {
     return result;
 }
 
-static BOOL DWCRap_CanPing(void) {
+static BOOL DWCWrapper_CanPing(void) {
     int i;
     BOOL found = FALSE;
 
@@ -819,10 +822,10 @@ static BOOL DWCRap_CanPing(void) {
     return found;
 }
 
-static BOOL DWCRap_SendIdlePing(int index) {
-    if (_dWork->sending == 0 && DWCRap_CanPing() && (DWC_GetAIDBitmap() & 0xfffe)) {
+static BOOL DWCWrapper_SendIdlePing(int index) {
+    if (_dWork->sending == 0 && DWCWrapper_CanPing() && (DWC_GetAIDBitmap() & 0xfffe)) {
         _dWork->sending = 1;
-        _dWork->header.word = DWCRAP_PACKET_PING | (_dWork->vctReady << 8);
+        _dWork->header.word = DWC_WRAPPER_PACKET_PING | (_dWork->vctReady << 8);
         DWC_SendReliableBitmap(DWC_GetAIDBitmap(), &_dWork->header, 4);
         _dWork->idleFrames[index] = 0;
         return TRUE;
@@ -830,71 +833,71 @@ static BOOL DWCRap_SendIdlePing(int index) {
     return FALSE;
 }
 
-static u32 DWCRap_Update(void) {
+static u32 DWCWrapper_Update(void) {
     int i;
 
-    DWCRap_FlushPendingErrors();
+    DWCWrapper_FlushPendingErrors();
     DWC_ProcessFriendsMatch();
-    DWCRap_UpdateFriendStatus();
+    DWCWrapper_UpdateFriendStatus();
     if (_dWork->vctActive != 0) {
         if (_dWork->vctReady == 1 && _dWork->peerVctReady == 1 && _dWork->vctGateOpen == 1) {
-            DWCRapVoiceChat_Update(FALSE);
+            DWCWrapperVoiceChat_Update(FALSE);
         } else {
-            DWCRapVoiceChat_Update(TRUE);
+            DWCWrapperVoiceChat_Update(TRUE);
         }
         if (_dWork->lastConnectBits != DWC_GetAIDBitmap() && _dWork->microphoneOn == 0 && _dWork->vctEnabled != 0) {
-            if (DWCRapVoiceChat_AddHeard(DWC_GetAIDBitmap(), DWC_GetMyAID())) {
+            if (DWCWrapperVoiceChat_AddHeard(DWC_GetAIDBitmap(), DWC_GetMyAID())) {
                 _dWork->lastConnectBits = DWC_GetAIDBitmap();
             }
         }
     }
-    if (_dWork->state == DWCRAP_STATE_ENDED) {
-        u32 result = DWCRap_HandleError();
+    if (_dWork->state == DWC_WRAPPER_STATE_ENDED) {
+        u32 result = DWCWrapper_HandleError();
 
         if (result != 0) {
             return result;
         }
         return 0x3eb;
-    } else if (_dWork->state == DWCRAP_STATE_ENDING) {
+    } else if (_dWork->state == DWC_WRAPPER_STATE_ENDING) {
         return 0x3ec;
-    } else if (_dWork->state == DWCRAP_STATE_CONNECTED || _dWork->state == DWCRAP_STATE_CONNECTED_IDLE) {
+    } else if (_dWork->state == DWC_WRAPPER_STATE_CONNECTED || _dWork->state == DWC_WRAPPER_STATE_CONNECTED_IDLE) {
         for (i = 0; i < _dWork->maxPlayers; i++) {
-            if (_dWork->idleFrames[i]++ >= 240 && _dWork->sending == 0 && DWCRap_SendIdlePing(i)) {
-                DWCRap_ResetIdleFrames();
+            if (_dWork->idleFrames[i]++ >= 240 && _dWork->sending == 0 && DWCWrapper_SendIdlePing(i)) {
+                DWCWrapper_ResetIdleFrames();
                 break;
             }
         }
     }
-    return DWCRap_HandleError();
+    return DWCWrapper_HandleError();
 }
 
-int DWCRap_GetNetId(void) {
+int DWCWrapper_GetNetId(void) {
     if (_dWork != NULL) {
-        if (_dWork->state == DWCRAP_STATE_CONNECTED || _dWork->state == DWCRAP_STATE_CONNECTED_IDLE ||
-            _dWork->state == DWCRAP_STATE_CLOSED) {
+        if (_dWork->state == DWC_WRAPPER_STATE_CONNECTED || _dWork->state == DWC_WRAPPER_STATE_CONNECTED_IDLE ||
+            _dWork->state == DWC_WRAPPER_STATE_CLOSED) {
             return DWC_GetMyAID();
         }
     }
     return -1;
 }
 
-static void DWCRap_VctEndCallback(void) {
+static void DWCWrapper_VctEndCallback(void) {
     _dWork->vctActive = 0;
 }
 
-void DWCRap_SetVoiceChatReady(void) {
+void DWCWrapper_SetVoiceChatReady(void) {
     _dWork->vctReady = 1;
 }
 
 // The voice chat modes, named after the codec that each one uses
 enum {
-    DWCRAP_VCT_MODE_G711_ULAW = 2,
-    DWCRAP_VCT_MODE_2BIT_ADPCM,
-    DWCRAP_VCT_MODE_3BIT_ADPCM,
-    DWCRAP_VCT_MODE_4BIT_ADPCM,
+    DWC_WRAPPER_VCT_MODE_G711_ULAW = 2,
+    DWC_WRAPPER_VCT_MODE_2BIT_ADPCM,
+    DWC_WRAPPER_VCT_MODE_3BIT_ADPCM,
+    DWC_WRAPPER_VCT_MODE_4BIT_ADPCM,
 };
 
-static void DWCRap_StartVct(HeapID heapId) {
+static void DWCWrapper_StartVct(HeapID heapId) {
     int codec;
 
     _dWork->vctReady = 1;
@@ -902,44 +905,44 @@ static void DWCRap_StartVct(HeapID heapId) {
     _dWork->vctGateOpen = 1;
     if (_dWork->vctActive == 0) {
         switch (_dWork->vctMode) {
-        case DWCRAP_VCT_MODE_G711_ULAW:
+        case DWC_WRAPPER_VCT_MODE_G711_ULAW:
             codec = VCT_CODEC_G711_ULAW;
             break;
-        case DWCRAP_VCT_MODE_2BIT_ADPCM:
+        case DWC_WRAPPER_VCT_MODE_2BIT_ADPCM:
             codec = VCT_CODEC_2BIT_ADPCM;
             break;
-        case DWCRAP_VCT_MODE_3BIT_ADPCM:
+        case DWC_WRAPPER_VCT_MODE_3BIT_ADPCM:
             codec = VCT_CODEC_3BIT_ADPCM;
             break;
-        case DWCRAP_VCT_MODE_4BIT_ADPCM:
+        case DWC_WRAPPER_VCT_MODE_4BIT_ADPCM:
             codec = VCT_CODEC_4BIT_ADPCM;
             break;
         default:
             codec = VCT_CODEC_4BIT_ADPCM;
             break;
         }
-        DWCRapVoiceChat_Start(heapId, codec, 1);
-        DWCRapVoiceChat_SetEndCallback(DWCRap_VctEndCallback);
+        DWCWrapperVoiceChat_Start(heapId, codec, 1);
+        DWCWrapperVoiceChat_SetEndCallback(DWCWrapper_VctEndCallback);
         _dWork->vctActive = 1;
     }
 }
 
-void DWCRap_StartVoiceChat(void) {
-    DWCRap_StartVct(GFL_NetGetInitData()->heapId);
+void DWCWrapper_StartVoiceChat(void) {
+    DWCWrapper_StartVct(GFL_NetGetInitData()->heapId);
 }
 
-void DWCRap_StopVoiceChat(void) {
+void DWCWrapper_StopVoiceChat(void) {
     if (_dWork->vctActive != 0) {
-        DWCRapVoiceChat_RequestEnd();
+        DWCWrapperVoiceChat_RequestEnd();
     }
 }
 
-int DWCRap_IsVoiceChatActive(void) {
+int DWCWrapper_IsVoiceChatActive(void) {
     return _dWork->vctActive;
 }
 
-void DWCRap_ResetVoiceChat(void) {
-    DWCRapVoiceChat_End();
+void DWCWrapper_ResetVoiceChat(void) {
+    DWCWrapperVoiceChat_End();
     if (_dWork != NULL) {
         _dWork->vctActive = 0;
         _dWork->lastConnectBits = 0;
@@ -947,18 +950,18 @@ void DWCRap_ResetVoiceChat(void) {
     }
 }
 
-void DWCRap_SetMic(BOOL on) {
+void DWCWrapper_SetMic(BOOL on) {
     if (on) {
-        DWCRapVoiceChat_RemoveHeard(DWC_GetMyAID());
+        DWCWrapperVoiceChat_RemoveHeard(DWC_GetMyAID());
         _dWork->microphoneOn = TRUE;
     } else {
         _dWork->microphoneOn = FALSE;
     }
-    DWCRapVoiceChat_SetMuted(_dWork->microphoneOn);
+    DWCWrapperVoiceChat_SetMuted(_dWork->microphoneOn);
 }
 
 // clang-format off
-int DWCRap_GetErrorKind(int code, int type) {
+int DWCWrapper_GetErrorKind(int code, int type) {
     int hundreds = code / 100;
     int thousands = code / 1000;
 
@@ -1081,7 +1084,7 @@ int DWCRap_GetErrorKind(int code, int type) {
 }
 // clang-format on
 
-BOOL DWCRap_RequestClose(BOOL checkOnly) {
+BOOL DWCWrapper_RequestClose(BOOL checkOnly) {
     int code;
     DWCErrorType type;
 
@@ -1090,35 +1093,35 @@ BOOL DWCRap_RequestClose(BOOL checkOnly) {
     }
     if (checkOnly == 0) {
         switch (_dWork->state) {
-        case DWCRAP_STATE_MATCHING:
-        case DWCRAP_STATE_CONNECTED:
-        case DWCRAP_STATE_CONNECTED_IDLE:
+        case DWC_WRAPPER_STATE_MATCHING:
+        case DWC_WRAPPER_STATE_CONNECTED:
+        case DWC_WRAPPER_STATE_CONNECTED_IDLE:
             if (_dWork->vctActive != 0) {
-                DWCRapVoiceChat_RequestEnd();
+                DWCWrapperVoiceChat_RequestEnd();
             }
-            DWCRap_SetState(DWCRAP_STATE_CLOSED);
+            DWCWrapper_SetState(DWC_WRAPPER_STATE_CLOSED);
             break;
-        case DWCRAP_STATE_READY:
-        case DWCRAP_STATE_SERVER_ERROR:
-        case DWCRAP_STATE_ENDING:
-        case DWCRAP_STATE_ENDED:
+        case DWC_WRAPPER_STATE_READY:
+        case DWC_WRAPPER_STATE_SERVER_ERROR:
+        case DWC_WRAPPER_STATE_ENDING:
+        case DWC_WRAPPER_STATE_ENDED:
             return TRUE;
         }
     } else {
         switch (_dWork->state) {
-        case DWCRAP_STATE_READY:
-        case DWCRAP_STATE_ENDING:
-        case DWCRAP_STATE_ENDED:
+        case DWC_WRAPPER_STATE_READY:
+        case DWC_WRAPPER_STATE_ENDING:
+        case DWC_WRAPPER_STATE_ENDED:
             return TRUE;
         }
     }
     return FALSE;
 }
 
-BOOL DWCRap_ResetToReady(void) {
-    if (_dWork->state == DWCRAP_STATE_ENDING || _dWork->state == DWCRAP_STATE_ENDED ||
-        _dWork->state == DWCRAP_STATE_SERVER_ERROR || _dWork->state == DWCRAP_STATE_READY) {
-        DWCRap_SetState(DWCRAP_STATE_READY);
+BOOL DWCWrapper_ResetToReady(void) {
+    if (_dWork->state == DWC_WRAPPER_STATE_ENDING || _dWork->state == DWC_WRAPPER_STATE_ENDED ||
+        _dWork->state == DWC_WRAPPER_STATE_SERVER_ERROR || _dWork->state == DWC_WRAPPER_STATE_READY) {
+        DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         _dWork->errorCode = 0x3ef;
         _dWork->lastNetId = -1;
         return TRUE;
@@ -1126,7 +1129,7 @@ BOOL DWCRap_ResetToReady(void) {
     return FALSE;
 }
 
-void DWCRap_Shutdown(void) {
+void DWCWrapper_Shutdown(void) {
     if (_dWork != NULL) {
         DWC_ClearError();
         if (_dWork->friendsMatchActive != 0) {
@@ -1134,12 +1137,12 @@ void DWCRap_Shutdown(void) {
         }
         _dWork->friendsMatchActive = 0;
         DWC_CleanupInet();
-        DWCRap_ResetVoiceChat();
-        DWCRap_Delete();
+        DWCWrapper_ResetVoiceChat();
+        DWCWrapper_Delete();
     }
 }
 
-static void DWCRap_UpdateFriendStatus(void) {
+static void DWCWrapper_UpdateFriendStatus(void) {
     if (_dWork->friendList != NULL) {
         u32 index = _dWork->friendCheckIndex & 0x1f;
 
@@ -1159,36 +1162,36 @@ static void DWCRap_UpdateFriendStatus(void) {
 }
 
 // clang-format off
-void DWCRap_SetOwnStatusData(const char *data, int size) {
+void DWCWrapper_SetOwnStatusData(const char *data, int size) {
     GFL_ASSERT(size <= MYDWC_STATUS_DATA_SIZE_MAX);
     DWC_SetOwnStatusData(data, size);
 }
 // clang-format on
 
-char *DWCRap_GetFriendStatusData(int index) {
+char *DWCWrapper_GetFriendStatusData(int index) {
     return _dWork->friendStatusData[index];
 }
 
-u8 DWCRap_GetFriendStatus(int index) {
+u8 DWCWrapper_GetFriendStatus(int index) {
     return _dWork->friendStatus[index];
 }
 
-int DWCRap_Connect(int friendIndex, int numEntry, BOOL twoEntries) {
+int DWCWrapper_Connect(int friendIndex, int numEntry, BOOL twoEntries) {
     int i;
     int entries = numEntry;
     BOOL ok;
 
-    if (DWCRap_IsUserDataDirty()) {
+    if (DWCWrapper_IsUserDataDirty()) {
         return -4;
     }
-    if (_dWork->state != DWCRAP_STATE_READY) {
+    if (_dWork->state != DWC_WRAPPER_STATE_READY) {
         _dWork->retryCount++;
         if (_dWork->retryCount > 120) {
             return -3;
         }
         return -1;
     }
-    DWCRap_FreeRecvBuffers();
+    DWCWrapper_FreeRecvBuffers();
     _dWork->connectBits = 0;
     _dWork->connectArmed = 1;
     _dWork->friendIndex = friendIndex;
@@ -1199,14 +1202,15 @@ int DWCRap_Connect(int friendIndex, int numEntry, BOOL twoEntries) {
     }
     _dWork->matchingBusy = 1;
     if (friendIndex < 0) {
-        ok = DWC_SetupGameServer(2, entries, DWCRap_AnybodyMatchedCallback, GFL_NetGetWork(), DWCRap_ConnectedCallback,
-                                 GFL_NetGetWork(), DWCRap_AttemptCallback, &_dWork->connectResult, GFL_NetGetWork());
-        _dWork->matchType = DWCRAP_MATCH_SERVER;
+        ok = DWC_SetupGameServer(2, entries, DWCWrapper_AnybodyMatchedCallback, GFL_NetGetWork(),
+                                 DWCWrapper_ConnectedCallback, GFL_NetGetWork(), DWCWrapper_AttemptCallback,
+                                 &_dWork->connectResult, GFL_NetGetWork());
+        _dWork->matchType = DWC_WRAPPER_MATCH_SERVER;
     } else {
-        ok = DWC_ConnectToGameServerAsync(2, friendIndex, DWCRap_FriendMatchedCallback, NULL, DWCRap_ConnectedCallback,
-                                          GFL_NetGetWork(), DWCRap_AttemptCallback, &_dWork->connectResult,
-                                          GFL_NetGetWork());
-        _dWork->matchType = DWCRAP_MATCH_FRIEND;
+        ok = DWC_ConnectToGameServerAsync(2, friendIndex, DWCWrapper_FriendMatchedCallback, NULL,
+                                          DWCWrapper_ConnectedCallback, GFL_NetGetWork(), DWCWrapper_AttemptCallback,
+                                          &_dWork->connectResult, GFL_NetGetWork());
+        _dWork->matchType = DWC_WRAPPER_MATCH_FRIEND;
     }
     if (!ok) {
         _dWork->retryCount++;
@@ -1217,26 +1221,26 @@ int DWCRap_Connect(int friendIndex, int numEntry, BOOL twoEntries) {
     }
     _dWork->retryCount = 0;
     for (i = 0; i < numEntry; i++) {
-        DWCRap_AllocRecvBuffer(i);
+        DWCWrapper_AllocRecvBuffer(i);
     }
-    DWCRap_SetState(DWCRAP_STATE_MATCHING);
-    DWC_SetUserSendCallback(DWCRap_SendCallback, 0);
-    DWC_SetUserRecvCallback(DWCRap_RecvCallback, 0);
-    DWC_SetConnectionClosedCallback(DWCRap_ClosedCallback, 0);
-    DWC_SetUserRecvTimeoutCallback(DWCRap_TimeoutCallback, 0);
+    DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCHING);
+    DWC_SetUserSendCallback(DWCWrapper_SendCallback, 0);
+    DWC_SetUserRecvCallback(DWCWrapper_RecvCallback, 0);
+    DWC_SetConnectionClosedCallback(DWCWrapper_ClosedCallback, 0);
+    DWC_SetUserRecvTimeoutCallback(DWCWrapper_TimeoutCallback, 0);
     _dWork->sending = 0;
     return 0;
 }
 
-int DWCRap_GetFriendIndex(void) {
+int DWCWrapper_GetFriendIndex(void) {
     if (_dWork != NULL) {
         return _dWork->friendIndex;
     }
     return -1;
 }
 
-static void DWCRap_AnybodyMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index,
-                                          void *param) {
+static void DWCWrapper_AnybodyMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index,
+                                              void *param) {
     BOOL failed = FALSE;
 
     _dWork->matchingBusy = 0;
@@ -1258,9 +1262,9 @@ static void DWCRap_AnybodyMatchedCallback(DWCError error, BOOL cancel, BOOL self
             _dWork->friendIndex = index;
             _dWork->connectBits = DWC_GetAIDBitmap();
             if (_dWork->connectBits == 1) {
-                DWCRap_SetState(DWCRAP_STATE_MATCH_CANCEL);
+                DWCWrapper_SetState(DWC_WRAPPER_STATE_MATCH_CANCEL);
             } else {
-                DWCRap_OnMatched(index);
+                DWCWrapper_OnMatched(index);
             }
         } else if (self == 0) {
             _dWork->lastIndex = index;
@@ -1269,87 +1273,87 @@ static void DWCRap_AnybodyMatchedCallback(DWCError error, BOOL cancel, BOOL self
     }
 }
 
-static void DWCRap_FriendMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index,
-                                         void *param) {
+static void DWCWrapper_FriendMatchedCallback(DWCError error, BOOL cancel, BOOL self, BOOL isServer, int index,
+                                             void *param) {
     _dWork->matchingBusy = 0;
     if (error == 0 && cancel == 0) {
-        DWCRap_OnMatched(index);
+        DWCWrapper_OnMatched(index);
     }
 }
 
-static void DWCRap_ConnectedCallback(int index, void *param) {
+static void DWCWrapper_ConnectedCallback(int index, void *param) {
     _dWork->lastNetId = index;
     if (_dWork->connectFunction != NULL) {
         _dWork->connectFunction(index, _dWork->connectWork);
     }
 }
 
-BOOL DWCRap_GetVoiceChatSpeaking(void) {
-    return DWCRapVoiceChat_GetSpeaking();
+BOOL DWCWrapper_GetVoiceChatSpeaking(void) {
+    return DWCWrapperVoiceChat_GetSpeaking();
 }
 
-s16 DWCRap_IsVoiceChatEnabled(void) {
+s16 DWCWrapper_IsVoiceChatEnabled(void) {
     if (_dWork != NULL) {
         return _dWork->vctEnabled;
     }
     return 0;
 }
 
-int DWCRap_GetLastNetId(void) {
+int DWCWrapper_GetLastNetId(void) {
     if (_dWork != NULL) {
         return _dWork->lastNetId;
     }
     return 0;
 }
 
-s16 DWCRap_GetLastIndex(void) {
+s16 DWCWrapper_GetLastIndex(void) {
     if (_dWork != NULL) {
         return _dWork->lastIndex;
     }
     return -1;
 }
 
-void DWCRap_SetVoiceChatEnabled(s16 enabled) {
+void DWCWrapper_SetVoiceChatEnabled(s16 enabled) {
     _dWork->vctEnabled = enabled;
 }
 
-static void DWCRap_FreeRecvBuffer(int aid) {
+static void DWCWrapper_FreeRecvBuffer(int aid) {
     if (_dWork->recvBuf[aid] != NULL) {
         GFL_NetFreeAligned32(_dWork->recvBuf[aid]);
         _dWork->recvBuf[aid] = NULL;
     }
 }
 
-static void DWCRap_AllocRecvBuffer(int aid) {
+static void DWCWrapper_AllocRecvBuffer(int aid) {
     GFLNetInitData *netInit = GFL_NetGetInitData();
 
-    DWCRap_FreeRecvBuffer(aid);
+    DWCWrapper_FreeRecvBuffer(aid);
     if (_dWork->recvBuf[aid] == NULL) {
         _dWork->recvBuf[aid] = allocConfigDSSoftwareFeature(netInit->heapId, 0x1000, "dwc_rap.c", 2929);
         DWC_SetRecvBuffer(aid, _dWork->recvBuf[aid], 0x1000);
     }
 }
 
-static void DWCRap_FreeRecvBuffers(void) {
+static void DWCWrapper_FreeRecvBuffers(void) {
     int i;
 
-    for (i = 0; i < DWCRAP_NETID_MAX; i++) {
-        DWCRap_FreeRecvBuffer(i);
+    for (i = 0; i < DWC_WRAPPER_NETID_MAX; i++) {
+        DWCWrapper_FreeRecvBuffer(i);
     }
     _dWork->sendReady = 1;
 }
 
-BOOL DWCRap_IsUserDataDirty(void) {
+BOOL DWCWrapper_IsUserDataDirty(void) {
     return _dWork->userDataDirty;
 }
 
-void DWCRap_ClearUserDataDirty(void) {
+void DWCWrapper_ClearUserDataDirty(void) {
     _dWork->userDataDirty = 0;
 }
 
-BOOL DWCRap_IsReady(void) {
+BOOL DWCWrapper_IsReady(void) {
     if (_dWork != NULL) {
-        if (_dWork->state == DWCRAP_STATE_READY) {
+        if (_dWork->state == DWC_WRAPPER_STATE_READY) {
             return TRUE;
         }
         return FALSE;
@@ -1357,17 +1361,18 @@ BOOL DWCRap_IsReady(void) {
     return FALSE;
 }
 
-BOOL DWCRap_IsConnected(void) {
-    if (_dWork != NULL && (_dWork->state == DWCRAP_STATE_CONNECTED || _dWork->state == DWCRAP_STATE_CONNECTED_IDLE)) {
+BOOL DWCWrapper_IsConnected(void) {
+    if (_dWork != NULL &&
+        (_dWork->state == DWC_WRAPPER_STATE_CONNECTED || _dWork->state == DWC_WRAPPER_STATE_CONNECTED_IDLE)) {
         return TRUE;
     }
     return FALSE;
 }
 
-static void DWCRap_FlushPendingErrors(void) {
+static void DWCWrapper_FlushPendingErrors(void) {
     int i;
 
-    for (i = 0; i < DWCRAP_FRIEND_MAX; i++) {
+    for (i = 0; i < DWC_WRAPPER_FRIEND_MAX; i++) {
         if (_dWork->pendingCode[i] != -1) {
             GFLNetInitData *netInit = GFL_NetGetInitData();
 
@@ -1380,35 +1385,35 @@ static void DWCRap_FlushPendingErrors(void) {
     }
 }
 
-int DWCRap_GetStatus(void) {
+int DWCWrapper_GetStatus(void) {
     return _dWork->errorCode;
 }
 
-void DWCRap_SetAcceptConnect(int accept) {
+void DWCWrapper_SetAcceptConnect(int accept) {
     _dWork->acceptConnect = accept;
 }
 
-BOOL DWCRap_IsEnding(void) {
+BOOL DWCWrapper_IsEnding(void) {
     if (_dWork == NULL) {
         return TRUE;
     }
-    if (_dWork->state == DWCRAP_STATE_ENDING || _dWork->state == DWCRAP_STATE_SERVER_ERROR ||
-        _dWork->state == DWCRAP_STATE_ENDED) {
+    if (_dWork->state == DWC_WRAPPER_STATE_ENDING || _dWork->state == DWC_WRAPPER_STATE_SERVER_ERROR ||
+        _dWork->state == DWC_WRAPPER_STATE_ENDED) {
         return TRUE;
     }
     return FALSE;
 }
 
-void DWCRap_SetReportError(int report) {
+void DWCWrapper_SetReportError(int report) {
     _dWork->reportError = report;
 }
 
-void DWCRap_SetErrorFunc(DWCRapErrorFunc func, void *work) {
+void DWCWrapper_SetErrorFunc(DWCWrapperErrorFunc func, void *work) {
     _dWork->errorFunction = func;
     _dWork->errorWork = work;
 }
 
-void DWCRap_SetEventFunc(DWCRapEventFunc func, void *work) {
+void DWCWrapper_SetEventFunc(DWCWrapperEventFunc func, void *work) {
     _dWork->eventFunction = func;
     _dWork->eventWork = work;
 }

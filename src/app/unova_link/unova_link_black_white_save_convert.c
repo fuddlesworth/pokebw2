@@ -129,5 +129,5 @@ static void WBSaveConvert_ReadMemories(void *save, WBSaveMemories *memories) {
     MI_CpuCopy8(musical + 0x258, memories->props, sizeof(memories->props));
     memories->musicalTotalPoints = *(u16 *)(musical + 0x256);
     memories->musicalShowCount = *(u16 *)(musical + 0x252);
-    MI_CpuCopy8(WBSaveBlock_Get(save, WB_SAVE_BLOCK_UNK66), memories->unk2C, sizeof(memories->unk2C));
+    MI_CpuCopy8(WBSaveBlock_Get(save, WB_SAVE_BLOCK_UNK66), memories->hallOfFameTeam, sizeof(memories->hallOfFameTeam));
 }

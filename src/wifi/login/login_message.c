@@ -248,7 +248,7 @@ WifiLoginMessageMenu *WifiLoginMessage_CreateMenu(WifiLoginMessage *msg, u32 lay
     }
     case WIFILOGIN_MESSAGE_STYLE_GAME_SYNC:
         menu->dialog = WifiLoginMessage_CreateConfirmDialog(msg, layout, cursorPos);
-        menu->result = BMPMENU_NULL;
+        menu->result = BMP_MENU_NULL;
         break;
     }
     return menu;
@@ -271,7 +271,7 @@ void WifiLoginMessage_UpdateMenu(WifiLoginMessageMenu *menu) {
         break;
     case WIFILOGIN_MESSAGE_STYLE_GAME_SYNC:
         if (!ConfirmDialog_IsPrinted(menu->dialog)) {
-            menu->result = BMPMENU_NULL;
+            menu->result = BMP_MENU_NULL;
         } else {
             menu->result = ConfirmDialog_Update(menu->dialog);
         }
@@ -285,7 +285,7 @@ BOOL WifiLoginMessage_IsMenuAnswered(WifiLoginMessageMenu *menu) {
     case WIFILOGIN_MESSAGE_STYLE_PDW_ACCOUNT:
         return AppTaskMenu_IsFlashFinished(menu->taskMenu);
     case WIFILOGIN_MESSAGE_STYLE_GAME_SYNC:
-        if (menu->result != BMPMENU_NULL) {
+        if (menu->result != BMP_MENU_NULL) {
             return TRUE;
         }
         return FALSE;

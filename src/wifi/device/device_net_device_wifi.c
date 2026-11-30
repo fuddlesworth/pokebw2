@@ -75,7 +75,7 @@ static GFLNetDevTable sNetDevWifiTable = {
 };
 
 static void NetDevWifi_Prepare(int heapId, int unused) {
-    DWCRapCommon_StartLibrary(heapId);
+    DWCWrapperCommon_StartLibrary(heapId);
 }
 
 static BOOL NetDevWifi_Init(HeapID heapId, GFLNetSystem *sys, BOOL (*callback)(BOOL success), void *work) {
@@ -85,14 +85,14 @@ static BOOL NetDevWifi_Init(HeapID heapId, GFLNetSystem *sys, BOOL (*callback)(B
         return FALSE;
     }
     pNetInit = GFL_NetGetInitData();
-    DWCRapCommon_Create(pNetInit->wifiHeapId, pNetInit->wifiHeapSize);
+    DWCWrapperCommon_Create(pNetInit->wifiHeapId, pNetInit->wifiHeapSize);
     sNetDevWifiWork = GFL_HeapAllocate(heapId, sizeof(NetDevWifiWork), TRUE, "net_devwifi.c", 186);
     sNetDevWifiWork->pNetInit = &sys->aNetInit;
     return TRUE;
 }
 
 static BOOL NetDevWifi_Start(void (*callback)(BOOL ok)) {
-    BOOL result = DWCRap_Init((DWCUserData *)GFL_NetGetUserData(), (DWCFriendData *)GFL_NetGetFriendData());
+    BOOL result = DWCWrapper_Init((DWCUserData *)GFL_NetGetUserData(), (DWCFriendData *)GFL_NetGetFriendData());
 
     if (callback != NULL) {
         callback(TRUE);
@@ -101,49 +101,49 @@ static BOOL NetDevWifi_Start(void (*callback)(BOOL ok)) {
 }
 
 static int NetDevWifi_Update(u16 connectBits) {
-    return DWCRap_Process(connectBits);
+    return DWCWrapper_Process(connectBits);
 }
 
 static BOOL NetDevWifi_Disconnect(int requestClose, int unused) {
-    if (DWCRap_RequestClose(requestClose == 0)) {
-        DWCRap_ResetToReady();
+    if (DWCWrapper_RequestClose(requestClose == 0)) {
+        DWCWrapper_ResetToReady();
         return TRUE;
     }
-    DWCRap_Process(requestClose);
+    DWCWrapper_Process(requestClose);
     return TRUE;
 }
 
 static BOOL NetDevWifi_Exit(void (*callback)(BOOL ok)) {
     if (sNetDevWifiWork != NULL) {
-        DWCRap_Shutdown();
+        DWCWrapper_Shutdown();
         if (callback != NULL) {
             callback(TRUE);
         }
         GFL_HeapFree(sNetDevWifiWork);
         sNetDevWifiWork = NULL;
     }
-    DWCRapCommon_Delete();
+    DWCWrapperCommon_Delete();
     return TRUE;
 }
 
 static BOOL NetDevWifi_StartMatch(int key, int numEntry, int useQuery, int unused) {
-    return DWCRap_StartMatch((const char *)key, numEntry, useQuery, unused);
+    return DWCWrapper_StartMatch((const char *)key, numEntry, useQuery, unused);
 }
 
 static BOOL NetDevWifi_ConnectFriend(int friendIndex, int numEntry, int twoEntries) {
-    return DWCRap_Connect(friendIndex, numEntry, twoEntries);
+    return DWCWrapper_Connect(friendIndex, numEntry, twoEntries);
 }
 
 static BOOL NetDevWifi_Close(BOOL requestClose, int unused) {
-    if (DWCRap_RequestClose(requestClose == 0)) {
-        DWCRap_ResetToReady();
+    if (DWCWrapper_RequestClose(requestClose == 0)) {
+        DWCWrapper_ResetToReady();
         return TRUE;
     }
     return FALSE;
 }
 
 static BOOL NetDevWifi_Send(u8 *data, int size, int unused, GFLNetSendDoneFunction callback) {
-    if (DWCRap_Send(data, size)) {
+    if (DWCWrapper_Send(data, size)) {
         if (callback != NULL) {
             callback(TRUE);
         }
@@ -153,32 +153,32 @@ static BOOL NetDevWifi_Send(u8 *data, int size, int unused, GFLNetSendDoneFuncti
 }
 
 static BOOL NetDevWifi_SetRecvCallback(GFLNetRecvFunction callback) {
-    DWCRap_SetRecvFuncs(callback, callback);
+    DWCWrapper_SetRecvFuncs(callback, callback);
     return TRUE;
 }
 
 static BOOL NetDevWifi_IsRunning(void) {
-    return DWCRap_IsInitialized();
+    return DWCWrapper_IsInitialized();
 }
 
 static BOOL NetDevWifi_IsConnected(void) {
-    if (DWCRap_GetNetId() != -1) {
+    if (DWCWrapper_GetNetId() != -1) {
         return TRUE;
     }
     return FALSE;
 }
 
 static BOOL NetDevWifi_IsEnded(void) {
-    BOOL result = DWCRap_IsEnding();
+    BOOL result = DWCWrapper_IsEnding();
 
-    if (!DWCRap_IsInitialized()) {
+    if (!DWCWrapper_IsInitialized()) {
         result |= TRUE;
     }
     return result;
 }
 
 static BOOL NetDevWifi_IsIdle(void) {
-    return DWCRap_IsReady();
+    return DWCWrapper_IsReady();
 }
 
 static int NetDevWifi_GetConnectBits(void) {
@@ -186,7 +186,7 @@ static int NetDevWifi_GetConnectBits(void) {
 }
 
 static int NetDevWifi_GetNetId(void) {
-    return DWCRap_GetNetId();
+    return DWCWrapper_GetNetId();
 }
 
 static int NetDevWifi_GetSignalLevel(void) {
@@ -213,30 +213,30 @@ static BOOL NetDevWifi_IsError(void) {
 }
 
 static void NetDevWifi_SetDisconnectError(int report) {
-    DWCRap_SetReportError(report);
+    DWCWrapper_SetReportError(report);
 }
 
 static int NetDevWifi_CanConnectFriend(int index) {
-    if (DWCRap_GetFriendStatus(index) == DWCRAP_FRIEND_STATUS_JOINABLE) {
+    if (DWCWrapper_GetFriendStatus(index) == DWC_WRAPPER_FRIEND_STATUS_JOINABLE) {
         return TRUE;
     }
     return FALSE;
 }
 
 static int NetDevWifi_IsVoiceChatEnabled(void) {
-    return DWCRap_IsVoiceChatEnabled();
+    return DWCWrapper_IsVoiceChatEnabled();
 }
 
 static int NetDevWifi_GetLastNetId(void) {
-    return DWCRap_GetLastNetId();
+    return DWCWrapper_GetLastNetId();
 }
 
 static void NetDevWifi_SetAcceptConnect(int accept) {
-    DWCRap_SetAcceptConnect(accept);
+    DWCWrapper_SetAcceptConnect(accept);
 }
 
 static BOOL NetDevWifi_IsLinked(void) {
-    return DWCRap_IsConnected();
+    return DWCWrapper_IsConnected();
 }
 
 const GFLNetDevTable *NetDevWifi_GetTable(void) {

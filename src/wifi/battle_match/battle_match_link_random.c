@@ -1074,8 +1074,8 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
         break;
     case RATING_SEARCH_START_SESSION_REPORT:
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_LINK_DWC, 0x60000);
-        DWCRapCommon_SetSubHeapEx(HEAPID_DEVICE_ALLOC, 0x60000, 1000, HEAPID_WIFIBATTLEMATCH_LINK_DWC);
-        DWCRapCommon_SetSubHeapOwner(HEAPID_WIFIBATTLEMATCH_LINK_DWC);
+        DWCWrapperCommon_SetSubHeapEx(HEAPID_DEVICE_ALLOC, 0x60000, 1000, HEAPID_WIFIBATTLEMATCH_LINK_DWC);
+        DWCWrapperCommon_SetSubHeapOwner(HEAPID_WIFIBATTLEMATCH_LINK_DWC);
         WifiBattleMatchNet_StartReport(link->net, WIFI_BATTLE_MATCH_REPORT_MODE_START,
                                        WIFI_BATTLE_MATCH_MATCH_MODE_RATING, 0, NULL, 0);
         link->exchangeDone = WIFI_BATTLE_MATCH_NET_RUNNING;
@@ -1096,14 +1096,14 @@ static void WifiBattleMatchLink_TaskRatingSearch(WifiBattleMatchTask *task, u32 
                 // fall through
             case WIFI_BATTLE_MATCH_RESULT_FAILED:
             case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
-                DWCRapCommon_EndSubHeap();
+                DWCWrapperCommon_EndSubHeap();
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
                 break;
             }
         }
         break;
     case RATING_SEARCH_END_REPORT_HEAP:
-        DWCRapCommon_EndSubHeap();
+        DWCWrapperCommon_EndSubHeap();
         *seq = RATING_SEARCH_SHOW_TEAM_SELECTION_MESSAGE;
         break;
     case RATING_SEARCH_SHOW_TEAM_SELECTION_MESSAGE:
@@ -1239,8 +1239,8 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
         }
         link->hadExchangeResult = 0;
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_LINK_DWC, 0x60000);
-        DWCRapCommon_SetSubHeapEx(HEAPID_DEVICE_ALLOC, 0x60000, 1000, HEAPID_WIFIBATTLEMATCH_LINK_DWC);
-        DWCRapCommon_SetSubHeapOwner(HEAPID_WIFIBATTLEMATCH_LINK_DWC);
+        DWCWrapperCommon_SetSubHeapEx(HEAPID_DEVICE_ALLOC, 0x60000, 1000, HEAPID_WIFIBATTLEMATCH_LINK_DWC);
+        DWCWrapperCommon_SetSubHeapOwner(HEAPID_WIFIBATTLEMATCH_LINK_DWC);
         *seq = RATING_RESULT_SHOW_REPORT_MESSAGE;
         break;
     case RATING_RESULT_SHOW_REPORT_MESSAGE:
@@ -1277,13 +1277,13 @@ static void WifiBattleMatchLink_TaskRatingResult(WifiBattleMatchTask *task, u32 
             // fall through
         case WIFI_BATTLE_MATCH_RESULT_FAILED:
         case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
-            DWCRapCommon_EndSubHeap();
+            DWCWrapperCommon_EndSubHeap();
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRelogin);
             break;
         }
         break;
     case RATING_RESULT_FINISH_REPORT:
-        DWCRapCommon_EndSubHeap();
+        DWCWrapperCommon_EndSubHeap();
         if (param->result == WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_TaskRatingAfterBattle);
             return;

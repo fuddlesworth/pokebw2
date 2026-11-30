@@ -65,7 +65,7 @@ BSubwayScriptWork *BattleSubwayScript_CreateWork(GameSystem *gsys, u16 resume, u
     bsw->gender = getTrainerGender(playerInfo);
     bsw->playData = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_PLAY);
     bsw->scoreData = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_SCORE);
-    bsw->wifiData = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_3A);
+    bsw->wifiData = SaveControl_GetBlockPtr(save, SAVE_BLOCK_BATTLE_SUBWAY_WIFI);
     BSubwayPlayData_SetSaveFlag(bsw->playData, 0);
     GameData_SetBSubwayScriptWork(gameData, bsw);
     if (resume == 0) {

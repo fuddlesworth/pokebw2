@@ -261,13 +261,13 @@ static void WifiLogin_CheckLoggedIn(WifiLoginWork *data) {
 
 // Waits for the user data to be saved
 static void WifiLogin_StateWaitSave(WifiLoginWork *data) {
-    if (DWCRap_IsUserDataDirty()) {
+    if (DWCWrapper_IsUserDataDirty()) {
         switch (GameData_UpdateSave(data->gameData)) {
         case SAVE_RESULT_CONTINUE:
         case SAVE_RESULT_LAST:
             return;
         }
-        DWCRap_ClearUserDataDirty();
+        DWCWrapper_ClearUserDataDirty();
     }
     WifiLogin_CheckLoggedIn(data);
 }
@@ -283,7 +283,7 @@ static void WifiLogin_StateStartSave(WifiLoginWork *data) {
 
 static void WifiLogin_StateWaitMessageThenSave(WifiLoginWork *data) {
     if (WifiLoginMessage_IsDone(data->msg)) {
-        if (DWCRap_IsUserDataDirty() && !data->saved && data->param->mode != WIFILOGIN_MODE_NO_SAVE) {
+        if (DWCWrapper_IsUserDataDirty() && !data->saved && data->param->mode != WIFILOGIN_MODE_NO_SAVE) {
             WifiLoginMessage_PrintWaiting(data->msg, WifiError_Text_SavingDontTurnOff);
             WifiLogin_SetState(data, WifiLogin_StateStartSave);
         } else {

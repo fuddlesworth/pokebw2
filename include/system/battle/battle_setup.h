@@ -116,7 +116,7 @@ enum {
     // The party and the boxes are full, so a Poké Ball can't be thrown
     BATTLE_SETUP_FLAG_BOXES_FULL = 1 << 6,
     // Picks the third of the wild encounter messages, which reads as the first does
-    BATTLE_SETUP_FLAG_80 = 1 << 7,
+    BATTLE_SETUP_FLAG_AMBUSH = 1 << 7,
     // A trainer battle that can be lost without blacking out and without losing money
     BATTLE_SETUP_FLAG_NO_BLACKOUT = 1 << 8,
     // No experience and no bonus money, the foes are named as the player's Pokémon are, and their faints have no

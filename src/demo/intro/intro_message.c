@@ -215,9 +215,9 @@ void IntroMessage_OpenMenu(IntroMessage *msg, const IntroMenuItem *items, u32 co
     header.shadowColor = 2;
     header.letterSpacing = 0;
     header.lineSpacing = 0;
-    header.pageSkip = BMPMENULIST_SKIP_LR_KEY;
+    header.pageSkip = BMP_MENU_LIST_SKIP_LR_KEY;
     header.fontId = 0;
-    header.cursorDisplay = BMPMENULIST_CURSOR_SHOW;
+    header.cursorDisplay = BMP_MENU_LIST_CURSOR_SHOW;
     header.work = NULL;
     header.fontSizeX = 16;
     header.fontSizeY = 16;
@@ -260,9 +260,9 @@ u32 IntroMessage_GetMenuResult(IntroMessage *msg, s32 *value) {
     s32 result = msg->menu.result;
 
     switch (result) {
-    case BMPMENULIST_NULL:
+    case BMP_MENU_LIST_NULL:
         return INTRO_MENU_NONE;
-    case BMPMENULIST_CANCEL:
+    case BMP_MENU_LIST_CANCEL:
         return INTRO_MENU_CANCELLED;
     }
     if (value != NULL) {

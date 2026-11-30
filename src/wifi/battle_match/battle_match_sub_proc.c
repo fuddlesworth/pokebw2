@@ -166,17 +166,17 @@ static BOOL WifiBattleMatchList_Main(GameProc *proc, u32 *state, void *param, vo
                 work->status.forceExit = TRUE;
             }
         } else {
-            switch (DWCRapCommon_CheckError(1, 1)) {
-            case DWCRAP_RESULT_OK:
-            case DWCRAP_RESULT_NET_ERROR:
+            switch (DWCWrapperCommon_CheckError(1, 1)) {
+            case DWC_WRAPPER_RESULT_OK:
+            case DWC_WRAPPER_RESULT_NET_ERROR:
                 break;
-            case DWCRAP_RESULT_TIMEOUT:
+            case DWC_WRAPPER_RESULT_TIMEOUT:
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_WIFI_TIMEOUT;
                 work->pokemonList.forceExit = 1;
                 work->status.forceExit = TRUE;
                 break;
-            case DWCRAP_RESULT_DISCONNECTED:
-            case DWCRAP_RESULT_FAILED:
+            case DWC_WRAPPER_RESULT_DISCONNECTED:
+            case DWC_WRAPPER_RESULT_FAILED:
             default:
                 list->result = WIFIBATTLEMATCH_LIST_RESULT_WIFI_ERROR;
                 work->pokemonList.forceExit = 1;
@@ -376,15 +376,15 @@ static void WifiBattleMatchExchange_InitWifi(WifiBattleMatchExchangeWork *work, 
 static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, WifiBattleMatchExchangeParam *param,
                                              u32 *state) {
     if (GFL_NetIsInitialized()) {
-        switch (DWCRapCommon_CheckError(1, 1)) {
-        case DWCRAP_RESULT_OK:
+        switch (DWCWrapperCommon_CheckError(1, 1)) {
+        case DWC_WRAPPER_RESULT_OK:
             break;
-        case DWCRAP_RESULT_DISCONNECTED:
-        case DWCRAP_RESULT_TIMEOUT:
+        case DWC_WRAPPER_RESULT_DISCONNECTED:
+        case DWC_WRAPPER_RESULT_TIMEOUT:
             param->result = WIFIBATTLEMATCH_EXCHANGE_RESULT_WIFI_DISCONNECTED_OR_TIMEOUT;
             return TRUE;
-        case DWCRAP_RESULT_FAILED:
-        case DWCRAP_RESULT_NET_ERROR:
+        case DWC_WRAPPER_RESULT_FAILED:
+        case DWC_WRAPPER_RESULT_NET_ERROR:
         default:
             param->result = WIFIBATTLEMATCH_EXCHANGE_RESULT_WIFI_ERROR;
             return TRUE;

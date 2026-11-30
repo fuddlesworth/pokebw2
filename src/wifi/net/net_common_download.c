@@ -228,18 +228,18 @@ u32 NetCommonDownload_Update(NetCommonDownload *download) {
             return NET_COMMON_DOWNLOAD_UPDATE_RUNNING;
         }
         if (GFL_NetIsInitialized()) {
-            switch (DWCRapCommon_CheckError(TRUE, FALSE)) {
-            case DWCRAP_RESULT_OK:
+            switch (DWCWrapperCommon_CheckError(TRUE, FALSE)) {
+            case DWC_WRAPPER_RESULT_OK:
                 download->update = NET_COMMON_DOWNLOAD_UPDATE_RUNNING;
                 break;
-            case DWCRAP_RESULT_DISCONNECTED:
+            case DWC_WRAPPER_RESULT_DISCONNECTED:
                 download->update = NET_COMMON_DOWNLOAD_UPDATE_ENDED;
                 break;
-            case DWCRAP_RESULT_FAILED:
+            case DWC_WRAPPER_RESULT_FAILED:
                 download->update = NET_COMMON_DOWNLOAD_UPDATE_ERROR;
                 break;
-            case DWCRAP_RESULT_NET_ERROR:
-            case DWCRAP_RESULT_TIMEOUT:
+            case DWC_WRAPPER_RESULT_NET_ERROR:
+            case DWC_WRAPPER_RESULT_TIMEOUT:
                 break;
             }
         }
@@ -267,7 +267,7 @@ static BOOL NetCommonDownload_DownloadFileList(NetCommonDownload *download, u32 
 
     switch (*state) {
     case FILE_LIST_INIT:
-        DWCRap_SetEventFunc(NetCommonDownload_OnDwcEvent, session);
+        DWCWrapper_SetEventFunc(NetCommonDownload_OnDwcEvent, session);
         NetCommonDownload_AllocFileList(session, args, download->param.heapId);
         download->status = NET_COMMON_DOWNLOAD_STATUS_NONE;
         if (!DWC_NdInitAsync(NetCommonDownload_OnNdEvent, "IRAO", "WX9x7Zh6J3aBC4zQ")) {
@@ -378,7 +378,7 @@ static BOOL NetCommonDownload_DownloadFileList(NetCommonDownload *download, u32 
         break;
     case FILE_LIST_FREE:
         NetCommonDownload_FreeSession(session);
-        DWCRap_SetEventFunc(NULL, NULL);
+        DWCWrapper_SetEventFunc(NULL, NULL);
         session->initialized = FALSE;
         return TRUE;
     case DOWNLOAD_WAIT:
@@ -428,7 +428,7 @@ static BOOL NetCommonDownload_DownloadFile(NetCommonDownload *download, u32 *sta
 
     switch (*state) {
     case FILE_INIT:
-        DWCRap_SetEventFunc(NetCommonDownload_OnDwcEvent, session);
+        DWCWrapper_SetEventFunc(NetCommonDownload_OnDwcEvent, session);
         NetCommonDownload_AllocFile(session, args, download->param.heapId);
         download->status = NET_COMMON_DOWNLOAD_STATUS_NONE;
         if (!DWC_NdInitAsync(NetCommonDownload_OnNdEvent, "IRAO", "WX9x7Zh6J3aBC4zQ")) {
@@ -504,7 +504,7 @@ static BOOL NetCommonDownload_DownloadFile(NetCommonDownload *download, u32 *sta
         break;
     case FILE_FREE:
         NetCommonDownload_FreeSession(session);
-        DWCRap_SetEventFunc(NULL, NULL);
+        DWCWrapper_SetEventFunc(NULL, NULL);
         session->initialized = FALSE;
         return TRUE;
     case DOWNLOAD_WAIT:

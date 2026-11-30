@@ -78,11 +78,11 @@ static NHttpRapRequest sRequests[NHTTP_RAP_REQUEST_COUNT] = {
 static NHttpRap *sNHttpRap;
 
 static void *NHttpRap_Alloc(u32 size, int align) {
-    return DWCRapCommon_Alloc(0xd, size, align);
+    return DWCWrapperCommon_Alloc(0xd, size, align);
 }
 
 static void NHttpRap_Free(void *ptr) {
-    DWCRapCommon_Free(0xd, ptr, 0);
+    DWCWrapperCommon_Free(0xd, ptr, 0);
 }
 
 static int NHttpRap_RequestCallback(int request, int event, void *arg) {

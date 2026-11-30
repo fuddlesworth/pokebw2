@@ -129,7 +129,7 @@ void MessageBGPrinter_InfoMessageWindowPrintString(MoneyWindow *win, u16 x, u16 
 void MessageBGPrinter_ClearInfoMessageWindow(MoneyWindow *win);
 
 // A list menu on the second BG: create, with a callback that prints each option or with the request's, or one that
-// can't be cancelled, free it with its options, update (BMPMENULIST_NULL until an option is chosen or the menu is
+// can't be cancelled, free it with its options, update (BMP_MENU_LIST_NULL until an option is chosen or the menu is
 // cancelled), and redraw
 ListMenuUI *MessageBGPrinter_CreateMenuFunctionCallback(FieldMessageBG *sys, const ListMenuRequest *request,
                                                         ListMenuOption *options, u16 listTop, u16 cursorRow,

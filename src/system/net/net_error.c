@@ -254,7 +254,7 @@ void GFL_NetErrorUpdate(void) {
                            info->type == NET_ERROR_INFO_TYPE_FIRST + 8) {
                     g_GflNetError.message = WifiError_Text_CommunicationError;
                 } else {
-                    g_GflNetError.message = DWCRap_GetErrorKind(info->code, info->errorType);
+                    g_GflNetError.message = DWCWrapper_GetErrorKind(info->code, info->errorType);
                 }
             }
         }

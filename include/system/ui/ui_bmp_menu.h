@@ -18,9 +18,9 @@
 // The results of a menu's update while nothing is chosen and when it is cancelled, and the value of an option the
 // cursor skips
 enum {
-    BMPMENU_NULL = -1,
-    BMPMENU_CANCEL = -2,
-    BMPMENU_DUMMY = -3,
+    BMP_MENU_NULL = -1,
+    BMP_MENU_CANCEL = -2,
+    BMP_MENU_DUMMY = -3,
 };
 
 typedef struct {
@@ -30,7 +30,7 @@ typedef struct {
     u8 xCount;
     u8 yCount;
     u8 lineSpacing : 4;
-    // BMPMENU_CURSOR_SHOW or BMPMENU_CURSOR_HIDE
+    // BMP_MENU_CURSOR_SHOW or BMP_MENU_CURSOR_HIDE
     u8 cursorDisplay : 2;
     // Whether the cursor wraps around at the edges
     u8 loop : 2;
@@ -46,8 +46,8 @@ typedef struct {
 
 // The header's cursorDisplay: whether the cursor is drawn
 enum {
-    BMPMENU_CURSOR_SHOW,
-    BMPMENU_CURSOR_HIDE,
+    BMP_MENU_CURSOR_SHOW,
+    BMP_MENU_CURSOR_HIDE,
 };
 
 struct BmpMenu {
@@ -80,7 +80,7 @@ typedef struct {
     u16 frameChar;
 } ConfirmDialogSetup;
 
-// The yes choice returned by ConfirmDialog_Update; no/B and waiting use BMPMENU_CANCEL and BMPMENU_NULL.
+// The yes choice returned by ConfirmDialog_Update; no/B and waiting use BMP_MENU_CANCEL and BMP_MENU_NULL.
 enum {
     CONFIRM_DIALOG_RESULT_YES = 0,
 };
@@ -88,8 +88,8 @@ enum {
 // A yes/no menu in a window of its own, with the frame at frameChar and framePalette and the cursor on cursorPos
 BmpMenu *ShopUI_CreateConfirmDialog(const ConfirmDialogSetup *setup, u16 frameChar, u8 framePalette, u8 cursorPos,
                                     HeapID heapId);
-// Returns CONFIRM_DIALOG_RESULT_YES for yes and BMPMENU_CANCEL for no or B, freeing the menu,
-// and BMPMENU_NULL until then
+// Returns CONFIRM_DIALOG_RESULT_YES for yes and BMP_MENU_CANCEL for no or B, freeing the menu,
+// and BMP_MENU_NULL until then
 u32 ConfirmDialog_Update(BmpMenu *menu);
 // Whether the options are printed, copying the window's characters once they are
 BOOL ConfirmDialog_IsPrinted(BmpMenu *menu);

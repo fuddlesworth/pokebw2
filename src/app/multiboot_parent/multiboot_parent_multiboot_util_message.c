@@ -407,7 +407,7 @@ int MBUtilMsg_UpdateConfirm(MBUtilMsg *msg) {
         msg->confirm = NULL;
         return MB_UTIL_MSG_YES;
     }
-    if (result == BMPMENU_CANCEL) {
+    if (result == BMP_MENU_CANCEL) {
         msg->confirm = NULL;
         return MB_UTIL_MSG_NO;
     }

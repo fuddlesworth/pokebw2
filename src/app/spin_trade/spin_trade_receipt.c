@@ -896,8 +896,8 @@ static int SpinTradeReceiptSequence_CancelYesNumber(SpinTradeReceiptWork *work, 
         return procSequence;
     }
     result = ConfirmDialog_Update(work->yesNumber);
-    if (result != BMPMENU_NULL) {
-        if (result == BMPMENU_CANCEL) {
+    if (result != BMP_MENU_NULL) {
+        if (result == BMP_MENU_CANCEL) {
             if (NetSystem_GetNetId() == 0) {
                 UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(work));
             }
@@ -982,8 +982,8 @@ static int SpinTradeReceiptSequence_StartYesNumber(SpinTradeReceiptWork *work, i
         return procSequence;
     }
     result = ConfirmDialog_Update(work->yesNumber);
-    if (result != BMPMENU_NULL) {
-        if (result == BMPMENU_CANCEL) {
+    if (result != BMP_MENU_NULL) {
+        if (result == BMP_MENU_CANCEL) {
             UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(work));
             work->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
         } else if (NetSystem_GetNetId() == 0) {
@@ -1052,8 +1052,8 @@ static int SpinTradeReceiptSequence_ParentCancelYesNumber(SpinTradeReceiptWork *
         return procSequence;
     }
     result = ConfirmDialog_Update(work->yesNumber);
-    if (result != BMPMENU_NULL) {
-        if (result == BMPMENU_CANCEL) {
+    if (result != BMP_MENU_NULL) {
+        if (result == BMP_MENU_CANCEL) {
             work->seq = SPIN_TRADE_RECEIPT_SEQUENCE_INIT;
             UnionApp_OpenEntry(SpinTradeReceipt_GetUnionApp(work));
         } else {

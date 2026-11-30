@@ -42,6 +42,7 @@ enum {
     LIVEMATCH_COUNT_PLAYED,
     LIVEMATCH_COUNT_WON,
     LIVEMATCH_COUNT_LOST,
+    // Never written: a live match counts only the played, won and lost (a draw only adds to played)
     LIVEMATCH_COUNT_UNK3,
     LIVEMATCH_COUNT_TYPE_COUNT,
 };

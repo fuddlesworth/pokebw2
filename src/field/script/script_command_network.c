@@ -80,7 +80,7 @@ BOOL ScriptCommand_Network_GameCommPause(VM *vm, FieldScriptEnv *env) {
         break;
     case GAME_COMM_NO_BEACON_SEARCH:
     case GAME_COMM_NO_INTRUDE:
-    case GAME_COMM_NO_UNK5:
+    case GAME_COMM_NO_BEACON_SEARCH_UNUSED:
         GameCommSystem_ExitRequest(commSystem);
         break;
     }

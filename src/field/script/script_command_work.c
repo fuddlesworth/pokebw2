@@ -308,11 +308,11 @@ BOOL FieldScriptEnv_UpdateListMenu(FieldScriptEnv *env) {
     ScriptListMenu *menu = &env->subwork->listMenu;
     s32 result = ListMenuUI_Update(menu->ui);
 
-    if (result == BMPMENULIST_NULL) {
+    if (result == BMP_MENU_LIST_NULL) {
         return FALSE;
     }
     FreeListMenuWork(menu);
-    if (result != BMPMENULIST_CANCEL) {
+    if (result != BMP_MENU_LIST_CANCEL) {
         *menu->result = result;
     } else {
         *menu->result = 0xfffe;

@@ -176,19 +176,19 @@ BOOL PartySelectList_Main(PartySelectList *psl) {
         if (MessageBGPrinter_IsPrintQueFinished(psl->messageBGSystem) == TRUE) {
             u32 result = PartySelectList_UpdateMenu(psl);
 
-            if (result != BMPMENULIST_NULL) {
+            if (result != BMP_MENU_LIST_NULL) {
                 PartySelectList_FreeMenu(psl);
                 PartySelectList_ClearPreview(psl);
                 PartySelectList_FreeMessageWindow(psl);
-                // Unsigned, so the cases are tested in the order PARTY_SELECT_CANCEL, BMPMENULIST_CANCEL,
-                // BMPMENULIST_NULL
+                // Unsigned, so the cases are tested in the order PARTY_SELECT_CANCEL, BMP_MENU_LIST_CANCEL,
+                // BMP_MENU_LIST_NULL
                 switch (result) {
                 case PARTY_SELECT_CANCEL: // Chosen from the list or with B
-                case BMPMENULIST_CANCEL:
+                case BMP_MENU_LIST_CANCEL:
                     psl->cursor = PARTY_SELECT_CANCEL;
                     psl->state++;
                     break;
-                case BMPMENULIST_NULL:
+                case BMP_MENU_LIST_NULL:
                     break;
                 default:
                     psl->cursor = result;

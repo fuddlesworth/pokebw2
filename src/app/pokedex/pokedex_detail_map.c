@@ -123,7 +123,7 @@ enum {
     ACTOR_SEASON,
     ACTOR_SEASON_PREVIOUS,
     ACTOR_SEASON_NEXT,
-    ACTOR_UNKNOWN,
+    ACTOR_AREA_UNKNOWN,
     ACTOR_BUTTON,
     ACTOR_CURSOR,
     ACTOR_PLACE,
@@ -139,7 +139,7 @@ enum {
     WINDOW_NAME,
     WINDOW_PLACE,
     WINDOW_SEASON,
-    WINDOW_UNKNOWN,
+    WINDOW_AREA_UNKNOWN,
     WINDOW_BUTTON,
     WINDOW_COUNT,
 };
@@ -2178,13 +2178,13 @@ static void PokedexDetailMap_HideHabitat(PokedexDetailMapParam *param, PokedexDe
                                          PokedexDetailCommon *common) {
     u8 i;
 
-    if (CellActor_IsVisible(work->actors[ACTOR_UNKNOWN])) {
+    if (CellActor_IsVisible(work->actors[ACTOR_AREA_UNKNOWN])) {
         if (work->found == TRUE) {
-            work->transferPending[WINDOW_UNKNOWN] = FALSE;
-            PrintQueue_Clear(work->printQueues[WINDOW_UNKNOWN]);
-            GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_UNKNOWN]), 0);
-            BmpWindow_FlushChar(work->windows[WINDOW_UNKNOWN]);
-            CellActor_SetVisible(work->actors[ACTOR_UNKNOWN], FALSE);
+            work->transferPending[WINDOW_AREA_UNKNOWN] = FALSE;
+            PrintQueue_Clear(work->printQueues[WINDOW_AREA_UNKNOWN]);
+            GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_AREA_UNKNOWN]), 0);
+            BmpWindow_FlushChar(work->windows[WINDOW_AREA_UNKNOWN]);
+            CellActor_SetVisible(work->actors[ACTOR_AREA_UNKNOWN], FALSE);
         }
     } else {
         for (i = 0; i < TOWNMAP_PLACE_COUNT; i++) {
@@ -2203,7 +2203,7 @@ static void PokedexDetailMap_HideHabitat(PokedexDetailMapParam *param, PokedexDe
 
 static void PokedexDetailMap_RequestHabitatBlend(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                                  PokedexDetailCommon *common) {
-    if (!CellActor_IsVisible(work->actors[ACTOR_UNKNOWN])) {
+    if (!CellActor_IsVisible(work->actors[ACTOR_AREA_UNKNOWN])) {
         if (work->found == FALSE) {
             work->vblankRequest = VBLANK_DIM;
         } else {
@@ -2214,22 +2214,23 @@ static void PokedexDetailMap_RequestHabitatBlend(PokedexDetailMapParam *param, P
 
 static void PokedexDetailMap_ShowAreas(PokedexDetailMapParam *param, PokedexDetailMapWork *work,
                                        PokedexDetailCommon *common) {
-    BOOL unknownShown = CellActor_IsVisible(work->actors[ACTOR_UNKNOWN]);
+    BOOL unknownShown = CellActor_IsVisible(work->actors[ACTOR_AREA_UNKNOWN]);
 
     if (work->found == FALSE) {
         if (!unknownShown) {
             StringBuf *stringBuffer =
                 GFL_MessageDataLoadStringBufferNew(work->messageData[0], PokedexDetail_Text_AreaUnknown);
             u16 width = GFL_FontGetBlockWidth(stringBuffer, work->font, 0);
-            int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_UNKNOWN]));
+            int windowWidth = GFL_BitmapGetWidth(BmpWindow_GetBitmap(work->windows[WINDOW_AREA_UNKNOWN]));
             u16 x = (windowWidth - width) / 2;
 
-            PrintQueue_PrintColor(work->printQueues[WINDOW_UNKNOWN], BmpWindow_GetBitmap(work->windows[WINDOW_UNKNOWN]),
-                                  x, 1, stringBuffer, work->font, PRINT_COLOR(15, 2, 0));
+            PrintQueue_PrintColor(work->printQueues[WINDOW_AREA_UNKNOWN],
+                                  BmpWindow_GetBitmap(work->windows[WINDOW_AREA_UNKNOWN]), x, 1, stringBuffer,
+                                  work->font, PRINT_COLOR(15, 2, 0));
             GFL_StringBufFree(stringBuffer);
-            work->transferPending[WINDOW_UNKNOWN] = TRUE;
-            PokedexDetailMap_TransferWindow(param, work, common, WINDOW_UNKNOWN);
-            CellActor_SetVisible(work->actors[ACTOR_UNKNOWN], TRUE);
+            work->transferPending[WINDOW_AREA_UNKNOWN] = TRUE;
+            PokedexDetailMap_TransferWindow(param, work, common, WINDOW_AREA_UNKNOWN);
+            CellActor_SetVisible(work->actors[ACTOR_AREA_UNKNOWN], TRUE);
         }
     } else {
         u8 season = work->bySeason == FALSE ? 0 : work->season;
@@ -2274,12 +2275,12 @@ static void PokedexDetailMap_HideAreas(PokedexDetailMapParam *param, PokedexDeta
                                        PokedexDetailCommon *common) {
     u8 i;
 
-    if (CellActor_IsVisible(work->actors[ACTOR_UNKNOWN])) {
-        work->transferPending[WINDOW_UNKNOWN] = FALSE;
-        PrintQueue_Clear(work->printQueues[WINDOW_UNKNOWN]);
-        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_UNKNOWN]), 0);
-        BmpWindow_FlushChar(work->windows[WINDOW_UNKNOWN]);
-        CellActor_SetVisible(work->actors[ACTOR_UNKNOWN], FALSE);
+    if (CellActor_IsVisible(work->actors[ACTOR_AREA_UNKNOWN])) {
+        work->transferPending[WINDOW_AREA_UNKNOWN] = FALSE;
+        PrintQueue_Clear(work->printQueues[WINDOW_AREA_UNKNOWN]);
+        GFL_BitmapFill(BmpWindow_GetBitmap(work->windows[WINDOW_AREA_UNKNOWN]), 0);
+        BmpWindow_FlushChar(work->windows[WINDOW_AREA_UNKNOWN]);
+        CellActor_SetVisible(work->actors[ACTOR_AREA_UNKNOWN], FALSE);
     } else {
         for (i = 0; i < TOWNMAP_PLACE_COUNT; i++) {
             CellActor_SetVisible(work->areas[i], FALSE);
@@ -2370,7 +2371,7 @@ static void PokedexDetailMap_SetActorsOpaque(PokedexDetailMapParam *param, Poked
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if (i != ACTOR_UNKNOWN) {
+        if (i != ACTOR_AREA_UNKNOWN) {
             CellActor_SetObjMode(work->actors[i], 0);
         }
     }
@@ -2386,7 +2387,7 @@ static void PokedexDetailMap_SetActorsBlended(PokedexDetailMapParam *param, Poke
     u8 i;
 
     for (i = 0; i < ACTOR_COUNT; i++) {
-        if (i != ACTOR_UNKNOWN) {
+        if (i != ACTOR_AREA_UNKNOWN) {
             CellActor_SetObjMode(work->actors[i], 1);
         }
     }
