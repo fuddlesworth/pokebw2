@@ -121,6 +121,15 @@ every section.
   infrared link).
   A header is named after the original file that owns its declarations, or after swan's header for it, such as
   `field/effect/effect_particle.h`.
+- A macro, enum or struct that several files use is defined once, in the header of what it belongs to, and the files
+  include it rather than copying it: `PARTY_SIZE` and `STAT_COUNT` in `pml/pml_pokemon_party.h`, the field's grid
+  conversions (`FIELD_GRID_TO_FX32`, `FIELD_POSITION_TO_GRID`) in `field/field_grid.h`, the HTTP status codes in
+  `wifi/device/device_nhttp_wrapper.h`. A copy that a file needs spelled differently, because the code was compiled from
+  that spelling, keeps its own name. Before adding a name to a header, check that the header doesn't define it already:
+  MWCC takes a second definition of a macro without a word.
+- Heap IDs are members of `gfl/heap/heap.h`'s enum, never numbers or a file's own macro; a heap two features use at
+  different times has a member for each. Directions are `constants/directions.h`'s `DIR_*` unless the game's data
+  orders them another way. An enum's last member that counts the others is `_COUNT`; `_MAX` is a largest value.
 - Put functions, data and callback tables used across source files or overlays in the owning file's header. Declare
   external data with `extern` there, and include the header at each use. Do not add `extern` declarations or
   prototypes of other files' functions in a `.c` file. A file includes its own header, so its definitions are checked
