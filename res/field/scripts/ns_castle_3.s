@@ -20,7 +20,7 @@ NsCastle3_Init_NStory:
     VMStackPush 0x8001
     WorkSet 0x8000, 10
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 255, 9, 18, 0, 8, 0

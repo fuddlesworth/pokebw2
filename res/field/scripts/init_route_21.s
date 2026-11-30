@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScript 3, 3
-    MapScriptConditions Conditions_001A
+    MapScript 2, SCRIPT_ID(Route21_Init_Empty)
+    MapScript 4, SCRIPT_ID(Route21_Init_SetPosition)
+    MapScript 3, SCRIPT_ID(Route21_Init_EmptySecond)
+    MapScriptConditions Route21_MapScriptConditions
     MapScriptsEnd
 
-Conditions_001A:
+Route21_MapScriptConditions:
     MapScriptConditionsEnd

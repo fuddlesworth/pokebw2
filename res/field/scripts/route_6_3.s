@@ -41,7 +41,7 @@ Route6_3_Npc_Twins:
     VMStackPush 0x8001
     WorkSet 0x8000, 107
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Know what? When I gave my Minccino a\nShiny Stone, it evolved and became a[f000]븀\u0000\ndifferent Pokémon!"

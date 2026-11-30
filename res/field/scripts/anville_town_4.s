@@ -72,7 +72,7 @@ L_00D1:
     VMStackPush 0x8001
     WorkSet 0x8000, EVENT_WORK_0x4164
     WorkSet 0x8001, EVENT_WORK_0x4165
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "No worries. No worries.\nJust take it![f000]븁\u0000\nIt's better for a Trainer to use it than\nfor me to hold on to it.[f000]븁\u0000\nI'm sure the item is happier, too!"

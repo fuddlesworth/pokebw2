@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(FloccesyTown_Init_SetNpcPosition)
+    MapScript 4, SCRIPT_ID(FloccesyTown_Init_SetPosition)
+    MapScriptConditions FloccesyTown_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x40a5, 5, 10637
+FloccesyTown_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE, 5, SCRIPT_ID(MedalBox_Global_FloccesyIntro)
     MapScriptConditionsEnd

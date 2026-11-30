@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8064,
+            "script": "HiddenItem_ChargestoneCave3_UltraBall",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_3_HIDE_BIANCA",
-            "script": 1,
+            "script": "ChargestoneCave3_Npc_Bianca",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -198,7 +198,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "ChargestoneCave3_Npc_YoungsterNugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "ChargestoneCave3_Npc_PokefanNugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -236,7 +236,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_3_REVIVE",
-            "script": 7094,
+            "script": "ItemBall_ChargestoneCave3_Revive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -255,7 +255,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_3_IRON",
-            "script": 7095,
+            "script": "ItemBall_ChargestoneCave3_Iron",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

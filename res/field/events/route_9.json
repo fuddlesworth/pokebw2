@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 2,
+            "script": "Route9_Sign_ShoppingMall",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route9_Sign_Route9",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route9_Sign_TrainerTips",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "Route9_Sign_TubelineBridge",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 10803,
+            "script": "ExamineFlag_Global_Route9",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 8164,
+            "script": "HiddenItem_Route9_DarkGem",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -303,7 +303,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_9_IRON",
-            "script": 7159,
+            "script": "ItemBall_Route9_Iron",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -322,7 +322,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_9_HP_UP",
-            "script": 7157,
+            "script": "ItemBall_Route9_HPUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -341,7 +341,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_9_QUICK_BALL",
-            "script": 7160,
+            "script": "ItemBall_Route9_QuickBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -360,7 +360,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_9_NUGGET",
-            "script": 7161,
+            "script": "ItemBall_Route9_Nugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -379,7 +379,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_9_ELIXIR",
-            "script": 7158,
+            "script": "ItemBall_Route9_Elixir",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -439,7 +439,7 @@
     ],
     "triggers": [
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_10",
             "value": 1,
             "type": 0,

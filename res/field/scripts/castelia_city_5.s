@@ -191,7 +191,7 @@ L_028C:
     VMStackPush 0x8001
     WorkSet 0x8000, 591
     WorkSet 0x8001, 0x8023
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
@@ -638,7 +638,7 @@ L_0A61:
     VMStackPush 0x8001
     WorkSet 0x8000, 591
     WorkSet 0x8001, 0x8023
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE

@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "DriftveilCity_Sign_Welcome",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "DriftveilCity_Sign_Drawbridge",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "DriftveilCity_Sign_Billowing",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "DriftveilCity_Sign_Market",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "DriftveilCity_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "DriftveilCity_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -262,7 +262,7 @@
             }
         },
         {
-            "script": 8004,
+            "script": "HiddenItem_DriftveilCity_UltraBall",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -272,7 +272,7 @@
             }
         },
         {
-            "script": 8005,
+            "script": "HiddenItem_DriftveilCity_RareBone",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -282,7 +282,7 @@
             }
         },
         {
-            "script": 26,
+            "script": "DriftveilCity_Sign_ClayTunnel",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -299,7 +299,7 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "DriftveilCity_Npc_BikerCharles",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -318,7 +318,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_GYM_WORKER_CLAY",
-            "script": 7,
+            "script": "DriftveilCity_Npc_WorkerGymClay",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -337,7 +337,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_EX_TEAM_PLASMA",
-            "script": 9,
+            "script": "DriftveilCity_Npc_ExTeamPlasma",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -356,7 +356,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_TEAM_PLASMA_GRUNT_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -375,7 +375,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_ROOD",
-            "script": 8,
+            "script": "DriftveilCity_Npc_RoodBattle",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -394,7 +394,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_RIVAL",
-            "script": 10,
+            "script": "DriftveilCity_Npc_Rival",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -413,7 +413,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_CLAY_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -432,7 +432,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DRIFTVEIL_CITY_CALCIUM",
-            "script": 7070,
+            "script": "ItemBall_DriftveilCity_Calcium",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -451,7 +451,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 25,
+            "script": "DriftveilCity_Npc_BridgeTalker",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -470,7 +470,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "DriftveilCity_Npc_BackersFCityPride",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -489,7 +489,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 18,
+            "script": "DriftveilCity_Npc_AceTrainerMTeam",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -508,7 +508,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 21,
+            "script": "DriftveilCity_Npc_WorkerLook",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -527,7 +527,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 19,
+            "script": "DriftveilCity_Npc_AceTrainerMLevelUp",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -546,7 +546,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 23,
+            "script": "DriftveilCity_Npc_BackersFOcean",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -565,7 +565,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 22,
+            "script": "DriftveilCity_Npc_YoungsterThunder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -584,7 +584,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 24,
+            "script": "DriftveilCity_Npc_RoughneckFormerMember",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -603,7 +603,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 20,
+            "script": "DriftveilCity_Npc_RoughneckA",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -622,7 +622,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 16,
+            "script": "DriftveilCity_Npc_TwinsPokemonLeague",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -641,7 +641,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 17,
+            "script": "DriftveilCity_Npc_BackersFItemBag",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -660,7 +660,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 27,
+            "script": "DriftveilCity_Npc_Pokemon",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -679,7 +679,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_CONSTRUCTION_WORKER",
-            "script": 28,
+            "script": "DriftveilCity_Npc_WorkerConstruction",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -893,7 +893,7 @@
     ],
     "triggers": [
         {
-            "script": 11,
+            "script": "DriftveilCity_Trigger_TeamPlasmaArrival",
             "var": "EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE",
             "value": 0,
             "type": 0,
@@ -907,7 +907,7 @@
             "unk14": 0
         },
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_02",
             "value": 1,
             "type": 0,
@@ -921,7 +921,7 @@
             "unk14": 0
         },
         {
-            "script": 29,
+            "script": "DriftveilCity_Trigger_RoodInvite",
             "var": "EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE",
             "value": 1,
             "type": 0,
@@ -935,7 +935,7 @@
             "unk14": 0
         },
         {
-            "script": 30,
+            "script": "DriftveilCity_Trigger_ConstructionBlock",
             "var": "EVENT_WORK_DRIFTVEIL_CITY_CONSTRUCTION_BLOCK_STATE",
             "value": 0,
             "type": 0,
@@ -952,11 +952,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 12
+            "script": "DriftveilCity_Init_SetFlags"
         },
         {
             "type": 4,
-            "script": 13
+            "script": "DriftveilCity_Init_SetPosition"
         },
         {
             "type": 1,
@@ -964,7 +964,7 @@
                 {
                     "var": "EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE",
                     "value": 4,
-                    "script": 14
+                    "script": "DriftveilCity_Init_ClayScene"
                 }
             ]
         }

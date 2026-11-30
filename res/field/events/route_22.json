@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10805,
+            "script": "ExamineFlag_Global_Route22",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 10805,
+            "script": "ExamineFlag_Global_Route22",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -202,7 +202,7 @@
             }
         },
         {
-            "script": 8195,
+            "script": "HiddenItem_Route22_Carbos",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -212,7 +212,7 @@
             }
         },
         {
-            "script": 8196,
+            "script": "HiddenItem_Route22_GreenShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -222,7 +222,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route22_Sign_Route22",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -353,7 +353,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_22_HIDE_TERRAKION",
-            "script": 2,
+            "script": "Route22_Npc_TerrakionBattle",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -372,7 +372,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_22_HIDE_COLRESS_TERRAKION_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -391,7 +391,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_22_MAX_POTION",
-            "script": 7172,
+            "script": "ItemBall_Route22_MaxPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -410,7 +410,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_22_CALCIUM",
-            "script": 7173,
+            "script": "ItemBall_Route22_Calcium",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -429,7 +429,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_22_RARE_CANDY",
-            "script": 7174,
+            "script": "ItemBall_Route22_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -448,7 +448,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_22_POISON_BARB",
-            "script": 7175,
+            "script": "ItemBall_Route22_PoisonBarb",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -467,7 +467,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -486,7 +486,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_22_PP_UP",
-            "script": 7370,
+            "script": "ItemBall_Route22_PPUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -505,7 +505,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_22_RED_SHARD",
-            "script": 7371,
+            "script": "ItemBall_Route22_RedShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -524,7 +524,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03a8",
-            "script": 10521,
+            "script": "NpcWildBattle_Global_WildBattleFlag",
             "direction": "DIR_DOWN",
             "params": [ 47, 0, 0 ],
             "area": {
@@ -543,7 +543,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03a9",
-            "script": 10521,
+            "script": "NpcWildBattle_Global_WildBattleFlag",
             "direction": "DIR_DOWN",
             "params": [ 47, 0, 0 ],
             "area": {
@@ -575,7 +575,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "Route22_Trigger_ColressTerrakion",
             "var": "EVENT_WORK_ROUTE_22_COLRESS_TERRAKION_STATE",
             "value": 1,
             "type": 0,
@@ -589,7 +589,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "Route22_Trigger_ColressTerrakion",
             "var": "EVENT_WORK_ROUTE_22_COLRESS_TERRAKION_STATE",
             "value": 1,
             "type": 0,

@@ -127,7 +127,7 @@ L_0190:
     VMStackPush 0x8001
     WorkSet 0x8000, 405
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     TrainerFlagSet TRAINER_WORKER_MAYNARD
@@ -244,7 +244,7 @@ DriftveilCityGym_Npc_Guide:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Gym Leader Clay uses\nGround-type Pokémon![f000]븁\u0000\nWell, just between you and me,\nGround-type Pokémon aren't good against[f000]븀\u0000\nWater-type attacks.[f000]븁\u0000\nThey also don't like Grass-\nor Ice-type attacks![f000]븁\u0000\nOh, and in this Gym, the area you\nwalk on will light up.[f000]븁\u0000\nWhere you've been is a hint\nfor where you need to go!"

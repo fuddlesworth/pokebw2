@@ -324,7 +324,7 @@ CasteliaCityGym_Npc_GymGuideClyde:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "The theme of this Gym\nis none other than cocoons![f000]븁\u0000\nYou head upward by going inside\nthe cocoons and traveling[f000]븀\u0000\nup the threads![f000]븁\u0000\nThe threads are definitely\nconnected to Burgh...eventually!"

@@ -21,7 +21,7 @@ L_003F:
 
 PokeTransferLab_Init_CallGlobal:
     ActorsPauseAll
-    RTCallGlobal 10295
+    RTCallGlobal SCRIPT_ID(PokeTransferLab_Global_EndHelper)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

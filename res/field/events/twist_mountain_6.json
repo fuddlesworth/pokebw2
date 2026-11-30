@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "TwistMountain6_Bg_Ice",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -269,7 +269,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_TWIST_MOUNTAIN_6_TM71",
-            "script": 7245,
+            "script": "ItemBall_TwistMountain6_TM71",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -331,7 +331,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 2
+            "script": "TwistMountain6_Init_Flags"
         }
     ]
 }

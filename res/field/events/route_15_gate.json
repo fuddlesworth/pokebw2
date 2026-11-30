@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8037,
+            "script": "HiddenItem_Route15Gate_PassOrb",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8038,
+            "script": "HiddenItem_Route15Gate_PassOrb2",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 1, 5, 0 ],
             "area": {
@@ -75,7 +75,7 @@
     ],
     "triggers": [
         {
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "var": 6,
             "value": 0,
             "type": 6,
@@ -89,7 +89,7 @@
             "unk14": 0
         },
         {
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "var": 6,
             "value": 0,
             "type": 6,

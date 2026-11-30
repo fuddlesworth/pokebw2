@@ -101,7 +101,7 @@ L_00C7:
     VMStackPush 0x8001
     WorkSet 0x8000, 239
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_CASTELIA_CITY_15_RECEIVED_STARTER_FROM_ACE_TRAINER
@@ -138,7 +138,7 @@ L_019B:
     VMStackPush 0x8001
     WorkSet 0x8000, 243
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_CASTELIA_CITY_15_RECEIVED_STARTER_FROM_ACE_TRAINER
@@ -175,7 +175,7 @@ L_0231:
     VMStackPush 0x8001
     WorkSet 0x8000, 249
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_CASTELIA_CITY_15_RECEIVED_STARTER_FROM_ACE_TRAINER
@@ -248,7 +248,7 @@ CasteliaCity15_Trigger_JanitorExpShare:
     VMStackPush 0x8001
     WorkSet 0x8000, 216
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "That's the Exp. Share![f000]븁\u0000\nA Pokémon holding an Exp. Share gets\nsome of the Exp. Points from every[f000]븀\u0000\nbattle, even if it's not involved.[f000]븁\u0000\nIt may be useful for\nraising weak Pokémon![f000]븁\u0000"

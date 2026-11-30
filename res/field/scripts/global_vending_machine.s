@@ -94,7 +94,7 @@ L_0157:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A1
     WorkGet 0x8008, 0x8021
-    RTCallGlobal 2804
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_ObtainMessage)
     WorkSetConst 0x8025, 1
     WorkSetConst 0x8023, 0
     VMJump L_0286
@@ -118,7 +118,7 @@ L_01A1:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8021
     WorkSet 0x8001, 1
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     RecordAdd 125, 1
@@ -143,7 +143,7 @@ L_01A1:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8021
     WorkSet 0x8001, 1
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     MedalGive 52

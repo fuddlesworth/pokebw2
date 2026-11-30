@@ -170,7 +170,7 @@ L_022E:
     VMStackPush 0x8001
     WorkSet 0x8000, 421
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Ta-da![f000]븁\u0000\nIt's a Hidden Machine, Fly![f000]븁\u0000\nWhen you use this move outside of battle,\nyou can go to places you want to go,[f000]븀\u0000\nlike a Pokémon Center.[f000]븁\u0000\nBy the way, [f000]Ā\u0001\u0000,\ndo you know about Hidden Grottoes?"
@@ -531,7 +531,7 @@ L_079F:
     VMStackPush 0x8001
     WorkSet 0x8000, 169
     WorkSet 0x8001, 5
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_08E2
@@ -546,7 +546,7 @@ L_07D8:
     VMStackPush 0x8001
     WorkSet 0x8000, 170
     WorkSet 0x8001, 5
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_08E2
@@ -561,7 +561,7 @@ L_0811:
     VMStackPush 0x8001
     WorkSet 0x8000, 171
     WorkSet 0x8001, 5
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_08E2
@@ -576,7 +576,7 @@ L_084A:
     VMStackPush 0x8001
     WorkSet 0x8000, 172
     WorkSet 0x8001, 5
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_08E2
@@ -591,7 +591,7 @@ L_0883:
     VMStackPush 0x8001
     WorkSet 0x8000, 173
     WorkSet 0x8001, 5
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_08E2
@@ -606,7 +606,7 @@ L_08BC:
     VMStackPush 0x8001
     WorkSet 0x8000, 174
     WorkSet 0x8001, 5
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_08E2
@@ -1317,7 +1317,7 @@ L_1267:
     MessageWindowCloseAll
     WorkSetConst 0x8008, 84
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "If you want your Pokémon to\nhold this Electric Guitar,[f000]븀\u0000\ngo to the Musical Theater![f000]븀\u0000\nCooler than cool!"
     ParentActorMessage MSGFILE_SCRIPT, Route5_Text_IfWantPokemonHold, 0, 0
     LastKeyWait

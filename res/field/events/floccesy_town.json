@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 13,
+            "script": "FloccesyTown_Sign_Prophecy",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 15,
+            "script": "FloccesyTown_Sign_ClockTower",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 8212,
+            "script": "HiddenItem_FloccesyTown_Potion",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -199,7 +199,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_FLOCCESY_TOWN_HIDE_ALDER",
-            "script": 8,
+            "script": "FloccesyTown_Npc_Alder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -218,7 +218,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_FLOCCESY_TOWN_HIDE_MR_MEDAL_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -237,7 +237,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "FloccesyTown_Npc_Villager",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -256,7 +256,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "FloccesyTown_Npc_Pokefan",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -275,7 +275,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "FloccesyTown_Npc_Artist",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -294,7 +294,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "FloccesyTown_Npc_SaveAdvice",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -313,7 +313,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 14,
+            "script": "FloccesyTown_Npc_BackersF",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -332,7 +332,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_FLOCCESY_TOWN_X_SPEED",
-            "script": 7011,
+            "script": "ItemBall_FloccesyTown_XSpeed",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -351,7 +351,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 16,
+            "script": "FloccesyTown_Npc_ShyGirl",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -439,7 +439,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "FloccesyTown_Trigger_AlderIntro",
             "var": "EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE",
             "value": 0,
             "type": 0,
@@ -453,7 +453,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "FloccesyTown_Trigger_AlderTalk",
             "var": "EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE",
             "value": 1,
             "type": 0,
@@ -467,7 +467,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "FloccesyTown_Trigger_AlderLeave",
             "var": "EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE",
             "value": 2,
             "type": 0,
@@ -481,7 +481,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "FloccesyTown_Trigger_MovePlayerA",
             "var": "EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE",
             "value": 3,
             "type": 0,
@@ -495,7 +495,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "FloccesyTown_Trigger_MovePlayerB",
             "var": "EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE",
             "value": 3,
             "type": 0,
@@ -509,7 +509,7 @@
             "unk14": 0
         },
         {
-            "script": 17,
+            "script": "FloccesyTown_Trigger_BiancaPokedex",
             "var": "EVENT_WORK_FLOCCESY_TOWN_BIANCA_POKEDEX_STATE",
             "value": 1,
             "type": 0,
@@ -526,11 +526,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "FloccesyTown_Init_SetNpcPosition"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "FloccesyTown_Init_SetPosition"
         },
         {
             "type": 1,
@@ -538,7 +538,7 @@
                 {
                     "var": "EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE",
                     "value": 5,
-                    "script": 10637
+                    "script": "MedalBox_Global_FloccesyIntro"
                 }
             ]
         }

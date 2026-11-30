@@ -53,7 +53,7 @@ Route13_2_Npc_Model14Mail:
     VMStackPush 0x8001
     WorkSet 0x8000, 291
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_00E4
@@ -66,7 +66,7 @@ L_00B8:
     VMStackPush 0x8001
     WorkSet 0x8000, 292
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
 

@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 10886,
+            "script": "PlasmaFrigate_Global_GruntFlagB",
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 10891,
+            "script": "PlasmaFrigate_Global_FemaleGruntBattle",
             "direction": "DIR_UP",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_22_ELECTIRIZER",
-            "script": 7189,
+            "script": "ItemBall_PlasmaFrigate22_Electirizer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "PlasmaFrigate22_Npc_Baker",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d1",
-            "script": 3,
+            "script": "PlasmaFrigate22_Npc_GruntFLong",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d1",
-            "script": 2,
+            "script": "PlasmaFrigate22_Npc_GruntColress",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +122,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "PlasmaFrigate22_Npc_GruntFLegendary",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -141,7 +141,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 5,
+            "script": "PlasmaFrigate22_Npc_GruntAnnouncement",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 6,
+            "script": "PlasmaFrigate22_Npc_GruntFailedDuty",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -206,7 +206,7 @@
     ],
     "triggers": [
         {
-            "script": 10898,
+            "script": "PlasmaFrigate_Global_Trigger7",
             "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_2_STATE",
             "value": 0,
             "type": 0,
@@ -227,7 +227,7 @@
                 {
                     "var": "EVENT_WORK_PLASMA_FRIGATE_INTRUDER_WARNING_STATE",
                     "value": 1,
-                    "script": 7
+                    "script": "PlasmaFrigate22_Init_IntruderWarning"
                 }
             ]
         }

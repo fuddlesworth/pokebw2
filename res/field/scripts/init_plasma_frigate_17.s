@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_0008
+    MapScriptConditions PlasmaFrigate17_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0008:
-    MapScriptCondition 0x4149, 1, 1
+PlasmaFrigate17_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_PLASMA_FRIGATE_INTRUDER_WARNING_STATE, 1, SCRIPT_ID(PlasmaFrigate17_Init_IntruderWarning)
     MapScriptConditionsEnd

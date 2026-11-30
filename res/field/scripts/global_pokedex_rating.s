@@ -293,13 +293,13 @@ L_03FA:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0434
     WorkSetConst 0x8008, 630
-    RTCallGlobal 2803
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_NoRoom)
     VMReturn
 
 L_0434:
     WorkSetConst 0x8000, 630
     WorkSetConst 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     // "If you have a Permit,\nyou can go to the Nature Preserve[f000]븀\u0000\nfrom Mistralton City by plane![f000]븁\u0000\nGo check it out to see\nwhat kind of place it is![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHavePermitCan, 0, 0
     FlagSet EVENT_FLAG_AWARDED_UNOVA_POKEDEX_SEEN
@@ -315,13 +315,13 @@ L_0452:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_048C
     WorkSetConst 0x8008, 631
-    RTCallGlobal 2803
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_NoRoom)
     VMReturn
 
 L_048C:
     WorkSetConst 0x8000, 631
     WorkSetConst 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     // "If you have an Oval Charm,\nwe don't know why,[f000]븀\u0000\nbut you'll have a better chance to[f000]븀\u0000\nfind Eggs at the Pokémon Day Care![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHaveOvalCharm, 0, 0
     FlagSet EVENT_FLAG_AWARDED_UNOVA_POKEDEX_COMPLETE
@@ -337,13 +337,13 @@ L_04AA:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04E4
     WorkSetConst 0x8008, 632
-    RTCallGlobal 2803
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_NoRoom)
     VMReturn
 
 L_04E4:
     WorkSetConst 0x8000, 632
     WorkSetConst 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     // "If you have a Shiny Charm,\nwe don't know why, but you'll have a[f000]븀\u0000\nbetter chance to find Shiny Pokémon![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHaveShinyCharm, 0, 0
     FlagSet EVENT_FLAG_AWARDED_NATIONAL_POKEDEX_COMPLETE

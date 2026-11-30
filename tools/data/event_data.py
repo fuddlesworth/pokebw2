@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.data.datajson import DataError, id_name, label, load, load_schema, name, value, write  # noqa: E402
 from tools.data.gen_constants import ordered_names  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
+from tools.script.script_ids import script_entries  # noqa: E402
 
 BG = struct.Struct("<HHHH12s")
 NPC = struct.Struct("<12HI8s")
@@ -33,6 +34,45 @@ PLACEHOLDER = bytes(4)
 # zone, so pack refuses one. The game's largest is 2,396 bytes.
 EVENTS_BUFFER = 4 + 0x880 + 0x100
 NO_ZONE = 0xFFFF
+
+
+SCRIPT_ENTRIES: dict[str, tuple[str, int]] | None = None
+
+
+def script_value(script, zone: str, where: str) -> int:
+    """A script by its entry's label (res/field/scripts), which a zone's own scripts or the global ones give, or by
+    its ID"""
+    global SCRIPT_ENTRIES
+    if isinstance(script, int):
+        return script
+    if SCRIPT_ENTRIES is None:
+        SCRIPT_ENTRIES = script_entries()
+    if script not in SCRIPT_ENTRIES:
+        raise DataError(f"{where}: no script entry is {script}")
+    file, script_id = SCRIPT_ENTRIES[script]
+    if not file.startswith("global_") and file != zone:
+        raise DataError(f"{where}: {script} is a script of {file}.s, not of the zone's own file")
+    return script_id
+
+
+def script_names(zone: str) -> dict[int, str]:
+    """The labels that name the scripts a zone's events can run: its own and the global ones"""
+    global SCRIPT_ENTRIES
+    if SCRIPT_ENTRIES is None:
+        SCRIPT_ENTRIES = script_entries()
+    return {script_id: label for label, (file, script_id) in SCRIPT_ENTRIES.items()
+            if file == zone or (file.startswith("global_") and script_id >= 2000)}
+
+
+def name_scripts(events: dict, zone: str):
+    """Write the scripts that a zone's events run by their entries' labels, where a label names one"""
+    names = script_names(zone)
+    records = [*events["bg_events"], *events["npcs"], *events["triggers"]]
+    for script in events["init_scripts"]:
+        records += script.get("conditions", [script])
+    for record in records:
+        if isinstance(record.get("script"), int):
+            record["script"] = names.get(record["script"], record["script"])
 
 
 def file_name(zone: str) -> str:
@@ -151,6 +191,7 @@ def dump(files: Path, output: Path):
         events = events_json(member)
         if events_bytes(events, "") != member:
             sys.exit(f"entities file {number} doesn't pack back as it was")
+        name_scripts(events, file_name(zones[number]).removesuffix(".json"))
         write(output / file_name(zones[number]), events)
     write(output / "order.json", [zones.get(number) for number in range(len(members))])
     print(f"wrote {len(zones)} zones' events to {output}")
@@ -169,7 +210,7 @@ def position_bytes(event: dict, layouts: tuple, size: int, where: str) -> tuple[
     return is_rail, packed + bytes(size - len(packed))
 
 
-def init_scripts_bytes(scripts: list, where: str) -> bytes:
+def init_scripts_bytes(scripts: list, where: str, zone: str = "") -> bytes:
     entries = b""
     tables = b""
     table_start = 6 * len(scripts) + 2
@@ -178,23 +219,24 @@ def init_scripts_bytes(scripts: list, where: str) -> bytes:
             relative = table_start + len(tables) - (6 * i + 6)
             entries += struct.pack("<Hi", 1, relative)
             for condition in script["conditions"]:
-                tables += struct.pack("<HHH", value(condition["var"], where), condition["value"], condition["script"])
+                tables += struct.pack("<HHH", value(condition["var"], where), condition["value"],
+                                      script_value(condition["script"], zone, where))
             tables += b"\0\0"
         else:
-            entries += struct.pack("<HI", script["type"], script["script"])
+            entries += struct.pack("<HI", script["type"], script_value(script["script"], zone, where))
     data = entries + b"\0\0" + tables
     return data + bytes(-len(data) % 4)
 
 
-def events_bytes(events: dict, where: str) -> bytes:
+def events_bytes(events: dict, where: str, zone: str = "") -> bytes:
     records = b""
     for event in events["bg_events"]:
         is_rail, union = position_bytes(event, BG_POSITION, 12, where)
-        records += BG.pack(event["script"], event["condition"], event["direction"], is_rail, union)
+        records += BG.pack(script_value(event["script"], zone, where), event["condition"], event["direction"], is_rail, union)
     for npc in events["npcs"]:
         is_rail, union = position_bytes(npc, NPC_POSITION, 8, where)
         records += NPC.pack(npc["id"], value(npc["model"], where), value(npc["movement"], where),
-                            value(npc["type"], where), value(npc["flag"], where), npc["script"],
+                            value(npc["type"], where), value(npc["flag"], where), script_value(npc["script"], zone, where),
                             value(npc["direction"], where), *npc["params"], npc["area"]["width"], npc["area"]["height"],
                             is_rail, union)
     for warp in events["warps"]:
@@ -202,10 +244,10 @@ def events_bytes(events: dict, where: str) -> bytes:
         records += WARP.pack(value(warp["zone"], where), warp["warp"], warp["unk4"], warp["transition"], is_rail, union)
     for trigger in events["triggers"]:
         is_rail, union = position_bytes(trigger, TRIGGER_POSITION, 10, where)
-        records += TRIGGER.pack(trigger["script"], trigger["value"], value(trigger["var"], where), trigger["type"],
+        records += TRIGGER.pack(script_value(trigger["script"], zone, where), trigger["value"], value(trigger["var"], where), trigger["type"],
                                 is_rail, union, trigger["unk14"])
     counts = bytes(len(events[key]) for key in ("bg_events", "npcs", "warps", "triggers"))
-    init_scripts = init_scripts_bytes(events["init_scripts"], where) + bytes(events.get("extra_padding", 0))
+    init_scripts = init_scripts_bytes(events["init_scripts"], where, zone) + bytes(events.get("extra_padding", 0))
     return struct.pack("<I", 4 + len(records)) + counts + records + init_scripts
 
 
@@ -217,7 +259,7 @@ def pack(root: Path, output: Path):
             members.append(PLACEHOLDER)
             continue
         path = root / file_name(zone)
-        data = events_bytes(load(path, schema), label(path))
+        data = events_bytes(load(path, schema), label(path), path.stem)
         if len(data) > EVENTS_BUFFER:
             raise DataError(f"{label(path)}: the zone's events take {len(data)} bytes, past the {EVENTS_BUFFER} that "
                             f"LoadZoneEntities reads them into; the game would freeze entering the zone. A background "

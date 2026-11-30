@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10405,
+            "script": "Elevator_Global_CasteliaTable1",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "CasteliaCity15_Sign_BattleCompany",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 10412,
+            "script": "Elevator_Global_CasteliaMenu1",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -39,7 +39,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCity15_Npc_AttendantElevator",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -58,7 +58,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "CasteliaCity15_Npc_ClerkM",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -77,7 +77,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "CasteliaCity15_Npc_AceTrainerStarter",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -96,7 +96,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_15_HIDE_JANITOR_BUILDING",
-            "script": 6,
+            "script": "CasteliaCity15_Npc_JanitorBuilding",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -115,7 +115,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "CasteliaCity15_Npc_HarlequinCompany",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -147,7 +147,7 @@
     ],
     "triggers": [
         {
-            "script": 7,
+            "script": "CasteliaCity15_Trigger_JanitorExpShare",
             "var": "EVENT_WORK_CASTELIA_CITY_15_JANITOR_EXP_SHARE_STATE",
             "value": 0,
             "type": 0,

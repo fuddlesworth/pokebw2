@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 10887,
+            "script": "PlasmaFrigate_Global_GruntMovePokemon",
             "direction": "DIR_RIGHT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -40,7 +40,7 @@
     ],
     "triggers": [
         {
-            "script": 10899,
+            "script": "PlasmaFrigate_Global_Trigger8",
             "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_3_STATE",
             "value": 0,
             "type": 0,

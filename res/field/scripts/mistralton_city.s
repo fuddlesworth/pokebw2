@@ -172,7 +172,7 @@ MistraltonCity_Npc_DuckletTreasure:
     VMStackPush 0x8001
     WorkSet 0x8000, 367
     WorkSet 0x8001, 1
-    RTCallGlobal 2814
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItemBroadcast)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_DUCKLET_TREASURE_NPC
@@ -251,7 +251,7 @@ MistraltonCity_Trigger_JuniperSkylaPokedex:
     VMStackPush 0x8001
     WorkSet 0x8000, 1
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Juniper: This Master Ball is the most\npowerful kind of Poké Ball.[f000]븁\u0000\nIt can catch any Pokémon without fail.[f000]븁\u0000\nJourneys are about meeting Pokémon.\nDon't let a chance get away![f000]븁\u0000"

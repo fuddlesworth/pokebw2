@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route4_Sign_TrainerTips",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route4_Sign_PlannedRoute",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route4_Sign_Route4",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 8137,
+            "script": "HiddenItem_Route4_RedShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 8138,
+            "script": "HiddenItem_Route4_HyperPotion",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 8139,
+            "script": "HiddenItem_Route4_Stardust",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 8140,
+            "script": "HiddenItem_Route4_YellowShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 8141,
+            "script": "HiddenItem_Route4_GreenShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -437,7 +437,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 4,
+            "script": "Route4_Npc_Boulder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -456,7 +456,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 4,
+            "script": "Route4_Npc_Boulder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -475,7 +475,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 4,
+            "script": "Route4_Npc_Boulder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -494,7 +494,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_TEAM_PLASMA_TALKERS",
-            "script": 7,
+            "script": "Route4_Npc_TeamPlasmaTalk",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -513,7 +513,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDER_WORKERS",
-            "script": 6,
+            "script": "Route4_Npc_BoulderWorker",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -532,7 +532,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 4,
+            "script": "Route4_Npc_Boulder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -551,7 +551,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 4,
+            "script": "Route4_Npc_Boulder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -570,7 +570,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 4,
+            "script": "Route4_Npc_Boulder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -589,7 +589,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 4,
+            "script": "Route4_Npc_Boulder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -608,7 +608,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -627,7 +627,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -646,7 +646,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -665,7 +665,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_BOULDERS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -684,7 +684,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_4_HIDE_MANDIBUZZ_BRAVIARY",
-            "script": 8,
+            "script": "Route4_Npc_Mandibuzz",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -703,7 +703,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_4_STARDUST",
-            "script": 7047,
+            "script": "ItemBall_Route4_Stardust",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -722,7 +722,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_4_TM28",
-            "script": 7048,
+            "script": "ItemBall_Route4_TM28",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -741,7 +741,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_4_GRIP_CLAW",
-            "script": 7049,
+            "script": "ItemBall_Route4_GripClaw",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -760,7 +760,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_4_MYSTIC_WATER",
-            "script": 7053,
+            "script": "ItemBall_Route4_MysticWater",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -779,7 +779,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "Route4_Npc_RuinsWoman",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -798,7 +798,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "Route4_Npc_Hiker",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -817,7 +817,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "Route4_Npc_RelicCastleBacker",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -933,7 +933,7 @@
     ],
     "triggers": [
         {
-            "script": 5,
+            "script": "Route4_Trigger_ColressBattle",
             "var": "EVENT_WORK_ROUTE_4_COLRESS_STATE",
             "value": 1,
             "type": 0,
@@ -950,7 +950,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 9
+            "script": "Route4_Init_WeekdayFlags"
         }
     ]
 }

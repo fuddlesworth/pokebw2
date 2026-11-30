@@ -383,7 +383,7 @@ L_05DF:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0602
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     VMCall L_28A4
     VMReturn
 
@@ -646,7 +646,7 @@ L_09D6:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A1E
     MessageWindowCloseAll
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     VMCall L_28A4
     VMReturn
 
@@ -1280,7 +1280,7 @@ L_143B:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1487
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     VMCall L_28A4
     VMReturn
 
@@ -2909,7 +2909,7 @@ L_2CC2:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8010, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -3214,7 +3214,7 @@ L_3115:
     Tool 341, 0, 0, 32802
     VMStackPush 0x8000
     WorkSet 0x8000, 0x8022
-    RTCallGlobal 10260
+    RTCallGlobal SCRIPT_ID(SpeciesRegistration_Global_RegisterAllowed)
     VMStackPop 0x8000
     WorkSetConst 0x8022, 0
     VMJump L_3143
@@ -3271,7 +3271,7 @@ L_31E8:
 
 L_31EA:
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x8010, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x8010
@@ -3294,7 +3294,7 @@ L_3223:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_3250
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     WorkSetConst 0x8010, 0
     VMReturn
 

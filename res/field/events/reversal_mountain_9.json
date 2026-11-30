@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8093,
+            "script": "HiddenItem_ReversalMountain9_FireGem",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -118,7 +118,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_9_FLAME_ORB",
-            "script": 7125,
+            "script": "ItemBall_ReversalMountain9_FlameOrb",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8059,
+            "script": "HiddenItem_Pwt_Zinc",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8060,
+            "script": "HiddenItem_Pwt_Ether",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 18,
+            "script": "PWT_Sign_Tournament",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -189,7 +189,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "PWT_Npc_BackersFPledge",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -208,7 +208,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 14,
+            "script": "PWT_Npc_HiddenPowerGuide",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -227,7 +227,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2281,
+            "script": "MoveTutor_Global_QuestPower",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -246,7 +246,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2260,
+            "script": "MoveReminder_Global_Introduction",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -265,7 +265,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2282,
+            "script": "MoveTutor_Global_SpecialMove",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -284,7 +284,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "PWT_Npc_Worker",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -303,7 +303,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_HIDE_RIVAL_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -322,7 +322,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_HIDE_CLAY_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -341,7 +341,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_HIDE_CHEREN_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -360,7 +360,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_HIDE_COLRESS",
-            "script": 4,
+            "script": "PWT_Npc_Colress",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -379,7 +379,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PWT_PP_UP",
-            "script": 7071,
+            "script": "ItemBall_Pwt_PPUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -398,7 +398,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2261,
+            "script": "MoveReminder_Global_Reminder",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -417,7 +417,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "PWT_Npc_Model29Husband",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -436,7 +436,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "PWT_Npc_Smasher",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -455,7 +455,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM_UP_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "PWT_Npc_BattleGirl",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -474,7 +474,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "PWT_Npc_Roughneck",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -493,7 +493,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "PWT_Npc_VeteranFrontier",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -512,7 +512,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "PWT_Npc_BackpackerF",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -531,7 +531,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 16,
+            "script": "PWT_Npc_WorkerCave",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -605,7 +605,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "PWT_Trigger_ClayBuilding",
             "var": "EVENT_WORK_PWT_CLAY_BUILDING_STATE",
             "value": 0,
             "type": 0,
@@ -622,11 +622,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 5
+            "script": "PWT_Init_SetNpcPosition"
         },
         {
             "type": 4,
-            "script": 6
+            "script": "PWT_Init_SetPosition"
         },
         {
             "type": 1,
@@ -634,13 +634,13 @@
                 {
                     "var": "EVENT_WORK_PWT_CLAY_BUILDING_STATE",
                     "value": 2,
-                    "script": 2
+                    "script": "PWT_Init_CherenColressScene"
                 }
             ]
         },
         {
             "type": 3,
-            "script": 17
+            "script": "PWT_Init_Empty"
         }
     ]
 }

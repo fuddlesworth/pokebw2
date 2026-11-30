@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "NaturePreserve_Npc_PilotReturn",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NATURE_PRESERVE_HIDE_HAXORUS",
-            "script": 1,
+            "script": "NaturePreserve_Npc_HaxorusBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_NATURE_PRESERVE_MAX_POTION",
-            "script": 7272,
+            "script": "ItemBall_NaturePreserve_MaxPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_NATURE_PRESERVE_BIG_NUGGET",
-            "script": 7273,
+            "script": "ItemBall_NaturePreserve_BigNugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_NATURE_PRESERVE_RARE_CANDY",
-            "script": 7286,
+            "script": "ItemBall_NaturePreserve_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

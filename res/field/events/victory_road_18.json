@@ -119,7 +119,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10004,
+            "script": "FieldMove_Global_CutTreePrompt",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -138,7 +138,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10004,
+            "script": "FieldMove_Global_CutTreePrompt",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -195,7 +195,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_18_FULL_RESTORE",
-            "script": 7208,
+            "script": "ItemBall_VictoryRoad18_FullRestore",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -214,7 +214,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_18_ULTRA_BALL",
-            "script": 7210,
+            "script": "ItemBall_VictoryRoad18_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -309,11 +309,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "VictoryRoad18_Init_Setup"
         },
         {
             "type": 3,
-            "script": 2
+            "script": "VictoryRoad18_Init_Load"
         }
     ]
 }

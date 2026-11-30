@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route6_2_Bg_SeasonGlass",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route6_2_Bg_SeasonGlass",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route6_2_Bg_SeasonGlass",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route6_2_Bg_TemperatureDisplay",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route6_2_Bg_SeasonGlass",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route6_2_Bg_SeasonGlass",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route6_2_Bg_SeasonGlass",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -79,7 +79,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_6_2_HIDE_CHEREN",
-            "script": 4,
+            "script": "Route6_2_Npc_Cheren",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -98,7 +98,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "Route6_2_Npc_SeasonScientist",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -117,7 +117,7 @@
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "Route6_2_Npc_DeerlingAutumn",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -136,7 +136,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "Route6_2_Npc_ChangeScientist",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -155,7 +155,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "Route6_2_Npc_CaseScientist",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -174,7 +174,7 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "Route6_2_Npc_DeerlingSpring",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -193,7 +193,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "Route6_2_Npc_DeerlingWinter",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -212,7 +212,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "Route6_2_Npc_DeerlingSummer",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -231,7 +231,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "Route6_2_Npc_DeerlingGift",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -250,7 +250,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 14,
+            "script": "Route6_2_Npc_WeatherMoveTutor",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -284,7 +284,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 5
+            "script": "Route6_2_Init_Season"
         }
     ]
 }

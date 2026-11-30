@@ -67,7 +67,7 @@ Route8_Npc_WeatherRockGiver:
     VMStackPush 0x8001
     WorkSet 0x8000, 285
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_019E
@@ -84,7 +84,7 @@ L_00E8:
     VMStackPush 0x8001
     WorkSet 0x8000, 284
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_019E
@@ -101,7 +101,7 @@ L_012D:
     VMStackPush 0x8001
     WorkSet 0x8000, 283
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_019E
@@ -114,7 +114,7 @@ L_0172:
     VMStackPush 0x8001
     WorkSet 0x8000, 282
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
 

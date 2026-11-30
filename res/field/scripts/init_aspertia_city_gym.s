@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(AspertiaCityGym_Init_Setup)
+    MapScript 4, SCRIPT_ID(AspertiaCityGym_Init_PlaceActors)
+    MapScriptConditions AspertiaCityGym_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x40a9, 0, 3
+AspertiaCityGym_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE, 0, SCRIPT_ID(AspertiaCityGym_Init_GymGuideIntro)
     MapScriptConditionsEnd

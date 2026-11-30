@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 2
-    MapScriptConditions Conditions_000E
+    MapScript 2, SCRIPT_ID(AbundantShrine_Init_ResetLandorusFlag)
+    MapScriptConditions AbundantShrine_MapScriptConditions
     MapScriptsEnd
 
-Conditions_000E:
-    MapScriptCondition 0x4155, 0, 5
+AbundantShrine_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_ABUNDANT_SHRINE_LANDORUS_QUESTION_STATE, 0, SCRIPT_ID(AbundantShrine_Init_LandorusQuestion)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

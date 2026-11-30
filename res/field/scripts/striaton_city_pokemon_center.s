@@ -18,7 +18,7 @@ StriatonCityPokemonCenter_Npc_Nurse:
     VMStackPush 0x8001
     WorkSet 0x8000, 255
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -33,7 +33,7 @@ StriatonCityPokemonCenter_Npc_Nurse_2:
     VMStackPush 0x8001
     WorkSet 0x8000, 1
     WorkSet 0x8001, 2
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -96,7 +96,7 @@ L_0106:
     VMStackPush 0x8001
     WorkSet 0x8000, 466
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Since early times in Sinnoh, people\nmade a bouquet of Gracidea flowers[f000]븀\u0000\nto give someone to show their[f000]븀\u0000\nfeelings of appreciation.[f000]븁\u0000\nIsn't that interesting?[f000]븁\u0000\nBy giving a Gracidea bouquet,\nyou don't have to say a word and[f000]븀\u0000\nsomeone will know how grateful you are.[f000]븁\u0000\nQuite a delightful custom!"

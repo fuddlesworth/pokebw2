@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8184,
+            "script": "HiddenItem_LostlornForest_LeafStone",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8185,
+            "script": "HiddenItem_LostlornForest_GrassGem",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 10797,
+            "script": "ExamineFlag_Global_LostlornForest",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 10797,
+            "script": "ExamineFlag_Global_LostlornForest",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -325,7 +325,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_LOSTLORN_FOREST_ULTRA_BALL",
-            "script": 7065,
+            "script": "ItemBall_LostlornForest_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -344,7 +344,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_LOSTLORN_FOREST_RARE_CANDY",
-            "script": 7066,
+            "script": "ItemBall_LostlornForest_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -363,7 +363,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_LOSTLORN_FOREST_NET_BALL",
-            "script": 7067,
+            "script": "ItemBall_LostlornForest_NetBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -382,7 +382,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LOSTLORN_FOREST_HIDE_ZOROARK_BACKPACKER",
-            "script": 1,
+            "script": "LostlornForest_Npc_BackpackerZoroark",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {

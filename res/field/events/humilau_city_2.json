@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2285,
+            "script": "MoveTutor_Global_MasterHumilau",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "HumilauCity2_Npc_Pokefan",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -82,7 +82,7 @@ FieldNotice_Global_PhenomenonItem:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8022
     WorkSet 0x8001, 1
-    RTCallGlobal 2807
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_4)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst 0x8022, 0

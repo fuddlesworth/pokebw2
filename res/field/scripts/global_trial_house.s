@@ -17,7 +17,7 @@ TrialHouse_Global_Scientist:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x8010, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x8010
@@ -306,7 +306,7 @@ L_0483:
     VMJumpIf CMP_STACK, L_04B0
     VMStackPush 0x8000
     WorkSet 0x8000, 0x802b
-    RTCallGlobal 10260
+    RTCallGlobal SCRIPT_ID(SpeciesRegistration_Global_RegisterAllowed)
     VMStackPop 0x8000
     WorkSetConst 0x8021, 1
     VMReturn
@@ -520,7 +520,7 @@ L_07B5:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07DE
     ActorMessageClose
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     WorkSetConst 0x8021, 1
     VMJump L_0959
 
@@ -632,7 +632,7 @@ L_095B:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8037, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004

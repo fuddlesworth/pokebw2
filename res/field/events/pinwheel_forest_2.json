@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "PinwheelForest2_Bg_MossySurface",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "PinwheelForest2_Sign_TrainerTips",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "PinwheelForest2_Bg_MossySurface",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "PinwheelForest2_Bg_MossySurface",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "PinwheelForest2_Bg_MossySurface",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "PinwheelForest2_Bg_MossySurface",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "PinwheelForest2_Bg_MossySurface",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "PinwheelForest2_Bg_MossySurface",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 10809,
+            "script": "ExamineFlag_Global_PinwheelForest2",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 8046,
+            "script": "HiddenItem_PinwheelForest2_BugGem",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 8047,
+            "script": "HiddenItem_PinwheelForest2_BalmMushroom",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 8048,
+            "script": "HiddenItem_PinwheelForest2_RareCandy",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 8049,
+            "script": "HiddenItem_PinwheelForest2_GreenShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 8050,
+            "script": "HiddenItem_PinwheelForest2_UltraBall",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -359,7 +359,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_NET_BALL",
-            "script": 7259,
+            "script": "ItemBall_PinwheelForest2_NetBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -378,7 +378,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_MAX_REVIVE",
-            "script": 7266,
+            "script": "ItemBall_PinwheelForest2_MaxRevive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -397,7 +397,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_ULTRA_BALL",
-            "script": 7265,
+            "script": "ItemBall_PinwheelForest2_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -416,7 +416,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_TM86",
-            "script": 7264,
+            "script": "ItemBall_PinwheelForest2_TM86",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -435,7 +435,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_SUN_STONE",
-            "script": 7263,
+            "script": "ItemBall_PinwheelForest2_SunStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -454,7 +454,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_TM22",
-            "script": 7262,
+            "script": "ItemBall_PinwheelForest2_TM22",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -473,7 +473,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_MAX_REPEL",
-            "script": 7260,
+            "script": "ItemBall_PinwheelForest2_MaxRepel",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -758,7 +758,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_CHEREN_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -777,7 +777,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PINWHEEL_FOREST_2_PP_MAX",
-            "script": 7258,
+            "script": "ItemBall_PinwheelForest2_PPMax",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -796,7 +796,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "PinwheelForest2_Npc_ScientistHabitat",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -815,7 +815,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_LEGENDARY_POKEMON",
-            "script": 7,
+            "script": "PinwheelForest2_Npc_LegendaryPokemon",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -910,7 +910,7 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "PinwheelForest2_Npc_LapAround",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -929,7 +929,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "PinwheelForest2_Npc_HikerTrees",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -948,7 +948,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "PinwheelForest2_Npc_ScientistWouldntItBeNice",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -1008,7 +1008,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "PinwheelForest2_Trigger_Empty",
             "var": "EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE",
             "value": 0,
             "type": 0,
@@ -1022,7 +1022,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "PinwheelForest2_Trigger_GormCheren",
             "var": "EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE",
             "value": 0,
             "type": 0,
@@ -1039,7 +1039,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 11
+            "script": "PinwheelForest2_Init_SetRivalValue"
         }
     ]
 }

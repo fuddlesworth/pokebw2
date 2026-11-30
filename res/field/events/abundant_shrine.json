@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10807,
+            "script": "ExamineFlag_Global_AbundantShrineA",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 10808,
+            "script": "ExamineFlag_Global_AbundantShrineB",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 10808,
+            "script": "ExamineFlag_Global_AbundantShrineB",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 8177,
+            "script": "HiddenItem_AbundantShrine_BigMushroom",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 8178,
+            "script": "HiddenItem_AbundantShrine_Calcium",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 8179,
+            "script": "HiddenItem_AbundantShrine_TinyMushroom",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 8180,
+            "script": "HiddenItem_AbundantShrine_PPMax",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "AbundantShrine_Bg_Shrine",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -209,7 +209,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABUNDANT_SHRINE_RARE_CANDY",
-            "script": 7253,
+            "script": "ItemBall_AbundantShrine_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -228,7 +228,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABUNDANT_SHRINE_TM92",
-            "script": 7254,
+            "script": "ItemBall_AbundantShrine_TM92",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -247,7 +247,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABUNDANT_SHRINE_MAX_REVIVE",
-            "script": 7255,
+            "script": "ItemBall_AbundantShrine_MaxRevive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -266,7 +266,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABUNDANT_SHRINE_SHINY_STONE",
-            "script": 7256,
+            "script": "ItemBall_AbundantShrine_ShinyStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -285,7 +285,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABUNDANT_SHRINE_HEAL_BALL",
-            "script": 7257,
+            "script": "ItemBall_AbundantShrine_HealBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -399,7 +399,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "AbundantShrine_Npc_BreederFunfestMission",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -418,7 +418,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ABUNDANT_SHRINE_HIDE_ARTIST_SHRINE_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -437,7 +437,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ABUNDANT_SHRINE_HIDE_LANDORUS_QUESTION_ACTORS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -456,7 +456,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ABUNDANT_SHRINE_HIDE_LANDORUS_QUESTION_ACTORS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -475,7 +475,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ABUNDANT_SHRINE_HIDE_LANDORUS_QUESTION_ACTORS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -521,7 +521,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "AbundantShrine_Trigger_ShrinePlacedRevealGlass",
             "var": "EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE",
             "value": 1,
             "type": 0,
@@ -538,7 +538,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 2
+            "script": "AbundantShrine_Init_ResetLandorusFlag"
         },
         {
             "type": 1,
@@ -546,7 +546,7 @@
                 {
                     "var": "EVENT_WORK_ABUNDANT_SHRINE_LANDORUS_QUESTION_STATE",
                     "value": 0,
-                    "script": 5
+                    "script": "AbundantShrine_Init_LandorusQuestion"
                 }
             ]
         }

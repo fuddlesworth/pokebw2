@@ -50,7 +50,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "ReversalMountain12_Init_SetRivalValue"
         }
     ]
 }

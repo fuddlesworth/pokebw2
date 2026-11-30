@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 2,
+            "script": "Route13_Sign_Route13Second",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route13_Sign_Route13",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route13_Sign_TrainerTips",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 10801,
+            "script": "ExamineFlag_Global_Route13A",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 10801,
+            "script": "ExamineFlag_Global_Route13A",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 10802,
+            "script": "ExamineFlag_Global_Route13B",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -212,7 +212,7 @@
             }
         },
         {
-            "script": 8170,
+            "script": "HiddenItem_Route13_BigPearl",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -222,7 +222,7 @@
             }
         },
         {
-            "script": 8171,
+            "script": "HiddenItem_Route13_Zinc",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -232,7 +232,7 @@
             }
         },
         {
-            "script": 8172,
+            "script": "HiddenItem_Route13_Pearl",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -242,7 +242,7 @@
             }
         },
         {
-            "script": 8173,
+            "script": "HiddenItem_Route13_HeartScale",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -252,7 +252,7 @@
             }
         },
         {
-            "script": 8174,
+            "script": "HiddenItem_Route13_HeartScale2",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -299,7 +299,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -318,7 +318,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -337,7 +337,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10004,
+            "script": "FieldMove_Global_CutTreePrompt",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -356,7 +356,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10004,
+            "script": "FieldMove_Global_CutTreePrompt",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -375,7 +375,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10004,
+            "script": "FieldMove_Global_CutTreePrompt",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -546,7 +546,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "Route13_Npc_AceTrainerTreasure",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -584,7 +584,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_MAX_REPEL",
-            "script": 7133,
+            "script": "ItemBall_Route13_MaxRepel",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -603,7 +603,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_RED_SHARD",
-            "script": 7134,
+            "script": "ItemBall_Route13_RedShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -622,7 +622,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_STAR_PIECE",
-            "script": 7135,
+            "script": "ItemBall_Route13_StarPiece",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -641,7 +641,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_MAX_ETHER",
-            "script": 7136,
+            "script": "ItemBall_Route13_MaxEther",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -660,7 +660,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_HYPER_POTION",
-            "script": 7137,
+            "script": "ItemBall_Route13_HyperPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -679,7 +679,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_TM29",
-            "script": 7139,
+            "script": "ItemBall_Route13_TM29",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -698,7 +698,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_13_HIDE_COBALION",
-            "script": 5,
+            "script": "Route13_Npc_CobalionBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -717,7 +717,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_ULTRA_BALL",
-            "script": 7138,
+            "script": "ItemBall_Route13_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -736,7 +736,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_LUXURY_BALL",
-            "script": 7140,
+            "script": "ItemBall_Route13_LuxuryBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -793,7 +793,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_BLUE_SHARD",
-            "script": 7373,
+            "script": "ItemBall_Route13_BlueShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -853,7 +853,7 @@
     ],
     "triggers": [
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_13",
             "value": 1,
             "type": 0,
@@ -867,7 +867,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "Route13_Trigger_CobalionCry",
             "var": "EVENT_WORK_ROUTE_13_COBALION_CRY_STATE",
             "value": 0,
             "type": 0,
@@ -881,7 +881,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "Route13_Trigger_CobalionCry",
             "var": "EVENT_WORK_ROUTE_13_COBALION_CRY_STATE",
             "value": 0,
             "type": 0,

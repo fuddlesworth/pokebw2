@@ -407,7 +407,7 @@ VictoryRoad_Trigger_NEncounter:
     VMStackPush 0x8001
     WorkSet 0x8000, 424
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "[f000]븉\u0001\u0001Yes!\nIf it's your Pokémon and you...[f000]븁\u0000\nYou will get past the Pokémon League\nand recognize your own truth![f000]븁\u0000\nThat's what I see in store for you![f000]븁\u0000"

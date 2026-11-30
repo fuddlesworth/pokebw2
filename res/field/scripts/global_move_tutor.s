@@ -577,7 +577,7 @@ L_07B5:
     VMStackPush 0x8001
     WorkSet 0x8000, 246
     WorkSet 0x8001, 0
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_0886
@@ -592,7 +592,7 @@ L_07EE:
     VMStackPush 0x8001
     WorkSet 0x8000, 245
     WorkSet 0x8001, 0
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_0886
@@ -607,7 +607,7 @@ L_0827:
     VMStackPush 0x8001
     WorkSet 0x8000, 244
     WorkSet 0x8001, 0
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_0886
@@ -622,7 +622,7 @@ L_0860:
     VMStackPush 0x8001
     WorkSet 0x8000, 243
     WorkSet 0x8001, 0
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_0886

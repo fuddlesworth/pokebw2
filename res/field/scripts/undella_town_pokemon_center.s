@@ -40,7 +40,7 @@ L_0074:
     VMStackPush 0x8001
     WorkSet 0x8000, 537
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Isn't the Prism Scale beautiful?\nIt may be good to let a Pokémon hold it."
@@ -96,7 +96,7 @@ UndellaTownPokemonCenter_Npc_Nurse:
     VMStackPush 0x8001
     WorkSet 0x8000, 255
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -111,7 +111,7 @@ UndellaTownPokemonCenter_Npc_Nurse_2:
     VMStackPush 0x8001
     WorkSet 0x8000, 12
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

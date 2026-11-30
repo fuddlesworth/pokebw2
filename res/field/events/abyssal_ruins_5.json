@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 3, 1, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_FLAME_PLATE",
-            "script": 7324,
+            "script": "ItemBall_AbyssalRuins5_FlamePlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_ZAP_PLATE",
-            "script": 7325,
+            "script": "ItemBall_AbyssalRuins5_ZapPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_MEADOW_PLATE",
-            "script": 7326,
+            "script": "ItemBall_AbyssalRuins5_MeadowPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER",
-            "script": 7327,
+            "script": "ItemBall_AbyssalRuins5_RelicSilver",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +122,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD",
-            "script": 7346,
+            "script": "ItemBall_AbyssalRuins5_RelicGold",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -141,7 +141,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER",
-            "script": 7338,
+            "script": "ItemBall_AbyssalRuins5_RelicCopper",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_INSECT_PLATE",
-            "script": 7333,
+            "script": "ItemBall_AbyssalRuins5_InsectPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_DREAD_PLATE",
-            "script": 7336,
+            "script": "ItemBall_AbyssalRuins5_DreadPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -198,7 +198,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER_2",
-            "script": 7342,
+            "script": "ItemBall_AbyssalRuins5_RelicSilver2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_IRON_PLATE",
-            "script": 7337,
+            "script": "ItemBall_AbyssalRuins5_IronPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -236,7 +236,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_MIND_PLATE",
-            "script": 7332,
+            "script": "ItemBall_AbyssalRuins5_MindPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -255,7 +255,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER_3",
-            "script": 7343,
+            "script": "ItemBall_AbyssalRuins5_RelicSilver3",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -274,7 +274,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_SKY_PLATE",
-            "script": 7331,
+            "script": "ItemBall_AbyssalRuins5_SkyPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -293,7 +293,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_3",
-            "script": 7340,
+            "script": "ItemBall_AbyssalRuins5_RelicCopper3",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -312,7 +312,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_STATUE",
-            "script": 7349,
+            "script": "ItemBall_AbyssalRuins5_RelicStatue",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -331,7 +331,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_VASE",
-            "script": 7330,
+            "script": "ItemBall_AbyssalRuins5_RelicVase",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -350,7 +350,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD_2",
-            "script": 7347,
+            "script": "ItemBall_AbyssalRuins5_RelicGold2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -369,7 +369,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_2",
-            "script": 7339,
+            "script": "ItemBall_AbyssalRuins5_RelicCopper2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -388,7 +388,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_FIST_PLATE",
-            "script": 7328,
+            "script": "ItemBall_AbyssalRuins5_FistPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -407,7 +407,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD_3",
-            "script": 7348,
+            "script": "ItemBall_AbyssalRuins5_RelicGold3",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -426,7 +426,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_ICICLE_PLATE",
-            "script": 7335,
+            "script": "ItemBall_AbyssalRuins5_IciclePlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -445,7 +445,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_SPOOKY_PLATE",
-            "script": 7345,
+            "script": "ItemBall_AbyssalRuins5_SpookyPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -464,7 +464,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_4",
-            "script": 7341,
+            "script": "ItemBall_AbyssalRuins5_RelicCopper4",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -483,7 +483,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_TOXIC_PLATE",
-            "script": 7329,
+            "script": "ItemBall_AbyssalRuins5_ToxicPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -502,7 +502,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_EARTH_PLATE",
-            "script": 7344,
+            "script": "ItemBall_AbyssalRuins5_EarthPlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -521,7 +521,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_STONE_PLATE",
-            "script": 7334,
+            "script": "ItemBall_AbyssalRuins5_StonePlate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -595,7 +595,7 @@
     ],
     "triggers": [
         {
-            "script": 20,
+            "script": "AbyssalRuins5_Trigger_ClimbToAbyssalRuins6",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 0,
@@ -609,7 +609,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "AbyssalRuins5_Trigger_Step1",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -623,7 +623,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "AbyssalRuins5_Trigger_Step1",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -637,7 +637,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "AbyssalRuins5_Trigger_Step1",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -651,7 +651,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "AbyssalRuins5_Trigger_Step1",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -665,7 +665,7 @@
             "unk14": 0
         },
         {
-            "script": 11,
+            "script": "AbyssalRuins5_Trigger_Step11",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -679,7 +679,7 @@
             "unk14": 0
         },
         {
-            "script": 14,
+            "script": "AbyssalRuins5_Trigger_Step14",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -693,7 +693,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "AbyssalRuins5_Trigger_Step2",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -707,7 +707,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "AbyssalRuins5_Trigger_Step6",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -721,7 +721,7 @@
             "unk14": 0
         },
         {
-            "script": 10,
+            "script": "AbyssalRuins5_Trigger_Step10",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -735,7 +735,7 @@
             "unk14": 0
         },
         {
-            "script": 15,
+            "script": "AbyssalRuins5_Trigger_Step15",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -749,7 +749,7 @@
             "unk14": 0
         },
         {
-            "script": 17,
+            "script": "AbyssalRuins5_Trigger_Step17",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -763,7 +763,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "AbyssalRuins5_Trigger_Step3",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -777,7 +777,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "AbyssalRuins5_Trigger_Step4",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -791,7 +791,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "AbyssalRuins5_Trigger_Step5",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -805,7 +805,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "AbyssalRuins5_Trigger_Step7",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -819,7 +819,7 @@
             "unk14": 0
         },
         {
-            "script": 8,
+            "script": "AbyssalRuins5_Trigger_Step8",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -833,7 +833,7 @@
             "unk14": 0
         },
         {
-            "script": 9,
+            "script": "AbyssalRuins5_Trigger_Step9",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -847,7 +847,7 @@
             "unk14": 0
         },
         {
-            "script": 12,
+            "script": "AbyssalRuins5_Trigger_Step12",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -861,7 +861,7 @@
             "unk14": 0
         },
         {
-            "script": 13,
+            "script": "AbyssalRuins5_Trigger_Step13",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -875,7 +875,7 @@
             "unk14": 0
         },
         {
-            "script": 16,
+            "script": "AbyssalRuins5_Trigger_Step16",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -889,7 +889,7 @@
             "unk14": 0
         },
         {
-            "script": 19,
+            "script": "AbyssalRuins5_Trigger_WallPuzzleSign",
             "var": "EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE",
             "value": 0,
             "type": 6,
@@ -903,7 +903,7 @@
             "unk14": 0
         },
         {
-            "script": 19,
+            "script": "AbyssalRuins5_Trigger_WallPuzzleSign",
             "var": "EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE",
             "value": 1,
             "type": 6,
@@ -917,7 +917,7 @@
             "unk14": 0
         },
         {
-            "script": 18,
+            "script": "AbyssalRuins5_Trigger_Step18",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -934,15 +934,15 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 24
+            "script": "AbyssalRuins5_Init_Setup"
         },
         {
             "type": 4,
-            "script": 22
+            "script": "AbyssalRuins5_Init_PlaceActors"
         },
         {
             "type": 3,
-            "script": 23
+            "script": "AbyssalRuins5_Init_EnterPlaceSign"
         }
     ]
 }

@@ -5,7 +5,7 @@
     "warps": [],
     "triggers": [
         {
-            "script": 10494,
+            "script": "EntreeForest_Global_TriggerChangeMapA",
             "var": "EVENT_WORK_ENTREE_FOREST_MAP_CHANGE_TRIGGER_STATE",
             "value": 0,
             "type": 1,
@@ -19,7 +19,7 @@
             "unk14": 0
         },
         {
-            "script": 10496,
+            "script": "EntreeForest_Global_TriggerChangeMapC",
             "var": "EVENT_WORK_ENTREE_FOREST_MAP_CHANGE_TRIGGER_STATE",
             "value": 0,
             "type": 3,
@@ -36,7 +36,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 10492
+            "script": "EntreeForest_Global_InitSpawnPokemon"
         }
     ]
 }

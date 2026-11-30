@@ -47,7 +47,7 @@ BlackTower_Global_ChangeRoomReserve:
     ActorsPauseAll
     ChangeRoom 4, 8, 7
     VMCall L_2454
-    RTReserveScript 10742
+    RTReserveScript SCRIPT_ID(BlackTower_Global_ElevatorGuide)
     SEStop
     WorkSetConst EVENT_WORK_BLACK_TOWER_ROOM_CHANGE_STATE, 1
     FinishAllEvents
@@ -57,7 +57,7 @@ BlackTower_Global_ChangeRoomReserve:
 L_00E0:
     ChangeRoom 4, 7, 7
     VMCall L_2454
-    RTReserveScript 10742
+    RTReserveScript SCRIPT_ID(BlackTower_Global_ElevatorGuide)
     SEStop
     VMReturn
 
@@ -67,7 +67,7 @@ BlackTower_Global_ChangeRoomReserve_2:
     FadeExWait
     ChangeRoom 4, 8, 7
     VMCall L_2454
-    RTReserveScript 10742
+    RTReserveScript SCRIPT_ID(BlackTower_Global_ElevatorGuide)
     SEStop
 
 BlackTower_Global_CreateWalls:
@@ -249,7 +249,7 @@ L_041D:
 
 L_043B:
     VMCall L_2454
-    RTReserveScript 10743
+    RTReserveScript SCRIPT_ID(BlackTower_Global_AreaSelect)
     ChangeFloor 0x802f
     SEStop
     EvCameraWait
@@ -279,7 +279,7 @@ L_04A7:
 L_04BF:
     VMCall L_2454
     ChangeRoom 4, 8, 7
-    RTReserveScript 10742
+    RTReserveScript SCRIPT_ID(BlackTower_Global_ElevatorGuide)
     SEStop
     WorkSetConst EVENT_WORK_BLACK_TOWER_ROOM_CHANGE_STATE, 1
     EvCameraRebind
@@ -685,7 +685,7 @@ L_0B05:
     EvCameraRebind
     EvCameraEnd
     GetAreaValue EVENT_WORK_0x4020
-    RTReserveScript 10743
+    RTReserveScript SCRIPT_ID(BlackTower_Global_AreaSelect)
     WorkSetConst EVENT_WORK_BLACK_TOWER_ROOM_CHANGE_STATE, 0
     PedometerStart
     VMJump L_0B70
@@ -1574,7 +1574,7 @@ L_190D:
     ActorCommandWait
     VMCall L_242D
     ChangeRoom 4, 8, 7
-    RTReserveScript 10742
+    RTReserveScript SCRIPT_ID(BlackTower_Global_ElevatorGuide)
     SEStop
     VMJump L_194B
 
@@ -1913,7 +1913,7 @@ L_1EAB:
     ActorNew 6, 8, 0, 251, 47, 0
 
 L_1EB9:
-    RTReserveScript 10748
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAway)
     FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_01
 
 L_1EC1:
@@ -1940,7 +1940,7 @@ L_1F1A:
     ActorNew 6, 8, 0, 251, 64, 0
 
 L_1F28:
-    RTReserveScript 10748
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAway)
     FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_02
 
 L_1F30:
@@ -1960,7 +1960,7 @@ L_1F36:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1FB2
-    RTReserveScript 10747
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAwayDoor)
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -1991,7 +1991,7 @@ L_1FB8:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2034
-    RTReserveScript 10747
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAwayDoor)
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -2022,7 +2022,7 @@ L_203A:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_20B6
-    RTReserveScript 10747
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAwayDoor)
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -2054,7 +2054,7 @@ L_20BC:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2111
     ActorNew 6, 8, 0, 251, 304, 0
-    RTReserveScript 10747
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAwayDoor)
     FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_09
 
 L_2111:
@@ -2149,7 +2149,7 @@ L_227B:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x804f
     WorkSet 0x8001, 0x8050
-    RTCallGlobal 2817
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_ObtainNumber)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst 0x8050, 0
@@ -2165,7 +2165,7 @@ L_22AB:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8051
     WorkSet 0x8001, 0x8052
-    RTCallGlobal 2817
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_ObtainNumber)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst 0x8052, 0
@@ -2312,7 +2312,7 @@ L_24FB:
     ActorNew 6, 65535, 2, 251, 47, 0
 
 L_2509:
-    RTReserveScript 10749
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAway_2)
     FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_06
 
 L_2511:
@@ -2340,7 +2340,7 @@ L_2577:
     ActorNew 6, 7, 2, 251, 47, 0
 
 L_2585:
-    RTReserveScript 10750
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAway_3)
     FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_10
 
 L_258D:
@@ -2368,7 +2368,7 @@ L_25F3:
     ActorNew 65535, 7, 2, 251, 64, 0
 
 L_2601:
-    RTReserveScript 10751
+    RTReserveScript SCRIPT_ID(BlackTower_Global_WalkAway_4)
     FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_08
 
 L_2609:
@@ -2400,7 +2400,7 @@ L_2611:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_26AE
-    RTReserveScript 10752
+    RTReserveScript SCRIPT_ID(BlackTower_Global_AreaComplete)
     FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_07
     VMStackPush 0x8020
     VMStackPushConst 23

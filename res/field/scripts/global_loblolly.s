@@ -42,7 +42,7 @@ L_0078:
     YesNoWindow 0x8010
     // "Hello! My name is Loblolly, and I'm\na Décor designer.[f000]븁\u0000\nI am trying to design Décor items that\neverybody loves and dreams about.[f000]븁\u0000\nTables and chairs so great you can't\nstop thinking about them, even in[f000]븀\u0000\nyour sleep...[f000]븁\u0000\nThat's the kind of Décor I'm\ntalking about.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10445_Text_HelloNameLoblollyIm, 0x8011, 2, 0
-    RTCallGlobal 10446
+    RTCallGlobal SCRIPT_ID(Loblolly_Global_DesignFriend)
     VMJump L_00E8
 
 L_00B1:
@@ -58,7 +58,7 @@ L_00B1:
     VMJump L_00E8
 
 L_00E4:
-    RTCallGlobal 10446
+    RTCallGlobal SCRIPT_ID(Loblolly_Global_DesignFriend)
 
 L_00E8:
     FinishAllEvents

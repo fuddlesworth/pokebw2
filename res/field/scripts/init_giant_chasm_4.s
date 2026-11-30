@@ -1,7 +1,7 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 8
-    MapScript 4, 9
+    MapScript 2, SCRIPT_ID(GiantChasm4_Init_Setup)
+    MapScript 4, SCRIPT_ID(GiantChasm4_Init_SetPosition)
     MapScriptsEnd
     .byte 0x00
     .byte 0x00

@@ -113,7 +113,7 @@ Route18_Npc_Model110:
     VMStackPush 0x8001
     WorkSet 0x8000, 458
     WorkSet 0x8001, 1
-    RTCallGlobal 2807
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_4)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_ROUTE_18_HIDE_ITEM_BALL

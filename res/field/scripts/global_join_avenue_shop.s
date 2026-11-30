@@ -74,7 +74,7 @@ JoinAvenueShop_Global_Raffle:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8026
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     MarkRaffled
@@ -1996,7 +1996,7 @@ L_21ED:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x804c
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
 
@@ -3586,7 +3586,7 @@ JoinAvenueShop_Global_RaffleDraw:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8026
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     MarkRaffled

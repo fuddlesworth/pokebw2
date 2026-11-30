@@ -288,7 +288,7 @@ AspertiaCity2_Trigger_HallOfFameReturn:
     VMStackPush 0x8001
     WorkSet 0x8000, 29
     WorkSet 0x8001, 2
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Mom: No matter what you do, your time\nis yours and your Pokémon's alone![f000]븁\u0000\nSo decide what you want to do\nfor yourself and do it![f000]븁\u0000\nI enjoy my own time\nin my own way, too!"

@@ -20,7 +20,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "LibertyGarden3_Trigger_VictiniEncounter",
             "var": "EVENT_WORK_0x400a",
             "value": 1,
             "type": 0,
@@ -37,7 +37,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "LibertyGarden3_Init_VictiniCheck"
         }
     ]
 }

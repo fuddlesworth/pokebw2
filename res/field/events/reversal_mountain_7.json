@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_UNDELLA",
-            "script": 2,
+            "script": "ReversalMountain7_Npc_Model249",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -54,7 +54,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "ReversalMountain7_Trigger_BiancaUndella",
             "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE",
             "value": 2,
             "type": 0,

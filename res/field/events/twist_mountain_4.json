@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8067,
+            "script": "HiddenItem_TwistMountain4_YellowShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8068,
+            "script": "HiddenItem_TwistMountain4_RareCandy",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8069,
+            "script": "HiddenItem_TwistMountain4_UltraBall",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -169,7 +169,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_TWIST_MOUNTAIN_HIDE_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -188,7 +188,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_TWIST_MOUNTAIN_4_TM90",
-            "script": 7242,
+            "script": "ItemBall_TwistMountain4_TM90",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -207,7 +207,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_TWIST_MOUNTAIN_4_RARE_BONE",
-            "script": 7247,
+            "script": "ItemBall_TwistMountain4_RareBone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -226,7 +226,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_TWIST_MOUNTAIN_4_EJECT_BUTTON",
-            "script": 7248,
+            "script": "ItemBall_TwistMountain4_EjectButton",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -462,7 +462,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "TwistMountain4_Init_SeasonFlags"
         }
     ]
 }

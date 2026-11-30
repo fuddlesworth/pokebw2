@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 8107,
+            "script": "HiddenItem_VictoryRoad21_MaxElixir",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 8106,
+            "script": "HiddenItem_VictoryRoad21_RedShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -149,7 +149,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_21_RARE_CANDY",
-            "script": 7214,
+            "script": "ItemBall_VictoryRoad21_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -168,7 +168,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_21_PP_MAX",
-            "script": 7207,
+            "script": "ItemBall_VictoryRoad21_PPMax",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

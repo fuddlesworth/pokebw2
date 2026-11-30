@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 8
-    MapScript 4, 9
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(NimbasaCity_Init_Setup)
+    MapScript 4, SCRIPT_ID(NimbasaCity_Init_PlaceNpcs)
+    MapScriptConditions NimbasaCity_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
+NimbasaCity_MapScriptConditions:
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

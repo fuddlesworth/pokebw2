@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 2,
+            "script": "PokemonLeague3_Bg_NothingHappens",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -33,7 +33,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "PokemonLeague3_Init_Empty"
         }
     ]
 }

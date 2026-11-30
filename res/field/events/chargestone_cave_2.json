@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8062,
+            "script": "HiddenItem_ChargestoneCave2_HyperPotion",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8063,
+            "script": "HiddenItem_ChargestoneCave2_Carbos",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -222,7 +222,7 @@
             }
         },
         {
-            "script": 8061,
+            "script": "HiddenItem_ChargestoneCave2_YellowShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -239,7 +239,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_HYPER_POTION",
-            "script": 7089,
+            "script": "ItemBall_ChargestoneCave2_HyperPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -258,7 +258,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_MAX_REPEL",
-            "script": 7090,
+            "script": "ItemBall_ChargestoneCave2_MaxRepel",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -277,7 +277,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_FULL_HEAL",
-            "script": 7088,
+            "script": "ItemBall_ChargestoneCave2_FullHeal",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -391,7 +391,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_CARBOS",
-            "script": 7092,
+            "script": "ItemBall_ChargestoneCave2_Carbos",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -410,7 +410,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_MAGNET",
-            "script": 7093,
+            "script": "ItemBall_ChargestoneCave2_Magnet",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -448,7 +448,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -467,7 +467,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_WORKER",
-            "script": 6,
+            "script": "ChargestoneCave2_Npc_Worker",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -486,7 +486,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_BIANCA",
-            "script": 5,
+            "script": "ChargestoneCave2_Npc_BiancaBridge",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -505,7 +505,7 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_WORKER",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -524,7 +524,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "ChargestoneCave2_Npc_LadyFunfestMission",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -612,7 +612,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "ChargestoneCave2_Trigger_BiancaMeet",
             "var": "EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_MEET_STATE",
             "value": 0,
             "type": 0,
@@ -626,7 +626,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "ChargestoneCave2_Trigger_BiancaLeave",
             "var": "EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_LEAVE_STATE",
             "value": 0,
             "type": 0,
@@ -643,11 +643,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "ChargestoneCave2_Init_SetFlag"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "ChargestoneCave2_Init_SetPosition"
         }
     ]
 }

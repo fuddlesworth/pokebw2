@@ -22,7 +22,7 @@ DriftveilCity7_Npc_BackersMHerbs:
     VMStackPush 0x8001
     WorkSet 0x8000, 15
     WorkSet 0x8001, 0
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -124,7 +124,7 @@ L_01D9:
     VMStackPush 0x8001
     WorkSet 0x8000, 33
     WorkSet 0x8001, 0x8020
-    RTCallGlobal 2802
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_2)
     VMStackPop 0x8001
     VMStackPop 0x8000
 
@@ -153,7 +153,7 @@ DriftveilCity7_Npc_PlasmaMember:
     VMStackPush 0x8001
     WorkSet 0x8000, 16
     WorkSet 0x8001, 0
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -274,7 +274,7 @@ L_038F:
     VMStackPush 0x8001
     WorkSet 0x8000, 268
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "You! Glad you came!\nGet good at Expert Belts![f000]븁\u0000\nIf a Pokémon has an Expert Belt, the\npower of its moves is slightly boosted[f000]븀\u0000\nwhen they are super effective!"

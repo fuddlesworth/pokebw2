@@ -415,7 +415,7 @@ L_0629:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8040
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMReturn
@@ -425,7 +425,7 @@ L_0657:
     VMStackPush 0x8001
     WorkSet 0x8000, 50
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMReturn
@@ -7442,7 +7442,7 @@ L_666A:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x804d
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMReturn

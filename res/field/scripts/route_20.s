@@ -265,7 +265,7 @@ L_0359:
     VMStackPush 0x8001
     WorkSet 0x8000, 151
     WorkSet 0x8001, 3
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorCommandExec 23, Route20_Movement_CherenMeeting_Npc23_5

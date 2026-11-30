@@ -15,7 +15,7 @@ StrangeHouse5_Npc_LunarWing:
     VMStackPush 0x8001
     WorkSet 0x8000, 453
     WorkSet 0x8001, 1
-    RTCallGlobal 2814
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItemBroadcast)
     VMStackPop 0x8001
     VMStackPop 0x8000
     PlayerGetGPosition 0x8020, 0x8021

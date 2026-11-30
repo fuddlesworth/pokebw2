@@ -160,7 +160,7 @@ L_0270:
 L_0284:
     WorkGet 0x8000, 0x8022
     WorkSetConst 0x8001, 547
-    RTCallGlobal 2288
+    RTCallGlobal SCRIPT_ID(MoveTutor_Global_End)
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -326,7 +326,7 @@ CasteliaCity22_Npc_WaiterChat:
     WorkSet 0x8004, 12
     WorkSet 0x8005, 13
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004

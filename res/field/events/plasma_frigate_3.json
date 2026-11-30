@@ -73,7 +73,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "PlasmaFrigate3_Trigger_WarpPad",
             "var": "EVENT_WORK_0x400f",
             "value": 0,
             "type": 0,
@@ -90,15 +90,15 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 3
+            "script": "PlasmaFrigate3_Init_EmptySecond"
         },
         {
             "type": 3,
-            "script": 4
+            "script": "PlasmaFrigate3_Init_EmptyThird"
         },
         {
             "type": 2,
-            "script": 2
+            "script": "PlasmaFrigate3_Init_Empty"
         }
     ]
 }

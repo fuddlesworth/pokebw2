@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 3,
+            "script": "BridgeGateGate8_Bg_MarineTubeSign",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "BridgeGateGate8_Bg_MarineTubeSign",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "BridgeGateGate8_Npc_Lady",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -48,7 +48,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_JANITOR_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -67,7 +67,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "BridgeGateGate8_Npc_GateAttendant",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -86,7 +86,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_BRIDGE_GATE_GATE_8_HIDE_JANITOR",
-            "script": 6,
+            "script": "BridgeGateGate8_Npc_Janitor",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -132,7 +132,7 @@
     ],
     "triggers": [
         {
-            "script": 5,
+            "script": "BridgeGateGate8_Trigger_JanitorCleaning",
             "var": "EVENT_WORK_BRIDGE_GATE_8_JANITOR_CLEANING_STATE",
             "value": 0,
             "type": 0,
@@ -149,7 +149,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "BridgeGateGate8_Init_Load"
         }
     ]
 }

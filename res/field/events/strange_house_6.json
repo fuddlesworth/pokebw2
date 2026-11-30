@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 2,
+            "script": "StrangeHouse6_Bg_Markings",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "StrangeHouse6_Bg_Markings",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "StrangeHouse6_Bg_Painting",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "StrangeHouse6_Bg_Painting",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -49,7 +49,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_STRANGE_HOUSE_HIDE_DARK_DREAM_LASS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -137,7 +137,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "StrangeHouse6_Trigger_DarkDream",
             "var": "EVENT_WORK_STRANGE_HOUSE_DARK_DREAM_STATE",
             "value": 1,
             "type": 0,

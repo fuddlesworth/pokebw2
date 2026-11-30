@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 24
-    MapScript 4, 22
-    MapScript 3, 23
+    MapScript 2, SCRIPT_ID(AbyssalRuins5_Init_Setup)
+    MapScript 4, SCRIPT_ID(AbyssalRuins5_Init_PlaceActors)
+    MapScript 3, SCRIPT_ID(AbyssalRuins5_Init_EnterPlaceSign)
     MapScriptsEnd

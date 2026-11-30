@@ -79,7 +79,7 @@ L_0131:
 L_0139:
     BGMChangeMap
     SEStop
-    RTReserveScript 10658
+    RTReserveScript SCRIPT_ID(WorldTournament_Global_TournamentResult)
     GetCategory 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -114,7 +114,7 @@ WorldTournamentMatch_Global_CameraIntro:
     VMCall L_053D
     MapChangeWarp ZONE_PWT_2, 15, 0, 1
     EvCameraEnd
-    RTReserveScript 10658
+    RTReserveScript SCRIPT_ID(WorldTournament_Global_TournamentResult)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -144,7 +144,7 @@ L_0234:
 L_0240:
     MapChangeWarp ZONE_PWT_2, 15, 0, 1
     EvCameraEnd
-    RTReserveScript 10658
+    RTReserveScript SCRIPT_ID(WorldTournament_Global_TournamentResult)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

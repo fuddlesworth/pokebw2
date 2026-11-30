@@ -117,7 +117,7 @@ L_0146:
     VMStackPush 0x8001
     WorkSet 0x8000, 92
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "I want to give you this, too.[f000]븁\u0000"
@@ -127,7 +127,7 @@ L_0146:
     VMStackPush 0x8001
     WorkSet 0x8000, 581
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "That's a Nugget![f000]븁\u0000\nHow'd it get so golden without\ndeep-frying? Trade secret!"

@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 3,
+            "script": "HumilauCityGym_Bg_GymSign",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "HumilauCityGym_Bg_GymSign",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_GYM_HIDE_MARLON",
-            "script": 1,
+            "script": "HumilauCityGym_Npc_Marlon",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -162,7 +162,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "HumilauCityGym_Npc_Guide",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -194,7 +194,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "HumilauCityGym_Trigger_GymWarning",
             "var": "EVENT_WORK_HUMILAU_CITY_MARLON_GYM_WARNING_STATE",
             "value": 0,
             "type": 0,

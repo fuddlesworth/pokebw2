@@ -255,7 +255,7 @@ L_03B8:
     VMStackPush 0x8001
     WorkSet 0x8000, 1
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "If you'd like, please have a\nPokémon battle with me again![f000]븁\u0000\nIndeed, I'm having trouble deciding\nwhat to do next as well."

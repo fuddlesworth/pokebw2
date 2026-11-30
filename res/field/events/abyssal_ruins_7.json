@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 1, 3, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_STATUE",
-            "script": 7368,
+            "script": "ItemBall_AbyssalRuins7_RelicStatue",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_VASE_2",
-            "script": 7364,
+            "script": "ItemBall_AbyssalRuins7_RelicVase2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_BAND_2",
-            "script": 7366,
+            "script": "ItemBall_AbyssalRuins7_RelicBand2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_VASE",
-            "script": 7363,
+            "script": "ItemBall_AbyssalRuins7_RelicVase",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +122,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_BAND",
-            "script": 7365,
+            "script": "ItemBall_AbyssalRuins7_RelicBand",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -141,7 +141,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_GOLD",
-            "script": 7362,
+            "script": "ItemBall_AbyssalRuins7_RelicGold",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_SILVER",
-            "script": 7361,
+            "script": "ItemBall_AbyssalRuins7_RelicSilver",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_7_RELIC_BAND_3",
-            "script": 7367,
+            "script": "ItemBall_AbyssalRuins7_RelicBand3",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -196,7 +196,7 @@
     "warps": [],
     "triggers": [
         {
-            "script": 6,
+            "script": "AbyssalRuins7_Trigger_ClimbToRuins8Medal",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 0,
@@ -210,7 +210,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "AbyssalRuins7_Trigger_Step1",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -224,7 +224,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "AbyssalRuins7_Trigger_Step2",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -238,7 +238,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "AbyssalRuins7_Trigger_Step3",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -252,7 +252,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "AbyssalRuins7_Trigger_Step4",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -266,7 +266,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "AbyssalRuins7_Trigger_WallPuzzleStep",
             "var": "EVENT_WORK_ABYSSAL_RUINS_7_WALL_PUZZLE_STATE",
             "value": 0,
             "type": 6,
@@ -280,7 +280,7 @@
             "unk14": 0
         },
         {
-            "script": 8,
+            "script": "AbyssalRuins7_Trigger_ClimbToAbyssalRuins6",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 0,
@@ -294,7 +294,7 @@
             "unk14": 0
         },
         {
-            "script": 9,
+            "script": "AbyssalRuins7_Trigger_ClimbToAbyssalRuins6LooksLike",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 0,
@@ -308,7 +308,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "AbyssalRuins7_Trigger_WallPuzzleStep",
             "var": "EVENT_WORK_ABYSSAL_RUINS_7_WALL_PUZZLE_STATE",
             "value": 1,
             "type": 6,
@@ -325,15 +325,15 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 13
+            "script": "AbyssalRuins7_Init_Setup"
         },
         {
             "type": 4,
-            "script": 11
+            "script": "AbyssalRuins7_Init_PlaceActors"
         },
         {
             "type": 3,
-            "script": 12
+            "script": "AbyssalRuins7_Init_EnterPlaceSign"
         }
     ]
 }

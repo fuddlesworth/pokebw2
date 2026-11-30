@@ -108,7 +108,7 @@ L_0148:
     VMStackPush 0x8001
     WorkSet 0x8000, 382
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "So Scald sometimes burns\nthe target, 'K.[f000]븁\u0000\nOh, and you can even use\nit when you're all frozen and[f000]븀\u0000\nchillin' and stuff![f000]븁\u0000"
@@ -248,7 +248,7 @@ L_034B:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "In Humilau's Pokémon Gym,\nyou proceed by hopping on the lily pads[f000]븀\u0000\nand sliding across the water's surface.[f000]븁\u0000\nHere's another piece of advice![f000]븁\u0000\nWater-type Pokémon really don't\nlike Electric- or Grass-type moves![f000]븁\u0000\nBut I'm sure the Gym Leader\nhas planned for that!"

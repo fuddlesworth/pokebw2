@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, 10635
-    MapScript 4, 5
-    MapScript 3, 10636
-    MapScript 3, 10396
-    MapScript 2, 2102
-    MapScript 3, 2104
+    MapScript 4, SCRIPT_ID(MedalBox_Global_InitCenterA)
+    MapScript 4, SCRIPT_ID(CasteliaCityPokemonCenter_Init_PlaceActors)
+    MapScript 3, SCRIPT_ID(MedalBox_Global_InitCenterB)
+    MapScript 3, SCRIPT_ID(MysteryGift_Global_InitSetup)
+    MapScript 2, SCRIPT_ID(PokemonCenter_Global_InitMemoryLink)
+    MapScript 3, SCRIPT_ID(PokemonCenter_Global_InitMemoryLinkActor)
     MapScriptsEnd
     .byte 0x00
     .byte 0x00

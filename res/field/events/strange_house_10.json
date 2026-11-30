@@ -209,7 +209,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_STRANGE_HOUSE_10_RARE_CANDY",
-            "script": 7112,
+            "script": "ItemBall_StrangeHouse10_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8071,
+            "script": "HiddenItem_DragonspiralTower4_RedShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -159,7 +159,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -178,7 +178,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DRAGONSPIRAL_TOWER_4_ELIXIR",
-            "script": 7232,
+            "script": "ItemBall_DragonspiralTower4_Elixir",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -197,7 +197,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DRAGONSPIRAL_TOWER_4_ULTRA_BALL",
-            "script": 7236,
+            "script": "ItemBall_DragonspiralTower4_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

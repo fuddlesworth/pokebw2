@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScriptConditions Conditions_001A
-    MapScript 3, 8
+    MapScript 2, SCRIPT_ID(GiantChasm2_Init_Setup)
+    MapScript 4, SCRIPT_ID(GiantChasm2_Init_SetPosition)
+    MapScriptConditions GiantChasm2_MapScriptConditions
+    MapScript 3, SCRIPT_ID(GiantChasm2_Init_Setup2)
     MapScriptsEnd
 
-Conditions_001A:
+GiantChasm2_MapScriptConditions:
     MapScriptConditionsEnd

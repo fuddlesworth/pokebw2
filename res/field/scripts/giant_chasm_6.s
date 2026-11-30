@@ -1011,7 +1011,7 @@ GiantChasm6_Npc_HiddenItem:
     VMStackPush 0x8001
     WorkSet 0x8000, 628
     WorkSet 0x8001, 1
-    RTCallGlobal 2807
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_4)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_HIDDEN_ITEM

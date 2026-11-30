@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "AccumulaTown8_Npc_LadyPiano",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "AccumulaTown8_Npc_DrummerDrum",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "AccumulaTown8_Npc_PokemonCryChipKwip",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

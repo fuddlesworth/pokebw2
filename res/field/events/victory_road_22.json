@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8108,
+            "script": "HiddenItem_VictoryRoad22_RareCandy",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8109,
+            "script": "HiddenItem_VictoryRoad22_NormalGem",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -343,7 +343,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_22_DRAGON_FANG",
-            "script": 7205,
+            "script": "ItemBall_VictoryRoad22_DragonFang",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -362,7 +362,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_22_MAX_ELIXIR",
-            "script": 7213,
+            "script": "ItemBall_VictoryRoad22_MaxElixir",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -381,7 +381,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_22_MAX_REVIVE",
-            "script": 7215,
+            "script": "ItemBall_VictoryRoad22_MaxRevive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -400,7 +400,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VICTORY_ROAD_22_HIDE_BLOCKING_POKEMON",
-            "script": 4,
+            "script": "VictoryRoad22_Npc_BlockingPokemon",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -516,7 +516,7 @@
     ],
     "triggers": [
         {
-            "script": 5,
+            "script": "VictoryRoad22_Trigger_FleeingPokemon_2",
             "var": "EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE",
             "value": 2,
             "type": 0,
@@ -530,7 +530,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "VictoryRoad22_Trigger_FleeingPokemon",
             "var": "EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE",
             "value": 1,
             "type": 0,
@@ -547,11 +547,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "VictoryRoad22_Init_Setup"
         },
         {
             "type": 4,
-            "script": 3
+            "script": "VictoryRoad22_Init_Position"
         }
     ]
 }

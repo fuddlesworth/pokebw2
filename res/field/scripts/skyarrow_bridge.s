@@ -138,7 +138,7 @@ L_01DD:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2802
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_2)
     VMStackPop 0x8001
     VMStackPop 0x8000
 
@@ -278,7 +278,7 @@ L_0396:
     VMStackPush 0x8001
     WorkSet 0x8000, 33
     WorkSet 0x8001, 12
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 7

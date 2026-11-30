@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8,
+            "script": "NacreneCity3_Bg_PictureBookLillipup",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NacreneCity3_Bg_PictureBookLillipup",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "NacreneCity3_Bg_PictureBookLillipup_2",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 10,
+            "script": "NacreneCity3_Bg_PictureBookLillipup_3",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 10,
+            "script": "NacreneCity3_Bg_PictureBookLillipup_3",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "NacreneCity3_Bg_PictureBookLillipup_2",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "NacreneCity3_Bg_PictureBookLillipup_4",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "NacreneCity3_Bg_BookFossils",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "NacreneCity3_Bg_BookFossils",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "NacreneCity3_Bg_BookPokemonWork",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "NacreneCity3_Bg_BookPokemonWork",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "NacreneCity3_Bg_PictureBookLillipup_4",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "NacreneCity3_Bg_BookChangingUnova",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "NacreneCity3_Bg_BookChangingUnova",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "NacreneCity3_Bg_BookJoyRides",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -152,7 +152,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "NacreneCity3_Bg_BookJoyRides",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -162,7 +162,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "NacreneCity3_Bg_BookFiveBridges",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -172,7 +172,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "NacreneCity3_Bg_BookFiveBridges",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NacreneCity3_Bg_BookUnovaGourmet",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NacreneCity3_Bg_BookUnovaGourmet",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -209,7 +209,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "NacreneCity3_Npc_Librarian",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -228,7 +228,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "NacreneCity3_Npc_SchoolKidF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -247,7 +247,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "NacreneCity3_Npc_Woman",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -295,7 +295,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 14
+            "script": "NacreneCity3_Init_Setup"
         }
     ]
 }

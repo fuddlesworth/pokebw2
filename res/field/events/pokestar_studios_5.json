@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 7,
+            "script": "PokestarStudios5_Bg_FanLetters",
             "condition": 0,
             "direction": 3,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "PokestarStudios5_Bg_WornOutBag",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "PokestarStudios5_Bg_Mirror",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "PokestarStudios5_Bg_Mirror",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "PokestarStudios5_Bg_Mirror",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 10,
+            "script": "PokestarStudios5_Bg_Bottles",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "PokestarStudios5_Bg_Costumes",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "PokestarStudios5_Bg_Costumes",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "PokestarStudios5_Bg_Costumes",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 12,
+            "script": "PokestarStudios5_Bg_GoldCostume",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 12,
+            "script": "PokestarStudios5_Bg_GoldCostume",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 12,
+            "script": "PokestarStudios5_Bg_GoldCostume",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "PokestarStudios5_Bg_Costumes",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "PokestarStudios5_Bg_Costumes",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "PokestarStudios5_Bg_Costumes",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -159,7 +159,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -178,7 +178,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "PokestarStudios5_Npc_GuardRoom",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -197,7 +197,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "PokestarStudios5_Npc_TopStarA",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -216,7 +216,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "PokestarStudios5_Npc_TopStarB",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -235,7 +235,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "PokestarStudios5_Npc_OwnPokemon",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -269,7 +269,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "PokestarStudios5_Init_SetPosition"
         }
     ]
 }

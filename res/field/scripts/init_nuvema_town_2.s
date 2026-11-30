@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_000E
-    MapScript 4, 3
+    MapScriptConditions NuvemaTown2_MapScriptConditions
+    MapScript 4, SCRIPT_ID(NuvemaTown2_Init_PlaceNpcs)
     MapScriptsEnd
 
-Conditions_000E:
-    MapScriptCondition 0x407d, 0, 4
+NuvemaTown2_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_NUVEMA_TOWN_MOM_WELCOME_HOME, 0, SCRIPT_ID(NuvemaTown2_Init_MomWelcomeHome)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

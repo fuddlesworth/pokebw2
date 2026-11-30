@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_HEATRAN",
-            "script": 3,
+            "script": "ReversalMountain11_Npc_HeatranBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -40,7 +40,7 @@
     ],
     "triggers": [
         {
-            "script": 2,
+            "script": "ReversalMountain11_Trigger_HeatranAppears",
             "var": "EVENT_WORK_REVERSAL_MOUNTAIN_HEATRAN_STATE",
             "value": 1,
             "type": 0,
@@ -54,7 +54,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "ReversalMountain11_Trigger_HeatranPlace",
             "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
             "value": 2,
             "type": 0,
@@ -71,7 +71,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "ReversalMountain11_Init_SetFlag"
         }
     ]
 }

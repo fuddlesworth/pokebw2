@@ -41,7 +41,7 @@ CelestialTower2_Npc_JuniperBadgeCheck:
     VMStackPush 0x8001
     WorkSet 0x8000, 231
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Professor Juniper: Giving that Lucky Egg\nto a Pokémon to hold increases the[f000]븀\u0000\namount of Exp. Points received in[f000]븀\u0000\nbattle a little bit![f000]븁\u0000\nHaving strong Pokémon will make\nit easier to fill your Pokédex pages!"
@@ -103,7 +103,7 @@ L_0171:
     VMStackPush 0x8001
     WorkSet 0x8000, 231
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Professor Juniper: Giving that Lucky Egg\nto a Pokémon to hold increases the[f000]븀\u0000\namount of Exp. Points received in[f000]븀\u0000\nbattle by a little bit![f000]븁\u0000\nHaving strong Pokémon will make\nit easier to fill your Pokédex pages![f000]븁\u0000"

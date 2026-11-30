@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 8104,
+            "script": "HiddenItem_VictoryRoad20_FullRestore",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 8105,
+            "script": "HiddenItem_VictoryRoad20_MaxRevive",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -198,7 +198,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A",
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -236,7 +236,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B",
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -515,15 +515,15 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "VictoryRoad20_Init_Setup"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "VictoryRoad20_Init_Position"
         },
         {
             "type": 3,
-            "script": 3
+            "script": "VictoryRoad20_Init_Load"
         }
     ]
 }

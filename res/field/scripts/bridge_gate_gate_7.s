@@ -76,7 +76,7 @@ BridgeGateGate7_Npc_RoughneckGiveUltraBall:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "If I keep getting extra drinks,\nI'll be rich!"

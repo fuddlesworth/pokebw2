@@ -79,7 +79,7 @@ L_00E7:
     VMJumpIf CMP_STACK, L_015D
     WorkSetConst 0x8008, 99
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nIf you come see me again tomorrow,\nI'll give you a different Prop! ♪"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
     LastKeyWait
@@ -93,7 +93,7 @@ L_015D:
     VMJumpIf CMP_STACK, L_0196
     WorkSetConst 0x8008, 98
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nIf you come see me again tomorrow,\nI'll give you a different Prop! ♪"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
     LastKeyWait
@@ -107,7 +107,7 @@ L_0196:
     VMJumpIf CMP_STACK, L_01CF
     WorkSetConst 0x8008, 95
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nIf you come see me again tomorrow,\nI'll give you a different Prop! ♪"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge, 0, 0, 0
     LastKeyWait
@@ -121,7 +121,7 @@ L_01CF:
     VMJumpIf CMP_STACK, L_0202
     WorkSetConst 0x8008, 96
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "You know what? I'm a huge musical fan! ♪[f000]븁\u0000\nI want people all over the world\nto enjoy musicals. ♪"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity6_Text_KnowWhatImHuge_2, 0, 0, 0
     LastKeyWait

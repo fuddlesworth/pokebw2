@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8057,
+            "script": "HiddenItem_RelicCastle2_HeartScale",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -257,7 +257,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_RELIC_CASTLE_2_TM39",
-            "script": 7318,
+            "script": "ItemBall_RelicCastle2_TM39",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "OpelucidGateGate2_Bg_ViewBoard",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -19,7 +19,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "OpelucidGateGate2_Npc_Guard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

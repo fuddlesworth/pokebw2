@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10406,
+            "script": "Elevator_Global_CasteliaTable2",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 10413,
+            "script": "Elevator_Global_CasteliaMenu2",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_CITY_19_REVIVE",
-            "script": 7025,
+            "script": "ItemBall_CasteliaCity19_Revive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -48,7 +48,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "CasteliaCity19_Npc_ScientistDirector",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -67,7 +67,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "CasteliaCity19_Npc_PersonGame",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -86,7 +86,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCity19_Npc_PersonDesigner",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -105,7 +105,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "CasteliaCity19_Npc_DeveloperMorimoto",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -124,7 +124,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "CasteliaCity19_Npc_DeveloperNishino",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -143,7 +143,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "CasteliaCity19_Npc_PersonSoundDesigner",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -162,7 +162,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "CasteliaCity19_Npc_BackersGreeting",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -181,7 +181,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "CasteliaCity19_Npc_PersonNowEr",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -200,7 +200,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "CasteliaCity19_Npc_ScientistCold",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {

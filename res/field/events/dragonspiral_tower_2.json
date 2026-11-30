@@ -59,7 +59,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DRAGONSPIRAL_TOWER_2_CARBOS",
-            "script": 7229,
+            "script": "ItemBall_DragonspiralTower2_Carbos",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -78,7 +78,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRAGONSPIRAL_TOWER_2_HIDE_CEDRIC_JUNIPER",
-            "script": 1,
+            "script": "DragonspiralTower2_Npc_CedricJuniper",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -124,7 +124,7 @@
     ],
     "triggers": [
         {
-            "script": 2,
+            "script": "DragonspiralTower2_Trigger_CedricJuniper",
             "var": "EVENT_WORK_DRAGONSPIRAL_TOWER_2_CEDRIC_JUNIPER_STATE",
             "value": 1,
             "type": 0,

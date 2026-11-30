@@ -137,7 +137,7 @@ L_01A5:
     VMStackPush 0x8001
     WorkSet 0x8000, 93
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WordSetMoveName 0, EVENT_WORK_DRIFTVEIL_CITY_4_LADY_GIVE_TM_STATE
@@ -176,7 +176,7 @@ L_023F:
     VMStackPush 0x8001
     WorkSet 0x8000, 93
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WordSetMoveName 0, EVENT_WORK_DRIFTVEIL_CITY_4_LADY_GIVE_TM_STATE

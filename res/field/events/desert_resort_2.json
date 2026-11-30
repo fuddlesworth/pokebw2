@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8051,
+            "script": "HiddenItem_DesertResort2_GroundGem",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8052,
+            "script": "HiddenItem_DesertResort2_RedShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8053,
+            "script": "HiddenItem_DesertResort2_BlueShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 8054,
+            "script": "HiddenItem_DesertResort2_StarPiece",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 8055,
+            "script": "HiddenItem_DesertResort2_FireStone",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 8056,
+            "script": "HiddenItem_DesertResort2_SuperRepel",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -269,7 +269,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "DesertResort2_Npc_SandHoldingTips",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -459,7 +459,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_RED_SHARD",
-            "script": 7054,
+            "script": "ItemBall_DesertResort2_RedShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -478,7 +478,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_BLUE_SHARD",
-            "script": 7055,
+            "script": "ItemBall_DesertResort2_BlueShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -497,7 +497,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_YELLOW_SHARD",
-            "script": 7056,
+            "script": "ItemBall_DesertResort2_YellowShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -516,7 +516,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_MAX_ETHER",
-            "script": 7057,
+            "script": "ItemBall_DesertResort2_MaxEther",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -535,7 +535,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_GREEN_SHARD",
-            "script": 7058,
+            "script": "ItemBall_DesertResort2_GreenShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -554,7 +554,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_STARDUST",
-            "script": 7059,
+            "script": "ItemBall_DesertResort2_Stardust",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -573,7 +573,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_HEART_SCALE",
-            "script": 7060,
+            "script": "ItemBall_DesertResort2_HeartScale",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -592,7 +592,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DESERT_RESORT_2_NUGGET",
-            "script": 7061,
+            "script": "ItemBall_DesertResort2_Nugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -611,7 +611,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "DesertResort2_Npc_BlackBelt",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -630,7 +630,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "DesertResort2_Npc_Backpacker",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -649,7 +649,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "DesertResort2_Npc_RangerFunfestMission",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -697,7 +697,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 4
+            "script": "DesertResort2_Init_Setup"
         }
     ]
 }

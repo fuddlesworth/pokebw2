@@ -50,11 +50,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "GiantChasm5_Init_Setup"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "GiantChasm5_Init_SetPosition"
         },
         {
             "type": 1,
@@ -62,7 +62,7 @@
         },
         {
             "type": 3,
-            "script": 3
+            "script": "GiantChasm5_Init_Setup2"
         }
     ]
 }

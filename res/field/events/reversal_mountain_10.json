@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8094,
+            "script": "HiddenItem_ReversalMountain10_Elixir",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8095,
+            "script": "HiddenItem_ReversalMountain10_YellowShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8096,
+            "script": "HiddenItem_ReversalMountain10_Calcium",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 8097,
+            "script": "HiddenItem_ReversalMountain10_StarPiece",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 8098,
+            "script": "HiddenItem_ReversalMountain10_RedShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -411,7 +411,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_REVIVE",
-            "script": 7119,
+            "script": "ItemBall_ReversalMountain10_Revive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -430,7 +430,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_TM69",
-            "script": 7120,
+            "script": "ItemBall_ReversalMountain10_TM69",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -449,7 +449,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_PP_UP",
-            "script": 7121,
+            "script": "ItemBall_ReversalMountain10_PPUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -468,7 +468,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_NUGGET",
-            "script": 7122,
+            "script": "ItemBall_ReversalMountain10_Nugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -487,7 +487,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_REVERSAL_MOUNTAIN_10_HYPER_POTION",
-            "script": 7123,
+            "script": "ItemBall_ReversalMountain10_HyperPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -506,7 +506,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING",
-            "script": 6,
+            "script": "ReversalMountain10_Npc_Model249",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -563,7 +563,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "ReversalMountain10_Npc_ScientistHabitat",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -651,7 +651,7 @@
     ],
     "triggers": [
         {
-            "script": 5,
+            "script": "ReversalMountain10_Trigger_BiancaHere",
             "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
             "value": 1,
             "type": 0,
@@ -665,7 +665,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "ReversalMountain10_Trigger_BiancaHere",
             "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
             "value": 1,
             "type": 0,
@@ -679,7 +679,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "ReversalMountain10_Trigger_BiancaLeave",
             "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE",
             "value": 2,
             "type": 0,
@@ -696,11 +696,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "ReversalMountain10_Init_ResetFlag"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "ReversalMountain10_Init_Empty"
         },
         {
             "type": 1,
@@ -708,7 +708,7 @@
                 {
                     "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE",
                     "value": 1,
-                    "script": 3
+                    "script": "ReversalMountain10_Init_BiancaMeeting"
                 }
             ]
         }

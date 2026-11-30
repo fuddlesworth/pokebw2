@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "Route23_2_Npc_PokemonCryA",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "Route23_2_Npc_AceTrainerFHeal",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "Route23_2_Npc_PokemonCryB",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {

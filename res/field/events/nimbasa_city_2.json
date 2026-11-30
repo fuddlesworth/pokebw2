@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "NimbasaCity2_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 8003,
+            "script": "HiddenItem_NimbasaCity2_Revive",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "NimbasaCity2_Sign_RollerCoaster",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -159,7 +159,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_NIMBASA_CITY_2_PARLYZ_HEAL",
-            "script": 7062,
+            "script": "ItemBall_NimbasaCity2_ParlyzHeal",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -178,7 +178,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10510,
+            "script": "DroppedItem_Global_ReturnLostItem",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -197,7 +197,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "NimbasaCity2_Npc_Harlequin",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -216,7 +216,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "NimbasaCity2_Npc_AmusementVisitor",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -235,7 +235,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "NimbasaCity2_Npc_ClownFan",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -254,7 +254,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "NimbasaCity2_Npc_Performer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -273,7 +273,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "NimbasaCity2_Npc_BackersF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -292,7 +292,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "NimbasaCity2_Npc_Audino",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -311,7 +311,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "NimbasaCity2_Npc_Smasher",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -330,7 +330,7 @@
             "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "NimbasaCity2_Npc_PokemonCry",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -349,7 +349,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "NimbasaCity2_Npc_PokemonCry_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -368,7 +368,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_2_HIDE_X_TRANSCEIVER_NPC",
-            "script": 13,
+            "script": "NimbasaCity2_Npc_XTransceiver",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -387,7 +387,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_2_HIDE_CHALLENGER",
-            "script": 14,
+            "script": "NimbasaCity2_Npc_Challenger",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -406,7 +406,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "NimbasaCity2_Npc_Lady",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -468,7 +468,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 3
+            "script": "NimbasaCity2_Init_Setup"
         }
     ]
 }

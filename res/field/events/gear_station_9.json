@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 3,
+            "script": "GearStation9_Bg_SubwayMap",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -19,7 +19,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10340,
+            "script": "GearStationAgent_Global_AnvilleTrain",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -38,7 +38,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "GearStation9_Npc_Attendant",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -70,7 +70,7 @@
     ],
     "triggers": [
         {
-            "script": 10341,
+            "script": "GearStationAgent_Global_TriggerAnville",
             "var": "EVENT_WORK_0x400f",
             "value": 0,
             "type": 0,
@@ -87,11 +87,11 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "GearStation9_Init_SetPosition"
         },
         {
             "type": 3,
-            "script": 2
+            "script": "GearStation9_Init_Setup"
         }
     ]
 }

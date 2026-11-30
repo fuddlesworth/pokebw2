@@ -99,7 +99,7 @@ L_0127:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 588
     WorkSet 0x8004, 10540
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002
@@ -122,7 +122,7 @@ L_0194:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 589
     WorkSet 0x8004, 10540
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002
@@ -141,7 +141,7 @@ L_01F7:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 590
     WorkSet 0x8004, 10540
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002
@@ -210,7 +210,7 @@ L_02D7:
     VMStackPush 0x8001
     WorkSet 0x8000, 2000
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagReset EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY
@@ -377,7 +377,7 @@ L_052B:
     VMStackPush 0x8001
     WorkSet 0x8000, 423
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "I'll find those other\nTeam Plasma punks![f000]븁\u0000\nI... I'll never forgive Pokémon thieves!\nNo way![f000]븁\u0000"
@@ -441,7 +441,7 @@ L_052B:
     VMStackPush 0x8001
     WorkSet 0x8000, 2000
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorDelete 254

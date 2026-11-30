@@ -5,7 +5,7 @@
     "warps": [],
     "triggers": [
         {
-            "script": 10738,
+            "script": "BlackTower_Global_ChangeRoom3",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 3,
@@ -19,7 +19,7 @@
             "unk14": 0
         },
         {
-            "script": 10739,
+            "script": "BlackTower_Global_ChangeRoom4",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 4,
@@ -33,7 +33,7 @@
             "unk14": 0
         },
         {
-            "script": 10737,
+            "script": "BlackTower_Global_ChangeRoom2",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 2,
@@ -47,7 +47,7 @@
             "unk14": 0
         },
         {
-            "script": 10736,
+            "script": "BlackTower_Global_ChangeRoom1",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 1,
@@ -64,7 +64,7 @@
     "init_scripts": [
         {
             "type": 3,
-            "script": 10735
+            "script": "BlackTower_Global_CreateWalls"
         }
     ]
 }

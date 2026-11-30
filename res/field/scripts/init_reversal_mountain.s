@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScriptConditions Conditions_001A
-    MapScript 3, 4
+    MapScript 2, SCRIPT_ID(ReversalMountain_Init_SetRivalValue)
+    MapScript 4, SCRIPT_ID(ReversalMountain_Init_Empty)
+    MapScriptConditions ReversalMountain_MapScriptConditions
+    MapScript 3, SCRIPT_ID(ReversalMountain_Init_EmptySecond)
     MapScriptsEnd
 
-Conditions_001A:
+ReversalMountain_MapScriptConditions:
     MapScriptConditionsEnd

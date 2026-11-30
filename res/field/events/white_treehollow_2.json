@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10741,
+            "script": "BlackTower_Global_Elevator",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -16,7 +16,7 @@
     "warps": [],
     "triggers": [
         {
-            "script": 10738,
+            "script": "BlackTower_Global_ChangeRoom3",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 3,
@@ -30,7 +30,7 @@
             "unk14": 0
         },
         {
-            "script": 10739,
+            "script": "BlackTower_Global_ChangeRoom4",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 4,
@@ -44,7 +44,7 @@
             "unk14": 0
         },
         {
-            "script": 10737,
+            "script": "BlackTower_Global_ChangeRoom2",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 2,
@@ -61,7 +61,7 @@
     "init_scripts": [
         {
             "type": 3,
-            "script": 10735
+            "script": "BlackTower_Global_CreateWalls"
         }
     ]
 }

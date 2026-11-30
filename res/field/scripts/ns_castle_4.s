@@ -130,7 +130,7 @@ L_01BC:
     VMStackPush 0x8001
     WorkSet 0x8000, 4
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     PlayerGetGPosition 0x8021, 0x8022

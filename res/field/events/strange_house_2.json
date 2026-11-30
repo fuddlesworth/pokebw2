@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "StrangeHouse2_Bg_CresseliaBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "StrangeHouse2_Bg_CresseliaBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "StrangeHouse2_Bg_CresseliaBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "StrangeHouse2_Bg_CresseliaBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "StrangeHouse2_Bg_DarkraiBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "StrangeHouse2_Bg_DarkraiBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "StrangeHouse2_Bg_DarkraiBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "StrangeHouse2_Bg_DarkraiBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "StrangeHouse2_Bg_DrowzeeBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "StrangeHouse2_Bg_DrowzeeBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "StrangeHouse2_Bg_DrowzeeBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "StrangeHouse2_Bg_DrowzeeBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "StrangeHouse2_Bg_HypnoBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "StrangeHouse2_Bg_HypnoBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "StrangeHouse2_Bg_HypnoBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -152,7 +152,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "StrangeHouse2_Bg_HypnoBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -162,7 +162,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "StrangeHouse2_Bg_MoveBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -172,7 +172,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "StrangeHouse2_Bg_MoveBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "StrangeHouse2_Bg_MoveBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "StrangeHouse2_Bg_MoveBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -202,7 +202,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "StrangeHouse2_Bg_ForewarnBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -212,7 +212,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "StrangeHouse2_Bg_ForewarnBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -222,7 +222,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "StrangeHouse2_Bg_ForewarnBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -232,7 +232,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "StrangeHouse2_Bg_ForewarnBook",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -242,7 +242,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -252,7 +252,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -262,7 +262,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -272,7 +272,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -282,7 +282,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -292,7 +292,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -302,7 +302,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -312,7 +312,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -322,7 +322,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -332,7 +332,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -342,7 +342,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -352,7 +352,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -362,7 +362,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -372,7 +372,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -382,7 +382,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -392,7 +392,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -402,7 +402,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -412,7 +412,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -422,7 +422,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -432,7 +432,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -442,7 +442,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -452,7 +452,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -462,7 +462,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -472,7 +472,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -482,7 +482,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -492,7 +492,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "StrangeHouse2_Bg_Bookshelf",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -509,7 +509,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_STRANGE_HOUSE_2_SPELL_TAG",
-            "script": 7111,
+            "script": "ItemBall_StrangeHouse2_SpellTag",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -528,7 +528,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_STRANGE_HOUSE_2_DUSK_STONE",
-            "script": 7113,
+            "script": "ItemBall_StrangeHouse2_DuskStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

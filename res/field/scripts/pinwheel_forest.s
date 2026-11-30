@@ -97,7 +97,7 @@ L_00AE:
     VMStackPush 0x8001
     WorkSet 0x8000, 90
     WorkSet 0x8001, 1
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_DAILY_PINWHEEL_FOREST_CHALLENGE_ROCK

@@ -171,7 +171,8 @@ def write_inc(path: Path):
     lines = [
         "// Macros for the field scripts, written by tools/script/field_script.py inc",
         "",
-        *(f'#include "{header}"' for header in sorted({h for h, _ in CONSTANTS.values()})),
+        # The script IDs by entry label, SCRIPT_ID(label), which tools/script/script_ids.py writes from the scripts
+        *(f'#include "{header}"' for header in sorted({h for h, _ in CONSTANTS.values()} | {"constants/script_ids.h"})),
         "",
         "    // In .data, which LLVM pads with zeros: in .text, clang 18 pads `.balign 4, 0` with ARM NOPs",
         "    .data",

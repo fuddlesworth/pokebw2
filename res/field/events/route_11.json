@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route11_Sign_Route11",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route11_Sign_VillageBridge",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8165,
+            "script": "HiddenItem_Route11_HPUp",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 8166,
+            "script": "HiddenItem_Route11_MaxPotion",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -249,7 +249,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_11_HIDE_VIRIZION",
-            "script": 4,
+            "script": "Route11_Npc_VirizionBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -268,7 +268,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_11_RAZOR_FANG",
-            "script": 7154,
+            "script": "ItemBall_Route11_RazorFang",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -287,7 +287,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_11_ZINC",
-            "script": 7155,
+            "script": "ItemBall_Route11_Zinc",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -306,7 +306,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_11_FULL_HEAL",
-            "script": 7156,
+            "script": "ItemBall_Route11_FullHeal",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -382,7 +382,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03a6",
-            "script": 10521,
+            "script": "NpcWildBattle_Global_WildBattleFlag",
             "direction": "DIR_DOWN",
             "params": [ 43, 0, 0 ],
             "area": {
@@ -401,7 +401,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03a7",
-            "script": 10521,
+            "script": "NpcWildBattle_Global_WildBattleFlag",
             "direction": "DIR_DOWN",
             "params": [ 43, 0, 0 ],
             "area": {
@@ -461,7 +461,7 @@
     ],
     "triggers": [
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_11",
             "value": 1,
             "type": 0,
@@ -475,7 +475,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "Route11_Trigger_VirizionAppears",
             "var": "EVENT_WORK_ROUTE_11_VIRIZION_APPEAR_STATE",
             "value": 0,
             "type": 0,
@@ -489,7 +489,7 @@
             "unk14": 0
         },
         {
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "var": 0,
             "value": 0,
             "type": 6,
@@ -506,11 +506,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 5
+            "script": "Route11_Init_Empty"
         },
         {
             "type": 4,
-            "script": 6
+            "script": "Route11_Init_SetPosition"
         }
     ]
 }

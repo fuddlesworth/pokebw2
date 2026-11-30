@@ -168,7 +168,7 @@ L_0221:
     VMStackPush 0x8001
     WorkSet 0x8000, 17
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 2, 43, 46, 1, 8, 0
@@ -313,7 +313,7 @@ L_0541:
     VMStackPush 0x8001
     WorkSet 0x8000, 22
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WordSetLoadRivalName 1
@@ -488,7 +488,7 @@ L_07BF:
     VMStackPush 0x8001
     WorkSet 0x8000, 348
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "OK! I'll use this opportunity\nto retreat for now![f000]븁\u0000"

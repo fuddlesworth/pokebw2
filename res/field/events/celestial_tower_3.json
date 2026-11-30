@@ -89,7 +89,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CELESTIAL_TOWER_3_HYPER_POTION",
-            "script": 7105,
+            "script": "ItemBall_CelestialTower3_HyperPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -108,7 +108,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CELESTIAL_TOWER_3_TM61",
-            "script": 7106,
+            "script": "ItemBall_CelestialTower3_TM61",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -127,7 +127,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CELESTIAL_TOWER_3_HIDE_NURSERY_AIDE_ILSE",
-            "script": 2,
+            "script": "CelestialTower3_Npc_NurseryAideIlse",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -146,7 +146,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CELESTIAL_TOWER_3_HIDE_SCHOOL_KID_ALBERTA",
-            "script": 3,
+            "script": "CelestialTower3_Npc_SchoolKidAlberta",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -230,7 +230,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "CelestialTower3_Trigger_SchoolKidAlberta",
             "var": "EVENT_WORK_CELESTIAL_TOWER_3_SCHOOL_KID_ALBERTA_STATE",
             "value": 0,
             "type": 0,
@@ -247,7 +247,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "CelestialTower3_Init_SetPosition"
         }
     ]
 }

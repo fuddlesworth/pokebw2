@@ -100,7 +100,7 @@ L_0117:
     VMStackPush 0x8001
     WorkSet 0x8000, 157
     WorkSet 0x8001, 3
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "This bread will have tons of Honey.\nI'll call it Honey Bread![f000]븁\u0000\nI want to bake it soon, but I'm busy\nmaking Village Sandwiches."
@@ -161,7 +161,7 @@ L_01DD:
     VMStackPush 0x8001
     WorkSet 0x8000, 157
     WorkSet 0x8001, 3
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "This bread will have tons of Honey.\nI'll call it Honey Bread![f000]븁\u0000\nI want to bake it soon, but I'm busy\nmaking Village Sandwiches."

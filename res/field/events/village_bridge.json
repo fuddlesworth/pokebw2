@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 3,
+            "script": "VillageBridge_Sign_Restaurant",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "VillageBridge_Sign_Bridge",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8125,
+            "script": "HiddenItem_VillageBridge_PPUp",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "VillageBridge_Sign_Bridge_2",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "script": 8126,
+            "script": "HiddenItem_VillageBridge_MaxEther",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -202,7 +202,7 @@
             }
         },
         {
-            "script": 8127,
+            "script": "HiddenItem_VillageBridge_BigMushroom",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -219,7 +219,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "VillageBridge_Npc_Koontz",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -238,7 +238,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "VillageBridge_Npc_Derleth",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -257,7 +257,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "VillageBridge_Npc_Aickman",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -276,7 +276,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "VillageBridge_Npc_Russo",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -371,7 +371,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "VillageBridge_Npc_Stonewall",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -390,7 +390,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "VillageBridge_Npc_Artist",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -409,7 +409,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "VillageBridge_Npc_Man",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -428,7 +428,7 @@
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "VillageBridge_Npc_Backpacker",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -447,7 +447,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_ULTRA_BALL",
-            "script": 7148,
+            "script": "ItemBall_VillageBridge_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -466,7 +466,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_HEART_SCALE",
-            "script": 7149,
+            "script": "ItemBall_VillageBridge_HeartScale",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -485,7 +485,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_BIG_PEARL",
-            "script": 7150,
+            "script": "ItemBall_VillageBridge_BigPearl",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -504,7 +504,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_CARBOS",
-            "script": 7151,
+            "script": "ItemBall_VillageBridge_Carbos",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -523,7 +523,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_RARE_CANDY",
-            "script": 7152,
+            "script": "ItemBall_VillageBridge_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -542,7 +542,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_BLUE_SHARD",
-            "script": 7153,
+            "script": "ItemBall_VillageBridge_BlueShard",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -561,7 +561,7 @@
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VILLAGE_BRIDGE_HIDE_THIRSTY_RUNNER",
-            "script": 13,
+            "script": "VillageBridge_Npc_ThirstyRunner",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -637,7 +637,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "VillageBridge_Npc_Lass",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -656,7 +656,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 16,
+            "script": "VillageBridge_Npc_Gentleman",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -800,7 +800,7 @@
     ],
     "triggers": [
         {
-            "script": 9,
+            "script": "VillageBridge_Trigger_StonewallBattle",
             "var": "EVENT_WORK_VILLAGE_BRIDGE_STONEWALL_BATTLE_STATE",
             "value": 0,
             "type": 0,
@@ -814,7 +814,7 @@
             "unk14": 0
         },
         {
-            "script": 9,
+            "script": "VillageBridge_Trigger_StonewallBattle",
             "var": "EVENT_WORK_VILLAGE_BRIDGE_STONEWALL_BATTLE_STATE",
             "value": 0,
             "type": 0,
@@ -831,7 +831,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 14
+            "script": "VillageBridge_Init_Position"
         }
     ]
 }

@@ -162,7 +162,7 @@ L_01CB:
     VMStackPush 0x8001
     WorkSet 0x8000, 7
     WorkSet 0x8001, 5
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst EVENT_WORK_VILLAGE_BRIDGE_4_FISHERMAN_STATE, 0

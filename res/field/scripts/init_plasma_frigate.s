@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, 1
-    MapScript 3, 2
-    MapScript 2, 3
-    MapScriptConditions Conditions_001A
+    MapScript 4, SCRIPT_ID(PlasmaFrigate_Init_SetPosition)
+    MapScript 3, SCRIPT_ID(PlasmaFrigate_Init_WarpPosition)
+    MapScript 2, SCRIPT_ID(PlasmaFrigate_Init_ResetFlags)
+    MapScriptConditions PlasmaFrigate_MapScriptConditions
     MapScriptsEnd
 
-Conditions_001A:
-    MapScriptCondition 0x40f0, 1, 22
-    MapScriptCondition 0x40f1, 1, 23
-    MapScriptCondition 0x40f2, 1, 23
+PlasmaFrigate_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE, 1, SCRIPT_ID(PlasmaFrigate_Init_CherenDisguise)
+    MapScriptCondition EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE, 1, SCRIPT_ID(PlasmaFrigate_Init_GruntBattle)
+    MapScriptCondition EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE, 1, SCRIPT_ID(PlasmaFrigate_Init_GruntBattle)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

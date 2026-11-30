@@ -219,7 +219,7 @@ HiddenItem_StriatonCity_PPUp:
     WorkSet 0x8000, ITEM_PP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_STRIATON_CITY_PP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -229,7 +229,7 @@ HiddenItem_NacreneCity_PPUp:
     WorkSet 0x8000, ITEM_PP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_NACRENE_CITY_PP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -239,7 +239,7 @@ HiddenItem_NimbasaCity_Thunderstone:
     WorkSet 0x8000, ITEM_THUNDERSTONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_NIMBASA_CITY_THUNDERSTONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -249,7 +249,7 @@ HiddenItem_NimbasaCity2_Revive:
     WorkSet 0x8000, ITEM_REVIVE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_NIMBASA_CITY_2_REVIVE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -259,7 +259,7 @@ HiddenItem_DriftveilCity_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DRIFTVEIL_CITY_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -269,7 +269,7 @@ HiddenItem_DriftveilCity_RareBone:
     WorkSet 0x8000, ITEM_RARE_BONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DRIFTVEIL_CITY_RARE_BONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -279,7 +279,7 @@ HiddenItem_MistraltonCity_FlyingGem:
     WorkSet 0x8000, ITEM_FLYING_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MISTRALTON_CITY_FLYING_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -289,7 +289,7 @@ HiddenItem_MistraltonCity4_Iron:
     WorkSet 0x8000, ITEM_IRON
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MISTRALTON_CITY_4_IRON
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -299,7 +299,7 @@ HiddenItem_HumilauCity3_FullRestore:
     WorkSet 0x8000, ITEM_FULL_RESTORE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_HUMILAU_CITY_3_FULL_RESTORE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -309,7 +309,7 @@ HiddenItem_NimbasaCityGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_NIMBASA_CITY_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -319,7 +319,7 @@ HiddenItem_DriftveilCityGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DRIFTVEIL_CITY_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -329,7 +329,7 @@ HiddenItem_MistraltonCityGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MISTRALTON_CITY_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -339,7 +339,7 @@ HiddenItem_IcirrusCityGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ICIRRUS_CITY_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -349,7 +349,7 @@ HiddenItem_OpelucidCityGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_OPELUCID_CITY_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -359,7 +359,7 @@ HiddenItem_LacunosaTownGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_LACUNOSA_TOWN_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -369,7 +369,7 @@ HiddenItem_UndellaTownGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_UNDELLA_TOWN_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -379,7 +379,7 @@ HiddenItem_BlackCityGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_BLACK_CITY_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -389,7 +389,7 @@ HiddenItem_WhiteForestGate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_WHITE_FOREST_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -399,7 +399,7 @@ HiddenItem_NimbasaCityGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_NIMBASA_CITY_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -409,7 +409,7 @@ HiddenItem_DriftveilCityGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DRIFTVEIL_CITY_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -419,7 +419,7 @@ HiddenItem_MistraltonCityGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MISTRALTON_CITY_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -429,7 +429,7 @@ HiddenItem_IcirrusCityGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ICIRRUS_CITY_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -439,7 +439,7 @@ HiddenItem_OpelucidCityGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_OPELUCID_CITY_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -449,7 +449,7 @@ HiddenItem_OpelucidCityGate_PassOrb3:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_OPELUCID_CITY_GATE_PASS_ORB_3
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -459,7 +459,7 @@ HiddenItem_LacunosaTownGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_LACUNOSA_TOWN_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -469,7 +469,7 @@ HiddenItem_UndellaTownGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_UNDELLA_TOWN_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -479,7 +479,7 @@ HiddenItem_BlackCityGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_BLACK_CITY_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -489,7 +489,7 @@ HiddenItem_WhiteForestGate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_WHITE_FOREST_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -499,7 +499,7 @@ HiddenItem_Route5Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_5_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -509,7 +509,7 @@ HiddenItem_Route6Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_6_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -519,7 +519,7 @@ HiddenItem_Route7Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_7_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -529,7 +529,7 @@ HiddenItem_Route8Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_8_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -539,7 +539,7 @@ HiddenItem_Route9Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_9_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -549,7 +549,7 @@ HiddenItem_Route11Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_11_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -559,7 +559,7 @@ HiddenItem_Route12Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_12_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -569,7 +569,7 @@ HiddenItem_Route13Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_13_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -579,7 +579,7 @@ HiddenItem_Route14Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_14_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -589,7 +589,7 @@ HiddenItem_Route15Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_15_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -599,7 +599,7 @@ HiddenItem_Route15Gate_PassOrb2:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_15_GATE_PASS_ORB_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -609,7 +609,7 @@ HiddenItem_Route16Gate_PassOrb:
     WorkSet 0x8000, ITEM_PASS_ORB
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_16_GATE_PASS_ORB
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -619,7 +619,7 @@ HiddenItem_VirbankCity_Antidote:
     WorkSet 0x8000, ITEM_ANTIDOTE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VIRBANK_CITY_ANTIDOTE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -629,7 +629,7 @@ HiddenItem_Dreamyard_PPUp:
     WorkSet 0x8000, ITEM_PP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DREAMYARD_PP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -639,7 +639,7 @@ HiddenItem_Dreamyard2_PsychicGem:
     WorkSet 0x8000, ITEM_PSYCHIC_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DREAMYARD_2_PSYCHIC_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -649,7 +649,7 @@ HiddenItem_PinwheelForest_MaxElixir:
     WorkSet 0x8000, ITEM_MAX_ELIXIR
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_MAX_ELIXIR
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -659,7 +659,7 @@ HiddenItem_PinwheelForest_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -669,7 +669,7 @@ HiddenItem_PinwheelForest_FightingGem:
     WorkSet 0x8000, ITEM_FIGHTING_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_FIGHTING_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -679,7 +679,7 @@ HiddenItem_PinwheelForest2_BugGem:
     WorkSet 0x8000, ITEM_BUG_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_2_BUG_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -689,7 +689,7 @@ HiddenItem_PinwheelForest2_BalmMushroom:
     WorkSet 0x8000, ITEM_BALM_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_2_BALM_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -699,7 +699,7 @@ HiddenItem_PinwheelForest2_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_2_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -709,7 +709,7 @@ HiddenItem_PinwheelForest2_GreenShard:
     WorkSet 0x8000, ITEM_GREEN_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_2_GREEN_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -719,7 +719,7 @@ HiddenItem_PinwheelForest2_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PINWHEEL_FOREST_2_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -729,7 +729,7 @@ HiddenItem_DesertResort2_GroundGem:
     WorkSet 0x8000, ITEM_GROUND_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DESERT_RESORT_2_GROUND_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -739,7 +739,7 @@ HiddenItem_DesertResort2_RedShard:
     WorkSet 0x8000, ITEM_RED_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DESERT_RESORT_2_RED_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -749,7 +749,7 @@ HiddenItem_DesertResort2_BlueShard:
     WorkSet 0x8000, ITEM_BLUE_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DESERT_RESORT_2_BLUE_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -759,7 +759,7 @@ HiddenItem_DesertResort2_StarPiece:
     WorkSet 0x8000, ITEM_STAR_PIECE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DESERT_RESORT_2_STAR_PIECE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -769,7 +769,7 @@ HiddenItem_DesertResort2_FireStone:
     WorkSet 0x8000, ITEM_FIRE_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DESERT_RESORT_2_FIRE_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -779,7 +779,7 @@ HiddenItem_DesertResort2_SuperRepel:
     WorkSet 0x8000, ITEM_SUPER_REPEL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DESERT_RESORT_2_SUPER_REPEL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -789,7 +789,7 @@ HiddenItem_RelicCastle2_HeartScale:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_CASTLE_2_HEART_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -799,7 +799,7 @@ HiddenItem_RelicCastle22_SunStone:
     WorkSet 0x8000, ITEM_SUN_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_CASTLE_22_SUN_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -809,7 +809,7 @@ HiddenItem_Pwt_Zinc:
     WorkSet 0x8000, ITEM_ZINC
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PWT_ZINC
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -819,7 +819,7 @@ HiddenItem_Pwt_Ether:
     WorkSet 0x8000, ITEM_ETHER
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_PWT_ETHER
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -829,7 +829,7 @@ HiddenItem_ChargestoneCave2_YellowShard:
     WorkSet 0x8000, ITEM_YELLOW_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CHARGESTONE_CAVE_2_YELLOW_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -839,7 +839,7 @@ HiddenItem_ChargestoneCave2_HyperPotion:
     WorkSet 0x8000, ITEM_HYPER_POTION
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CHARGESTONE_CAVE_2_HYPER_POTION
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -849,7 +849,7 @@ HiddenItem_ChargestoneCave2_Carbos:
     WorkSet 0x8000, ITEM_CARBOS
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CHARGESTONE_CAVE_2_CARBOS
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -859,7 +859,7 @@ HiddenItem_ChargestoneCave3_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CHARGESTONE_CAVE_3_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -869,7 +869,7 @@ HiddenItem_ChargestoneCave4_ElectricGem:
     WorkSet 0x8000, ITEM_ELECTRIC_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CHARGESTONE_CAVE_4_ELECTRIC_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -879,7 +879,7 @@ HiddenItem_TwistMountain2_FullRestore:
     WorkSet 0x8000, ITEM_FULL_RESTORE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_TWIST_MOUNTAIN_2_FULL_RESTORE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -889,7 +889,7 @@ HiddenItem_TwistMountain4_YellowShard:
     WorkSet 0x8000, ITEM_YELLOW_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_TWIST_MOUNTAIN_4_YELLOW_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -899,7 +899,7 @@ HiddenItem_TwistMountain4_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_TWIST_MOUNTAIN_4_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -909,7 +909,7 @@ HiddenItem_TwistMountain4_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_TWIST_MOUNTAIN_4_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -919,7 +919,7 @@ HiddenItem_TwistMountain5_RareBone:
     WorkSet 0x8000, ITEM_RARE_BONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_TWIST_MOUNTAIN_5_RARE_BONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -929,7 +929,7 @@ HiddenItem_DragonspiralTower4_RedShard:
     WorkSet 0x8000, ITEM_RED_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DRAGONSPIRAL_TOWER_4_RED_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -939,7 +939,7 @@ HiddenItem_DragonspiralTower9_CometShard:
     WorkSet 0x8000, ITEM_COMET_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_DRAGONSPIRAL_TOWER_9_COMET_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -949,7 +949,7 @@ HiddenItem_GiantChasm_MaxPotion:
     WorkSet 0x8000, ITEM_MAX_POTION
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_GIANT_CHASM_MAX_POTION
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -959,7 +959,7 @@ HiddenItem_GiantChasm_MoonStone:
     WorkSet 0x8000, ITEM_MOON_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_GIANT_CHASM_MOON_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -969,7 +969,7 @@ HiddenItem_GiantChasm2_IceGem:
     WorkSet 0x8000, ITEM_ICE_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_GIANT_CHASM_2_ICE_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -979,7 +979,7 @@ HiddenItem_GiantChasm2_StarPiece:
     WorkSet 0x8000, ITEM_STAR_PIECE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_GIANT_CHASM_2_STAR_PIECE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -989,7 +989,7 @@ HiddenItem_GiantChasm2_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_GIANT_CHASM_2_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -999,7 +999,7 @@ HiddenItem_CasteliaSewers_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CASTELIA_SEWERS_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1009,7 +1009,7 @@ HiddenItem_CasteliaSewers_PoisonGem:
     WorkSet 0x8000, ITEM_POISON_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CASTELIA_SEWERS_POISON_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1019,7 +1019,7 @@ HiddenItem_CasteliaSewers_Nugget:
     WorkSet 0x8000, ITEM_NUGGET
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CASTELIA_SEWERS_NUGGET
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1029,7 +1029,7 @@ HiddenItem_CasteliaSewers_MaxRepel:
     WorkSet 0x8000, ITEM_MAX_REPEL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CASTELIA_SEWERS_MAX_REPEL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1039,7 +1039,7 @@ HiddenItem_CasteliaSewers_HPUp:
     WorkSet 0x8000, ITEM_HP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CASTELIA_SEWERS_HP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1049,7 +1049,7 @@ HiddenItem_UndellaBay_HeartScale:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_UNDELLA_BAY_HEART_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1059,7 +1059,7 @@ HiddenItem_VirbankComplex_Pearl:
     WorkSet 0x8000, ITEM_PEARL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VIRBANK_COMPLEX_PEARL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1069,7 +1069,7 @@ HiddenItem_VirbankComplex2_GreatBall:
     WorkSet 0x8000, ITEM_GREAT_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VIRBANK_COMPLEX_2_GREAT_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1079,7 +1079,7 @@ HiddenItem_VirbankComplex2_TinyMushroom:
     WorkSet 0x8000, ITEM_TINY_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VIRBANK_COMPLEX_2_TINY_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1089,7 +1089,7 @@ HiddenItem_ReversalMountain3_WaterGem:
     WorkSet 0x8000, ITEM_WATER_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_3_WATER_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1099,7 +1099,7 @@ HiddenItem_ReversalMountain4_GreenShard:
     WorkSet 0x8000, ITEM_GREEN_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_4_GREEN_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1109,7 +1109,7 @@ HiddenItem_ReversalMountain4_Elixir:
     WorkSet 0x8000, ITEM_ELIXIR
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_4_ELIXIR
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1119,7 +1119,7 @@ HiddenItem_ReversalMountain4_StarPiece:
     WorkSet 0x8000, ITEM_STAR_PIECE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_4_STAR_PIECE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1129,7 +1129,7 @@ HiddenItem_ReversalMountain4_Calcium:
     WorkSet 0x8000, ITEM_CALCIUM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_4_CALCIUM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1139,7 +1139,7 @@ HiddenItem_ReversalMountain4_BlueShard:
     WorkSet 0x8000, ITEM_BLUE_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_4_BLUE_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1149,7 +1149,7 @@ HiddenItem_ReversalMountain9_FireGem:
     WorkSet 0x8000, ITEM_FIRE_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_9_FIRE_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1159,7 +1159,7 @@ HiddenItem_ReversalMountain10_Elixir:
     WorkSet 0x8000, ITEM_ELIXIR
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_10_ELIXIR
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1169,7 +1169,7 @@ HiddenItem_ReversalMountain10_YellowShard:
     WorkSet 0x8000, ITEM_YELLOW_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_10_YELLOW_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1179,7 +1179,7 @@ HiddenItem_ReversalMountain10_Calcium:
     WorkSet 0x8000, ITEM_CALCIUM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_10_CALCIUM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1189,7 +1189,7 @@ HiddenItem_ReversalMountain10_StarPiece:
     WorkSet 0x8000, ITEM_STAR_PIECE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_10_STAR_PIECE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1199,7 +1199,7 @@ HiddenItem_ReversalMountain10_RedShard:
     WorkSet 0x8000, ITEM_RED_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_REVERSAL_MOUNTAIN_10_RED_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1209,7 +1209,7 @@ HiddenItem_Route23_YellowShard:
     WorkSet 0x8000, ITEM_YELLOW_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_23_YELLOW_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1219,7 +1219,7 @@ HiddenItem_Route23_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_23_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1229,7 +1229,7 @@ HiddenItem_Route23_PPUp:
     WorkSet 0x8000, ITEM_PP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_23_PP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1239,7 +1239,7 @@ HiddenItem_VictoryRoad_DuskStone:
     WorkSet 0x8000, ITEM_DUSK_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_DUSK_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1249,7 +1249,7 @@ HiddenItem_VictoryRoad_Iron:
     WorkSet 0x8000, ITEM_IRON
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_IRON
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1259,7 +1259,7 @@ HiddenItem_VictoryRoad20_FullRestore:
     WorkSet 0x8000, ITEM_FULL_RESTORE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_20_FULL_RESTORE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1269,7 +1269,7 @@ HiddenItem_VictoryRoad20_MaxRevive:
     WorkSet 0x8000, ITEM_MAX_REVIVE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_20_MAX_REVIVE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1279,7 +1279,7 @@ HiddenItem_VictoryRoad21_RedShard:
     WorkSet 0x8000, ITEM_RED_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_21_RED_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1289,7 +1289,7 @@ HiddenItem_VictoryRoad21_MaxElixir:
     WorkSet 0x8000, ITEM_MAX_ELIXIR
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_21_MAX_ELIXIR
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1299,7 +1299,7 @@ HiddenItem_VictoryRoad22_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_22_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1309,7 +1309,7 @@ HiddenItem_VictoryRoad22_NormalGem:
     WorkSet 0x8000, ITEM_NORMAL_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VICTORY_ROAD_22_NORMAL_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1319,7 +1319,7 @@ HiddenItem_RelicPassage_EscapeRope:
     WorkSet 0x8000, ITEM_ESCAPE_ROPE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_PASSAGE_ESCAPE_ROPE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1329,7 +1329,7 @@ HiddenItem_RelicPassage2_MaxRepel:
     WorkSet 0x8000, ITEM_MAX_REPEL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_PASSAGE_2_MAX_REPEL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1339,7 +1339,7 @@ HiddenItem_RelicPassage2_BlueShard:
     WorkSet 0x8000, ITEM_BLUE_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_PASSAGE_2_BLUE_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1349,7 +1349,7 @@ HiddenItem_RelicPassage2_GreenShard:
     WorkSet 0x8000, ITEM_GREEN_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_PASSAGE_2_GREEN_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1359,7 +1359,7 @@ HiddenItem_RelicPassage2_RedShard:
     WorkSet 0x8000, ITEM_RED_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_PASSAGE_2_RED_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1369,7 +1369,7 @@ HiddenItem_RelicPassage2_YellowShard:
     WorkSet 0x8000, ITEM_YELLOW_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_PASSAGE_2_YELLOW_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1379,7 +1379,7 @@ HiddenItem_RelicPassage2_RockGem:
     WorkSet 0x8000, ITEM_ROCK_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_RELIC_PASSAGE_2_ROCK_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1389,7 +1389,7 @@ HiddenItem_ClayTunnel_BlueShard:
     WorkSet 0x8000, ITEM_BLUE_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CLAY_TUNNEL_BLUE_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1399,7 +1399,7 @@ HiddenItem_ClayTunnel_FullHeal:
     WorkSet 0x8000, ITEM_FULL_HEAL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CLAY_TUNNEL_FULL_HEAL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1409,7 +1409,7 @@ HiddenItem_ClayTunnel2_WaterStone:
     WorkSet 0x8000, ITEM_WATER_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CLAY_TUNNEL_2_WATER_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1419,7 +1419,7 @@ HiddenItem_ClayTunnel2_SteelGem:
     WorkSet 0x8000, ITEM_STEEL_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CLAY_TUNNEL_2_STEEL_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1429,7 +1429,7 @@ HiddenItem_ClayTunnel3_BigNugget:
     WorkSet 0x8000, ITEM_BIG_NUGGET
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CLAY_TUNNEL_3_BIG_NUGGET
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1439,7 +1439,7 @@ HiddenItem_ClayTunnel3_Iron:
     WorkSet 0x8000, ITEM_IRON
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CLAY_TUNNEL_3_IRON
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1449,7 +1449,7 @@ HiddenItem_SeasideCave_Calcium:
     WorkSet 0x8000, ITEM_CALCIUM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_SEASIDE_CAVE_CALCIUM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1459,7 +1459,7 @@ HiddenItem_SeasideCave_BlueShard:
     WorkSet 0x8000, ITEM_BLUE_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_SEASIDE_CAVE_BLUE_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1469,7 +1469,7 @@ HiddenItem_VillageBridge_PPUp:
     WorkSet 0x8000, ITEM_PP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VILLAGE_BRIDGE_PP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1479,7 +1479,7 @@ HiddenItem_VillageBridge_MaxEther:
     WorkSet 0x8000, ITEM_MAX_ETHER
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VILLAGE_BRIDGE_MAX_ETHER
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1489,7 +1489,7 @@ HiddenItem_VillageBridge_BigMushroom:
     WorkSet 0x8000, ITEM_BIG_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_VILLAGE_BRIDGE_BIG_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1499,7 +1499,7 @@ HiddenItem_Route1_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_1_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1509,7 +1509,7 @@ HiddenItem_Route1_Protein:
     WorkSet 0x8000, ITEM_PROTEIN
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_1_PROTEIN
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1519,7 +1519,7 @@ HiddenItem_Route2_MaxRevive:
     WorkSet 0x8000, ITEM_MAX_REVIVE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_2_MAX_REVIVE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1529,7 +1529,7 @@ HiddenItem_Route2_PPMax:
     WorkSet 0x8000, ITEM_PP_MAX
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_2_PP_MAX
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1539,7 +1539,7 @@ HiddenItem_Route3_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_3_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1549,7 +1549,7 @@ HiddenItem_Route3_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_3_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1559,7 +1559,7 @@ HiddenItem_WellspringCave2_Carbos:
     WorkSet 0x8000, ITEM_CARBOS
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_WELLSPRING_CAVE_2_CARBOS
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1569,7 +1569,7 @@ HiddenItem_WellspringCave2_MaxRevive:
     WorkSet 0x8000, ITEM_MAX_REVIVE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_WELLSPRING_CAVE_2_MAX_REVIVE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1579,7 +1579,7 @@ HiddenItem_WellspringCave2_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_WELLSPRING_CAVE_2_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1589,7 +1589,7 @@ HiddenItem_Route4_RedShard:
     WorkSet 0x8000, ITEM_RED_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_RED_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1599,7 +1599,7 @@ HiddenItem_Route4_HyperPotion:
     WorkSet 0x8000, ITEM_HYPER_POTION
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_HYPER_POTION
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1609,7 +1609,7 @@ HiddenItem_Route4_Stardust:
     WorkSet 0x8000, ITEM_STARDUST
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_STARDUST
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1619,7 +1619,7 @@ HiddenItem_Route4_YellowShard:
     WorkSet 0x8000, ITEM_YELLOW_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_YELLOW_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1629,7 +1629,7 @@ HiddenItem_Route4_GreenShard:
     WorkSet 0x8000, ITEM_GREEN_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_GREEN_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1639,7 +1639,7 @@ HiddenItem_Route416_RedShard:
     WorkSet 0x8000, ITEM_RED_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_16_RED_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1649,7 +1649,7 @@ HiddenItem_Route416_HyperPotion:
     WorkSet 0x8000, ITEM_HYPER_POTION
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_16_HYPER_POTION
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1659,7 +1659,7 @@ HiddenItem_Route416_Stardust:
     WorkSet 0x8000, ITEM_STARDUST
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_16_STARDUST
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1669,7 +1669,7 @@ HiddenItem_Route416_YellowShard:
     WorkSet 0x8000, ITEM_YELLOW_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_16_YELLOW_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1679,7 +1679,7 @@ HiddenItem_Route416_GreenShard:
     WorkSet 0x8000, ITEM_GREEN_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_16_GREEN_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1689,7 +1689,7 @@ HiddenItem_Route5_HyperPotion:
     WorkSet 0x8000, ITEM_HYPER_POTION
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_5_HYPER_POTION
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1699,7 +1699,7 @@ HiddenItem_Route6_TinyMushroom:
     WorkSet 0x8000, ITEM_TINY_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_6_TINY_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1709,7 +1709,7 @@ HiddenItem_Route6_BigMushroom:
     WorkSet 0x8000, ITEM_BIG_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_6_BIG_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1719,7 +1719,7 @@ HiddenItem_Route6_Protein:
     WorkSet 0x8000, ITEM_PROTEIN
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_6_PROTEIN
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1729,7 +1729,7 @@ HiddenItem_MistraltonCave_SuperRepel:
     WorkSet 0x8000, ITEM_SUPER_REPEL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MISTRALTON_CAVE_SUPER_REPEL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1739,7 +1739,7 @@ HiddenItem_MistraltonCave2_GreenShard:
     WorkSet 0x8000, ITEM_GREEN_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MISTRALTON_CAVE_2_GREEN_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1749,7 +1749,7 @@ HiddenItem_MistraltonCave2_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MISTRALTON_CAVE_2_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1759,7 +1759,7 @@ HiddenItem_GuidanceChamber_FullHeal:
     WorkSet 0x8000, ITEM_FULL_HEAL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_GUIDANCE_CHAMBER_FULL_HEAL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1769,7 +1769,7 @@ HiddenItem_GuidanceChamber_DragonGem:
     WorkSet 0x8000, ITEM_DRAGON_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_GUIDANCE_CHAMBER_DRAGON_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1779,7 +1779,7 @@ HiddenItem_Route7_TinyMushroom:
     WorkSet 0x8000, ITEM_TINY_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_7_TINY_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1789,7 +1789,7 @@ HiddenItem_Route7_Revive:
     WorkSet 0x8000, ITEM_REVIVE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_7_REVIVE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1799,7 +1799,7 @@ HiddenItem_CelestialTower_GhostGem:
     WorkSet 0x8000, ITEM_GHOST_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_CELESTIAL_TOWER_GHOST_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1809,7 +1809,7 @@ HiddenItem_Route8_MaxRepel:
     WorkSet 0x8000, ITEM_MAX_REPEL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_8_MAX_REPEL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1819,7 +1819,7 @@ HiddenItem_Route8_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_8_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1829,7 +1829,7 @@ HiddenItem_MoorOfIcirrus_DawnStone:
     WorkSet 0x8000, ITEM_DAWN_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MOOR_OF_ICIRRUS_DAWN_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1839,7 +1839,7 @@ HiddenItem_MoorOfIcirrus_BigMushroom:
     WorkSet 0x8000, ITEM_BIG_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MOOR_OF_ICIRRUS_BIG_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1849,7 +1849,7 @@ HiddenItem_MoorOfIcirrus_TinyMushroom:
     WorkSet 0x8000, ITEM_TINY_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_MOOR_OF_ICIRRUS_TINY_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1859,7 +1859,7 @@ HiddenItem_Route9_DarkGem:
     WorkSet 0x8000, ITEM_DARK_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_9_DARK_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1869,7 +1869,7 @@ HiddenItem_Route11_HPUp:
     WorkSet 0x8000, ITEM_HP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_11_HP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1879,7 +1879,7 @@ HiddenItem_Route11_MaxPotion:
     WorkSet 0x8000, ITEM_MAX_POTION
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_11_MAX_POTION
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1889,7 +1889,7 @@ HiddenItem_Route12_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_12_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1899,7 +1899,7 @@ HiddenItem_Route12_MaxRepel:
     WorkSet 0x8000, ITEM_MAX_REPEL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_12_MAX_REPEL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1909,7 +1909,7 @@ HiddenItem_Route12_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_12_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1919,7 +1919,7 @@ HiddenItem_Route13_BigPearl:
     WorkSet 0x8000, ITEM_BIG_PEARL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_13_BIG_PEARL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1929,7 +1929,7 @@ HiddenItem_Route13_Zinc:
     WorkSet 0x8000, ITEM_ZINC
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_13_ZINC
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1939,7 +1939,7 @@ HiddenItem_Route13_Pearl:
     WorkSet 0x8000, ITEM_PEARL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_13_PEARL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1949,7 +1949,7 @@ HiddenItem_Route13_HeartScale:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_13_HEART_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1959,7 +1959,7 @@ HiddenItem_Route13_HeartScale2:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_13_HEART_SCALE_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1969,7 +1969,7 @@ HiddenItem_Route14_Nugget:
     WorkSet 0x8000, ITEM_NUGGET
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_14_NUGGET
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1979,7 +1979,7 @@ HiddenItem_Route14_Protein:
     WorkSet 0x8000, ITEM_PROTEIN
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_14_PROTEIN
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1989,7 +1989,7 @@ HiddenItem_AbundantShrine_BigMushroom:
     WorkSet 0x8000, ITEM_BIG_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ABUNDANT_SHRINE_BIG_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1999,7 +1999,7 @@ HiddenItem_AbundantShrine_Calcium:
     WorkSet 0x8000, ITEM_CALCIUM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ABUNDANT_SHRINE_CALCIUM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2009,7 +2009,7 @@ HiddenItem_AbundantShrine_TinyMushroom:
     WorkSet 0x8000, ITEM_TINY_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ABUNDANT_SHRINE_TINY_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2019,7 +2019,7 @@ HiddenItem_AbundantShrine_PPMax:
     WorkSet 0x8000, ITEM_PP_MAX
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ABUNDANT_SHRINE_PP_MAX
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2029,7 +2029,7 @@ HiddenItem_Route15_UltraBall:
     WorkSet 0x8000, ITEM_ULTRA_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_15_ULTRA_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2039,7 +2039,7 @@ HiddenItem_Route15_HPUp:
     WorkSet 0x8000, ITEM_HP_UP
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_15_HP_UP
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2049,7 +2049,7 @@ HiddenItem_Route16_TinyMushroom:
     WorkSet 0x8000, ITEM_TINY_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_16_TINY_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2059,7 +2059,7 @@ HiddenItem_LostlornForest_LeafStone:
     WorkSet 0x8000, ITEM_LEAF_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_LOSTLORN_FOREST_LEAF_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2069,7 +2069,7 @@ HiddenItem_LostlornForest_GrassGem:
     WorkSet 0x8000, ITEM_GRASS_GEM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_LOSTLORN_FOREST_GRASS_GEM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2079,7 +2079,7 @@ HiddenItem_Route18_PPMax:
     WorkSet 0x8000, ITEM_PP_MAX
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_18_PP_MAX
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2089,7 +2089,7 @@ HiddenItem_Route18_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_18_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2099,7 +2099,7 @@ HiddenItem_Route18_PrismScale:
     WorkSet 0x8000, ITEM_PRISM_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_18_PRISM_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2109,7 +2109,7 @@ HiddenItem_Route18_HeartScale:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_18_HEART_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2119,7 +2119,7 @@ HiddenItem_Route18_PearlString:
     WorkSet 0x8000, ITEM_PEARL_STRING
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_18_PEARL_STRING
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2129,7 +2129,7 @@ HiddenItem_Route18_Pearl:
     WorkSet 0x8000, ITEM_PEARL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_18_PEARL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2139,7 +2139,7 @@ HiddenItem_Route19_ExpertBelt:
     WorkSet 0x8000, ITEM_EXPERT_BELT
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_19_EXPERT_BELT
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2149,7 +2149,7 @@ HiddenItem_Route20_HeartScale:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_20_HEART_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2159,7 +2159,7 @@ HiddenItem_Route20_BigMushroom:
     WorkSet 0x8000, ITEM_BIG_MUSHROOM
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_20_BIG_MUSHROOM
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2169,7 +2169,7 @@ HiddenItem_Route22_Carbos:
     WorkSet 0x8000, ITEM_CARBOS
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_22_CARBOS
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2179,7 +2179,7 @@ HiddenItem_Route22_GreenShard:
     WorkSet 0x8000, ITEM_GREEN_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_22_GREEN_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2189,7 +2189,7 @@ HiddenItem_Route23_StarPiece:
     WorkSet 0x8000, ITEM_STAR_PIECE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_23_STAR_PIECE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2199,7 +2199,7 @@ HiddenItem_Route23_RareCandy:
     WorkSet 0x8000, ITEM_RARE_CANDY
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_23_RARE_CANDY
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2209,7 +2209,7 @@ HiddenItem_NuvemaTown_Zinc:
     WorkSet 0x8000, ITEM_ZINC
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_NUVEMA_TOWN_ZINC
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2219,7 +2219,7 @@ HiddenItem_AccumulaTown_MaxRepel:
     WorkSet 0x8000, ITEM_MAX_REPEL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ACCUMULA_TOWN_MAX_REPEL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2229,7 +2229,7 @@ HiddenItem_UndellaTown_ShinyStone:
     WorkSet 0x8000, ITEM_SHINY_STONE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_UNDELLA_TOWN_SHINY_STONE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2239,7 +2239,7 @@ HiddenItem_UndellaTown_HeartScale:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_UNDELLA_TOWN_HEART_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2249,7 +2249,7 @@ HiddenItem_UndellaTown_Pearl:
     WorkSet 0x8000, ITEM_PEARL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_UNDELLA_TOWN_PEARL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2259,7 +2259,7 @@ HiddenItem_UndellaTown_Pearl2:
     WorkSet 0x8000, ITEM_PEARL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_UNDELLA_TOWN_PEARL_2
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2269,7 +2269,7 @@ HiddenItem_Route17_BlueShard:
     WorkSet 0x8000, ITEM_BLUE_SHARD
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_17_BLUE_SHARD
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2279,7 +2279,7 @@ HiddenItem_Route17_ShoalSalt:
     WorkSet 0x8000, ITEM_SHOAL_SALT
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_17_SHOAL_SALT
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2289,7 +2289,7 @@ HiddenItem_Route17_ShoalShell:
     WorkSet 0x8000, ITEM_SHOAL_SHELL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_17_SHOAL_SHELL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2299,7 +2299,7 @@ HiddenItem_HumilauCity_HeartScale:
     WorkSet 0x8000, ITEM_HEART_SCALE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_HUMILAU_CITY_HEART_SCALE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2309,7 +2309,7 @@ HiddenItem_StriatonCity_FullRestore:
     WorkSet 0x8000, ITEM_FULL_RESTORE
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_STRIATON_CITY_FULL_RESTORE
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2319,7 +2319,7 @@ HiddenItem_Route3_Nugget:
     WorkSet 0x8000, ITEM_NUGGET
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_3_NUGGET
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2329,7 +2329,7 @@ HiddenItem_Route20_PokeBall:
     WorkSet 0x8000, ITEM_POKE_BALL
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_ROUTE_20_POKE_BALL
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2339,7 +2339,7 @@ HiddenItem_FloccesyTown_Potion:
     WorkSet 0x8000, ITEM_POTION
     WorkSet 0x8001, 1
     WorkSet 0x8002, EVENT_FLAG_HIDDEN_ITEM_FLOCCESY_TOWN_POTION
-    RTCallGlobal 2811
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_AddItem)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

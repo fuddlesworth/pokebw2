@@ -141,7 +141,7 @@ L_01A2:
     VMStackPush 0x8001
     WorkSet 0x8000, 389
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "I wonder what Professor Juniper\nis up to?[f000]븁\u0000\nI did promise her a ride in my plane..."
@@ -199,7 +199,7 @@ MistraltonCityGym_Trigger_WindCannon:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_MISTRALTON_CITY_GYM_SEEN_WIND_CANNON

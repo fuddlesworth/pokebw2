@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "NimbasaCity10_Npc_Smasher",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "NimbasaCity10_Npc_Smasher_2",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -198,7 +198,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "NimbasaCity10_Npc_BallBoy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "NimbasaCity10_Npc_BallBoy_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -274,7 +274,7 @@
             "movement": "MOVE_CODE_ROUTE_UP_RIGHT_LEFT_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "NimbasaCity10_Npc_PokemonCry",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -293,7 +293,7 @@
             "movement": "MOVE_CODE_ROUTE_DOWN_LEFT_RIGHT_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "NimbasaCity10_Npc_PokemonCry_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -327,7 +327,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "NimbasaCity10_Init_StadiumSetup"
         }
     ]
 }

@@ -445,7 +445,7 @@ L_05BD:
     VMStackPush 0x8001
     WorkSet 0x8000, 63
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Thanks for showing me a tiny Pokémon!\nIt was super interesting![f000]븁\u0000\nI'd sure like it if you'd\nshow me one again tomorrow..."
@@ -649,7 +649,7 @@ L_08B0:
     VMStackPush 0x8001
     WorkSet 0x8000, 64
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Big thanks for showing me a big Pokémon![f000]븁\u0000\nI'd be even more happy if you'd show me\none tomorrow, too!"

@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route16_Sign_Route16",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route16_Sign_MarvelousBridge",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8183,
+            "script": "HiddenItem_Route16_TinyMushroom",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -159,7 +159,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10004,
+            "script": "FieldMove_Global_CutTreePrompt",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -178,7 +178,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -330,7 +330,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_16_TM66",
-            "script": 7063,
+            "script": "ItemBall_Route16_TM66",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -349,7 +349,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_16_HEAL_BALL",
-            "script": 7064,
+            "script": "ItemBall_Route16_HealBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -409,7 +409,7 @@
     ],
     "triggers": [
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_15",
             "value": 1,
             "type": 0,

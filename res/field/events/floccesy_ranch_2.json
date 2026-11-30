@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10795,
+            "script": "ExamineFlag_Global_FloccesyRanch",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 10795,
+            "script": "ExamineFlag_Global_FloccesyRanch",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -229,7 +229,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_RIVAL",
-            "script": 8,
+            "script": "FloccesyRanch2_Npc_Rival",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -248,7 +248,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_BREEDER_FAMILY",
-            "script": 9,
+            "script": "FloccesyRanch2_Npc_BreederOwner",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -267,7 +267,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_BREEDER_FAMILY",
-            "script": 10,
+            "script": "FloccesyRanch2_Npc_BreederWife",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -286,7 +286,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "FloccesyRanch2_Npc_HerdierA",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -362,7 +362,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_FLOCCESY_RANCH_2_POKE_BALL",
-            "script": 7013,
+            "script": "ItemBall_FloccesyRanch2_PokeBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -381,7 +381,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_FLOCCESY_RANCH_2_X_ATTACK",
-            "script": 7014,
+            "script": "ItemBall_FloccesyRanch2_XAttack",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -400,7 +400,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_FLOCCESY_RANCH_2_POTION",
-            "script": 7015,
+            "script": "ItemBall_FloccesyRanch2_Potion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -419,7 +419,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_BREEDER_FAMILY",
-            "script": 12,
+            "script": "FloccesyRanch2_Npc_HerdierB",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -438,7 +438,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "FloccesyRanch2_Npc_SheepA",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -457,7 +457,7 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_UP_LEFT_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 14,
+            "script": "FloccesyRanch2_Npc_SheepB",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -476,7 +476,7 @@
             "movement": "MOVE_CODE_LOOP_LEFT_DOWN_RIGHT_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "FloccesyRanch2_Npc_SheepC",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -495,7 +495,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 16,
+            "script": "FloccesyRanch2_Npc_SheepD",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -514,7 +514,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 17,
+            "script": "FloccesyRanch2_Npc_SheepE",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -533,7 +533,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_PLASMA_GRUNT_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -565,7 +565,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "FloccesyRanch2_Trigger_RivalBattle",
             "var": "EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE",
             "value": 0,
             "type": 0,
@@ -579,7 +579,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "FloccesyRanch2_Trigger_HerdierMissing",
             "var": "EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE",
             "value": 1,
             "type": 0,
@@ -593,7 +593,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "FloccesyRanch2_Trigger_RivalPotion",
             "var": "EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE",
             "value": 2,
             "type": 0,
@@ -607,7 +607,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "FloccesyRanch2_Trigger_HerdierCry",
             "var": "EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE",
             "value": 3,
             "type": 0,
@@ -621,7 +621,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "FloccesyRanch2_Trigger_HerdierRescue",
             "var": "EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE",
             "value": 4,
             "type": 0,
@@ -635,7 +635,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "FloccesyRanch2_Trigger_HerdierCry",
             "var": "EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE",
             "value": 3,
             "type": 0,
@@ -652,11 +652,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "FloccesyRanch2_Init_Setup"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "FloccesyRanch2_Init_SetPosition"
         }
     ]
 }

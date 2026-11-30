@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DRAGONSPIRAL_TOWER_5_PROTEIN",
-            "script": 7233,
+            "script": "ItemBall_DragonspiralTower5_Protein",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DRAGONSPIRAL_TOWER_5_SHINY_STONE",
-            "script": 7235,
+            "script": "ItemBall_DragonspiralTower5_ShinyStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

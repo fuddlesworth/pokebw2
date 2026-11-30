@@ -200,7 +200,7 @@ L_02B3:
     VMStackPush 0x8001
     WorkSet 0x8000, 4
     WorkSet 0x8001, 5
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_VIRBANK_CITY_TALKED_TO_ROUGHNECK
@@ -606,7 +606,7 @@ L_076B:
     VMStackPush 0x8001
     WorkSet 0x8000, 420
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 7, 228, 669, 0, 4, 0

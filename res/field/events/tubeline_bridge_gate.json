@@ -34,7 +34,7 @@
     ],
     "triggers": [
         {
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "var": 6,
             "value": 0,
             "type": 6,
@@ -48,7 +48,7 @@
             "unk14": 0
         },
         {
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "var": 6,
             "value": 0,
             "type": 6,

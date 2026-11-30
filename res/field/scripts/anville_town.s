@@ -1045,7 +1045,7 @@ L_0E0C:
 
 L_0E22:
     VMSleep 16
-    RTReserveScript 10342
+    RTReserveScript SCRIPT_ID(GearStationAgent_Global_ReturnFromSubway)
     FadeOutBlackQ
     FadeWait
     VMSleep 15
@@ -1112,7 +1112,7 @@ L_0ECA:
     VMStackPush 0x8001
     WorkSet 0x8000, 213
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Oh, my silly Pansage.\nA person with green hair told me that[f000]븀\u0000\nPansage's dream is to become a[f000]븀\u0000\nrailroad conductor![f000]븁\u0000\nBut... That guy...\nCan he talk with Pokémon?"

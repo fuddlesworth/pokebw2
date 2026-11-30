@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8111,
+            "script": "HiddenItem_RelicPassage2_MaxRepel",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8112,
+            "script": "HiddenItem_RelicPassage2_BlueShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 8113,
+            "script": "HiddenItem_RelicPassage2_GreenShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 8114,
+            "script": "HiddenItem_RelicPassage2_RedShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 8115,
+            "script": "HiddenItem_RelicPassage2_YellowShard",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 8116,
+            "script": "HiddenItem_RelicPassage2_RockGem",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -269,7 +269,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_RELIC_PASSAGE_2_ROCKY_HELMET",
-            "script": 7042,
+            "script": "ItemBall_RelicPassage2_RockyHelmet",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -288,7 +288,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_RELIC_PASSAGE_2_RARE_CANDY",
-            "script": 7043,
+            "script": "ItemBall_RelicPassage2_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -307,7 +307,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_RELIC_PASSAGE_2_ULTRA_BALL",
-            "script": 7044,
+            "script": "ItemBall_RelicPassage2_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -326,7 +326,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_RELIC_PASSAGE_2_BIG_PEARL",
-            "script": 7045,
+            "script": "ItemBall_RelicPassage2_BigPearl",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -421,7 +421,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -440,7 +440,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

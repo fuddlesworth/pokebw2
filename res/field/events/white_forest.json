@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "WhiteForest_Sign_Forest",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -199,7 +199,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "WhiteForest_Npc_Silvia",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -218,7 +218,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 17,
+            "script": "WhiteForest_Npc_PokemonCry",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -237,7 +237,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "WhiteForest_Npc_Robbie",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -256,7 +256,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "WhiteForest_Npc_Carlos",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -275,7 +275,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "WhiteForest_Npc_Gene",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -294,7 +294,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 14,
+            "script": "WhiteForest_Npc_Miho",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -313,7 +313,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WHITE_FOREST_HIDE_GRACE",
-            "script": 16,
+            "script": "WhiteForest_Npc_Grace",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -332,7 +332,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 18,
+            "script": "WhiteForest_Npc_PokemonCry_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -351,7 +351,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 22,
+            "script": "WhiteForest_Npc_PokemonCry_6",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -370,7 +370,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 19,
+            "script": "WhiteForest_Npc_PokemonCry_3",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -389,7 +389,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WHITE_FOREST_HIDE_RYDER",
-            "script": 11,
+            "script": "WhiteForest_Npc_Ryder",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -408,7 +408,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 21,
+            "script": "WhiteForest_Npc_PokemonCry_5",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -427,7 +427,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 20,
+            "script": "WhiteForest_Npc_PokemonCry_4",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -446,7 +446,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_1",
-            "script": 5,
+            "script": "WhiteForest_Npc_Clerk",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -465,7 +465,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_2",
-            "script": 6,
+            "script": "WhiteForest_Npc_Clerk_2",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -484,7 +484,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_3",
-            "script": 7,
+            "script": "WhiteForest_Npc_Clerk_3",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -503,7 +503,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_4",
-            "script": 8,
+            "script": "WhiteForest_Npc_Clerk_4",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -593,11 +593,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "WhiteForest_Init_Setup"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "WhiteForest_Init_Residents"
         }
     ]
 }

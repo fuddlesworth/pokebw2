@@ -1,14 +1,14 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, 1
-    MapScript 3, 2
-    MapScript 2, 10390
-    MapScriptConditions Conditions_001A
+    MapScript 4, SCRIPT_ID(Entralink_Init_SetPosition)
+    MapScript 3, SCRIPT_ID(Entralink_Init_Setup)
+    MapScript 2, SCRIPT_ID(DreamWorldItems_Global_InitSetup)
+    MapScriptConditions Entralink_MapScriptConditions
     MapScriptsEnd
 
-Conditions_001A:
-    MapScriptCondition 0x404d, 0, 8
-    MapScriptCondition 0x404d, 2, 12
-    MapScriptCondition 0x404d, 3, 11
-    MapScriptCondition 0x404d, 5, 13
+Entralink_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_ENTRALINK_VISIT_STATE, 0, SCRIPT_ID(Entralink_Init_FirstVisit)
+    MapScriptCondition EVENT_WORK_ENTRALINK_VISIT_STATE, 2, SCRIPT_ID(Entralink_Init_ReturnPassB)
+    MapScriptCondition EVENT_WORK_ENTRALINK_VISIT_STATE, 3, SCRIPT_ID(Entralink_Init_ReturnPassA)
+    MapScriptCondition EVENT_WORK_ENTRALINK_VISIT_STATE, 5, SCRIPT_ID(Entralink_Init_PassPower)
     MapScriptConditionsEnd

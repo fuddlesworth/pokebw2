@@ -22,7 +22,7 @@ L_0026:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0045
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     VMReturn
 
 L_0045:
@@ -251,7 +251,7 @@ L_0379:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8029, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -268,7 +268,7 @@ L_0379:
 
 L_03D0:
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x8029, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x8029
@@ -294,11 +294,11 @@ L_041E:
     ActorMessage MSGFILE_SCRIPT, Global10100_Text_RightWayPlease, 0x8011, 4, 0
     ActorMessageClose
     PokemonPartyRecoverAll
-    RTCallGlobal 2105
+    RTCallGlobal SCRIPT_ID(PokemonCenter_Global_EnterAnimation)
     FieldSetNextZoneHere
     FlagSet EVENT_FLAG_CONTINUE_SCRIPT
     NetConnectWiFiClub
-    RTCallGlobal 2106
+    RTCallGlobal SCRIPT_ID(PokemonCenter_Global_EndEnter)
     WorkSetConst 0x8020, 13
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802a, 0

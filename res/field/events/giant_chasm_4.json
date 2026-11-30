@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_HIDE_ROOD_AND_PLASMA_MEMBERS",
-            "script": 3,
+            "script": "GiantChasm4_Npc_PlasmaMemberA",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_HIDE_ROOD_AND_PLASMA_MEMBERS",
-            "script": 4,
+            "script": "GiantChasm4_Npc_PlasmaMemberB",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_HIDE_ROOD_AND_PLASMA_MEMBERS",
-            "script": 2,
+            "script": "GiantChasm4_Npc_Rood",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_SAGE_GRUNTS",
-            "script": 10,
+            "script": "GiantChasm4_Npc_PlasmaGruntSage",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_PLASMA_GRUNTS",
-            "script": 5,
+            "script": "GiantChasm4_Npc_PlasmaGruntM",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_PLASMA_GRUNTS",
-            "script": 11,
+            "script": "GiantChasm4_Npc_PlasmaGruntDoing",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +122,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_RIVAL_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -141,7 +141,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_PLASMA_GRUNTS",
-            "script": 6,
+            "script": "GiantChasm4_Npc_PlasmaGruntConquer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_PLASMA_GRUNTS",
-            "script": 7,
+            "script": "GiantChasm4_Npc_PlasmaGruntF",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_RAZOR_CLAW",
-            "script": 7185,
+            "script": "ItemBall_GiantChasm3_RazorClaw",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -198,7 +198,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_STAR_PIECE",
-            "script": 7186,
+            "script": "ItemBall_GiantChasm3_StarPiece",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_MOON_STONE",
-            "script": 7184,
+            "script": "ItemBall_GiantChasm3_MoonStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -236,7 +236,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_PLASMA_GRUNTS",
-            "script": 12,
+            "script": "GiantChasm4_Npc_PlasmaGruntCare",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -255,7 +255,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_4_HIDE_SAGE_GRUNTS",
-            "script": 13,
+            "script": "GiantChasm4_Npc_PlasmaGruntFreeze",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -329,7 +329,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "GiantChasm4_Trigger_RoodGruntBattle",
             "var": "EVENT_WORK_GIANT_CHASM_ROOD_GRUNT_BATTLE_STATE",
             "value": 0,
             "type": 0,
@@ -346,11 +346,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 8
+            "script": "GiantChasm4_Init_Setup"
         },
         {
             "type": 4,
-            "script": 9
+            "script": "GiantChasm4_Init_SetPosition"
         }
     ]
 }

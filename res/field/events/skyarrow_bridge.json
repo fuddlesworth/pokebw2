@@ -209,7 +209,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "SkyarrowBridge_Npc_FreshWaterSeller",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -228,7 +228,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "SkyarrowBridge_Npc_Lass",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -247,7 +247,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "SkyarrowBridge_Npc_Backpacker",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -266,7 +266,7 @@
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM_UP_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "SkyarrowBridge_Npc_AceTrainer",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -285,7 +285,7 @@
             "movement": "MOVE_CODE_RAIL_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_SKYARROW_BRIDGE_HIDE_THIRSTY_RUNNER",
-            "script": 5,
+            "script": "SkyarrowBridge_Npc_ThirstyRunner",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NS_CASTLE_HIDE_N_ENTER_CASTLE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -54,7 +54,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "NsCastle4_Trigger_EnterCastle",
             "var": "EVENT_WORK_NS_CASTLE_4_ENTER_CASTLE_STATE",
             "value": 1,
             "type": 0,
@@ -71,11 +71,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "NsCastle4_Init_Setup"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "NsCastle4_Init_PlaceNpcs"
         }
     ]
 }

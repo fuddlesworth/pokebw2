@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 14,
+            "script": "OpelucidCityGym_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "OpelucidCityGym_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "OpelucidCityGym_Npc_GuideBadgeCheck",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -48,7 +48,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "OpelucidCityGym_Npc_VeteranAimTop",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -67,7 +67,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "OpelucidCityGym_Npc_VeteranDefense",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -86,7 +86,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "OpelucidCityGym_Npc_VeteranOffense",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -105,7 +105,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "OpelucidCityGym_Npc_VeteranTripleBattles",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -124,7 +124,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "OpelucidCityGym_Npc_VeteranRotationBattles",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -143,7 +143,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_OPELUCID_CITY_GYM_HIDE_DRAYDEN",
-            "script": 12,
+            "script": "OpelucidCityGym_Npc_Drayden",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -175,7 +175,7 @@
     ],
     "triggers": [
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -189,7 +189,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -203,7 +203,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -217,7 +217,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -231,7 +231,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -245,7 +245,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -259,7 +259,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -273,7 +273,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -287,7 +287,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -301,7 +301,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -315,7 +315,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -329,7 +329,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -343,7 +343,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -357,7 +357,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -371,7 +371,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -385,7 +385,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -399,7 +399,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -413,7 +413,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -427,7 +427,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -441,7 +441,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -455,7 +455,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -469,7 +469,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -483,7 +483,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -497,7 +497,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -511,7 +511,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -525,7 +525,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -539,7 +539,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -553,7 +553,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -567,7 +567,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "OpelucidCityGym_Trigger_MoveA",
             "var": "EVENT_WORK_0x4000",
             "value": 1,
             "type": 0,
@@ -581,7 +581,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "OpelucidCityGym_Trigger_MoveC",
             "var": "EVENT_WORK_0x4002",
             "value": 1,
             "type": 0,
@@ -595,7 +595,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "OpelucidCityGym_Trigger_MoveDBattle",
             "var": "EVENT_WORK_0x4003",
             "value": 1,
             "type": 0,
@@ -609,7 +609,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "OpelucidCityGym_Trigger_MoveB",
             "var": "EVENT_WORK_0x4001",
             "value": 1,
             "type": 0,
@@ -623,7 +623,7 @@
             "unk14": 0
         },
         {
-            "script": 13,
+            "script": "OpelucidCityGym_Trigger_Button",
             "var": "EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE",
             "value": 1,
             "type": 0,
@@ -637,7 +637,7 @@
             "unk14": 0
         },
         {
-            "script": 15,
+            "script": "OpelucidCityGym_Trigger_Welcome",
             "var": "EVENT_WORK_OPELUCID_CITY_GYM_WELCOME_STATE",
             "value": 0,
             "type": 0,
@@ -654,7 +654,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "OpelucidCityGym_Init_ResetGimmick"
         }
     ]
 }

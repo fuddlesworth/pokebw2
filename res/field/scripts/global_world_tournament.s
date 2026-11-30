@@ -661,7 +661,7 @@ L_0952:
     GetRegulationId 0x8026
     VMStackPush 0x8000
     WorkSet 0x8000, 0x8026
-    RTCallGlobal 10261
+    RTCallGlobal SCRIPT_ID(SpeciesRegistration_Global_RegisterAllowedB)
     VMStackPop 0x8000
 
 L_096E:
@@ -781,7 +781,7 @@ L_0B11:
     ActorCommandWait
     FadeWait
     MapChangeCore ZONE_PWT_3, 31, 0, 15, 2
-    RTReserveScript 10665
+    RTReserveScript SCRIPT_ID(WorldTournamentMatch_Global_WarpOut)
     JoinAvenueRecordActivity 23
     BroadcastGameBeacon 9, 0x8021, 0
     VMReturn
@@ -1203,7 +1203,7 @@ L_113C:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8010
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMReturn
@@ -1519,7 +1519,7 @@ L_15DC:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8010, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004

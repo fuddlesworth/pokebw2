@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 10885,
+            "script": "PlasmaFrigate_Global_GruntFlagA",
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 10888,
+            "script": "PlasmaFrigate_Global_GruntPokerus",
             "direction": "DIR_LEFT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -59,7 +59,7 @@
     ],
     "triggers": [
         {
-            "script": 10897,
+            "script": "PlasmaFrigate_Global_Trigger6",
             "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_1_STATE",
             "value": 0,
             "type": 0,
@@ -73,7 +73,7 @@
             "unk14": 0
         },
         {
-            "script": 10900,
+            "script": "PlasmaFrigate_Global_Trigger9",
             "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_4_STATE",
             "value": 0,
             "type": 0,

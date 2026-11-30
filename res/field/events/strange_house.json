@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "StrangeHouse_Bg_Mystery",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "StrangeHouse_Bg_Clue",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "StrangeHouse_Bg_Clue",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "StrangeHouse_Bg_Mystery",
             "condition": 0,
             "direction": 0,
             "grid": {

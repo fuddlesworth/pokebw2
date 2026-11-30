@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10445,
+            "script": "Loblolly_Global_Designer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NACRENE_CITY_5_HIDE_VISITORS",
-            "script": 1,
+            "script": "NacreneCity5_Npc_Lass",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NACRENE_CITY_5_HIDE_VISITORS",
-            "script": 2,
+            "script": "NacreneCity5_Npc_RichBoy",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NACRENE_CITY_5_HIDE_VISITORS",
-            "script": 3,
+            "script": "NacreneCity5_Npc_AceTrainerF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NACRENE_CITY_5_HIDE_VISITORS",
-            "script": 4,
+            "script": "NacreneCity5_Npc_Gentleman",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -118,7 +118,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 5
+            "script": "NacreneCity5_Init_Setup"
         }
     ]
 }

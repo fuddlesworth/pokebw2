@@ -99,7 +99,7 @@ L_0130:
     VMStackPush 0x8001
     WorkSet 0x8000, 551
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Looking at the Pokédex is fun![f000]븁\u0000\nPokémon can be a lot bigger\nor smaller than you imagine!"
@@ -145,7 +145,7 @@ L_019A:
     VMStackPush 0x8001
     WorkSet 0x8000, 548
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Looking at the Pokédex is fun![f000]븁\u0000\nPokémon can be a lot bigger\nor smaller than you imagine!"
@@ -214,7 +214,7 @@ L_02A3:
     VMStackPush 0x8001
     WorkSet 0x8000, 549
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Looking at the Pokédex is fun![f000]븁\u0000\nPokémon can be a lot bigger\nor smaller than you imagine!"
@@ -249,7 +249,7 @@ AccumulaTown7_Npc_PokefanMChat:
     WorkSet 0x8004, 15
     WorkSet 0x8005, 15
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004

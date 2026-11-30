@@ -71,7 +71,7 @@ L_00F6:
     VMStackPush 0x8001
     WorkSet 0x8000, 3
     WorkSet 0x8001, 2
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "You know what they say.\nCheerful company shortens the miles!"

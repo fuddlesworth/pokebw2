@@ -702,7 +702,7 @@ L_0B4D:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8020
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "I have nothing more to\npoint out to you![f000]븁\u0000\nJust keep up the good work![f000]븁\u0000"

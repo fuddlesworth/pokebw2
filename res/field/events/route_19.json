@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 4,
+            "script": "Route19_Sign_Route19",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "Route19_Sign_TrainerTips",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "Route19_Sign_Route19Second",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 8192,
+            "script": "HiddenItem_Route19_ExpertBelt",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -199,7 +199,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "Route19_Npc_YoungsterLedge",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -218,7 +218,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -237,7 +237,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_WATER_STONE",
-            "script": 7001,
+            "script": "ItemBall_Route19_WaterStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -256,7 +256,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_NEST_BALL",
-            "script": 7002,
+            "script": "ItemBall_Route19_NestBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -275,7 +275,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "Route19_Npc_LassSearching",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -294,7 +294,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_BIANCA_CAPTURE_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -313,7 +313,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_19_POTION",
-            "script": 7323,
+            "script": "ItemBall_Route19_Potion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -332,7 +332,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_19_HIDE_SURF_YOUNGSTER",
-            "script": 10,
+            "script": "Route19_Npc_YoungsterSurf",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -364,7 +364,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "Route19_Trigger_BiancaCapture",
             "var": "EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE",
             "value": 0,
             "type": 0,
@@ -378,7 +378,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "Route19_Trigger_AlderMeeting",
             "var": "EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE",
             "value": 1,
             "type": 0,
@@ -392,7 +392,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "Route19_Trigger_AlderFarewell",
             "var": "EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE",
             "value": 3,
             "type": 0,

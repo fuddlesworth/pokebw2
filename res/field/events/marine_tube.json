@@ -109,7 +109,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "MarineTube_Npc_BlackBelt",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -128,7 +128,7 @@
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "MarineTube_Npc_Socialite",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -147,7 +147,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "MarineTube_Npc_Traveler",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -166,7 +166,7 @@
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "MarineTube_Npc_PoisonCheck",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -185,7 +185,7 @@
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MARINE_TUBE_HIDE_THIRSTY_RUNNER",
-            "script": 2,
+            "script": "MarineTube_Npc_ThirstyBackersM",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -204,7 +204,7 @@
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "MarineTube_Npc_BackersM",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -223,7 +223,7 @@
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "MarineTube_Npc_Striker",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -271,7 +271,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "MarineTube_Init_HollowPeriod"
         }
     ]
 }

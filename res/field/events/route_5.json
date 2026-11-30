@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route5_Sign_PerformerStreet",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route5_Sign_TrainerTips",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route5_Sign_Drawbridge",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 10796,
+            "script": "ExamineFlag_Global_Route5",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 10796,
+            "script": "ExamineFlag_Global_Route5",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -172,7 +172,7 @@
             }
         },
         {
-            "script": 8147,
+            "script": "HiddenItem_Route5_HyperPotion",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -189,7 +189,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "Route5_Npc_BerrySeller",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -227,7 +227,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 19,
+            "script": "Route5_Npc_Musician",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -341,7 +341,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 5,
+            "script": "Route5_Npc_BikerCharles",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -360,7 +360,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 6,
+            "script": "Route5_Npc_AceTrainer",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -379,7 +379,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 7,
+            "script": "Route5_Npc_Backer",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -398,7 +398,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 8,
+            "script": "Route5_Npc_Backpacker",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -417,7 +417,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 9,
+            "script": "Route5_Npc_Backpacker_2",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -436,7 +436,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 10,
+            "script": "Route5_Npc_Backpacker_3",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -455,7 +455,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 11,
+            "script": "Route5_Npc_Hiker",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -474,7 +474,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 12,
+            "script": "Route5_Npc_Backer_2",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -493,7 +493,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 13,
+            "script": "Route5_Npc_Breeder",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -512,7 +512,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_TRAINERS",
-            "script": 14,
+            "script": "Route5_Npc_Backpacker_4",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -531,7 +531,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_5_SUPER_REPEL",
-            "script": 7068,
+            "script": "ItemBall_Route5_SuperRepel",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -550,7 +550,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_5_HYPER_POTION",
-            "script": 7069,
+            "script": "ItemBall_Route5_HyperPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -569,7 +569,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "Route5_Npc_DrawbridgeWoman",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -588,7 +588,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE",
-            "script": 16,
+            "script": "Route5_Npc_CherenBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -607,7 +607,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 20,
+            "script": "Route5_Npc_SummerKid",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -626,7 +626,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 21,
+            "script": "Route5_Npc_Woman",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -742,7 +742,7 @@
             "unk14": 0
         },
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_07",
             "value": 1,
             "type": 0,
@@ -756,7 +756,7 @@
             "unk14": 0
         },
         {
-            "script": 18,
+            "script": "Route5_Trigger_BiancaHiddenGrotto",
             "var": "EVENT_WORK_ROUTE_5_BIANCA_HIDDEN_GROTTO_STATE",
             "value": 0,
             "type": 0,
@@ -773,11 +773,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 17
+            "script": "Route5_Init_Cheren"
         },
         {
             "type": 3,
-            "script": 22
+            "script": "Route5_Init_Setup"
         }
     ]
 }

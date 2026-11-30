@@ -34,7 +34,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "VictoryRoad2_Trigger_EnterLeague",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 0,

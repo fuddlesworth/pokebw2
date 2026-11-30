@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10408,
+            "script": "Elevator_Global_CasteliaTable4",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 10415,
+            "script": "Elevator_Global_CasteliaMenu4",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "CasteliaCity24_Npc_BackersM",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -48,7 +48,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "CasteliaCity24_Npc_GuitaristChat",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -67,7 +67,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCity24_Npc_PokemonCryWhooon",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

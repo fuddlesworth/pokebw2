@@ -13,7 +13,7 @@
             "items": {
                 "type": "object", "additionalProperties": false, "required": [ "script", "condition", "direction" ],
                 "properties": {
-                    "script": { "$ref": "#/$defs/u16", "description": "The script it runs, of the zone's script file" },
+                    "script": { "$ref": "#/$defs/script" },
                     "condition": { "$ref": "#/$defs/u16" },
                     "direction": { "$ref": "#/$defs/u16" },
                     "grid": { "$ref": "#/$defs/bg_grid" },
@@ -45,7 +45,7 @@
                         "type": [ "string", "integer" ], "x-constant": "EVENT_FLAG_", "x-hex": true, "minimum": 0, "maximum": 65535,
                         "description": "Its spawn flag (swan's spawnFlag): an EVENT_FLAG_* constant, or the flag's ID in hex, as \"0x03d0\", or 0 for none"
                     },
-                    "script": { "$ref": "#/$defs/u16", "description": "The script it runs" },
+                    "script": { "$ref": "#/$defs/script" },
                     "direction": {
                         "type": [ "string", "integer" ], "x-constant": "DIR_", "minimum": 0, "maximum": 65535,
                         "description": "The direction it faces, a DIR_* constant"
@@ -106,7 +106,7 @@
             "items": {
                 "type": "object", "additionalProperties": false, "required": [ "script", "var", "value", "type", "unk14" ],
                 "properties": {
-                    "script": { "$ref": "#/$defs/u16" },
+                    "script": { "$ref": "#/$defs/script" },
                     "var": { "$ref": "#/$defs/var" },
                     "value": { "$ref": "#/$defs/u16", "description": "The variable's value that enables it" },
                     "type": { "$ref": "#/$defs/u16" },
@@ -138,7 +138,7 @@
                 "type": "object", "additionalProperties": false, "required": [ "type" ],
                 "properties": {
                     "type": { "$ref": "#/$defs/u16" },
-                    "script": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+                    "script": { "$ref": "#/$defs/script" },
                     "conditions": {
                         "type": "array",
                         "items": {
@@ -146,7 +146,7 @@
                             "properties": {
                                 "var": { "$ref": "#/$defs/var" },
                                 "value": { "$ref": "#/$defs/u16" },
-                                "script": { "$ref": "#/$defs/u16" }
+                                "script": { "$ref": "#/$defs/script" }
                             }
                         }
                     }
@@ -161,6 +161,10 @@
     "$defs": {
         "u8": { "type": "integer", "minimum": 0, "maximum": 255 },
         "u16": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "script": {
+            "type": [ "string", "integer" ], "pattern": "^[A-Za-z][A-Za-z0-9_]*$", "minimum": 0, "maximum": 65535,
+            "description": "The script it runs: its entry's label in the zone's own script file or a global one (res/field/scripts), or its ID where no label is the entry of that ID only, as the trainers' 3000 + trainer"
+        },
         "s16": { "type": "integer", "minimum": -32768, "maximum": 32767 },
         "s32": { "type": "integer", "minimum": -2147483648, "maximum": 2147483647 },
         "var": {

@@ -367,7 +367,7 @@ L_04BF:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMCall L_0588
@@ -519,7 +519,7 @@ L_06B7:
     VMStackPush 0x8001
     WorkSet 0x8000, 409
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Dragon Tail is a move that returns the\ndamaged Pokémon to its Poké Ball.[f000]븁\u0000\nIn other words, it switches your\nopponent's Pokémon.[f000]븁\u0000"

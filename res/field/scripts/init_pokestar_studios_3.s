@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 10815
-    MapScript 4, 10816
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(PokestarStudios_Global_InitFlags)
+    MapScript 4, SCRIPT_ID(PokestarStudios_Global_InitPosition)
+    MapScriptConditions PokestarStudios3_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x4001, 1, 10823
+PokestarStudios3_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_0x4001, 1, SCRIPT_ID(PokestarStudios_Global_InitMedal)
     MapScriptConditionsEnd

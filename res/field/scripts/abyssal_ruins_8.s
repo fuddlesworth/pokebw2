@@ -241,7 +241,7 @@ AbyssalRuins8_Npc_ItemBall:
     VMStackPush 0x8001
     WorkSet 0x8000, 590
     WorkSet 0x8001, 1
-    RTCallGlobal 2807
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_4)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_ABYSSAL_RUINS_8_HIDE_ITEM_BALL

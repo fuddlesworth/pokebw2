@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_000E
-    MapScript 4, 11
+    MapScriptConditions MedalOffice_MapScriptConditions
+    MapScript 4, SCRIPT_ID(MedalOffice_Init_PlaceNpcs)
     MapScriptsEnd
 
-Conditions_000E:
-    MapScriptCondition 0x409e, 2, 1
-    MapScriptCondition 0x409e, 4, 2
+MedalOffice_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE, 2, SCRIPT_ID(MedalOffice_Init_FirstMedalCeremony)
+    MapScriptCondition EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE, 4, SCRIPT_ID(MedalOffice_Init_AllMedalsCeremony)
     MapScriptConditionsEnd

@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_0014
-    MapScript 2, 4
-    MapScript 4, 5
+    MapScriptConditions OpelucidCity2_MapScriptConditions
+    MapScript 2, SCRIPT_ID(OpelucidCity2_Init_SetFlag)
+    MapScript 4, SCRIPT_ID(OpelucidCity2_Init_SetPosition)
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x40d9, 1, 3
+OpelucidCity2_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_OPELUCID_CITY_2_DRAYDEN_STORY_STATE, 1, SCRIPT_ID(OpelucidCity2_Init_DraydenStory)
     MapScriptConditionsEnd

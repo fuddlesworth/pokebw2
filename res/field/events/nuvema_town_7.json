@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "NuvemaTown7_Bg_PCScreen",
             "condition": 0,
             "direction": 4,
             "grid": {

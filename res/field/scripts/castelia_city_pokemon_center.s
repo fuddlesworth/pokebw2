@@ -35,7 +35,7 @@ L_006C:
     WorkSetConst EVENT_WORK_0x4001, 1
 
 L_007E:
-    RTCallGlobal 10395
+    RTCallGlobal SCRIPT_ID(MysteryGift_Global_InitSetPosition)
     WorkSetConst 0x8021, 0
     WorkSetConst 0x8020, 0
     VMHalt
@@ -164,7 +164,7 @@ CasteliaCityPokemonCenter_Npc_NurseCounterRight:
     VMStackPush 0x8001
     WorkSet 0x8000, 255
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -179,7 +179,7 @@ CasteliaCityPokemonCenter_Npc_NurseCounterLeft:
     VMStackPush 0x8001
     WorkSet 0x8000, 3
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

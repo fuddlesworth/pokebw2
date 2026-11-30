@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route14_Sign_Route14",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route14_Sign_TrainerTipsMaximum",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route14_Sign_TrainerTipsWhileUsing",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "Route14_Sign_Route14",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 8175,
+            "script": "HiddenItem_Route14_Nugget",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 8176,
+            "script": "HiddenItem_Route14_Protein",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -411,7 +411,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_14_BIG_PEARL",
-            "script": 7129,
+            "script": "ItemBall_Route14_BigPearl",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -430,7 +430,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_14_HEART_SCALE",
-            "script": 7130,
+            "script": "ItemBall_Route14_HeartScale",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -449,7 +449,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_14_MAX_POTION",
-            "script": 7131,
+            "script": "ItemBall_Route14_MaxPotion",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -468,7 +468,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_14_NUGGET",
-            "script": 7132,
+            "script": "ItemBall_Route14_Nugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -514,7 +514,7 @@
     ],
     "triggers": [
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_14",
             "value": 1,
             "type": 0,

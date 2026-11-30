@@ -172,7 +172,7 @@
             }
         },
         {
-            "script": 8208,
+            "script": "HiddenItem_HumilauCity_HeartScale",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 16,
+            "script": "HumilauCity_Sign_Town",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "script": 17,
+            "script": "HumilauCity_Sign_MarineTube",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -202,7 +202,7 @@
             }
         },
         {
-            "script": 18,
+            "script": "HumilauCity_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -212,7 +212,7 @@
             }
         },
         {
-            "script": 18,
+            "script": "HumilauCity_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -229,7 +229,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_DNA_SPLICERS",
-            "script": 5,
+            "script": "HumilauCity_Npc_DnaSplicers",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -248,7 +248,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_MARLON_CUTSCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -267,7 +267,7 @@
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_LADY",
-            "script": 6,
+            "script": "HumilauCity_Npc_Lady",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -286,7 +286,7 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_RICH_BOY",
-            "script": 7,
+            "script": "HumilauCity_Npc_RichBoy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -305,7 +305,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_HUMILAU_CITY_SHELL_BELL",
-            "script": 7171,
+            "script": "ItemBall_HumilauCity_ShellBell",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -324,7 +324,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_RICH_BOY_FUNFEST",
-            "script": 8,
+            "script": "HumilauCity_Npc_RichBoyFunfest",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -343,7 +343,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_VETERAN_FACE_BOARD",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -362,7 +362,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_HUMILAU_CITY_PROTEIN",
-            "script": 7164,
+            "script": "ItemBall_HumilauCity_Protein",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -381,7 +381,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_ITEM_BALL_HUMILAU_CITY_HEART_SCALE",
-            "script": 7304,
+            "script": "ItemBall_HumilauCity_HeartScale",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -400,7 +400,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "HumilauCity_Npc_GymLeaderFan",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -419,7 +419,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "HumilauCity_Npc_SwimmerWaves",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -438,7 +438,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 14,
+            "script": "HumilauCity_Npc_SwimmerSeasideCave",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -457,7 +457,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "HumilauCity_Npc_LadyClothes",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -476,7 +476,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "HumilauCity_Npc_BlackBelt",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -495,7 +495,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 19,
+            "script": "HumilauCity_Npc_ArtistFunfest",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -514,7 +514,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_BACKERS",
-            "script": 20,
+            "script": "HumilauCity_Npc_Backers",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -644,7 +644,7 @@
     ],
     "triggers": [
         {
-            "script": 9,
+            "script": "HumilauCity_Trigger_Marlon",
             "var": "EVENT_WORK_HUMILAU_CITY_MARLON_GYM_WARNING_STATE",
             "value": 0,
             "type": 0,
@@ -658,7 +658,7 @@
             "unk14": 0
         },
         {
-            "script": 10,
+            "script": "HumilauCity_Trigger_FaceBoard",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -672,7 +672,7 @@
             "unk14": 0
         },
         {
-            "script": 10,
+            "script": "HumilauCity_Trigger_FaceBoard",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -686,7 +686,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "HumilauCity_Trigger_DnaSplicers",
             "var": "EVENT_WORK_HUMILAU_CITY_DNA_SPLICERS_STATE",
             "value": 1,
             "type": 0,
@@ -703,11 +703,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "HumilauCity_Init_Flags"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "HumilauCity_Init_Actors"
         },
         {
             "type": 1,
@@ -715,7 +715,7 @@
                 {
                     "var": "EVENT_WORK_HUMILAU_CITY_MARLON_TALK_STATE",
                     "value": 1,
-                    "script": 4
+                    "script": "HumilauCity_Init_MarlonTalk"
                 }
             ]
         }

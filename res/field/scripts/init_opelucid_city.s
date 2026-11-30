@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 6
-    MapScript 4, 7
-    MapScriptConditions Conditions_001A
-    MapScript 3, 32
+    MapScript 2, SCRIPT_ID(OpelucidCity_Init_Setup)
+    MapScript 4, SCRIPT_ID(OpelucidCity_Init_PlaceNpcs)
+    MapScriptConditions OpelucidCity_MapScriptConditions
+    MapScript 3, SCRIPT_ID(OpelucidCity_Init_Type3)
     MapScriptsEnd
 
-Conditions_001A:
-    MapScriptCondition 0x40d6, 1, 9
-    MapScriptCondition 0x413e, 2, 33
+OpelucidCity_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE, 1, SCRIPT_ID(OpelucidCity_Init_DraydenGuide)
+    MapScriptCondition EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE, 2, SCRIPT_ID(OpelucidCity_Init_ReturnToGym)
     MapScriptConditionsEnd

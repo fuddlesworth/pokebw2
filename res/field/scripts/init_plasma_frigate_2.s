@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 2
-    MapScript 4, 3
-    MapScript 3, 8
+    MapScript 2, SCRIPT_ID(PlasmaFrigate2_Init_Empty)
+    MapScript 4, SCRIPT_ID(PlasmaFrigate2_Init_EmptySecond)
+    MapScript 3, SCRIPT_ID(PlasmaFrigate2_Init_SwitchLight)
     MapScriptsEnd

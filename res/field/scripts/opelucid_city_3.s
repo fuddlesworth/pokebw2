@@ -23,7 +23,7 @@ OpelucidCity3_Npc_Linebacker:
     WorkSet 0x8004, 4
     WorkSet 0x8005, 4
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -73,7 +73,7 @@ OpelucidCity3_Npc_DragonRing:
     VMStackPush 0x8001
     WorkSet 0x8000, 543
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "If a Pokémon holds a Ring Target, it can\nbe hit even by a move that would usually[f000]븀\u0000\nhave no effect.[f000]븁\u0000\nFor example, a Normal-type move would\nhit a Ghost-type Pokémon.[f000]븁\u0000\nMastering this item is a bit tough...\nActually, it's very tough, but think[f000]븀\u0000\nhow useful it could be!"

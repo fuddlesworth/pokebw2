@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_000E
-    MapScript 4, 23
+    MapScriptConditions CasteliaCity_MapScriptConditions
+    MapScript 4, SCRIPT_ID(CasteliaCity_Init_Load)
     MapScriptsEnd
 
-Conditions_000E:
-    MapScriptCondition 0x40e2, 1, 20
+CasteliaCity_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 1, SCRIPT_ID(CasteliaCity_Init_WelcomeToCastelia)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

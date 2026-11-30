@@ -190,7 +190,7 @@ L_02B9:
 L_02BB:
     WorkSetConst 0x8024, 0
     WorkGet 0x8024, 0x8011
-    RTCallGlobal 10345
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_EndD)
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -203,7 +203,7 @@ L_02BB:
 
 L_02F0:
     WorkGet 0x8008, 0x8024
-    RTCallGlobal 10346
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_EndE)
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -227,7 +227,7 @@ L_031F:
     VMCall L_03F4
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8008, 2
-    RTCallGlobal 10347
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_ChooseFocus)
     ActorCommandExec 255, BattleSubway2_Movement_DepotAgentChallenge_Player
     ActorCommandWait
     VMStackPush 0x8010
@@ -349,7 +349,7 @@ L_052E:
     VMReturn
 
 L_056F:
-    RTCallGlobal 10345
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_EndD)
     WorkGet 0x8025, 0x8010
     VMSleep 30
     // "Awaiting your friend's response..."
@@ -439,7 +439,7 @@ L_06A5:
 L_06D2:
     SystemMessageClose
     WorkGet 0x8008, 0x8011
-    RTCallGlobal 10346
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_EndE)
     WorkGet 0x8025, 0x8010
     // "Awaiting your friend's response..."
     SystemMessage BattleSubway2_Text_AwaitingFriendsResponse, 2
@@ -558,7 +558,7 @@ L_08B1:
     SystemMessageClose
     WorkGet 0x8008, 0x8011
     WorkGet 0x8009, 0x8026
-    RTCallGlobal 10348
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_BothChosen)
     // "Awaiting your friend's response..."
     SystemMessageAsync BattleSubway2_Text_AwaitingFriendsResponse, 2
     Tool 402, 112, 0, 32802
@@ -834,7 +834,7 @@ L_0CE2:
     WorkSet 0x8004, 0x802b
     WorkSet 0x8005, 0x802b
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -1165,7 +1165,7 @@ L_1288:
     SystemMessage BattleSubway2_Text_SavingDontTurnOff, 2
     SaveDataWrite 0x8010
     MessageWindowCloseAll
-    RTCallGlobal 10344
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_EndC)
 
 L_12B5:
     // "Saving your record data...\nDon't turn off the power."

@@ -16,7 +16,7 @@ BlackCityPokemonCenter_Npc_NurseCounterRight:
     VMStackPush 0x8001
     WorkSet 0x8000, 255
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -31,7 +31,7 @@ BlackCityPokemonCenter_Npc_NurseCounterLeft:
     VMStackPush 0x8001
     WorkSet 0x8000, 13
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

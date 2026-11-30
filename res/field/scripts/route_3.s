@@ -227,7 +227,7 @@ Route3_Npc_SchoolKidHabitat:
     VMStackPush 0x8001
     WorkSet 0x8000, 7
     WorkSet 0x8001, 5
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_ROUTE_3_TALKED_TO_HABITAT_SCHOOL_KID

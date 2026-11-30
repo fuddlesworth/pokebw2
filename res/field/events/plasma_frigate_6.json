@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 12,
+            "script": "PlasmaFrigate6_Bg_MapMonitor",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 12,
+            "script": "PlasmaFrigate6_Bg_MapMonitor",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 12,
+            "script": "PlasmaFrigate6_Bg_MapMonitor",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 13,
+            "script": "PlasmaFrigate6_Bg_DataMonitor",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 1,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 1,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "PlasmaFrigate6_Bg_VoicesMonitor",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -129,7 +129,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_CHEREN",
-            "script": 9,
+            "script": "PlasmaFrigate6_Npc_Cheren",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -148,7 +148,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_SHADOW_TRIAD",
-            "script": 6,
+            "script": "PlasmaFrigate6_Npc_ShadowTriadA",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -167,7 +167,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_CHEREN",
-            "script": 10,
+            "script": "PlasmaFrigate6_Npc_PokemonCry",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -186,7 +186,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_SHADOW_TRIAD",
-            "script": 8,
+            "script": "PlasmaFrigate6_Npc_ShadowTriadMultiBattle",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -205,7 +205,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_GHETSIS_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -224,7 +224,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_SHADOW_TRIAD",
-            "script": 7,
+            "script": "PlasmaFrigate6_Npc_ShadowTriadBattle",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -256,7 +256,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "PlasmaFrigate6_Trigger_WarpPad",
             "var": "EVENT_WORK_0x400f",
             "value": 0,
             "type": 0,
@@ -270,7 +270,7 @@
             "unk14": 0
         },
         {
-            "script": 11,
+            "script": "PlasmaFrigate6_Trigger_ShadowTriad",
             "var": "EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_BATTLE_STATE",
             "value": 1,
             "type": 0,
@@ -287,15 +287,15 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 3
+            "script": "PlasmaFrigate6_Init_SetPosition"
         },
         {
             "type": 3,
-            "script": 4
+            "script": "PlasmaFrigate6_Init_EmptySecond"
         },
         {
             "type": 2,
-            "script": 2
+            "script": "PlasmaFrigate6_Init_Empty"
         },
         {
             "type": 1,
@@ -303,7 +303,7 @@
                 {
                     "var": "EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE",
                     "value": 1,
-                    "script": 5
+                    "script": "PlasmaFrigate6_Init_ShadowTriadScene"
                 }
             ]
         }

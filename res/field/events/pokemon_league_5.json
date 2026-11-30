@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "PokemonLeague5_Npc_ShauntalBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -40,7 +40,7 @@
     ],
     "triggers": [
         {
-            "script": 5,
+            "script": "PokemonLeague5_Trigger_ShauntalModel",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -54,7 +54,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "PokemonLeague5_Trigger_WarpPad",
             "var": "EVENT_WORK_0x400a",
             "value": 555,
             "type": 0,
@@ -68,7 +68,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "PokemonLeague5_Trigger_ShauntalRoomChange",
             "var": "EVENT_WORK_0x4001",
             "value": 0,
             "type": 0,
@@ -85,15 +85,15 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "PokemonLeague5_Init_Empty"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "PokemonLeague5_Init_SetPosition"
         },
         {
             "type": 3,
-            "script": 3
+            "script": "PokemonLeague5_Init_SetCamera"
         }
     ]
 }

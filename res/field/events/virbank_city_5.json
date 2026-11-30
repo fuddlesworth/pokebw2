@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "VirbankCity5_Npc_Man",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "VirbankCity5_Npc_Veteran",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VIRBANK_CITY_5_HIDE_FERRY_ATTENDANT",
-            "script": 3,
+            "script": "VirbankCity5_Npc_FerryAttendant",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VIRBANK_CITY_5_HIDE_RIVAL_FERRY",
-            "script": 4,
+            "script": "VirbankCity5_Npc_RivalFerry",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {

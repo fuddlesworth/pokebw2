@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "BridgeGateGate4_Bg_GateBoard",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -19,7 +19,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "BridgeGateGate4_Npc_GateAttendant",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -38,7 +38,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "BridgeGateGate4_Npc_BackersM",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {

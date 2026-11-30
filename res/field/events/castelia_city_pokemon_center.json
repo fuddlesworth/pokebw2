@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 2108,
+            "script": "PokemonCenter_Global_Geonet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2108,
+            "script": "PokemonCenter_Global_Geonet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 2108,
+            "script": "PokemonCenter_Global_Geonet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -39,7 +39,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2101,
+            "script": "PokemonCenter_Global_WirelessClubClerk",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -58,7 +58,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10105,
+            "script": "GlobalTerminal_Global_Receptionist",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -77,7 +77,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10100,
+            "script": "WifiClub_Global_Receptionist",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -96,7 +96,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2100,
+            "script": "PokemonCenter_Global_Nurse",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -115,7 +115,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "CasteliaCityPokemonCenter_Npc_NurseCounterRight",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -134,7 +134,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "CasteliaCityPokemonCenter_Npc_NurseCounterLeft",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -153,7 +153,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MYSTERY_GIFT_DELIVERY_NPC",
-            "script": 10397,
+            "script": "MysteryGift_Global_DeliveryNpc",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -172,7 +172,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MEDAL_BOX_HIDE_MR_MEDAL",
-            "script": 10638,
+            "script": "MedalBox_Global_MrMedal",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -191,7 +191,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "CasteliaCityPokemonCenter_Npc_SmasherGeonet",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -210,7 +210,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "CasteliaCityPokemonCenter_Npc_PokemonCryAuDiNo",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -229,7 +229,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCityPokemonCenter_Npc_PersonFavoritePokemon",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -248,7 +248,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "CasteliaCityPokemonCenter_Npc_ClerkFennel",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -267,7 +267,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER",
-            "script": 2109,
+            "script": "PokemonCenter_Global_Breeder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -301,27 +301,27 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 10635
+            "script": "MedalBox_Global_InitCenterA"
         },
         {
             "type": 4,
-            "script": 5
+            "script": "CasteliaCityPokemonCenter_Init_PlaceActors"
         },
         {
             "type": 3,
-            "script": 10636
+            "script": "MedalBox_Global_InitCenterB"
         },
         {
             "type": 3,
-            "script": 10396
+            "script": "MysteryGift_Global_InitSetup"
         },
         {
             "type": 2,
-            "script": 2102
+            "script": "PokemonCenter_Global_InitMemoryLink"
         },
         {
             "type": 3,
-            "script": 2104
+            "script": "PokemonCenter_Global_InitMemoryLinkActor"
         }
     ]
 }

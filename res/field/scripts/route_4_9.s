@@ -250,7 +250,7 @@ L_035C:
     VMStackPush 0x8001
     WorkSet 0x8000, 577
     WorkSet 0x8001, 1
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_ROUTE_4_TALKED_TO_CRY_MIMIC

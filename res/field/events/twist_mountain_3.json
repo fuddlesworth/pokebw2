@@ -79,7 +79,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_TWIST_MOUNTAIN_3_DUSK_STONE",
-            "script": 7241,
+            "script": "ItemBall_TwistMountain3_DuskStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

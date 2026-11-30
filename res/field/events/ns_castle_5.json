@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE",
-            "script": 2,
+            "script": "NsCastle5_Npc_DragonspiralGuide",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NS_CASTLE_5_HIDE_N_BATTLE",
-            "script": 6,
+            "script": "NsCastle5_Npc_NBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NS_CASTLE_5_HIDE_N_DRAGON_SCENE_ACTOR",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -78,7 +78,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "NsCastle5_Trigger_NDragonScene",
             "var": "EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE",
             "value": 1,
             "type": 0,
@@ -95,11 +95,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 3
+            "script": "NsCastle5_Init_Setup"
         },
         {
             "type": 4,
-            "script": 4
+            "script": "NsCastle5_Init_PlaceNpcs"
         },
         {
             "type": 1,
@@ -107,7 +107,7 @@
         },
         {
             "type": 3,
-            "script": 5
+            "script": "NsCastle5_Init_Type3"
         }
     ]
 }

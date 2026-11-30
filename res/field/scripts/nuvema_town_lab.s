@@ -82,7 +82,7 @@ NuvemaTownLab_Npc_JuniperPermit:
     VMJumpIf CMP_STACK, L_0101
     // "Professor Juniper: Why, hello!\nThanks for coming clear out here![f000]븁\u0000\nIt's surprising how far Nuvema Town is\nfrom Aspertia City, don't you agree?[f000]븁\u0000\nDid you take Skyarrow Bridge and\nencounter a lot of Pokémon?[f000]븁\u0000\nOn that note...[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NuvemaTownLab_Text_ProfessorJuniperWhyHello, 0, 0
-    RTCallGlobal 10380
+    RTCallGlobal SCRIPT_ID(PokedexRating_Global_ProfessorEvaluation)
     ItemCheckAmount ITEM_PERMIT, 1, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -102,7 +102,7 @@ L_00F7:
 L_0101:
     // "Professor Juniper: Hi there!\nHow have you been doing lately?[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NuvemaTownLab_Text_ProfessorJuniperHiThere, 0, 0
-    RTCallGlobal 10380
+    RTCallGlobal SCRIPT_ID(PokedexRating_Global_ProfessorEvaluation)
 
 L_010F:
     FinishAllEvents
@@ -120,14 +120,14 @@ NuvemaTownLab_Npc_CedricSuperRod:
     VMJumpIf CMP_STACK, L_014B
     // "Cedric: Hey, [f000]Ā\u0001\u0000!\nAre you meeting lots of Pokémon?[f000]븁\u0000\nThere really are lots of Pokémon in the\nUnova region and the rest of the world![f000]븁\u0000\nI made the Habitat List\nso people would know that![f000]븁\u0000\nI'll bet you're here because...[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NuvemaTownLab_Text_CedricHeyMeetingLots, 0, 0
-    RTCallGlobal 10381
+    RTCallGlobal SCRIPT_ID(PokedexRating_Global_CaughtGift)
     FlagSet EVENT_FLAG_NUVEMA_TOWN_LAB_RECEIVED_SUPER_ROD
     VMJump L_0159
 
 L_014B:
     // "Cedric: Hey, [f000]Ā\u0001\u0000![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NuvemaTownLab_Text_CedricHey, 0, 0
-    RTCallGlobal 10381
+    RTCallGlobal SCRIPT_ID(PokedexRating_Global_CaughtGift)
 
 L_0159:
     VMStackPushFlag EVENT_FLAG_RECEIVED_SUPER_ROD
@@ -143,7 +143,7 @@ L_0159:
     VMStackPush 0x8001
     WorkSet 0x8000, 447
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "With this Super Rod, you can even catch\nPokémon who live underwater![f000]븁\u0000\nHere, I'll read you the directions.[f000]븁\u0000\nFirst...\nFace the water and cast![f000]븁\u0000\nSecond...\nCon-cen-trate![f000]븁\u0000\nWhen a Pokémon bites, you'll see a “!\"\nThat means start reeling in![f000]븁\u0000\nSo cool!"

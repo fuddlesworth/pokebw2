@@ -126,7 +126,7 @@ OpelucidCity2_Npc_Model229:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    RTCallGlobal 2280
+    RTCallGlobal SCRIPT_ID(MoveTutor_Global_Drayden)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 9,
+            "script": "CasteliaCityGym_Bg_GymSign",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "CasteliaCityGym_Bg_GymSign",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "CasteliaCityGym_Npc_HarlequinHiding",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -105,7 +105,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "CasteliaCityGym_Npc_GymGuideClyde",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -137,7 +137,7 @@
     ],
     "triggers": [
         {
-            "script": 6,
+            "script": "CasteliaCityGym_Trigger_HarlequinJackBattle",
             "var": "EVENT_WORK_CASTELIA_CITY_GYM_HARLEQUIN_JACK_BATTLE_STATE",
             "value": 0,
             "type": 0,
@@ -154,7 +154,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 10
+            "script": "CasteliaCityGym_Init_PlaceActors"
         }
     ]
 }

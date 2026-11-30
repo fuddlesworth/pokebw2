@@ -4011,7 +4011,7 @@ ItemBall_PickUp:
     ActorSetEyeToEye
     WorkGet 0x8008, 0x800c
     WorkGet 0x8009, 0x800d
-    RTCallGlobal 2808
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_PlayJingle)
     ItemCheckSpace 0x8008, 0x8009, 0x8020
     CheckPlayerFormModel 0x8021
     VMStackPush 0x8020
@@ -4068,7 +4068,7 @@ L_2FB6:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2FEB
     ActorCommandWait
-    RTCallGlobal 2810
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_SpecialSequence)
 
 L_2FEB:
     MessageWaitAdvance

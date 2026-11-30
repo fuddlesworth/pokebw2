@@ -124,7 +124,7 @@ BridgeGateGate_Npc_ClerkChat:
     WorkSet 0x8004, 6
     WorkSet 0x8005, 6
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -157,7 +157,7 @@ BridgeGateGate_Npc_HarlequinHunt:
     VMStackPush 0x8001
     WorkSet 0x8000, 50
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "The Castelia Harlequin Hunt is a way\nto make more people love Castelia City![f000]븁\u0000\nThat's why we generously gave you a\nBicycle at the beginning. It's the best[f000]븀\u0000\nway to get around Castelia City![f000]븁\u0000\nKeep loving Castelia City![f000]븁\u0000\nCastelia City, Castelia City,\nCastelia City! ♪ Here we go! ♪"

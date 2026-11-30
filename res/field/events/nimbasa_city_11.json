@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "NimbasaCity11_Npc_Hoopster",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_LOOP_DOWN_RIGHT_UP_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "NimbasaCity11_Npc_Hoopster_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -236,7 +236,7 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "NimbasaCity11_Npc_PokemonCry",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -270,7 +270,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "NimbasaCity11_Init_StadiumSetup"
         }
     ]
 }

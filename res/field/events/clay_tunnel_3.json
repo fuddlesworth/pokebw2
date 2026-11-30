@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8121,
+            "script": "HiddenItem_ClayTunnel3_BigNugget",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 8122,
+            "script": "HiddenItem_ClayTunnel3_Iron",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -305,7 +305,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -324,7 +324,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10000,
+            "script": "FieldMove_Global_StrengthBoulder",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -343,7 +343,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CLAY_TUNNEL_3_METAL_COAT",
-            "script": 7320,
+            "script": "ItemBall_ClayTunnel3_MetalCoat",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -362,7 +362,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CLAY_TUNNEL_3_MAX_REVIVE",
-            "script": 7321,
+            "script": "ItemBall_ClayTunnel3_MaxRevive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -381,7 +381,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_A",
-            "script": 1,
+            "script": "ClayTunnel3_Npc_WorkerRideA",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -400,7 +400,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_C",
-            "script": 3,
+            "script": "ClayTunnel3_Npc_WorkerRideC",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -419,7 +419,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_E",
-            "script": 5,
+            "script": "ClayTunnel3_Npc_WorkerRideE",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -438,7 +438,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_F",
-            "script": 6,
+            "script": "ClayTunnel3_Npc_WorkerRideF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -457,7 +457,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_D",
-            "script": 4,
+            "script": "ClayTunnel3_Npc_WorkerRideD",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -476,7 +476,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_B",
-            "script": 2,
+            "script": "ClayTunnel3_Npc_WorkerRideB",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

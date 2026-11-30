@@ -177,7 +177,7 @@ L_0299:
     VMStackPush 0x8001
     WorkSet 0x8000, 627
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "That is a Medal Box![f000]븁\u0000\nAnd, people call me\nMr. Medal![f000]븁\u0000\n...By the way, do you know a competition\ncalled the Medal Rally?"

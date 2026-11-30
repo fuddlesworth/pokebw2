@@ -79,7 +79,7 @@ L_00EA:
     VMStackPush 0x8001
     WorkSet 0x8000, 93
     WorkSet 0x8001, 5
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Stunfisk and Luvdisc both\nhave slender bodies![f000]븁\u0000\nBut whether it is vertically slender\nor horizontally slender[f000]븀\u0000\ngives a different impression!"

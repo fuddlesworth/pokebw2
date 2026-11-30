@@ -22,7 +22,7 @@ CasteliaCity16_Npc_ScientistChat:
     WorkSet 0x8004, 1
     WorkSet 0x8005, 1
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -55,7 +55,7 @@ CasteliaCity16_Npc_ClerkClemens:
     VMStackPush 0x8001
     WorkSet 0x8000, 15
     WorkSet 0x8001, 2
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "A Quick Ball makes it easier to catch a\nPokémon if you use it at the very[f000]븀\u0000\nbeginning of a battle."
@@ -112,7 +112,7 @@ CasteliaCity16_Npc_ClerkWarren:
     VMStackPush 0x8001
     WorkSet 0x8000, 10
     WorkSet 0x8001, 5
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "A Timer Ball makes it easier to catch\na Pokémon you've been battling[f000]븀\u0000\nfor a long time!"

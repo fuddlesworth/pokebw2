@@ -256,7 +256,7 @@ L_0382:
     VMStackPush 0x8001
     WorkSet 0x8000, 277
     WorkSet 0x8001, 1
-    RTCallGlobal 2802
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_2)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst EVENT_WORK_ACCUMULA_TOWN_8_LADY_PIANO_STATE, 2

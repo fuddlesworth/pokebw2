@@ -79,7 +79,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_JUNIPER",
-            "script": 2,
+            "script": "CelestialTower2_Npc_JuniperBadgeCheck",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -98,7 +98,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_WAITRESS_JAN",
-            "script": 3,
+            "script": "CelestialTower2_Npc_WaitressJan",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -117,7 +117,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "CelestialTower2_Npc_PolicemanCelestialTower",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -136,7 +136,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "CelestialTower2_Npc_PersonTopTower",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -184,7 +184,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "CelestialTower2_Init_PlaceActors"
         }
     ]
 }

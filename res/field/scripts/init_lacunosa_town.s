@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(LacunosaTown_Init_DayPart)
+    MapScript 4, SCRIPT_ID(LacunosaTown_Init_PlaceNpcs)
+    MapScriptConditions LacunosaTown_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x40cc, 2, 4
+LacunosaTown_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE, 2, SCRIPT_ID(LacunosaTown_Init_JuniperBiancaTalk)
     MapScriptConditionsEnd

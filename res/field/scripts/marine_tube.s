@@ -228,7 +228,7 @@ L_02AB:
     VMStackPush 0x8001
     WorkSet 0x8000, 281
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Black Sludge! Few Pokémon\nlike to hold it, though.[f000]븁\u0000\nFYI, I'm the first fan of Roxie!"

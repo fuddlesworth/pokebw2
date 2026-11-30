@@ -71,7 +71,7 @@ L_0094:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 4
     WorkSet 0x8004, 10538
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002
@@ -108,7 +108,7 @@ L_0157:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 4
     WorkSet 0x8004, 10538
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002
@@ -165,7 +165,7 @@ L_0251:
     VMStackPush 0x8001
     WorkSet 0x8000, 6
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMStackPush EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE
@@ -314,7 +314,7 @@ ReversalMountain4_Npc_ScientistHabitat:
     VMStackPush 0x8001
     WorkSet 0x8000, 381
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_REVERSAL_MOUNTAIN_TALKED_TO_HABITAT_SCIENTIST

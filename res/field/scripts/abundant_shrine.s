@@ -96,7 +96,7 @@ AbundantShrine_Trigger_ShrinePlacedRevealGlass:
     VMStackPush 0x8001
     WorkSet 0x8000, 638
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     SetOneShotDRObtained 6

@@ -159,7 +159,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "DriftveilDrawbridge_Npc_PokefanFunfestMission",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -178,7 +178,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "DriftveilDrawbridge_Npc_BackersF",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -197,7 +197,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "DriftveilDrawbridge_Npc_Youngster",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -216,7 +216,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_DRAWBRIDGE_HIDE_THIRSTY_RUNNER",
-            "script": 4,
+            "script": "DriftveilDrawbridge_Npc_BackersMFreshWater",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -1,9 +1,9 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_0008
+    MapScriptConditions CasteliaCity3_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0008:
+CasteliaCity3_MapScriptConditions:
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

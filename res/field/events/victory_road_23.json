@@ -88,7 +88,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_23_DRAGON_SCALE",
-            "script": 7322,
+            "script": "ItemBall_VictoryRoad23_DragonScale",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

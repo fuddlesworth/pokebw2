@@ -115,7 +115,7 @@ L_0160:
     VMStackPush 0x8001
     WorkSet 0x8000, 31
     WorkSet 0x8001, 1
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_DAILY_NACRENE_CITY_10_WAITRESS
@@ -135,7 +135,7 @@ L_01B5:
     VMStackPush 0x8001
     WorkSet 0x8000, 32
     WorkSet 0x8001, 1
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_DAILY_NACRENE_CITY_10_WAITRESS
@@ -182,7 +182,7 @@ L_023B:
     VMStackPush 0x8001
     WorkSet 0x8000, 634
     WorkSet 0x8001, 1
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE, 1
@@ -220,7 +220,7 @@ L_02E4:
     VMStackPush 0x8001
     WorkSet 0x8000, 64
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Work is so much fun![f000]븁\u0000\nI mean, I get to meet so many\npeople and Pokémon!"

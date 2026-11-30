@@ -168,7 +168,7 @@ L_02EE:
     VMStackPush 0x8001
     WorkSet 0x8000, 29
     WorkSet 0x8001, 3
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WordSetPlayerName 0

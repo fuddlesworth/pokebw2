@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route8_Sign_Route8",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route8_Sign_TrainerTips",
             "condition": 1,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route8_Sign_TubelineBridge",
             "condition": 1,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 8159,
+            "script": "HiddenItem_Route8_MaxRepel",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 8160,
+            "script": "HiddenItem_Route8_RareCandy",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -259,7 +259,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "Route8_Npc_WeatherRockGiver",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -278,7 +278,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_8_HIDE_SUPER_ROD_FISHERMAN",
-            "script": 5,
+            "script": "Route8_Npc_SuperRodFisherman",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -297,7 +297,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ICIRRUS_CITY_TM36",
-            "script": 7220,
+            "script": "ItemBall_IcirrusCity_TM36",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -316,7 +316,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_8_BIG_PEARL",
-            "script": 7221,
+            "script": "ItemBall_Route8_BigPearl",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -335,7 +335,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_8_NEST_BALL",
-            "script": 7222,
+            "script": "ItemBall_Route8_NestBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

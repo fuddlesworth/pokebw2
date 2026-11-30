@@ -99,7 +99,7 @@ ChargestoneCave5_Event_TeamPlasmaNScene:
     ActorCommandWait
     EvCameraRebind
     EvCameraEnd
-    RTReserveScript 2110
+    RTReserveScript SCRIPT_ID(PokemonCenter_Global_BattlePoints)
     WorkCmpConst EVENT_WORK_0x4192, 8
     VMJumpIf CMP_EQ, L_01EF
     VMJump L_0201

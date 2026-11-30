@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScript 3, 3
+    MapScript 2, SCRIPT_ID(PokemonLeague8_Init_Empty)
+    MapScript 4, SCRIPT_ID(PokemonLeague8_Init_SetPosition)
+    MapScript 3, SCRIPT_ID(PokemonLeague8_Init_SetCamera)
     MapScriptsEnd

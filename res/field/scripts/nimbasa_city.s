@@ -899,7 +899,7 @@ L_0C83:
     VMStackPush 0x8001
     WorkSet 0x8000, 465
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "When you have the Vs. Recorder,\nyou can record your battles with[f000]븀\u0000\nyour friends or battles on the[f000]븀\u0000\nBattle Subway![f000]븁\u0000\n[f000]Ā\u0001\u0000![f000]븁\u0000\nI had a really great time\nbattling with you![f000]븁\u0000\nI hope we can battle together\nagain sometime! See you![f000]븁\u0000"

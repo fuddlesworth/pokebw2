@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 4
-    MapScript 4, 5
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(NsCastle2_Init_Setup)
+    MapScript 4, SCRIPT_ID(NsCastle2_Init_PlaceNpcs)
+    MapScriptConditions NsCastle2_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x4113, 2, 3
+NsCastle2_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE, 2, SCRIPT_ID(NsCastle2_Init_FollowN)
     MapScriptConditionsEnd

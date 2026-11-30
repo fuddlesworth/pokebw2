@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 3,
+            "script": "UndergroundRuins3_Bg_ChamberMoon",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "UndergroundRuins3_Bg_TwoAnswers",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "UndergroundRuins3_Bg_WorldSplit",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "UndergroundRuins3_Bg_Protectors",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -46,7 +46,7 @@
     "warps": [],
     "triggers": [
         {
-            "script": 1,
+            "script": "UndergroundRuins3_Trigger_ExitToRuins",
             "var": 0,
             "value": 0,
             "type": 0,

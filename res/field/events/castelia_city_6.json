@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "CasteliaCity6_Sign_GameFreak",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "CasteliaCity6_Sign_GameFreak",
             "condition": 0,
             "direction": 3,
             "grid": {
@@ -239,11 +239,11 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 2
+            "script": "CasteliaCity6_Init_RushLoad"
         },
         {
             "type": 3,
-            "script": 3
+            "script": "CasteliaCity6_Init_RushEnter"
         }
     ]
 }

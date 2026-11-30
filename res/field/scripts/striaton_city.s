@@ -126,7 +126,7 @@ StriatonCity_Npc_Fisherman:
     WorkSet 0x8004, 12
     WorkSet 0x8005, 12
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -154,7 +154,7 @@ StriatonCity_Npc_Roughneck:
     WorkSet 0x8004, 14
     WorkSet 0x8005, 14
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004

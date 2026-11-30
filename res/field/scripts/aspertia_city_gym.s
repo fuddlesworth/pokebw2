@@ -52,7 +52,7 @@ AspertiaCityGym_Init_GymGuideIntro:
     VMStackPush 0x8001
     WorkSet 0x8000, 30
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Pokémon Gyms are facilities\nfor testing Trainers' abilities![f000]븁\u0000\nPut simply, if you can defeat\nthe Gym Leader, it means[f000]븀\u0000\nyou're a really good Trainer![f000]븁\u0000"
@@ -281,7 +281,7 @@ L_0434:
     VMStackPush 0x8001
     WorkSet 0x8000, 410
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "TM83 can teach your\nPokémon the move Work Up![f000]븁\u0000\nWhen you use Work Up\nwhile battling, it raises[f000]븀\u0000\nthe user's Attack and Sp. Atk.[f000]븁\u0000\nBy the way, TMs can be used\nas many times as you want![f000]븁\u0000"

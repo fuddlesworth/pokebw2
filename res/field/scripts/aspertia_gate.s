@@ -49,7 +49,7 @@ L_0088:
     VMStackPush 0x8001
     WorkSet 0x8000, 17
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WordSetPlayerName 0
@@ -83,7 +83,7 @@ AspertiaGate_Npc_GateAttendantHealthCheck:
     VMStackPush 0x8001
     WorkSet 0x8000, 17
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     WordSetPlayerName 0

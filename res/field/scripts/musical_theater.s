@@ -141,7 +141,7 @@ L_01EA:
     VMStackPush 0x8001
     WorkSet 0x8000, 578
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_4
@@ -199,7 +199,7 @@ L_02FA:
     VMStackPush 0x8001
     WorkSet 0x8000, 578
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_4
@@ -276,7 +276,7 @@ MusicalTheater_Event_ReturnProps:
     VMStackPush 0x8001
     WorkSet 0x8000, 578
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_4
@@ -613,7 +613,7 @@ L_0804:
     MessageWindowCloseAll
     WorkSetConst 0x8008, 24
     WorkSetConst 0x8009, 0
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
 
 L_0893:
     WorkSetConst 0x8030, 0
@@ -642,7 +642,7 @@ L_08AB:
     MessageWindowCloseAll
     WorkSetConst 0x8008, 67
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "I eagerly anticipate seeing you\non stage again!"
     ParentActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_EagerlyAnticipateSeeingStage, 0, 0
     LastKeyWait
@@ -669,7 +669,7 @@ L_0921:
     MessageWindowCloseAll
     WorkSetConst 0x8008, 55
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "Ah, I eagerly anticipate seeing you\non stage again![f000]븁\u0000\n...Actually, it feels like I've said this\nline before.[f000]븁\u0000\nWell, that's OK. Because I'm the owner!"
     ParentActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_AhEagerlyAnticipateSeeing, 0, 0
     LastKeyWait
@@ -696,7 +696,7 @@ L_0998:
     MessageWindowCloseAll
     WorkSetConst 0x8008, 82
     WorkSetConst 0x8009, 1
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     // "I hope you continue to enjoy the musical!"
     ParentActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_HopeContinueEnjoyMusical, 0, 0
     LastKeyWait
@@ -835,7 +835,7 @@ MusicalTheater_Npc_Lady:
     WorkSet 0x8004, 32
     WorkSet 0x8005, 33
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004

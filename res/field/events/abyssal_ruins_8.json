@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ABYSSAL_RUINS_8_HIDE_ITEM_BALL",
-            "script": 9,
+            "script": "AbyssalRuins8_Npc_ItemBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -25,7 +25,7 @@
     "warps": [],
     "triggers": [
         {
-            "script": 2,
+            "script": "AbyssalRuins8_Trigger_Step2",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -39,7 +39,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "AbyssalRuins8_Trigger_ClimbToAbyssalRuins7",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 0,
@@ -53,7 +53,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "AbyssalRuins8_Trigger_Step4",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -67,7 +67,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "AbyssalRuins8_Trigger_Step5",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -81,7 +81,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "AbyssalRuins8_Trigger_Step6",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -95,7 +95,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "AbyssalRuins8_Trigger_Step7",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 6,
@@ -112,7 +112,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 8
+            "script": "AbyssalRuins8_Init_Setup"
         }
     ]
 }

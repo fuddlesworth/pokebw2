@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 12,
+            "script": "MusicalTheater_Bg_PhotoDisplay",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "MusicalTheater_Bg_PropsSign",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "MusicalTheater_Bg_PropsSign",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "MusicalTheater_Bg_PropsSign",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "MusicalTheater_Bg_PropsSign",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -59,7 +59,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10450,
+            "script": "Musical_Global_WaitressWelcome",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -78,7 +78,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BACKERS_M",
-            "script": 10456,
+            "script": "Musical_Global_AudienceBackersM",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -97,7 +97,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BREEDER_F",
-            "script": 10459,
+            "script": "Musical_Global_AudienceBreederF",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -116,7 +116,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_HIKER",
-            "script": 10460,
+            "script": "Musical_Global_AudienceHiker",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -135,7 +135,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_LASS",
-            "script": 10457,
+            "script": "Musical_Global_AudienceLass",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -154,7 +154,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BAKER",
-            "script": 10458,
+            "script": "Musical_Global_AudienceBaker",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -173,7 +173,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "MusicalTheater_Npc_Socialite",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -192,7 +192,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "MusicalTheater_Npc_Dancer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -211,7 +211,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "MusicalTheater_Npc_PropsTalker",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -230,7 +230,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "MusicalTheater_Npc_MusicalFan",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -249,7 +249,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "MusicalTheater_Npc_PokemonCry",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -268,7 +268,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "MusicalTheater_Npc_GentlemanProps",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -287,7 +287,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "MusicalTheater_Npc_PreschoolerF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -306,7 +306,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "MusicalTheater_Npc_PokefanM",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -325,7 +325,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "MusicalTheater_Npc_GentlemanMusicalInfo",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -344,7 +344,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10451,
+            "script": "Musical_Global_WaitressComm",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -363,7 +363,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10452,
+            "script": "Musical_Global_WaitressDressUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -382,7 +382,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_CLERK_F",
-            "script": 10462,
+            "script": "Musical_Global_AudienceClerkF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -401,7 +401,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BATTLE_GIRL",
-            "script": 10461,
+            "script": "Musical_Global_AudienceBattleGirl",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -420,7 +420,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ROUGHNECK",
-            "script": 10463,
+            "script": "Musical_Global_AudienceRoughneck",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -439,7 +439,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_PSYCHIC_F",
-            "script": 10464,
+            "script": "Musical_Global_AudiencePsychicF",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -458,7 +458,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ARTIST",
-            "script": 10465,
+            "script": "Musical_Global_AudienceArtist",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -477,7 +477,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "MusicalTheater_Npc_Lady",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -496,7 +496,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "MusicalTheater_Npc_Policeman",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -515,7 +515,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 16,
+            "script": "MusicalTheater_Npc_EntertainerTalk",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -553,13 +553,13 @@
                 {
                     "var": "EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE",
                     "value": 0,
-                    "script": 11
+                    "script": "MusicalTheater_Init_OwnerIntroduction"
                 }
             ]
         },
         {
             "type": 4,
-            "script": 10
+            "script": "MusicalTheater_Init_PlaceNpcs"
         }
     ]
 }

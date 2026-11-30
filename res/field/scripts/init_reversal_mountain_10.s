@@ -1,10 +1,10 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(ReversalMountain10_Init_ResetFlag)
+    MapScript 4, SCRIPT_ID(ReversalMountain10_Init_Empty)
+    MapScriptConditions ReversalMountain10_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x4120, 1, 3
+ReversalMountain10_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 1, SCRIPT_ID(ReversalMountain10_Init_BiancaMeeting)
     MapScriptConditionsEnd

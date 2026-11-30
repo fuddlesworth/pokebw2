@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x038d",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_ZINZOLIN_SCENE_ACTORS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_SHADOW_TRIAD_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_SHADOW_TRIAD_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_ZINZOLIN_SCENE_ACTORS",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -130,7 +130,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "PlasmaFrigate5_Trigger_ZinzolinScene",
             "var": "EVENT_WORK_PLASMA_FRIGATE_5_ZINZOLIN_SCENE_STATE",
             "value": 1,
             "type": 0,
@@ -147,15 +147,15 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 2
+            "script": "PlasmaFrigate5_Init_EmptySecond"
         },
         {
             "type": 3,
-            "script": 3
+            "script": "PlasmaFrigate5_Init_EmptyThird"
         },
         {
             "type": 2,
-            "script": 1
+            "script": "PlasmaFrigate5_Init_Empty"
         },
         {
             "type": 1,

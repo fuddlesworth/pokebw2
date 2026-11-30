@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -152,7 +152,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -162,7 +162,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -172,7 +172,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -202,7 +202,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -212,7 +212,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -222,7 +222,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -232,7 +232,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -242,7 +242,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -252,7 +252,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -262,7 +262,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -272,7 +272,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "PlasmaFrigate15_Bg_Bed",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -289,7 +289,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_15_MAGMARIZER",
-            "script": 7191,
+            "script": "ItemBall_PlasmaFrigate15_Magmarizer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -308,7 +308,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d1",
-            "script": 1,
+            "script": "PlasmaFrigate15_Npc_GruntHelping",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -327,7 +327,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 2,
+            "script": "PlasmaFrigate15_Npc_GruntBeds",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

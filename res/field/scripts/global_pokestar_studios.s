@@ -643,7 +643,7 @@ L_08D0:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8010, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004

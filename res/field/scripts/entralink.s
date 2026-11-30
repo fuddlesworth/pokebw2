@@ -207,7 +207,7 @@ Entralink_Init_ReturnPassB:
     VMStackPush 0x8001
     WorkSet 0x8000, 575
     WorkSet 0x8001, 10
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "As I promised, you'll receive\na new power...not from me,[f000]븀\u0000\nbut from this Entree.[f000]븁\u0000"

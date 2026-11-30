@@ -44,7 +44,7 @@ NacreneCity8_Npc_Nurse:
     VMStackPush 0x8001
     WorkSet 0x8000, 14
     WorkSet 0x8001, 0
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

@@ -989,7 +989,7 @@ L_0F21:
     ActorMessageClose
     TrainerGetPrizeItem 0x8020, 0x8000
     WorkSetConst 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     TrainerSayMessage 0x8020, TRAINER_YOUNGSTER_ABE, 0x8011
     LastKeyWait
     ActorMessageClose

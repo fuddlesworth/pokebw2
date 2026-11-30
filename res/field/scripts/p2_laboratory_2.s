@@ -186,7 +186,7 @@ L_0297:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8022
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "The item I just gave you was made\nfor Genesect.[f000]븁\u0000\nWhen it holds an item like this, it\nchanges the type of the move called[f000]븀\u0000\nTechno Blast, so it can always have[f000]븀\u0000\nan advantage.[f000]븁\u0000"
@@ -201,7 +201,7 @@ L_0297:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8023
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_5

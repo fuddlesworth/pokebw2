@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10405,
+            "script": "Elevator_Global_CasteliaTable1",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 10412,
+            "script": "Elevator_Global_CasteliaMenu1",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_CITY_17_ETHER",
-            "script": 7024,
+            "script": "ItemBall_CasteliaCity17_Ether",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -48,7 +48,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCity17_Npc_SchoolKidPresident",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -67,7 +67,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "CasteliaCity17_Npc_JanitorWeak",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
     "warps": [],
     "triggers": [
         {
-            "script": 1,
+            "script": "CasteliaCity17_Trigger_SchoolKidNeilBattle",
             "var": "EVENT_WORK_CASTELIA_CITY_17_SCHOOL_KID_NEIL_BATTLE_STATE",
             "value": 0,
             "type": 0,

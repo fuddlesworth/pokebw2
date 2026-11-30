@@ -28,7 +28,7 @@ NimbasaCity13_Npc_SocialiteHappiness:
     VMStackPush 0x8001
     WorkSet 0x8000, 218
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_NIMBASA_CITY_13_CHECKED_HAPPINESS

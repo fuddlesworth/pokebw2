@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d0",
-            "script": 10890,
+            "script": "PlasmaFrigate_Global_FemaleGruntPokerus",
             "direction": "DIR_LEFT",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d1",
-            "script": 1,
+            "script": "PlasmaFrigate19_Npc_GruntSayingYes",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -59,7 +59,7 @@
     ],
     "triggers": [
         {
-            "script": 10901,
+            "script": "PlasmaFrigate_Global_Trigger10",
             "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_5_STATE",
             "value": 0,
             "type": 0,

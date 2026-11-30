@@ -72,7 +72,7 @@ L_00E8:
     VMStackPush 0x8001
     WorkSet 0x8000, 351
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "I think you're really amazing![f000]븁\u0000\nSo become the Champion![f000]븁\u0000\nGet the proof that you're a Trainer\nyour Pokémon can be proud of![f000]븁\u0000\nSee you![f000]븁\u0000"

@@ -111,7 +111,7 @@ L_0176:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 0
     WorkSet 0x8004, 10537
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002
@@ -190,7 +190,7 @@ L_02B1:
     VMStackPush 0x8001
     WorkSet 0x8000, 10537
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 254, 12, 14, 0, 8, 0
@@ -279,7 +279,7 @@ NsCastle2_Init_FollowN:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 0
     WorkSet 0x8004, 10537
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002

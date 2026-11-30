@@ -101,7 +101,7 @@ L_0109:
     WorkSet 0x8004, 5
     WorkSet 0x8005, 5
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -483,7 +483,7 @@ L_0658:
     VMStackPush 0x8001
     WorkSet 0x8000, 38
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_RECEIVED_ETHER_FROM_SCIENTIST
@@ -495,7 +495,7 @@ L_06C6:
     VMStackPush 0x8001
     WorkSet 0x8000, 38
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorCommandExec 7, VirbankComplex2_Movement_EtherScientist_ScientistM52_4
@@ -650,7 +650,7 @@ VirbankComplex2_Npc_HabitatBacker:
     VMStackPush 0x8001
     WorkSet 0x8000, 3
     WorkSet 0x8001, 5
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_TALKED_TO_HABITAT_BACKER

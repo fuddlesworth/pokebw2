@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "Route3_Sign_Route3",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "Route3_Sign_TrainerTips",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "Route3_Sign_DayCare",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 10811,
+            "script": "ExamineFlag_Global_Route3A",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 10811,
+            "script": "ExamineFlag_Global_Route3A",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 10812,
+            "script": "ExamineFlag_Global_Route3B",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 8132,
+            "script": "HiddenItem_Route3_RareCandy",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 8133,
+            "script": "HiddenItem_Route3_UltraBall",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 8210,
+            "script": "HiddenItem_Route3_Nugget",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -299,7 +299,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2200,
+            "script": "Daycare_Global_DaycareMan",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -470,7 +470,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_3_BIG_NUGGET",
-            "script": 7274,
+            "script": "ItemBall_Route3_BigNugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -489,7 +489,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_3_QUICK_BALL",
-            "script": 7275,
+            "script": "ItemBall_Route3_QuickBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -508,7 +508,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_3_FULL_RESTORE",
-            "script": 7276,
+            "script": "ItemBall_Route3_FullRestore",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -527,7 +527,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_3_CALCIUM",
-            "script": 7277,
+            "script": "ItemBall_Route3_Calcium",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -546,7 +546,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_3_ZINC",
-            "script": 7278,
+            "script": "ItemBall_Route3_Zinc",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -565,7 +565,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_3_ULTRA_BALL",
-            "script": 7279,
+            "script": "ItemBall_Route3_UltraBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -584,7 +584,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "Route3_Npc_NurseryAide",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -603,7 +603,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "Route3_Npc_TwinsA",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -622,7 +622,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "Route3_Npc_TwinsEgg",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -641,7 +641,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "Route3_Npc_Model8Bicycle",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -660,7 +660,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "Route3_Npc_Model8A",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -679,7 +679,7 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -698,7 +698,7 @@
             "movement": "MOVE_CODE_LOOP_UP_RIGHT_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -774,7 +774,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "Route3_Npc_SchoolKidHabitat",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -848,7 +848,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "Route3_Trigger_CallOut",
             "var": "EVENT_WORK_ROUTE_3_CALL_OUT_STATE",
             "value": 1,
             "type": 0,

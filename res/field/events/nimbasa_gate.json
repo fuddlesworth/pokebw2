@@ -7,11 +7,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 4
+            "script": "NimbasaGate_Init_Setup"
         },
         {
             "type": 4,
-            "script": 5
+            "script": "NimbasaGate_Init_PlaceNpcs"
         },
         {
             "type": 1,

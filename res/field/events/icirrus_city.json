@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "IcirrusCity_Sign_Town",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "IcirrusCity_Sign_FanClub",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "IcirrusCity_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "IcirrusCity_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -229,7 +229,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "IcirrusCity_Npc_LassLegend",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -248,7 +248,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "IcirrusCity_Npc_ParasolLadyTower",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -267,7 +267,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "IcirrusCity_Npc_BackersLegend",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -286,7 +286,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "IcirrusCity_Npc_BlackBeltBrycen",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -305,7 +305,7 @@
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 8,
+            "script": "IcirrusCity_Npc_PlasmaTruth",
             "direction": "DIR_DOWN",
             "params": [ 0, 2, 0 ],
             "area": {
@@ -324,7 +324,7 @@
             "movement": "MOVE_CODE_LOOP_UP_RIGHT_DOWN_LEFT",
             "type": "ACTOR_EVENT_TYPE_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 9,
+            "script": "IcirrusCity_Npc_PlasmaWorld",
             "direction": "DIR_DOWN",
             "params": [ 0, 2, 0 ],
             "area": {
@@ -343,7 +343,7 @@
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 10,
+            "script": "IcirrusCity_Npc_PlasmaSplicers",
             "direction": "DIR_DOWN",
             "params": [ 0, 2, 0 ],
             "area": {
@@ -362,7 +362,7 @@
             "movement": "MOVE_CODE_LOOP_DOWN_LEFT_UP_RIGHT",
             "type": "ACTOR_EVENT_TYPE_SPIN_COUNTERCLOCKWISE",
             "flag": 0,
-            "script": 11,
+            "script": "IcirrusCity_Npc_PlasmaIdeals",
             "direction": "DIR_DOWN",
             "params": [ 0, 2, 0 ],
             "area": {
@@ -381,7 +381,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 12,
+            "script": "IcirrusCity_Npc_ParasolLadyWetlands",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -400,7 +400,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ICIRRUS_CITY_MAX_ELIXIR",
-            "script": 7239,
+            "script": "ItemBall_IcirrusCity_MaxElixir",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -419,7 +419,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ICIRRUS_CITY_HIDE_SHADOW_TRIAD_A",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -438,7 +438,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ICIRRUS_CITY_HIDE_SHADOW_TRIAD_B",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -457,7 +457,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ICIRRUS_CITY_HIDE_SHADOW_TRIAD_C",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -495,7 +495,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ICIRRUS_CITY_TM36",
-            "script": 7220,
+            "script": "ItemBall_IcirrusCity_TM36",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -514,7 +514,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ICIRRUS_CITY_PP_UP",
-            "script": 7223,
+            "script": "ItemBall_IcirrusCity_PPUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -630,7 +630,7 @@
     ],
     "triggers": [
         {
-            "script": 13,
+            "script": "IcirrusCity_Trigger_GhetsisBattle",
             "var": "EVENT_WORK_ICIRRUS_CITY_GHETSIS_BATTLE_STATE",
             "value": 0,
             "type": 0,
@@ -647,7 +647,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 14
+            "script": "IcirrusCity_Init_Season"
         }
     ]
 }

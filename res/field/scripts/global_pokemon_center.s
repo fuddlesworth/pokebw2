@@ -585,7 +585,7 @@ L_07D3:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0809
     ActorMessageClose
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     WorkSetConst 0x802b, 0
 
 L_0809:
@@ -628,7 +628,7 @@ L_0882:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x802e, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -648,7 +648,7 @@ L_08EA:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0947
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x802e, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x802e

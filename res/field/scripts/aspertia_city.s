@@ -125,7 +125,7 @@ AspertiaCity_Trigger_BiancaOutlook:
     VMStackPush 0x8001
     WorkSet 0x8000, 1
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorDelete 254
@@ -1047,7 +1047,7 @@ L_0EDB:
     VMStackPush 0x8001
     WorkSet 0x8000, 442
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorCommandExec 2, AspertiaCity_Movement_BiancaOutlook_Player
@@ -1129,7 +1129,7 @@ AspertiaCity_Init_BiancaCherenReunion:
     VMStackPush 0x8001
     WorkSet 0x8000, 354
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "When a Pokémon knows Return,\nthe more it gets along with the Trainer,[f000]븀\u0000\nthe more powerful the move is![f000]븁\u0000"
@@ -1483,7 +1483,7 @@ L_16B6:
     WorkSet 0x8002, 1
     WorkSet 0x8003, 0
     WorkSet 0x8004, 10539
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002

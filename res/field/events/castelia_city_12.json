@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCity12_Npc_WorkerSewers",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_12_HIDE_IRIS_SEWERS",
-            "script": 2,
+            "script": "CasteliaCity12_Npc_IrisSewers",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_12_HIDE_RIVAL_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "CasteliaCity12_Npc_RoughneckThumbs",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -125,7 +125,7 @@
     ],
     "triggers": [
         {
-            "script": 6,
+            "script": "CasteliaCity12_Trigger_IrisFriend",
             "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
             "value": 3,
             "type": 0,
@@ -139,7 +139,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "CasteliaCity12_Trigger_IrisFriend2",
             "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
             "value": 3,
             "type": 0,
@@ -156,11 +156,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 4
+            "script": "CasteliaCity12_Init_Setup"
         },
         {
             "type": 4,
-            "script": 5
+            "script": "CasteliaCity12_Init_PlaceActors"
         },
         {
             "type": 1,
@@ -168,7 +168,7 @@
                 {
                     "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
                     "value": 1,
-                    "script": 1
+                    "script": "CasteliaCity12_Init_IrisSewers"
                 }
             ]
         }

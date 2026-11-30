@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 4,
+            "script": "AspertiaCity4_Bg_RegionMap",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -19,7 +19,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_4_HIDE_LIEPARD_TWINS",
-            "script": 2,
+            "script": "AspertiaCity4_Npc_TwinsLiepard",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -38,7 +38,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_4_HIDE_POKEMON_CRY",
-            "script": 3,
+            "script": "AspertiaCity4_Npc_PokemonCryPreoooww",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -72,7 +72,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "AspertiaCity4_Init_Setup"
         }
     ]
 }

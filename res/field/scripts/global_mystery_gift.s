@@ -185,7 +185,7 @@ L_025E:
     VMJump L_0283
 
 L_0271:
-    RTCallGlobal 2808
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_PlayJingle)
     SystemMessage 0x8025, 0
     MEWait
     VMJump L_02F6

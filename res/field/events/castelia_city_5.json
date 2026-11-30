@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "CasteliaCity5_Sign_StudioCastelia",
             "condition": 0,
             "direction": 5,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "CasteliaCity5_Sign_Casteliacone",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCity5_Npc_WaitressCasteliacone",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -48,7 +48,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_CLERK_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -67,7 +67,7 @@
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
-            "script": 5,
+            "script": "CasteliaCity5_Npc_PokefanMTrain",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -86,7 +86,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
-            "script": 6,
+            "script": "CasteliaCity5_Npc_ClerkF",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -105,7 +105,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
-            "script": 7,
+            "script": "CasteliaCity5_Npc_AceTrainerF",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -124,7 +124,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
-            "script": 8,
+            "script": "CasteliaCity5_Npc_Hiker",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -143,7 +143,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS",
-            "script": 9,
+            "script": "CasteliaCity5_Npc_ClerkLine",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
     ],
     "triggers": [
         {
-            "script": 11,
+            "script": "CasteliaCity5_Trigger_ClerkLine",
             "var": "EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE",
             "value": 1,
             "type": 0,
@@ -234,15 +234,15 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 10
+            "script": "CasteliaCity5_Init_Setup"
         },
         {
             "type": 4,
-            "script": 13
+            "script": "CasteliaCity5_Init_RushLoad"
         },
         {
             "type": 3,
-            "script": 14
+            "script": "CasteliaCity5_Init_RushEnter"
         }
     ]
 }

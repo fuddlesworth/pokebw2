@@ -184,7 +184,7 @@ L_0228:
     VMStackPush 0x8001
     WorkSet 0x8000, 403
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Struggle Bug also lowers the\nSp. Atk of the target that was damaged.[f000]븁\u0000\nI'm the best guy to tell you this.\nIt's the little things that count!"

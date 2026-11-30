@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE",
-            "script": 2,
+            "script": "LacunosaTown5_Npc_ParasolLady",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_LACUNOSA_TOWN_5_METRONOME",
-            "script": 7141,
+            "script": "ItemBall_LacunosaTown5_Metronome",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_DOWN_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE",
-            "script": 3,
+            "script": "LacunosaTown5_Npc_Clerk",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -80,7 +80,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "LacunosaTown5_Init_DayPart"
         }
     ]
 }

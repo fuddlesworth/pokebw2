@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 4,
+            "script": "Entralink_Bg_FunfestMission",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -19,7 +19,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "Entralink_Npc_ArtistEntree",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -38,7 +38,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "Entralink_Npc_LadyFunfest",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -57,7 +57,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "Entralink_Npc_LadyEntralinkLevel",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -76,7 +76,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_DREAM_WORLD_ITEMS_NPC",
-            "script": 10391,
+            "script": "DreamWorldItems_Global_GiveItems",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -95,7 +95,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "Entralink_Npc_LadyGoBack",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -114,7 +114,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "Entralink_Npc_LadyEntreeForest",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -133,15 +133,15 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "Entralink_Init_SetPosition"
         },
         {
             "type": 3,
-            "script": 2
+            "script": "Entralink_Init_Setup"
         },
         {
             "type": 2,
-            "script": 10390
+            "script": "DreamWorldItems_Global_InitSetup"
         },
         {
             "type": 1,
@@ -149,22 +149,22 @@
                 {
                     "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 0,
-                    "script": 8
+                    "script": "Entralink_Init_FirstVisit"
                 },
                 {
                     "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 2,
-                    "script": 12
+                    "script": "Entralink_Init_ReturnPassB"
                 },
                 {
                     "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 3,
-                    "script": 11
+                    "script": "Entralink_Init_ReturnPassA"
                 },
                 {
                     "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 5,
-                    "script": 13
+                    "script": "Entralink_Init_PassPower"
                 }
             ]
         }

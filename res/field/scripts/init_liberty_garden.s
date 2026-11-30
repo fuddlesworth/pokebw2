@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 12
-    MapScriptConditions Conditions_000E
+    MapScript 2, SCRIPT_ID(LibertyGarden_Init_VictiniCheck)
+    MapScriptConditions LibertyGarden_MapScriptConditions
     MapScriptsEnd
 
-Conditions_000E:
-    MapScriptCondition 0x4138, 1, 13
+LibertyGarden_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE, 1, SCRIPT_ID(LibertyGarden_Init_JuniperVictiniPokedex)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

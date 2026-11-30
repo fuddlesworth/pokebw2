@@ -58,7 +58,7 @@ LacunosaTown5_Npc_Clerk:
     VMStackPush 0x8001
     WorkSet 0x8000, 151
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_0128
@@ -72,7 +72,7 @@ L_00CF:
     VMStackPush 0x8001
     WorkSet 0x8000, 165
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_0128
@@ -82,7 +82,7 @@ L_0108:
     VMStackPush 0x8001
     WorkSet 0x8000, 154
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
 

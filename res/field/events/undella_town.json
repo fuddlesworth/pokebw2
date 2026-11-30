@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 1,
+            "script": "UndellaTown_Sign_Town",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "UndellaTown_Sign_MarineTube",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 8201,
+            "script": "HiddenItem_UndellaTown_ShinyStone",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 8202,
+            "script": "HiddenItem_UndellaTown_HeartScale",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 8203,
+            "script": "HiddenItem_UndellaTown_Pearl",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 8204,
+            "script": "HiddenItem_UndellaTown_Pearl2",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -152,7 +152,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "UndellaTown_Sign_ReversalMountain",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -279,7 +279,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
-            "script": 5,
+            "script": "UndellaTown_Npc_Backer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -298,7 +298,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
-            "script": 6,
+            "script": "UndellaTown_Npc_PWTFan",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -317,7 +317,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
-            "script": 7,
+            "script": "UndellaTown_Npc_Man",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -336,7 +336,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
-            "script": 8,
+            "script": "UndellaTown_Npc_ParasolLady",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -355,7 +355,7 @@
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
-            "script": 9,
+            "script": "UndellaTown_Npc_Twins",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -374,7 +374,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_UNDELLA_TOWN_BERRY_JUICE",
-            "script": 7126,
+            "script": "ItemBall_UndellaTown_BerryJuice",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -393,7 +393,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_RIVAL",
-            "script": 10,
+            "script": "UndellaTown_Npc_RivalAbyssalRuins",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -412,7 +412,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_N_TALK",
-            "script": 11,
+            "script": "UndellaTown_Npc_NTalk",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -431,7 +431,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 13,
+            "script": "UndellaTown_Npc_Worker",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -450,7 +450,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 15,
+            "script": "UndellaTown_Npc_JellicentTalk",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -566,7 +566,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "UndellaTown_Trigger_RivalBattle",
             "var": "EVENT_WORK_UNDELLA_TOWN_RIVAL_BATTLE_STATE",
             "value": 0,
             "type": 0,
@@ -580,7 +580,7 @@
             "unk14": 0
         },
         {
-            "script": 10860,
+            "script": "XTransceiver_Global_Ringing",
             "var": "EVENT_WORK_XTRANSCEIVER_CALL_05",
             "value": 1,
             "type": 0,
@@ -594,7 +594,7 @@
             "unk14": 0
         },
         {
-            "script": 12,
+            "script": "UndellaTown_Trigger_Xtransceiver",
             "var": "EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE",
             "value": 1,
             "type": 0,
@@ -608,7 +608,7 @@
             "unk14": 0
         },
         {
-            "script": 12,
+            "script": "UndellaTown_Trigger_Xtransceiver",
             "var": "EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE",
             "value": 1,
             "type": 0,
@@ -622,7 +622,7 @@
             "unk14": 0
         },
         {
-            "script": 12,
+            "script": "UndellaTown_Trigger_Xtransceiver",
             "var": "EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE",
             "value": 1,
             "type": 0,
@@ -639,11 +639,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 3
+            "script": "UndellaTown_Init_SeasonFlags"
         },
         {
             "type": 3,
-            "script": 16
+            "script": "UndellaTown_Init_Map"
         }
     ]
 }

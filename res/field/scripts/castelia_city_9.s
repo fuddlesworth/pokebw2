@@ -181,7 +181,7 @@ CasteliaCity9_Npc_LadyChat:
     WorkSet 0x8004, 9
     WorkSet 0x8005, 9
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004

@@ -440,7 +440,7 @@ DATA_PACKS = [
      ["res/trainers/facilities"]),
     ("tools/data/facility_data.py", "res/trainers/facilities/pwt_rental", ["a/2/5/7"], False, ["res/trainers/facilities"]),
     # The zones' events, in the order of res/field/events/order.json
-    ("tools/data/event_data.py", "res/field/events", ["a/1/2/6"], False),
+    ("tools/data/event_data.py", "res/field/events", ["a/1/2/6"], False, ["res/field/scripts", "tools/script"]),
     # The debug screens' 2D graphics at the root, a software keyboard's and a sound status screen's, which nothing loads
     ("tools/data/debug_graphics_data.py", "res/debug/skb", ["skb.narc"], True),
     ("tools/data/debug_graphics_data.py", "res/debug/soundstatus", ["soundstatus.narc"], True),
@@ -1051,6 +1051,15 @@ def main():
     n.build([pms_words_header], "pms_words", [f"res/text/system/{file}.txt" for _, file, _ in PMS_WORD_CATEGORIES],
             implicit=["tools/text/pms_words.py", *text_tools, *from_data])
     constant_headers.append(pms_words_header)
+    # The field scripts' IDs by their entries' labels, from the script files' ScriptEntry lists
+    n.rule("script_ids", "$python tools/script/script_ids.py header $out", "Generating $out", restat="1")
+    script_ids_header = Path(GENERATED_INCLUDE_DIR) / "constants" / "script_ids.h"
+    n.build([script_ids_header], "script_ids",
+            sorted(str(p.relative_to(ROOT)) for p in (ROOT / "res/field/scripts").glob("*.s")
+                   if not p.name.startswith("init_")),
+            implicit=["tools/script/script_ids.py", "tools/data/gen_constants.py", "generated/field_scripts.txt",
+                      "tools/script/field_commands.json"])
+    constant_headers.append(script_ids_header)
     # The embedded binaries, from the first version's extracted ROM
     n.rule("rom_blob", "$python tools/build/rom_blob.py array $module $in $name $out", "Generating $out", restat="1")
     for include, (module, config_dir, name) in ROM_BLOBS.items():

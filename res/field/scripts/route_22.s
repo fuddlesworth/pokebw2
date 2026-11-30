@@ -190,7 +190,7 @@ L_02C1:
     VMStackPush 0x8001
     WorkSet 0x8000, 635
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "This is a prototype of my device\nthat energizes Pokémon![f000]븁\u0000\nIt doesn't work on battling Pokémon,\nbut you may find it useful for something![f000]븁\u0000\nWell then, I wish you and your Pokémon\na safe journey![f000]븁\u0000"

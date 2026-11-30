@@ -149,7 +149,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_CITY_32_BLACK_GLASSES",
-            "script": 7029,
+            "script": "ItemBall_CasteliaCity32_BlackGlasses",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -168,7 +168,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_CITY_32_REPEL",
-            "script": 7030,
+            "script": "ItemBall_CasteliaCity32_Repel",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -187,7 +187,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "CasteliaCity32_Npc_GuitaristTinaBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -206,7 +206,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "CasteliaCity32_Npc_DancerJeanPaul",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -225,7 +225,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "CasteliaCity32_Npc_RoughneckWarning",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -257,7 +257,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "CasteliaCity32_Trigger_RoughneckRickyBattle",
             "var": "EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE",
             "value": 0,
             "type": 0,

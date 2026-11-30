@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "PokemonLeague9_Npc_IrisBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -40,7 +40,7 @@
     ],
     "triggers": [
         {
-            "script": 1,
+            "script": "PokemonLeague9_Trigger_ChampionEntrance",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -54,7 +54,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "PokemonLeague9_Trigger_ChampionEntrance",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -68,7 +68,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "PokemonLeague9_Trigger_ChampionEntrance",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -82,7 +82,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "PokemonLeague9_Trigger_ChampionEntrance",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -96,7 +96,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "PokemonLeague9_Trigger_ChampionEntrance",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -110,7 +110,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "PokemonLeague9_Trigger_ChampionEntrance",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,

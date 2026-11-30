@@ -37,7 +37,7 @@ L_0039:
     VMStackPush 0x8001
     WorkSet 0x8000, 2
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "The Ultra Ball is really good.\nIt performs much better[f000]븀\u0000\nthan a regular Poké Ball!"

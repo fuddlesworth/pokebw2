@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, 3
-    MapScript 3, 4
-    MapScript 2, 2
-    MapScriptConditions Conditions_001A
+    MapScript 4, SCRIPT_ID(PlasmaFrigate4_Init_SetPosition)
+    MapScript 3, SCRIPT_ID(PlasmaFrigate4_Init_EmptySecond)
+    MapScript 2, SCRIPT_ID(PlasmaFrigate4_Init_Empty)
+    MapScriptConditions PlasmaFrigate4_MapScriptConditions
     MapScriptsEnd
 
-Conditions_001A:
-    MapScriptCondition 0x40f3, 1, 5
+PlasmaFrigate4_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE, 1, SCRIPT_ID(PlasmaFrigate4_Init_ColressBattle)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

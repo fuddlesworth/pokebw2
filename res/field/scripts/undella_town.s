@@ -507,7 +507,7 @@ UndellaTown_Npc_RivalAbyssalRuins:
     VMStackPush 0x8001
     WorkSet 0x8000, 425
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_UNDELLA_TOWN_SEEN_RIVAL_AT_ABYSSAL_RUINS
@@ -957,7 +957,7 @@ L_0CE1:
     VMStackPush 0x8001
     WorkSet 0x8000, 89
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Now that I've learned everything\nI wanted to know about the[f000]븀\u0000\nAbyssal Ruins, I take my leave.[f000]븁\u0000\nYou are my enemy,\nbut your accomplishments and skill[f000]븀\u0000\nmake you a worthwhile enemy. Adieu![f000]븁\u0000"

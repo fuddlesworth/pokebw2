@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 8102,
+            "script": "HiddenItem_VictoryRoad_DuskStone",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 8103,
+            "script": "HiddenItem_VictoryRoad_Iron",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 12,
+            "script": "VictoryRoad_Sign_BadgeCheck",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 13,
+            "script": "VictoryRoad_Sign_PokemonLeague",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -129,7 +129,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_N_ENCOUNTER_ACTOR",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -148,7 +148,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_TM01",
-            "script": 7012,
+            "script": "ItemBall_VictoryRoad_TM01",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -167,7 +167,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_STAR_PIECE",
-            "script": 7018,
+            "script": "ItemBall_VictoryRoad_StarPiece",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -186,7 +186,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_PP_UP",
-            "script": 7091,
+            "script": "ItemBall_VictoryRoad_PPUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -260,7 +260,7 @@
     ],
     "triggers": [
         {
-            "script": 2,
+            "script": "VictoryRoad_Trigger_BasicBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_BASIC_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -274,7 +274,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "VictoryRoad_Trigger_InsectBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_INSECT_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -288,7 +288,7 @@
             "unk14": 0
         },
         {
-            "script": 7,
+            "script": "VictoryRoad_Trigger_JetBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_JET_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -302,7 +302,7 @@
             "unk14": 0
         },
         {
-            "script": 3,
+            "script": "VictoryRoad_Trigger_ToxicBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_TOXIC_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -316,7 +316,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "VictoryRoad_Trigger_BoltBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_BOLT_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -330,7 +330,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "VictoryRoad_Trigger_QuakeBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_QUAKE_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -344,7 +344,7 @@
             "unk14": 0
         },
         {
-            "script": 8,
+            "script": "VictoryRoad_Trigger_LegendBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_LEGEND_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -358,7 +358,7 @@
             "unk14": 0
         },
         {
-            "script": 9,
+            "script": "VictoryRoad_Trigger_WaveBadge",
             "var": "EVENT_WORK_VICTORY_ROAD_WAVE_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -372,7 +372,7 @@
             "unk14": 0
         },
         {
-            "script": 10,
+            "script": "VictoryRoad_Trigger_Arrival",
             "var": "EVENT_WORK_VICTORY_ROAD_ARRIVAL_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
@@ -386,7 +386,7 @@
             "unk14": 0
         },
         {
-            "script": 11,
+            "script": "VictoryRoad_Trigger_NEncounter",
             "var": "EVENT_WORK_VICTORY_ROAD_N_ENCOUNTER_STATE",
             "value": 0,
             "type": 0,
@@ -403,11 +403,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "VictoryRoad_Init_BadgeCheck"
         },
         {
             "type": 3,
-            "script": 14
+            "script": "VictoryRoad_Init_Load"
         }
     ]
 }

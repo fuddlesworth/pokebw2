@@ -540,7 +540,7 @@ L_07DD:
     VMStackPush 0x8001
     WorkSet 0x8000, 156
     WorkSet 0x8001, 3
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_STRIATON_CITY_9_QUIZ_SCHOOL_KID_DONE

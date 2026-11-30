@@ -1428,6 +1428,9 @@ field, with swan's names and layouts (`include/field/zone.h`, `include/field/fie
 the whole file into `EventData` without checking its size, so a zone's packed events must fit its 2,436 bytes (the
 game's largest take 2,396): a background event takes 20 bytes, an NPC 36, a warp 20 and a trigger 22, and the build
 stops at a zone past the limit, since the game would freeze entering it.
+An event names the script it runs by its entry's label, of the zone's own script file or a global one
+(`"script": "Route4_Trigger_ColressBattle"`; see [Scripts](scripts.md#field-scripts)), or by its ID where no label names
+it, as a trainer's 3000 + the trainer.
 
 ```json
 {

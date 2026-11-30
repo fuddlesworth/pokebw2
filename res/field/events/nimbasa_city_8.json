@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_VISITORS",
-            "script": 1,
+            "script": "NimbasaCity8_Npc_Roughneck",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_VISITORS",
-            "script": 2,
+            "script": "NimbasaCity8_Npc_BackersF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "NimbasaCity8_Npc_Woman",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_VISITORS",
-            "script": 10,
+            "script": "NimbasaCity8_Npc_RankWaiting",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_EVENT_CROWD",
-            "script": 6,
+            "script": "NimbasaCity8_Npc_Policeman",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_EVENT_CROWD",
-            "script": 7,
+            "script": "NimbasaCity8_Npc_Policeman_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +122,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_EVENT_CROWD",
-            "script": 8,
+            "script": "NimbasaCity8_Npc_Policeman_3",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -141,7 +141,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "NimbasaCity8_Npc_CourtReceptionist",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -201,7 +201,7 @@
     ],
     "triggers": [
         {
-            "script": 5,
+            "script": "NimbasaCity8_Trigger_WarpPad",
             "var": "EVENT_WORK_0x400f",
             "value": 0,
             "type": 0,
@@ -218,7 +218,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 4
+            "script": "NimbasaCity8_Init_Setup"
         }
     ]
 }

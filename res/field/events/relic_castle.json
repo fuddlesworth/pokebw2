@@ -168,7 +168,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "RelicCastle_Npc_Scientist",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -228,7 +228,7 @@
     ],
     "triggers": [
         {
-            "script": 2,
+            "script": "RelicCastle_Trigger_QuicksandB",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -242,7 +242,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "RelicCastle_Trigger_QuicksandA",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,

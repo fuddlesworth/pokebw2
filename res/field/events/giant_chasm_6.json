@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_GHETSIS",
-            "script": 4,
+            "script": "GiantChasm6_Npc_Ghetsis",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_BATTLE",
-            "script": 6,
+            "script": "GiantChasm6_Npc_KyuremBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_SCENE_ACTOR_A",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_SCENE_ACTOR_B",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_N",
-            "script": 5,
+            "script": "GiantChasm6_Npc_N",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03c8",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +122,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_GHETSIS_CANE",
-            "script": 7,
+            "script": "GiantChasm6_Npc_GhetsisCane",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -141,7 +141,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_HIDDEN_ITEM",
-            "script": 8,
+            "script": "GiantChasm6_Npc_HiddenItem",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_AFTER",
-            "script": 9,
+            "script": "GiantChasm6_Npc_KyuremAfter",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_CHEREN_BIANCA_ENDING",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -198,7 +198,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_CHEREN_BIANCA_ENDING",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_RIVAL",
-            "script": 11,
+            "script": "GiantChasm6_Npc_Rival",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -249,7 +249,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "GiantChasm6_Trigger_GhetsisKyurem",
             "var": "EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE",
             "value": 1,
             "type": 0,
@@ -263,7 +263,7 @@
             "unk14": 0
         },
         {
-            "script": 10,
+            "script": "GiantChasm6_Trigger_GhetsisBattle",
             "var": "EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE",
             "value": 3,
             "type": 0,
@@ -280,11 +280,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "GiantChasm6_Init_Version"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "GiantChasm6_Init_SetPosition"
         },
         {
             "type": 1,

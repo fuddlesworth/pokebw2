@@ -22,7 +22,7 @@ Funfest_Global_Sparkle:
     WorkGet 0x8023, 0x8000
     VMStackPush 0x8000
     WorkSet 0x8000, 0x8023
-    RTCallGlobal 2816
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_FunfestScore)
     VMStackPop 0x8000
     WorkSetConst 0x8023, 0
     FinishAllEvents
@@ -764,7 +764,7 @@ L_0B4E:
     VMStackPush 0x8001
     WorkSet 0x8000, 0x8048
     WorkSet 0x8001, 1
-    RTCallGlobal 2801
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "When tired, taking a rest is best for\nboth Pokémon and Trainers.[f000]븁\u0000\nPlease visit Pokémon Centers![f000]븁\u0000"

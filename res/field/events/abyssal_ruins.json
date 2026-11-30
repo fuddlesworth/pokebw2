@@ -20,7 +20,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "AbyssalRuins_Trigger_Dive",
             "var": "EVENT_WORK_0x400a",
             "value": 0,
             "type": 0,
@@ -37,11 +37,11 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "AbyssalRuins_Init_UnderwaterTownMap"
         },
         {
             "type": 3,
-            "script": 2
+            "script": "AbyssalRuins_Init_UnderwaterEffect"
         }
     ]
 }

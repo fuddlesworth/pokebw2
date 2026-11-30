@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_0008
+    MapScriptConditions GearStation_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0008:
-    MapScriptCondition 0x417c, 1, 5
+GearStation_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE, 1, SCRIPT_ID(GearStation_Init_PlaceName)
     MapScriptConditionsEnd

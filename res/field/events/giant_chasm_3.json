@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10804,
+            "script": "ExamineFlag_Global_GiantChasm",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -219,7 +219,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_CARBOS",
-            "script": 7179,
+            "script": "ItemBall_GiantChasm3_Carbos",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -238,7 +238,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_SUN_STONE",
-            "script": 7181,
+            "script": "ItemBall_GiantChasm3_SunStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -257,7 +257,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_PP_UP",
-            "script": 7182,
+            "script": "ItemBall_GiantChasm3_PPUp",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -276,7 +276,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_TM03",
-            "script": 7183,
+            "script": "ItemBall_GiantChasm3_TM03",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -295,7 +295,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_MOON_STONE",
-            "script": 7184,
+            "script": "ItemBall_GiantChasm3_MoonStone",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -314,7 +314,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_RAZOR_CLAW",
-            "script": 7185,
+            "script": "ItemBall_GiantChasm3_RazorClaw",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -333,7 +333,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_GIANT_CHASM_3_STAR_PIECE",
-            "script": 7186,
+            "script": "ItemBall_GiantChasm3_StarPiece",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -352,7 +352,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_HIDE_ROOD_AND_PLASMA_MEMBERS",
-            "script": 1,
+            "script": "GiantChasm3_Npc_Rood",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -371,7 +371,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_HIDE_ROOD_AND_PLASMA_MEMBERS",
-            "script": 2,
+            "script": "GiantChasm3_Npc_PlasmaMemberA",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -390,7 +390,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_HIDE_ROOD_AND_PLASMA_MEMBERS",
-            "script": 3,
+            "script": "GiantChasm3_Npc_PlasmaMemberB",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {

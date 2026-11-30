@@ -220,7 +220,7 @@ L_0294:
     VMStackPush 0x8001
     WorkSet 0x8000, 4
     WorkSet 0x8001, 1
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
 
@@ -288,7 +288,7 @@ L_0385:
     VMStackPush 0x8001
     WorkSet 0x8000, 17
     WorkSet 0x8001, 1
-    RTCallGlobal 2806
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_3)
     VMStackPop 0x8001
     VMStackPop 0x8000
 
@@ -442,7 +442,7 @@ L_052C:
     VMStackPush 0x8001
     WorkSet 0x8000, 35
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Shopping is so much fun!\nI'm thrilled with all I've accomplished!"
@@ -474,7 +474,7 @@ L_05D2:
     VMStackPush 0x8001
     WorkSet 0x8000, 34
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Shopping is so much fun!\nI'm thrilled with all I've accomplished!"
@@ -527,7 +527,7 @@ ShoppingMall_Npc_Clerk:
     VMStackPush 0x8001
     WorkSet 0x8000, 17
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -542,7 +542,7 @@ ShoppingMall_Npc_Clerk_2:
     VMStackPush 0x8001
     WorkSet 0x8000, 18
     WorkSet 0x8001, 2
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -557,7 +557,7 @@ ShoppingMall_Npc_Clerk_3:
     VMStackPush 0x8001
     WorkSet 0x8000, 19
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -572,7 +572,7 @@ ShoppingMall_Npc_Clerk_4:
     VMStackPush 0x8001
     WorkSet 0x8000, 20
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -587,7 +587,7 @@ ShoppingMall_Npc_Clerk_5:
     VMStackPush 0x8001
     WorkSet 0x8000, 14
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

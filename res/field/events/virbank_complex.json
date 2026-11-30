@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 8084,
+            "script": "HiddenItem_VirbankComplex_Pearl",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "VirbankComplex_Sign_Complex",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -79,7 +79,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VIRBANK_COMPLEX_SILK_SCARF",
-            "script": 7017,
+            "script": "ItemBall_VirbankComplex_SilkScarf",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -98,7 +98,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VIRBANK_COMPLEX_X_ACCURACY",
-            "script": 7019,
+            "script": "ItemBall_VirbankComplex_XAccuracy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -117,7 +117,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "VirbankComplex_Npc_BallTrader",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

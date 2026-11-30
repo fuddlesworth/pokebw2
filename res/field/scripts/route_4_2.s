@@ -140,7 +140,7 @@ L_01FA:
     VMStackPush 0x8001
     WorkSet 0x8000, 565
     WorkSet 0x8001, 5
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "There are many different Pokémon\nwith many different Speeds! ♪[f000]븁\u0000\nIf you'd like, please come\nvisit me again tomorrow, OK?"
@@ -165,7 +165,7 @@ L_025D:
     VMStackPush 0x8001
     WorkSet 0x8000, 565
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "There are many different Pokémon\nwith many different Speeds! ♪[f000]븁\u0000\nIf you'd like, please come\nvisit me again tomorrow, OK?"

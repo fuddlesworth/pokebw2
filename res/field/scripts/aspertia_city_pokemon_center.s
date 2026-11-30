@@ -106,7 +106,7 @@ AspertiaCityPokemonCenter_Event_BiancaTutorial:
     VMStackPush 0x8001
     WorkSet 0x8000, 4
     WorkSet 0x8001, 10
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Bianca: Next up![f000]븁\u0000\nI'll show you how\nto use those Poké Balls![f000]븀\u0000\nFollow me![f000]븁\u0000"
@@ -157,7 +157,7 @@ AspertiaCityPokemonCenter_Npc_NurseCounterRight:
     VMStackPush 0x8001
     WorkSet 0x8000, 255
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -172,7 +172,7 @@ AspertiaCityPokemonCenter_Npc_NurseCounterLeft:
     VMStackPush 0x8001
     WorkSet 0x8000, 21
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

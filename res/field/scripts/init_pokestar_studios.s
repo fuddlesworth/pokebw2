@@ -1,12 +1,12 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScriptConditions Conditions_0014
+    MapScript 2, SCRIPT_ID(PokestarStudios_Init_ResetFlag)
+    MapScript 4, SCRIPT_ID(PokestarStudios_Init_SetPosition)
+    MapScriptConditions PokestarStudios_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x410a, 1, 3
-    MapScriptCondition 0x410a, 2, 33
-    MapScriptCondition 0x413c, 1, 4
+PokestarStudios_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE, 1, SCRIPT_ID(PokestarStudios_Init_WelcomeScene)
+    MapScriptCondition EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE, 2, SCRIPT_ID(PokestarStudios_Init_FilmingStudio)
+    MapScriptCondition EVENT_WORK_POKESTAR_STUDIOS_SPECIAL_DAY_STATE, 1, SCRIPT_ID(PokestarStudios_Init_SpecialDayScene)
     MapScriptConditionsEnd

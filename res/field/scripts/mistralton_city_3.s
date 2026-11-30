@@ -152,7 +152,7 @@ L_0206:
     VMStackPush 0x8001
     WorkSet 0x8000, 93
     WorkSet 0x8001, 1
-    RTCallGlobal 2802
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_2)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ItemSub ITEM_SWEET_HEART, 10, 0x802d
@@ -198,7 +198,7 @@ L_02A6:
     VMStackPush 0x8001
     WorkSet 0x8000, 93
     WorkSet 0x8001, 1
-    RTCallGlobal 2802
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_End_2)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ItemSub ITEM_SWEET_HEART, 5, 0x802d
@@ -231,7 +231,7 @@ MistraltonCity3_Npc_VeteranF:
     WorkSet 0x8004, 33
     WorkSet 0x8005, 33
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -676,7 +676,7 @@ MistraltonCity3_Npc_WorkerFlyingType:
     VMStackPush 0x8001
     WorkSet 0x8000, 6
     WorkSet 0x8001, 5
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Having Pokémon with you\ncan be a big help sometimes, eh?"

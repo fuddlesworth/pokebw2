@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CHEREN_MULTI_BATTLE",
-            "script": 6,
+            "script": "PlasmaFrigate_Npc_CherenMultiBattle",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CHEREN",
-            "script": 7,
+            "script": "PlasmaFrigate_Npc_ZinzolinCheren",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 8,
+            "script": "PlasmaFrigate_Npc_GruntGoGo",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 14,
+            "script": "PlasmaFrigate_Npc_GruntStrong",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 9,
+            "script": "PlasmaFrigate_Npc_GruntWhatsTrainer",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 10,
+            "script": "PlasmaFrigate_Npc_GruntGymLeader",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -122,7 +122,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 11,
+            "script": "PlasmaFrigate_Npc_GruntTchIts",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -141,7 +141,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 12,
+            "script": "PlasmaFrigate_Npc_GruntGuyMore",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -160,7 +160,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 13,
+            "script": "PlasmaFrigate_Npc_GruntLookAround",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -179,7 +179,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 15,
+            "script": "PlasmaFrigate_Npc_GruntLittlePunk",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -198,7 +198,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 16,
+            "script": "PlasmaFrigate_Npc_GruntImNot",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -217,7 +217,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 17,
+            "script": "PlasmaFrigate_Npc_GruntWhatsGym",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -236,7 +236,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 18,
+            "script": "PlasmaFrigate_Npc_GruntDidntStand",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -255,7 +255,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS",
-            "script": 19,
+            "script": "PlasmaFrigate_Npc_GruntFSniff",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -274,7 +274,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ALERT_GRUNTS",
-            "script": 20,
+            "script": "PlasmaFrigate_Npc_GruntIntruders",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -293,7 +293,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ALERT_GRUNTS",
-            "script": 21,
+            "script": "PlasmaFrigate_Npc_GruntLetThemThrough",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -312,7 +312,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CUTSCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -331,7 +331,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_SHADOW_TRIAD_CUTSCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -350,7 +350,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_SHADOW_TRIAD_CUTSCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -369,7 +369,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_SHADOW_TRIAD_CUTSCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -388,7 +388,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d1",
-            "script": 25,
+            "script": "PlasmaFrigate_Npc_GruntSky",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -407,7 +407,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_0x03d1",
-            "script": 26,
+            "script": "PlasmaFrigate_Npc_GruntBattle",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -426,7 +426,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_SLEEPING_GRUNT",
-            "script": 24,
+            "script": "PlasmaFrigate_Npc_GruntSleeping",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -445,7 +445,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ALERT_GRUNTS",
-            "script": 27,
+            "script": "PlasmaFrigate_Npc_GruntDontTryToLeave",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -464,7 +464,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ALERT_GRUNTS",
-            "script": 28,
+            "script": "PlasmaFrigate_Npc_GruntSwimsuit",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -483,7 +483,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_COLRESS_BATTLE",
-            "script": 29,
+            "script": "PlasmaFrigate_Npc_ColressBattle",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -502,7 +502,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_REVIVE",
-            "script": 7378,
+            "script": "ItemBall_PlasmaFrigate_Revive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -521,7 +521,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_TM67",
-            "script": 7379,
+            "script": "ItemBall_PlasmaFrigate_TM67",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -651,7 +651,7 @@
     ],
     "triggers": [
         {
-            "script": 5,
+            "script": "PlasmaFrigate_Trigger_ExitToFrigate2",
             "var": "EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE",
             "value": 2,
             "type": 0,
@@ -665,7 +665,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "PlasmaFrigate_Trigger_ExitToFrigate12",
             "var": "EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE",
             "value": 2,
             "type": 0,
@@ -679,7 +679,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "PlasmaFrigate_Trigger_ExitToFrigate2",
             "var": "EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE",
             "value": 2,
             "type": 0,
@@ -693,7 +693,7 @@
             "unk14": 0
         },
         {
-            "script": 4,
+            "script": "PlasmaFrigate_Trigger_ExitToFrigate12",
             "var": "EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE",
             "value": 2,
             "type": 0,
@@ -710,15 +710,15 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "PlasmaFrigate_Init_SetPosition"
         },
         {
             "type": 3,
-            "script": 2
+            "script": "PlasmaFrigate_Init_WarpPosition"
         },
         {
             "type": 2,
-            "script": 3
+            "script": "PlasmaFrigate_Init_ResetFlags"
         },
         {
             "type": 1,
@@ -726,17 +726,17 @@
                 {
                     "var": "EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE",
                     "value": 1,
-                    "script": 22
+                    "script": "PlasmaFrigate_Init_CherenDisguise"
                 },
                 {
                     "var": "EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE",
                     "value": 1,
-                    "script": 23
+                    "script": "PlasmaFrigate_Init_GruntBattle"
                 },
                 {
                     "var": "EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE",
                     "value": 1,
-                    "script": 23
+                    "script": "PlasmaFrigate_Init_GruntBattle"
                 }
             ]
         }

@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VICTORY_ROAD_26_HIDE_FLEEING_POKEMON",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -54,7 +54,7 @@
     ],
     "triggers": [
         {
-            "script": 2,
+            "script": "VictoryRoad26_Trigger_FleeingPokemon",
             "var": "EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE",
             "value": 3,
             "type": 0,
@@ -71,7 +71,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "VictoryRoad26_Init_Reset"
         }
     ]
 }

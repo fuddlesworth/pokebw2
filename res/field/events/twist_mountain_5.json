@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 8070,
+            "script": "HiddenItem_TwistMountain5_RareBone",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -219,7 +219,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_TWIST_MOUNTAIN_HIDE_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -238,7 +238,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_TWIST_MOUNTAIN_HIDE_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -257,7 +257,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "TwistMountain5_Npc_ItemFinder",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -276,7 +276,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_TWIST_MOUNTAIN_5_BIG_NUGGET",
-            "script": 7244,
+            "script": "ItemBall_TwistMountain5_BigNugget",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -295,7 +295,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_TWIST_MOUNTAIN_5_DUSK_BALL",
-            "script": 7249,
+            "script": "ItemBall_TwistMountain5_DuskBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -352,7 +352,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "TwistMountain5_Npc_MedalWorker",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -484,7 +484,7 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 2
+            "script": "TwistMountain5_Init_SeasonFlags"
         }
     ]
 }

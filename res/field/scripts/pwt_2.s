@@ -329,7 +329,7 @@ PWT2_Npc_Model75A:
     VMStackPush 0x8001
     WorkSet 0x8000, 253
     WorkSet 0x8001, 2
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -344,7 +344,7 @@ PWT2_Npc_Model75B:
     VMStackPush 0x8001
     WorkSet 0x8000, 254
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

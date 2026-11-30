@@ -79,7 +79,7 @@ L_00D8:
     VMStackPush 0x8001
     WorkSet 0x8000, 221
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "That is a token of gratitude for showing\nme your great love for your Pokémon!"
@@ -110,7 +110,7 @@ L_019B:
     VMStackPush 0x8001
     WorkSet 0x8000, 224
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "That is a token of gratitude for showing\nme your great love for your Pokémon!"
@@ -141,7 +141,7 @@ L_0217:
     VMStackPush 0x8001
     WorkSet 0x8000, 216
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "That is a token of gratitude for showing\nme your great love for your Pokémon!"

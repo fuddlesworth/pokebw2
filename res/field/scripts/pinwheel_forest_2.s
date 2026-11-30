@@ -53,7 +53,7 @@ PinwheelForest2_Trigger_GormCheren:
     VMStackPush 0x8001
     WorkSet 0x8000, 5
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     ActorWalkRoute 255, 43, 30, 0, 8, 1
@@ -96,7 +96,7 @@ PinwheelForest2_Trigger_GormCheren:
     VMStackPush 0x8001
     WorkSet 0x8000, 252
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "OK! Be seeing you![f000]븁\u0000"
@@ -227,7 +227,7 @@ L_0342:
     WorkSet 0x8002, 0
     WorkSet 0x8003, 632
     WorkSet 0x8004, 5
-    RTCallGlobal 10535
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_Start)
     VMStackPop 0x8004
     VMStackPop 0x8003
     VMStackPop 0x8002
@@ -271,7 +271,7 @@ L_03D8:
     VMStackPush 0x8001
     WorkSet 0x8000, 5
     WorkSet 0x8001, 0
-    RTCallGlobal 10536
+    RTCallGlobal SCRIPT_ID(ActorPair_Global_End)
     VMStackPop 0x8001
     VMStackPop 0x8000
     PlayerGetGPosition 0x8021, 0x8022
@@ -447,7 +447,7 @@ PinwheelForest2_Npc_ScientistHabitat:
     VMStackPush 0x8001
     WorkSet 0x8000, 8
     WorkSet 0x8001, 5
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_PINWHEEL_FOREST_2_TALKED_TO_HABITAT_SCIENTIST

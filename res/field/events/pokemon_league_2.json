@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 3,
+            "script": "PokemonLeague2_Bg_Statue",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -89,7 +89,7 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "PokemonLeague2_Init_SetVisible"
         }
     ]
 }

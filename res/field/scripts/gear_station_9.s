@@ -10,11 +10,11 @@
     ScriptEntriesEnd
 
 GearStation9_Init_SetPosition:
-    RTCallGlobal 10339
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_ToolHelper)
     VMHalt
 
 GearStation9_Init_Setup:
-    RTCallGlobal 10339
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_ToolHelper)
     VMHalt
 
 GearStation9_Bg_SubwayMap:

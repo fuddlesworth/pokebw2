@@ -21,7 +21,7 @@ OpelucidCityPokemonCenter_Npc_Model77A:
     VMStackPush 0x8001
     WorkSet 0x8000, 255
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -36,7 +36,7 @@ OpelucidCityPokemonCenter_Npc_Model77B:
     VMStackPush 0x8001
     WorkSet 0x8000, 8
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

@@ -1,13 +1,13 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScript 3, 3
-    MapScriptConditions Conditions_001A
+    MapScript 2, SCRIPT_ID(PlasmaFrigate13_Init_SetFlag)
+    MapScript 4, SCRIPT_ID(PlasmaFrigate13_Init_SetPosition)
+    MapScript 3, SCRIPT_ID(PlasmaFrigate13_Init_SetLights)
+    MapScriptConditions PlasmaFrigate13_MapScriptConditions
     MapScriptsEnd
 
-Conditions_001A:
-    MapScriptCondition 0x4103, 1, 16
+PlasmaFrigate13_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_PLASMA_FRIGATE_13_GRUNT_SPYING_STATE, 1, SCRIPT_ID(PlasmaFrigate13_Init_GruntSpying)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

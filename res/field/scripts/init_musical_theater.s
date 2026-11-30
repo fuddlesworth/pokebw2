@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_000E
-    MapScript 4, 10
+    MapScriptConditions MusicalTheater_MapScriptConditions
+    MapScript 4, SCRIPT_ID(MusicalTheater_Init_PlaceNpcs)
     MapScriptsEnd
 
-Conditions_000E:
-    MapScriptCondition 0x4087, 0, 11
+MusicalTheater_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE, 0, SCRIPT_ID(MusicalTheater_Init_OwnerIntroduction)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

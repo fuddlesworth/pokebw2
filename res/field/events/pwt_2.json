@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 10656,
+            "script": "WorldTournament_Global_RecordsComputer",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -19,7 +19,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10655,
+            "script": "WorldTournament_Global_Preparing",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -38,7 +38,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "PWT2_Npc_AceTrainerMFamous",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -57,7 +57,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_ACE_TRAINER_F",
-            "script": 15,
+            "script": "PWT2_Npc_AceTrainerF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -76,7 +76,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 3,
+            "script": "PWT2_Npc_RoughneckClay",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -95,7 +95,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "PWT2_Npc_LassTwoYearsAgo",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -114,7 +114,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_CHEREN_FRIEND",
-            "script": 14,
+            "script": "PWT2_Npc_CherenFriend",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -133,7 +133,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "PWT2_Npc_PolicemanTournament",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -152,7 +152,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "PWT2_Npc_PolicemanPopular",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -171,7 +171,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10657,
+            "script": "WorldTournament_Global_Receptionist",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -190,7 +190,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_0",
-            "script": 10675,
+            "script": "WorldTournamentSpectator_Global_Slot0",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -209,7 +209,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_1",
-            "script": 10676,
+            "script": "WorldTournamentSpectator_Global_Slot1",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -228,7 +228,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_2",
-            "script": 10677,
+            "script": "WorldTournamentSpectator_Global_Slot2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -247,7 +247,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10678,
+            "script": "WorldTournamentSpectator_Global_TrainerInfo",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -266,7 +266,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_CLAY_READY",
-            "script": 10,
+            "script": "PWT2_Npc_ClayReady",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -285,7 +285,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_CHEREN",
-            "script": 13,
+            "script": "PWT2_Npc_Cheren",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -304,7 +304,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "PWT2_Npc_BackpackerF",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -323,7 +323,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_ROXIE_SCENE",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -342,7 +342,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_COLRESS",
-            "script": 11,
+            "script": "PWT2_Npc_Colress",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -361,7 +361,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 16,
+            "script": "PWT2_Npc_Model75A",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -380,7 +380,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 17,
+            "script": "PWT2_Npc_Model75B",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -399,7 +399,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 18,
+            "script": "PWT2_Npc_Scientist",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -447,15 +447,15 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 10659
+            "script": "WorldTournament_Global_InitPosition"
         },
         {
             "type": 4,
-            "script": 9
+            "script": "PWT2_Init_AddActor"
         },
         {
             "type": 2,
-            "script": 10660
+            "script": "WorldTournament_Global_InitTrainers"
         }
     ]
 }

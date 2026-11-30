@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 5,
+            "script": "Route20_Sign_Route20",
             "condition": 0,
             "direction": 6,
             "grid": {
@@ -162,7 +162,7 @@
             }
         },
         {
-            "script": 8193,
+            "script": "HiddenItem_Route20_HeartScale",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -172,7 +172,7 @@
             }
         },
         {
-            "script": 8194,
+            "script": "HiddenItem_Route20_BigMushroom",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 8211,
+            "script": "HiddenItem_Route20_PokeBall",
             "condition": 2,
             "direction": 4,
             "grid": {
@@ -199,7 +199,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "Route20_Npc_Hiker",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -446,7 +446,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_PARLYZ_HEAL",
-            "script": 7003,
+            "script": "ItemBall_Route20_ParlyzHeal",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -465,7 +465,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_POKE_BALL",
-            "script": 7004,
+            "script": "ItemBall_Route20_PokeBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -484,7 +484,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_ANTIDOTE",
-            "script": 7005,
+            "script": "ItemBall_Route20_Antidote",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -503,7 +503,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_DIRE_HIT",
-            "script": 7006,
+            "script": "ItemBall_Route20_DireHit",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -522,7 +522,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_RARE_CANDY",
-            "script": 7007,
+            "script": "ItemBall_Route20_RareCandy",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -541,7 +541,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_MAX_REVIVE",
-            "script": 7008,
+            "script": "ItemBall_Route20_MaxRevive",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -560,7 +560,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_GREAT_BALL",
-            "script": 7009,
+            "script": "ItemBall_Route20_GreatBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -579,7 +579,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_STICKY_BARB",
-            "script": 7010,
+            "script": "ItemBall_Route20_StickyBarb",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -598,7 +598,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_CHEREN",
-            "script": 9,
+            "script": "Route20_Npc_CherenCheckRoute",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -617,7 +617,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_PLASMA_GRUNT",
-            "script": 10,
+            "script": "Route20_Npc_PlasmaGruntBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -636,7 +636,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_CHEREN_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -655,7 +655,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 11,
+            "script": "Route20_Npc_Model14",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -701,7 +701,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "Route20_Trigger_CherenMeeting",
             "var": "EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE",
             "value": 2,
             "type": 0,
@@ -715,7 +715,7 @@
             "unk14": 0
         },
         {
-            "script": 1,
+            "script": "Route20_Trigger_HikerChallenge",
             "var": "EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE",
             "value": 0,
             "type": 0,
@@ -729,7 +729,7 @@
             "unk14": 0
         },
         {
-            "script": 2,
+            "script": "Route20_Trigger_HikerJeromeBattle",
             "var": "EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE",
             "value": 1,
             "type": 0,
@@ -743,7 +743,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "Route20_Trigger_LeafPile",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -757,7 +757,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "Route20_Trigger_LeafPile",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -771,7 +771,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "Route20_Trigger_LeafPile",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -785,7 +785,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "Route20_Trigger_LeafPile",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -799,7 +799,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "Route20_Trigger_LeafPile",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -813,7 +813,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "Route20_Trigger_LeafPile",
             "var": "EVENT_WORK_0x4000",
             "value": 0,
             "type": 0,
@@ -830,11 +830,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 7
+            "script": "Route20_Init_SetSeason"
         },
         {
             "type": 4,
-            "script": 8
+            "script": "Route20_Init_Empty"
         }
     ]
 }

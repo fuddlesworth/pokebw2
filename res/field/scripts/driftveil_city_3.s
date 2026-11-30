@@ -64,7 +64,7 @@ DriftveilCity3_Npc_ArtistPokedexShellBell:
     VMStackPush 0x8001
     WorkSet 0x8000, 253
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "A Pokémon holding a Shell Bell recovers\nits HP a little bit if it inflicts damage[f000]븀\u0000\nduring a battle.[f000]븁\u0000\nBut what's more important is this. Have\nyou shown the Pokédex to a professor?"

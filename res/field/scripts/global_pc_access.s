@@ -403,7 +403,7 @@ L_05B2:
     SEPlay SEQ_SE_PC_LOGIN
     // "Accessed Professor Juniper's PC.[f000]븁\u0000"
     SystemMessage Global10090_Text_AccessedProfessorJunipersPc, 2
-    RTCallGlobal 10382
+    RTCallGlobal SCRIPT_ID(PokedexRating_Global_NationalEvaluation)
     VMReturn
 
 L_05C2:

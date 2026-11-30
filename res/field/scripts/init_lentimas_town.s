@@ -1,8 +1,8 @@
 #include "asm/field_script.inc"
 
-    MapScriptConditions Conditions_0008
+    MapScriptConditions LentimasTown_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0008:
-    MapScriptCondition 0x40cb, 1, 1
+LentimasTown_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE, 1, SCRIPT_ID(LentimasTown_Init_JuniperBiancaTalk)
     MapScriptConditionsEnd

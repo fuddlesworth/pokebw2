@@ -14,28 +14,28 @@
 
 GearStation3_Init_TrainState1:
     ActorsPauseAll
-    RTCallGlobal 10334
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_SaveGame)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 GearStation3_Init_TrainState4:
     ActorsPauseAll
-    RTCallGlobal 10335
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_EndA)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 GearStation3_Init_TrainState2:
     ActorsPauseAll
-    RTCallGlobal 10336
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_EndB)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 GearStation3_Init_TrainState3:
     ActorsPauseAll
-    RTCallGlobal 10337
+    RTCallGlobal SCRIPT_ID(GearStationAgent_Global_SavePokemonWish)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -48,7 +48,7 @@ GearStation3_Npc_Attendant:
     VMStackPush 0x8001
     WorkSet 0x8000, 253
     WorkSet 0x8001, 2
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -63,7 +63,7 @@ GearStation3_Npc_Receptionist:
     VMStackPush 0x8001
     WorkSet 0x8000, 254
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents

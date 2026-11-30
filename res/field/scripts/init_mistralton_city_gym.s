@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 2
-    MapScript 4, 3
-    MapScript 3, 4
+    MapScript 2, SCRIPT_ID(MistraltonCityGym_Init_Setup)
+    MapScript 4, SCRIPT_ID(MistraltonCityGym_Init_PlaceNpcs)
+    MapScript 3, SCRIPT_ID(MistraltonCityGym_Init_FanAmbience)
     MapScriptsEnd

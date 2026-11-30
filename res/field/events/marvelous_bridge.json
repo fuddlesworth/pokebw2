@@ -99,7 +99,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "MarvelousBridge_Npc_MagikarpSeller",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -118,7 +118,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_THIRSTY_RUNNER",
-            "script": 3,
+            "script": "MarvelousBridge_Npc_ThirstyBackersM",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -137,7 +137,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_CRESSELIA",
-            "script": 5,
+            "script": "MarvelousBridge_Npc_CresseliaBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -156,7 +156,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_LASS_ACTOR",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -175,7 +175,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "MarvelousBridge_Npc_BackersM",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -221,7 +221,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "MarvelousBridge_Trigger_CresseliaAppears",
             "var": "EVENT_WORK_MARVELOUS_BRIDGE_CRESSELIA_STATE",
             "value": 1,
             "type": 0,
@@ -235,7 +235,7 @@
             "unk14": 0
         },
         {
-            "script": 8,
+            "script": "MarvelousBridge_Trigger_RemoveBackersM",
             "var": "EVENT_WORK_MARVELOUS_BRIDGE_REMOVE_BACKERS_STATE",
             "value": 1,
             "type": 0,
@@ -249,7 +249,7 @@
             "unk14": 0
         },
         {
-            "script": 8,
+            "script": "MarvelousBridge_Trigger_RemoveBackersM",
             "var": "EVENT_WORK_MARVELOUS_BRIDGE_REMOVE_BACKERS_STATE",
             "value": 1,
             "type": 0,
@@ -266,11 +266,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "MarvelousBridge_Init_Setup"
         },
         {
             "type": 4,
-            "script": 6
+            "script": "MarvelousBridge_Init_RemoveNpc"
         }
     ]
 }

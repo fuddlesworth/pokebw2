@@ -78,7 +78,7 @@ CasteliaCity29_Npc_SchoolKidFChat:
     WorkSet 0x8004, 5
     WorkSet 0x8005, 5
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004

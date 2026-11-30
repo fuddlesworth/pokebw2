@@ -1,11 +1,11 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, 2
-    MapScriptConditions Conditions_000E
+    MapScript 4, SCRIPT_ID(PokeTransferLab_Init_SetPosition)
+    MapScriptConditions PokeTransferLab_MapScriptConditions
     MapScriptsEnd
 
-Conditions_000E:
-    MapScriptCondition 0x408d, 1, 3
+PokeTransferLab_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_POKE_TRANSFER_LAB_CALL_STATE, 1, SCRIPT_ID(PokeTransferLab_Init_CallGlobal)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

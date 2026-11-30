@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 11,
+            "script": "NacreneCity2_Bg_SkeletalSpecimen",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 12,
+            "script": "NacreneCity2_Bg_FossilPokemon",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 17,
+            "script": "NacreneCity2_Bg_CarriedBones",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 13,
+            "script": "NacreneCity2_Bg_Meteor",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 14,
+            "script": "NacreneCity2_Bg_ReplicaExhibit",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 15,
+            "script": "NacreneCity2_Bg_UnknownScriptPlate",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 16,
+            "script": "NacreneCity2_Bg_AncientMask",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 10270,
+            "script": "DeoxysMeteorite_Global_ChangeForme",
             "condition": 1,
             "direction": 4,
             "grid": {
@@ -89,7 +89,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 4,
+            "script": "NacreneCity2_Npc_Receptionist",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -108,7 +108,7 @@
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "NacreneCity2_Npc_Guide",
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -127,7 +127,7 @@
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "NacreneCity2_Npc_ScientistM",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -146,7 +146,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "NacreneCity2_Npc_Artist",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -165,7 +165,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "NacreneCity2_Npc_SchoolKidF",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -184,7 +184,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -203,7 +203,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10280,
+            "script": "FossilRevival_Global_Scientist",
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -222,7 +222,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "NacreneCity2_Npc_PokemonRangerF",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -241,7 +241,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "NacreneCity2_Npc_Visitor",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -260,7 +260,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY",
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -279,7 +279,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2000,
+            "script": "System_Global_Passerby",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -325,7 +325,7 @@
     ],
     "triggers": [
         {
-            "script": 3,
+            "script": "NacreneCity2_Trigger_FossilChoice",
             "var": "EVENT_WORK_NACRENE_CITY_FOSSIL_CHOICE_STATE",
             "value": 0,
             "type": 0,
@@ -339,7 +339,7 @@
             "unk14": 0
         },
         {
-            "script": 18,
+            "script": "NacreneCity2_Trigger_LenoraBurghCutscene",
             "var": "EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE",
             "value": 1,
             "type": 0,
@@ -356,11 +356,11 @@
     "init_scripts": [
         {
             "type": 4,
-            "script": 1
+            "script": "NacreneCity2_Init_PlaceNpcs"
         },
         {
             "type": 2,
-            "script": 2
+            "script": "NacreneCity2_Init_Setup"
         },
         {
             "type": 1,
@@ -368,13 +368,13 @@
                 {
                     "var": "EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE",
                     "value": 2,
-                    "script": 20
+                    "script": "NacreneCity2_Init_LenoraBurghCutscene"
                 }
             ]
         },
         {
             "type": 3,
-            "script": 21
+            "script": "NacreneCity2_Init_Unused"
         }
     ]
 }

@@ -237,7 +237,7 @@ PokestarStudios_Init_WelcomeScene:
     ActorCommandWait
     WorkSetConst EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE, 2
     MapChangeWarp ZONE_POKESTAR_STUDIOS_4, 15, 31, 0
-    RTReserveScript 10867
+    RTReserveScript SCRIPT_ID(PokestarMovie_Global_ReceptionTour)
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -272,7 +272,7 @@ PokestarStudios_Init_FilmingStudio:
     ActorCommandExec 255, PokestarStudios_Movement_FilmingStudio_Player_3
     ActorCommandWait
     FlagSet EVENT_FLAG_0x0988
-    RTReserveScript 10819
+    RTReserveScript SCRIPT_ID(PokestarStudios_Global_BrycenArrives)
     MapChangeWarp ZONE_POKESTAR_STUDIOS_3, 14, 21, 0
     WorkSetConst EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE, 3
     WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 4

@@ -170,7 +170,7 @@ L_0245:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_026A
     ActorMessageClose
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     VMCall L_0816
     VMReturn
 
@@ -232,7 +232,7 @@ L_0335:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8023, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -249,7 +249,7 @@ L_0335:
 
 L_038C:
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x8023, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x8023
@@ -912,7 +912,7 @@ L_0D8F:
     ActorMessageClose
     WorkGet 0x8008, 0x8030
     WorkSetConst 0x8009, 0
-    RTCallGlobal 10466
+    RTCallGlobal SCRIPT_ID(Musical_Global_ReceiveProp)
     MusicalClearAudienceGift 0x8020
     VMJump L_0DE2
 

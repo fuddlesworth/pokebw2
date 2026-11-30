@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_ROXIE",
-            "script": 3,
+            "script": "VirbankCityGym2_Npc_RoxieBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 5,
+            "script": "VirbankCityGym2_Npc_GymTrainer",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -46,7 +46,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 6,
+            "script": "VirbankCityGym2_Npc_GymTrainer_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -65,7 +65,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_GYM_GUIDE",
-            "script": 7,
+            "script": "VirbankCityGym2_Npc_GymGuide",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -84,7 +84,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_BANDMATE",
-            "script": 4,
+            "script": "VirbankCityGym2_Npc_Bandmate",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -103,7 +103,7 @@
             "movement": "MOVE_CODE_TURN_RANDOM_UP_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": 0,
-            "script": 9,
+            "script": "VirbankCityGym2_Npc_Dancer",
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -135,7 +135,7 @@
     ],
     "triggers": [
         {
-            "script": 8,
+            "script": "VirbankCityGym2_Trigger_AfterGym",
             "var": "EVENT_WORK_VIRBANK_CITY_GYM_2_AFTER_GYM_STATE",
             "value": 1,
             "type": 0,
@@ -152,11 +152,11 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 1
+            "script": "VirbankCityGym2_Init_BadgeCheck"
         },
         {
             "type": 4,
-            "script": 2
+            "script": "VirbankCityGym2_Init_Setup"
         }
     ]
 }

@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
-    MapScript 4, 2
-    MapScript 3, 3
+    MapScript 2, SCRIPT_ID(PokemonLeague_Init_ResetFlags)
+    MapScript 4, SCRIPT_ID(PokemonLeague_Init_Empty)
+    MapScript 3, SCRIPT_ID(PokemonLeague_Init_EmptySecond)
     MapScriptsEnd

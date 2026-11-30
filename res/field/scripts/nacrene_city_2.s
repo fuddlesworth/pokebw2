@@ -313,7 +313,7 @@ L_0496:
     VMStackPush 0x8001
     WorkSet 0x8000, 572
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE
@@ -347,7 +347,7 @@ L_051C:
     VMStackPush 0x8001
     WorkSet 0x8000, 573
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE

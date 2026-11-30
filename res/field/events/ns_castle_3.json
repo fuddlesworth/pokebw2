@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 2,
+            "script": "NsCastle3_Bg_HomeBasketball",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 1,
+            "script": "NsCastle3_Bg_BasketballCourt",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -22,7 +22,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "NsCastle3_Bg_ToyBox",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -32,7 +32,7 @@
             }
         },
         {
-            "script": 3,
+            "script": "NsCastle3_Bg_ToyBox",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -42,7 +42,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "NsCastle3_Bg_RubberWheels",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -52,7 +52,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "NsCastle3_Bg_RubberWheels",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -62,7 +62,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "NsCastle3_Bg_RubberWheels",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -72,7 +72,7 @@
             }
         },
         {
-            "script": 4,
+            "script": "NsCastle3_Bg_RubberWheels",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -82,7 +82,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -92,7 +92,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -102,7 +102,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -112,7 +112,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -122,7 +122,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -132,7 +132,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -142,7 +142,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -152,7 +152,7 @@
             }
         },
         {
-            "script": 5,
+            "script": "NsCastle3_Bg_Halfpipe",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -162,7 +162,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "NsCastle3_Bg_ArtPanel",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -172,7 +172,7 @@
             }
         },
         {
-            "script": 6,
+            "script": "NsCastle3_Bg_ArtPanel",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -182,7 +182,7 @@
             }
         },
         {
-            "script": 7,
+            "script": "NsCastle3_Bg_DartPanel",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -192,7 +192,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -202,7 +202,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -212,7 +212,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -222,7 +222,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -232,7 +232,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -242,7 +242,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -252,7 +252,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -262,7 +262,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -272,7 +272,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -282,7 +282,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -292,7 +292,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -302,7 +302,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -312,7 +312,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -322,7 +322,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -332,7 +332,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -342,7 +342,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -352,7 +352,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -362,7 +362,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -372,7 +372,7 @@
             }
         },
         {
-            "script": 8,
+            "script": "NsCastle3_Bg_TrainSet",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -382,7 +382,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "NsCastle3_Bg_ToyBox_2",
             "condition": 0,
             "direction": 1,
             "grid": {
@@ -392,7 +392,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "NsCastle3_Bg_ToyBox_2",
             "condition": 0,
             "direction": 1,
             "grid": {
@@ -402,7 +402,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "NsCastle3_Bg_ToyBox_2",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -412,7 +412,7 @@
             }
         },
         {
-            "script": 9,
+            "script": "NsCastle3_Bg_ToyBox_2",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -422,7 +422,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "NsCastle3_Bg_HomeBasketball",
             "condition": 0,
             "direction": 4,
             "grid": {
@@ -432,7 +432,7 @@
             }
         },
         {
-            "script": 2,
+            "script": "NsCastle3_Bg_HomeBasketball",
             "condition": 0,
             "direction": 2,
             "grid": {
@@ -449,7 +449,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_NS_CASTLE_3_LUXURY_BALL",
-            "script": 7219,
+            "script": "ItemBall_NsCastle3_LuxuryBall",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -487,7 +487,7 @@
                 {
                     "var": "EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE",
                     "value": 1,
-                    "script": 11
+                    "script": "NsCastle3_Init_NStory"
                 }
             ]
         }

@@ -6,6 +6,7 @@
 #include "constants/items.h"
 #include "constants/movements.h"
 #include "constants/moves.h"
+#include "constants/script_ids.h"
 #include "constants/sound.h"
 #include "constants/species.h"
 #include "constants/trades.h"

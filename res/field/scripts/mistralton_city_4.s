@@ -133,7 +133,7 @@ L_01AC:
     VMStackPush 0x8001
     WorkSet 0x8000, 45
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "Wow! Great job!\nYou've got great technical points![f000]븁\u0000\nI didn't know there were so many TMs![f000]븁\u0000\nThanks to you, I realized\nthe true depth of TMs![f000]븁\u0000\nYou are a TM Master!\nThank you very much!"
@@ -213,7 +213,7 @@ L_02CD:
     VMStackPush 0x8001
     WorkSet 0x8000, 45
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "There must be a lot more TMs![f000]븁\u0000\nIf you collect even more of them,\nI'll give you another fantastic gift!"

@@ -22,7 +22,7 @@ NimbasaCity16_Npc_AceTrainerMSunStones:
     VMStackPush 0x8001
     WorkSet 0x8000, 80
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_NIMBASA_CITY_16_RECEIVED_SUN_STONES

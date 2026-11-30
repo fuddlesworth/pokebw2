@@ -2,7 +2,7 @@
     "$schema": "events.schema.json",
     "bg_events": [
         {
-            "script": 11,
+            "script": "NimbasaCityGym_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -12,7 +12,7 @@
             }
         },
         {
-            "script": 11,
+            "script": "NimbasaCityGym_Sign_Gym",
             "condition": 0,
             "direction": 0,
             "grid": {
@@ -29,7 +29,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 9,
+            "script": "NimbasaCityGym_Npc_GymFan_3",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -48,7 +48,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 10,
+            "script": "NimbasaCityGym_Npc_Guide",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -67,7 +67,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 7,
+            "script": "NimbasaCityGym_Npc_GymFan",
             "direction": "DIR_DOWN",
             "params": [ 2, 0, 0 ],
             "area": {
@@ -86,7 +86,7 @@
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 8,
+            "script": "NimbasaCityGym_Npc_GymFan_2",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -105,7 +105,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "NimbasaCityGym_Npc_ElesaBattle",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -137,7 +137,7 @@
     ],
     "triggers": [
         {
-            "script": 4,
+            "script": "NimbasaCityGym_Trigger_BeautyNikolaBattle",
             "var": "EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE",
             "value": 0,
             "type": 0,
@@ -151,7 +151,7 @@
             "unk14": 0
         },
         {
-            "script": 5,
+            "script": "NimbasaCityGym_Trigger_BeautyFlemingBattle",
             "var": "EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE",
             "value": 1,
             "type": 0,
@@ -165,7 +165,7 @@
             "unk14": 0
         },
         {
-            "script": 6,
+            "script": "NimbasaCityGym_Trigger_BeautyAmpReBattle",
             "var": "EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE",
             "value": 2,
             "type": 0,
@@ -179,7 +179,7 @@
             "unk14": 0
         },
         {
-            "script": 12,
+            "script": "NimbasaCityGym_Trigger_WalkToStage",
             "var": "EVENT_WORK_NIMBASA_CITY_GYM_WALK_TO_STAGE_STATE",
             "value": 1,
             "type": 0,
@@ -193,7 +193,7 @@
             "unk14": 0
         },
         {
-            "script": 14,
+            "script": "NimbasaCityGym_Trigger_GuideGift",
             "var": "EVENT_WORK_NIMBASA_CITY_GYM_GUIDE_GIFT_STATE",
             "value": 0,
             "type": 0,
@@ -210,15 +210,15 @@
     "init_scripts": [
         {
             "type": 2,
-            "script": 2
+            "script": "NimbasaCityGym_Init_GymSetup"
         },
         {
             "type": 4,
-            "script": 3
+            "script": "NimbasaCityGym_Init_PlaceNpcs"
         },
         {
             "type": 3,
-            "script": 13
+            "script": "NimbasaCityGym_Init_ReapplyProgress"
         }
     ]
 }

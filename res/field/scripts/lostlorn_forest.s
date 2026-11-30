@@ -34,7 +34,7 @@ L_005B:
     VMStackPush 0x8001
     WorkSet 0x8000, 620
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     // "They say Zoroark settled in around here\nabout two years ago.[f000]븁\u0000\nIt changed the appearance of this\ngrassland with its Illusion Ability[f000]븀\u0000\nand tricked people and Pokémon.[f000]븁\u0000\nIt's an outrageous rumor, but\na rumor has some truth in it.[f000]븁\u0000\nEvery rumor has a kernel of truth to it.[f000]븁\u0000"

@@ -57,7 +57,7 @@ L_006A:
     VMStackPush 0x8001
     WorkSet 0x8000, 99
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_021D
@@ -71,7 +71,7 @@ L_00E0:
     VMStackPush 0x8001
     WorkSet 0x8000, 100
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_021D
@@ -85,7 +85,7 @@ L_0119:
     VMStackPush 0x8001
     WorkSet 0x8000, 101
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_021D
@@ -99,7 +99,7 @@ L_0152:
     VMStackPush 0x8001
     WorkSet 0x8000, 102
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_021D
@@ -113,7 +113,7 @@ L_018B:
     VMStackPush 0x8001
     WorkSet 0x8000, 103
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_021D
@@ -127,7 +127,7 @@ L_01C4:
     VMStackPush 0x8001
     WorkSet 0x8000, 104
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
     VMJump L_021D
@@ -137,7 +137,7 @@ L_01FD:
     VMStackPush 0x8001
     WorkSet 0x8000, 105
     WorkSet 0x8001, 1
-    RTCallGlobal 2805
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     VMStackPop 0x8001
     VMStackPop 0x8000
 

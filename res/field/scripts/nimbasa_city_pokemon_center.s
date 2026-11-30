@@ -18,7 +18,7 @@ NimbasaCityPokemonCenter_Npc_Nurse:
     VMStackPush 0x8001
     WorkSet 0x8000, 255
     WorkSet 0x8001, 1
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -33,7 +33,7 @@ NimbasaCityPokemonCenter_Npc_Nurse_2:
     VMStackPush 0x8001
     WorkSet 0x8000, 4
     WorkSet 0x8001, 2
-    RTCallGlobal 10110
+    RTCallGlobal SCRIPT_ID(Shop_Global_ClerkMenu)
     VMStackPop 0x8001
     VMStackPop 0x8000
     FinishAllEvents
@@ -56,7 +56,7 @@ NimbasaCityPokemonCenter_Npc_Gentleman:
     WorkSet 0x8004, 1
     WorkSet 0x8005, 1
     RTGetTextFile 0x8006
-    RTCallGlobal 2800
+    RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpaceFlag)
     VMStackPop 0x8006
     VMStackPop 0x8005
     VMStackPop 0x8004

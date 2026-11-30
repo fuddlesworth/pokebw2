@@ -1,15 +1,15 @@
 #include "asm/field_script.inc"
 
-    MapScript 4, 10330
-    MapScript 3, 10331
-    MapScriptConditions Conditions_0014
+    MapScript 4, SCRIPT_ID(GearStationAgent_Global_InitSetPosition)
+    MapScript 3, SCRIPT_ID(GearStationAgent_Global_InitSetup)
+    MapScriptConditions GearStation7_MapScriptConditions
     MapScriptsEnd
 
-Conditions_0014:
-    MapScriptCondition 0x4176, 1, 1
-    MapScriptCondition 0x4176, 2, 3
-    MapScriptCondition 0x4176, 3, 4
-    MapScriptCondition 0x4176, 4, 2
+GearStation7_MapScriptConditions:
+    MapScriptCondition EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 1, SCRIPT_ID(GearStation7_Init_TrainState1)
+    MapScriptCondition EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 2, SCRIPT_ID(GearStation7_Init_TrainState2)
+    MapScriptCondition EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 3, SCRIPT_ID(GearStation7_Init_TrainState3)
+    MapScriptCondition EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4, SCRIPT_ID(GearStation7_Init_TrainState4)
     MapScriptConditionsEnd
     .byte 0x00
     .byte 0x00

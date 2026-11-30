@@ -8,7 +8,7 @@
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 2,
+            "script": "OpelucidCity10_Npc_BackersF",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {
@@ -27,7 +27,7 @@
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
-            "script": 1,
+            "script": "OpelucidCity10_Npc_IdealsOrTruth",
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
             "area": {

@@ -24,7 +24,7 @@ L_0026:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0045
-    RTCallGlobal 2005
+    RTCallGlobal SCRIPT_ID(System_Global_WirelessOff)
     VMReturn
 
 L_0045:
@@ -585,7 +585,7 @@ L_08E8:
     VMJumpIf CMP_STACK, L_0915
     VMStackPush 0x8000
     WorkSet 0x8000, 0x802a
-    RTCallGlobal 10260
+    RTCallGlobal SCRIPT_ID(SpeciesRegistration_Global_RegisterAllowed)
     VMStackPop 0x8000
     WorkSetConst 0x8020, 255
     VMReturn
@@ -605,7 +605,7 @@ L_0915:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8037, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -627,7 +627,7 @@ L_0915:
 
 L_09B0:
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x8037, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x8037
@@ -1003,7 +1003,7 @@ L_0F70:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8044, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -1020,7 +1020,7 @@ L_0F70:
 
 L_0FC5:
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x8044, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x8044
@@ -1242,7 +1242,7 @@ L_1317:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x804d, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -1259,7 +1259,7 @@ L_1317:
 
 L_136C:
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x804d, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x804d
@@ -1401,7 +1401,7 @@ L_1593:
     VMStackPush 0x8003
     VMStackPush 0x8004
     VMStackPush 0x8005
-    RTCallGlobal 2003
+    RTCallGlobal SCRIPT_ID(System_Global_SaveGame)
     WorkSet 0x8053, 0x8000
     VMStackPop 0x8005
     VMStackPop 0x8004
@@ -1418,7 +1418,7 @@ L_1593:
 
 L_15E8:
     VMStackPush 0x8000
-    RTCallGlobal 2004
+    RTCallGlobal SCRIPT_ID(System_Global_EndCommunication)
     WorkSet 0x8053, 0x8000
     VMStackPop 0x8000
     VMStackPush 0x8053
@@ -1450,12 +1450,12 @@ L_1656:
     // "Right this way, please.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10105_Text_RightWayPlease, 0x8011, 4, 0
     ActorMessageClose
-    RTCallGlobal 2105
+    RTCallGlobal SCRIPT_ID(PokemonCenter_Global_EnterAnimation)
     FieldSetNextZoneHere
     FlagSet EVENT_FLAG_CONTINUE_SCRIPT
     VMReturn
 
 L_1670:
-    RTCallGlobal 2106
+    RTCallGlobal SCRIPT_ID(PokemonCenter_Global_EndEnter)
     VMReturn
     .balign 4, 0

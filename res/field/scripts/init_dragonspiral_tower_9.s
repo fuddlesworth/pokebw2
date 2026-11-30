@@ -1,4 +1,4 @@
 #include "asm/field_script.inc"
 
-    MapScript 2, 1
+    MapScript 2, SCRIPT_ID(DragonspiralTower9_Init_Version)
     MapScriptsEnd
