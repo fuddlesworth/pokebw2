@@ -32,10 +32,6 @@ enum {
     BOX_TRAY_SCROLL_NONE,
 };
 
-// The actors of the cursor and the item icon
-#define BOX_ACTOR_CURSOR 4
-#define BOX_ACTOR_ITEM_ICON 12
-
 // The frames the item icon takes to move
 #define BOX_ITEMMOVE_COUNT 8
 

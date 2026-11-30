@@ -323,7 +323,7 @@ static void BattleRecorderPokemonSearch_InitLetterWindow(BattleRecorderPokemonSe
     int i;
 
     work->mode = BATTLE_RECORDER_POKEMON_SEARCH_MODE_LETTER;
-    BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_POKEMON_SEARCH_BG_LETTER, work->heapId);
+    BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_POKEMON_SEARCH_LETTER, work->heapId);
     font = BattleRecorderResource_GetFont(work->res);
     msg = BattleRecorderResource_GetMessageData(work->res);
 
@@ -348,7 +348,7 @@ static void BattleRecorderPokemonSearch_ExitLetterWindow(BattleRecorderPokemonSe
         work->msgwin[i] = NULL;
     }
     GFL_BGSystemLoadScript(4);
-    BattleRecorderResource_UnloadBG(work->res, BATTLE_RECORDER_POKEMON_SEARCH_BG_LETTER);
+    BattleRecorderResource_UnloadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_POKEMON_SEARCH_LETTER);
 }
 
 static void BattleRecorderPokemonSearch_InitList(BattleRecorderPokemonSearch *work) {
@@ -357,7 +357,7 @@ static void BattleRecorderPokemonSearch_InitList(BattleRecorderPokemonSearch *wo
     u32 i;
 
     work->mode = BATTLE_RECORDER_POKEMON_SEARCH_MODE_LIST;
-    BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_POKEMON_SEARCH_BG_LIST, work->heapId);
+    BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_POKEMON_SEARCH_LIST, work->heapId);
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
     if (!(work->listData == NULL)) {
         GFL_DebugAssertFail("", 0, "p_wk->p_list_data == NULL");
@@ -390,7 +390,7 @@ static void BattleRecorderPokemonSearch_ExitList(BattleRecorderPokemonSearch *wo
     work->p_list = NULL;
     ListMenuCore_FreeOptionList(work->listData);
     work->listData = NULL;
-    BattleRecorderResource_UnloadBG(work->res, BATTLE_RECORDER_POKEMON_SEARCH_BG_LIST);
+    BattleRecorderResource_UnloadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_POKEMON_SEARCH_LIST);
 }
 
 static u32 BattleRecorderPokemonSearch_CheckTouch(BattleRecorderPokemonSearch *work) {

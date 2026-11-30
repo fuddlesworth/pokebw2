@@ -103,8 +103,6 @@ enum {
     BOX_SEARCH_SEQUENCE_START_CHOSEN_LIST = 41,
 };
 
-#define BOX_SEARCH_WINDOW_INFO 14
-
 typedef struct {
     u32 bg;
     u8 x;
@@ -141,7 +139,7 @@ enum {
     BOX_SEARCH_MENU_RETURN = 9,
 };
 
-// Indices in sWindowData; the info window already has a define.
+// Indices in sWindowData
 enum {
     BOX_SEARCH_WINDOW_TITLE = 0,
     BOX_SEARCH_WINDOW_SPECIES_BUTTON = 1,
@@ -157,6 +155,7 @@ enum {
     BOX_SEARCH_WINDOW_ITEM = 11,
     BOX_SEARCH_WINDOW_MARKINGS = 12,
     BOX_SEARCH_WINDOW_FILTER_LABEL = 13,
+    BOX_SEARCH_WINDOW_INFO = 14,
     BOX_SEARCH_WINDOW_LIST_TITLE = 15,
     BOX_SEARCH_WINDOW_CHOICE = 16,
 };
