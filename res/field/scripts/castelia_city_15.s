@@ -295,28 +295,28 @@ L_03EC:
     .balign 4, 0
 
 Movement_0448:
-    Move 12, 2
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0474:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_047C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0484:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 CasteliaCity15_Npc_HarlequinCompany:

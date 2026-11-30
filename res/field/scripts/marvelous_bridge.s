@@ -301,20 +301,20 @@ L_0414:
     .balign 4, 0
 
 Movement_041C:
-    Move 37, 4
-    Move 17, 1
-    Move 19, 5
-    Move 23, 8
+    Move MOVEMENT_STAY_WALK_DOWN_4F, 4
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 5
+    Move MOVEMENT_WALK_RIGHT_2F, 8
     MoveEnd
 
 Movement_0430:
-    Move 39, 4
-    Move 19, 5
-    Move 23, 8
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
+    Move MOVEMENT_WALK_RIGHT_4F, 5
+    Move MOVEMENT_WALK_RIGHT_2F, 8
     MoveEnd
 
 Movement_0440:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 MarvelousBridge_Trigger_CresseliaAppears:
@@ -426,23 +426,23 @@ L_05BC:
     .balign 4, 0
 
 Movement_05C4:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_05CC:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_05D4:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_05DC:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_05E4:
-    Move 154, 1
+    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 
 MarvelousBridge_Trigger_RemoveBackersM:
@@ -465,36 +465,36 @@ MarvelousBridge_Trigger_RemoveBackersM:
     .balign 4, 0
 
 Movement_062C:
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
-    Move 60, 1
-    Move 70, 1
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0694:
-    Move 3, 1
-    Move 75, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 MarvelousBridge_Npc_BackersM:

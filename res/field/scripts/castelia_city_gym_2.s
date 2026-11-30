@@ -69,23 +69,23 @@ L_00D0:
     .balign 4, 0
 
 Movement_00E0:
-    Move 52, 1
-    Move 69, 1
+    Move MOVEMENT_JUMP_LEFT_1_G8F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_00EC:
-    Move 53, 1
-    Move 69, 1
+    Move MOVEMENT_JUMP_RIGHT_1_G8F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_00F8:
-    Move 54, 1
-    Move 69, 1
+    Move MOVEMENT_JUMP_UP_2_G16F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0104:
-    Move 55, 1
-    Move 69, 1
+    Move MOVEMENT_JUMP_DOWN_2_G16F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 CasteliaCityGym2_Npc_BurghGymLeader:

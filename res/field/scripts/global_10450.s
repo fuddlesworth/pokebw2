@@ -795,42 +795,42 @@ L_0BDE:
     VMReturn
 
 Movement_0BF8:
-    Move 0, 1
-    Move 12, 1
-    Move 3, 1
-    Move 15, 1
-    Move 2, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_0C10:
-    Move 0, 1
-    Move 12, 1
-    Move 2, 1
-    Move 14, 1
-    Move 3, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0C28:
-    Move 0, 1
-    Move 12, 2
-    Move 2, 1
-    Move 14, 2
-    Move 0, 1
-    Move 12, 2
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_0C44:
-    Move 0, 1
-    Move 12, 2
-    Move 3, 1
-    Move 15, 2
-    Move 0, 1
-    Move 12, 2
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_0C60:
-    Move 0, 1
-    Move 12, 4
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
 Musical_Global_ChooseShow:

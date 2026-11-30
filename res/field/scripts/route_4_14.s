@@ -211,5 +211,5 @@ L_030A:
     VMHalt
 
 Movement_0310:
-    Move 161, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

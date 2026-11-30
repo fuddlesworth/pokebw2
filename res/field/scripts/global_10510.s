@@ -616,7 +616,7 @@ L_09CD:
     .balign 4, 0
 
 Movement_09E4:
-    Move 8, 1
+    Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8025, 0
@@ -806,17 +806,17 @@ L_0CB6:
     ActorDelete 0x8011
     WorkSetConst 0x803d, 0
     VMReturn
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0CE0:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0CF0:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

@@ -788,19 +788,19 @@ L_0B11:
     .balign 4, 0
 
 Movement_0B40:
-    Move 12, 1
-    Move 15, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0B50:
-    Move 12, 1
-    Move 14, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0B60:
-    Move 12, 5
+    Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
 L_0B68:
@@ -1117,23 +1117,23 @@ L_1032:
     VMHalt
 
 Movement_1038:
-    Move 13, 7
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 7
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_1044:
-    Move 13, 7
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 7
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_1050:
-    Move 14, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_105C:
-    Move 15, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 L_1068:

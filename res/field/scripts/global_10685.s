@@ -1076,7 +1076,7 @@ L_11F4:
     .balign 4, 0
 
 Movement_1204:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_120C:
@@ -4317,11 +4317,11 @@ L_4743:
     .balign 4, 0
 
 Movement_4748:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_4750:
-    Move 70, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 JoinAvenueShop_Global_WarpToAvenue:

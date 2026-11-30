@@ -67,5 +67,5 @@ L_00D7:
     .balign 4, 0
 
 Movement_00E0:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

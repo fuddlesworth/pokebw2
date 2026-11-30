@@ -34,5 +34,5 @@ AbyssalRuins2_Trigger_Dive:
     .balign 4, 0
 
 Movement_0050:
-    Move 13, 4
+    Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd

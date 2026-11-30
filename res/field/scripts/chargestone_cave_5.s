@@ -284,23 +284,23 @@ L_04C0:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_04D0:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_04D8:
-    Move 8, 1
+    Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
@@ -309,72 +309,72 @@ Movement_04D8:
     .balign 4, 0
 
 Movement_0508:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0510:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0518:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0528:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0530:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 Movement_0540:
-    Move 161, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
-    Move 160, 1
+    Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
-    Move 71, 1
-    Move 169, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_STAY_WALK_22F_INIT, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0560:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0568:
-    Move 182, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
 Movement_0570:
-    Move 11, 2
+    Move MOVEMENT_WALK_RIGHT_16F, 2
     MoveEnd
 
 Movement_0578:
-    Move 39, 4
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     MoveEnd
 
 Movement_0580:
-    Move 10, 1
-    Move 1, 1
-    Move 182, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
 Movement_0590:
-    Move 12, 4
-    Move 15, 7
-    Move 12, 5
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 7
+    Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
 Movement_05A0:
-    Move 9, 1
-    Move 182, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
 Movement_05AC:
-    Move 10, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd

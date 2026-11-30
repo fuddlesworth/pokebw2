@@ -592,12 +592,12 @@ L_083B:
     .balign 4, 0
 
 Movement_08B8:
-    Move 8, 3
-    Move 69, 1
-    Move 65, 1
-    Move 1, 1
-    Move 70, 1
-    Move 9, 3
+    Move MOVEMENT_WALK_UP_16F, 3
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_16F, 3
     MoveEnd
 
 L_08D4:

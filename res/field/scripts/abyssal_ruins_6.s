@@ -42,7 +42,7 @@ AbyssalRuins6_Init_PlaceActors:
 L_0094:
     VMHalt
     .balign 4, 0
-    Move 20, 3
+    Move MOVEMENT_WALK_UP_2F, 3
     MoveEnd
 
 AbyssalRuins6_Init_EnterPlaceSign:
@@ -234,13 +234,13 @@ L_02FB:
     .balign 4, 0
 
 Movement_0314:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_031C:
-    Move 15, 1
-    Move 12, 1
-    Move 3, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 AbyssalRuins6_Trigger_ClimbToAbyssalRuins7LooksLike:
@@ -335,29 +335,29 @@ L_0461:
     .balign 4, 0
 
 Movement_047C:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0484:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_048C:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0494:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_049C:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04A4:
-    Move 15, 1
-    Move 12, 1
-    Move 3, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 AbyssalRuins6_Event_FadeInAfterClimb:
@@ -373,8 +373,8 @@ AbyssalRuins6_Event_FadeInAfterClimb:
     VMHalt
 
 Movement_04D0:
-    Move 9, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 AbyssalRuins6_Event_FadeInAfterClimbDown:
@@ -390,8 +390,8 @@ AbyssalRuins6_Event_FadeInAfterClimbDown:
     VMHalt
 
 Movement_04F8:
-    Move 10, 1
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 AbyssalRuins6_Trigger_ClimbToAbyssalRuins5:
@@ -505,23 +505,23 @@ L_067B:
     .balign 4, 0
 
 Movement_0694:
-    Move 12, 1
-    Move 15, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_06A4:
-    Move 12, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_06B0:
-    Move 14, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_06BC:
-    Move 12, 1
-    Move 14, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd

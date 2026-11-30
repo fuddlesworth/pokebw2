@@ -223,51 +223,51 @@ L_0338:
     .balign 4, 0
 
 Movement_03DC:
-    Move 15, 2
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_03E8:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_03F0:
-    Move 15, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_03FC:
-    Move 14, 1
-    Move 12, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_040C:
-    Move 14, 2
-    Move 12, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_041C:
-    Move 182, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd
 
 Movement_0424:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0430:
-    Move 33, 1
-    Move 159, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 Movement_043C:
-    Move 12, 12
+    Move MOVEMENT_WALK_UP_8F, 12
     MoveEnd
 
 Movement_0444:
-    Move 12, 11
+    Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
 
 Route4_16_Npc_BoulderWorker:
@@ -458,44 +458,44 @@ L_063B:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_064C:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0684:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_068C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0694:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_069C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

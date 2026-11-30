@@ -100,13 +100,13 @@ L_015F:
     .balign 4, 0
 
 Movement_0170:
-    Move 75, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_017C:
-    Move 75, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Route20_Trigger_HikerJeromeBattle:
@@ -171,13 +171,13 @@ L_0234:
     .balign 4, 0
 
 Movement_026C:
-    Move 12, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0278:
-    Move 13, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Route20_Npc_Hiker:
@@ -305,35 +305,35 @@ L_0359:
     .balign 4, 0
 
 Movement_04AC:
-    Move 15, 1
-    Move 13, 2
-    Move 34, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_04BC:
-    Move 13, 2
-    Move 35, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04C8:
-    Move 181, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
     MoveEnd
 
 Movement_04D0:
-    Move 13, 3
-    Move 15, 2
-    Move 13, 2
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_04E0:
-    Move 13, 3
-    Move 15, 3
-    Move 33, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_04F0:
-    Move 14, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route20_Npc_CherenCheckRoute:
@@ -504,46 +504,46 @@ Route20_Trigger_LeafPile:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_077C:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_078C:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_07B4:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_07BC:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_07C4:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_07CC:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_07D4:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

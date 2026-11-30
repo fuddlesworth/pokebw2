@@ -310,18 +310,18 @@ L_0431:
     .balign 4, 0
 
 Movement_0438:
-    Move 38, 4
-    Move 18, 1
-    Move 16, 8
-    Move 20, 8
+    Move MOVEMENT_STAY_WALK_LEFT_4F, 4
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_WALK_UP_4F, 8
+    Move MOVEMENT_WALK_UP_2F, 8
     MoveEnd
 
 Movement_044C:
-    Move 36, 4
-    Move 16, 8
-    Move 20, 8
+    Move MOVEMENT_STAY_WALK_UP_4F, 4
+    Move MOVEMENT_WALK_UP_4F, 8
+    Move MOVEMENT_WALK_UP_2F, 8
     MoveEnd
 
 Movement_045C:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd

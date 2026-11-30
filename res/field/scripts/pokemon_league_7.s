@@ -321,9 +321,9 @@ PokemonLeague7_Trigger_WarpPad:
     .balign 4, 0
 
 Movement_043C:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0444:
-    Move 100, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd

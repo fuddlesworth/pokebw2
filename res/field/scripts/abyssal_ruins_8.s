@@ -38,8 +38,8 @@ AbyssalRuins8_Event_FadeInPlaceSign:
     .balign 4, 0
 
 Movement_006C:
-    Move 8, 1
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_16F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 L_0078:
@@ -202,35 +202,35 @@ L_0279:
     .balign 4, 0
 
 Movement_0294:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_029C:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_02A4:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_02AC:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_02B4:
-    Move 13, 1
-    Move 15, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_02C4:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_02CC:
-    Move 13, 1
-    Move 14, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 AbyssalRuins8_Npc_ItemBall:

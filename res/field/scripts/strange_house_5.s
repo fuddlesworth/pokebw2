@@ -110,70 +110,70 @@ L_0170:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 154, 1
+    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 
 Movement_01A4:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_01AC:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_01B4:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_01BC:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_01C4:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_01CC:
-    Move 73, 1
-    Move 69, 1
-    Move 61, 1
-    Move 70, 1
-    Move 61, 1
-    Move 69, 1
-    Move 61, 1
-    Move 70, 1
-    Move 61, 2
-    Move 69, 1
-    Move 61, 2
-    Move 70, 1
-    Move 61, 2
-    Move 69, 1
-    Move 61, 3
-    Move 70, 1
-    Move 61, 3
-    Move 69, 1
-    Move 61, 4
-    Move 70, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 3
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 3
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 4
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0220:
-    Move 69, 1
-    Move 61, 4
-    Move 70, 1
-    Move 61, 3
-    Move 69, 1
-    Move 61, 3
-    Move 70, 1
-    Move 61, 2
-    Move 69, 1
-    Move 61, 2
-    Move 70, 1
-    Move 61, 2
-    Move 69, 1
-    Move 61, 1
-    Move 70, 1
-    Move 61, 1
-    Move 69, 1
-    Move 61, 1
-    Move 70, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 4
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 3
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 3
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 2
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd

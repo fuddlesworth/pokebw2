@@ -584,16 +584,16 @@ L_04AF:
     .balign 4, 0
 
 Movement_04CC:
-    Move 12, 2
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_04D4:
-    Move 15, 1
-    Move 12, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_04E0:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 L_04E8:
@@ -611,5 +611,5 @@ L_04E8:
     .balign 4, 0
 
 Movement_0524:
-    Move 13, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd

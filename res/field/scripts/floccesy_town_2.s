@@ -176,30 +176,30 @@ L_02D7:
     .balign 4, 0
 
 Movement_02DC:
-    Move 12, 1
-    Move 15, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_02EC:
-    Move 12, 2
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_02F4:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0300:
-    Move 15, 1
-    Move 12, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0310:
-    Move 14, 1
-    Move 12, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 FloccesyTown2_Npc_Alder:
@@ -794,16 +794,16 @@ L_0BDB:
     .balign 4, 0
 
 Movement_0C08:
-    Move 14, 1
-    Move 13, 2
-    Move 14, 1
-    Move 13, 7
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 7
     MoveEnd
 
 Movement_0C1C:
-    Move 13, 3
-    Move 14, 2
-    Move 13, 6
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
 
 FloccesyTown2_Npc_SchoolKidF:
@@ -831,38 +831,38 @@ FloccesyTown2_Npc_SchoolKidM:
     VMHalt
 
 Movement_0C64:
-    Move 100, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0C8C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0C94:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0C9C:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0CA4:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0CB4:
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

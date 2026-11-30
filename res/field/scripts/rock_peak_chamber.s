@@ -27,7 +27,7 @@ RockPeakChamber_Trigger_WarpToRuins:
     .balign 4, 0
 
 Movement_0048:
-    Move 9, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
 
 RockPeakChamber_Event_FadeIn:
@@ -42,7 +42,7 @@ RockPeakChamber_Event_FadeIn:
     .balign 4, 0
 
 Movement_0068:
-    Move 8, 2
+    Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
 RockPeakChamber_Sign_Chamber:
@@ -173,17 +173,17 @@ L_01EA:
     VMHalt
 
 Movement_01F0:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_01F8:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0200:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_0208:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

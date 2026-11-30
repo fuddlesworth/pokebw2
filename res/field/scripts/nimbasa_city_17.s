@@ -87,8 +87,8 @@ NimbasaCity17_Event_Unused1:
     .balign 4, 0
 
 Movement_0118:
-    Move 56, 1
-    Move 34, 1
+    Move MOVEMENT_JUMP_LEFT_2_G16F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 NimbasaCity17_Event_Unused2:
@@ -101,7 +101,7 @@ NimbasaCity17_Event_Unused2:
     .balign 4, 0
 
 Movement_0138:
-    Move 57, 1
+    Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
 NimbasaCity17_Event_AddActor:
@@ -301,28 +301,28 @@ L_0392:
     VMReturn
 
 Movement_03B0:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_03B8:
-    Move 57, 1
+    Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
 Movement_03C0:
-    Move 71, 1
-    Move 17, 2
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_03D0:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_03D8:
-    Move 2, 1
-    Move 71, 1
-    Move 15, 1
-    Move 72, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 NimbasaCity17_Npc_RichBoy:

@@ -106,18 +106,18 @@ L_0163:
     .balign 4, 0
 
 Movement_016C:
-    Move 39, 4
-    Move 19, 1
-    Move 17, 13
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 13
     MoveEnd
 
 Movement_017C:
-    Move 37, 4
-    Move 17, 13
+    Move MOVEMENT_STAY_WALK_DOWN_4F, 4
+    Move MOVEMENT_WALK_DOWN_4F, 13
     MoveEnd
 
 Movement_0188:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 MarineTube_Npc_BlackBelt:

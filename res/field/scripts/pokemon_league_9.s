@@ -251,38 +251,38 @@ L_03D3:
     EvCameraWait
     VMReturn
     .balign 4, 0
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0400:
-    Move 13, 1
-    Move 14, 1
-    Move 13, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0414:
-    Move 13, 1
-    Move 14, 3
-    Move 13, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0428:
-    Move 14, 2
-    Move 13, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 15, 1
-    Move 12, 21
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 21
     MoveEnd
 
 Movement_0444:
-    Move 12, 21
+    Move MOVEMENT_WALK_UP_8F, 21
     MoveEnd
 
 Movement_044C:
-    Move 13, 4
+    Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
     VMStackDiv
     VMNop2
@@ -291,56 +291,56 @@ Movement_044C:
     FieldGetContinueFlag 1
     PokemonPartyGetSpecies 0, 13
     VMHalt
-    Move 15, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0474:
-    Move 12, 20
+    Move MOVEMENT_WALK_UP_8F, 20
     MoveEnd
 
 Movement_047C:
-    Move 17, 1
-    Move 18, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_048C:
-    Move 71, 1
-    Move 11, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_16F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_049C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_04A4:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_04AC:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_04B4:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_04C4:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_04CC:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04D4:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_04DC:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd

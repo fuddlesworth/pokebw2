@@ -322,8 +322,8 @@ L_03DB:
     .balign 4, 0
 
 Movement_03E0:
-    Move 6, 1
-    Move 10, 2
+    Move MOVEMENT_WALK_LEFT_32F, 1
+    Move MOVEMENT_WALK_LEFT_16F, 2
     MoveEnd
 
 AbyssalRuins5_Trigger_ClimbToAbyssalRuins6:
@@ -423,35 +423,35 @@ L_0542:
     VMHalt
 
 Movement_0548:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0550:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0558:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0560:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0568:
-    Move 12, 1
-    Move 15, 1
-    Move 0, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_0578:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0580:
-    Move 12, 1
-    Move 14, 1
-    Move 0, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 AbyssalRuins5_Event_FadeInAfterClimb:
@@ -467,6 +467,6 @@ AbyssalRuins5_Event_FadeInAfterClimb:
     VMHalt
 
 Movement_05AC:
-    Move 9, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd

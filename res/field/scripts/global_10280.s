@@ -443,12 +443,12 @@ L_06E0:
     .balign 4, 0
 
 Movement_06E4:
-    Move 15, 2
-    Move 69, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_06F0:
-    Move 2, 1
-    Move 70, 1
-    Move 14, 2
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
     MoveEnd

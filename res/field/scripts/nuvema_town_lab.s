@@ -188,5 +188,5 @@ NuvemaTownLab_Npc_PokemonCry_2:
     .balign 4, 0
 
 Movement_0208:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

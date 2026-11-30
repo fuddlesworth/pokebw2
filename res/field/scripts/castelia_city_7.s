@@ -142,52 +142,52 @@ L_01F1:
     .balign 4, 0
 
 Movement_0200:
-    Move 75, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_020C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0214:
-    Move 15, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0220:
-    Move 15, 2
-    Move 35, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_022C:
-    Move 15, 3
-    Move 35, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0238:
-    Move 15, 4
-    Move 35, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0244:
-    Move 14, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0250:
-    Move 14, 2
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_025C:
-    Move 14, 3
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0268:
-    Move 14, 4
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 CasteliaCity7_Npc_PersonMeowthFlash:

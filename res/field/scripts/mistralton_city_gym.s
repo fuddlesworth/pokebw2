@@ -224,19 +224,19 @@ L_0326:
     VMHalt
 
 Movement_032C:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0334:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_033C:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_0344:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 L_034C:

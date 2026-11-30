@@ -247,35 +247,35 @@ L_0398:
     VMHalt
 
 Movement_03A0:
-    Move 12, 3
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 Movement_03A8:
-    Move 75, 1
-    Move 62, 1
-    Move 33, 1
-    Move 63, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
 Movement_03BC:
-    Move 13, 1
-    Move 15, 2
-    Move 33, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_03CC:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_03D4:
-    Move 12, 1
-    Move 63, 1
-    Move 75, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_03E8:
-    Move 12, 2
-    Move 14, 2
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd

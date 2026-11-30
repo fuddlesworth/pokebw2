@@ -230,9 +230,9 @@ L_02FA:
     .balign 4, 0
 
 Movement_0328:
-    Move 71, 1
-    Move 9, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 PlasmaFrigate13_Bg_TemperatureControl:
@@ -387,9 +387,9 @@ L_04F0:
     .balign 4, 0
 
 Movement_0510:
-    Move 17, 1
-    Move 19, 5
-    Move 17, 7
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 5
+    Move MOVEMENT_WALK_DOWN_4F, 7
     MoveEnd
 
 PlasmaFrigate13_Npc_GruntKyurem:
@@ -918,56 +918,56 @@ L_0B44:
     .balign 4, 0
 
 Movement_0B8C:
-    Move 0, 1
-    Move 75, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0B98:
-    Move 71, 1
-    Move 36, 2
-    Move 17, 2
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_STAY_WALK_UP_4F, 2
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0BBC:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0BC4:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0BEC:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0BF4:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0BFC:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0C04:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0C0C:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

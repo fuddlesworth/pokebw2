@@ -423,7 +423,7 @@ L_057F:
     EvCameraEnd
     VMReturn
     .balign 4, 0
-    Move 172, 1
+    Move MOVEMENT_FLY_UP_INIT, 1
     MoveEnd
 
 Movement_0618:
@@ -435,55 +435,55 @@ Movement_0620:
     MoveEnd
 
 Movement_0628:
-    Move 13, 1
-    Move 15, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0638:
-    Move 13, 1
-    Move 14, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0648:
-    Move 14, 1
-    Move 13, 2
-    Move 15, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 0, 1
-    Move 75, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0670:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0680:
-    Move 29, 1
+    Move MOVEMENT_STAY_WALK_DOWN_16F, 1
     MoveEnd
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0690:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0698:
-    Move 36, 2
-    Move 71, 1
-    Move 17, 1
-    Move 72, 1
+    Move MOVEMENT_STAY_WALK_UP_4F, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_06AC:
-    Move 13, 2
-    Move 9, 1
-    Move 63, 3
-    Move 182, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_DOWN_16F, 1
+    Move MOVEMENT_WAIT_16F, 3
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_SE, 1
     MoveEnd

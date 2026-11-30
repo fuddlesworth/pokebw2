@@ -4,6 +4,7 @@
 #include "constants/field_script.h"
 #include "constants/flags.h"
 #include "constants/items.h"
+#include "constants/movements.h"
 #include "constants/moves.h"
 #include "constants/sound.h"
 #include "constants/species.h"

@@ -144,36 +144,36 @@ L_01E2:
     VMHalt
 
 Movement_01F4:
-    Move 75, 1
-    Move 3, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0200:
-    Move 75, 1
-    Move 15, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_020C:
-    Move 75, 1
-    Move 15, 2
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
 Movement_0218:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0220:
-    Move 14, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_022C:
-    Move 14, 2
-    Move 1, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0238:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 VirbankCityGym_Npc_GymGuide:

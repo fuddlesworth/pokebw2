@@ -114,8 +114,8 @@ CasteliaCity17_Npc_SchoolKidPresident:
     .balign 4, 0
 
 Movement_019C:
-    Move 15, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
     VMStackMul
     VMNop2
@@ -126,18 +126,18 @@ Movement_019C:
     .balign 4, 0
 
 Movement_01BC:
-    Move 14, 2
+    Move MOVEMENT_WALK_LEFT_8F, 2
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_01CC:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_01DC:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

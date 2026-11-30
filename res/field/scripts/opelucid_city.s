@@ -767,15 +767,15 @@ L_0D0F:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 75, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0D58:
-    Move 30, 1
-    Move 31, 1
-    Move 30, 1
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_LEFT_16F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_16F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_16F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 L_0D6C:
@@ -846,24 +846,24 @@ L_0E9A:
     VMReturn
 
 Movement_0E9C:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0EA4:
-    Move 70, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0EAC:
-    Move 13, 1
-    Move 60, 1
-    Move 3, 1
-    Move 60, 1
-    Move 0, 1
-    Move 60, 1
-    Move 2, 1
-    Move 60, 1
-    Move 1, 1
-    Move 60, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_4F, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WAIT_4F, 1
     MoveEnd
 
 L_0ED8:
@@ -1157,146 +1157,146 @@ L_136D:
     .balign 4, 0
 
 Movement_139C:
-    Move 16, 1
+    Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
 Movement_13A4:
-    Move 17, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
 Movement_13AC:
-    Move 16, 1
+    Move MOVEMENT_WALK_UP_4F, 1
     MoveEnd
 
 Movement_13B4:
-    Move 17, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
 Movement_13BC:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_13C8:
-    Move 70, 1
-    Move 184, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
 
 Movement_13D4:
-    Move 185, 1
-    Move 69, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_13E0:
-    Move 17, 2
-    Move 71, 1
-    Move 17, 1
-    Move 73, 1
-    Move 17, 2
-    Move 74, 1
-    Move 72, 1
-    Move 2, 1
-    Move 71, 1
-    Move 18, 1
-    Move 73, 1
-    Move 18, 1
-    Move 74, 1
-    Move 72, 1
-    Move 17, 5
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 5
     MoveEnd
 
 Movement_1420:
-    Move 17, 9
+    Move MOVEMENT_WALK_DOWN_4F, 9
     MoveEnd
 
 Movement_1428:
-    Move 19, 6
+    Move MOVEMENT_WALK_RIGHT_4F, 6
     MoveEnd
 
 Movement_1430:
-    Move 17, 5
-    Move 18, 3
-    Move 17, 4
+    Move MOVEMENT_WALK_DOWN_4F, 5
+    Move MOVEMENT_WALK_LEFT_4F, 3
+    Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
 Movement_1440:
-    Move 18, 3
-    Move 17, 5
-    Move 17, 4
+    Move MOVEMENT_WALK_LEFT_4F, 3
+    Move MOVEMENT_WALK_DOWN_4F, 5
+    Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
 Movement_1450:
-    Move 71, 1
-    Move 17, 1
-    Move 73, 1
-    Move 17, 1
-    Move 74, 1
-    Move 72, 1
-    Move 3, 1
-    Move 71, 1
-    Move 19, 1
-    Move 73, 1
-    Move 19, 3
-    Move 74, 1
-    Move 72, 1
-    Move 17, 3
-    Move 71, 1
-    Move 17, 1
-    Move 73, 1
-    Move 17, 1
-    Move 74, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 3
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 3
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_14A4:
-    Move 19, 1
-    Move 71, 1
-    Move 19, 1
-    Move 73, 1
-    Move 19, 3
-    Move 74, 1
-    Move 72, 1
-    Move 19, 3
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 3
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 3
     MoveEnd
 
 Movement_14C8:
-    Move 19, 1
-    Move 71, 1
-    Move 19, 1
-    Move 73, 1
-    Move 19, 5
-    Move 74, 1
-    Move 72, 1
-    Move 19, 2
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 5
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 2
     MoveEnd
 
 Movement_14EC:
-    Move 19, 2
-    Move 17, 3
-    Move 74, 1
-    Move 72, 1
-    Move 17, 3
-    Move 71, 1
-    Move 17, 1
-    Move 73, 1
-    Move 17, 2
-    Move 74, 1
-    Move 72, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 2
+    Move MOVEMENT_WALK_DOWN_4F, 3
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 3
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_151C:
-    Move 17, 4
-    Move 3, 1
-    Move 19, 2
-    Move 74, 1
-    Move 72, 1
-    Move 17, 3
-    Move 71, 1
-    Move 17, 1
-    Move 73, 1
-    Move 17, 2
-    Move 74, 1
-    Move 72, 1
+    Move MOVEMENT_WALK_DOWN_4F, 4
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 2
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 3
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 OpelucidCity_Npc_BgmNpc:
@@ -1635,43 +1635,43 @@ L_1A2D:
     .balign 4, 0
 
 Movement_1A68:
-    Move 71, 1
-    Move 19, 1
-    Move 73, 1
-    Move 19, 1
-    Move 74, 1
-    Move 72, 1
-    Move 19, 7
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 7
     MoveEnd
 
 Movement_1A88:
-    Move 71, 1
-    Move 19, 1
-    Move 73, 1
-    Move 19, 4
-    Move 74, 1
-    Move 72, 1
-    Move 19, 4
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 4
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 4
     MoveEnd
 
 Movement_1AA8:
-    Move 71, 1
-    Move 19, 1
-    Move 73, 1
-    Move 19, 5
-    Move 74, 1
-    Move 72, 1
-    Move 19, 3
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 5
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 3
     MoveEnd
 
 Movement_1AC8:
-    Move 71, 1
-    Move 19, 1
-    Move 73, 1
-    Move 19, 6
-    Move 74, 1
-    Move 72, 1
-    Move 19, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 6
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 2
     MoveEnd
 
 OpelucidCity_Npc_DraydenGymEntry:
@@ -2105,7 +2105,7 @@ OpelucidCity_Init_ReturnToGym:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 OpelucidCity_Event_AfterGym:
@@ -2395,50 +2395,50 @@ L_2404:
     .balign 4, 0
 
 Movement_240C:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_2414:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_2434:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_244C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_2454:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_245C:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_2464:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_246C:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_2474:
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

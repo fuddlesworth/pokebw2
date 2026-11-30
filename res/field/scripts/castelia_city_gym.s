@@ -176,67 +176,67 @@ L_025A:
     VMReturn
 
 Movement_0280:
-    Move 75, 1
-    Move 40, 2
-    Move 71, 1
-    Move 73, 1
-    Move 20, 2
-    Move 72, 1
-    Move 74, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_UP_2F, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_UP_2F, 2
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
 Movement_02A0:
-    Move 75, 1
-    Move 42, 2
-    Move 71, 1
-    Move 73, 1
-    Move 22, 2
-    Move 72, 1
-    Move 74, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_2F, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_LEFT_2F, 2
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
 Movement_02C0:
-    Move 75, 1
-    Move 43, 2
-    Move 71, 1
-    Move 73, 1
-    Move 23, 2
-    Move 72, 1
-    Move 74, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_2F, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_RIGHT_2F, 2
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
 Movement_02E0:
-    Move 57, 1
+    Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
 Movement_02E8:
-    Move 58, 1
+    Move MOVEMENT_WAIT_1F, 1
     MoveEnd
 
 Movement_02F0:
-    Move 59, 1
+    Move MOVEMENT_WAIT_2F, 1
     MoveEnd
 
 Movement_02F8:
-    Move 52, 1
+    Move MOVEMENT_JUMP_LEFT_1_G8F, 1
     MoveEnd
 
 Movement_0300:
-    Move 70, 1
-    Move 57, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_JUMP_RIGHT_2_G16F, 1
     MoveEnd
 
 Movement_030C:
-    Move 70, 1
-    Move 58, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_1F, 1
     MoveEnd
 
 Movement_0318:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0320:
-    Move 70, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 CasteliaCityGym_Trigger_HarlequinJackBattle:
@@ -278,18 +278,18 @@ L_038B:
     .balign 4, 0
 
 Movement_03B0:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_03B8:
-    Move 13, 2
-    Move 34, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_03C4:
-    Move 15, 2
-    Move 12, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 CasteliaCityGym_Npc_HarlequinHiding:

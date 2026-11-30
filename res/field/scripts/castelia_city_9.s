@@ -132,22 +132,22 @@ L_01B7:
     .balign 4, 0
 
 Movement_01DC:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_01E4:
-    Move 15, 1
-    Move 13, 3
-    Move 14, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_01F4:
-    Move 13, 1
-    Move 14, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0200:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 CasteliaCity9_Event_ShowPlaceName:
@@ -162,7 +162,7 @@ CasteliaCity9_Event_ShowPlaceName:
     VMHalt
 
 Movement_0220:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 CasteliaCity9_Npc_LadyChat:

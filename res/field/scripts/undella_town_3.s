@@ -59,19 +59,19 @@ L_00CC:
     .balign 4, 0
 
 Movement_00D4:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_00DC:
-    Move 13, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_00E4:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_00EC:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 L_00F4:

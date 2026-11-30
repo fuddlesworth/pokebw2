@@ -18,7 +18,7 @@ UnityTower_Event_FadeIn:
     .balign 4, 0
 
 Movement_0024:
-    Move 14, 3
+    Move MOVEMENT_WALK_LEFT_8F, 3
     MoveEnd
 
 UnityTower_Npc_ShipAttendant:
@@ -89,19 +89,19 @@ L_010E:
     VMHalt
 
 Movement_0114:
-    Move 15, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
 Movement_011C:
-    Move 13, 1
-    Move 15, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0128:
-    Move 13, 1
-    Move 15, 3
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
 Movement_0134:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

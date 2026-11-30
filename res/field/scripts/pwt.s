@@ -154,32 +154,32 @@ L_01B8:
     .balign 4, 0
 
 Movement_025C:
-    Move 13, 3
-    Move 15, 6
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
 Movement_0268:
-    Move 13, 2
-    Move 15, 6
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
 Movement_0274:
-    Move 13, 1
-    Move 15, 6
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
 Movement_0280:
-    Move 14, 1
-    Move 12, 3
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 Movement_028C:
-    Move 12, 4
+    Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
 Movement_0294:
-    Move 15, 1
-    Move 12, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 PWT_Init_CherenColressScene:
@@ -286,41 +286,41 @@ PWT_Init_CherenColressScene:
     .balign 4, 0
 
 Movement_0490:
-    Move 13, 4
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 4
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_049C:
-    Move 13, 3
-    Move 14, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04AC:
-    Move 13, 3
-    Move 15, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_04BC:
-    Move 19, 10
-    Move 17, 10
+    Move MOVEMENT_WALK_RIGHT_4F, 10
+    Move MOVEMENT_WALK_DOWN_4F, 10
     MoveEnd
 
 Movement_04C8:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_04D4:
-    Move 13, 1
-    Move 14, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_04E4:
-    Move 15, 1
-    Move 13, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 PWT_Event_ShadowTriadChase:
@@ -365,15 +365,15 @@ PWT_Event_ShadowTriadChase:
     .balign 4, 0
 
 Movement_05A8:
-    Move 34, 1
-    Move 35, 1
-    Move 34, 1
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_05BC:
-    Move 14, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 PWT_Npc_Colress:
@@ -613,43 +613,43 @@ L_0873:
     .byte 0x28
     .byte 0x00
     .byte 0x23
-    Move 128, 0
-    Move 13, 1
+    Move MOVEMENT_DASH_STEP_DOWN_FACE_UP_4F, 0
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_08BC:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_08C4:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_08CC:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_08D4:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

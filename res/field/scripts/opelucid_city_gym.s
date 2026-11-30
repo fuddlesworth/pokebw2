@@ -592,44 +592,44 @@ L_07B6:
     VMHalt
 
 Movement_07C0:
-    Move 32, 1
-    Move 0, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_07CC:
-    Move 33, 1
-    Move 1, 1
-    Move 13, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_07DC:
-    Move 32, 1
-    Move 0, 1
-    Move 12, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_07EC:
-    Move 35, 1
-    Move 3, 1
-    Move 15, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_07FC:
-    Move 34, 1
-    Move 2, 1
-    Move 14, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_080C:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_081C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

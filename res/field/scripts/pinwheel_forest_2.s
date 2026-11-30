@@ -118,23 +118,23 @@ PinwheelForest2_Trigger_GormCheren:
     .balign 4, 0
 
 Movement_01EC:
-    Move 75, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_01F8:
-    Move 12, 2
-    Move 15, 1
-    Move 12, 2
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_0208:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0210:
-    Move 12, 1
-    Move 15, 8
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 
 PinwheelForest2_Event_CherenMeeting:
@@ -368,23 +368,23 @@ PinwheelForest2_Sign_TrainerTips:
     VMHalt
 
 Movement_053C:
-    Move 181, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT11_ANIM_WAIT_END, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0554:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_055C:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
@@ -393,23 +393,23 @@ Movement_055C:
     .balign 4, 0
 
 Movement_057C:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0594:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_059C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 PinwheelForest2_Npc_ScientistHabitat:

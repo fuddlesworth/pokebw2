@@ -191,27 +191,27 @@ L_028A:
     VMHalt
 
 Movement_0290:
-    Move 8, 2
+    Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
 Movement_0298:
-    Move 15, 2
-    Move 0, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_02A4:
-    Move 15, 1
-    Move 0, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_02B0:
-    Move 14, 1
-    Move 0, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_02BC:
-    Move 14, 2
-    Move 0, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 L_02C8:
@@ -287,7 +287,7 @@ UndergroundRuins_Event_ChamberCutscene:
     .balign 4, 0
 
 Movement_03CC:
-    Move 9, 3
+    Move MOVEMENT_WALK_DOWN_16F, 3
     MoveEnd
 
 UndergroundRuins_Bg_Switch:

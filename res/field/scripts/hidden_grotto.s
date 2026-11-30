@@ -153,12 +153,12 @@ HiddenGrotto_Trigger_WarpOut:
     .balign 4, 0
 
 Movement_0228:
-    Move 49, 2
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
     MoveEnd
 
 Movement_0230:
-    Move 33, 1
-    Move 1, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 HiddenGrotto_Event_HiddenPokemonFound:
@@ -192,44 +192,44 @@ HiddenGrotto_Event_HiddenPokemonFound:
     VMHalt
 
 Movement_02D8:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_02E0:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_02E8:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_02F0:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move 161, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
-    Move 160, 1
+    Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd

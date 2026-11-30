@@ -178,19 +178,19 @@ L_0249:
     .balign 4, 0
 
 Movement_025C:
-    Move 48, 1
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
 Movement_0264:
-    Move 49, 1
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
 
 Movement_026C:
-    Move 50, 1
+    Move MOVEMENT_JUMP_UP_1_G8F, 1
     MoveEnd
 
 Movement_0274:
-    Move 51, 1
+    Move MOVEMENT_JUMP_DOWN_1_G8F, 1
     MoveEnd
 
 CasteliaCity30_Npc_SchoolKidGiveEevee:
@@ -388,5 +388,5 @@ L_053C:
     .balign 4, 0
 
 Movement_0540:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

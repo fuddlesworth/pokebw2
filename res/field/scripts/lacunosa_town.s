@@ -967,119 +967,119 @@ LacunosaTown_Npc_PokemonBreeder:
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
-    Move 15, 6
+    Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
-    Move 15, 6
+    Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
 Movement_0EEC:
-    Move 14, 13
-    Move 32, 1
+    Move MOVEMENT_WALK_LEFT_8F, 13
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0EF8:
-    Move 63, 2
-    Move 13, 1
-    Move 14, 11
-    Move 32, 1
+    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 11
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0F0C:
-    Move 14, 14
-    Move 32, 1
+    Move MOVEMENT_WALK_LEFT_8F, 14
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 13, 8
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
-    Move 13, 8
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 Movement_0F28:
-    Move 12, 10
-    Move 14, 18
-    Move 32, 1
+    Move MOVEMENT_WALK_UP_8F, 10
+    Move MOVEMENT_WALK_LEFT_8F, 18
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0F38:
-    Move 63, 2
-    Move 14, 1
-    Move 12, 10
-    Move 14, 16
-    Move 32, 1
+    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 10
+    Move MOVEMENT_WALK_LEFT_8F, 16
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0F50:
-    Move 12, 12
-    Move 14, 17
-    Move 32, 1
+    Move MOVEMENT_WALK_UP_8F, 12
+    Move MOVEMENT_WALK_LEFT_8F, 17
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0F60:
-    Move 14, 1
-    Move 13, 4
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
 Movement_0F6C:
-    Move 17, 4
+    Move MOVEMENT_WALK_DOWN_4F, 4
     MoveEnd
 
 Movement_0F74:
-    Move 15, 6
+    Move MOVEMENT_WALK_RIGHT_8F, 6
     MoveEnd
 
 Movement_0F7C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0F84:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0F8C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0F94:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0F9C:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0FA4:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0FB4:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_0FC4:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0FCC:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0FDC:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 Movement_0FEC:
-    Move 161, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
-    Move 160, 1
+    Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
 Movement_0FFC:
-    Move 100, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd

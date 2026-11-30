@@ -100,26 +100,26 @@ L_0183:
     .balign 4, 0
 
 Movement_0190:
-    Move 12, 3
-    Move 15, 1
-    Move 12, 2
-    Move 34, 1
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_01A4:
-    Move 14, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_01B0:
-    Move 14, 1
-    Move 13, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_01BC:
-    Move 17, 2
-    Move 19, 1
-    Move 17, 3
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 3
     MoveEnd
 
 OpelucidCity2_Npc_Model229:
@@ -147,44 +147,44 @@ OpelucidCity2_Npc_PokemonCry:
     .balign 4, 0
 
 Movement_0204:
-    Move 10, 1
-    Move 11, 1
-    Move 30, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
+    Move MOVEMENT_WALK_RIGHT_16F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_16F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_025C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_026C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_027C:
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

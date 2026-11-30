@@ -755,99 +755,99 @@ L_0A33:
     VMHalt
     .byte 0x01
     .balign 4, 0
-    Move 14, 12
-    Move 1, 1
-    Move 13, 9
+    Move MOVEMENT_WALK_LEFT_8F, 12
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
 Movement_0B1C:
-    Move 1, 1
-    Move 13, 2
-    Move 14, 3
-    Move 33, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0B30:
-    Move 1, 1
-    Move 13, 2
-    Move 14, 1
-    Move 33, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0B44:
-    Move 1, 1
-    Move 13, 2
-    Move 15, 1
-    Move 33, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0B58:
-    Move 1, 1
-    Move 13, 2
-    Move 15, 3
-    Move 33, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0B6C:
-    Move 3, 1
-    Move 15, 3
-    Move 12, 2
-    Move 33, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0B80:
-    Move 3, 1
-    Move 15, 1
-    Move 12, 2
-    Move 33, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0B94:
-    Move 2, 1
-    Move 14, 1
-    Move 12, 2
-    Move 33, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0BA8:
-    Move 2, 1
-    Move 14, 3
-    Move 12, 2
-    Move 33, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0BBC:
-    Move 3, 1
-    Move 15, 2
-    Move 33, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0BCC:
-    Move 3, 1
-    Move 15, 4
-    Move 33, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0BDC:
-    Move 3, 1
-    Move 15, 6
-    Move 33, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0BEC:
-    Move 2, 1
-    Move 14, 2
-    Move 33, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0BFC:
-    Move 2, 1
-    Move 14, 4
-    Move 33, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0C0C:
-    Move 2, 1
-    Move 14, 6
-    Move 33, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_LEFT_8F, 6
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

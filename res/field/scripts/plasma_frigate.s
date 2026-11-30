@@ -302,53 +302,53 @@ PlasmaFrigate_Init_CherenDisguise:
     .balign 4, 0
 
 Movement_063C:
-    Move 63, 1
-    Move 32, 1
-    Move 63, 1
-    Move 33, 1
-    Move 63, 1
-    Move 34, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 13, 9
+    Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
-    Move 13, 8
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
-    Move 12, 9
+    Move MOVEMENT_WALK_UP_8F, 9
     MoveEnd
-    Move 12, 8
+    Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
 Movement_0678:
-    Move 14, 3
-    Move 13, 2
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0688:
-    Move 12, 2
-    Move 34, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0694:
-    Move 12, 2
-    Move 14, 3
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_06A4:
-    Move 13, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_06AC:
-    Move 71, 1
-    Move 14, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_06BC:
-    Move 71, 1
-    Move 15, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 PlasmaFrigate_Npc_CherenMultiBattle:
@@ -480,14 +480,14 @@ L_08AF:
     .balign 4, 0
 
 Movement_08B8:
-    Move 12, 1
-    Move 14, 2
-    Move 13, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_08C8:
-    Move 14, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 PlasmaFrigate_Npc_ZinzolinCheren:
@@ -585,14 +585,14 @@ L_0A3C:
     .balign 4, 0
 
 Movement_0A44:
-    Move 13, 1
-    Move 15, 2
-    Move 12, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0A54:
-    Move 15, 1
-    Move 12, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 L_0A60:
@@ -681,40 +681,40 @@ L_0A60:
     .balign 4, 0
 
 Movement_0BF8:
-    Move 13, 1
-    Move 3, 1
-    Move 71, 1
-    Move 14, 1
-    Move 72, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0C10:
-    Move 2, 1
-    Move 71, 1
-    Move 15, 1
-    Move 72, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0C24:
-    Move 75, 1
-    Move 159, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 Movement_0C30:
-    Move 71, 1
-    Move 12, 1
-    Move 72, 1
-    Move 34, 1
-    Move 35, 1
-    Move 34, 1
-    Move 35, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0C50:
-    Move 184, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END_STOP, 1
     MoveEnd
-    Move 185, 1
-    Move 69, 1
+    Move MOVEMENT_ANIM_WAIT_END_INIT12_ANIM_WAIT_END, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 PlasmaFrigate_Npc_GruntGoGo:
@@ -994,28 +994,28 @@ L_0F99:
     .balign 4, 0
 
 Movement_0FC0:
-    Move 71, 1
-    Move 15, 1
-    Move 72, 1
-    Move 63, 1
-    Move 75, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 15, 4
-    Move 12, 10
-    Move 15, 2
-    Move 12, 4
-    Move 15, 3
-    Move 12, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 12, 1
-    Move 15, 4
-    Move 12, 10
-    Move 15, 2
-    Move 12, 3
-    Move 15, 3
-    Move 32, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 PlasmaFrigate_Trigger_ExitToFrigate12:
@@ -1055,7 +1055,7 @@ L_1053:
     .balign 4, 0
 
 Movement_10A8:
-    Move 12, 2
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 PlasmaFrigate_Trigger_ExitToFrigate2:
@@ -1256,63 +1256,63 @@ L_1375:
 L_1390:
     VMReturn
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_139C:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_13A4:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_13AC:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_13B4:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_13BC:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_13D4:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_13DC:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_13E4:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_13EC:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_13F4:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_1408:
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 Movement_1410:
-    Move 161, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

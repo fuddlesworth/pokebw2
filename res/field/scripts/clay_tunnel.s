@@ -115,47 +115,47 @@ L_01C6:
     VMHalt
 
 Movement_01CC:
-    Move 50, 2
+    Move MOVEMENT_JUMP_UP_1_G8F, 2
     MoveEnd
 
 Movement_01D4:
-    Move 50, 1
-    Move 42, 20
+    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_2F, 20
     MoveEnd
 
 Movement_01E0:
-    Move 13, 10
+    Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
 Movement_01E8:
-    Move 13, 1
-    Move 15, 1
-    Move 13, 10
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
 Movement_01F8:
-    Move 15, 1
-    Move 13, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
 Movement_0204:
-    Move 15, 1
-    Move 13, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
 Movement_0210:
-    Move 15, 2
-    Move 13, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
 Movement_021C:
-    Move 12, 1
-    Move 15, 2
-    Move 13, 10
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 10
     MoveEnd
 
 Movement_022C:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 ClayTunnel_Npc_WorkerDigA:
@@ -301,13 +301,13 @@ ClayTunnel_Event_FadeIn:
     .balign 4, 0
 
 Movement_03E8:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0400:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

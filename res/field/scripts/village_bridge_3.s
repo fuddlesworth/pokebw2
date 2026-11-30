@@ -301,5 +301,5 @@ VillageBridge3_Npc_PokemonCry_3:
     VMHalt
 
 Movement_03C8:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

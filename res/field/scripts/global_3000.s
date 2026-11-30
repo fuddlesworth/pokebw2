@@ -1094,7 +1094,7 @@ L_1084:
     .balign 4, 0
 
 Movement_1088:
-    Move 101, 1
+    Move MOVEMENT_EXCLAMATION_MARK_2, 1
     MoveEnd
 
 Trainer_Global_Clash:

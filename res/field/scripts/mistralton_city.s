@@ -597,91 +597,91 @@ MistraltonCity_Npc_GreenhouseWorker:
     .balign 4, 0
 
 Movement_0914:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_091C:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0928:
-    Move 75, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0934:
-    Move 12, 9
-    Move 14, 4
+    Move MOVEMENT_WALK_UP_8F, 9
+    Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
 Movement_0940:
-    Move 15, 4
-    Move 13, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
 Movement_094C:
-    Move 15, 5
-    Move 13, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 Movement_0958:
-    Move 18, 7
+    Move MOVEMENT_WALK_LEFT_4F, 7
     MoveEnd
 
 Movement_0960:
-    Move 14, 7
+    Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
 Movement_0968:
-    Move 14, 7
+    Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
 Movement_0970:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0978:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0980:
-    Move 79, 7
+    Move MOVEMENT_WALK_DOWN_3F, 7
     MoveEnd
 
 Movement_0988:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0990:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 30, 1
+    Move MOVEMENT_STAY_WALK_LEFT_16F, 1
     MoveEnd
 
 Movement_09A8:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_09B0:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_09B8:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 MistraltonCity_Npc_FunfestMission:

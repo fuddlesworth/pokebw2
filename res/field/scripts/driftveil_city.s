@@ -144,25 +144,25 @@ DriftveilCity_Init_ClayScene:
     .balign 4, 0
 
 Movement_0274:
-    Move 75, 1
-    Move 12, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0280:
-    Move 12, 2
-    Move 35, 1
-    Move 63, 1
-    Move 33, 1
-    Move 63, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_029C:
-    Move 13, 2
-    Move 14, 6
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
-    Move 14, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 DriftveilCity_Trigger_TeamPlasmaArrival:
@@ -268,39 +268,39 @@ L_0304:
     .balign 4, 0
 
 Movement_04A4:
-    Move 75, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04B0:
-    Move 71, 1
-    Move 17, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_04C0:
-    Move 71, 1
-    Move 18, 2
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_4F, 2
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_04D0:
-    Move 0, 1
-    Move 71, 1
-    Move 17, 1
-    Move 72, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
     VMStackAdd
     VMReturn
-    Move 15, 4
-    Move 12, 3
-    Move 15, 12
-    Move 34, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 12
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 12, 6
-    Move 15, 4
-    Move 12, 3
-    Move 15, 11
+    Move MOVEMENT_WALK_UP_8F, 6
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 11
     MoveEnd
 
 DriftveilCity_Trigger_RoodInvite:
@@ -381,19 +381,19 @@ L_0644:
     .balign 4, 0
 
 Movement_064C:
-    Move 13, 1
-    Move 15, 3
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_065C:
-    Move 15, 3
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0668:
-    Move 15, 3
-    Move 12, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 DriftveilCity_Npc_Rival:
@@ -489,16 +489,16 @@ L_072F:
     .balign 4, 0
 
 Movement_07DC:
-    Move 19, 10
+    Move MOVEMENT_WALK_RIGHT_4F, 10
     MoveEnd
 
 Movement_07E4:
-    Move 12, 2
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_07EC:
-    Move 15, 2
-    Move 12, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 DriftveilCity_Npc_ExTeamPlasma:
@@ -1006,56 +1006,56 @@ L_0DA0:
     .balign 4, 0
 
 Movement_0DCC:
-    Move 32, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0DD8:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0DEC:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0DF4:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0E24:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0E2C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0E34:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0E3C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0E44:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

@@ -281,90 +281,90 @@ PokestarStudios_Init_FilmingStudio:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 15, 1
-    Move 12, 18
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 18
     MoveEnd
-    Move 12, 18
+    Move MOVEMENT_WALK_UP_8F, 18
     MoveEnd
-    Move 14, 1
-    Move 12, 18
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 18
     MoveEnd
 
 Movement_04E8:
-    Move 12, 1
-    Move 15, 4
-    Move 12, 5
-    Move 15, 10
-    Move 12, 6
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 5
+    Move MOVEMENT_WALK_RIGHT_8F, 10
+    Move MOVEMENT_WALK_UP_8F, 6
     MoveEnd
 
 Movement_0500:
-    Move 12, 3
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 Movement_0508:
-    Move 15, 4
-    Move 12, 5
-    Move 15, 10
-    Move 12, 6
-    Move 15, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 5
+    Move MOVEMENT_WALK_RIGHT_8F, 10
+    Move MOVEMENT_WALK_UP_8F, 6
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0524:
-    Move 12, 2
-    Move 69, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0530:
-    Move 13, 9
-    Move 34, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_053C:
-    Move 14, 10
-    Move 12, 3
-    Move 14, 15
-    Move 32, 1
+    Move MOVEMENT_WALK_LEFT_8F, 10
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 15
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0550:
-    Move 71, 1
-    Move 12, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0560:
-    Move 13, 8
-    Move 14, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_DOWN_8F, 8
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0570:
-    Move 14, 9
-    Move 12, 3
-    Move 14, 16
-    Move 32, 1
+    Move MOVEMENT_WALK_LEFT_8F, 9
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 16
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0584:
-    Move 12, 3
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 Movement_058C:
-    Move 12, 1
-    Move 15, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_059C:
-    Move 12, 3
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
-    Move 34, 1
-    Move 62, 1
-    Move 35, 1
-    Move 62, 1
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 PokestarStudios_Init_SpecialDayScene:
@@ -502,68 +502,68 @@ PokestarStudios_Init_SpecialDayScene:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
-    Move 15, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
-    Move 13, 1
-    Move 14, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
-    Move 13, 6
-    Move 14, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_DOWN_8F, 6
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
-    Move 13, 7
+    Move MOVEMENT_WALK_DOWN_8F, 7
     MoveEnd
 
 Movement_0884:
-    Move 14, 4
-    Move 1, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0890:
-    Move 14, 4
-    Move 1, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_089C:
-    Move 12, 3
-    Move 14, 4
-    Move 12, 5
-    Move 3, 1
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 5
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_08B0:
-    Move 14, 1
-    Move 12, 3
-    Move 14, 4
-    Move 12, 4
-    Move 3, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_08C8:
-    Move 12, 2
-    Move 2, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_08D4:
-    Move 12, 3
-    Move 3, 1
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_08E0:
-    Move 15, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_08EC:
-    Move 12, 2
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_08F4:
-    Move 14, 2
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 PokestarStudios_Npc_ArtistWhy:
@@ -1071,68 +1071,68 @@ PokestarStudios_Bg_MovieSet:
     .balign 4, 0
 
 Movement_0DF8:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0E00:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0E08:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0E10:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 9, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
 
 Movement_0E20:
-    Move 8, 1
+    Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
-    Move 11, 1
+    Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
-    Move 10, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0E58:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0E60:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0E68:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0E70:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0E78:
-    Move 36, 4
+    Move MOVEMENT_STAY_WALK_UP_4F, 4
     MoveEnd
 
 Movement_0E80:
-    Move 48, 2
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 2
     MoveEnd
 
 Movement_0E88:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

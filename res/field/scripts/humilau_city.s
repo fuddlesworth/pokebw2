@@ -148,22 +148,22 @@ L_0203:
     .balign 4, 0
 
 Movement_0220:
-    Move 15, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
 Movement_0228:
-    Move 13, 1
-    Move 15, 2
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
 Movement_0234:
-    Move 15, 1
-    Move 13, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
 Movement_0240:
-    Move 15, 1
-    Move 13, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 HumilauCity_Init_MarlonTalk:
@@ -235,8 +235,8 @@ L_031D:
     VMHalt
 
 Movement_0388:
-    Move 13, 3
-    Move 35, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 HumilauCity_Npc_DnaSplicers:
@@ -522,72 +522,72 @@ HumilauCity_Sign_Gym:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0768:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0770:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0778:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0780:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0788:
-    Move 15, 7
-    Move 13, 1
-    Move 15, 2
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 7
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_079C:
-    Move 15, 7
-    Move 13, 1
-    Move 15, 3
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 7
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_07B0:
-    Move 15, 7
-    Move 12, 1
-    Move 15, 3
-    Move 13, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 7
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_07C4:
-    Move 15, 9
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 9
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_07D0:
-    Move 14, 2
-    Move 12, 1
-    Move 14, 7
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
 Movement_07E0:
-    Move 14, 3
-    Move 12, 1
-    Move 14, 7
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
 Movement_07F0:
-    Move 12, 1
-    Move 14, 3
-    Move 13, 1
-    Move 14, 7
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
 Movement_0804:
-    Move 14, 9
+    Move MOVEMENT_WALK_LEFT_8F, 9
     MoveEnd
 
 HumilauCity_Npc_LadyClothes:

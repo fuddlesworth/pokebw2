@@ -27,7 +27,7 @@ IcebergChamber_Trigger_WarpOut:
     .balign 4, 0
 
 Movement_0048:
-    Move 9, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
 
 IcebergChamber_Event_FadeIn:
@@ -42,7 +42,7 @@ IcebergChamber_Event_FadeIn:
     .balign 4, 0
 
 Movement_0068:
-    Move 8, 2
+    Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
 IcebergChamber_Bg_Inscription:
@@ -162,17 +162,17 @@ L_01C5:
     .balign 4, 0
 
 Movement_01CC:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_01D4:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_01DC:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_01E4:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

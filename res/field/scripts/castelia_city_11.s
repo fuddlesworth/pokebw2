@@ -139,22 +139,22 @@ L_01E8:
     VMHalt
 
 Movement_0204:
-    Move 35, 1
-    Move 1, 1
-    Move 71, 1
-    Move 12, 1
-    Move 72, 1
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0220:
-    Move 13, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_022C:
-    Move 14, 2
-    Move 3, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 CasteliaCity11_Npc_AttendantRoyalUnova:
@@ -301,16 +301,16 @@ L_0424:
     .balign 4, 0
 
 Movement_042C:
-    Move 1, 1
-    Move 71, 1
-    Move 12, 1
-    Move 72, 1
-    Move 33, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0444:
-    Move 65, 1
-    Move 15, 3
+    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
 L_0450:
@@ -353,11 +353,11 @@ L_04BD:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_Ticket1000Would, 0, 2, 0
     VMReturn
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd

@@ -131,18 +131,18 @@ L_0205:
     .balign 4, 0
 
 Movement_0250:
-    Move 15, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 
 Movement_0258:
-    Move 12, 2
-    Move 15, 3
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
 Movement_0264:
-    Move 13, 1
-    Move 14, 5
-    Move 13, 6
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 5
+    Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
     VMStackMul
     VMNop2
@@ -229,54 +229,54 @@ L_037D:
     .balign 4, 0
 
 Movement_03C0:
-    Move 14, 1
-    Move 63, 1
-    Move 13, 1
-    Move 14, 1
-    Move 32, 1
-    Move 14, 1
-    Move 12, 1
-    Move 35, 1
-    Move 13, 1
-    Move 15, 3
-    Move 12, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_03F4:
-    Move 14, 1
-    Move 63, 1
-    Move 12, 1
-    Move 14, 1
-    Move 33, 1
-    Move 14, 1
-    Move 13, 1
-    Move 35, 1
-    Move 12, 1
-    Move 15, 3
-    Move 13, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0428:
-    Move 14, 1
-    Move 63, 1
-    Move 12, 1
-    Move 14, 1
-    Move 33, 1
-    Move 14, 1
-    Move 13, 1
-    Move 35, 1
-    Move 13, 1
-    Move 15, 1
-    Move 32, 1
-    Move 15, 2
-    Move 12, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0464:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Route19_Trigger_AlderFarewell:
@@ -351,12 +351,12 @@ Route19_Trigger_AlderFarewell:
     .balign 4, 0
 
 Movement_05A8:
-    Move 100, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
 
 Movement_05B0:
-    Move 15, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Route19_Event_Unused:
@@ -364,8 +364,8 @@ Route19_Event_Unused:
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
-    Move 13, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route19_Npc_YoungsterLedge:
@@ -492,27 +492,27 @@ Route19_Sign_TrainerTips:
     .balign 4, 0
 
 Movement_0740:
-    Move 58, 1
-    Move 10, 1
-    Move 2, 1
+    Move MOVEMENT_WAIT_1F, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_0750:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0758:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0768:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
@@ -521,23 +521,23 @@ Movement_0768:
     .balign 4, 0
 
 Movement_0788:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0790:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0798:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_07A0:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_07A8:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

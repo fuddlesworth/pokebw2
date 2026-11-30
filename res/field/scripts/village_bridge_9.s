@@ -44,9 +44,9 @@ VillageBridge9_Init_Cutscene:
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
@@ -55,17 +55,17 @@ VillageBridge9_Init_Cutscene:
     .balign 4, 0
 
 Movement_00E4:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_00EC:
-    Move 51, 2
+    Move MOVEMENT_JUMP_DOWN_1_G8F, 2
     MoveEnd
 
 Movement_00F4:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_00FC:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

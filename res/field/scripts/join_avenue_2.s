@@ -732,28 +732,28 @@ L_0BCB:
     .balign 4, 0
 
 Movement_0C04:
-    Move 15, 1
-    Move 2, 1
-    Move 63, 1
-    Move 1, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_FACE_DOWN, 2
     MoveEnd
 
 Movement_0C18:
-    Move 13, 9
-    Move 69, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0C24:
-    Move 14, 1
-    Move 13, 9
-    Move 69, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0C34:
-    Move 63, 1
-    Move 15, 1
-    Move 13, 9
-    Move 69, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_0C48:
@@ -763,27 +763,27 @@ L_0C48:
     VMReturn
 
 Movement_0C5C:
-    Move 13, 1
-    Move 15, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0C68:
-    Move 63, 1
-    Move 2, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_0C74:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_0C7C:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_0C84:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0C8C:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd

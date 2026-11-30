@@ -73,11 +73,11 @@ L_00DC:
     VMHalt
 
 Movement_010C:
-    Move 15, 12
+    Move MOVEMENT_WALK_RIGHT_8F, 12
     MoveEnd
 
 Movement_0114:
-    Move 15, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 
 CasteliaCity_Trigger_IrisHurry:
@@ -100,7 +100,7 @@ CasteliaCity_Trigger_IrisHurry:
     .balign 4, 0
 
 Movement_015C:
-    Move 13, 8
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 CasteliaCity_Init_WelcomeToCastelia:
@@ -620,135 +620,135 @@ CasteliaCity_Sign_BattleCompany:
     .balign 4, 0
 
 Movement_08D8:
-    Move 14, 5
-    Move 13, 2
+    Move MOVEMENT_WALK_LEFT_8F, 5
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_08E4:
-    Move 14, 4
-    Move 13, 2
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_08F0:
-    Move 14, 3
-    Move 13, 2
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_08FC:
-    Move 14, 2
-    Move 13, 2
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_0908:
-    Move 14, 1
-    Move 13, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_0914:
-    Move 13, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_091C:
-    Move 15, 1
-    Move 13, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_0928:
-    Move 15, 2
-    Move 13, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_0934:
-    Move 15, 3
-    Move 13, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_0940:
-    Move 12, 2
-    Move 15, 5
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0950:
-    Move 12, 2
-    Move 15, 4
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0960:
-    Move 12, 2
-    Move 15, 3
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0970:
-    Move 12, 2
-    Move 15, 2
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0980:
-    Move 12, 2
-    Move 15, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0990:
-    Move 12, 2
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_099C:
-    Move 12, 2
-    Move 14, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_09AC:
-    Move 12, 2
-    Move 14, 2
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_09BC:
-    Move 12, 2
-    Move 14, 3
-    Move 33, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0A0C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0A2C:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 CasteliaCity_Npc_ClerkFLiveAmongPeople:

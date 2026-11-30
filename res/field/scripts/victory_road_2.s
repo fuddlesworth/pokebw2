@@ -22,5 +22,5 @@ VictoryRoad2_Trigger_EnterLeague:
     VMHalt
 
 Movement_0050:
-    Move 12, 8
+    Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd

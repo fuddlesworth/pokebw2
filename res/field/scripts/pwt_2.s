@@ -353,59 +353,59 @@ PWT2_Npc_Model75B:
     .balign 4, 0
 
 Movement_04BC:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04C4:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_04CC:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_04D4:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_04DC:
-    Move 12, 11
+    Move MOVEMENT_WALK_UP_8F, 11
     MoveEnd
 
 Movement_04E4:
-    Move 12, 5
+    Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
 Movement_04EC:
-    Move 12, 1
-    Move 15, 1
-    Move 34, 1
-    Move 63, 6
-    Move 14, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
+    Move MOVEMENT_WAIT_16F, 6
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0508:
-    Move 12, 11
-    Move 15, 1
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 11
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0518:
-    Move 12, 6
-    Move 14, 2
-    Move 32, 1
+    Move MOVEMENT_WALK_UP_8F, 6
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0528:
-    Move 12, 5
+    Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
 Movement_0530:
-    Move 12, 5
-    Move 34, 1
+    Move MOVEMENT_WALK_UP_8F, 5
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_053C:
-    Move 13, 6
+    Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd

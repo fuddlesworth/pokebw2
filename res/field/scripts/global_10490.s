@@ -191,7 +191,7 @@ EntreeForest_Global_TriggerChangeMapA:
     VMHalt
 
 Movement_025C:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 EntreeForest_Global_TriggerChangeMapB:
@@ -205,7 +205,7 @@ EntreeForest_Global_TriggerChangeMapB:
     .balign 4, 0
 
 Movement_027C:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 EntreeForest_Global_TriggerChangeMapC:
@@ -219,7 +219,7 @@ EntreeForest_Global_TriggerChangeMapC:
     .balign 4, 0
 
 Movement_029C:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 EntreeForest_Global_TriggerChangeMapD:
@@ -233,5 +233,5 @@ EntreeForest_Global_TriggerChangeMapD:
     .balign 4, 0
 
 Movement_02BC:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd

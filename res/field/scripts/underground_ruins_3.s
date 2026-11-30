@@ -23,7 +23,7 @@ UndergroundRuins3_Trigger_ExitToRuins:
     VMHalt
 
 Movement_0044:
-    Move 9, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
 
 UndergroundRuins3_Event_FadeIn:
@@ -38,7 +38,7 @@ UndergroundRuins3_Event_FadeIn:
     .balign 4, 0
 
 Movement_0064:
-    Move 8, 2
+    Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
 UndergroundRuins3_Bg_ChamberMoon:

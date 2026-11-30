@@ -128,25 +128,25 @@ AspertiaCityPokemonCenter_Event_BiancaTutorial:
     VMHalt
 
 Movement_024C:
-    Move 12, 4
-    Move 14, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_025C:
-    Move 14, 3
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
     VMStackDiv
     VMReturn
     VMStackSub
     VMReturn
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0278:
-    Move 14, 2
-    Move 13, 3
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
 AspertiaCityPokemonCenter_Npc_NurseCounterRight:
@@ -178,44 +178,44 @@ AspertiaCityPokemonCenter_Npc_NurseCounterLeft:
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_02E8:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0300:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0308:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0310:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0318:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0320:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0330:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     VMStackMul
     VMNop2
@@ -226,20 +226,20 @@ Movement_0330:
     VMNop
     ActorCommandWait
     VMReturn
-    Move 100, 1
-    Move 62, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_WAIT_15F, 1
     MoveEnd
 
 Movement_0360:
-    Move 102, 1
+    Move MOVEMENT_STAY_WALK_16F_41F, 1
     MoveEnd
 
 Movement_0368:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_0370:
-    Move 104, 1
+    Move MOVEMENT_STEP_DOWN_FACE_RIGHT_8F, 1
     MoveEnd
 
 L_0378:
@@ -258,11 +258,11 @@ L_0378:
     .balign 4, 0
 
 Movement_03A4:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_03AC:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 AspertiaCityPokemonCenter_Npc_PersonNature:

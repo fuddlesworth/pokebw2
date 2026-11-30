@@ -456,7 +456,7 @@ L_05DD:
     .balign 4, 0
 
 Movement_05E4:
-    Move 154, 1
+    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 
 ItemGet_Global_FindNote:

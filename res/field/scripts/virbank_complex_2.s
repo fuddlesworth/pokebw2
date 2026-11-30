@@ -548,84 +548,84 @@ L_075C:
     .balign 4, 0
 
 Movement_0780:
-    Move 15, 1
-    Move 13, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 Movement_078C:
-    Move 13, 8
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 Movement_0794:
-    Move 15, 1
-    Move 13, 1
-    Move 15, 6
-    Move 13, 5
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
 Movement_07A8:
-    Move 13, 1
-    Move 15, 7
-    Move 13, 5
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 7
+    Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
 Movement_07B8:
-    Move 15, 1
-    Move 13, 2
-    Move 15, 6
-    Move 13, 5
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 5
     MoveEnd
 
 Movement_07CC:
-    Move 14, 1
-    Move 12, 1
-    Move 14, 3
-    Move 12, 8
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
 
 Movement_07E0:
-    Move 12, 1
-    Move 14, 4
-    Move 12, 8
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 8
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0830:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0838:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0840:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0848:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0850:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 VirbankComplex2_Npc_HabitatBacker:

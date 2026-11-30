@@ -77,7 +77,7 @@ RoyalUnova_Event_CruiseEnd:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 RoyalUnova_Npc_TrainerCount:
@@ -608,7 +608,7 @@ L_07CB:
     .balign 4, 0
 
 Movement_07D4:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 RoyalUnova_Event_DepartToCastelia:
@@ -657,19 +657,19 @@ L_086E:
     .balign 4, 0
 
 Movement_0884:
-    Move 33, 1
-    Move 12, 8
-    Move 2, 1
-    Move 71, 1
-    Move 15, 1
-    Move 63, 1
-    Move 72, 1
-    Move 14, 1
-    Move 12, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 8
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_08AC:
-    Move 63, 1
-    Move 12, 12
-    Move 1, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_UP_8F, 12
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd

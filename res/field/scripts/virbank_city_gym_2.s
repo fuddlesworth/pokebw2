@@ -507,78 +507,78 @@ L_0696:
     .balign 4, 0
 
 Movement_06C0:
-    Move 14, 9
+    Move MOVEMENT_WALK_LEFT_8F, 9
     MoveEnd
 
 Movement_06C8:
-    Move 14, 8
+    Move MOVEMENT_WALK_LEFT_8F, 8
     MoveEnd
 
 Movement_06D0:
-    Move 15, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 10
     MoveEnd
 
 Movement_06D8:
-    Move 15, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 9
     MoveEnd
 
 Movement_06E0:
-    Move 14, 1
-    Move 13, 1
-    Move 14, 3
-    Move 13, 2
-    Move 34, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_06F8:
-    Move 14, 1
-    Move 13, 1
-    Move 14, 4
-    Move 13, 2
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0710:
-    Move 15, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 10
     MoveEnd
 
 Movement_0718:
-    Move 13, 1
-    Move 15, 10
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 10
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0744:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0754:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_075C:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0774:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_077C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

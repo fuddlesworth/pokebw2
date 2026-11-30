@@ -42,7 +42,7 @@ PokestarStudios5_Event_FirstClassDressingRoom:
     .balign 4, 0
 
 Movement_008C:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 PokestarStudios5_Npc_TopStarA:

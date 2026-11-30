@@ -142,87 +142,87 @@ NacreneCity11_Event_LenoraBurghCutscene:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_02C8:
-    Move 12, 6
+    Move MOVEMENT_WALK_UP_8F, 6
     MoveEnd
-    Move 9, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_02F8:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0300:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0308:
-    Move 29, 1
+    Move MOVEMENT_STAY_WALK_DOWN_16F, 1
     MoveEnd
 
 Movement_0310:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0318:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0320:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0328:
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move 71, 1
-    Move 169, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_STAY_WALK_22F_INIT, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0340:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0348:
-    Move 13, 4
+    Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
 Movement_0350:
-    Move 13, 6
+    Move MOVEMENT_WALK_DOWN_8F, 6
     MoveEnd
 
 Movement_0358:
-    Move 14, 2
-    Move 13, 3
-    Move 35, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0368:
-    Move 13, 1
-    Move 15, 1
-    Move 13, 1
-    Move 9, 1
-    Move 65, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
+    Move MOVEMENT_RISE_INIT, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd

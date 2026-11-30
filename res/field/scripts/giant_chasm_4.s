@@ -238,80 +238,80 @@ L_02EE:
     .balign 4, 0
 
 Movement_04A4:
-    Move 1, 1
-    Move 100, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
 
 Movement_04B0:
-    Move 71, 1
-    Move 17, 1
-    Move 73, 1
-    Move 17, 1
-    Move 74, 1
-    Move 72, 1
-    Move 13, 2
-    Move 14, 6
-    Move 13, 4
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
 Movement_04D8:
-    Move 71, 1
-    Move 17, 1
-    Move 73, 1
-    Move 17, 1
-    Move 74, 1
-    Move 72, 1
-    Move 13, 2
-    Move 14, 9
-    Move 13, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 9
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0500:
-    Move 13, 2
-    Move 14, 1
-    Move 13, 2
-    Move 35, 0
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 0
     MoveEnd
 
 Movement_0514:
-    Move 12, 1
-    Move 35, 0
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 0
     MoveEnd
 
 Movement_0520:
-    Move 12, 2
-    Move 15, 1
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0530:
-    Move 71, 1
-    Move 11, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_16F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0540:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_054C:
-    Move 33, 1
-    Move 159, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 Movement_0558:
-    Move 16, 1
-    Move 19, 2
-    Move 16, 5
-    Move 19, 4
-    Move 16, 2
-    Move 71, 1
-    Move 16, 1
-    Move 73, 1
-    Move 16, 3
-    Move 74, 1
-    Move 72, 1
+    Move MOVEMENT_WALK_UP_4F, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 2
+    Move MOVEMENT_WALK_UP_4F, 5
+    Move MOVEMENT_WALK_RIGHT_4F, 4
+    Move MOVEMENT_WALK_UP_4F, 2
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_4F, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_UP_4F, 3
+    Move MOVEMENT_WALK_UP_6F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 GiantChasm4_Npc_Rood:
@@ -427,46 +427,46 @@ GiantChasm4_Npc_PlasmaGruntFreeze:
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_06D4:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_06DC:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_06E4:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_06EC:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_06F4:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_06FC:
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

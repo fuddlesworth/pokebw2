@@ -140,11 +140,11 @@ L_01C7:
     .balign 4, 0
 
 Movement_01D0:
-    Move 4, 1
-    Move 8, 2
+    Move MOVEMENT_WALK_UP_32F, 1
+    Move MOVEMENT_WALK_UP_16F, 2
     MoveEnd
 
 Movement_01DC:
-    Move 7, 1
-    Move 11, 2
+    Move MOVEMENT_WALK_RIGHT_32F, 1
+    Move MOVEMENT_WALK_RIGHT_16F, 2
     MoveEnd

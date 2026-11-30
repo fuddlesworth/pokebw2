@@ -273,54 +273,54 @@ L_034F:
     .balign 4, 0
 
 Movement_04AC:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_04B4:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_04BC:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_04C4:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_04CC:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_04D4:
-    Move 15, 1
-    Move 14, 1
-    Move 13, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
 Movement_04E4:
-    Move 15, 1
-    Move 63, 1
-    Move 15, 1
-    Move 13, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
 Movement_04F8:
-    Move 15, 1
-    Move 13, 9
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 9
     MoveEnd
 
 Movement_0504:
-    Move 63, 2
-    Move 1, 1
+    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0510:
-    Move 13, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 Movement_0518:
-    Move 13, 2
+    Move MOVEMENT_WALK_DOWN_8F, 2
     MoveEnd
 
 JoinAvenue_Npc_AceTrainerF:
@@ -410,18 +410,18 @@ L_0640:
     .balign 4, 0
 
 Movement_0648:
-    Move 63, 2
-    Move 14, 4
+    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
 Movement_0654:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_065C:
-    Move 14, 4
-    Move 63, 1
-    Move 69, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 JoinAvenue_Npc_AceTrainerM:
@@ -798,23 +798,23 @@ L_0C19:
     .balign 4, 0
 
 Movement_0D20:
-    Move 12, 7
+    Move MOVEMENT_WALK_UP_8F, 7
     MoveEnd
 
 Movement_0D28:
-    Move 12, 5
+    Move MOVEMENT_WALK_UP_8F, 5
     MoveEnd
 
 Movement_0D30:
-    Move 1, 1
-    Move 61, 1
-    Move 2, 1
-    Move 61, 1
-    Move 0, 1
-    Move 61, 1
-    Move 3, 1
-    Move 61, 1
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 JoinAvenue_Event_Unused:

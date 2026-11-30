@@ -90,5 +90,5 @@ L_0125:
     .balign 4, 0
 
 Movement_0128:
-    Move 49, 2
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 2
     MoveEnd

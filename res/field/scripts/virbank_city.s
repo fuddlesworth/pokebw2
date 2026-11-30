@@ -107,36 +107,36 @@ VirbankCity_Trigger_RoxieIntro:
     .balign 4, 0
 
 Movement_01E8:
-    Move 15, 5
-    Move 12, 10
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_WALK_UP_8F, 10
     MoveEnd
-    Move 39, 4
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
     MoveEnd
 
 Movement_01FC:
-    Move 13, 8
+    Move MOVEMENT_WALK_DOWN_8F, 8
     MoveEnd
 
 Movement_0204:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_020C:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0214:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_021C:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_022C:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
@@ -145,35 +145,35 @@ Movement_022C:
     .balign 4, 0
 
 Movement_023C:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0244:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_024C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0254:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_025C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0264:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
 
 Movement_0274:
-    Move 161, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
-    Move 160, 1
+    Move MOVEMENT_STAY_IDLE_8F, 1
     MoveEnd
 
 VirbankCity_Npc_Roughneck:
@@ -358,35 +358,35 @@ L_04B9:
     .balign 4, 0
 
 Movement_04C4:
-    Move 2, 1
-    Move 75, 1
-    Move 14, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_04D4:
-    Move 2, 1
-    Move 75, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_04E0:
-    Move 3, 1
-    Move 75, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_04EC:
-    Move 3, 1
-    Move 75, 1
-    Move 15, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04FC:
-    Move 15, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0508:
-    Move 14, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 VirbankCity_Trigger_Xtransceiver:
@@ -649,58 +649,58 @@ L_0929:
     .balign 4, 0
 
 Movement_0930:
-    Move 17, 1
-    Move 18, 5
-    Move 10, 1
-    Move 63, 2
-    Move 3, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_LEFT_4F, 5
+    Move MOVEMENT_WALK_LEFT_16F, 1
+    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
-    Move 13, 1
-    Move 15, 3
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
-    Move 14, 8
+    Move MOVEMENT_WALK_LEFT_8F, 8
     MoveEnd
-    Move 79, 2
+    Move MOVEMENT_WALK_DOWN_3F, 2
     MoveEnd
-    Move 14, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
     VMStackDiv
     VMSleep 12
     VMHalt
     .byte 0xfe
     .balign 4, 0
-    Move 12, 1
-    Move 69, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0988:
-    Move 100, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
     MoveEnd
 
 Movement_0990:
-    Move 71, 1
-    Move 18, 1
-    Move 72, 1
-    Move 1, 1
-    Move 71, 1
-    Move 16, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_4F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_09B0:
-    Move 71, 1
-    Move 11, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_16F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_09C0:
-    Move 38, 4
-    Move 18, 1
+    Move MOVEMENT_STAY_WALK_LEFT_4F, 4
+    Move MOVEMENT_WALK_LEFT_4F, 1
     MoveEnd
 
 Movement_09CC:
-    Move 18, 2
+    Move MOVEMENT_WALK_LEFT_4F, 2
     MoveEnd
 
 VirbankCity_Sign_City:

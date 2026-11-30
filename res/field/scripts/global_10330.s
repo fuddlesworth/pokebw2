@@ -1987,19 +1987,19 @@ L_1F21:
     .balign 4, 0
 
 Movement_1F3C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_1F44:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_1F4C:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_1F54:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 L_1F5C:
@@ -2043,7 +2043,7 @@ L_1FF1:
     .balign 4, 0
 
 Movement_1FF4:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 L_1FFC:
@@ -2067,7 +2067,7 @@ L_2045:
     .balign 4, 0
 
 Movement_2048:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 L_2050:
@@ -2158,28 +2158,28 @@ L_2193:
     .balign 4, 0
 
 Movement_219C:
-    Move 15, 6
-    Move 13, 2
-    Move 15, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
 Movement_21AC:
-    Move 15, 6
-    Move 13, 4
-    Move 15, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
 Movement_21BC:
-    Move 15, 6
-    Move 13, 3
-    Move 15, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
 
 Movement_21CC:
-    Move 15, 6
-    Move 13, 4
-    Move 15, 5
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_DOWN_8F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 L_21E0:
@@ -2291,31 +2291,31 @@ L_2353:
     .balign 4, 0
 
 Movement_2364:
-    Move 14, 3
-    Move 12, 2
-    Move 14, 6
-    Move 69, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 6
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_2378:
-    Move 14, 3
-    Move 12, 4
-    Move 14, 6
-    Move 69, 1
+    Move MOVEMENT_WALK_LEFT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_WALK_LEFT_8F, 6
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_238C:
-    Move 14, 2
-    Move 12, 3
-    Move 14, 6
-    Move 69, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 6
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_23A0:
-    Move 14, 5
-    Move 12, 4
-    Move 14, 6
-    Move 69, 1
+    Move MOVEMENT_WALK_LEFT_8F, 5
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_WALK_LEFT_8F, 6
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_23B4:
@@ -2424,117 +2424,117 @@ L_254B:
     .balign 4, 0
 
 Movement_2578:
-    Move 15, 5
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_2584:
-    Move 15, 5
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_2590:
-    Move 15, 5
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_259C:
-    Move 13, 1
-    Move 15, 2
-    Move 12, 1
-    Move 15, 3
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_25B4:
-    Move 13, 2
-    Move 15, 2
-    Move 12, 2
-    Move 15, 3
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_25CC:
-    Move 13, 1
-    Move 15, 4
-    Move 12, 2
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_25E4:
-    Move 12, 1
-    Move 15, 4
-    Move 12, 2
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_25FC:
-    Move 15, 5
-    Move 12, 2
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_2610:
-    Move 63, 4
-    Move 15, 3
-    Move 12, 2
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WAIT_16F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_2630:
-    Move 63, 6
-    Move 15, 3
-    Move 12, 2
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WAIT_16F, 6
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_2648:
-    Move 15, 1
-    Move 13, 1
-    Move 15, 4
-    Move 12, 1
-    Move 63, 1
-    Move 12, 1
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_266C:
-    Move 15, 1
-    Move 12, 1
-    Move 15, 4
-    Move 12, 1
-    Move 60, 4
-    Move 12, 1
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_2690:
-    Move 15, 6
-    Move 12, 1
-    Move 60, 4
-    Move 12, 1
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_26AC:
-    Move 60, 6
-    Move 12, 1
-    Move 15, 3
-    Move 12, 1
-    Move 60, 4
-    Move 12, 1
-    Move 60, 4
-    Move 69, 1
+    Move MOVEMENT_WAIT_4F, 6
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 3
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_26D0:
@@ -2610,41 +2610,41 @@ L_2824:
     .balign 4, 0
 
 Movement_2834:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_283C:
-    Move 60, 5
-    Move 63, 5
-    Move 33, 1
-    Move 63, 1
-    Move 34, 1
+    Move MOVEMENT_WAIT_4F, 5
+    Move MOVEMENT_WAIT_16F, 5
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_2854:
-    Move 70, 1
-    Move 60, 4
-    Move 13, 3
-    Move 14, 5
-    Move 12, 1
-    Move 35, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 5
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_2870:
-    Move 60, 5
-    Move 70, 1
-    Move 60, 4
-    Move 13, 3
-    Move 14, 6
-    Move 12, 1
-    Move 35, 1
+    Move MOVEMENT_WAIT_4F, 5
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_WAIT_4F, 4
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 6
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_2890:
-    Move 14, 2
-    Move 12, 3
-    Move 14, 5
-    Move 69, 1
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 5
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 L_28A4:

@@ -4085,7 +4085,7 @@ L_2FEB:
     .balign 4, 0
 
 Movement_3018:
-    Move 154, 1
+    Move MOVEMENT_WALK_DOWN_16F_FAST_ANIM, 1
     MoveEnd
 
 L_3020:

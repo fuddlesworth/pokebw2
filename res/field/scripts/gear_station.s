@@ -34,7 +34,7 @@ GearStation_Init_PlaceName:
     VMHalt
 
 Movement_006C:
-    Move 14, 10
+    Move MOVEMENT_WALK_LEFT_8F, 10
     MoveEnd
 
 GearStation_Trigger_WarpToNimbasa:
@@ -51,7 +51,7 @@ GearStation_Trigger_WarpToNimbasa:
     .balign 4, 0
 
 Movement_00A0:
-    Move 15, 8
+    Move MOVEMENT_WALK_RIGHT_8F, 8
     MoveEnd
 
 GearStation_Npc_DepotAgentA:

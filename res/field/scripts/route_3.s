@@ -45,11 +45,11 @@ L_0078:
     VMHalt
 
 Movement_0090:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0098:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Route3_Sign_Route3:

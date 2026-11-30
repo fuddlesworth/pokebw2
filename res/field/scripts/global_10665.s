@@ -600,69 +600,69 @@ L_0A7C:
     .balign 4, 0
 
 Movement_0A84:
-    Move 14, 6
+    Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
 
 Movement_0A8C:
-    Move 15, 6
-    Move 23, 4
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_RIGHT_2F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0A9C:
-    Move 14, 7
+    Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
 Movement_0AA4:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0AAC:
-    Move 14, 6
+    Move MOVEMENT_WALK_LEFT_8F, 6
     MoveEnd
 
 Movement_0AB4:
-    Move 15, 6
-    Move 23, 4
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 6
+    Move MOVEMENT_WALK_RIGHT_2F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0AC4:
-    Move 14, 7
+    Move MOVEMENT_WALK_LEFT_8F, 7
     MoveEnd
 
 Movement_0ACC:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0AD4:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0ADC:
-    Move 70, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0AE4:
-    Move 14, 17
+    Move MOVEMENT_WALK_LEFT_8F, 17
     MoveEnd
 
 Movement_0AEC:
-    Move 15, 17
+    Move MOVEMENT_WALK_RIGHT_8F, 17
     MoveEnd
 
 Movement_0AF4:
-    Move 15, 7
+    Move MOVEMENT_WALK_RIGHT_8F, 7
     MoveEnd
 
 Movement_0AFC:
-    Move 63, 1
-    Move 170, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_SET_ANIM10, 1
     MoveEnd
 
 Movement_0B08:
-    Move 63, 1
-    Move 169, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_22F_INIT, 1
     MoveEnd
 
 L_0B14:
@@ -865,23 +865,23 @@ L_0CE9:
     .balign 4, 0
 
 Movement_0D78:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0D80:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0D88:
-    Move 71, 1
-    Move 15, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0D98:
-    Move 71, 1
-    Move 14, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 L_0DA8:

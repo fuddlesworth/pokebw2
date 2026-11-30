@@ -163,17 +163,17 @@ CelestialTower3_Trigger_SchoolKidAlberta:
     VMHalt
 
 Movement_024C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0254:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_026C:
-    Move 189, 1
+    Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd

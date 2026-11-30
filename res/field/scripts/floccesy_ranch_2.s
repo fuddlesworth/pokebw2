@@ -222,12 +222,12 @@ L_0221:
     VMNop
     VMStackMul
     VMHalt
-    Move 12, 1
-    Move 34, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_040C:
-    Move 18, 11
+    Move MOVEMENT_WALK_LEFT_4F, 11
     MoveEnd
 
 FloccesyRanch2_Trigger_HerdierMissing:
@@ -265,13 +265,13 @@ L_0484:
     .balign 4, 0
 
 Movement_04AC:
-    Move 19, 1
-    Move 16, 12
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_UP_4F, 12
     MoveEnd
 
 Movement_04B8:
-    Move 18, 1
-    Move 16, 12
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_WALK_UP_4F, 12
     MoveEnd
 
 FloccesyRanch2_Trigger_RivalPotion:
@@ -335,23 +335,23 @@ L_0541:
     .balign 4, 0
 
 Movement_05BC:
-    Move 16, 8
-    Move 39, 1
+    Move MOVEMENT_WALK_UP_4F, 8
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
 
 Movement_05C8:
-    Move 16, 7
-    Move 39, 1
+    Move MOVEMENT_WALK_UP_4F, 7
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
 
 Movement_05D4:
-    Move 16, 6
-    Move 39, 1
+    Move MOVEMENT_WALK_UP_4F, 6
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 1
     MoveEnd
 
 Movement_05E0:
-    Move 33, 1
-    Move 161, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd
 
 FloccesyRanch2_Trigger_HerdierCry:
@@ -417,18 +417,18 @@ L_06A7:
     .balign 4, 0
 
 Movement_06D0:
-    Move 19, 6
-    Move 17, 1
-    Move 75, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 6
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_06E0:
-    Move 17, 1
-    Move 19, 5
+    Move MOVEMENT_WALK_DOWN_4F, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 5
     MoveEnd
 
 Movement_06EC:
-    Move 19, 5
+    Move MOVEMENT_WALK_RIGHT_4F, 5
     MoveEnd
 
 FloccesyRanch2_Trigger_HerdierRescue:
@@ -565,17 +565,17 @@ L_07BF:
     .balign 4, 0
 
 Movement_09A4:
-    Move 71, 1
-    Move 10, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_09B4:
-    Move 19, 1
-    Move 17, 7
-    Move 18, 6
-    Move 16, 7
-    Move 18, 6
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 7
+    Move MOVEMENT_WALK_LEFT_4F, 6
+    Move MOVEMENT_WALK_UP_4F, 7
+    Move MOVEMENT_WALK_LEFT_4F, 6
     MoveEnd
     WorkAnd 1, 17
     DebugPrint 18
@@ -590,14 +590,14 @@ Movement_09B4:
     PokemonPartyGetSpecies 0, 17
     VMStackPop 19
     VMReturn
-    Move 32, 0
+    Move MOVEMENT_STAY_WALK_UP_8F, 0
     MoveEnd
 
 Movement_0A04:
-    Move 13, 2
-    Move 14, 4
-    Move 12, 7
-    Move 14, 5
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 7
+    Move MOVEMENT_WALK_LEFT_8F, 5
     MoveEnd
     VMStackSub
     VMHalt
@@ -605,15 +605,15 @@ Movement_0A04:
     VMHalt
     VMStackMul
     VMHalt
-    Move 33, 0
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 0
     MoveEnd
 
 Movement_0A2C:
-    Move 13, 2
-    Move 15, 2
-    Move 14, 2
-    Move 15, 1
-    Move 33, 0
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 0
     MoveEnd
     VMStackSub
     VMHalt
@@ -623,31 +623,31 @@ Movement_0A2C:
     VMHalt
     VMStackDiv
     VMHalt
-    Move 33, 0
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 0
     MoveEnd
 
 Movement_0A5C:
-    Move 13, 12
-    Move 15, 5
-    Move 12, 2
+    Move MOVEMENT_WALK_DOWN_8F, 12
+    Move MOVEMENT_WALK_RIGHT_8F, 5
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_0A6C:
-    Move 13, 13
-    Move 15, 4
-    Move 12, 2
+    Move MOVEMENT_WALK_DOWN_8F, 13
+    Move MOVEMENT_WALK_RIGHT_8F, 4
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
     VMStackDiv
     VMHalt
-    Move 13, 4
-    Move 34, 0
+    Move MOVEMENT_WALK_DOWN_8F, 4
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 0
     MoveEnd
 
 Movement_0A8C:
-    Move 15, 1
-    Move 13, 3
-    Move 34, 0
-    Move 50, 0
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 0
+    Move MOVEMENT_JUMP_UP_1_G8F, 0
     MoveEnd
     VMStackMul
     VMNop2
@@ -657,28 +657,28 @@ Movement_0A8C:
     VMNop2
     VMStackSub
     VMHalt
-    Move 34, 0
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 0
     MoveEnd
-    Move 15, 1
-    Move 33, 0
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 0
     MoveEnd
-    Move 14, 1
-    Move 33, 0
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 0
     MoveEnd
-    Move 14, 1
-    Move 32, 0
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 0
     MoveEnd
 
 Movement_0ADC:
-    Move 14, 1
-    Move 13, 1
-    Move 14, 4
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
 Movement_0AEC:
-    Move 35, 0
-    Move 13, 1
-    Move 14, 4
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 0
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 4
     MoveEnd
 
 FloccesyRanch2_Npc_Rival:
@@ -1001,48 +1001,48 @@ FloccesyRanch2_Event_Sheep:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0EFC:
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0F24:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0F2C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0F34:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0F3C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0F44:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0F4C:
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd

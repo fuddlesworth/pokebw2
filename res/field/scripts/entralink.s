@@ -132,23 +132,23 @@ Entralink_Init_FirstVisit:
     .balign 4, 0
 
 Movement_0198:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_01A0:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_01A8:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_01B0:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
     VMHalt
     .byte 0x01
@@ -157,12 +157,12 @@ Movement_01B0:
     .balign 4, 0
 
 Movement_01D0:
-    Move 3, 1
-    Move 75, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_01DC:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Entralink_Init_ReturnPassA:
@@ -529,5 +529,5 @@ L_0709:
     .balign 4, 0
 
 Movement_0710:
-    Move 8, 1
+    Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd

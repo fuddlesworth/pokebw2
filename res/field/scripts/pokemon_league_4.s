@@ -124,56 +124,56 @@ L_027A:
     .balign 4, 0
 
 Movement_0294:
-    Move 168, 6
+    Move MOVEMENT_WALK_RIGHT_12F, 6
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 9, 9
+    Move MOVEMENT_WALK_DOWN_16F, 9
     MoveEnd
 
 Movement_02AC:
-    Move 168, 7
+    Move MOVEMENT_WALK_RIGHT_12F, 7
     MoveEnd
 
 Movement_02B4:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_02BC:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_02C4:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_02CC:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 9, 1
+    Move MOVEMENT_WALK_DOWN_16F, 1
     MoveEnd
-    Move 8, 1
+    Move MOVEMENT_WALK_UP_16F, 1
     MoveEnd
 
 Movement_02E4:
-    Move 11, 1
+    Move MOVEMENT_WALK_RIGHT_16F, 1
     MoveEnd
 
 Movement_02EC:
-    Move 10, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0314:
-    Move 164, 10
+    Move MOVEMENT_DASH_RIGHT_6F, 10
     MoveEnd

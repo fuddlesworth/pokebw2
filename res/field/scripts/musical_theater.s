@@ -294,53 +294,53 @@ MusicalTheater_Event_ReturnProps:
     .balign 4, 0
 
 Movement_0484:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 12, 3
-    Move 63, 1
-    Move 35, 1
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04BC:
-    Move 12, 4
+    Move MOVEMENT_WALK_UP_8F, 4
     MoveEnd
 
 Movement_04C4:
-    Move 1, 1
-    Move 75, 1
-    Move 13, 1
+    Move MOVEMENT_FACE_DOWN, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 14, 1
-    Move 33, 1
-    Move 63, 1
-    Move 15, 1
-    Move 33, 1
-    Move 63, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
 Movement_04F0:
-    Move 13, 1
-    Move 63, 2
-    Move 33, 1
-    Move 63, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 2
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WAIT_16F, 1
     MoveEnd
 
 Movement_0504:
-    Move 71, 1
-    Move 12, 1
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 Movement_0514:
-    Move 14, 9
+    Move MOVEMENT_WALK_LEFT_8F, 9
     MoveEnd
     VMStackSub
     VMHalt

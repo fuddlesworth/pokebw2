@@ -46,6 +46,8 @@ CONSTANTS = {
     "trainer": ("constants/trainers.h", "TRAINER_"),
     "zone": ("constants/zones.h", "ZONE_"),
     "trade": ("constants/trades.h", "TRADE_"),
+    # Not a command argument: the actions of movement data
+    "movement": ("constants/movements.h", "MOVEMENT_"),
     "flag": ("constants/flags.h", "EVENT_FLAG_"),
     # Not a meaning: the names of the event work variables, wherever an argument takes a variable
     "var": ("constants/vars.h", "EVENT_WORK_"),
@@ -491,7 +493,8 @@ class ScriptFile:
                     if entry != pos:
                         label(entry)
                     action, count = struct.unpack_from("<HH", self.data, entry)
-                    out.append("    MoveEnd" if action == MOVEMENT_END else f"    Move {action}, {count}")
+                    name = self.constants["movement"].get(action, action)
+                    out.append("    MoveEnd" if action == MOVEMENT_END else f"    Move {name}, {count}")
                 pos = end
             else:
                 # Zeros up to a multiple of 4, before movement data or the end, are alignment

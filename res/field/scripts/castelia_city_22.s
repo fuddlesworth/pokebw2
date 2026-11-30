@@ -225,41 +225,41 @@ L_0335:
     .balign 4, 0
 
 Movement_03B4:
-    Move 33, 67
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 67
     MoveEnd
 
 Movement_03BC:
-    Move 33, 33
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 33
     MoveEnd
 
 Movement_03C4:
-    Move 33, 30
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 30
     MoveEnd
     VMStackMul
     VMNop2
     VMStackSub
     VMReturn
-    Move 15, 1
-    Move 13, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 13, 4
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 4
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 13, 4
-    Move 14, 1
-    Move 13, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 4
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 13, 4
-    Move 15, 1
-    Move 13, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_DOWN_8F, 4
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0418:
-    Move 179, 8
-    Move 177, 7
+    Move MOVEMENT_ANIM_WAIT_END_INIT10_ANIM_WAIT_END, 8
+    Move MOVEMENT_DRAW_READY_WAIT_INIT12, 7
     MoveEnd
 
 Movement_0424:
@@ -267,34 +267,34 @@ Movement_0424:
     MoveEnd
 
 Movement_042C:
-    Move 177, 5
-    Move 178, 1
+    Move MOVEMENT_DRAW_READY_WAIT_INIT12, 5
+    Move MOVEMENT_RESET_DRAW_OFFSET, 1
     MoveEnd
 
 Movement_0438:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0440:
-    Move 12, 3
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 Movement_0448:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0458:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0460:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
@@ -303,11 +303,11 @@ Movement_0460:
     .balign 4, 0
 
 Movement_0480:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0488:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 CasteliaCity22_Npc_WaiterChat:

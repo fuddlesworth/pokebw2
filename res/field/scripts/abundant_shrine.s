@@ -126,8 +126,8 @@ L_01F7:
     .balign 4, 0
 
 Movement_021C:
-    Move 33, 1
-    Move 75, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 AbundantShrine_Init_LandorusQuestion:
@@ -206,52 +206,52 @@ L_0275:
     .balign 4, 0
 
 Movement_0364:
-    Move 12, 1
-    Move 15, 1
-    Move 32, 0
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 0
     MoveEnd
 
 Movement_0374:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_037C:
-    Move 51, 1
-    Move 19, 1
-    Move 17, 3
-    Move 19, 1
-    Move 32, 0
-    Move 48, 1
+    Move MOVEMENT_JUMP_DOWN_1_G8F, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 3
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 0
+    Move MOVEMENT_STAY_JUMP_LEFT_8F, 1
     MoveEnd
 
 Movement_0398:
-    Move 17, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
 Movement_03A0:
-    Move 17, 2
-    Move 18, 1
-    Move 17, 1
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
 Movement_03B0:
-    Move 17, 4
-    Move 18, 1
-    Move 37, 0
+    Move MOVEMENT_WALK_DOWN_4F, 4
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_4F, 0
     MoveEnd
 
 Movement_03C0:
-    Move 17, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
 Movement_03C8:
-    Move 15, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_03D4:
-    Move 14, 1
-    Move 13, 3
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
 
 AbundantShrine_Npc_BreederFunfestMission:
@@ -303,44 +303,44 @@ AbundantShrine_Bg_Shrine:
     ActorsUnpauseAll
     VMHalt
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_04A8:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_04B0:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_04C0:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_04C8:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 159, 1
+    Move MOVEMENT_ELLIPSIS, 1
     MoveEnd
-    Move 161, 1
+    Move MOVEMENT_DASH_UP_6F, 1
     MoveEnd

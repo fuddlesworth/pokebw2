@@ -147,36 +147,36 @@ L_012A:
     .balign 4, 0
 
 Movement_024C:
-    Move 12, 1
-    Move 15, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_025C:
-    Move 36, 2
+    Move MOVEMENT_STAY_WALK_UP_4F, 2
     MoveEnd
 
 Movement_0264:
-    Move 18, 1
-    Move 17, 3
-    Move 19, 1
-    Move 17, 2
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 3
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 2
     MoveEnd
 
 Movement_0278:
-    Move 19, 1
-    Move 17, 4
-    Move 18, 2
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 4
+    Move MOVEMENT_WALK_LEFT_4F, 2
     MoveEnd
 
 Movement_0288:
-    Move 17, 1
+    Move MOVEMENT_WALK_DOWN_4F, 1
     MoveEnd
 
 Movement_0290:
-    Move 17, 2
-    Move 18, 1
-    Move 17, 2
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_WALK_DOWN_4F, 2
     MoveEnd
 
 PlasmaFrigate12_Bg_PasswordDevice:
@@ -283,15 +283,15 @@ PlasmaFrigate12_Trigger_ElectrifiedBarriers:
     .balign 4, 0
 
 Movement_03CC:
-    Move 0, 1
-    Move 75, 1
+    Move MOVEMENT_FACE_UP, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_03D8:
-    Move 71, 1
-    Move 36, 2
-    Move 17, 2
-    Move 72, 1
+    Move MOVEMENT_SET_ANIM_PAUSE_FLAG, 1
+    Move MOVEMENT_STAY_WALK_UP_4F, 2
+    Move MOVEMENT_WALK_DOWN_4F, 2
+    Move MOVEMENT_CLEAR_ANIM_PAUSE_FLAG, 1
     MoveEnd
 
 L_03EC:
@@ -317,40 +317,40 @@ L_0426:
 L_0428:
     VMReturn
     .balign 4, 0
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 14, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     VMHalt
     .byte 0x01
     .byte 0x00
     .byte 0xfe
     .balign 4, 0
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_046C:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_0474:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_047C:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0484:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd

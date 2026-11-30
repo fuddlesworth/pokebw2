@@ -19,15 +19,15 @@ TubelineBridge_Init_Position:
 
 TubelineBridge_Init_Load:
     VMHalt
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 TubelineBridge_Npc_BridgeFan:
@@ -304,18 +304,18 @@ L_0400:
     .balign 4, 0
 
 Movement_0408:
-    Move 39, 4
-    Move 19, 1
-    Move 16, 8
-    Move 20, 25
+    Move MOVEMENT_STAY_WALK_RIGHT_4F, 4
+    Move MOVEMENT_WALK_RIGHT_4F, 1
+    Move MOVEMENT_WALK_UP_4F, 8
+    Move MOVEMENT_WALK_UP_2F, 25
     MoveEnd
 
 Movement_041C:
-    Move 36, 4
-    Move 16, 8
-    Move 20, 25
+    Move MOVEMENT_STAY_WALK_UP_4F, 4
+    Move MOVEMENT_WALK_UP_4F, 8
+    Move MOVEMENT_WALK_UP_2F, 25
     MoveEnd
 
 Movement_042C:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd

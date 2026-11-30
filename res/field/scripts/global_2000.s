@@ -80,20 +80,20 @@ L_0105:
     .balign 4, 0
 
 Movement_0120:
-    Move 102, 1
+    Move MOVEMENT_STAY_WALK_16F_41F, 1
     MoveEnd
 
 Movement_0128:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_0130:
-    Move 104, 1
+    Move MOVEMENT_STEP_DOWN_FACE_RIGHT_8F, 1
     MoveEnd
 
 Movement_0138:
-    Move 100, 1
-    Move 62, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_WAIT_15F, 1
     MoveEnd
 
 L_0144:
@@ -112,11 +112,11 @@ L_0144:
     .balign 4, 0
 
 Movement_0170:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_0178:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 System_Global_SaveCheck:

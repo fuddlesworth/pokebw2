@@ -28,7 +28,7 @@ L_0048:
     VMReturn
 
 Movement_0054:
-    Move 162, 1
+    Move MOVEMENT_DASH_DOWN_6F, 1
     MoveEnd
 
 L_005C:

@@ -124,26 +124,26 @@ L_01CD:
     .balign 4, 0
 
 Movement_01DC:
-    Move 15, 1
-    Move 12, 3
-    Move 14, 1
-    Move 33, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_UP_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_01F0:
-    Move 12, 13
+    Move MOVEMENT_WALK_UP_8F, 13
     MoveEnd
 
 Movement_01F8:
-    Move 12, 11
-    Move 15, 1
-    Move 32, 1
+    Move MOVEMENT_WALK_UP_8F, 11
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0210:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
     VMStackDiv
     VMNop2
@@ -163,19 +163,19 @@ Movement_0210:
     VMHalt
     .byte 0xfe
     .balign 4, 0
-    Move 10, 1
+    Move MOVEMENT_WALK_LEFT_16F, 1
     MoveEnd
 
 Movement_0260:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0270:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_0278:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd

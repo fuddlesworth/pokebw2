@@ -136,25 +136,25 @@ L_0198:
     .balign 4, 0
 
 Movement_01A4:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_01AC:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_01B4:
-    Move 15, 1
-    Move 13, 3
-    Move 14, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 3
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_01C4:
-    Move 13, 2
-    Move 14, 1
+    Move MOVEMENT_WALK_DOWN_8F, 2
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_01D0:
-    Move 13, 1
-    Move 14, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd

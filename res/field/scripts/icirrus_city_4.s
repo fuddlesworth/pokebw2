@@ -250,79 +250,79 @@ IcirrusCity4_Npc_SchoolKid:
     .balign 4, 0
 
 Movement_03F8:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 Movement_0400:
-    Move 37, 3
-    Move 17, 3
+    Move MOVEMENT_STAY_WALK_DOWN_4F, 3
+    Move MOVEMENT_WALK_DOWN_4F, 3
     MoveEnd
 
 Movement_040C:
-    Move 12, 4
-    Move 1, 1
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0418:
-    Move 12, 4
-    Move 2, 1
+    Move MOVEMENT_WALK_UP_8F, 4
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_0424:
-    Move 12, 1
-    Move 1, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0430:
-    Move 63, 1
-    Move 14, 1
+    Move MOVEMENT_WAIT_16F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_043C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0444:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_044C:
-    Move 38, 4
+    Move MOVEMENT_STAY_WALK_LEFT_4F, 4
     MoveEnd
 
 Movement_0454:
-    Move 2, 1
-    Move 62, 1
-    Move 3, 1
-    Move 62, 1
-    Move 2, 1
-    Move 62, 1
-    Move 3, 1
-    Move 62, 1
-    Move 18, 1
-    Move 19, 2
-    Move 18, 1
-    Move 33, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_WALK_RIGHT_4F, 2
+    Move MOVEMENT_WALK_LEFT_4F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0488:
-    Move 50, 1
-    Move 61, 1
-    Move 50, 1
+    Move MOVEMENT_JUMP_UP_1_G8F, 1
+    Move MOVEMENT_WAIT_8F, 1
+    Move MOVEMENT_JUMP_UP_1_G8F, 1
     MoveEnd
 
 Movement_0498:
-    Move 49, 1
+    Move MOVEMENT_STAY_JUMP_RIGHT_8F, 1
     MoveEnd
 
 Movement_04A0:
-    Move 2, 1
-    Move 62, 1
-    Move 3, 1
-    Move 62, 1
-    Move 2, 1
-    Move 62, 1
-    Move 3, 1
-    Move 62, 1
-    Move 33, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_FACE_LEFT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_WAIT_15F, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd

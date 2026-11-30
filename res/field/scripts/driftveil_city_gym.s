@@ -454,22 +454,22 @@ DriftveilCityGym_Bg_ElevatorSwitchToLift:
     VMHalt
 
 Movement_0690:
-    Move 3, 1
-    Move 73, 1
-    Move 14, 1
-    Move 74, 1
+    Move MOVEMENT_FACE_RIGHT, 1
+    Move MOVEMENT_EXCLAMATION_MARK, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_WALK_UP_6F, 1
     MoveEnd
 
 Movement_06A4:
-    Move 13, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_06AC:
-    Move 12, 1
+    Move MOVEMENT_WALK_UP_8F, 1
     MoveEnd
 
 Movement_06B4:
-    Move 15, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
     MoveEnd
     VMStackMul
     VMNop2
@@ -481,59 +481,59 @@ Movement_06B4:
     .balign 4, 0
 
 Movement_06D4:
-    Move 15, 2
+    Move MOVEMENT_WALK_RIGHT_8F, 2
     MoveEnd
     VMStackMul
     VMHalt
     .byte 0xfe
     .balign 4, 0
-    Move 13, 3
+    Move MOVEMENT_WALK_DOWN_8F, 3
     MoveEnd
-    Move 12, 3
+    Move MOVEMENT_WALK_UP_8F, 3
     MoveEnd
 
 Movement_06F4:
-    Move 15, 3
+    Move MOVEMENT_WALK_RIGHT_8F, 3
     MoveEnd
 
 Movement_06FC:
-    Move 14, 3
+    Move MOVEMENT_WALK_LEFT_8F, 3
     MoveEnd
 
 Movement_0704:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_070C:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0714:
-    Move 2, 1
+    Move MOVEMENT_FACE_LEFT, 1
     MoveEnd
 
 Movement_071C:
-    Move 3, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0724:
-    Move 32, 1
+    Move MOVEMENT_STAY_WALK_UP_8F, 1
     MoveEnd
 
 Movement_072C:
-    Move 33, 1
+    Move MOVEMENT_STAY_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0734:
-    Move 34, 1
+    Move MOVEMENT_STAY_WALK_LEFT_8F, 1
     MoveEnd
 
 Movement_073C:
-    Move 35, 1
+    Move MOVEMENT_STAY_WALK_RIGHT_8F, 1
     MoveEnd
 
 Movement_0744:
-    Move 189, 1
+    Move MOVEMENT_SET_ANIM10_3, 1
     MoveEnd
 
 DriftveilCityGym_Npc_WorkerNoel:

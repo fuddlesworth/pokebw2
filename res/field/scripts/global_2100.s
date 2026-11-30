@@ -413,20 +413,20 @@ L_0578:
     .balign 4, 0
 
 Movement_0594:
-    Move 100, 1
-    Move 62, 1
+    Move MOVEMENT_STAY_WALK_32F_40F, 1
+    Move MOVEMENT_WAIT_15F, 1
     MoveEnd
 
 Movement_05A0:
-    Move 102, 1
+    Move MOVEMENT_STAY_WALK_16F_41F, 1
     MoveEnd
 
 Movement_05A8:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_05B0:
-    Move 104, 1
+    Move MOVEMENT_STEP_DOWN_FACE_RIGHT_8F, 1
     MoveEnd
 
 L_05B8:
@@ -442,7 +442,7 @@ L_05B8:
     .balign 4, 0
 
 Movement_05E0:
-    Move 75, 1
+    Move MOVEMENT_WALK_DOWN_6F, 1
     MoveEnd
 
 L_05E8:
@@ -482,11 +482,11 @@ L_0625:
     .balign 4, 0
 
 Movement_0654:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
 
 Movement_065C:
-    Move 1, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 PokemonCenter_Global_WirelessClubClerk:
@@ -768,18 +768,18 @@ L_09CD:
     .balign 4, 0
 
 Movement_0A94:
-    Move 12, 1
-    Move 14, 1
-    Move 3, 1
+    Move MOVEMENT_WALK_UP_8F, 1
+    Move MOVEMENT_WALK_LEFT_8F, 1
+    Move MOVEMENT_FACE_RIGHT, 1
     MoveEnd
 
 Movement_0AA4:
-    Move 12, 2
+    Move MOVEMENT_WALK_UP_8F, 2
     MoveEnd
 
 Movement_0AAC:
-    Move 12, 2
-    Move 1, 1
+    Move MOVEMENT_WALK_UP_8F, 2
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
     WorkSetConst 0x8033, 0
 
@@ -906,21 +906,21 @@ L_0C29:
     .balign 4, 0
 
 Movement_0C50:
-    Move 69, 1
+    Move MOVEMENT_SET_FACE_DIRECTION_LOCK_FLAG, 1
     MoveEnd
 
 Movement_0C58:
-    Move 70, 1
-    Move 1, 1
+    Move MOVEMENT_CLEAR_FACE_DIRECTION_LOCK_FLAG, 1
+    Move MOVEMENT_FACE_DOWN, 1
     MoveEnd
 
 Movement_0C64:
-    Move 15, 1
-    Move 13, 1
+    Move MOVEMENT_WALK_RIGHT_8F, 1
+    Move MOVEMENT_WALK_DOWN_8F, 1
     MoveEnd
 
 Movement_0C70:
-    Move 13, 4
+    Move MOVEMENT_WALK_DOWN_8F, 4
     MoveEnd
 
 PokemonCenter_Global_Geonet:
@@ -1242,5 +1242,5 @@ L_10C0:
     VMReturn
 
 Movement_10D0:
-    Move 0, 1
+    Move MOVEMENT_FACE_UP, 1
     MoveEnd
