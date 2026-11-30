@@ -257,10 +257,10 @@ L_03E8:
     SystemMessageClose
 
 L_03EA:
-    HiddenHollowSet 1, 0, 0, 0
+    HiddenHollowSet HIDDEN_HOLLOW_ROUTE_5, 0, 0, 0
     RTReserveScript 6
     SEPlay SEQ_SE_KAIDAN
-    HiddenHollowCallWarpIn 1
+    HiddenHollowCallWarpIn HIDDEN_HOLLOW_ROUTE_5
     BGMChangeMap
     WorkSetConst EVENT_WORK_ROUTE_5_BIANCA_HIDDEN_GROTTO_STATE, 1
     MedalDiscover 57

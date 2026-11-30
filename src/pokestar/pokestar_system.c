@@ -2,6 +2,7 @@
 #include "types.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
+#include "constants/regulations.h"
 #include "constants/types.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/gfl_gf_standard.h"
@@ -17,7 +18,7 @@
 #include "system/save_data/save_data_save_control.h"
 
 // The regulation of the movies' battles, in arc 106
-#define POKESTAR_REGULATION 5
+#define POKESTAR_REGULATION REGULATION_SINGLE
 // The movies of a series, until POKESTAR_SERIES_END, and the medal for making them all
 #define SERIES_COUNT 13
 #define POKESTAR_SERIES_END 0xff

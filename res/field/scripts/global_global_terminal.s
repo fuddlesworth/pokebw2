@@ -520,7 +520,7 @@ L_0774:
 
 L_07D6:
     WorkGet 0x8029, 0x8033
-    WorkSetConst 0x802a, 15
+    WorkSetConst 0x802a, REGULATION_RANDOM_MATCHUP_SINGLE
     WorkAdd 0x802a, 0x8033
     WorkSetConst 0x8020, 2
     WorkSetConst 0x8034, 0

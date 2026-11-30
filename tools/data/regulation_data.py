@@ -5,11 +5,12 @@ from the ROM once, and pack builds the archive from them, which the build does.
     regulation_data.py dump extract/b2_us/files res/battle/regulations
     regulation_data.py pack res/battle/regulations ARCHIVE
 
-<n>.json is regulation n (Regulation in regulation.h), which PokemonRegulation_Load and PokemonRegulation_LoadNew read by
-number for the Union Room, the Wi-Fi and wireless battles, the Battle Subway, Pokéstar Studios and the field's
-battles: the rules a team must meet, the level it is set to, and the battle it is for. Its name is a message of
-res/text/system/battle_type_names.txt, species and items are their SPECIES_* and ITEM_* constants, and the
-bit arrays are lists. Both versions have the same regulations. regulation.schema.json describes the fields.
+<regulation>.json is a regulation, named after its constant in generated/regulations.txt (Regulation in regulation.h),
+which PokemonRegulation_Load and PokemonRegulation_LoadNew read by number for the Union Room, the Wi-Fi and wireless
+battles, the Battle Subway, Pokéstar Studios and the field's battles: the rules a team must meet, the level it is set
+to, and the battle it is for. Its name is a message of res/text/system/battle_type_names.txt, species and items are
+their SPECIES_* and ITEM_* constants, and the bit arrays are lists. Both versions have the same regulations.
+regulation.schema.json describes the fields.
 """
 import argparse
 import struct
@@ -17,7 +18,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import ROOT, DataError, label, load, load_schema, name, value, write  # noqa: E402
+from tools.data.datajson import ROOT, DataError, label, listed_files, load, load_schema, name, value, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 from tools.text.text_ids import message_numbers  # noqa: E402
 
@@ -96,9 +98,9 @@ def regulation_bytes(entry: dict, names: list[str], where: str) -> bytes:
 def dump(files: Path, output: Path):
     names = messages()
     members = read_narc((files / ARCHIVE).read_bytes())
-    for i, data in enumerate(members):
+    for i, (path, data) in enumerate(zip(ordered_files("regulations", "REGULATION_", output, ".json"), members)):
         check(len(data) == REGULATION.size, f"regulation {i} is {len(data)} bytes, not {REGULATION.size}")
-        write(output / f"{i}.json", regulation_json(data, names))
+        write(path, regulation_json(data, names))
     print(f"wrote {len(members)} regulations to {output}")
 
 
@@ -106,8 +108,7 @@ def pack(root: Path, output: Path):
     schema = load_schema(root / "regulation.schema.json")
     names = messages()
     members = []
-    while (root / f"{len(members)}.json").exists():
-        path = root / f"{len(members)}.json"
+    for path in listed_files("regulations", "REGULATION_", root):
         members.append(regulation_bytes(load(path, schema), names, label(path)))
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(write_narc(members))

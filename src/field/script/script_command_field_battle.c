@@ -4,6 +4,7 @@
 // argument. Function names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 // Additional helper and table names are our descriptive guesses.
 #include "types.h"
+#include "constants/regulations.h"
 #include "field/map/map.h"
 #include "field/script/script.h"
 #include "field/script/script_command_field_battle.h"
@@ -62,8 +63,11 @@ BOOL ScriptCommand_FieldBattle_CheckPartyRegulation(VM *vm, FieldScriptEnv *env)
     u16 *result = ScriptReadVar(vm, env);
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     Regulation *regulation = PokemonRegulation_LoadNew(regulationId, heapId);
-    GameEvent *event = Regulation_CreatePartyCheckTask(
-        gsys, regulationId == 20 || regulationId == 21 || regulationId == 22, regulation, result, heapId);
+    GameEvent *event = Regulation_CreatePartyCheckTask(gsys,
+                                                       regulationId == REGULATION_BATTLE_SUBWAY_SINGLE ||
+                                                           regulationId == REGULATION_BATTLE_SUBWAY_DOUBLE ||
+                                                           regulationId == REGULATION_BATTLE_SUBWAY_MULTI,
+                                                       regulation, result, heapId);
 
     GFL_HeapFree(regulation);
     if (event == NULL) {

@@ -3,6 +3,7 @@
 #include "battle/battle_result.h"
 #include "communication/communication_comm_entry_menu.h"
 #include "constants/pokemon.h"
+#include "constants/regulations.h"
 #include "constants/version.h"
 #include "constants/zones.h"
 #include "field/actor/actor.h"
@@ -176,9 +177,9 @@ enum {
 };
 
 enum {
-    BATTLE_SUBWAY_RULE_SINGLE = 20,
-    BATTLE_SUBWAY_RULE_DOUBLE = 21,
-    BATTLE_SUBWAY_RULE_MULTI = 22,
+    BATTLE_SUBWAY_RULE_SINGLE = REGULATION_BATTLE_SUBWAY_SINGLE,
+    BATTLE_SUBWAY_RULE_DOUBLE = REGULATION_BATTLE_SUBWAY_DOUBLE,
+    BATTLE_SUBWAY_RULE_MULTI = REGULATION_BATTLE_SUBWAY_MULTI,
 };
 
 enum {

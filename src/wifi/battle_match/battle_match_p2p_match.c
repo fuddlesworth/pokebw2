@@ -4,6 +4,7 @@
 #include "constants/arc.h"
 #include "constants/language.h"
 #include "constants/pokemon.h"
+#include "constants/regulations.h"
 #include "constants/sound.h"
 #include "constants/species.h"
 #include "constants/text_banks.h"
@@ -1046,7 +1047,10 @@ static BmpMenuListHeader sWifiP2PMatchSubMenuHeader = {
 };
 
 // The regulation file of each battle, by battleMode + battleRule * 4
-static u32 sWifiP2PMatchRegulationFiles[8] = { 5, 6, 7, 8, 0x18, 0x19, 0x1a, 0x1b };
+static u32 sWifiP2PMatchRegulationFiles[8] = {
+    REGULATION_SINGLE,      REGULATION_DOUBLE,      REGULATION_TRIPLE,      REGULATION_ROTATION,
+    REGULATION_SINGLE_FLAT, REGULATION_DOUBLE_FLAT, REGULATION_TRIPLE_FLAT, REGULATION_ROTATION_FLAT,
+};
 
 // Opens the yes/no menu; WifiP2PMatch_YesNoMain gives the answer
 static void WifiP2PMatch_YesNoStart(WifiP2PMatchWork *work) {

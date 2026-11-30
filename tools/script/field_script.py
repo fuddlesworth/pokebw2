@@ -47,6 +47,9 @@ CONSTANTS = {
     "zone": ("constants/zones.h", "ZONE_"),
     "trade": ("constants/trades.h", "TRADE_"),
     "field_effect": ("constants/field_3d_cutins.h", "FIELD_3D_CUTIN_"),
+    # Not command arguments: the values the scripts give the commands through variables
+    "regulation": ("constants/regulations.h", "REGULATION_"),
+    "hidden_hollow": ("constants/hidden_hollows.h", "HIDDEN_HOLLOW_"),
     # Not a command argument: the actions of movement data
     "movement": ("constants/movements.h", "MOVEMENT_"),
     "flag": ("constants/flags.h", "EVENT_FLAG_"),

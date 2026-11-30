@@ -5,10 +5,10 @@ the ROM once, and pack builds ARCID_LAND_DATA_PATCH (a/1/5/4) from them, which t
     land_patch_data.py dump extract/b2_us/files res/field/land_patches
     land_patch_data.py pack res/field/land_patches ARCHIVE
 
-<n>.json is the archive's file n, which a Join Avenue shop's column 6 or 7 names (JoinAvenueShopData_GetShopParam, for the
-occupants at odd and even places): the tiles that resort_mapcreate.c writes over the avenue's terrain where the shop
-stands (LandDataPatch_OverwriteAttribute), an RD chunk's tiles with their two planes, and the props it adds there
-(LoadLandDataPatchBuildings).
+<patch>.json is a file of the archive, named after its constant in generated/land_patches.txt, which a Join Avenue
+shop's column 6 or 7 names (JoinAvenueShopData_GetShopParam, for the occupants at odd and even places): the tiles that
+resort_mapcreate.c writes over the avenue's terrain where the shop stands (LandDataPatch_OverwriteAttribute), an RD
+chunk's tiles with their two planes, and the props it adds there (LoadLandDataPatchBuildings).
 
 Both versions have the same files. land_patch.schema.json describes the fields.
 """
@@ -18,7 +18,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, write  # noqa: E402
+from tools.data.datajson import DataError, label, listed_files, load, load_schema, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVE = "a/1/5/4"
@@ -76,16 +77,14 @@ def patch_bytes(patch: dict, where: str) -> bytes:
 
 def dump(files: Path, output: Path):
     members = read_narc((files / ARCHIVE).read_bytes())
-    for i, data in enumerate(members):
-        write(output / f"{i:03d}.json", patch_json(data))
+    for path, data in zip(ordered_files("land_patches", "LAND_PATCH_", output, ".json"), members):
+        write(path, patch_json(data))
     print(f"wrote {len(members)} land data patches to {output}")
 
 
 def pack(root: Path, output: Path):
     schema = load_schema(root / "land_patch.schema.json")
-    paths = sorted((p for p in root.glob("*.json") if p.stem.isdigit()), key=lambda p: int(p.stem))
-    if [int(p.stem) for p in paths] != list(range(len(paths))):
-        raise DataError(f"{label(root)}: the patches are numbered from 000 without gaps")
+    paths = listed_files("land_patches", "LAND_PATCH_", root)
     members = [patch_bytes(load(path, schema), label(path)) for path in paths]
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(write_narc(members))

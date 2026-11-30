@@ -3092,14 +3092,14 @@ L_2F52:
 
 L_2F54:
     WorkSetConst 0x8039, 0
-    WorkSetConst 0x8039, 20
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_SINGLE
     Tool 21, 0, 0, 32800
     WorkCmpConst 0x8020, 0
     VMJumpIf CMP_EQ, L_2F7D
     VMJump L_2F89
 
 L_2F7D:
-    WorkSetConst 0x8039, 20
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_SINGLE
     VMJump L_3081
 
 L_2F89:
@@ -3108,7 +3108,7 @@ L_2F89:
     VMJump L_2FA8
 
 L_2F9C:
-    WorkSetConst 0x8039, 20
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_SINGLE
     VMJump L_3081
 
 L_2FA8:
@@ -3117,7 +3117,7 @@ L_2FA8:
     VMJump L_2FC7
 
 L_2FBB:
-    WorkSetConst 0x8039, 21
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_DOUBLE
     VMJump L_3081
 
 L_2FC7:
@@ -3126,7 +3126,7 @@ L_2FC7:
     VMJump L_2FE6
 
 L_2FDA:
-    WorkSetConst 0x8039, 21
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_DOUBLE
     VMJump L_3081
 
 L_2FE6:
@@ -3135,7 +3135,7 @@ L_2FE6:
     VMJump L_3005
 
 L_2FF9:
-    WorkSetConst 0x8039, 22
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_MULTI
     VMJump L_3081
 
 L_3005:
@@ -3144,7 +3144,7 @@ L_3005:
     VMJump L_3024
 
 L_3018:
-    WorkSetConst 0x8039, 22
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_MULTI
     VMJump L_3081
 
 L_3024:
@@ -3153,7 +3153,7 @@ L_3024:
     VMJump L_3043
 
 L_3037:
-    WorkSetConst 0x8039, 22
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_MULTI
     VMJump L_3081
 
 L_3043:
@@ -3162,7 +3162,7 @@ L_3043:
     VMJump L_3062
 
 L_3056:
-    WorkSetConst 0x8039, 22
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_MULTI
     VMJump L_3081
 
 L_3062:
@@ -3171,7 +3171,7 @@ L_3062:
     VMJump L_3081
 
 L_3075:
-    WorkSetConst 0x8039, 20
+    WorkSetConst 0x8039, REGULATION_BATTLE_SUBWAY_SINGLE
     VMJump L_3081
 
 L_3081:

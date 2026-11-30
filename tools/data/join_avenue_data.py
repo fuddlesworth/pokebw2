@@ -51,7 +51,8 @@ TABLES = [
 ]
 GOODS_ITEM_KIND = 0  # the goods' kind that is an item of the bag (scrcmd_resort_shop.c)
 # The columns written by their constants
-CONSTANTS = {("npcs", "model"): "OBJ_CODE_", ("npcs", "move_code"): "MOVE_CODE_"}
+CONSTANTS = {("npcs", "model"): "OBJ_CODE_", ("npcs", "move_code"): "MOVE_CODE_", ("shops", "patch_odd"): "LAND_PATCH_",
+             ("shops", "patch_even"): "LAND_PATCH_"}
 
 
 def width(columns) -> int:

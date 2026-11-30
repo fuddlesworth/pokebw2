@@ -44,7 +44,7 @@ L_0089:
 
 ExamineFlag_Global_FloccesyRanch:
     ActorsPauseAll
-    WorkSetConst 0x8020, 0
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_FLOCCESY_RANCH
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_FLOCCESY_RANCH
     FinishAllEvents
@@ -53,7 +53,7 @@ ExamineFlag_Global_FloccesyRanch:
 
 ExamineFlag_Global_Route5:
     ActorsPauseAll
-    WorkSetConst 0x8020, 1
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_5
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_5
     FinishAllEvents
@@ -62,7 +62,7 @@ ExamineFlag_Global_Route5:
 
 ExamineFlag_Global_LostlornForest:
     ActorsPauseAll
-    WorkSetConst 0x8020, 2
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_LOSTLORN_FOREST
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_LOSTLORN_FOREST
     FinishAllEvents
@@ -71,7 +71,7 @@ ExamineFlag_Global_LostlornForest:
 
 ExamineFlag_Global_Route6A:
     ActorsPauseAll
-    WorkSetConst 0x8020, 3
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_6
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_6_A
     FinishAllEvents
@@ -80,7 +80,7 @@ ExamineFlag_Global_Route6A:
 
 ExamineFlag_Global_Route6B:
     ActorsPauseAll
-    WorkSetConst 0x8020, 4
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_6_B
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_6_B
     FinishAllEvents
@@ -89,7 +89,7 @@ ExamineFlag_Global_Route6B:
 
 ExamineFlag_Global_Route7:
     ActorsPauseAll
-    WorkSetConst 0x8020, 5
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_7
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_7
     FinishAllEvents
@@ -98,7 +98,7 @@ ExamineFlag_Global_Route7:
 
 ExamineFlag_Global_Route13A:
     ActorsPauseAll
-    WorkSetConst 0x8020, 6
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_13
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_13_A
     FinishAllEvents
@@ -107,7 +107,7 @@ ExamineFlag_Global_Route13A:
 
 ExamineFlag_Global_Route13B:
     ActorsPauseAll
-    WorkSetConst 0x8020, 7
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_13_B
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_13_B
     FinishAllEvents
@@ -116,7 +116,7 @@ ExamineFlag_Global_Route13B:
 
 ExamineFlag_Global_Route9:
     ActorsPauseAll
-    WorkSetConst 0x8020, 8
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_9
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_9
     FinishAllEvents
@@ -125,7 +125,7 @@ ExamineFlag_Global_Route9:
 
 ExamineFlag_Global_GiantChasm:
     ActorsPauseAll
-    WorkSetConst 0x8020, 9
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_GIANT_CHASM
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_GIANT_CHASM
     FinishAllEvents
@@ -134,7 +134,7 @@ ExamineFlag_Global_GiantChasm:
 
 ExamineFlag_Global_Route22:
     ActorsPauseAll
-    WorkSetConst 0x8020, 10
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_22
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_22
     FinishAllEvents
@@ -143,7 +143,7 @@ ExamineFlag_Global_Route22:
 
 ExamineFlag_Global_Route23:
     ActorsPauseAll
-    WorkSetConst 0x8020, 11
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_23
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_23
     FinishAllEvents
@@ -152,7 +152,7 @@ ExamineFlag_Global_Route23:
 
 ExamineFlag_Global_AbundantShrineA:
     ActorsPauseAll
-    WorkSetConst 0x8020, 12
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ABUNDANT_SHRINE
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ABUNDANT_SHRINE_A
     FinishAllEvents
@@ -161,7 +161,7 @@ ExamineFlag_Global_AbundantShrineA:
 
 ExamineFlag_Global_AbundantShrineB:
     ActorsPauseAll
-    WorkSetConst 0x8020, 13
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ABUNDANT_SHRINE_B
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ABUNDANT_SHRINE_B
     FinishAllEvents
@@ -170,7 +170,7 @@ ExamineFlag_Global_AbundantShrineB:
 
 ExamineFlag_Global_PinwheelForest2:
     ActorsPauseAll
-    WorkSetConst 0x8020, 14
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_PINWHEEL_FOREST_B
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_PINWHEEL_FOREST_2
     FinishAllEvents
@@ -179,7 +179,7 @@ ExamineFlag_Global_PinwheelForest2:
 
 ExamineFlag_Global_PinwheelForest:
     ActorsPauseAll
-    WorkSetConst 0x8020, 15
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_PINWHEEL_FOREST
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_PINWHEEL_FOREST
     FinishAllEvents
@@ -188,7 +188,7 @@ ExamineFlag_Global_PinwheelForest:
 
 ExamineFlag_Global_Route3A:
     ActorsPauseAll
-    WorkSetConst 0x8020, 16
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_3
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_3_A
     FinishAllEvents
@@ -197,7 +197,7 @@ ExamineFlag_Global_Route3A:
 
 ExamineFlag_Global_Route3B:
     ActorsPauseAll
-    WorkSetConst 0x8020, 17
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_3_B
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_3_B
     FinishAllEvents
@@ -206,7 +206,7 @@ ExamineFlag_Global_Route3B:
 
 ExamineFlag_Global_Route2:
     ActorsPauseAll
-    WorkSetConst 0x8020, 18
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_2
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_2
     FinishAllEvents
@@ -215,7 +215,7 @@ ExamineFlag_Global_Route2:
 
 ExamineFlag_Global_Route18:
     ActorsPauseAll
-    WorkSetConst 0x8020, 19
+    WorkSetConst 0x8020, HIDDEN_HOLLOW_ROUTE_18
     VMCall L_0058
     FlagSet EVENT_FLAG_EXAMINED_ROUTE_18
     FinishAllEvents

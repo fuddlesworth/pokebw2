@@ -1,6 +1,7 @@
 // The ROM names this file wbt_system.c.
 #include "types.h"
 #include "constants/moves.h"
+#include "constants/regulations.h"
 #include "constants/types.h"
 #include "gfl/gfl_gf_standard.h"
 #include "gfl/gfl_random.h"
@@ -284,15 +285,25 @@ void WorldTournamentSystem_SetPickedParty(WorldTournamentSystem *sys, GameData *
     GFL_HeapFree(copy);
 }
 
-static const u8 sUnrestrictedRegulations[] = { 29, 30, 31, 32 };
-static const u8 sRestrictedRegulations[] = { 33, 34, 35, 36 };
+static const u8 sUnrestrictedRegulations[] = {
+    REGULATION_WORLD_TOURNAMENT_UNRESTRICTED_SINGLE,
+    REGULATION_WORLD_TOURNAMENT_UNRESTRICTED_DOUBLE,
+    REGULATION_WORLD_TOURNAMENT_UNRESTRICTED_TRIPLE,
+    REGULATION_WORLD_TOURNAMENT_UNRESTRICTED_ROTATION,
+};
+static const u8 sRestrictedRegulations[] = {
+    REGULATION_WORLD_TOURNAMENT_RESTRICTED_SINGLE,
+    REGULATION_WORLD_TOURNAMENT_RESTRICTED_DOUBLE,
+    REGULATION_WORLD_TOURNAMENT_RESTRICTED_TRIPLE,
+    REGULATION_WORLD_TOURNAMENT_RESTRICTED_ROTATION,
+};
 
 // The tournament's regulation, in arc 106
 u8 WorldTournamentSystem_GetRegulationId(WorldTournamentSystem *sys) {
     const u8 *regulations;
 
     if (sys->tournament == WORLD_TOURNAMENT_TOURNAMENT_DRIFTVEIL_FIRST) {
-        return 37;
+        return REGULATION_WORLD_TOURNAMENT_DRIFTVEIL_FIRST;
     }
     switch (WorldTournamentTournament_GetKind(sys->tournament)) {
     case WORLD_TOURNAMENT_TOURNAMENT_KIND_UNRESTRICTED:

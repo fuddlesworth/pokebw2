@@ -231,7 +231,7 @@ L_0373:
     VMJump L_0398
 
 L_0386:
-    WorkSetConst 0x802b, 20
+    WorkSetConst 0x802b, REGULATION_BATTLE_SUBWAY_SINGLE
     WorkSetConst 0x802c, 0
     VMJump L_03DE
 
@@ -241,7 +241,7 @@ L_0398:
     VMJump L_03BD
 
 L_03AB:
-    WorkSetConst 0x802b, 21
+    WorkSetConst 0x802b, REGULATION_BATTLE_SUBWAY_DOUBLE
     WorkSetConst 0x802c, 1
     VMJump L_03DE
 
@@ -265,7 +265,7 @@ L_03E4:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0413
-    WorkSetConst 0x802b, 20
+    WorkSetConst 0x802b, REGULATION_BATTLE_SUBWAY_SINGLE
     WorkSetConst 0x802c, 0
     VMJump L_0444
 
@@ -274,12 +274,12 @@ L_0413:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0438
-    WorkSetConst 0x802b, 21
+    WorkSetConst 0x802b, REGULATION_BATTLE_SUBWAY_DOUBLE
     WorkSetConst 0x802c, 1
     VMJump L_0444
 
 L_0438:
-    WorkSetConst 0x802b, 20
+    WorkSetConst 0x802b, REGULATION_BATTLE_SUBWAY_SINGLE
     WorkSetConst 0x802c, 0
 
 L_0444:

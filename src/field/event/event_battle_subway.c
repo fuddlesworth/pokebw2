@@ -6,6 +6,7 @@
 #include "battle/battle_proc.h"
 #include "battle/client/client_net.h"
 #include "constants/arc.h"
+#include "constants/regulations.h"
 #include "constants/text_banks.h"
 #include "field/actor/actor.h"
 #include "field/camera/camera.h"
@@ -205,19 +206,19 @@ GameEvent *EventBSubwayPokemonSelect_Create(BSubwayScriptWork *bsw, GameSystem *
         party = bsw->allocatedBuffer;
     }
     mode = 0;
-    regulationId = 20;
+    regulationId = REGULATION_BATTLE_SUBWAY_SINGLE;
     partyParam = &data->partyParam;
     switch (bsw->playMode) {
     case BATTLE_SUBWAY_MODE_DOUBLE:
     case BATTLE_SUBWAY_MODE_SUPER_DOUBLE:
-        regulationId = 21;
+        regulationId = REGULATION_BATTLE_SUBWAY_DOUBLE;
         mode = 1;
         break;
     case BATTLE_SUBWAY_MODE_MULTI:
     case BATTLE_SUBWAY_MODE_COMM_MULTI:
     case BATTLE_SUBWAY_MODE_SUPER_MULTI:
     case BATTLE_SUBWAY_MODE_SUPER_COMM_MULTI:
-        regulationId = 22;
+        regulationId = REGULATION_BATTLE_SUBWAY_MULTI;
         mode = 2;
         break;
     }

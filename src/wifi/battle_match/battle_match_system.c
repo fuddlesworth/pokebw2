@@ -7,6 +7,7 @@
 #include "battle/battle_proc.h"
 #include "battle/client/client_net.h"
 #include "constants/pokemon.h"
+#include "constants/regulations.h"
 #include "constants/sound.h"
 #include "demo/comm_battle/comm_battle_demo.h"
 #include "dwc/dwc.h"
@@ -484,19 +485,19 @@ static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, 
     if (sys->mode - MATCH_MODE_RATING <= 1) {
         switch (sys->param.battleType) {
         case WIFI_BATTLE_MATCH_RULE_SINGLE:
-            fileId = 0xf;
+            fileId = REGULATION_RANDOM_MATCHUP_SINGLE;
             break;
         case WIFI_BATTLE_MATCH_RULE_DOUBLE:
-            fileId = 0x10;
+            fileId = REGULATION_RANDOM_MATCHUP_DOUBLE;
             break;
         case WIFI_BATTLE_MATCH_RULE_TRIPLE:
-            fileId = 0x11;
+            fileId = REGULATION_RANDOM_MATCHUP_TRIPLE;
             break;
         case WIFI_BATTLE_MATCH_RULE_ROTATION:
-            fileId = 0x12;
+            fileId = REGULATION_RANDOM_MATCHUP_ROTATION;
             break;
         case WIFI_BATTLE_MATCH_RULE_SHOOTER:
-            fileId = 0x13;
+            fileId = REGULATION_RANDOM_MATCHUP_LAUNCHER;
             break;
         default:
             GFL_ASSERT(0);
@@ -577,7 +578,7 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
 
     tournament = getTournamentBlockAddress(GameData_GetSaveControl(sys->param.gameData));
     param = GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchBattleParam), FALSE, "wifibattlematch_sys.c", 992);
-    fileId = 0x10;
+    fileId = REGULATION_RANDOM_MATCHUP_DOUBLE;
     MI_CpuFill8(param, 0, sizeof(WifiBattleMatchBattleParam));
     param->gameData = sys->param.gameData;
     clearVSPlayer();
@@ -600,22 +601,22 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
         switch (sys->param.battleType) {
         default:
         case WIFI_BATTLE_MATCH_RULE_SINGLE:
-            fileId = 0xf;
+            fileId = REGULATION_RANDOM_MATCHUP_SINGLE;
             BattleSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WIFI_BATTLE_MATCH_RULE_DOUBLE:
             BattleSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WIFI_BATTLE_MATCH_RULE_TRIPLE:
-            fileId = 0x11;
+            fileId = REGULATION_RANDOM_MATCHUP_TRIPLE;
             BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WIFI_BATTLE_MATCH_RULE_ROTATION:
-            fileId = 0x12;
+            fileId = REGULATION_RANDOM_MATCHUP_ROTATION;
             BattleSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         case WIFI_BATTLE_MATCH_RULE_SHOOTER:
-            fileId = 0x13;
+            fileId = REGULATION_RANDOM_MATCHUP_LAUNCHER;
             BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
         }
@@ -755,7 +756,8 @@ static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void
                                               value, setup, &sys->battleResult, 0);
         }
     } else if (sys->mode == MATCH_MODE_RATING) {
-        regulation = PokemonRegulation_LoadNew(sys->param.battleType + 0xf, HEAPID_WIFI_BATTLE_MATCH);
+        regulation = PokemonRegulation_LoadNew(sys->param.battleType + REGULATION_RANDOM_MATCHUP_SINGLE,
+                                               HEAPID_WIFI_BATTLE_MATCH);
         if (result == WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED) {
             WifiBattleMatchSystem_BuildReport(&sys->report, sys->party, sys->otherParty, sys->otherPlayer, regulation,
                                               0, setup, &sys->battleResult, 2);

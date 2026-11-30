@@ -15,6 +15,7 @@
 #include "communication/union/union_effect.h"
 #include "communication/union/union_main.h"
 #include "communication/union/union_message.h"
+#include "constants/regulations.h"
 #include "constants/sound.h"
 #include "constants/version.h"
 #include "constants/zones.h"
@@ -277,36 +278,36 @@ static u32 UnionOneself_GetRegulationFile(u32 activity) {
     switch (activity) {
     case UNION_ACTIVITY_SINGLE:
     case UNION_ACTIVITY_SINGLE_NO_LAUNCHER:
-        return 5;
+        return REGULATION_SINGLE;
     case UNION_ACTIVITY_SINGLE_FLAT:
     case UNION_ACTIVITY_SINGLE_FLAT_NO_LAUNCHER:
-        return 0x18;
+        return REGULATION_SINGLE_FLAT;
     case UNION_ACTIVITY_DOUBLE:
     case UNION_ACTIVITY_DOUBLE_NO_LAUNCHER:
-        return 6;
+        return REGULATION_DOUBLE;
     case UNION_ACTIVITY_DOUBLE_FLAT:
     case UNION_ACTIVITY_DOUBLE_FLAT_NO_LAUNCHER:
-        return 0x19;
+        return REGULATION_DOUBLE_FLAT;
     case UNION_ACTIVITY_TRIPLE:
     case UNION_ACTIVITY_TRIPLE_NO_LAUNCHER:
-        return 7;
+        return REGULATION_TRIPLE;
     case UNION_ACTIVITY_TRIPLE_FLAT:
     case UNION_ACTIVITY_TRIPLE_FLAT_NO_LAUNCHER:
-        return 0x1a;
+        return REGULATION_TRIPLE_FLAT;
     case UNION_ACTIVITY_ROTATION:
     case UNION_ACTIVITY_ROTATION_NO_LAUNCHER:
-        return 8;
+        return REGULATION_ROTATION;
     case UNION_ACTIVITY_ROTATION_FLAT:
     case UNION_ACTIVITY_ROTATION_FLAT_NO_LAUNCHER:
-        return 0x1b;
+        return REGULATION_ROTATION_FLAT;
     case UNION_ACTIVITY_MULTI:
     case UNION_ACTIVITY_MULTI_NO_LAUNCHER:
-        return 9;
+        return REGULATION_MULTI;
     case UNION_ACTIVITY_MULTI_FLAT:
     case UNION_ACTIVITY_MULTI_FLAT_NO_LAUNCHER:
-        return 0x1c;
+        return REGULATION_MULTI_FLAT;
     default:
-        return 5;
+        return REGULATION_SINGLE;
     }
 }
 

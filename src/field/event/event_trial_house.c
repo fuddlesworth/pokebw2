@@ -6,6 +6,7 @@
 #include "battle/facility/facility_event.h"
 #include "battle/facility/facility_tool.h"
 #include "constants/pokemon.h"
+#include "constants/regulations.h"
 #include "field/event/event_battle.h"
 #include "field/event/event_trial_house_work.h"
 #include "gfl/heap/heap.h"
@@ -53,11 +54,11 @@ typedef enum {
     TRIAL_HOUSE_BATTLE_DOUBLE,
 } TrialHouseBattleType;
 
-// The regulations a Battle Test asks for, the single and the double: the Battle Subway's ids 20 and 21
-// (BSUBWAY_RULE_*), which the scripts pass and CheckPartyRegulation checks
+// The regulations a Battle Test asks for, the single and the double: the Battle Subway's
+// (REGULATION_BATTLE_SUBWAY_*), which the scripts pass and CheckPartyRegulation checks
 enum {
-    TRIAL_HOUSE_REGULATION_SINGLE = 20,
-    TRIAL_HOUSE_REGULATION_DOUBLE = 21,
+    TRIAL_HOUSE_REGULATION_SINGLE = REGULATION_BATTLE_SUBWAY_SINGLE,
+    TRIAL_HOUSE_REGULATION_DOUBLE = REGULATION_BATTLE_SUBWAY_DOUBLE,
 };
 
 GameEvent *CallTrialHouseTeamSelect(GameSystem *gsys, TrialHouseWork *work, u32 mode, BOOL battleBox, u16 *result) {

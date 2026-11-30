@@ -5,10 +5,11 @@ once, and pack builds ARCID_SCRCMD_HIDDEN_HOLLOW (a/2/7/3) from them, which the 
     hidden_hollow_data.py dump extract/b2_us/files res/field/hidden_hollows
     hidden_hollow_data.py pack res/field/hidden_hollows ARCHIVE
 
-<n>.json is grotto n's HollowFile (scrcmd_hidden_hollow.c), which ScriptCommand_HiddenHollow_HiddenHollowGetParam reads
-for the slot and group that the grotto rolled (hidden_hollow_generate.c): the Pokémon of slots 0 to 2, a HollowSlot
-each, in White 2 and in Black 2 (HOLLOW_FILE_VERSION), the items in balls of slots 3 to 6 and the hidden items of
-slots 7 to 10, each of these four values, one per group. Species and items are their SPECIES_* and ITEM_* constants.
+<grotto>.json is a grotto's HollowFile, named after its constant in generated/hidden_hollows.txt
+(scrcmd_hidden_hollow.c), which ScriptCommand_HiddenHollow_HiddenHollowGetParam reads for the slot and group that the
+grotto rolled (hidden_hollow_generate.c): the Pokémon of slots 0 to 2, a HollowSlot each, in White 2 and in Black 2
+(HOLLOW_FILE_VERSION), the items in balls of slots 3 to 6 and the hidden items of slots 7 to 10, each of these four
+values, one per group. Species and items are their SPECIES_* and ITEM_* constants.
 
 Both versions have the same files. hidden_hollow.schema.json describes the fields.
 """
@@ -18,8 +19,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, name, value, write  # noqa: E402
-from tools.data.gen_constants import LISTS_DIR, parse  # noqa: E402
+from tools.data.datajson import DataError, label, listed_files, load, load_schema, name, value, write  # noqa: E402
+from tools.data.gen_constants import LISTS_DIR, ordered_files, parse  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVE = "a/2/7/3"
@@ -69,15 +70,13 @@ def dump(files: Path, output: Path):
         raise ValueError("a grotto's file isn't a HollowFile")
     # By generated/items.txt alone, as the item icons' ITEM_ICON_* constants share the prefix
     items = {number: item for item, number in reversed(parse(LISTS_DIR / "items.txt").items())}
-    for i, data in enumerate(hollows):
-        write(output / f"{i:02d}.json", hollow_json(data, items))
+    for path, data in zip(ordered_files("hidden_hollows", "HIDDEN_HOLLOW_", output, ".json"), hollows):
+        write(path, hollow_json(data, items))
     print(f"wrote {len(hollows)} grottoes to {output}")
 
 
 def pack(root: Path, output: Path):
-    paths = sorted(root.glob("[0-9]*.json"), key=lambda p: int(p.stem))
-    if [int(p.stem) for p in paths] != list(range(len(paths))):
-        raise DataError(f"{label(root)}: the grottoes are numbered from 00 without gaps")
+    paths = listed_files("hidden_hollows", "HIDDEN_HOLLOW_", root)
     schema = load_schema(root / "hidden_hollow.schema.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(write_narc([hollow_bytes(load(path, schema), label(path)) for path in paths]))

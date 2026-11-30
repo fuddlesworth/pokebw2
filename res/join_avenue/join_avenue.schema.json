@@ -100,13 +100,15 @@
                         "description": "Returned to the scripts for the shop's occupants (scrcmd_resort.c)"
                     },
                     "patch_odd": {
-                        "type": "integer",
+                        "type": [ "string", "integer" ],
+                        "x-constant": "LAND_PATCH_",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The land data patch of res/field/land_patches/ that the shop puts on an odd place (resort_mapcreate.c)"
+                        "description": "The land data patch, a LAND_PATCH_* constant (generated/land_patches.txt), of res/field/land_patches/ that the shop puts on an odd place (resort_mapcreate.c)"
                     },
                     "patch_even": {
-                        "type": "integer",
+                        "type": [ "string", "integer" ],
+                        "x-constant": "LAND_PATCH_",
                         "minimum": 0,
                         "maximum": 65535,
                         "description": "The patch for an even place"

@@ -945,8 +945,9 @@ Some of the field script's commands read tables of their own, each packed by its
   the stadiums' 0x84 trainers, each with the two keys that the script commands find it by, its model by its
   `OBJ_CODE_*` constant and its trainer by its `TRAINER_*` constant, whose battle script an NPC gets
   (`field/script/script_command_stadium.c`).
-- `res/field/hidden_hollows/<n>.json` (`a/2/7/3`, `ARCID_SCRCMD_HIDDEN_HOLLOW`), which
-  `tools/data/hidden_hollow_data.py` packs: what Hidden Grotto n holds in each slot and group, its Pokémon in each
+- `res/field/hidden_hollows/<grotto>.json` (`a/2/7/3`, `ARCID_SCRCMD_HIDDEN_HOLLOW`), named after its
+  `HIDDEN_HOLLOW_*` constant of `generated/hidden_hollows.txt`, the grotto's place, which
+  `tools/data/hidden_hollow_data.py` packs: what the Hidden Grotto holds in each slot and group, its Pokémon in each
   version, with their levels, gender and form, its items in balls and its hidden items (`field/script/script_command_hidden_hollow.c`).
 - `res/field/item_collectors/item_collectors.json` (`a/2/0/5`, `ARCID_ITEM_COLLECTOR`), which
   `tools/data/item_collector_data.py` packs: what each group of item collectors pays for each item it buys, by the
@@ -997,7 +998,8 @@ stand on, by their places in the other two lists; the stage is also the terrain 
 stage's edge color and its models and animations, two to a variant, the two sides' grounds: files of `ARCID_BTLV`
 (`a/0/1/1`), for each variant (the season, or a field's special forms), null for none.
 
-The battle regulations (`a/1/0/6`, `ARCID_REGULATION`) are `res/battle/regulations/<n>.json`, regulation n, which the
+The battle regulations (`a/1/0/6`, `ARCID_REGULATION`) are `res/battle/regulations/<regulation>.json`, named after
+their `REGULATION_*` constants of `generated/regulations.txt` (the battle mode, and what holds the battle), which the
 Union Room, the Wi-Fi and wireless battles, the Battle Subway and Pokéstar Studios load by number
 (`PokemonRegulation_Load`): its name, a message of `battle_type_names.txt`; how many Pokémon a team enters;
 the level and how it applies; whether a team may have two of a species or of a held item; the banned species and items;
@@ -1167,8 +1169,9 @@ both versions. Each names its matrix and picks a value by the season, the versio
 the field loads instead. `"unused"` keeps the slots of the six that the condition doesn't pick.
 `replacements.schema.json` describes the fields.
 
-The Join Avenue's shops change the avenue's map where they stand: `res/field/land_patches/<n>.json` (`a/1/5/4`) is
-the patch that a shop's column 6 or 7 names (`field/join_avenue/join_avenue_map_create.c`), the tiles it writes over the avenue's terrain, each
+The Join Avenue's shops change the avenue's map where they stand: `res/field/land_patches/<patch>.json` (`a/1/5/4`),
+named after its `LAND_PATCH_*` constant of `generated/land_patches.txt` (the shop's kind and stage), is the patch that
+a shop's `patch_odd` or `patch_even` names (`field/join_avenue/join_avenue_map_create.c`), the tiles it writes over the avenue's terrain, each
 with an RD chunk's two planes and its tile type, and the props it adds there, by their model's ID in the area's props
 (`land_data_patch.c`). `tools/data/land_patch_data.py` packs them, the same in both versions, and
 `land_patch.schema.json` describes the fields.
