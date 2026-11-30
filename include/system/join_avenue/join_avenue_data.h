@@ -7,38 +7,38 @@
 
 // Results of adding or merging a visitor, person or entry
 enum {
-    JOIN_AVE_ADD_FAILED = 0,
-    JOIN_AVE_ADD_MERGED = 1,
-    JOIN_AVE_ADD_ADDED = 2,
+    JOIN_AVENUE_ADD_FAILED = 0,
+    JOIN_AVENUE_ADD_MERGED = 1,
+    JOIN_AVENUE_ADD_ADDED = 2,
     // Nobody matches, so the source is to be added
-    JOIN_AVE_ADD_NOT_FOUND = 3,
+    JOIN_AVENUE_ADD_NOT_FOUND = 3,
 };
 
 // How a visitor arrived, as the connection producers and greeting messages identify it
 enum {
-    JOIN_AVE_ARRIVAL_NONE = 0,
-    JOIN_AVE_ARRIVAL_RANDOM_MATCHUP = 1,
-    JOIN_AVE_ARRIVAL_GTS_NEGOTIATIONS = 2,
-    JOIN_AVE_ARRIVAL_UNION_ROOM = 3,
-    JOIN_AVE_ARRIVAL_INFRARED = 4,
-    JOIN_AVE_ARRIVAL_ENTRALINK = 5,
-    JOIN_AVE_ARRIVAL_GTS = 6,
-    JOIN_AVE_ARRIVAL_DREAM_WORLD = 7,
-    JOIN_AVE_ARRIVAL_PASSERBY = 8,
-    JOIN_AVE_ARRIVAL_FUNFEST = 9,
+    JOIN_AVENUE_ARRIVAL_NONE = 0,
+    JOIN_AVENUE_ARRIVAL_RANDOM_MATCHUP = 1,
+    JOIN_AVENUE_ARRIVAL_GTS_NEGOTIATIONS = 2,
+    JOIN_AVENUE_ARRIVAL_UNION_ROOM = 3,
+    JOIN_AVENUE_ARRIVAL_INFRARED = 4,
+    JOIN_AVENUE_ARRIVAL_ENTRALINK = 5,
+    JOIN_AVENUE_ARRIVAL_GTS = 6,
+    JOIN_AVENUE_ARRIVAL_DREAM_WORLD = 7,
+    JOIN_AVENUE_ARRIVAL_PASSERBY = 8,
+    JOIN_AVENUE_ARRIVAL_FUNFEST = 9,
 };
 
 // The kinds of shop a person runs, in the ROM's shop-name order: SCRIPT_TEXT_GLOBAL_10685's messages 280 to 287,
 // which overlay 137 loads as the kind's name (shopName + 280)
 enum {
-    JOIN_AVE_SHOP_KIND_RAFFLE,
-    JOIN_AVE_SHOP_KIND_BEAUTY_SALON,
-    JOIN_AVE_SHOP_KIND_MARKET,
-    JOIN_AVE_SHOP_KIND_FLOWER,
-    JOIN_AVE_SHOP_KIND_DOJO,
-    JOIN_AVE_SHOP_KIND_NURSERY,
-    JOIN_AVE_SHOP_KIND_ANTIQUE,
-    JOIN_AVE_SHOP_KIND_CAFE,
+    JOIN_AVENUE_SHOP_KIND_RAFFLE,
+    JOIN_AVENUE_SHOP_KIND_BEAUTY_SALON,
+    JOIN_AVENUE_SHOP_KIND_MARKET,
+    JOIN_AVENUE_SHOP_KIND_FLOWER,
+    JOIN_AVENUE_SHOP_KIND_DOJO,
+    JOIN_AVENUE_SHOP_KIND_NURSERY,
+    JOIN_AVENUE_SHOP_KIND_ANTIQUE,
+    JOIN_AVENUE_SHOP_KIND_CAFE,
 };
 
 // The Join Avenue's saved data (resonance_resort_data.c). Names from swan (https://github.com/ds-pokemon-hacking/swan,
@@ -50,101 +50,101 @@ enum {
 // The extra data a person brings, in the order the file fills them: the adventure, two sets of the records of
 // JoinAvenueWork_Get, the player's own values, the recent activities and two messages
 enum {
-    JOIN_AVE_DATA_ADVENTURE,
-    JOIN_AVE_DATA_RECORDS1,
-    JOIN_AVE_DATA_RECORDS2,
-    JOIN_AVE_DATA_VALUES,
-    JOIN_AVE_DATA_RECENT,
-    JOIN_AVE_DATA_MESSAGE1,
-    JOIN_AVE_DATA_MESSAGE2,
-    JOIN_AVE_DATA_COUNT,
+    JOIN_AVENUE_DATA_ADVENTURE,
+    JOIN_AVENUE_DATA_RECORDS1,
+    JOIN_AVENUE_DATA_RECORDS2,
+    JOIN_AVENUE_DATA_VALUES,
+    JOIN_AVENUE_DATA_RECENT,
+    JOIN_AVENUE_DATA_MESSAGE1,
+    JOIN_AVENUE_DATA_MESSAGE2,
+    JOIN_AVENUE_DATA_COUNT,
 };
 // The people who run the avenue's shops, the records of those who left, and the recent activities
-#define JOIN_AVE_OCCUPANT_COUNT 8
-#define JOIN_AVE_RECORD_COUNT 4
-#define JOIN_AVE_RECENT_COUNT 4
+#define JOIN_AVENUE_OCCUPANT_COUNT 8
+#define JOIN_AVENUE_RECORD_COUNT 4
+#define JOIN_AVENUE_RECENT_COUNT 4
 // The trainer IDs of the visitors the info remembers, so that a visitor is added once a day
-#define JOIN_AVE_VISITOR_ID_COUNT 32
+#define JOIN_AVENUE_VISITOR_ID_COUNT 32
 // The saved ID that means no visitor
-#define JOIN_AVE_VISITOR_ID_NONE 0xffffffff
+#define JOIN_AVENUE_VISITOR_ID_NONE 0xffffffff
 
 // A field of a person, which joinAveTextHandler reads and JoinAvenuePerson_SetParam writes, as overlay 137's people
 // do through their data. Entries and records have some of them. The UNK selectors are those no caller passes: the
 // fields they reach, if any, have no other reader or writer
 typedef enum {
-    JOIN_AVE_PARAM_SLOT = 0,
-    JOIN_AVE_PARAM_ROW = 1,
-    JOIN_AVE_PARAM_GENDER = 2,
-    JOIN_AVE_PARAM_TRAINER_TYPE = 3,
-    JOIN_AVE_PARAM_NAME = 4,
-    JOIN_AVE_PARAM_GREETING = 5,
-    JOIN_AVE_PARAM_VISIT_TYPE = 6,
-    JOIN_AVE_PARAM_SEED = 7,
-    JOIN_AVE_PARAM_COUNTRY = 8,
-    JOIN_AVE_PARAM_AREA = 9,
-    JOIN_AVE_PARAM_PLAY_HOURS = 10,
-    JOIN_AVE_PARAM_PLAY_MINUTES = 11,
-    JOIN_AVE_PARAM_JOB = 12,
-    JOIN_AVE_PARAM_HOBBY = 13,
-    JOIN_AVE_PARAM_TRAINER_ID = 14,
-    JOIN_AVE_PARAM_VERSION = 15,
-    JOIN_AVE_PARAM_LANGUAGE = 16,
-    JOIN_AVE_PARAM_RANK = 17,
-    JOIN_AVE_PARAM_KEEP_SHOP_LEVEL = 18,
-    JOIN_AVE_PARAM_SHOP_ID = 19,
+    JOIN_AVENUE_PARAM_SLOT = 0,
+    JOIN_AVENUE_PARAM_ROW = 1,
+    JOIN_AVENUE_PARAM_GENDER = 2,
+    JOIN_AVENUE_PARAM_TRAINER_TYPE = 3,
+    JOIN_AVENUE_PARAM_NAME = 4,
+    JOIN_AVENUE_PARAM_GREETING = 5,
+    JOIN_AVENUE_PARAM_VISIT_TYPE = 6,
+    JOIN_AVENUE_PARAM_SEED = 7,
+    JOIN_AVENUE_PARAM_COUNTRY = 8,
+    JOIN_AVENUE_PARAM_AREA = 9,
+    JOIN_AVENUE_PARAM_PLAY_HOURS = 10,
+    JOIN_AVENUE_PARAM_PLAY_MINUTES = 11,
+    JOIN_AVENUE_PARAM_JOB = 12,
+    JOIN_AVENUE_PARAM_HOBBY = 13,
+    JOIN_AVENUE_PARAM_TRAINER_ID = 14,
+    JOIN_AVENUE_PARAM_VERSION = 15,
+    JOIN_AVENUE_PARAM_LANGUAGE = 16,
+    JOIN_AVENUE_PARAM_RANK = 17,
+    JOIN_AVENUE_PARAM_KEEP_SHOP_LEVEL = 18,
+    JOIN_AVENUE_PARAM_SHOP_ID = 19,
     // Set once the person's shop item was raffled (ScriptCommand_JoinAvenue_MarkRaffled); entries and records keep it
     // too
-    JOIN_AVE_PARAM_RAFFLED = 20,
+    JOIN_AVENUE_PARAM_RAFFLED = 20,
     // When the person arrived
-    JOIN_AVE_PARAM_YEAR = 21,
-    JOIN_AVE_PARAM_MONTH = 22,
-    JOIN_AVE_PARAM_DAY = 23,
-    JOIN_AVE_PARAM_HOUR = 24,
-    JOIN_AVE_PARAM_MINUTE = 25,
-    JOIN_AVE_PARAM_ARRIVAL_METHOD = 26,
+    JOIN_AVENUE_PARAM_YEAR = 21,
+    JOIN_AVENUE_PARAM_MONTH = 22,
+    JOIN_AVENUE_PARAM_DAY = 23,
+    JOIN_AVENUE_PARAM_HOUR = 24,
+    JOIN_AVENUE_PARAM_MINUTE = 25,
+    JOIN_AVENUE_PARAM_ARRIVAL_METHOD = 26,
     // Set while the player talks to the person, when a visitor can't be merged into them
-    JOIN_AVE_PARAM_TALKING = 27,
+    JOIN_AVENUE_PARAM_TALKING = 27,
     // How the person last came, a JOIN_AVE_STATUS_*; setting it keeps the lowest
-    JOIN_AVE_PARAM_STATUS = 28,
-    JOIN_AVE_PARAM_UNK_29 = 29,
-    JOIN_AVE_PARAM_UNK_30 = 30,
+    JOIN_AVENUE_PARAM_STATUS = 28,
+    JOIN_AVENUE_PARAM_UNK_29 = 29,
+    JOIN_AVENUE_PARAM_UNK_30 = 30,
     // Column 0 of the person's shop
-    JOIN_AVE_PARAM_SHOP_KIND = 31,
-    JOIN_AVE_PARAM_UNK_32 = 32,
+    JOIN_AVENUE_PARAM_SHOP_KIND = 31,
+    JOIN_AVENUE_PARAM_UNK_32 = 32,
     // A bit for each extra data received, their number, and setting one bit
-    JOIN_AVE_PARAM_DATA_MASK = 33,
-    JOIN_AVE_PARAM_DATA_COUNT = 34,
-    JOIN_AVE_PARAM_DATA_RECEIVED = 35,
-    JOIN_AVE_PARAM_UNK_36 = 36,
+    JOIN_AVENUE_PARAM_DATA_MASK = 33,
+    JOIN_AVENUE_PARAM_DATA_COUNT = 34,
+    JOIN_AVENUE_PARAM_DATA_RECEIVED = 35,
+    JOIN_AVENUE_PARAM_UNK_36 = 36,
     // Blocks another shop change until the daily reset
-    JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED = 37,
-    JOIN_AVE_PARAM_NO_EXPIRY = 38,
-    JOIN_AVE_PARAM_UNK_39 = 39,
+    JOIN_AVENUE_PARAM_SHOP_CHANGE_BLOCKED = 37,
+    JOIN_AVENUE_PARAM_NO_EXPIRY = 38,
+    JOIN_AVENUE_PARAM_UNK_39 = 39,
     // Extra data 0: the adventure
-    JOIN_AVE_PARAM_MEDAL_RANK = 40,
-    JOIN_AVE_PARAM_LAST_MEDAL = 41,
-    JOIN_AVE_PARAM_MEDAL_DATE = 42,
-    JOIN_AVE_PARAM_MEDAL_COUNT = 43,
-    JOIN_AVE_PARAM_START_DATE = 44,
-    JOIN_AVE_PARAM_HALL_OF_FAME_DATE = 45,
-    JOIN_AVE_PARAM_DEX_CAUGHT = 46,
-    JOIN_AVE_PARAM_SPECIES = 47,
+    JOIN_AVENUE_PARAM_MEDAL_RANK = 40,
+    JOIN_AVENUE_PARAM_LAST_MEDAL = 41,
+    JOIN_AVENUE_PARAM_MEDAL_DATE = 42,
+    JOIN_AVENUE_PARAM_MEDAL_COUNT = 43,
+    JOIN_AVENUE_PARAM_START_DATE = 44,
+    JOIN_AVENUE_PARAM_HALL_OF_FAME_DATE = 45,
+    JOIN_AVENUE_PARAM_DEX_CAUGHT = 46,
+    JOIN_AVENUE_PARAM_SPECIES = 47,
     // Eight, by shop kind
-    JOIN_AVE_PARAM_SHOP_COUNT = 48,
+    JOIN_AVENUE_PARAM_SHOP_COUNT = 48,
     // Extra data 1 to 4: four, four, sixteen, and four of each
-    JOIN_AVE_PARAM_RECORD1 = 56,
-    JOIN_AVE_PARAM_RECORD2 = 60,
-    JOIN_AVE_PARAM_VALUE = 64,
-    JOIN_AVE_PARAM_RECENT_ID = 80,
-    JOIN_AVE_PARAM_RECENT_DATE = 84,
+    JOIN_AVENUE_PARAM_RECORD1 = 56,
+    JOIN_AVENUE_PARAM_RECORD2 = 60,
+    JOIN_AVENUE_PARAM_VALUE = 64,
+    JOIN_AVENUE_PARAM_RECENT_ID = 80,
+    JOIN_AVENUE_PARAM_RECENT_DATE = 84,
     // Extra data 5 and 6: read into the buffer, or a default text if empty, and set from a pointer
-    JOIN_AVE_PARAM_MESSAGE1 = 88,
-    JOIN_AVE_PARAM_MESSAGE2 = 89,
+    JOIN_AVENUE_PARAM_MESSAGE1 = 88,
+    JOIN_AVENUE_PARAM_MESSAGE2 = 89,
     // The same, read raw into the buffer if it isn't NULL, returning the address
-    JOIN_AVE_PARAM_MESSAGE1_RAW = 90,
-    JOIN_AVE_PARAM_MESSAGE2_RAW = 91,
+    JOIN_AVENUE_PARAM_MESSAGE1_RAW = 90,
+    JOIN_AVENUE_PARAM_MESSAGE2_RAW = 91,
     // An entry's species
-    JOIN_AVE_PARAM_ENTRY_SPECIES = 92,
+    JOIN_AVENUE_PARAM_ENTRY_SPECIES = 92,
 } JoinAvenuePersonParam;
 
 // A message of up to 8 characters
@@ -180,10 +180,10 @@ typedef struct {
 
 // The fields of a person's shop, which JoinAvenueShop_GetField reads and JoinAvenueShop_SetField sets
 enum {
-    JOIN_AVE_SHOP_FIELD_ID,
-    JOIN_AVE_SHOP_FIELD_LEVEL,
-    JOIN_AVE_SHOP_FIELD_EXPERIENCE,
-    JOIN_AVE_SHOP_FIELD_FLAGS,
+    JOIN_AVENUE_SHOP_FIELD_ID,
+    JOIN_AVENUE_SHOP_FIELD_LEVEL,
+    JOIN_AVENUE_SHOP_FIELD_EXPERIENCE,
+    JOIN_AVENUE_SHOP_FIELD_FLAGS,
 };
 
 // The state of the shop a person runs
@@ -230,8 +230,8 @@ typedef union {
     u32 records[4];
     u8 values[16];
     struct {
-        u8 ids[JOIN_AVE_RECENT_COUNT];
-        u16 dates[JOIN_AVE_RECENT_COUNT];
+        u8 ids[JOIN_AVENUE_RECENT_COUNT];
+        u16 dates[JOIN_AVENUE_RECENT_COUNT];
     } recent;
     JoinAvenueMessage message;
 } JoinAvenueData;
@@ -245,7 +245,7 @@ typedef struct {
 struct JoinAvenuePerson {
     JoinAvenueProfile profile;
     JoinAvenueShopChoice choice;
-    JoinAvenueData data[JOIN_AVE_DATA_COUNT];
+    JoinAvenueData data[JOIN_AVENUE_DATA_COUNT];
     u16 raffled;
     // Never accessed: a person is otherwise cleared, copied whole and saved as it is
     u8 paddingA2;
@@ -258,16 +258,16 @@ struct JoinAvenuePerson {
     u8 shopChangeBlocked : 1;
     // Never leaves
     u8 noExpiry : 1;
-    // Only JOIN_AVE_PARAM_UNK_39 reaches this
+    // Only JOIN_AVENUE_PARAM_UNK_39 reaches this
     u8 unkA9_2 : 1;
     u8 : 4;
-    // Only JOIN_AVE_PARAM_UNK_30 reaches this, and the daily reset clears it
+    // Only JOIN_AVENUE_PARAM_UNK_30 reaches this, and the daily reset clears it
     u8 unkA9_7 : 1;
-    // Only JOIN_AVE_PARAM_UNK_29 reaches this
+    // Only JOIN_AVENUE_PARAM_UNK_29 reaches this
     u8 unkAA_0 : 1;
     u8 visitType;
     JoinAvenueShop shop;
-    // Only JOIN_AVE_PARAM_UNK_36 reaches this
+    // Only JOIN_AVENUE_PARAM_UNK_36 reaches this
     u32 unkB8;
     u32 dataMask : 9;
     u32 talking : 1;
@@ -278,14 +278,14 @@ struct JoinAvenuePerson {
     u32 seed;
 };
 
-// JOIN_AVE_PARAM_STATUS: none since it was cleared, or how a person last came, replacing one whose stay was over, into
-// an empty place, or as a merge that changed the trainer type or not
+// JOIN_AVENUE_PARAM_STATUS: none since it was cleared, or how a person last came, replacing one whose stay was over,
+// into an empty place, or as a merge that changed the trainer type or not
 enum {
-    JOIN_AVE_STATUS_NONE,
-    JOIN_AVE_STATUS_NEW,
-    JOIN_AVE_STATUS_ADDED,
-    JOIN_AVE_STATUS_CHANGED,
-    JOIN_AVE_STATUS_UPDATED,
+    JOIN_AVENUE_STATUS_NONE,
+    JOIN_AVENUE_STATUS_NEW,
+    JOIN_AVENUE_STATUS_ADDED,
+    JOIN_AVENUE_STATUS_CHANGED,
+    JOIN_AVENUE_STATUS_UPDATED,
 };
 
 // A person who has left the avenue
@@ -312,8 +312,8 @@ struct JoinAvenueEntry {
     JoinAvenueMessage message2;
     // Never accessed: an entry is cleared and copied whole
     u8 padding4C[2];
-    // The kind of shop the person will run (JOIN_AVE_PARAM_SHOP_KIND): 0 or 1 by the type it was made with, or a later
-    // kind
+    // The kind of shop the person will run (JOIN_AVENUE_PARAM_SHOP_KIND): 0 or 1 by the type it was made with, or a
+    // later kind
     u8 shopKind;
     u8 raffled;
     u16 species;
@@ -346,14 +346,14 @@ struct JoinAvenueVisitor {
     JoinAvenueProfile profile;
     JoinAvenueShopChoice choice;
     JoinAvenueData data;
-    // Which extra data it is, or JOIN_AVE_DATA_COUNT for none
+    // Which extra data it is, or JOIN_AVENUE_DATA_COUNT for none
     s32 dataIndex;
     u32 arrivalMethod;
 };
 
 struct JoinAvenueOccupants {
-    JoinAvenuePerson people[JOIN_AVE_OCCUPANT_COUNT];
-    JoinAvenueRecord records[JOIN_AVE_RECORD_COUNT];
+    JoinAvenuePerson people[JOIN_AVENUE_OCCUPANT_COUNT];
+    JoinAvenueRecord records[JOIN_AVENUE_RECORD_COUNT];
     JoinAvenuePerson player;
     // Merging fails while it is set
     u32 locked;
@@ -363,7 +363,7 @@ struct JoinAvenueInfo {
     // The avenue's name and title, which the player gives
     u16 name[21];
     u16 title[21];
-    u32 visitorIds[JOIN_AVE_VISITOR_ID_COUNT];
+    u32 visitorIds[JOIN_AVENUE_VISITOR_ID_COUNT];
     // The popularity points toward the next rank
     u32 popularity;
     u16 rank;
@@ -408,12 +408,12 @@ struct JoinAvenueInfo {
 
 // Save block 0x43 (join_avenue_savedata.c, a descriptive name): the people met, the entries, the occupants and the
 // info. Clearing the block leaves the rest of it
-#define JOIN_AVE_PERSON_COUNT 8
-#define JOIN_AVE_ENTRY_COUNT 12
+#define JOIN_AVENUE_PERSON_COUNT 8
+#define JOIN_AVENUE_ENTRY_COUNT 12
 
 struct JoinAvenueSave {
-    u8 personList[sizeof(JoinAvenuePersonList) + JOIN_AVE_PERSON_COUNT * sizeof(JoinAvenuePerson)];
-    u8 entryList[sizeof(JoinAvenueEntryList) + JOIN_AVE_ENTRY_COUNT * sizeof(JoinAvenueEntry)];
+    u8 personList[sizeof(JoinAvenuePersonList) + JOIN_AVENUE_PERSON_COUNT * sizeof(JoinAvenuePerson)];
+    u8 entryList[sizeof(JoinAvenueEntryList) + JOIN_AVENUE_ENTRY_COUNT * sizeof(JoinAvenueEntry)];
     JoinAvenueOccupants occupants;
     JoinAvenueInfo info;
     // The rest of the block, which JoinAvenueSave_Init leaves as it is: nothing reads or writes it
@@ -422,9 +422,9 @@ struct JoinAvenueSave {
 
 // What a person is added from, the kind that JoinAvenueOccupants_Merge takes
 typedef enum {
-    JOIN_AVE_SOURCE_VISITOR = 0,
-    JOIN_AVE_SOURCE_PERSON = 1,
-    JOIN_AVE_SOURCE_ENTRY = 2,
+    JOIN_AVENUE_SOURCE_VISITOR = 0,
+    JOIN_AVENUE_SOURCE_PERSON = 1,
+    JOIN_AVENUE_SOURCE_ENTRY = 2,
 } JoinAvenueSourceKind;
 
 // The block's size and its initial state
@@ -452,36 +452,37 @@ JoinAvenueInfo *JoinAvenue_GetInfo(JoinAvenueSave *joinAvenue);
 void JoinAvenueInfo_Init(JoinAvenueInfo *info);
 // The fields of the info that JoinAvenue_GetParam reads and JoinAvenueInfo_SetParam sets, in JoinAvenueInfo's names.
 // The unlock k of resort_sys.c's table (1 to 8, whose bits are in the table's order) has its flags at
-// JOIN_AVE_INFO_UNLOCKED_1 + k - 1 and JOIN_AVE_INFO_UNLOCK_PENDING_1 + k - 1; unlock 6 lets shops of kind 5 be run
+// JOIN_AVENUE_INFO_UNLOCKED_1 + k - 1 and JOIN_AVENUE_INFO_UNLOCK_PENDING_1 + k - 1; unlock 6 lets shops of kind 5 be
+// run
 enum {
-    JOIN_AVE_INFO_NAME,
-    JOIN_AVE_INFO_TITLE,
-    JOIN_AVE_INFO_RANK,
-    JOIN_AVE_INFO_POPULARITY,
-    JOIN_AVE_INFO_SEED,
-    JOIN_AVE_INFO_SEASON,
-    JOIN_AVE_INFO_ENTRIES_ADDED,
-    JOIN_AVE_INFO_UNOPENED,
-    JOIN_AVE_INFO_UNLOCKED_1,
-    JOIN_AVE_INFO_UNLOCKED_2,
-    JOIN_AVE_INFO_UNLOCKED_3,
-    JOIN_AVE_INFO_UNLOCKED_4,
-    JOIN_AVE_INFO_UNLOCKED_5,
-    JOIN_AVE_INFO_UNLOCKED_6,
-    JOIN_AVE_INFO_UNLOCKED_7,
-    JOIN_AVE_INFO_UNLOCKED_8,
-    JOIN_AVE_INFO_UNLOCK_PENDING_1,
-    JOIN_AVE_INFO_UNLOCK_PENDING_2,
-    JOIN_AVE_INFO_UNLOCK_PENDING_3,
-    JOIN_AVE_INFO_UNLOCK_PENDING_4,
-    JOIN_AVE_INFO_UNLOCK_PENDING_5,
-    JOIN_AVE_INFO_UNLOCK_PENDING_6,
-    JOIN_AVE_INFO_UNLOCK_PENDING_7,
-    JOIN_AVE_INFO_UNLOCK_PENDING_8,
-    JOIN_AVE_INFO_SPECIAL_ENTRY_CHECKED,
-    JOIN_AVE_INFO_UNK_DC_13,
-    JOIN_AVE_INFO_MAX_LEVEL_DAYS,
-    JOIN_AVE_INFO_MAX_LEVEL_WEEK,
+    JOIN_AVENUE_INFO_NAME,
+    JOIN_AVENUE_INFO_TITLE,
+    JOIN_AVENUE_INFO_RANK,
+    JOIN_AVENUE_INFO_POPULARITY,
+    JOIN_AVENUE_INFO_SEED,
+    JOIN_AVENUE_INFO_SEASON,
+    JOIN_AVENUE_INFO_ENTRIES_ADDED,
+    JOIN_AVENUE_INFO_UNOPENED,
+    JOIN_AVENUE_INFO_UNLOCKED_1,
+    JOIN_AVENUE_INFO_UNLOCKED_2,
+    JOIN_AVENUE_INFO_UNLOCKED_3,
+    JOIN_AVENUE_INFO_UNLOCKED_4,
+    JOIN_AVENUE_INFO_UNLOCKED_5,
+    JOIN_AVENUE_INFO_UNLOCKED_6,
+    JOIN_AVENUE_INFO_UNLOCKED_7,
+    JOIN_AVENUE_INFO_UNLOCKED_8,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_1,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_2,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_3,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_4,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_5,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_6,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_7,
+    JOIN_AVENUE_INFO_UNLOCK_PENDING_8,
+    JOIN_AVENUE_INFO_SPECIAL_ENTRY_CHECKED,
+    JOIN_AVENUE_INFO_UNK_DC_13,
+    JOIN_AVENUE_INFO_MAX_LEVEL_DAYS,
+    JOIN_AVENUE_INFO_MAX_LEVEL_WEEK,
 };
 // A field of the info, which reads into the buffer for the name and title
 u32 JoinAvenue_GetParam(JoinAvenueInfo *info, u32 param, void *buffer);

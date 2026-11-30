@@ -1,7 +1,7 @@
 // The ROM names this file fldeff_reflect.c.
 // The reflection of an actor on water and shiny floors. The name is the ROM's own, from GFL_HeapAllocate's file
-// argument. AdjustFieldCameraPitchForJoinAve's name is from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
-// Additional helper and table names are our descriptive guesses.
+// argument. AdjustFieldCameraPitchForJoinAvenue's name is from swan (https://github.com/ds-pokemon-hacking/swan,
+// GPL-3.0) Additional helper and table names are our descriptive guesses.
 #include "types.h"
 #include "constants/zones.h"
 #include "field/actor/actor.h"
@@ -52,7 +52,7 @@ static s32 ReflectTask_GetScaleYOffset(u32 zoneId);
 static fx32 ReflectTask_GetZoneHeightOffset(u32 zoneId, u32 billboardSize);
 static void ReflectTask_AdjustJoinAvenueHeight(FieldCamera *camera, u32 zoneId, u32 billboardSize, VecFx32 *pos);
 static void ReflectTask_AdjustJoinAvenueDepth(FieldCamera *camera, u32 zoneId, const VecFx32 *target, VecFx32 *pos);
-static void AdjustFieldCameraPitchForJoinAve(FieldCamera *camera, u32 zoneId, const VecFx32 *target, VecFx32 *pos);
+static void AdjustFieldCameraPitchForJoinAvenue(FieldCamera *camera, u32 zoneId, const VecFx32 *target, VecFx32 *pos);
 
 static const FieldEffectTaskVTable REFLECT_TASK_VTABLE;
 
@@ -229,7 +229,7 @@ static void ReflectTask_UpdateBillboard(u16 billboardActorIdx, void *data) {
     camera = Field_GetCameraSystem(FieldEffects_GetField(work->params.effect->effects));
     GFL_G3DCameraGetLookatTarget(FieldCamera_GetG3DCamera(camera), &target);
     if (zoneId == ZONE_JOIN_AVENUE) {
-        AdjustFieldCameraPitchForJoinAve(camera, zoneId, &target, &pos);
+        AdjustFieldCameraPitchForJoinAvenue(camera, zoneId, &target, &pos);
     } else {
         pos.x += (pos.x / FX32_ONE - target.x / FX32_ONE) * 0x12a;
     }
@@ -303,7 +303,7 @@ static void ReflectTask_AdjustJoinAvenueDepth(FieldCamera *camera, u32 zoneId, c
     }
 }
 
-static void AdjustFieldCameraPitchForJoinAve(FieldCamera *camera, u32 zoneId, const VecFx32 *target, VecFx32 *pos) {
+static void AdjustFieldCameraPitchForJoinAvenue(FieldCamera *camera, u32 zoneId, const VecFx32 *target, VecFx32 *pos) {
     s32 targetX;
     s32 posX;
     s32 scale;

@@ -343,7 +343,7 @@ void TrainerCardData_FillExtras(TrainerCardData *data, GameData *gameData, HeapI
     }
     data->pwtWins = wins;
     data->movieShoots = RecordGet(records, 0x83);
-    JoinAvenue_GetParam(avenue, JOIN_AVE_INFO_NAME, data->avenueName);
+    JoinAvenue_GetParam(avenue, JOIN_AVENUE_INFO_NAME, data->avenueName);
     data->recommendedCustomers = RecordGet(records, 0x7f);
     data->funfestMissions = FunfestRecords_GetCompleted(funfest);
     eventWork = GameData_GetEventWork(gameData);

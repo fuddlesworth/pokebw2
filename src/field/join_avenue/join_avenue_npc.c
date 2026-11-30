@@ -109,7 +109,7 @@ u16 JoinAvenueNPC_GetTextEntry(JoinAvenueNPC *npc, u32 row, u32 column) {
 static void JoinAvenueNPC_CreateActors(JoinAvenueNPC *npc) {
     u32 i;
     for (i = 0; i < JoinAvenueBinary_GetRowCount(npc->table); i++) {
-        u16 rank = JoinAvenue_GetParam(npc->setup.info, JOIN_AVE_INFO_RANK, 0);
+        u16 rank = JoinAvenue_GetParam(npc->setup.info, JOIN_AVENUE_INFO_RANK, 0);
         u32 minRank = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_RANK);
         u32 zone = JoinAvenueBinary_Get(npc->table, i, JOIN_AVENUE_NPC_COL_ZONE);
         FieldActor *actor = FindFieldActor(npc->setup.mmSystem, i + JOIN_AVENUE_NPC_UID_FIRST);

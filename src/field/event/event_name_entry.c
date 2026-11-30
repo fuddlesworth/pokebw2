@@ -162,22 +162,22 @@ GameEvent *JoinAvenueNameEntry_Create(u16 target, GameSystem *gsys, u16 *result,
     default:
         mode = NAME_ENTRY_AVENUE_NAME;
         maxLength = 10;
-        JoinAvenue_GetParam(info, JOIN_AVE_INFO_NAME, buffer);
+        JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_NAME, buffer);
         break;
     case JOIN_AVENUE_ENTRY_TITLE:
         mode = NAME_ENTRY_AVENUE_TITLE;
         maxLength = 10;
-        JoinAvenue_GetParam(info, JOIN_AVE_INFO_TITLE, buffer);
+        JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_TITLE, buffer);
         break;
     case JOIN_AVENUE_ENTRY_PHRASE:
         mode = NAME_ENTRY_FAVORITE_PHRASE;
         maxLength = 8;
-        joinAveTextHandler(person, JOIN_AVE_PARAM_MESSAGE1, buffer);
+        joinAveTextHandler(person, JOIN_AVENUE_PARAM_MESSAGE1, buffer);
         break;
     case JOIN_AVENUE_ENTRY_IMPRESSED:
         mode = NAME_ENTRY_IMPRESSED;
         maxLength = 8;
-        joinAveTextHandler(person, JOIN_AVE_PARAM_MESSAGE2, buffer);
+        joinAveTextHandler(person, JOIN_AVENUE_PARAM_MESSAGE2, buffer);
         break;
     }
     GFL_StringBufLoadString(name, buffer);
@@ -220,16 +220,16 @@ static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *s
 
             switch (work->target) {
             case JOIN_AVENUE_ENTRY_NAME:
-                JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_NAME, (u32)str);
+                JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_NAME, (u32)str);
                 break;
             case JOIN_AVENUE_ENTRY_TITLE:
-                JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_TITLE, (u32)str);
+                JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_TITLE, (u32)str);
                 break;
             case JOIN_AVENUE_ENTRY_PHRASE:
-                JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_MESSAGE1, (u32)str);
+                JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_MESSAGE1, (u32)str);
                 break;
             case JOIN_AVENUE_ENTRY_IMPRESSED:
-                JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_MESSAGE2, (u32)str);
+                JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_MESSAGE2, (u32)str);
                 break;
             }
         } else if (work->target == JOIN_AVENUE_ENTRY_NAME) {
@@ -243,7 +243,7 @@ static GameEventReturnCode JoinAvenueNameEntry_Callback(GameEvent *event, u32 *s
                 GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_PLACE_NAMES, HEAPID_GAME_EVENT);
             GFL_MessageDataLoadRawString(messageData, 0x79, name, 0x15);
             GFL_MessageDataFree(messageData);
-            JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_NAME, (u32)name);
+            JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_NAME, (u32)name);
         }
         if (work->result != NULL) {
             *work->result = (work->nameEntry->canceled != TRUE);

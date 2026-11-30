@@ -9,21 +9,21 @@
 #include "wifi/battle_match/battle_match_link.h"
 
 enum {
-    WBM_SYNC_REPORT_SESSION = 1,
-    WBM_SYNC_REPORT_INTENTION = 2,
-    WBM_SYNC_REPORT_INFO = 3,
-    WBM_SYNC_REPORT_START = 4,
-    WBM_SYNC_REPORT_END = 5,
-    WBM_SYNC_MATCH_NEGOTIATED = 15,
-    WBM_SYNC_CONNECTED_PLAYERS = 20,
-    WBM_SYNC_VALIDATED_PLAYERS = 21,
-    WBM_SYNC_MATCH_READY = 22,
-    WBM_SYNC_TEAM_DOWNLOADED = 23,
-    WBM_SYNC_DISCONNECT = 24,
+    WIFI_BATTLE_MATCH_SYNC_REPORT_SESSION = 1,
+    WIFI_BATTLE_MATCH_SYNC_REPORT_INTENTION = 2,
+    WIFI_BATTLE_MATCH_SYNC_REPORT_INFO = 3,
+    WIFI_BATTLE_MATCH_SYNC_REPORT_START = 4,
+    WIFI_BATTLE_MATCH_SYNC_REPORT_END = 5,
+    WIFI_BATTLE_MATCH_SYNC_MATCH_NEGOTIATED = 15,
+    WIFI_BATTLE_MATCH_SYNC_CONNECTED_PLAYERS = 20,
+    WIFI_BATTLE_MATCH_SYNC_VALIDATED_PLAYERS = 21,
+    WIFI_BATTLE_MATCH_SYNC_MATCH_READY = 22,
+    WIFI_BATTLE_MATCH_SYNC_TEAM_DOWNLOADED = 23,
+    WIFI_BATTLE_MATCH_SYNC_DISCONNECT = 24,
 };
 
 enum {
-    WBM_POKEMON_VALIDATION_OK = 0,
+    WIFI_BATTLE_MATCH_POKEMON_VALIDATION_OK = 0,
 };
 
 // Overlay 260's wifibattlematch_net.c (named by its embedded string): the net part of the Wi-Fi battle competitions.
@@ -34,62 +34,62 @@ typedef struct WifiBattleMatchNet WifiBattleMatchNet;
 // What the machines' and the requests' main functions return: 0 while they run, 1 once done and 2 when they failed.
 // The HTTP requests and the check of Pokémon return 3 when the server answered with an error
 enum {
-    WBM_NET_RUNNING,
-    WBM_NET_SUCCESS,
-    WBM_NET_FAILED,
-    WBM_NET_SERVER_ERROR,
+    WIFI_BATTLE_MATCH_NET_RUNNING,
+    WIFI_BATTLE_MATCH_NET_SUCCESS,
+    WIFI_BATTLE_MATCH_NET_FAILED,
+    WIFI_BATTLE_MATCH_NET_SERVER_ERROR,
 };
 
 // What WifiBattleMatchNet_DownloadMain returns: 0 while it runs, 1 once the file is in, 2 when there was no file or
 // its CRC was wrong, and 3 on an error
 enum {
-    WBM_DOWNLOAD_RUNNING,
-    WBM_DOWNLOAD_SUCCESS,
-    WBM_DOWNLOAD_NO_FILE,
-    WBM_DOWNLOAD_ERROR,
+    WIFI_BATTLE_MATCH_DOWNLOAD_RUNNING,
+    WIFI_BATTLE_MATCH_DOWNLOAD_SUCCESS,
+    WIFI_BATTLE_MATCH_DOWNLOAD_NO_FILE,
+    WIFI_BATTLE_MATCH_DOWNLOAD_ERROR,
 };
 
 // How an error ends for the player, as WifiBattleMatchNet_CheckError returns it: nothing, the Wi-Fi connection lost,
 // the competition failed or the game's network error. They are what DWCRapCommon_CheckError and the error converters
 // answer
 typedef enum {
-    WBM_RESULT_OK,
-    WBM_RESULT_DISCONNECTED,
-    WBM_RESULT_FAILED,
-    WBM_RESULT_NET_ERROR,
-    WBM_RESULT_TIMEOUT,
+    WIFI_BATTLE_MATCH_RESULT_OK,
+    WIFI_BATTLE_MATCH_RESULT_DISCONNECTED,
+    WIFI_BATTLE_MATCH_RESULT_FAILED,
+    WIFI_BATTLE_MATCH_RESULT_NET_ERROR,
+    WIFI_BATTLE_MATCH_RESULT_TIMEOUT,
 } WifiBattleMatchNetResult;
 
 // The modes of WifiBattleMatchNet_StartMatch, which are the value of the matching key "mod": the Wi-Fi competition's
 // and the rating battle's match on the players' ratings, disconnects and cup, and the free battle's takes anybody.
 // Mode 1 asserts. WifiBattleMatchNet_StartReport's kind is the competition's or the rating battle's
 enum {
-    WBM_MATCH_MODE_COMPETITION,
-    WBM_MATCH_MODE_UNUSED,
-    WBM_MATCH_MODE_RATING,
-    WBM_MATCH_MODE_FREE,
+    WIFI_BATTLE_MATCH_MATCH_MODE_COMPETITION,
+    WIFI_BATTLE_MATCH_MATCH_MODE_UNUSED,
+    WIFI_BATTLE_MATCH_MATCH_MODE_RATING,
+    WIFI_BATTLE_MATCH_MATCH_MODE_FREE,
 };
 
 // The rules of a battle, the matching key "rul" and the format of a report: the report of each has the fields of its
 // numbers of wins and losses and of its rating
 enum {
-    WBM_RULE_SINGLE,
-    WBM_RULE_DOUBLE,
-    WBM_RULE_TRIPLE,
-    WBM_RULE_ROTATION,
-    WBM_RULE_SHOOTER,
+    WIFI_BATTLE_MATCH_RULE_SINGLE,
+    WIFI_BATTLE_MATCH_RULE_DOUBLE,
+    WIFI_BATTLE_MATCH_RULE_TRIPLE,
+    WIFI_BATTLE_MATCH_RULE_ROTATION,
+    WIFI_BATTLE_MATCH_RULE_SHOOTER,
 };
 
 // The reports of WifiBattleMatchNet_StartReport: the one when a battle starts, and the one with its result
 enum {
-    WBM_REPORT_MODE_START,
-    WBM_REPORT_MODE_RESULT,
+    WIFI_BATTLE_MATCH_REPORT_MODE_START,
+    WIFI_BATTLE_MATCH_REPORT_MODE_RESULT,
 };
 
 // What WifiBattleMatchNet_StartPokemonCheck checks: one Pokémon's data, or a PokemonParty
 enum {
-    WBM_POKEMON_CHECK_ONE,
-    WBM_POKEMON_CHECK_PARTY,
+    WIFI_BATTLE_MATCH_POKEMON_CHECK_ONE,
+    WIFI_BATTLE_MATCH_POKEMON_CHECK_PARTY,
 };
 
 // What a player offers in a match, which is sent to the other player whole
@@ -167,20 +167,20 @@ typedef enum {
 // The kinds of read that WifiBattleMatchNet_StartRead starts: it fills a WifiBattleMatchNetStats, a
 // WifiBattleMatchNetCupStats, a record ID, the team of the Wi-Fi cup and the date of the last login
 enum {
-    WBM_READ_ARENA,
-    WBM_READ_WIFICUP,
-    WBM_READ_RECORD_ID,
-    WBM_READ_WIFICUP_PARTY,
-    WBM_READ_LAST_LOGIN,
+    WIFI_BATTLE_MATCH_READ_ARENA,
+    WIFI_BATTLE_MATCH_READ_WIFICUP,
+    WIFI_BATTLE_MATCH_READ_RECORD_ID,
+    WIFI_BATTLE_MATCH_READ_WIFICUP_PARTY,
+    WIFI_BATTLE_MATCH_READ_LAST_LOGIN,
 };
 
 // The kinds of record that WifiBattleMatchNet_StartWrite writes, with the data it takes: the team of the Wi-Fi cup,
 // nothing (the date is the current one), nothing, and a WifiBattleMatchNetRecordData
 enum {
-    WBM_WRITE_WIFICUP,
-    WBM_WRITE_LAST_LOGIN,
-    WBM_WRITE_PROFILE,
-    WBM_WRITE_RECORD_DATA,
+    WIFI_BATTLE_MATCH_WRITE_WIFICUP,
+    WIFI_BATTLE_MATCH_WRITE_LAST_LOGIN,
+    WIFI_BATTLE_MATCH_WRITE_PROFILE,
+    WIFI_BATTLE_MATCH_WRITE_RECORD_DATA,
 };
 
 // The stats of a player in the arena
@@ -242,7 +242,7 @@ u32 WifiBattleMatchNet_CheckError(WifiBattleMatchNet *p_work, u32 deferErrorScre
 void WifiBattleMatchNet_ResetLogin(WifiBattleMatchNet *p_work);
 u32 WifiBattleMatchNet_LoginMain(WifiBattleMatchNet *p_work);
 // Sets the match query and its keys for the mode (WBM_MATCH_MODE_*) and the rule (WBM_RULE_*), and the machine that
-// runs it; WBM_NET_SUCCESS once matched
+// runs it; WIFI_BATTLE_MATCH_NET_SUCCESS once matched
 void WifiBattleMatchNet_StartMatch(WifiBattleMatchNet *p_work, u32 mode, u32 modeOffset, u32 rule,
                                    const WifiBattleMatchNetKeys *keys);
 u32 WifiBattleMatchNet_MatchMain(WifiBattleMatchNet *p_work);
@@ -254,8 +254,9 @@ BOOL WifiBattleMatchNet_TakeCancelSearch(WifiBattleMatchNet *p_work);
 BOOL WifiBattleMatchNet_SendPerson(WifiBattleMatchNet *p_work);
 BOOL WifiBattleMatchNet_TakePerson(WifiBattleMatchNet *p_work);
 void WifiBattleMatchNet_SetOpponentNameRejected(WifiBattleMatchNet *p_work, u32 rejected);
-// Starts a report (WBM_REPORT_MODE_*) of a kind (WBM_MATCH_MODE_COMPETITION or WBM_MATCH_MODE_RATING), with the
-// battle's rule (WBM_RULE_*) and result for WBM_REPORT_MODE_RESULT
+// Starts a report (WBM_REPORT_MODE_*) of a kind (WIFI_BATTLE_MATCH_MATCH_MODE_COMPETITION or
+// WIFI_BATTLE_MATCH_MATCH_MODE_RATING), with the battle's rule (WBM_RULE_*) and result for
+// WIFI_BATTLE_MATCH_REPORT_MODE_RESULT
 void WifiBattleMatchNet_StartReport(WifiBattleMatchNet *p_work, u32 mode, u32 kind, u32 rule,
                                     const WifiBattleMatchBattleResult *battleResult, u32 partialReport);
 u32 WifiBattleMatchNet_ReportMain(WifiBattleMatchNet *p_work, u32 *out);

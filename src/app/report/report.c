@@ -383,7 +383,7 @@ static void Report_PrintWindows(ReportScreen *work) {
                 JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(GSYS_GetGameData(work->gsys))));
             StringBuf *name = GFL_StringBufCreate(64, work->heapId);
 
-            GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(joinAvenueInfo, JOIN_AVE_INFO_NAME, 0));
+            GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(joinAvenueInfo, JOIN_AVENUE_INFO_NAME, 0));
             GFL_WordSetSetStringBuffer(wordSet, 0, name, 2, 1, 2);
             GFL_StringBufFree(name);
         } else {

@@ -55,8 +55,8 @@ u32 JoinAvenueSave_GetSize(void) {
 
 void JoinAvenueSave_Init(JoinAvenueSave *joinAvenue) {
     MI_CpuFill8(joinAvenue, 0, offsetof(JoinAvenueSave, padding13E0));
-    JoinAvenuePersonList_Init(JoinAvenue_GetPersonList(joinAvenue), JOIN_AVE_PERSON_COUNT);
-    JoinAvenueEntryList_Init(JoinAvenue_GetEntryList(joinAvenue), JOIN_AVE_ENTRY_COUNT);
+    JoinAvenuePersonList_Init(JoinAvenue_GetPersonList(joinAvenue), JOIN_AVENUE_PERSON_COUNT);
+    JoinAvenueEntryList_Init(JoinAvenue_GetEntryList(joinAvenue), JOIN_AVENUE_ENTRY_COUNT);
     JoinAvenueOccupants_Init(getAddressOfBeginningOfOccupants(joinAvenue));
     JoinAvenueInfo_Init(JoinAvenue_GetInfo(joinAvenue));
 }
@@ -84,7 +84,7 @@ JoinAvenueInfo *JoinAvenue_GetInfo(JoinAvenueSave *joinAvenue) {
 u32 JoinAvenue_Add(JoinAvenueSave *joinAvenue, GameData *gameData, void *entry, u32 kind) {
     u32 result = JoinAvenue_MergeExisting(joinAvenue, gameData, entry, kind);
 
-    if (result == JOIN_AVE_ADD_NOT_FOUND) {
+    if (result == JOIN_AVENUE_ADD_NOT_FOUND) {
         result = JoinAvenue_MergeOrAdd(joinAvenue, gameData, entry, kind);
     }
     return result;
@@ -102,7 +102,7 @@ BOOL JoinAvenue_AddStepwise(JoinAvenueSave *joinAvenue, GameData *gameData, Join
     switch (sAddStep) {
     case 0:
         result = JoinAvenue_MergeExisting(joinAvenue, gameData, work, kind);
-        if (result == JOIN_AVE_ADD_NOT_FOUND) {
+        if (result == JOIN_AVENUE_ADD_NOT_FOUND) {
             sAddStep++;
             break;
         }
@@ -125,32 +125,32 @@ static u32 JoinAvenue_MergeExisting(JoinAvenueSave *joinAvenue, GameData *gameDa
     u32 result;
 
     if (!sSourceFuncs[kind].isValid(source)) {
-        return JOIN_AVE_ADD_FAILED;
+        return JOIN_AVENUE_ADD_FAILED;
     }
     result = sSourceFuncs[kind].mergePerson(personList, source);
     if (result == 1) {
-        return JOIN_AVE_ADD_MERGED;
+        return JOIN_AVENUE_ADD_MERGED;
     }
     if (result == 2) {
-        return JOIN_AVE_ADD_FAILED;
+        return JOIN_AVENUE_ADD_FAILED;
     }
     if (extraList != NULL) {
         result = sSourceFuncs[kind].mergePerson(extraList, source);
         if (result == 1) {
-            return JOIN_AVE_ADD_MERGED;
+            return JOIN_AVENUE_ADD_MERGED;
         }
         if (result == 2) {
-            return JOIN_AVE_ADD_FAILED;
+            return JOIN_AVENUE_ADD_FAILED;
         }
     }
     result = sSourceFuncs[kind].mergeEntry(entryList, source);
     if (result == 1) {
-        return JOIN_AVE_ADD_MERGED;
+        return JOIN_AVENUE_ADD_MERGED;
     }
     if (result == 2) {
-        return JOIN_AVE_ADD_FAILED;
+        return JOIN_AVENUE_ADD_FAILED;
     }
-    return JOIN_AVE_ADD_NOT_FOUND;
+    return JOIN_AVENUE_ADD_NOT_FOUND;
 }
 
 // Merges the source into the occupant who matches, or else adds it to the people met or the entries
@@ -165,10 +165,10 @@ static u32 JoinAvenue_MergeOrAdd(JoinAvenueSave *joinAvenue, GameData *gameData,
 
     result = JoinAvenueOccupants_Merge(occupants, source, kind);
     if (result == 1) {
-        return JOIN_AVE_ADD_MERGED;
+        return JOIN_AVENUE_ADD_MERGED;
     }
     if (result == 2) {
-        return JOIN_AVE_ADD_FAILED;
+        return JOIN_AVENUE_ADD_FAILED;
     }
     add = sSourceFuncs[kind].addPerson;
     if (add != NULL) {
@@ -177,10 +177,10 @@ static u32 JoinAvenue_MergeOrAdd(JoinAvenueSave *joinAvenue, GameData *gameData,
             result = add(extraList, source);
         }
         if (result == 1) {
-            return JOIN_AVE_ADD_ADDED;
+            return JOIN_AVENUE_ADD_ADDED;
         }
     } else if (sSourceFuncs[kind].addEntry(entryList, source) == 1) {
-        return JOIN_AVE_ADD_ADDED;
+        return JOIN_AVENUE_ADD_ADDED;
     }
-    return JOIN_AVE_ADD_FAILED;
+    return JOIN_AVENUE_ADD_FAILED;
 }

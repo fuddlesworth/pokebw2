@@ -24,16 +24,16 @@ BOOL ScriptCommand_Medalinfo_ShowMedalInfo(VM *vm, FieldScriptEnv *env) {
     ScriptWork *work = FieldScriptEnv_GetScriptWork(env);
     MedalInfoParam *param = GFL_HeapAllocate(HEAPID_GAME_EVENT, sizeof(MedalInfoParam), TRUE, "scrcmd_medalinfo.c", 88);
     JoinAvenueFieldPerson *person = JoinAvenueCommand_GetMedalPerson(field, env);
-    u16 date = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_DATE, NULL);
+    u16 date = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_MEDAL_DATE, NULL);
     u16 name[8];
     u16 medal;
     u16 medalCount;
     u16 rank;
 
-    JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_NAME, name);
-    medal = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_LAST_MEDAL, NULL);
-    medalCount = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_COUNT, NULL);
-    rank = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_MEDAL_RANK, NULL);
+    JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_NAME, name);
+    medal = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_LAST_MEDAL, NULL);
+    medalCount = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_MEDAL_COUNT, NULL);
+    rank = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_MEDAL_RANK, NULL);
     param->nameBuf = GFL_StringBufCreate(8, HEAPID_GAME_EVENT);
     GFL_StringBufLoadString(param->nameBuf, name);
     param->name = param->nameBuf;

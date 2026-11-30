@@ -633,7 +633,7 @@ void PlaceName_LoadMessage(PlaceName *work) {
         GFL_StringBufLoadString(
             work->name, (const u16 *)JoinAvenue_GetParam(
                             JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(work->gameData))),
-                            JOIN_AVE_INFO_NAME, 0));
+                            JOIN_AVENUE_INFO_NAME, 0));
     } else {
         GFL_MessageDataLoadStringBuffer(work->messageData, nameId, work->name);
     }

@@ -238,7 +238,7 @@ static BOOL WifiBattleMatchSystem_Init(GameProc *proc, u32 *state, void *param, 
     sys = GFL_ProcInitSubsystem(proc, sizeof(WifiBattleMatchSystem), HEAPID_WIFI_BATTLE_MATCH);
     MI_CpuFill8(sys, 0, sizeof(WifiBattleMatchSystem));
     MI_CpuCopy8(matchParam, &sys->param, sizeof(WifiBattleMatchParam));
-    sys->result = WBM_LINK_RESULT_INITIAL;
+    sys->result = WIFI_BATTLE_MATCH_LINK_RESULT_INITIAL;
     if (sys->param.gameData == NULL) {
         sys->param.gameData = GameData_Create(HEAPID_USER);
         sys->ownsGameData = TRUE;
@@ -482,19 +482,19 @@ static void *WifiBattleMatchSystem_CreateListParam(WifiBattleMatchChain *chain, 
     MI_CpuFill8(param, 0, sizeof(WifiBattleMatchListParam));
     if (sys->mode - MATCH_MODE_RATING <= 1) {
         switch (sys->param.battleType) {
-        case WBM_RULE_SINGLE:
+        case WIFI_BATTLE_MATCH_RULE_SINGLE:
             fileId = 0xf;
             break;
-        case WBM_RULE_DOUBLE:
+        case WIFI_BATTLE_MATCH_RULE_DOUBLE:
             fileId = 0x10;
             break;
-        case WBM_RULE_TRIPLE:
+        case WIFI_BATTLE_MATCH_RULE_TRIPLE:
             fileId = 0x11;
             break;
-        case WBM_RULE_ROTATION:
+        case WIFI_BATTLE_MATCH_RULE_ROTATION:
             fileId = 0x12;
             break;
-        case WBM_RULE_SHOOTER:
+        case WIFI_BATTLE_MATCH_RULE_SHOOTER:
             fileId = 0x13;
             break;
         default:
@@ -548,7 +548,7 @@ static BOOL WifiBattleMatchSystem_FinishList(WifiBattleMatchChain *chain, void *
             WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
             break;
         case WIFIBATTLEMATCH_LIST_RESULT_WIFI_TIMEOUT:
-            sys->result = WBM_LINK_RESULT_CANCELLED;
+            sys->result = WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED;
             WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         }
@@ -598,22 +598,22 @@ static void *WifiBattleMatchSystem_CreateBattleParam(WifiBattleMatchChain *chain
     if (sys->mode - MATCH_MODE_RATING <= 1) {
         switch (sys->param.battleType) {
         default:
-        case WBM_RULE_SINGLE:
+        case WIFI_BATTLE_MATCH_RULE_SINGLE:
             fileId = 0xf;
             BattleSetup_SetNet1v1Single(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
-        case WBM_RULE_DOUBLE:
+        case WIFI_BATTLE_MATCH_RULE_DOUBLE:
             BattleSetup_SetNet1v1Double(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
-        case WBM_RULE_TRIPLE:
+        case WIFI_BATTLE_MATCH_RULE_TRIPLE:
             fileId = 0x11;
             BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
-        case WBM_RULE_ROTATION:
+        case WIFI_BATTLE_MATCH_RULE_ROTATION:
             fileId = 0x12;
             BattleSetup_SetNetRotation(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
-        case WBM_RULE_SHOOTER:
+        case WIFI_BATTLE_MATCH_RULE_SHOOTER:
             fileId = 0x13;
             BattleSetup_SetNetTriple(param->setup, sys->param.gameData, NetHandle_GetOwn(), 2, heapId);
             break;
@@ -777,7 +777,7 @@ static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void
     } else {
         switch (result) {
         case WIFIBATTLEMATCH_BATTLE_RESULT_FINISHED:
-            sys->result = WBM_LINK_RESULT_BATTLE_FINISHED;
+            sys->result = WIFI_BATTLE_MATCH_LINK_RESULT_BATTLE_FINISHED;
             WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         case WIFIBATTLEMATCH_BATTLE_RESULT_ERROR:
@@ -785,7 +785,7 @@ static BOOL WifiBattleMatchSystem_FinishBattle(WifiBattleMatchChain *chain, void
             WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
             break;
         case WIFIBATTLEMATCH_BATTLE_RESULT_WIFI_TIMEOUT:
-            sys->result = WBM_LINK_RESULT_CANCELLED;
+            sys->result = WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED;
             WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         }
@@ -825,7 +825,7 @@ static BOOL WifiBattleMatchSystem_FinishLogin(WifiBattleMatchChain *chain, void 
     GFL_HeapFree(login);
     switch (result) {
     case WIFILOGIN_RESULT_OK:
-        sys->result = WBM_LINK_RESULT_INITIAL;
+        sys->result = WIFI_BATTLE_MATCH_LINK_RESULT_INITIAL;
         WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
         break;
     case WIFILOGIN_RESULT_FAILED:
@@ -883,7 +883,7 @@ static BOOL WifiBattleMatchSystem_FinishExchange(WifiBattleMatchChain *chain, vo
             WifiBattleMatchSystem_ChainSetNext(chain, STEP_LOGIN);
             break;
         case WIFIBATTLEMATCH_EXCHANGE_RESULT_WIFI_DISCONNECTED_OR_TIMEOUT:
-            sys->result = WBM_LINK_RESULT_CANCELLED;
+            sys->result = WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED;
             WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
             break;
         }
@@ -948,7 +948,7 @@ static BOOL WifiBattleMatchSystem_FinishResult(WifiBattleMatchChain *chain, void
     if (sys->mode == MATCH_MODE_LIVE_COMPETITION) {
         WifiBattleMatchSystem_ChainSetNext(chain, STEP_CHAMPIONSHIP);
     } else {
-        sys->result = WBM_LINK_RESULT_RESULT_SHOWN;
+        sys->result = WIFI_BATTLE_MATCH_LINK_RESULT_RESULT_SHOWN;
         WifiBattleMatchSystem_ChainSetNext(chain, STEP_NET);
     }
     return TRUE;

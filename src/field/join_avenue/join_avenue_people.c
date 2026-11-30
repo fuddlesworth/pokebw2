@@ -104,8 +104,8 @@ static JoinAvenueFieldPerson *JoinAvenueFieldPerson_Create(HeapID heapId, const 
     person->shops = setup->shops;
     person->positionOffsets = setup->positionOffsets;
     person->type = JoinAvenueData_GetType(person->data);
-    a = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
-    b = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_GENDER, NULL);
+    a = JoinAvenueData_GetParam(person->data, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
+    b = JoinAvenueData_GetParam(person->data, JOIN_AVENUE_PARAM_GENDER, NULL);
     person->row = JoinAvenueBinary_FindRow(setup->table, person->type, a, b);
     person->funcs = &sTypes[person->type];
     person->actor = FindFieldActor(person->mmSystem, person->index + JOIN_AVENUE_PERSON_UID_FIRST);
@@ -133,7 +133,7 @@ JoinAvenuePerson *JoinAvenuePerson_GetJoinAvenuePerson(JoinAvenueFieldPerson *pe
 
 void JoinAvenuePerson_UpdateObjCode(JoinAvenueFieldPerson *person) {
     FieldActor *actor = JoinAvenuePerson_GetActor(person);
-    u16 objCode = JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+    u16 objCode = JoinAvenueData_GetParam(person->data, JOIN_AVENUE_PARAM_TRAINER_TYPE, NULL);
 
     FieldActor_UpdateBlInfoForNewObjCode(actor, objCode);
 }
@@ -296,19 +296,20 @@ static void JoinAvenuePerson_SetupRecordNpc(JoinAvenueFieldPerson *person, const
 }
 
 static void JoinAvenuePerson_GetRecordPosition(JoinAvenueFieldPerson *person, u16 *x, u16 *z, u16 *dir) {
-    JoinAvenueLayout_GetRecordPlace(JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_SHOP_KIND, NULL), x, z, dir);
+    JoinAvenueLayout_GetRecordPlace(JoinAvenueData_GetParam(person->data, JOIN_AVENUE_PARAM_SHOP_KIND, NULL), x, z,
+                                    dir);
 }
 
 static void JoinAvenuePerson_CreateActor(JoinAvenueFieldPerson *person, const JoinAvenuePersonSetup *setup) {
     ZoneNPC npc = sNpcTemplate;
 
-    npc.modelId = (u8)JoinAvenueData_GetParam(person->data, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+    npc.modelId = (u8)JoinAvenueData_GetParam(person->data, JOIN_AVENUE_PARAM_TRAINER_TYPE, NULL);
     npc.scriptId = JoinAvenueBinary_GetFoundValue(person->row);
     npc.uid = setup->index + JOIN_AVENUE_PERSON_UID_FIRST;
     person->funcs->setupNpc(person, setup, &npc);
     person->actor = CreateNewActorByEntityNoWKOBJCODE(setup->mmSystem, &npc, JoinAvenueLayout_GetZoneId(setup->zone));
-    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_SLOT, setup->index);
-    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_ROW, setup->zone);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVENUE_PARAM_SLOT, setup->index);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVENUE_PARAM_ROW, setup->zone);
     person->visible = !IsActorHidden(person->actor);
 }
 
@@ -380,11 +381,11 @@ void JoinAvenuePeople_CreateFromDatas(JoinAvenuePeople *people) {
             continue;
         }
         create = FALSE;
-        pos = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SLOT, NULL);
+        pos = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_SLOT, NULL);
         if (!JoinAvenueSlots_IsEmpty(people->setup.slots, row, pos)) {
             create = TRUE;
         }
-        shopKind = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+        shopKind = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
         if (JoinAvenueData_GetKind(data) == JOIN_AVENUE_DATA_ENTRY) {
             if (shopKind == 2 || shopKind == 3) {
                 create |= TRUE;
@@ -458,13 +459,13 @@ void JoinAvenuePeople_ApplyVisibility(JoinAvenuePeople *people) {
 }
 
 void JoinAvenuePeople_Recreate(JoinAvenuePeople *people, JoinAvenueFieldPerson *person) {
-    u32 pos = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_SLOT, NULL);
+    u32 pos = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_SLOT, NULL);
     JoinAvenuePersonSource source;
     JoinAvenuePersonSetup setup;
 
     MI_CpuFill8(&source, 0, sizeof(JoinAvenuePersonSource));
     source.data = JoinAvenuePerson_GetData(person);
-    source.zone = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_ROW, NULL);
+    source.zone = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_ROW, NULL);
     JoinAvenuePeople_MakeSetup(people, &source, pos, &setup);
     setup.fromSlots = JoinAvenuePerson_GetAttribute(person, JOIN_AVENUE_PERSON_ATTRIBUTE_FROM_SLOTS);
     JoinAvenuePerson_Recreate(person, &setup);

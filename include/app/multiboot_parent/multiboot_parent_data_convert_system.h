@@ -15,7 +15,7 @@ typedef struct {
     GameData *gameData;
 } MBParentParam;
 
-extern GameProcFunctions MB_PARENT_PROC_FUNCTIONS;
+extern GameProcFunctions MULTIBOOT_PARENT_PROC_FUNCTIONS;
 
 // The DS Download Play parent of Unova Link's Memory Link (mb_parent_dataconv_sys.c). The names are ours
 

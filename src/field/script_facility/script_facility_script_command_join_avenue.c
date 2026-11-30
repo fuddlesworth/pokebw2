@@ -72,7 +72,7 @@ BOOL ScriptCommand_JoinAvenue_StartTalk(VM *vm, FieldScriptEnv *env) {
     JoinAvenueFieldPerson *person =
         JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(GSYS_GetField(gsys)));
 
-    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 1);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVENUE_PARAM_TALKING, 1);
     JoinAvenuePerson_SetTalking(person, 1);
     if (checkForMidnight(GSYS_GetGameData(gsys)) && JoinAvenuePerson_GetAttribute(person, 0) == 0) {
         JoinAvenueShop_SetField(JoinAvenueFieldPerson_GetShop(person), 3, -1);
@@ -85,7 +85,7 @@ BOOL ScriptCommand_JoinAvenue_EndTalk(VM *vm, FieldScriptEnv *env) {
         env, JoinAvenueCommand_GetPeople(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
 
     if (person != NULL) {
-        JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 0);
+        JoinAvenueFieldPerson_SetParam(person, JOIN_AVENUE_PARAM_TALKING, 0);
         JoinAvenuePerson_SetTalking(person, 0);
     }
     return FALSE;
@@ -117,28 +117,28 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
     }
     switch (which) {
     case JOIN_AVENUE_VALUE_ACTOR_UID:
-        *var = (u16)JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_SLOT, NULL) + 80;
+        *var = (u16)JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_SLOT, NULL) + 80;
         break;
     case 1: {
         JoinAvenueRecord *a = JoinAvenueOccupants_GetEmptyRecord(occupants);
-        u32 b = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_5, 0);
+        u32 b = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNLOCKED_5, 0);
 
         *var = a == NULL && b != 0 ? TRUE : FALSE;
         break;
     }
     case JOIN_AVENUE_VALUE_CAN_CHANGE_SHOP: {
-        u16 a = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_SHOP_ID, NULL);
-        u16 b = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_TRAINER_ID, NULL);
-        u16 c = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_VERSION, NULL);
-        u16 d = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_KEEP_SHOP_LEVEL, NULL);
+        u16 a = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_SHOP_ID, NULL);
+        u16 b = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_TRAINER_ID, NULL);
+        u16 c = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_VERSION, NULL);
+        u16 d = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_KEEP_SHOP_LEVEL, NULL);
         u16 id1 = JoinAvenue_ChooseShop(a, b, c, d, info, shops);
         u16 id2 = JoinAvenueShop_GetField(JoinAvenueFieldPerson_GetShop(person), 0);
         const u16 *row1 = JoinAvenueShopData_GetShop(shops, id1);
         const u16 *row2 = JoinAvenueShopData_GetShop(shops, id2);
         u16 kind1 = JoinAvenueShopData_GetShopParam(row1, 0);
         u16 kind2 = JoinAvenueShopData_GetShopParam(row2, 0);
-        u32 shopChangeBlocked = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED, NULL);
-        u32 shopKind5Unlocked = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_6, 0);
+        u32 shopChangeBlocked = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_SHOP_CHANGE_BLOCKED, NULL);
+        u32 shopKind5Unlocked = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNLOCKED_6, 0);
 
         if (kind1 == 5 && shopKind5Unlocked == 0) {
             shopChangeBlocked = 1;
@@ -147,10 +147,10 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
         break;
     }
     case JOIN_AVENUE_VALUE_RAFFLE_SHOP_ITEM:
-        if (JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_RAFFLED, NULL) == 0) {
+        if (JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_RAFFLED, NULL) == 0) {
             *var = JoinAvenueData_RaffleShopItem(data, JoinAvenueSystem_GetRaffles(sys), JoinAvenueSystem_GetRanks(sys),
                                                  info);
-            JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_RAFFLED, 1);
+            JoinAvenueFieldPerson_SetParam(person, JOIN_AVENUE_PARAM_RAFFLED, 1);
         } else {
             *var = 0;
         }
@@ -159,10 +159,10 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
         *var = JoinAvenueOccupants_CountPeople(occupants) == 0 ? TRUE : FALSE;
         break;
     case 7:
-        *var = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_UNK_32, NULL);
+        *var = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_UNK_32, NULL);
         break;
     case JOIN_AVENUE_VALUE_PERSON_SHOP_KIND:
-        *var = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+        *var = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
         break;
     case JOIN_AVENUE_VALUE_SHOP_FLAG:
         *var = JoinAvenueShop_GetFlag(JoinAvenuePerson_GetShop(JoinAvenueData_GetPerson(data)), 0);
@@ -192,14 +192,14 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
     }
     case JOIN_AVENUE_VALUE_HAS_MEDAL: {
         BOOL flag = JoinAvenuePerson_HasExtraData(JoinAvenuePerson_GetJoinAvenuePerson(person), 0);
-        u32 lastMedal = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_LAST_MEDAL, NULL);
+        u32 lastMedal = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_LAST_MEDAL, NULL);
 
         *var = flag && lastMedal != 255 ? TRUE : FALSE;
         break;
     }
     case JOIN_AVENUE_VALUE_RANK_COMPARISON: {
-        u32 a = JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_RANK, NULL);
-        u32 b = JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0);
+        u32 a = JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_RANK, NULL);
+        u32 b = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, 0);
 
         if (a == 0) {
             *var = 2;
@@ -246,10 +246,10 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
         *var = JoinAvenuePerson_IsEmpty(JoinAvenueOccupants_GetPerson(occupants, which)) == FALSE ? TRUE : FALSE;
         break;
     case 33:
-        *var = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_4, 0);
+        *var = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNLOCKED_4, 0);
         break;
     case 34:
-        *var = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_3, 0);
+        *var = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNLOCKED_3, 0);
         break;
     case JOIN_AVENUE_VALUE_SHOP_KIND_0_RECORD_GENDER: {
         u32 value = 0;
@@ -258,8 +258,8 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
             void *record = JoinAvenueOccupants_GetRecord(occupants, i);
 
             if (!JoinAvenueRecord_IsEmpty(record) &&
-                JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_SHOP_KIND, NULL) == 0) {
-                value = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
+                JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_SHOP_KIND, NULL) == 0) {
+                value = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_GENDER, NULL);
                 break;
             }
         }
@@ -273,8 +273,8 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
             void *record = JoinAvenueOccupants_GetRecord(occupants, i);
 
             if (!JoinAvenueRecord_IsEmpty(record) &&
-                JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_SHOP_KIND, NULL) == 2) {
-                value = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
+                JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_SHOP_KIND, NULL) == 2) {
+                value = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_GENDER, NULL);
                 break;
             }
         }
@@ -286,7 +286,7 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
             void *record = JoinAvenueOccupants_GetRecord(occupants, i);
 
             if (!JoinAvenueRecord_IsEmpty(record) &&
-                JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_SHOP_KIND, NULL) == 0) {
+                JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_SHOP_KIND, NULL) == 0) {
                 *var = i;
                 break;
             }
@@ -297,7 +297,7 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
             void *record = JoinAvenueOccupants_GetRecord(occupants, i);
 
             if (!JoinAvenueRecord_IsEmpty(record) &&
-                JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_SHOP_KIND, NULL) == 2) {
+                JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_SHOP_KIND, NULL) == 2) {
                 *var = i;
                 break;
             }
@@ -321,7 +321,8 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
     case JOIN_AVENUE_VALUE_OCCUPANT_6_ACTOR_UID:
     case JOIN_AVENUE_VALUE_OCCUPANT_7_ACTOR_UID:
         which -= JOIN_AVENUE_VALUE_OCCUPANT_0_ACTOR_UID;
-        *var = (u16)joinAveTextHandler(JoinAvenueOccupants_GetPerson(occupants, which), JOIN_AVE_PARAM_SLOT, NULL) + 80;
+        *var =
+            (u16)joinAveTextHandler(JoinAvenueOccupants_GetPerson(occupants, which), JOIN_AVENUE_PARAM_SLOT, NULL) + 80;
         break;
     case 52:
     case 53:
@@ -340,21 +341,21 @@ BOOL ScriptCommand_JoinAvenue_GetValue(VM *vm, FieldScriptEnv *env) {
     }
     case JOIN_AVENUE_VALUE_IS_ENTRY_SHOP_KIND_5: {
         u16 kind = JoinAvenueData_GetType(data);
-        u16 shopKind = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+        u16 shopKind = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
 
         *var = kind == JOIN_AVENUE_PERSON_ENTRY && shopKind == 5 ? TRUE : FALSE;
         break;
     }
     case 61:
         *var = JoinAvenueBinary_Get(
-            table, JoinAvenueBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0)), 11);
+            table, JoinAvenueBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, 0)), 11);
         break;
     case 62:
-        *var = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_7, 0);
+        *var = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNLOCKED_7, 0);
         break;
     case 63:
         *var = JoinAvenueBinary_Get(
-                   table, JoinAvenueBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0)), 6) -
+                   table, JoinAvenueBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, 0)), 6) -
                1753;
         break;
     case JOIN_AVENUE_VALUE_OCCUPANT_COUNT:
@@ -423,7 +424,7 @@ BOOL ScriptCommand_JoinAvenue_MakeData(VM *vm, FieldScriptEnv *env) {
         *var = JoinAvenueSystem_MakeData(sys, data, JOIN_AVENUE_PERSON_RECORD);
         break;
     }
-    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED, 1);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVENUE_PARAM_SHOP_CHANGE_BLOCKED, 1);
     return FALSE;
 }
 
@@ -491,8 +492,8 @@ BOOL ScriptCommand_JoinAvenue_RemovePerson(VM *vm, FieldScriptEnv *env) {
         if (mode == 0) {
             JoinAvenueData_Clear(data);
         } else {
-            JoinAvenueData_SetParam(data, JOIN_AVE_PARAM_SLOT, 0);
-            JoinAvenueData_SetParam(data, JOIN_AVE_PARAM_ROW, 0);
+            JoinAvenueData_SetParam(data, JOIN_AVENUE_PARAM_SLOT, 0);
+            JoinAvenueData_SetParam(data, JOIN_AVENUE_PARAM_ROW, 0);
         }
     }
     JoinAvenueSlots_Fill(slots);
@@ -507,7 +508,7 @@ BOOL ScriptCommand_JoinAvenue_SaveShopId(VM *vm, FieldScriptEnv *env) {
     person = JoinAvenueSystem_GetScriptPerson(
         env, JoinAvenueCommand_GetPeople(GSYS_GetField(FieldScriptEnv_GetGameSystem(env))));
     value = JoinAvenueShop_GetField(JoinAvenueFieldPerson_GetShop(person), 0);
-    JoinAvenueFieldPerson_SetParam(person, JOIN_AVE_PARAM_SHOP_ID, value);
+    JoinAvenueFieldPerson_SetParam(person, JOIN_AVENUE_PARAM_SHOP_ID, value);
     return FALSE;
 }
 
@@ -897,7 +898,7 @@ BOOL ScriptCommand_JoinAvenue_Visit(VM *vm, FieldScriptEnv *env) {
     var = ScriptReadVar(vm, env);
     targetIndexOut = ScriptReadVar(vm, env);
     kind = JoinAvenueData_GetType(data);
-    shopKind = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+    shopKind = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
     flag = FALSE;
     if (kind == JOIN_AVENUE_PERSON_ENTRY && shopKind == 5) {
         flag = TRUE;
@@ -952,7 +953,7 @@ BOOL ScriptCommand_JoinAvenue_Visit(VM *vm, FieldScriptEnv *env) {
         *var = JoinAvenueData_Roll(data, 26, 100) < 85 ? TRUE : FALSE;
         break;
     case JOIN_AVENUE_VISIT_GET_MESSAGE: {
-        u16 gender = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GENDER, NULL);
+        u16 gender = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_GENDER, NULL);
 
         if (argument != 0) {
             if (flag) {
@@ -993,11 +994,11 @@ BOOL ScriptCommand_JoinAvenue_CheckRank100Unlock(VM *vm, FieldScriptEnv *env) {
     info = JoinAvenueSystem_GetInfo(sys);
     var = ScriptReadVar(vm, env);
     *var = FALSE;
-    if (JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0) >= 100) {
+    if (JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, 0) >= 100) {
         u32 result = JoinAvenueSystem_GetUnlockForRank(sys, gameData, 100);
 
         if (result != 0 && result != 8) {
-            JoinAvenueInfo_SetParam(info, result + JOIN_AVE_INFO_UNLOCK_PENDING_1 - 1, 1);
+            JoinAvenueInfo_SetParam(info, result + JOIN_AVENUE_INFO_UNLOCK_PENDING_1 - 1, 1);
             *var = TRUE;
         }
     }
@@ -1021,8 +1022,8 @@ BOOL ScriptCommand_JoinAvenue_MarkRaffled(VM *vm, FieldScriptEnv *env) {
     gsys = FieldScriptEnv_GetGameSystem(env);
     FieldScriptEnv_GetGameData(env);
     JoinAvenueFieldPerson_SetParam(
-        JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(GSYS_GetField(gsys))), JOIN_AVE_PARAM_RAFFLED,
-        1);
+        JoinAvenueSystem_GetScriptPerson(env, JoinAvenueCommand_GetPeople(GSYS_GetField(gsys))),
+        JOIN_AVENUE_PARAM_RAFFLED, 1);
     return FALSE;
 }
 
@@ -1125,7 +1126,8 @@ BOOL ScriptCommand_JoinAvenue_SetOccupantWords(VM *vm, FieldScriptEnv *env) {
     *var = 0;
     for (i = 7; i >= 0; i--) {
         person = JoinAvenueOccupants_GetPerson(occupants, i);
-        if (!JoinAvenuePerson_IsEmpty(person) && joinAveTextHandler(person, param + JOIN_AVE_PARAM_VALUE, NULL) != 0) {
+        if (!JoinAvenuePerson_IsEmpty(person) &&
+            joinAveTextHandler(person, param + JOIN_AVENUE_PARAM_VALUE, NULL) != 0) {
             count++;
         }
     }
@@ -1139,26 +1141,26 @@ BOOL ScriptCommand_JoinAvenue_SetOccupantWords(VM *vm, FieldScriptEnv *env) {
     while (TRUE) {
         person = JoinAvenueOccupants_GetPerson(occupants, i);
         if (!JoinAvenuePerson_IsEmpty(person)) {
-            u32 value = joinAveTextHandler(person, param + JOIN_AVE_PARAM_VALUE, NULL);
+            u32 value = joinAveTextHandler(person, param + JOIN_AVENUE_PARAM_VALUE, NULL);
 
             if (value != 0) {
                 if (n == 0) {
                     WordSet *wordSet = ScriptWork_GetWordSet(data);
                     StringBuf *stringBuffer = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
-                    u32 gender = joinAveTextHandler(person, JOIN_AVE_PARAM_GENDER, NULL);
+                    u32 gender = joinAveTextHandler(person, JOIN_AVENUE_PARAM_GENDER, NULL);
                     u16 text[64];
 
-                    joinAveTextHandler(person, JOIN_AVE_PARAM_NAME, text);
+                    joinAveTextHandler(person, JOIN_AVENUE_PARAM_NAME, text);
                     GFL_StringBufLoadString(stringBuffer, text);
                     GFL_WordSetSetStringBuffer(wordSet, 0, stringBuffer, gender, 1, 2);
                     GFL_StringBufFree(stringBuffer);
                     stringBuffer = GFL_StringBufCreate(9, HEAPID_TAIL(heapId));
-                    joinAveTextHandler(person, JOIN_AVE_PARAM_MESSAGE1, text);
+                    joinAveTextHandler(person, JOIN_AVENUE_PARAM_MESSAGE1, text);
                     GFL_StringBufLoadString(stringBuffer, text);
                     GFL_WordSetSetStringBuffer(wordSet, 1, stringBuffer, 2, 1, 2);
                     GFL_StringBufFree(stringBuffer);
                     stringBuffer = GFL_StringBufCreate(9, HEAPID_TAIL(heapId));
-                    joinAveTextHandler(person, JOIN_AVE_PARAM_MESSAGE2, text);
+                    joinAveTextHandler(person, JOIN_AVENUE_PARAM_MESSAGE2, text);
                     GFL_StringBufLoadString(stringBuffer, text);
                     GFL_WordSetSetStringBuffer(wordSet, 2, stringBuffer, 2, 1, 2);
                     GFL_StringBufFree(stringBuffer);
@@ -1269,7 +1271,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     person = JoinAvenueOccupants_GetPerson(occupants, index);
     switch (mode) {
     case JOIN_AVENUE_DESCRIBE_START_DATE:
-        date = joinAveTextHandler(person, JOIN_AVE_PARAM_START_DATE, NULL);
+        date = joinAveTextHandler(person, JOIN_AVENUE_PARAM_START_DATE, NULL);
         if (date == 0) {
             *var = 1725;
             break;
@@ -1280,7 +1282,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         *var = 1724;
         break;
     case JOIN_AVENUE_DESCRIBE_HALL_OF_FAME_DATE:
-        date = joinAveTextHandler(person, JOIN_AVE_PARAM_HALL_OF_FAME_DATE, NULL);
+        date = joinAveTextHandler(person, JOIN_AVENUE_PARAM_HALL_OF_FAME_DATE, NULL);
         if (date == 0) {
             *var = 1727;
             break;
@@ -1291,8 +1293,8 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         *var = 1726;
         break;
     case JOIN_AVENUE_DESCRIBE_PLAY_TIME:
-        a = joinAveTextHandler(person, JOIN_AVE_PARAM_PLAY_HOURS, NULL);
-        b = joinAveTextHandler(person, JOIN_AVE_PARAM_PLAY_MINUTES, NULL);
+        a = joinAveTextHandler(person, JOIN_AVENUE_PARAM_PLAY_HOURS, NULL);
+        b = joinAveTextHandler(person, JOIN_AVENUE_PARAM_PLAY_MINUTES, NULL);
         if (a == 0 && b == 0) {
             *var = 1729;
             break;
@@ -1302,7 +1304,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         *var = 1728;
         break;
     case JOIN_AVENUE_DESCRIBE_DEX_CAUGHT:
-        value = joinAveTextHandler(person, JOIN_AVE_PARAM_DEX_CAUGHT, NULL);
+        value = joinAveTextHandler(person, JOIN_AVENUE_PARAM_DEX_CAUGHT, NULL);
         if (value == 0) {
             *var = 1731;
             break;
@@ -1311,7 +1313,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         *var = 1730;
         break;
     case JOIN_AVENUE_DESCRIBE_SPECIES:
-        value = joinAveTextHandler(person, JOIN_AVE_PARAM_SPECIES, NULL);
+        value = joinAveTextHandler(person, JOIN_AVENUE_PARAM_SPECIES, NULL);
         if (value == 0) {
             *var = 1733;
             break;
@@ -1320,8 +1322,8 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         *var = 1732;
         break;
     case JOIN_AVENUE_DESCRIBE_LOCATION:
-        a = joinAveTextHandler(person, JOIN_AVE_PARAM_COUNTRY, NULL);
-        b = joinAveTextHandler(person, JOIN_AVE_PARAM_AREA, NULL);
+        a = joinAveTextHandler(person, JOIN_AVENUE_PARAM_COUNTRY, NULL);
+        b = joinAveTextHandler(person, JOIN_AVENUE_PARAM_AREA, NULL);
         if (a == 0 && b == 0) {
             *var = 1737;
         } else if (b == 0) {
@@ -1334,7 +1336,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         }
         break;
     case JOIN_AVENUE_DESCRIBE_JOB:
-        value = joinAveTextHandler(person, JOIN_AVE_PARAM_JOB, NULL);
+        value = joinAveTextHandler(person, JOIN_AVENUE_PARAM_JOB, NULL);
         if (value == 0) {
             *var = 1739;
             break;
@@ -1343,7 +1345,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         *var = 1738;
         break;
     case JOIN_AVENUE_DESCRIBE_HOBBY:
-        value = joinAveTextHandler(person, JOIN_AVE_PARAM_HOBBY, NULL);
+        value = joinAveTextHandler(person, JOIN_AVENUE_PARAM_HOBBY, NULL);
         if (value == 0) {
             *var = 1741;
             break;
@@ -1352,11 +1354,11 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
         *var = 1740;
         break;
     case JOIN_AVENUE_DESCRIBE_AVENUE_RANK:
-        number = joinAveTextHandler(person, JOIN_AVE_PARAM_RANK, NULL);
+        number = joinAveTextHandler(person, JOIN_AVENUE_PARAM_RANK, NULL);
         found = FALSE;
         if (number != 0) {
             if (number == 1) {
-                for (param = JOIN_AVE_PARAM_SHOP_COUNT; param <= 55; param++) {
+                for (param = JOIN_AVENUE_PARAM_SHOP_COUNT; param <= 55; param++) {
                     if (joinAveTextHandler(person, param, NULL) != 0) {
                         found = TRUE;
                         break;
@@ -1376,7 +1378,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     case JOIN_AVENUE_DESCRIBE_HAS_SHOP_COUNTS:
         total = 0;
         for (i = 0; i < 8; i++) {
-            total += joinAveTextHandler(person, i + JOIN_AVE_PARAM_SHOP_COUNT, NULL);
+            total += joinAveTextHandler(person, i + JOIN_AVENUE_PARAM_SHOP_COUNT, NULL);
         }
         any = FALSE;
         if (total != 0) {
@@ -1387,7 +1389,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     case JOIN_AVENUE_DESCRIBE_SHOP_KIND_COUNT:
         count = 0;
         for (i = 0; i < 8; i++) {
-            if (joinAveTextHandler(person, i + JOIN_AVE_PARAM_SHOP_COUNT, NULL) != 0) {
+            if (joinAveTextHandler(person, i + JOIN_AVENUE_PARAM_SHOP_COUNT, NULL) != 0) {
                 count++;
             }
         }
@@ -1396,7 +1398,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     case JOIN_AVENUE_DESCRIBE_TOTAL_SHOP_COUNT:
         total = 0;
         for (i = 0; i < 8; i++) {
-            total += joinAveTextHandler(person, i + JOIN_AVE_PARAM_SHOP_COUNT, NULL);
+            total += joinAveTextHandler(person, i + JOIN_AVENUE_PARAM_SHOP_COUNT, NULL);
         }
         WordSetNumber(wordSet, 2, total, 1, 0, 1);
         *var = 1745;
@@ -1414,7 +1416,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
             GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
         n = 0;
         for (i = 0; i < 8; i++) {
-            u32 target = joinAveTextHandler(person, i + JOIN_AVE_PARAM_SHOP_COUNT, NULL);
+            u32 target = joinAveTextHandler(person, i + JOIN_AVENUE_PARAM_SHOP_COUNT, NULL);
             int wanted = mode + 1;
 
             if (target != 0 && wanted == ++n) {
@@ -1459,7 +1461,7 @@ BOOL ScriptCommand_JoinAvenue_GetGoodsValue(VM *vm, FieldScriptEnv *env) {
     if (mode == 0) {
         const u16 *item = JoinAvenueShopData_GetGoods(shops, row, index);
 
-        if (JoinAvenuePerson_GetParam(person, JOIN_AVE_PARAM_GENDER, NULL) == 0) {
+        if (JoinAvenuePerson_GetParam(person, JOIN_AVENUE_PARAM_GENDER, NULL) == 0) {
             *var = JoinAvenueShopData_GetGoodsParam(item, 8);
         } else {
             *var = JoinAvenueShopData_GetGoodsParam(item, 9);
@@ -1497,27 +1499,27 @@ BOOL ScriptCommand_JoinAvenue_SetOwnValue(VM *vm, FieldScriptEnv *env) {
     case 13:
     case 14:
     case 15:
-        JoinAvenuePerson_SetParam(own, (u16)param + JOIN_AVE_PARAM_VALUE, value);
+        JoinAvenuePerson_SetParam(own, (u16)param + JOIN_AVENUE_PARAM_VALUE, value);
         break;
     case JOIN_AVENUE_OWN_SHOP_ID:
-        JoinAvenuePerson_SetParam(own, JOIN_AVE_PARAM_SHOP_ID,
+        JoinAvenuePerson_SetParam(own, JOIN_AVENUE_PARAM_SHOP_ID,
                                   sPlayerShopIdsByVersion[VERSION_BLACK2 - GAME_VERSION][value]);
         break;
     case JOIN_AVENUE_OWN_SEASON:
-        JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_SEASON, value);
+        JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_SEASON, value);
         break;
     case JOIN_AVENUE_OWN_UNOPENED:
-        JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_UNOPENED, value);
+        JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_UNOPENED, value);
         if (value == 0) {
             JoinAvenueField_RefreshPeople(field);
         }
         break;
     case JOIN_AVENUE_OWN_CONFIRM_UNLOCK:
-        JoinAvenueInfo_SetParam(info, value + JOIN_AVE_INFO_UNLOCK_PENDING_1 - 1, 0);
-        JoinAvenueInfo_SetParam(info, value + JOIN_AVE_INFO_UNLOCKED_1 - 1, 1);
+        JoinAvenueInfo_SetParam(info, value + JOIN_AVENUE_INFO_UNLOCK_PENDING_1 - 1, 0);
+        JoinAvenueInfo_SetParam(info, value + JOIN_AVENUE_INFO_UNLOCKED_1 - 1, 1);
         break;
     case 22:
-        JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_UNK_DC_13, value);
+        JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_UNK_DC_13, value);
         break;
     case JOIN_AVENUE_OWN_ENTER_EVENT_MODE:
         if (Field_CheckGimmickWorkPassword(field, 1)) {
@@ -1577,7 +1579,7 @@ BOOL ScriptCommand_JoinAvenue_GetOwnValue(VM *vm, FieldScriptEnv *env) {
     case 13:
     case 14:
     case 15:
-        *var = joinAveTextHandler(own, (u16)param + JOIN_AVE_PARAM_VALUE, NULL);
+        *var = joinAveTextHandler(own, (u16)param + JOIN_AVENUE_PARAM_VALUE, NULL);
         break;
     case JOIN_AVENUE_OWN_SHOP_ID:
         *var = JoinAvenuePerson_GetShopId(own, GetGameDataPlayerInfo(gameData));
@@ -1589,13 +1591,13 @@ BOOL ScriptCommand_JoinAvenue_GetOwnValue(VM *vm, FieldScriptEnv *env) {
         *var = JoinAvenueSystem_GetUnlock(sys, gameData);
         break;
     case 22:
-        *var = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNK_DC_13, 0);
+        *var = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNK_DC_13, 0);
         break;
     case JOIN_AVENUE_OWN_SHOP_KIND_5_UNLOCKED:
-        *var = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_6, 0);
+        *var = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNLOCKED_6, 0);
         break;
     case JOIN_AVENUE_OWN_SEASON:
-        *var = JoinAvenue_GetParam(info, JOIN_AVE_INFO_SEASON, 0);
+        *var = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_SEASON, 0);
         break;
     case JOIN_AVENUE_OWN_IS_FULL:
         *var = JoinAvenueSystem_IsFull(sys);
@@ -1789,9 +1791,9 @@ BOOL ScriptCommand_JoinAvenue_AddRecordPerson(VM *vm, FieldScriptEnv *env) {
     case 3:
         key.data = JoinAvenueDatas_Get(datas, JOIN_AVENUE_DATA_RECORD, index);
         key.zone = JoinAvenueLayout_GetZoneIndex(zoneId);
-        *var =
-            (u16)JoinAvenuePerson_GetParam(JoinAvenuePeople_AddAtEmptySlot(people, &key), JOIN_AVE_PARAM_SLOT, NULL) +
-            80;
+        *var = (u16)JoinAvenuePerson_GetParam(JoinAvenuePeople_AddAtEmptySlot(people, &key), JOIN_AVENUE_PARAM_SLOT,
+                                              NULL) +
+               80;
         break;
     }
     return FALSE;

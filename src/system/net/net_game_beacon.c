@@ -583,12 +583,12 @@ BOOL GameBeaconSystem_Receive(const GameBeacon *beacon) {
 
     if (beacon->type == GAME_BEACON_TYPE_DEFAULT) {
         if (sys->avenueVisitorPending == FALSE &&
-            GameBeaconSystem_AddAvenueVisitor(sys, beacon, JOIN_AVE_ARRIVAL_PASSERBY)) {
+            GameBeaconSystem_AddAvenueVisitor(sys, beacon, JOIN_AVENUE_ARRIVAL_PASSERBY)) {
             sys->avenueVisitorPending = TRUE;
         }
     } else if (GameBeacon_IsMissionType(beacon) && beacon->type != GAME_BEACON_TYPE_MISSION_OFFER &&
                sys->avenueVisitorPending == FALSE &&
-               GameBeaconSystem_AddAvenueVisitor(sys, beacon, JOIN_AVE_ARRIVAL_FUNFEST)) {
+               GameBeaconSystem_AddAvenueVisitor(sys, beacon, JOIN_AVENUE_ARRIVAL_FUNFEST)) {
         sys->avenueVisitorPending = TRUE;
     }
 

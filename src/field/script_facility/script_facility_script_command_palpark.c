@@ -28,7 +28,7 @@ static BOOL ScriptCommand_Palpark_CallMultibootParent(VM *vm, FieldScriptEnv *en
     param->startMenu = FALSE;
     param->gameData = gameData;
     ScriptWork_CallEvent(work, EventFieldSubprocessCall_CreateWithCallback(
-                                   gsys, field, OVERLAY_ID(181), &MB_PARENT_PROC_FUNCTIONS, param, NULL, param));
+                                   gsys, field, OVERLAY_ID(181), &MULTIBOOT_PARENT_PROC_FUNCTIONS, param, NULL, param));
     return TRUE;
 }
 

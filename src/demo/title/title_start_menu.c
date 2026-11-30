@@ -483,7 +483,7 @@ static BOOL StartMenu_Exit(GameProc *proc, u32 *state, void *param, void *data) 
     case ITEM_MULTIBOOT_PARENT:
         multibootParentParam = GFL_HeapAllocate(HEAPID_USER, sizeof(MBParentParam), TRUE, "startmenu.c", 605);
         multibootParentParam->startMenu = TRUE;
-        GCTX_ProcManagerReplaceProc(OVERLAY_ID(181), &MB_PARENT_PROC_FUNCTIONS, multibootParentParam);
+        GCTX_ProcManagerReplaceProc(OVERLAY_ID(181), &MULTIBOOT_PARENT_PROC_FUNCTIONS, multibootParentParam);
         break;
     case ITEM_UNOVA_LINK:
         GCTX_ProcManagerReplaceProc(OVERLAY_ID(332), &UNOVA_LINK_PROC_FUNCTIONS, NULL);
@@ -1212,7 +1212,7 @@ static void StartMenu_InitWindows(StartMenuWork *work) {
     if (joinAvenue) {
         joinAvenueInfo = JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(work->save));
         name = GFL_StringBufCreate(64, HEAPID_START_MENU);
-        GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(joinAvenueInfo, JOIN_AVE_INFO_NAME, 0));
+        GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(joinAvenueInfo, JOIN_AVENUE_INFO_NAME, 0));
         GFL_WordSetSetStringBuffer(work->wordSet, 0, name, 2, 1, 2);
         GFL_StringBufFree(name);
     }

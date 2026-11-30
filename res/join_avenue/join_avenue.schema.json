@@ -153,7 +153,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "Whether the goods are left out until JOIN_AVE_INFO_UNLOCKED_6 is set (scrcmd_resort_shop.c)"
+                        "description": "Whether the goods are left out until JOIN_AVENUE_INFO_UNLOCKED_6 is set (scrcmd_resort_shop.c)"
                     },
                     "custom_text": {
                         "type": "integer",
@@ -304,7 +304,7 @@
                                     "type": "integer",
                                     "minimum": 0,
                                     "maximum": 65535,
-                                    "description": "0 a shop kind, 1 a gender, 2 to 17 a player value (JOIN_AVE_PARAM_VALUE plus it minus 2), 19 to 27 a record's or medal's threshold"
+                                    "description": "0 a shop kind, 1 a gender, 2 to 17 a player value (JOIN_AVENUE_PARAM_VALUE plus it minus 2), 19 to 27 a record's or medal's threshold"
                                 },
                                 "value": {
                                     "type": "integer",

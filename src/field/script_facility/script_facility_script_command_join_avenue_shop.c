@@ -486,14 +486,14 @@ BOOL ScriptCommand_JoinAvenueShop_Open(VM *vm, FieldScriptEnv *env) {
     shop->work.npc = JoinAvenueShop_GetNPC(field);
     shop->gsys = gsys;
     shop->work.person = JoinAvenueSystem_GetScriptPerson(env, shop->work.people);
-    if (JoinAvenue_GetParam(shop->work.info, JOIN_AVE_INFO_UNLOCKED_6, 0) != 0) {
+    if (JoinAvenue_GetParam(shop->work.info, JOIN_AVENUE_INFO_UNLOCKED_6, 0) != 0) {
         shop->work.restrictedGoodsUnlocked = TRUE;
     } else {
         shop->work.restrictedGoodsUnlocked = FALSE;
     }
     shop->fadeIn = JoinAvenueShop_FadeIn;
     shop->fadeOut = JoinAvenueShop_FadeOut;
-    shop->work.messageBase = JoinAvenuePerson_GetParam(shop->work.person, JOIN_AVE_PARAM_GENDER, NULL);
+    shop->work.messageBase = JoinAvenuePerson_GetParam(shop->work.person, JOIN_AVENUE_PARAM_GENDER, NULL);
     *shop->work.vars[JOIN_AVENUE_SHOP_OUT_RESULT] = 0;
     shop->work.mode = mode;
     switch (mode) {
@@ -989,9 +989,9 @@ static BOOL JoinAvenueShop_UpdateRecords(GameSystem *gsys, JoinAvenueShopWork *w
         u16 name[8];
         u8 gender;
 
-        joinAveTextHandler(work->selected->person, JOIN_AVE_PARAM_NAME, name);
+        joinAveTextHandler(work->selected->person, JOIN_AVENUE_PARAM_NAME, name);
         GFL_StringBufLoadString(stringBuffer, name);
-        gender = joinAveTextHandler(work->selected->person, JOIN_AVE_PARAM_GENDER, NULL);
+        gender = joinAveTextHandler(work->selected->person, JOIN_AVENUE_PARAM_GENDER, NULL);
         GFL_WordSetSetStringBuffer(work->wordSet, 2, stringBuffer, gender, 1, 2);
         GFL_StringBufFree(stringBuffer);
         JoinAvenueShop_PrintMessage(work, work->msgs[2]);
@@ -1180,16 +1180,16 @@ static void JoinAvenueShop_MakeRecordEntries(JoinAvenueShopWork *work, u8 mode, 
         work->entries[n].id = i;
         work->entries[n].kind = 0;
         work->entries[n].price = 0;
-        work->entries[n].item = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+        work->entries[n].item = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_TRAINER_TYPE, NULL);
         work->entries[n].count = 0;
         work->entries[n].person = record;
-        year = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_YEAR, NULL);
-        month = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_MONTH, NULL);
-        day = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_DAY, NULL);
+        year = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_YEAR, NULL);
+        month = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_MONTH, NULL);
+        day = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_DAY, NULL);
         labelFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_10);
         descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, n + 37);
-        gender = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
-        JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_NAME, name);
+        gender = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_GENDER, NULL);
+        JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_NAME, name);
         nameBuf = GFL_StringBufCreate(8, work->heapId);
         GFL_StringBufLoadString(nameBuf, name);
         label = GFL_StringBufCreate(64, work->heapId);
@@ -1235,7 +1235,7 @@ static void JoinAvenueShop_MakePersonEntries(JoinAvenueShopWork *work, u8 mode, 
         work->entries[n].id = i;
         work->entries[n].kind = 0;
         work->entries[n].price = 0;
-        work->entries[n].item = joinAveTextHandler(person, JOIN_AVE_PARAM_TRAINER_TYPE, NULL);
+        work->entries[n].item = joinAveTextHandler(person, JOIN_AVENUE_PARAM_TRAINER_TYPE, NULL);
         work->entries[n].count = 0;
         work->entries[n].person = person;
         JoinAvenueShop_MakePersonEntry(work, data, n, &work->entries[n]);
@@ -1262,13 +1262,13 @@ static void JoinAvenueShop_SwapRecordEntries(JoinAvenueShopWork *work, u8 mode, 
         void *record = work->entries[i].person;
         StringBuf *labelFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_10);
         StringBuf *descriptionFormat = GFL_MessageDataLoadStringBufferNew(work->messageData, i + 37);
-        u8 gender = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_GENDER, NULL);
-        u16 year = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_YEAR, NULL);
-        u16 month = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_MONTH, NULL);
-        u16 day = JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_DAY, NULL);
+        u8 gender = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_GENDER, NULL);
+        u16 year = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_YEAR, NULL);
+        u16 month = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_MONTH, NULL);
+        u16 day = JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_DAY, NULL);
         StringBuf *nameBuf;
 
-        JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_NAME, name);
+        JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_NAME, name);
         nameBuf = GFL_StringBufCreate(8, work->heapId);
         GFL_StringBufLoadString(nameBuf, name);
         WordSetNumber(work->wordSet, 1, i + 1, 1, NUMBER_PAD_NONE, 1);
@@ -1807,9 +1807,9 @@ static StringBuf *JoinAvenueShop_MakePersonDescription(JoinAvenueShopWork *work,
     MessageData *messageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(work->heapId));
     StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, shop + 42);
-    u16 year = joinAveTextHandler(person, JOIN_AVE_PARAM_YEAR, NULL);
-    u16 month = joinAveTextHandler(person, JOIN_AVE_PARAM_MONTH, NULL);
-    u16 day = joinAveTextHandler(person, JOIN_AVE_PARAM_DAY, NULL);
+    u16 year = joinAveTextHandler(person, JOIN_AVENUE_PARAM_YEAR, NULL);
+    u16 month = joinAveTextHandler(person, JOIN_AVENUE_PARAM_MONTH, NULL);
+    u16 day = joinAveTextHandler(person, JOIN_AVENUE_PARAM_DAY, NULL);
     u32 level = JoinAvenueShop_GetField(flags, 1);
     StringBuf *shopName = GFL_MessageDataLoadStringBufferNew(messageData, shop + 280);
 
@@ -1835,7 +1835,7 @@ static void JoinAvenueShop_MakePersonEntry(JoinAvenueShopWork *work, JoinAvenueP
     StringBuf *name = JoinAvenueSystem_FormatShopText(work->shops, data, flag, work->heapId);
     StringBuf *description = JoinAvenueShop_MakePersonDescription(work, person);
     StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, ScrcmdResortShop_Text_Empty_11);
-    u8 gender = joinAveTextHandler(person, JOIN_AVE_PARAM_GENDER, NULL);
+    u8 gender = joinAveTextHandler(person, JOIN_AVENUE_PARAM_GENDER, NULL);
 
     WordSetNumber(work->wordSet, 1, index + 1, 1, NUMBER_PAD_NONE, 1);
     GFL_WordSetSetStringBuffer(work->wordSet, 0, name, gender, 1, 2);
@@ -1945,20 +1945,20 @@ static void JoinAvenueShop_ApplyRecordOrder(JoinAvenueShopWork *work, u8 mode, u
             if (i != work->entries[i].id) {
                 u16 otherId = work->entries[work->entries[i].id].id;
                 void *recordA = JoinAvenueOccupants_GetRecord(work->occupants, work->entries[i].id);
-                u32 rowA = JoinAvenueRecord_GetParam(recordA, JOIN_AVE_PARAM_ROW, NULL);
-                u16 slotA = JoinAvenueRecord_GetParam(recordA, JOIN_AVE_PARAM_SLOT, NULL);
-                u16 shopKindA = JoinAvenueRecord_GetParam(recordA, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+                u32 rowA = JoinAvenueRecord_GetParam(recordA, JOIN_AVENUE_PARAM_ROW, NULL);
+                u16 slotA = JoinAvenueRecord_GetParam(recordA, JOIN_AVENUE_PARAM_SLOT, NULL);
+                u16 shopKindA = JoinAvenueRecord_GetParam(recordA, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
                 void *recordB = JoinAvenueOccupants_GetRecord(work->occupants, otherId);
-                u32 rowB = JoinAvenueRecord_GetParam(recordB, JOIN_AVE_PARAM_ROW, NULL);
-                u16 slotB = JoinAvenueRecord_GetParam(recordB, JOIN_AVE_PARAM_SLOT, NULL);
-                u16 shopKindB = JoinAvenueRecord_GetParam(recordB, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+                u32 rowB = JoinAvenueRecord_GetParam(recordB, JOIN_AVENUE_PARAM_ROW, NULL);
+                u16 slotB = JoinAvenueRecord_GetParam(recordB, JOIN_AVENUE_PARAM_SLOT, NULL);
+                u16 shopKindB = JoinAvenueRecord_GetParam(recordB, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
 
-                JoinAvenueRecord_SetParam(recordA, JOIN_AVE_PARAM_SLOT, slotB);
-                JoinAvenueRecord_SetParam(recordA, JOIN_AVE_PARAM_ROW, rowB);
-                JoinAvenueRecord_SetParam(recordA, JOIN_AVE_PARAM_SHOP_KIND, shopKindB);
-                JoinAvenueRecord_SetParam(recordB, JOIN_AVE_PARAM_SLOT, slotA);
-                JoinAvenueRecord_SetParam(recordB, JOIN_AVE_PARAM_ROW, rowA);
-                JoinAvenueRecord_SetParam(recordB, JOIN_AVE_PARAM_SHOP_KIND, shopKindA);
+                JoinAvenueRecord_SetParam(recordA, JOIN_AVENUE_PARAM_SLOT, slotB);
+                JoinAvenueRecord_SetParam(recordA, JOIN_AVENUE_PARAM_ROW, rowB);
+                JoinAvenueRecord_SetParam(recordA, JOIN_AVENUE_PARAM_SHOP_KIND, shopKindB);
+                JoinAvenueRecord_SetParam(recordB, JOIN_AVENUE_PARAM_SLOT, slotA);
+                JoinAvenueRecord_SetParam(recordB, JOIN_AVENUE_PARAM_ROW, rowA);
+                JoinAvenueRecord_SetParam(recordB, JOIN_AVENUE_PARAM_SHOP_KIND, shopKindA);
                 MI_CpuCopy8(recordA, record, sizeof(record));
                 MI_CpuCopy8(recordB, recordA, sizeof(record));
                 MI_CpuCopy8(record, recordB, sizeof(record));
@@ -1990,16 +1990,16 @@ static void JoinAvenueShop_ApplyPersonOrder(JoinAvenueShopWork *work, u8 mode, u
             if (i != j) {
                 u16 otherId = JoinAvenueShop_GetEntry(work, j)->id;
                 JoinAvenuePerson *personA = JoinAvenueOccupants_GetPerson(work->occupants, work->entries[i].id);
-                u32 rowA = joinAveTextHandler(personA, JOIN_AVE_PARAM_ROW, NULL);
-                u16 slotA = joinAveTextHandler(personA, JOIN_AVE_PARAM_SLOT, NULL);
+                u32 rowA = joinAveTextHandler(personA, JOIN_AVENUE_PARAM_ROW, NULL);
+                u16 slotA = joinAveTextHandler(personA, JOIN_AVENUE_PARAM_SLOT, NULL);
                 JoinAvenuePerson *personB = JoinAvenueOccupants_GetPerson(work->occupants, otherId);
-                u32 rowB = joinAveTextHandler(personB, JOIN_AVE_PARAM_ROW, NULL);
-                u16 slotB = joinAveTextHandler(personB, JOIN_AVE_PARAM_SLOT, NULL);
+                u32 rowB = joinAveTextHandler(personB, JOIN_AVENUE_PARAM_ROW, NULL);
+                u16 slotB = joinAveTextHandler(personB, JOIN_AVENUE_PARAM_SLOT, NULL);
 
-                JoinAvenuePerson_SetParam(personA, JOIN_AVE_PARAM_SLOT, slotB);
-                JoinAvenuePerson_SetParam(personA, JOIN_AVE_PARAM_ROW, rowB);
-                JoinAvenuePerson_SetParam(personB, JOIN_AVE_PARAM_SLOT, slotA);
-                JoinAvenuePerson_SetParam(personB, JOIN_AVE_PARAM_ROW, rowA);
+                JoinAvenuePerson_SetParam(personA, JOIN_AVENUE_PARAM_SLOT, slotB);
+                JoinAvenuePerson_SetParam(personA, JOIN_AVENUE_PARAM_ROW, rowB);
+                JoinAvenuePerson_SetParam(personB, JOIN_AVENUE_PARAM_SLOT, slotA);
+                JoinAvenuePerson_SetParam(personB, JOIN_AVENUE_PARAM_ROW, rowA);
                 MI_CpuCopy8(personA, person, sizeof(person));
                 MI_CpuCopy8(personB, personA, sizeof(person));
                 MI_CpuCopy8(person, personB, sizeof(person));
@@ -2039,7 +2039,7 @@ static u32 JoinAvenueShop_GetDiscountedPrice(JoinAvenueShopWork *work, u32 price
     } else {
         rate = FX32_ONE;
     }
-    rank = JoinAvenue_GetParam(work->info, JOIN_AVE_INFO_RANK, 0);
+    rank = JoinAvenue_GetParam(work->info, JOIN_AVENUE_INFO_RANK, 0);
     if (rank > 40) {
         rank = 40;
     }

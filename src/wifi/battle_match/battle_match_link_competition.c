@@ -612,17 +612,17 @@ static void WifiBattleMatchLink_CompetitionTaskStart(WifiBattleMatchTask *task, 
     WifiBattleMatchLinkCompetition *link = work;
 
     switch (link->param->result) {
-    case WBM_LINK_RESULT_INITIAL:
+    case WIFI_BATTLE_MATCH_LINK_RESULT_INITIAL:
         WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskAccount);
         return;
-    case WBM_LINK_RESULT_CANCELLED:
+    case WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED:
         WifiBattleMatchNet_CancelMatch(link->net);
         // fall through
-    case WBM_LINK_RESULT_BATTLE_FINISHED:
+    case WIFI_BATTLE_MATCH_LINK_RESULT_BATTLE_FINISHED:
         WifiBattleMatchLink_CompetitionShowCard(link);
         WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskResult);
         return;
-    case WBM_LINK_RESULT_RESULT_SHOWN:
+    case WIFI_BATTLE_MATCH_LINK_RESULT_RESULT_SHOWN:
         WifiBattleMatchLink_CompetitionShowCard(link);
         WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskAfterBattle);
         break;
@@ -655,21 +655,21 @@ static void WifiBattleMatchLink_CompetitionTaskAccount(WifiBattleMatchTask *task
         break;
     case COMPETITION_ACCOUNT_WAIT_ACCOUNT:
         ready = WifiBattleMatchNet_AccountRequestMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             WifiBattleMatchNet_GetAccountValues(link->net, link->param->account);
             *seq = COMPETITION_ACCOUNT_CHECK_REGISTRATION;
             break;
         }
-        if (ready == WBM_NET_SERVER_ERROR) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -699,16 +699,16 @@ static void WifiBattleMatchLink_CompetitionTaskAccount(WifiBattleMatchTask *task
         break;
     case COMPETITION_ACCOUNT_LOGIN:
         ready = WifiBattleMatchNet_LoginMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *link->param->recordRequestCooldown = 1800;
             *seq = COMPETITION_ACCOUNT_START_ENTRY;
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -740,27 +740,27 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         WifiBattleMatchLinkRequest request;
 
         MI_CpuFill8(&request, 0, sizeof(request));
-        request.registrationState = WBM_REGISTRATION_NONE;
+        request.registrationState = WIFI_BATTLE_MATCH_REGISTRATION_NONE;
         request.clearRegistered = link->param->account->clearRegistered;
         request.profileId = WifiBattleMatchNet_GetGSID(link->net);
-        link->param->account->registrationState = WBM_REGISTRATION_NONE;
+        link->param->account->registrationState = WIFI_BATTLE_MATCH_REGISTRATION_NONE;
         WifiBattleMatchNet_StartPostRequest(link->net, &request, HEAPID_WIFIBATTLEMATCH_LINK);
         *seq = COMPETITION_ENTRY_WAIT_ACCOUNT_RESET;
         break;
     }
     case COMPETITION_ENTRY_WAIT_ACCOUNT_RESET:
         ready = WifiBattleMatchNet_PostRequestMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_ENTRY_SHOW_DOWNLOAD_MESSAGE;
-        } else if (ready == WBM_NET_SERVER_ERROR) {
+        } else if (ready == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -769,7 +769,8 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         if (link->param->account->registrationState ==
             TournamentEntry_GetField(entry, TOURNAMENT_FIELD_REGISTRATION_STATE)) {
             *seq = COMPETITION_ENTRY_CHECK_CLOSED_REGISTRATION;
-        } else if (TournamentEntry_GetField(entry, TOURNAMENT_FIELD_REGISTRATION_STATE) == WBM_REGISTRATION_WITHDRAWN ||
+        } else if (TournamentEntry_GetField(entry, TOURNAMENT_FIELD_REGISTRATION_STATE) ==
+                       WIFI_BATTLE_MATCH_REGISTRATION_WITHDRAWN ||
                    TournamentEntry_GetField(entry, TOURNAMENT_FIELD_REGISTRATION_STATE) == 5) {
             *seq = COMPETITION_ENTRY_UPDATE_SERVER_REGISTRATION;
         } else {
@@ -778,9 +779,9 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_CHECK_CLOSED_REGISTRATION:
         accountState = param->account->registrationState;
-        if (accountState == WBM_REGISTRATION_PERIOD_ENDED) {
+        if (accountState == WIFI_BATTLE_MATCH_REGISTRATION_PERIOD_ENDED) {
             *seq = COMPETITION_ENTRY_SHOW_ENDED_MESSAGE;
-        } else if (accountState == WBM_REGISTRATION_WITHDRAWN || accountState == 5) {
+        } else if (accountState == WIFI_BATTLE_MATCH_REGISTRATION_WITHDRAWN || accountState == 5) {
             *seq = COMPETITION_ENTRY_SHOW_UNAVAILABLE_MESSAGE;
         } else {
             *seq = COMPETITION_ENTRY_SHOW_DOWNLOAD_MESSAGE;
@@ -813,17 +814,17 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
     }
     case COMPETITION_ENTRY_WAIT_REGISTRATION_UPDATE:
         ready = WifiBattleMatchNet_PostRequestMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_ENTRY_RETURN_TO_UNAVAILABLE_MESSAGE;
-        } else if (ready == WBM_NET_SERVER_ERROR) {
+        } else if (ready == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -833,16 +834,16 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_WAIT_PREVIOUS_WRITE:
         ready = WifiBattleMatchNet_WriteMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *link->param->recordRequestCooldown = 1800;
             *seq = COMPETITION_ENTRY_SHOW_UNAVAILABLE_MESSAGE;
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -860,22 +861,22 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_WAIT_DOWNLOAD:
         ready = WifiBattleMatchNet_DownloadMain(link->net);
-        if (ready == WBM_DOWNLOAD_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_DOWNLOAD_SUCCESS) {
             WifiBattleMatchNet_GetDownload(link->net, &link->serverEntry);
             if (TournamentEntry_CheckCRC(&link->serverEntry)) {
                 *seq = COMPETITION_ENTRY_CHECK_SERVER_REGISTRATION;
             } else {
                 *seq = COMPETITION_ENTRY_CHECK_STORED_COMPETITION;
             }
-        } else if (ready == WBM_DOWNLOAD_NO_FILE) {
+        } else if (ready == WIFI_BATTLE_MATCH_DOWNLOAD_NO_FILE) {
             *seq = COMPETITION_ENTRY_CHECK_STORED_COMPETITION;
         }
-        if (ready == WBM_DOWNLOAD_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_DOWNLOAD_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -889,11 +890,11 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_CHECK_PERIOD_BEFORE_DOWNLOAD:
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
-        case WBM_RESULT_OK:
+        case WIFI_BATTLE_MATCH_RESULT_OK:
             WifiBattleMatchLink_CompetitionStartSubTask(link, WifiBattleMatchLink_CompetitionTaskCheckPeriod);
             *seq = COMPETITION_ENTRY_WAIT_PERIOD_BEFORE_DOWNLOAD;
             break;
@@ -904,12 +905,12 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         if (ready != SUB_TASK_RUNNING) {
             *seq = COMPETITION_ENTRY_SHOW_RECORD_DOWNLOAD_MESSAGE;
         }
-        if (ready == WBM_PERIOD_RESULT_SERVER_ERROR) {
+        if (ready == WIFI_BATTLE_MATCH_PERIOD_RESULT_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -922,11 +923,11 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         *seq = COMPETITION_ENTRY_WAIT_MESSAGE;
         break;
     case COMPETITION_ENTRY_CHECK_SERVER_REGISTRATION:
-        if (param->account->registrationState == WBM_REGISTRATION_NONE) {
+        if (param->account->registrationState == WIFI_BATTLE_MATCH_REGISTRATION_NONE) {
             *seq = COMPETITION_ENTRY_CHECK_REPLACED_COMPETITION;
-        } else if (param->account->registrationState == WBM_REGISTRATION_TEAM_REQUIRED) {
+        } else if (param->account->registrationState == WIFI_BATTLE_MATCH_REGISTRATION_TEAM_REQUIRED) {
             *seq = COMPETITION_ENTRY_START_TEAM_REGISTRATION;
-        } else if (param->account->registrationState == WBM_REGISTRATION_COMPLETE) {
+        } else if (param->account->registrationState == WIFI_BATTLE_MATCH_REGISTRATION_COMPLETE) {
             *seq = COMPETITION_ENTRY_START_COMPETITION_MENU;
         } else {
             *seq = COMPETITION_ENTRY_END;
@@ -973,15 +974,15 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_WAIT_REGISTERED_UPDATE_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_ENTRY_HIDE_OLD_CARD;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_ENTRY_EXPLAIN_REGISTERED_UPDATE_REQUIRED;
             break;
         }
@@ -999,15 +1000,15 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_WAIT_REGISTERED_QUIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_ENTRY_END;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_ENTRY_PROMPT_UPDATE_REGISTERED_BOX;
             break;
         }
@@ -1025,15 +1026,15 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_WAIT_ENTRY_UPDATE_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_ENTRY_HIDE_OLD_CARD;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_ENTRY_EXPLAIN_ENTRY_UPDATE_REQUIRED;
             break;
         }
@@ -1051,15 +1052,15 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_WAIT_ENTRY_QUIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_ENTRY_END;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_ENTRY_PROMPT_UPDATE_ENTRY;
             break;
         }
@@ -1082,22 +1083,22 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
     case COMPETITION_ENTRY_UPLOAD_EMPTY_PARTY:
         if (*link->param->recordRequestCooldown == 0) {
             MI_CpuFill8(&param->ranking->partyData, 0, sizeof(param->ranking->partyData));
-            WifiBattleMatchNet_StartWrite(link->net, WBM_WRITE_WIFICUP, &link->param->ranking->partyData);
+            WifiBattleMatchNet_StartWrite(link->net, WIFI_BATTLE_MATCH_WRITE_WIFICUP, &link->param->ranking->partyData);
             *seq = COMPETITION_ENTRY_WAIT_EMPTY_PARTY_UPLOAD;
         }
         break;
     case COMPETITION_ENTRY_WAIT_EMPTY_PARTY_UPLOAD:
         ready = WifiBattleMatchNet_WriteMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *link->param->recordRequestCooldown = 1800;
             *seq = COMPETITION_ENTRY_POST_ENTRY_CREATED;
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1107,26 +1108,26 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
 
         MI_CpuFill8(&request, 0, sizeof(request));
         request.clearRegistered = 0;
-        request.registrationState = WBM_REGISTRATION_TEAM_REQUIRED;
+        request.registrationState = WIFI_BATTLE_MATCH_REGISTRATION_TEAM_REQUIRED;
         request.profileId = WifiBattleMatchNet_GetGSID(link->net);
-        link->param->account->registrationState = WBM_REGISTRATION_TEAM_REQUIRED;
+        link->param->account->registrationState = WIFI_BATTLE_MATCH_REGISTRATION_TEAM_REQUIRED;
         WifiBattleMatchNet_StartPostRequest(link->net, &request, HEAPID_WIFIBATTLEMATCH_LINK);
         *seq = COMPETITION_ENTRY_WAIT_ENTRY_CREATED;
         break;
     }
     case COMPETITION_ENTRY_WAIT_ENTRY_CREATED:
         ready = WifiBattleMatchNet_PostRequestMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_ENTRY_START_TEAM_REGISTRATION;
-        } else if (ready == WBM_NET_SERVER_ERROR) {
+        } else if (ready == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1144,7 +1145,8 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
 
         MI_CpuCopy8(&link->serverEntry, link->entry, sizeof(link->serverEntry));
         BattleBoxSave_ClearFlags(battleBox, 1);
-        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, WBM_REGISTRATION_TEAM_REQUIRED);
+        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE,
+                                 WIFI_BATTLE_MATCH_REGISTRATION_TEAM_REQUIRED);
         RndMatchData_SetParam(param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_RATING, 0);
         RndMatchData_SetParam(param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_WINDOW, 0);
         RndMatchData_SetParam(param->record, RANDOM_MATCH_RECORD_COMPETITION, RANDOM_MATCH_FIELD_LOSE, 0);
@@ -1176,22 +1178,22 @@ static void WifiBattleMatchLink_CompetitionTaskEntry(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_ENTRY_DOWNLOAD_RECORD:
         if (*link->param->recordRequestCooldown == 0) {
-            WifiBattleMatchNet_StartRead(link->net, -1, WBM_READ_WIFICUP, param->ranking);
+            WifiBattleMatchNet_StartRead(link->net, -1, WIFI_BATTLE_MATCH_READ_WIFICUP, param->ranking);
             *seq = COMPETITION_ENTRY_WAIT_RECORD_DOWNLOAD;
         }
         break;
     case COMPETITION_ENTRY_WAIT_RECORD_DOWNLOAD:
         ready = WifiBattleMatchNet_ReadMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *link->param->recordRequestCooldown = 1800;
             *seq = COMPETITION_ENTRY_COMPARE_RECORD_RATING;
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1284,15 +1286,15 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         break;
     case COMPETITION_REGISTER_WAIT_REGISTER_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_REGISTER_CHECK_TEAM;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_REGISTER_PROMPT_QUIT_REGISTRATION;
             break;
         }
@@ -1309,15 +1311,15 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         break;
     case COMPETITION_REGISTER_WAIT_QUIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_REGISTER_CONFIRM_QUIT_COMPETITION;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_REGISTER_PROMPT_REGISTER_TEAM;
             break;
         }
@@ -1335,15 +1337,15 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         break;
     case COMPETITION_REGISTER_WAIT_CONFIRM_QUIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_REGISTER_HIDE_CANCELLED_TEAM;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_REGISTER_PROMPT_REGISTER_TEAM;
             break;
         }
@@ -1397,33 +1399,34 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         *seq = COMPETITION_REGISTER_WAIT_MESSAGE;
         break;
     case COMPETITION_REGISTER_START_SERVER_CHECK:
-        WifiBattleMatchNet_StartPokemonCheck(link->net, param->player->partyData, WBM_POKEMON_CHECK_PARTY);
+        WifiBattleMatchNet_StartPokemonCheck(link->net, param->player->partyData,
+                                             WIFI_BATTLE_MATCH_POKEMON_CHECK_PARTY);
         MI_CpuFill8(&link->signature, 0, sizeof(link->signature));
         *seq = COMPETITION_REGISTER_WAIT_SERVER_CHECK;
         break;
     case COMPETITION_REGISTER_WAIT_SERVER_CHECK:
         ret = WifiBattleMatchNet_PokemonCheckMain(link->net, &link->signature);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             count = PokemonParty_GetPkmCount((PokemonParty *)param->player->partyData);
             zeroCount = 0;
             for (i = 0; i < count; i++) {
-                if (link->signature.result[i] == WBM_POKEMON_VALIDATION_OK) {
+                if (link->signature.result[i] == WIFI_BATTLE_MATCH_POKEMON_VALIDATION_OK) {
                     zeroCount++;
                 }
             }
-            if (link->signature.status == WBM_POKEMON_VALIDATION_OK && zeroCount == count) {
+            if (link->signature.status == WIFI_BATTLE_MATCH_POKEMON_VALIDATION_OK && zeroCount == count) {
                 *seq = COMPETITION_REGISTER_UPLOAD_TEAM;
             } else {
                 *seq = COMPETITION_REGISTER_SHOW_SERVER_REJECTION;
             }
-        } else if (ret == WBM_NET_SERVER_ERROR) {
+        } else if (ret == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             *seq = COMPETITION_REGISTER_CREATE_CARD_AND_TEAM;
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1437,24 +1440,24 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         break;
     case COMPETITION_REGISTER_UPLOAD_TEAM:
         if (*link->param->recordRequestCooldown == 0) {
-            WifiBattleMatchNet_StartWrite(link->net, WBM_WRITE_WIFICUP, param->player->partyData);
+            WifiBattleMatchNet_StartWrite(link->net, WIFI_BATTLE_MATCH_WRITE_WIFICUP, param->player->partyData);
             *seq = COMPETITION_REGISTER_WAIT_TEAM_UPLOAD;
         }
         break;
     case COMPETITION_REGISTER_WAIT_TEAM_UPLOAD:
         ready = WifiBattleMatchNet_WriteMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *link->param->recordRequestCooldown = 1800;
             *seq = COMPETITION_REGISTER_LOCK_TEAM;
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             *seq = COMPETITION_REGISTER_CREATE_CARD_AND_TEAM;
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1465,7 +1468,8 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         previous = TournamentBlock_GetTeam(getTournamentBlockAddress(save), 0);
         party = convertBoxedPokemonSetToParty(battleBox, HEAPID_TAIL(HEAPID_WIFI_BATTLE_MATCH));
         BattleBoxSave_SetFlags(battleBox, 1);
-        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, WBM_REGISTRATION_COMPLETE);
+        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE,
+                                 WIFI_BATTLE_MATCH_REGISTRATION_COMPLETE);
         TournamentTeam_SetFromParty(previous, party);
         GFL_HeapFree(party);
         *seq = COMPETITION_REGISTER_START_SAVE;
@@ -1486,25 +1490,25 @@ static void WifiBattleMatchLink_CompetitionTaskRegister(WifiBattleMatchTask *tas
         WifiBattleMatchLinkRequest request;
 
         MI_CpuFill8(&request, 0, sizeof(request));
-        request.registrationState = WBM_REGISTRATION_COMPLETE;
+        request.registrationState = WIFI_BATTLE_MATCH_REGISTRATION_COMPLETE;
         request.profileId = WifiBattleMatchNet_GetGSID(link->net);
-        link->param->account->registrationState = WBM_REGISTRATION_COMPLETE;
+        link->param->account->registrationState = WIFI_BATTLE_MATCH_REGISTRATION_COMPLETE;
         WifiBattleMatchNet_StartPostRequest(link->net, &request, HEAPID_WIFIBATTLEMATCH_LINK);
         *seq = COMPETITION_REGISTER_WAIT_REGISTRATION_POST;
         break;
     }
     case COMPETITION_REGISTER_WAIT_REGISTRATION_POST:
         ret = WifiBattleMatchNet_PostRequestMain(link->net);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_REGISTER_SHOW_COMPLETE_MESSAGE;
-        } else if (ret == WBM_NET_SERVER_ERROR) {
+        } else if (ret == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             *seq = COMPETITION_REGISTER_CREATE_CARD_AND_TEAM;
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1541,11 +1545,11 @@ static void WifiBattleMatchLink_CompetitionTaskMenu(WifiBattleMatchTask *task, u
     switch (*seq) {
     case COMPETITION_MENU_FLOW_CHECK_CONNECTION:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_OK:
+        case WIFI_BATTLE_MATCH_RESULT_OK:
             *seq = COMPETITION_MENU_FLOW_CREATE_CARD;
             break;
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1578,7 +1582,7 @@ static void WifiBattleMatchLink_CompetitionTaskMenu(WifiBattleMatchTask *task, u
         break;
     case COMPETITION_MENU_FLOW_WAIT_BATTLE_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
@@ -1603,16 +1607,17 @@ static void WifiBattleMatchLink_CompetitionTaskMenu(WifiBattleMatchTask *task, u
         break;
     case COMPETITION_MENU_FLOW_WAIT_UNREGISTER:
         ret = WifiBattleMatchLink_CompetitionUpdateSubTask(link);
-        if (ret == WBM_UNREGISTER_RESULT_NOT_CHANGED || ret == WBM_UNREGISTER_RESULT_NOT_REGISTERED) {
+        if (ret == WIFI_BATTLE_MATCH_UNREGISTER_RESULT_NOT_CHANGED ||
+            ret == WIFI_BATTLE_MATCH_UNREGISTER_RESULT_NOT_REGISTERED) {
             *seq = COMPETITION_MENU_FLOW_CREATE_CARD;
-        } else if (ret == WBM_UNREGISTER_RESULT_DONE) {
+        } else if (ret == WIFI_BATTLE_MATCH_UNREGISTER_RESULT_DONE) {
             *seq = COMPETITION_MENU_FLOW_START_LOGOUT;
-        } else if (ret == WBM_UNREGISTER_RESULT_SERVER_ERROR) {
+        } else if (ret == WIFI_BATTLE_MATCH_UNREGISTER_RESULT_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1634,18 +1639,18 @@ static void WifiBattleMatchLink_CompetitionTaskMenu(WifiBattleMatchTask *task, u
         break;
     case COMPETITION_MENU_FLOW_WAIT_TEAM_CHECK:
         ret = WifiBattleMatchLink_CompetitionUpdateSubTask(link);
-        if (ret == WBM_TEAM_CHECK_RESULT_VALID) {
+        if (ret == WIFI_BATTLE_MATCH_TEAM_CHECK_RESULT_VALID) {
             *seq = COMPETITION_MENU_FLOW_START_MATCH;
-        } else if (ret == WBM_TEAM_CHECK_RESULT_INVALID) {
+        } else if (ret == WIFI_BATTLE_MATCH_TEAM_CHECK_RESULT_INVALID) {
             *seq = COMPETITION_MENU_FLOW_START_MATCH;
-        } else if (ret == WBM_TEAM_CHECK_RESULT_SERVER_ERROR) {
+        } else if (ret == WIFI_BATTLE_MATCH_TEAM_CHECK_RESULT_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskMenu);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1717,14 +1722,14 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_CHECK_PERIOD_CONNECTION:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskMenu);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
-        case WBM_RESULT_OK:
+        case WIFI_BATTLE_MATCH_RESULT_OK:
             WifiBattleMatchLink_CompetitionStartSubTask(link, WifiBattleMatchLink_CompetitionTaskCheckPeriod);
             *seq = COMPETITION_MATCH_WAIT_PERIOD;
             break;
@@ -1732,19 +1737,20 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_WAIT_PERIOD:
         ret = WifiBattleMatchLink_CompetitionUpdateSubTask(link);
-        if (ret == WBM_PERIOD_RESULT_ACTIVE) {
+        if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_ACTIVE) {
             *seq = COMPETITION_MATCH_DOWNLOAD_RECORD;
-        } else if (ret == WBM_PERIOD_RESULT_EXPIRED || ret == WBM_PERIOD_RESULT_NOT_STARTED) {
+        } else if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_EXPIRED ||
+                   ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_NOT_STARTED) {
             *seq = COMPETITION_MATCH_LOGOUT;
-        } else if (ret == WBM_PERIOD_RESULT_SERVER_ERROR) {
+        } else if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskMenu);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1756,12 +1762,12 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         if (*link->param->recordRequestCooldown != 0) {
             break;
         }
-        WifiBattleMatchNet_StartRead(link->net, -1, WBM_READ_WIFICUP, link->param->ranking);
+        WifiBattleMatchNet_StartRead(link->net, -1, WIFI_BATTLE_MATCH_READ_WIFICUP, link->param->ranking);
         *seq = COMPETITION_MATCH_WAIT_RECORD;
         break;
     case COMPETITION_MATCH_WAIT_RECORD:
         ret = WifiBattleMatchNet_ReadMain(link->net);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             player = param->player;
             *link->param->recordRequestCooldown = 0;
             WifiBattleMatchLink_CompetitionFillPlayer(player, link);
@@ -1772,15 +1778,15 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
                 *seq = COMPETITION_MATCH_SHOW_SEARCH_MESSAGE;
             }
         }
-        if (ret == WBM_NET_RUNNING) {
+        if (ret == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskMenu);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -1818,27 +1824,28 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         condition.disconnects = link->param->ranking->disconnectsCounter;
         condition.cup = TournamentEntry_GetField(entry, TOURNAMENT_FIELD_CUP_ID);
         condition.matches = link->param->ranking->wins + link->param->ranking->losses;
-        WifiBattleMatchNet_StartMatch(link->net, WBM_MATCH_MODE_COMPETITION, 0, param->param->battleType, &condition);
+        WifiBattleMatchNet_StartMatch(link->net, WIFI_BATTLE_MATCH_MATCH_MODE_COMPETITION, 0, param->param->battleType,
+                                      &condition);
         link->opponentValidationErrors = 0;
         link->peerValidationErrors = 0;
         *seq = COMPETITION_MATCH_WAIT_MATCH;
         break;
     case COMPETITION_MATCH_WAIT_MATCH:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
         ret = WifiBattleMatchNet_MatchMain(link->net);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_MATCH_SEND_PLAYER_INFO;
-        } else if (ret == WBM_NET_FAILED) {
+        } else if (ret == WIFI_BATTLE_MATCH_NET_FAILED) {
             *seq = COMPETITION_MATCH_START_SEARCH;
         }
         break;
@@ -1850,15 +1857,15 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
             }
         } else {
             switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-            case WBM_RESULT_DISCONNECTED:
-            case WBM_RESULT_TIMEOUT:
+            case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+            case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
                 link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
                 WifiBattleMatchLink_CompetitionDeleteMenu(link);
                 WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
                 WifiBattleMatchLink_CompetitionResetCancel(link);
                 break;
-            case WBM_RESULT_FAILED:
+            case WIFI_BATTLE_MATCH_RESULT_FAILED:
                 WifiBattleMatchLink_CompetitionDeleteMenu(link);
                 WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
@@ -1946,35 +1953,35 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_DOWNLOAD_OPPONENT_TEAM:
         if (*link->param->recordRequestCooldown == 0) {
-            WifiBattleMatchNet_StartRead(link->net, link->param->otherPlayer->recordId, WBM_READ_WIFICUP_PARTY,
-                                         link->party);
+            WifiBattleMatchNet_StartRead(link->net, link->param->otherPlayer->recordId,
+                                         WIFI_BATTLE_MATCH_READ_WIFICUP_PARTY, link->party);
             *seq = COMPETITION_MATCH_WAIT_OPPONENT_TEAM;
         }
         break;
     case COMPETITION_MATCH_WAIT_OPPONENT_TEAM:
         ret = WifiBattleMatchNet_ReadMain(link->net);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *link->param->recordRequestCooldown = 3600;
             *seq = COMPETITION_MATCH_SYNC_TEAM_DOWNLOAD;
         }
-        if (ret == WBM_NET_RUNNING) {
+        if (ret == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_TIMEOUT:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
         break;
     case COMPETITION_MATCH_SYNC_TEAM_DOWNLOAD:
-        WifiBattleMatchNet_StartSync(link->net, WBM_SYNC_TEAM_DOWNLOADED);
+        WifiBattleMatchNet_StartSync(link->net, WIFI_BATTLE_MATCH_SYNC_TEAM_DOWNLOADED);
         *seq = COMPETITION_MATCH_WAIT_TEAM_DOWNLOAD_SYNC;
         break;
     case COMPETITION_MATCH_WAIT_TEAM_DOWNLOAD_SYNC:
@@ -1982,13 +1989,13 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
             *seq = COMPETITION_MATCH_VERIFY_OPPONENT_TEAM;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_TIMEOUT:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
@@ -2014,15 +2021,15 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
             }
         } else {
             switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-            case WBM_RESULT_DISCONNECTED:
-            case WBM_RESULT_TIMEOUT:
+            case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+            case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
                 link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;
                 WifiBattleMatchLink_CompetitionDeleteMenu(link);
                 WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
                 WifiBattleMatchLink_CompetitionResetCancel(link);
                 break;
-            case WBM_RESULT_FAILED:
+            case WIFI_BATTLE_MATCH_RESULT_FAILED:
                 WifiBattleMatchLink_CompetitionDeleteMenu(link);
                 WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
@@ -2054,13 +2061,13 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
             *seq = COMPETITION_MATCH_SYNC_VALIDATED_PLAYERS;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_TIMEOUT:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
@@ -2068,7 +2075,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_SYNC_VALIDATED_PLAYERS:
         if (cancel == CANCEL_NONE) {
-            WifiBattleMatchNet_StartSync(link->net, WBM_SYNC_VALIDATED_PLAYERS);
+            WifiBattleMatchNet_StartSync(link->net, WIFI_BATTLE_MATCH_SYNC_VALIDATED_PLAYERS);
             link->idleTimer = 0;
             *seq = COMPETITION_MATCH_WAIT_VALIDATED_PLAYERS_SYNC;
         }
@@ -2080,7 +2087,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         countIdle = TRUE;
         break;
     case COMPETITION_MATCH_SYNC_MATCH_READY:
-        WifiBattleMatchNet_StartSync(link->net, WBM_SYNC_MATCH_READY);
+        WifiBattleMatchNet_StartSync(link->net, WIFI_BATTLE_MATCH_SYNC_MATCH_READY);
         *seq = COMPETITION_MATCH_WAIT_MATCH_READY_SYNC;
         link->idleTimer = 0;
         break;
@@ -2123,32 +2130,33 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         GFL_HeapCreateChild(HEAPID_USER, HEAPID_WIFIBATTLEMATCH_LINK_DWC, 0x60000);
         DWCRapCommon_SetSubHeapEx(HEAPID_DEVICE_ALLOC, 0x60000, 1000, HEAPID_WIFIBATTLEMATCH_LINK_DWC);
         DWCRapCommon_SetSubHeapOwner(HEAPID_WIFIBATTLEMATCH_LINK_DWC);
-        WifiBattleMatchNet_StartReport(link->net, WBM_REPORT_MODE_START, WBM_MATCH_MODE_COMPETITION, 0, NULL, 0);
+        WifiBattleMatchNet_StartReport(link->net, WIFI_BATTLE_MATCH_REPORT_MODE_START,
+                                       WIFI_BATTLE_MATCH_MATCH_MODE_COMPETITION, 0, NULL, 0);
         link->exchangeResult = 0;
         *seq = COMPETITION_MATCH_WAIT_SESSION_REPORT;
         link->timer = 0;
-        link->exchangeDone = WBM_NET_RUNNING;
+        link->exchangeDone = WIFI_BATTLE_MATCH_NET_RUNNING;
         break;
     case COMPETITION_MATCH_WAIT_SESSION_REPORT:
-        if (link->exchangeDone == WBM_NET_RUNNING) {
+        if (link->exchangeDone == WIFI_BATTLE_MATCH_NET_RUNNING) {
             link->exchangeDone = WifiBattleMatchNet_ReportMain(link->net, &link->exchangeResult);
         }
-        if (link->exchangeDone == WBM_NET_SUCCESS) {
+        if (link->exchangeDone == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_MATCH_SHOW_TEAM_SELECTION_MESSAGE;
         }
-        if (link->exchangeDone != WBM_NET_RUNNING) {
+        if (link->exchangeDone != WIFI_BATTLE_MATCH_NET_RUNNING) {
             switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-            case WBM_RESULT_DISCONNECTED:
+            case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
                 WifiBattleMatchNet_CancelMatch(link->net);
                 // fall through
-            case WBM_RESULT_FAILED:
-            case WBM_RESULT_TIMEOUT:
+            case WIFI_BATTLE_MATCH_RESULT_FAILED:
+            case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
                 DWCRapCommon_EndSubHeap();
                 WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
                 WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
                 break;
-            case WBM_RESULT_OK:
-                if (link->exchangeDone == WBM_NET_FAILED) {
+            case WIFI_BATTLE_MATCH_RESULT_OK:
+                if (link->exchangeDone == WIFI_BATTLE_MATCH_NET_FAILED) {
                     if (link->timer++ > 3600) {
                         GFL_ASSERT(0);
                     }
@@ -2175,7 +2183,7 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
     case COMPETITION_MATCH_CANCEL_SESSION:
         WifiBattleMatchNet_CancelMatch(link->net);
         WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
-        param->result = WBM_LINK_RESULT_CANCELLED;
+        param->result = WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED;
         link->hadExchangeResult = TRUE;
         if (link->exchangeResult != 0) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskResult);
@@ -2195,15 +2203,15 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_WAIT_QUIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskQuit);
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_MATCH_PROMPT_CONTINUE;
             break;
         }
@@ -2220,15 +2228,15 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_WAIT_CONTINUE_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_MATCH_DELAY_PERIOD_RECHECK;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_MATCH_PROMPT_QUIT;
             break;
         }
@@ -2238,13 +2246,13 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_CHECK_PERIOD_RECONNECTION:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskMenu);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
-        case WBM_RESULT_OK:
+        case WIFI_BATTLE_MATCH_RESULT_OK:
             WifiBattleMatchLink_CompetitionStartSubTask(link, WifiBattleMatchLink_CompetitionTaskCheckPeriod);
             *seq = COMPETITION_MATCH_WAIT_PERIOD_RECHECK;
             break;
@@ -2252,19 +2260,20 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
         break;
     case COMPETITION_MATCH_WAIT_PERIOD_RECHECK:
         ret = WifiBattleMatchLink_CompetitionUpdateSubTask(link);
-        if (ret == WBM_PERIOD_RESULT_ACTIVE) {
+        if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_ACTIVE) {
             *seq = COMPETITION_MATCH_SHOW_SEARCH_MESSAGE;
-        } else if (ret == WBM_PERIOD_RESULT_EXPIRED || ret == WBM_PERIOD_RESULT_NOT_STARTED) {
+        } else if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_EXPIRED ||
+                   ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_NOT_STARTED) {
             *seq = COMPETITION_MATCH_LOGOUT;
-        } else if (ret == WBM_PERIOD_RESULT_SERVER_ERROR) {
+        } else if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskMenu);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -2312,13 +2321,13 @@ static void WifiBattleMatchLink_CompetitionTaskMatch(WifiBattleMatchTask *task, 
             *seq = COMPETITION_MATCH_SHOW_SEARCH_MESSAGE;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_TIMEOUT:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             WifiBattleMatchLink_CompetitionResetCancel(link);
             return;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchLinkIcon_SetShown(link->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
@@ -2335,7 +2344,7 @@ static void WifiBattleMatchLink_CompetitionTaskResult(WifiBattleMatchTask *task,
 
     switch (*seq) {
     case COMPETITION_RESULT_CREATE_REPORT_HEAP:
-        if (param->result == WBM_LINK_RESULT_CANCELLED && link->hadExchangeResult == 0) {
+        if (param->result == WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED && link->hadExchangeResult == 0) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskAfterBattle);
             return;
         }
@@ -2352,33 +2361,33 @@ static void WifiBattleMatchLink_CompetitionTaskResult(WifiBattleMatchTask *task,
         WifiBattleMatchTask_SetReturnSequence(task, COMPETITION_RESULT_START_REPORT);
         break;
     case COMPETITION_RESULT_START_REPORT:
-        WifiBattleMatchNet_StartReport(link->net, WBM_REPORT_MODE_RESULT, WBM_MATCH_MODE_COMPETITION,
-                                       param->param->battleType, param->battleResult,
-                                       param->result == WBM_LINK_RESULT_CANCELLED);
-        link->exchangeDone = WBM_NET_RUNNING;
+        WifiBattleMatchNet_StartReport(link->net, WIFI_BATTLE_MATCH_REPORT_MODE_RESULT,
+                                       WIFI_BATTLE_MATCH_MATCH_MODE_COMPETITION, param->param->battleType,
+                                       param->battleResult, param->result == WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED);
+        link->exchangeDone = WIFI_BATTLE_MATCH_NET_RUNNING;
         link->exchangeResult = 0;
         *seq = COMPETITION_RESULT_WAIT_REPORT;
         break;
     case COMPETITION_RESULT_WAIT_REPORT:
-        if (link->exchangeDone == WBM_NET_RUNNING) {
+        if (link->exchangeDone == WIFI_BATTLE_MATCH_NET_RUNNING) {
             link->exchangeDone = WifiBattleMatchNet_ReportMain(link->net, &link->exchangeResult);
-            if (link->exchangeDone != WBM_NET_RUNNING && link->exchangeResult != 0) {
+            if (link->exchangeDone != WIFI_BATTLE_MATCH_NET_RUNNING && link->exchangeResult != 0) {
                 WifiBattleMatch_RecordResult(param->param->gameData, param->battleResult->result);
             }
         }
-        if (link->exchangeDone == WBM_NET_SUCCESS) {
+        if (link->exchangeDone == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             param->battleResult->otherCommandCheckError = WifiBattleMatchNet_GetPeerCommandCheckError(link->net);
             *seq = COMPETITION_RESULT_FINISH_REPORT;
         }
-        if (link->exchangeDone == WBM_NET_RUNNING) {
+        if (link->exchangeDone == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchNet_CancelMatch(link->net);
             // fall through
-        case WBM_RESULT_FAILED:
-        case WBM_RESULT_TIMEOUT:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             DWCRapCommon_EndSubHeap();
             return;
@@ -2386,7 +2395,7 @@ static void WifiBattleMatchLink_CompetitionTaskResult(WifiBattleMatchTask *task,
         break;
     case COMPETITION_RESULT_FINISH_REPORT:
         DWCRapCommon_EndSubHeap();
-        if (param->result == WBM_LINK_RESULT_CANCELLED) {
+        if (param->result == WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskAfterBattle);
             return;
         }
@@ -2403,11 +2412,11 @@ static void WifiBattleMatchLink_CompetitionTaskResult(WifiBattleMatchTask *task,
             *seq = COMPETITION_RESULT_UPLOAD_RESULTS;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_TIMEOUT:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
             *seq = COMPETITION_RESULT_UPLOAD_RESULTS;
             return;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             return;
         }
@@ -2419,23 +2428,23 @@ static void WifiBattleMatchLink_CompetitionTaskResult(WifiBattleMatchTask *task,
         MI_CpuFill8(&reportBuf, 0, sizeof(reportBuf));
         reportBuf.report = *link->param->report;
         reportBuf.recordSaveIndex = *link->param->recordSaveIndex;
-        WifiBattleMatchNet_StartWrite(link->net, WBM_WRITE_RECORD_DATA, &reportBuf);
+        WifiBattleMatchNet_StartWrite(link->net, WIFI_BATTLE_MATCH_WRITE_RECORD_DATA, &reportBuf);
         *seq = COMPETITION_RESULT_WAIT_RESULTS_UPLOAD;
         break;
     case COMPETITION_RESULT_WAIT_RESULTS_UPLOAD:
         ready = WifiBattleMatchNet_WriteMain(link->net);
-        if (ready == WBM_NET_SUCCESS) {
+        if (ready == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *link->param->recordRequestCooldown = 1800;
             *seq = COMPETITION_RESULT_SHOW_RESULTS_SENT;
         }
-        if (ready == WBM_NET_RUNNING) {
+        if (ready == WIFI_BATTLE_MATCH_NET_RUNNING) {
             break;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             return;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             return;
         }
@@ -2471,7 +2480,7 @@ static void WifiBattleMatchLink_CompetitionTaskAfterBattle(WifiBattleMatchTask *
         WifiBattleMatchTask_SetReturnSequence(task, COMPETITION_AFTER_BATTLE_START_SAVE);
         break;
     case COMPETITION_AFTER_BATTLE_START_SAVE:
-        if (param->result != WBM_LINK_RESULT_CANCELLED) {
+        if (param->result != WIFI_BATTLE_MATCH_LINK_RESULT_CANCELLED) {
             WifiBattleMatch_RecordBattleTime(param->param->gameData, param->battleResult->result);
         }
         WifiBattleMatchLink_CompetitionUpdateRecord(link, link->param->ranking);
@@ -2488,13 +2497,13 @@ static void WifiBattleMatchLink_CompetitionTaskAfterBattle(WifiBattleMatchTask *
         break;
     case COMPETITION_AFTER_BATTLE_CHECK_PERIOD_CONNECTION:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
-        case WBM_RESULT_OK:
+        case WIFI_BATTLE_MATCH_RESULT_OK:
             WifiBattleMatchLink_CompetitionStartSubTask(link, WifiBattleMatchLink_CompetitionTaskCheckPeriod);
             *seq = COMPETITION_AFTER_BATTLE_WAIT_PERIOD;
             break;
@@ -2502,18 +2511,19 @@ static void WifiBattleMatchLink_CompetitionTaskAfterBattle(WifiBattleMatchTask *
         break;
     case COMPETITION_AFTER_BATTLE_WAIT_PERIOD:
         ret = WifiBattleMatchLink_CompetitionUpdateSubTask(link);
-        if (ret == WBM_PERIOD_RESULT_ACTIVE) {
+        if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_ACTIVE) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
-        } else if (ret == WBM_PERIOD_RESULT_EXPIRED || ret == WBM_PERIOD_RESULT_NOT_STARTED) {
+        } else if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_EXPIRED ||
+                   ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_NOT_STARTED) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskLogout);
-        } else if (ret == WBM_PERIOD_RESULT_SERVER_ERROR) {
+        } else if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -2534,12 +2544,12 @@ static void WifiBattleMatchLink_CompetitionTaskContinue(WifiBattleMatchTask *tas
     switch (*seq) {
     case COMPETITION_CONTINUE_CHECK_CONNECTION:
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, TRUE)) {
-        case WBM_RESULT_OK:
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_TIMEOUT:
+        case WIFI_BATTLE_MATCH_RESULT_OK:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_TIMEOUT:
             *seq = COMPETITION_CONTINUE_SHOW_BATTLE_PROMPT;
             break;
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -2558,7 +2568,7 @@ static void WifiBattleMatchLink_CompetitionTaskContinue(WifiBattleMatchTask *tas
         break;
     case COMPETITION_CONTINUE_WAIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
@@ -2580,14 +2590,15 @@ static void WifiBattleMatchLink_CompetitionTaskContinue(WifiBattleMatchTask *tas
         break;
     case COMPETITION_CONTINUE_WAIT_UNREGISTER:
         ret = WifiBattleMatchLink_CompetitionUpdateSubTask(link);
-        if (ret == WBM_UNREGISTER_RESULT_NOT_CHANGED || ret == WBM_UNREGISTER_RESULT_NOT_REGISTERED) {
+        if (ret == WIFI_BATTLE_MATCH_UNREGISTER_RESULT_NOT_CHANGED ||
+            ret == WIFI_BATTLE_MATCH_UNREGISTER_RESULT_NOT_REGISTERED) {
             *seq = COMPETITION_CONTINUE_SHOW_BATTLE_PROMPT;
-        } else if (ret == WBM_UNREGISTER_RESULT_DONE) {
+        } else if (ret == WIFI_BATTLE_MATCH_UNREGISTER_RESULT_DONE) {
             *seq = COMPETITION_CONTINUE_LOGOUT;
         }
         switch (WifiBattleMatchNet_CheckError(link->net, FALSE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -2620,15 +2631,15 @@ static void WifiBattleMatchLink_CompetitionTaskCancel(WifiBattleMatchTask *task,
         break;
     case COMPETITION_CANCEL_WAIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskQuit);
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskContinue);
             break;
         }
@@ -2669,7 +2680,7 @@ static void WifiBattleMatchLink_CompetitionTaskLogout(WifiBattleMatchTask *task,
         break;
     case COMPETITION_LOGOUT_UPLOAD_LOGOUT:
         if (*link->param->recordRequestCooldown == 0) {
-            WifiBattleMatchNet_StartWrite(link->net, WBM_WRITE_PROFILE, NULL);
+            WifiBattleMatchNet_StartWrite(link->net, WIFI_BATTLE_MATCH_WRITE_PROFILE, NULL);
             *seq = COMPETITION_LOGOUT_WAIT_LOGOUT_UPLOAD;
         }
         break;
@@ -2698,11 +2709,11 @@ static void WifiBattleMatchLink_CompetitionTaskQuit(WifiBattleMatchTask *task, u
     switch (*seq) {
     case COMPETITION_QUIT_CHECK_PERIOD_CONNECTION:
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
-        case WBM_RESULT_OK:
+        case WIFI_BATTLE_MATCH_RESULT_OK:
             WifiBattleMatchLink_CompetitionStartSubTask(link, WifiBattleMatchLink_CompetitionTaskCheckPeriod);
             *seq = COMPETITION_QUIT_WAIT_PERIOD;
             break;
@@ -2713,12 +2724,12 @@ static void WifiBattleMatchLink_CompetitionTaskQuit(WifiBattleMatchTask *task, u
         if (ret != SUB_TASK_RUNNING) {
             *seq = COMPETITION_QUIT_LOGOUT;
         }
-        if (ret == WBM_PERIOD_RESULT_SERVER_ERROR) {
+        if (ret == WIFI_BATTLE_MATCH_PERIOD_RESULT_SERVER_ERROR) {
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
         }
         switch (WifiBattleMatchNet_CheckError(link->net, TRUE, FALSE)) {
-        case WBM_RESULT_DISCONNECTED:
-        case WBM_RESULT_FAILED:
+        case WIFI_BATTLE_MATCH_RESULT_DISCONNECTED:
+        case WIFI_BATTLE_MATCH_RESULT_FAILED:
             WifiBattleMatchTask_SetFunction(task, WifiBattleMatchLink_CompetitionTaskRelogin);
             break;
         }
@@ -2791,16 +2802,16 @@ static void WifiBattleMatchLink_CompetitionTaskCheckPeriod(WifiBattleMatchTask *
         endDay = RTC_ConvertDateToDay(&endDate);
         today = RTC_ConvertDateToDay(&date);
         if (valid && today < startDay) {
-            link->subTaskResult = WBM_PERIOD_RESULT_NOT_STARTED;
+            link->subTaskResult = WIFI_BATTLE_MATCH_PERIOD_RESULT_NOT_STARTED;
             *seq = COMPETITION_PERIOD_SHOW_NOT_STARTED;
             return;
         }
         if (valid && startDay <= today && today <= endDay) {
-            link->subTaskResult = WBM_PERIOD_RESULT_ACTIVE;
+            link->subTaskResult = WIFI_BATTLE_MATCH_PERIOD_RESULT_ACTIVE;
             *seq = COMPETITION_PERIOD_END;
             return;
         }
-        link->subTaskResult = WBM_PERIOD_RESULT_EXPIRED;
+        link->subTaskResult = WIFI_BATTLE_MATCH_PERIOD_RESULT_EXPIRED;
         *seq = COMPETITION_PERIOD_SHOW_ENDED;
         break;
     case COMPETITION_PERIOD_SHOW_NOT_STARTED:
@@ -2818,7 +2829,8 @@ static void WifiBattleMatchLink_CompetitionTaskCheckPeriod(WifiBattleMatchTask *
         break;
     case COMPETITION_PERIOD_CHECK_REGISTRATION:
         accountState = param->account->registrationState;
-        if (accountState == WBM_REGISTRATION_TEAM_REQUIRED || accountState == WBM_REGISTRATION_COMPLETE) {
+        if (accountState == WIFI_BATTLE_MATCH_REGISTRATION_TEAM_REQUIRED ||
+            accountState == WIFI_BATTLE_MATCH_REGISTRATION_COMPLETE) {
             *seq = COMPETITION_PERIOD_SHOW_SAVE_MESSAGE;
         } else {
             *seq = COMPETITION_PERIOD_END;
@@ -2835,7 +2847,8 @@ static void WifiBattleMatchLink_CompetitionTaskCheckPeriod(WifiBattleMatchTask *
 
         link->hadBattleBox = BattleBoxSave_CheckFlags(battleBox, 1);
         BattleBoxSave_ClearFlags(battleBox, 1);
-        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, WBM_REGISTRATION_PERIOD_ENDED);
+        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE,
+                                 WIFI_BATTLE_MATCH_REGISTRATION_PERIOD_ENDED);
         GameData_StartSave(param->param->gameData);
         *seq = COMPETITION_PERIOD_WAIT_SAVE;
         break;
@@ -2868,18 +2881,18 @@ static void WifiBattleMatchLink_CompetitionTaskCheckPeriod(WifiBattleMatchTask *
         break;
     case COMPETITION_PERIOD_POST_PERIOD_ENDED:
         MI_CpuFill8(&request, 0, sizeof(request));
-        request.registrationState = WBM_REGISTRATION_PERIOD_ENDED;
+        request.registrationState = WIFI_BATTLE_MATCH_REGISTRATION_PERIOD_ENDED;
         request.profileId = WifiBattleMatchNet_GetGSID(link->net);
-        link->param->account->registrationState = WBM_REGISTRATION_PERIOD_ENDED;
+        link->param->account->registrationState = WIFI_BATTLE_MATCH_REGISTRATION_PERIOD_ENDED;
         WifiBattleMatchNet_StartPostRequest(link->net, &request, HEAPID_WIFIBATTLEMATCH_LINK);
         *seq = COMPETITION_PERIOD_WAIT_PERIOD_POST;
         break;
     case COMPETITION_PERIOD_WAIT_PERIOD_POST:
         ret = WifiBattleMatchNet_PostRequestMain(link->net);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_PERIOD_END;
-        } else if (ret == WBM_NET_SERVER_ERROR) {
-            link->subTaskResult = WBM_PERIOD_RESULT_SERVER_ERROR;
+        } else if (ret == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
+            link->subTaskResult = WIFI_BATTLE_MATCH_PERIOD_RESULT_SERVER_ERROR;
             *seq = COMPETITION_PERIOD_END;
         }
         break;
@@ -2905,11 +2918,12 @@ static void WifiBattleMatchLink_CompetitionTaskUnregister(WifiBattleMatchTask *t
     switch (*seq) {
     case COMPETITION_UNREGISTER_CHECK_REGISTRATION:
         accountState = param->account->registrationState;
-        if (accountState == WBM_REGISTRATION_TEAM_REQUIRED || accountState == WBM_REGISTRATION_COMPLETE) {
-            link->subTaskResult = WBM_UNREGISTER_RESULT_NOT_CHANGED;
+        if (accountState == WIFI_BATTLE_MATCH_REGISTRATION_TEAM_REQUIRED ||
+            accountState == WIFI_BATTLE_MATCH_REGISTRATION_COMPLETE) {
+            link->subTaskResult = WIFI_BATTLE_MATCH_UNREGISTER_RESULT_NOT_CHANGED;
             *seq = COMPETITION_UNREGISTER_PROMPT_UNREGISTER;
         } else {
-            link->subTaskResult = WBM_UNREGISTER_RESULT_NOT_REGISTERED;
+            link->subTaskResult = WIFI_BATTLE_MATCH_UNREGISTER_RESULT_NOT_REGISTERED;
             *seq = COMPETITION_UNREGISTER_SHOW_NOT_REGISTERED;
         }
         break;
@@ -2933,15 +2947,15 @@ static void WifiBattleMatchLink_CompetitionTaskUnregister(WifiBattleMatchTask *t
         break;
     case COMPETITION_UNREGISTER_WAIT_UNREGISTER_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_UNREGISTER_PROMPT_CONFIRM_UNREGISTER;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_UNREGISTER_END;
             break;
         }
@@ -2959,15 +2973,15 @@ static void WifiBattleMatchLink_CompetitionTaskUnregister(WifiBattleMatchTask *t
         break;
     case COMPETITION_UNREGISTER_WAIT_CONFIRM_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             *seq = COMPETITION_UNREGISTER_SHOW_SAVE_MESSAGE;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             *seq = COMPETITION_UNREGISTER_END;
             break;
         }
@@ -2980,14 +2994,15 @@ static void WifiBattleMatchLink_CompetitionTaskUnregister(WifiBattleMatchTask *t
         break;
     case COMPETITION_UNREGISTER_UNLOCK_TEAM_AND_SAVE:
         BattleBoxSave_ClearFlags(getBattleBox(GameData_GetSaveControl(param->param->gameData)), 1);
-        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE, WBM_REGISTRATION_WITHDRAWN);
+        TournamentEntry_SetField(link->entry, TOURNAMENT_FIELD_REGISTRATION_STATE,
+                                 WIFI_BATTLE_MATCH_REGISTRATION_WITHDRAWN);
         GameData_StartSave(param->param->gameData);
         *seq = COMPETITION_UNREGISTER_WAIT_SAVE;
         break;
     case COMPETITION_UNREGISTER_WAIT_SAVE:
         ret = GameData_UpdateSave(param->param->gameData);
         if (ret == SAVE_RESULT_OK) {
-            link->subTaskResult = WBM_UNREGISTER_RESULT_DONE;
+            link->subTaskResult = WIFI_BATTLE_MATCH_UNREGISTER_RESULT_DONE;
             *seq = COMPETITION_UNREGISTER_SHOW_TEAM_UNLOCKED;
         } else if (ret == SAVE_RESULT_NG) {
             *seq = COMPETITION_UNREGISTER_END;
@@ -3008,18 +3023,18 @@ static void WifiBattleMatchLink_CompetitionTaskUnregister(WifiBattleMatchTask *t
         break;
     case COMPETITION_UNREGISTER_POST_UNREGISTER:
         MI_CpuFill8(&request, 0, sizeof(request));
-        request.registrationState = WBM_REGISTRATION_WITHDRAWN;
+        request.registrationState = WIFI_BATTLE_MATCH_REGISTRATION_WITHDRAWN;
         request.profileId = WifiBattleMatchNet_GetGSID(link->net);
-        link->param->account->registrationState = WBM_REGISTRATION_WITHDRAWN;
+        link->param->account->registrationState = WIFI_BATTLE_MATCH_REGISTRATION_WITHDRAWN;
         WifiBattleMatchNet_StartPostRequest(link->net, &request, HEAPID_WIFIBATTLEMATCH_LINK);
         *seq = COMPETITION_UNREGISTER_WAIT_UNREGISTER_POST;
         break;
     case COMPETITION_UNREGISTER_WAIT_UNREGISTER_POST:
         ret = WifiBattleMatchNet_PostRequestMain(link->net);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_UNREGISTER_END;
-        } else if (ret == WBM_NET_SERVER_ERROR) {
-            link->subTaskResult = WBM_UNREGISTER_RESULT_SERVER_ERROR;
+        } else if (ret == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
+            link->subTaskResult = WIFI_BATTLE_MATCH_UNREGISTER_RESULT_SERVER_ERROR;
             *seq = COMPETITION_UNREGISTER_END;
         }
         break;
@@ -3045,28 +3060,28 @@ static void WifiBattleMatchLink_CompetitionTaskSignTeam(WifiBattleMatchTask *tas
         break;
     case COMPETITION_TEAM_CHECK_START_CHECK:
         MI_CpuFill8(&link->signature, 0, sizeof(link->signature));
-        WifiBattleMatchNet_StartPokemonCheck(link->net, player->partyData, WBM_POKEMON_CHECK_PARTY);
+        WifiBattleMatchNet_StartPokemonCheck(link->net, player->partyData, WIFI_BATTLE_MATCH_POKEMON_CHECK_PARTY);
         *seq = COMPETITION_TEAM_CHECK_WAIT_CHECK;
         break;
     case COMPETITION_TEAM_CHECK_WAIT_CHECK:
         ret = WifiBattleMatchNet_PokemonCheckMain(link->net, &link->signature);
-        if (ret == WBM_NET_SUCCESS) {
+        if (ret == WIFI_BATTLE_MATCH_NET_SUCCESS) {
             *seq = COMPETITION_TEAM_CHECK_COPY_SIGNATURE;
-        } else if (ret == WBM_NET_FAILED) {
-            link->subTaskResult = WBM_TEAM_CHECK_RESULT_REQUEST_FAILED;
+        } else if (ret == WIFI_BATTLE_MATCH_NET_FAILED) {
+            link->subTaskResult = WIFI_BATTLE_MATCH_TEAM_CHECK_RESULT_REQUEST_FAILED;
             *seq = COMPETITION_TEAM_CHECK_END;
-        } else if (ret == WBM_NET_SERVER_ERROR) {
-            link->subTaskResult = WBM_TEAM_CHECK_RESULT_SERVER_ERROR;
+        } else if (ret == WIFI_BATTLE_MATCH_NET_SERVER_ERROR) {
+            link->subTaskResult = WIFI_BATTLE_MATCH_TEAM_CHECK_RESULT_SERVER_ERROR;
             *seq = COMPETITION_TEAM_CHECK_END;
         }
         break;
     case COMPETITION_TEAM_CHECK_COPY_SIGNATURE:
-        if (link->signature.status == WBM_POKEMON_VALIDATION_OK) {
+        if (link->signature.status == WIFI_BATTLE_MATCH_POKEMON_VALIDATION_OK) {
             WifiBattleMatchLink_CompetitionCopySignature(player, &link->signature);
-            link->subTaskResult = WBM_TEAM_CHECK_RESULT_VALID;
+            link->subTaskResult = WIFI_BATTLE_MATCH_TEAM_CHECK_RESULT_VALID;
             *seq = COMPETITION_TEAM_CHECK_END;
         } else {
-            link->subTaskResult = WBM_TEAM_CHECK_RESULT_INVALID;
+            link->subTaskResult = WIFI_BATTLE_MATCH_TEAM_CHECK_RESULT_INVALID;
             *seq = COMPETITION_TEAM_CHECK_END;
         }
         break;
@@ -3388,15 +3403,15 @@ static u32 WifiBattleMatchLink_CompetitionUpdateCancel(WifiBattleMatchLinkCompet
         break;
     case COMPETITION_SEARCH_CANCEL_WAIT_MENU:
         selected = WifiBattleMatchLink_CompetitionGetMenuSelection(link);
-        if (selected == WBM_MENU_NO_SELECTION) {
+        if (selected == WIFI_BATTLE_MATCH_MENU_NO_SELECTION) {
             break;
         }
         WifiBattleMatchLink_CompetitionDeleteMenu(link);
         switch (selected) {
-        case WBM_MENU_YES:
+        case WIFI_BATTLE_MATCH_MENU_YES:
             link->cancelSequence = COMPETITION_SEARCH_CANCEL_SHOW_DISCONNECT_MESSAGE;
             break;
-        case WBM_MENU_NUMBER:
+        case WIFI_BATTLE_MATCH_MENU_NUMBER:
             WifiBattleMatchMessageBox_Print(link->messageBox, link->messageData, WifiBattleMatch_Text_SearchingOpponent,
                                             WIFIBATTLEMATCH_MESSAGE_QUEUE);
             link->cancelSequence = COMPETITION_SEARCH_CANCEL_IDLE;

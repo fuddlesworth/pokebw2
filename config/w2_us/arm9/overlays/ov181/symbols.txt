@@ -239,7 +239,7 @@ sSecureAreaPartsDSi kind:data(any) addr:0x021a42b8
 data_ov181_021a42a0 kind:data(any) addr:0x021a42e0
 data_ov181_021a42a8 kind:data(any) addr:0x021a42e8
 data_ov181_021a42b0 kind:data(any) addr:0x021a42f0
-MB_PARENT_PROC_FUNCTIONS kind:data(any) addr:0x021a42f8 ambiguous
+MULTIBOOT_PARENT_PROC_FUNCTIONS kind:data(any) addr:0x021a42f8 ambiguous
 data_ov181_021a42c4 kind:data(any) addr:0x021a4304
 data_ov181_021a42d8 kind:data(any) addr:0x021a4318
 data_ov181_021a42ec kind:data(any) addr:0x021a432c

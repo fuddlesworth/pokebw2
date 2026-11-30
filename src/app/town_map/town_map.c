@@ -1622,8 +1622,8 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
         zoneId = TownMapPlace_GetParam(place, TOWNMAP_PARAM_ZONE);
         if (IsZoneJoinAvenue(zoneId)) {
             GFL_StringBufLoadString(info->stringBuffer,
-                                    (const u16 *)JoinAvenue_GetParam(avenueInfo, JOIN_AVE_INFO_NAME, NULL));
-            if (JoinAvenue_GetParam(avenueInfo, JOIN_AVE_INFO_UNOPENED, NULL)) {
+                                    (const u16 *)JoinAvenue_GetParam(avenueInfo, JOIN_AVENUE_INFO_NAME, NULL));
+            if (JoinAvenue_GetParam(avenueInfo, JOIN_AVENUE_INFO_UNOPENED, NULL)) {
                 landmarks = FALSE;
             }
         } else {
@@ -1662,7 +1662,7 @@ static void TownMapInfo_Draw(TownMapInfo *info, TownMapPlace *place) {
                 GameRecords *records = getTrainerCardInfoBlkAddress(save);
                 StringBuf *format;
 
-                rank = JoinAvenue_GetParam(avenueInfo, JOIN_AVE_INFO_RANK, NULL);
+                rank = JoinAvenue_GetParam(avenueInfo, JOIN_AVENUE_INFO_RANK, NULL);
                 record7F = RecordGet(records, 0x7f);
                 record80 = RecordGet(records, 0x80);
                 people = JoinAvenuePersonList_CountUsed(persons) + JoinAvenueEntryList_CountUsed(entries);
@@ -1812,7 +1812,7 @@ static void TownMapPlaceName_Main(TownMapPlaceName *placeName) {
                 JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(placeName->gameData)));
             StringBuf *name = GFL_StringBufCreate(128, HEAPID_TOWNMAP);
 
-            GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(avenueInfo, JOIN_AVE_INFO_NAME, NULL));
+            GFL_StringBufLoadString(name, (const u16 *)JoinAvenue_GetParam(avenueInfo, JOIN_AVENUE_INFO_NAME, NULL));
             TownMapMessageWindow_PrintStringBuf(&placeName->messageWindow, name, 16, 2);
             GFL_StringBufFree(name);
         } else {

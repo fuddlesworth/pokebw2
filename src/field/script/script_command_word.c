@@ -337,7 +337,7 @@ BOOL ScriptCommand_Word_WordSetLoadJoinAvenueName(VM *vm, FieldScriptEnv *env) {
     HeapID heapId = FieldScriptEnv_GetHeapID(env);
     u8 index = VM_Read8(vm);
 
-    JoinAvenue_GetParam(info, JOIN_AVE_INFO_NAME, name);
+    JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_NAME, name);
     stringBuf = GFL_StringBufCreate(21, heapId);
     GFL_StringBufLoadString(stringBuf, name);
     GFL_WordSetSetStringBuffer(wordSet, index, stringBuf, 2, 1, 2);

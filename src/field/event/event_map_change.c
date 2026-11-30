@@ -1644,8 +1644,9 @@ void GameData_UpdateJoinAvenueForZone(GameData *gameData, u16 zoneId) {
     }
 
     if (IsZoneJoinAvenue(zoneId)) {
-        u16 param = JoinAvenue_GetParam(
-            JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData))), JOIN_AVE_INFO_SEASON, 0);
+        u16 param =
+            JoinAvenue_GetParam(JoinAvenue_GetInfo(SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData))),
+                                JOIN_AVENUE_INFO_SEASON, 0);
         GameData_SetJoinAvenueSeason(gameData, param);
         JoinAvenue_RecordActivity(0x18);
     }
@@ -1669,7 +1670,7 @@ void GameData_UpdateJoinAvenueForZone(GameData *gameData, u16 zoneId) {
                     JoinAvenuePerson *person = JoinAvenuePersonList_Get(lists[i], j);
 
                     if (!JoinAvenuePerson_IsEmpty(person)) {
-                        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_NO_EXPIRY, 0);
+                        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_NO_EXPIRY, 0);
                     }
                 }
             }

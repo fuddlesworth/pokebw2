@@ -432,7 +432,7 @@ void JoinAvenueField_Setup(Field *field) {
     systemSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
     systemSetup.info = JoinAvenue_GetInfo(joinAvenue);
     work->sys = JoinAvenueSystem_Create(&systemSetup, joinAvenueWork, heapId);
-    flag = JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL);
+    flag = JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVENUE_INFO_UNOPENED, NULL);
     JoinAvenueField_AddSpecialEntry(work->sys, gameData, heapId);
     JoinAvenueField_AddInitialEntries(work->sys, gameData, heapId);
     mapChangeFlag = JoinAvenueWork_Get(joinAvenueWork, 8);
@@ -465,7 +465,7 @@ void JoinAvenueField_Setup(Field *field) {
     for (i = 0; i < JoinAvenueEntryList_GetCount(entries); i++) {
         JoinAvenueEntry *entry = JoinAvenueEntryList_Get(entries, i);
         if (!JoinAvenueEntry_IsEmpty(entry) &&
-            (u16)JoinAvenueEntry_GetParam(entry, JOIN_AVE_PARAM_TRAINER_TYPE, NULL) == 223) {
+            (u16)JoinAvenueEntry_GetParam(entry, JOIN_AVENUE_PARAM_TRAINER_TYPE, NULL) == 223) {
             HollowRivalSave_SetValue(block, 2, 15);
             return;
         }
@@ -585,21 +585,21 @@ static void JoinAvenueWatch_CheckLists(JoinAvenueWatch *watch) {
 
     for (i = 0; i < JoinAvenuePersonList_GetCount(watch->list); i++) {
         JoinAvenuePerson *person = JoinAvenuePersonList_Get(watch->list, i);
-        u32 value = joinAveTextHandler(person, JOIN_AVE_PARAM_STATUS, NULL);
-        if (!JoinAvenuePerson_IsEmpty(person) && value != JOIN_AVE_STATUS_NONE) {
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_NONE);
+        u32 value = joinAveTextHandler(person, JOIN_AVENUE_PARAM_STATUS, NULL);
+        if (!JoinAvenuePerson_IsEmpty(person) && value != JOIN_AVENUE_STATUS_NONE) {
+            JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_NONE);
             if (!watch->setup.callback(watch->setup.context, person, JOIN_AVENUE_PERSON_VISITOR, value)) {
-                JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, value);
+                JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, value);
             }
         }
     }
     for (j = 0; j < JoinAvenuePersonList_GetCount(watch->list2); j++) {
         JoinAvenuePerson *person = JoinAvenuePersonList_Get(watch->list2, j);
-        u32 value = joinAveTextHandler(person, JOIN_AVE_PARAM_STATUS, NULL);
-        if (!JoinAvenuePerson_IsEmpty(person) && value != JOIN_AVE_STATUS_NONE) {
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_NONE);
+        u32 value = joinAveTextHandler(person, JOIN_AVENUE_PARAM_STATUS, NULL);
+        if (!JoinAvenuePerson_IsEmpty(person) && value != JOIN_AVENUE_STATUS_NONE) {
+            JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_NONE);
             if (!watch->setup.callback(watch->setup.context, person, JOIN_AVENUE_PERSON_VISITOR, value)) {
-                JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, value);
+                JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, value);
             }
         }
     }
@@ -611,7 +611,7 @@ static void JoinAvenueWatch_CheckEntries(JoinAvenueWatch *watch) {
         for (i = 0; i < JoinAvenueEntryList_GetCount(watch->entries); i++) {
             JoinAvenueEntry *entry = JoinAvenueEntryList_Get(watch->entries, i);
             if (!JoinAvenueEntry_IsEmpty(entry)) {
-                watch->setup.callback(watch->setup.context, entry, JOIN_AVENUE_PERSON_ENTRY, JOIN_AVE_STATUS_ADDED);
+                watch->setup.callback(watch->setup.context, entry, JOIN_AVENUE_PERSON_ENTRY, JOIN_AVENUE_STATUS_ADDED);
             }
         }
         watch->changed = FALSE;
@@ -864,7 +864,7 @@ static void JoinAvenueWalker_StartAt(JoinAvenueWalker *walker, u16 actionCommand
         }
     }
     JoinAvenuePerson_SetVisible(walker->person, TRUE);
-    JoinAvenueFieldPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 1);
+    JoinAvenueFieldPerson_SetParam(walker->person, JOIN_AVENUE_PARAM_NO_EXPIRY, 1);
     if (walker->start != NULL) {
         walker->start(walker);
     }
@@ -893,7 +893,7 @@ static void JoinAvenueWalker_MarkObjCodeChanged(JoinAvenueWalker *walker) {
 
 static BOOL JoinAvenueWalker_IsFast(JoinAvenueWalker *walker) {
     u32 type = JoinAvenuePerson_GetAttribute(walker->person, JOIN_AVENUE_PERSON_ATTRIBUTE_TYPE);
-    u32 value = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+    u32 value = JoinAvenuePerson_GetParam(walker->person, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
     if (type == JOIN_AVENUE_PERSON_ENTRY && (value == 2 || value == 3)) {
         return TRUE;
     }
@@ -910,10 +910,10 @@ static BOOL JoinAvenueWalker_IsBlocked(JoinAvenueWalker *walker, MMSystem *mmSys
 
 static void JoinAvenueWalker_SetupWalk(JoinAvenueWalker *walker) {
     s16 lookCount;
-    u16 speed = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_DATA_COUNT, NULL);
+    u16 speed = JoinAvenuePerson_GetParam(walker->person, JOIN_AVENUE_PARAM_DATA_COUNT, NULL);
 
     if (JoinAvenuePerson_GetAttribute(walker->person, JOIN_AVENUE_PERSON_ATTRIBUTE_TYPE) == JOIN_AVENUE_PERSON_ENTRY) {
-        u32 value = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+        u32 value = JoinAvenuePerson_GetParam(walker->person, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
         if (value == 2 || value == 3) {
             speed = 7;
         }
@@ -936,7 +936,7 @@ static BOOL JoinAvenueWalker_StateCheckSteps(JoinAvenueWalker *walker, MMSystem 
         walker->state = JOIN_AVENUE_WALKER_CHECK_STEPS;
         JoinAvenuePerson_SetVisible(walker->person, FALSE);
         JoinAvenueField_SetActorPosition(JoinAvenuePerson_GetActor(walker->person), 0, 0);
-        JoinAvenueFieldPerson_SetParam(walker->person, JOIN_AVE_PARAM_NO_EXPIRY, 0);
+        JoinAvenueFieldPerson_SetParam(walker->person, JOIN_AVENUE_PARAM_NO_EXPIRY, 0);
         return FALSE;
     }
     walker->state = JOIN_AVENUE_WALKER_STEP;
@@ -1058,7 +1058,7 @@ static void JoinAvenueWalker_RunStates(JoinAvenueWalker *walker, MMSystem *mmSys
 static void JoinAvenueWalker_FindStops(JoinAvenueWalker *walker, JoinAvenueShopData *shops,
                                        JoinAvenueBinary *positionOffsets, JoinAvenueOccupants *occupants) {
     int i;
-    u16 id = JoinAvenuePerson_GetParam(walker->person, JOIN_AVE_PARAM_SHOP_ID, NULL);
+    u16 id = JoinAvenuePerson_GetParam(walker->person, JOIN_AVENUE_PARAM_SHOP_ID, NULL);
     u16 shop = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shops, id), 0);
 
     GetGPositionZ(JoinAvenuePerson_GetActor(walker->person));
@@ -1526,7 +1526,7 @@ static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMessageBG *mess
     switch (kind) {
     case JOIN_AVENUE_BUBBLE_GREETING: {
         u16 name[10];
-        JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_GREETING, name);
+        JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_GREETING, name);
         GFL_StringBufLoadString(bubble->stringBuffer, name);
         break;
     }
@@ -1534,35 +1534,35 @@ static void JoinAvenueBubble_Show(JoinAvenueBubble *bubble, FieldMessageBG *mess
     case JOIN_AVENUE_BUBBLE_MESSAGE1_ALT:
     default: {
         u16 text[9];
-        JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE1, text);
+        JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_MESSAGE1, text);
         GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
     case JOIN_AVENUE_BUBBLE_MESSAGE2: {
         u16 text[9];
-        JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_MESSAGE2, text);
+        JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_MESSAGE2, text);
         GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 2;
         break;
     }
     case JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE1: {
         u16 text[9];
-        joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVE_PARAM_MESSAGE1, text);
+        joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVENUE_PARAM_MESSAGE1, text);
         GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
     case JOIN_AVENUE_BUBBLE_PLAYER_MESSAGE2: {
         u16 text[9];
-        joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVE_PARAM_MESSAGE2, text);
+        joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(occupants), JOIN_AVENUE_PARAM_MESSAGE2, text);
         GFL_StringBufLoadString(bubble->stringBuffer, text);
         style = 1;
         break;
     }
     case JOIN_AVENUE_BUBBLE_TITLE: {
         u16 name[11];
-        JoinAvenue_GetParam(info, JOIN_AVE_INFO_TITLE, name);
+        JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_TITLE, name);
         GFL_StringBufLoadString(bubble->stringBuffer, name);
         style = 1;
         break;
@@ -1727,22 +1727,22 @@ static BOOL JoinAvenueFieldPeople_WatchCallback(void *context, void *person, u32
     switch (event) {
     default:
         return TRUE;
-    case JOIN_AVE_STATUS_NONE:
+    case JOIN_AVENUE_STATUS_NONE:
         return TRUE;
-    case JOIN_AVE_STATUS_CHANGED:
+    case JOIN_AVENUE_STATUS_CHANGED:
         JoinAvenueWalkers_MarkObjCodeChanged(people->walkers,
                                              JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person));
         return TRUE;
-    case JOIN_AVE_STATUS_UPDATED:
+    case JOIN_AVENUE_STATUS_UPDATED:
         return TRUE;
-    case JOIN_AVE_STATUS_NEW: {
+    case JOIN_AVENUE_STATUS_NEW: {
         JoinAvenueFieldPerson *joinAvenuePerson = JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person);
         if (joinAvenuePerson != NULL) {
             JoinAvenueFieldPeople_RemoveWalker(people, joinAvenuePerson);
             JoinAvenuePeople_Delete(people->people, joinAvenuePerson);
         }
     }
-    case JOIN_AVE_STATUS_ADDED:
+    case JOIN_AVENUE_STATUS_ADDED:
         if (JoinAvenuePeople_FindByJoinAvenuePerson(people->people, person) == NULL) {
             JoinAvenuePersonSource source;
             MI_CpuFill8(&source, 0, sizeof(JoinAvenuePersonSource));
@@ -1759,7 +1759,7 @@ static BOOL JoinAvenueFieldPeople_WatchCallbackFiltered(void *context, void *per
     BOOL handle = FALSE;
 
     if (storageType == JOIN_AVENUE_PERSON_ENTRY) {
-        u32 value = JoinAvenueEntry_GetParam(person, JOIN_AVE_PARAM_SHOP_KIND, NULL);
+        u32 value = JoinAvenueEntry_GetParam(person, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
         if (value == 2 || value == 3) {
             handle = TRUE;
         }
@@ -1918,8 +1918,8 @@ static void JoinAvenueSceneAnim1_End(JoinAvenueFieldScene *scene) {
 static void JoinAvenueField_AddInitialEntries(JoinAvenueSystem *sys, GameData *gameData, HeapID heapId) {
     JoinAvenueInfo *info = JoinAvenueSystem_GetInfo(sys);
 
-    if (JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNOPENED, NULL) == 0 &&
-        JoinAvenue_GetParam(info, JOIN_AVE_INFO_ENTRIES_ADDED, NULL) == 0) {
+    if (JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNOPENED, NULL) == 0 &&
+        JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_ENTRIES_ADDED, NULL) == 0) {
         SaveControl *save = GameData_GetSaveControl(gameData);
         JoinAvenueSave *joinAvenue = SaveControl_GetJoinAvenue(save);
         JoinAvenueEntry *entry;
@@ -1957,15 +1957,15 @@ static void JoinAvenueField_AddInitialEntries(JoinAvenueSystem *sys, GameData *g
             u32 result;
             JoinAvenueSystem_MakeShopEntry(sys, gameData, entry, 4, tries, heapId);
             result = JoinAvenue_Add(joinAvenue, gameData, entry, 2);
-            if (result == JOIN_AVE_ADD_ADDED) {
+            if (result == JOIN_AVENUE_ADD_ADDED) {
                 added++;
             }
-            if (result == JOIN_AVE_ADD_FAILED || tries++ > 100) {
+            if (result == JOIN_AVENUE_ADD_FAILED || tries++ > 100) {
                 break;
             }
         }
         JoinAvenueEntry_Free(entry);
-        JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_ENTRIES_ADDED, 1);
+        JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_ENTRIES_ADDED, 1);
     }
 }
 
@@ -1978,7 +1978,7 @@ static void JoinAvenueField_AddSpecialEntry(JoinAvenueSystem *sys, GameData *gam
     BOOL add = FALSE;
 
     if (EventWork_FlagGet(eventWork, 2400) &&
-        JoinAvenue_GetParam(info, JOIN_AVE_INFO_SPECIAL_ENTRY_CHECKED, NULL) == 0) {
+        JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_SPECIAL_ENTRY_CHECKED, NULL) == 0) {
         JoinAvenueEntryList *entries = JoinAvenueSystem_GetEntries(sys);
         u32 i;
 
@@ -1986,21 +1986,21 @@ static void JoinAvenueField_AddSpecialEntry(JoinAvenueSystem *sys, GameData *gam
         for (i = 0; i < JoinAvenueEntryList_GetCount(entries); i++) {
             JoinAvenueEntry *entry = JoinAvenueEntryList_Get(entries, i);
             if (!JoinAvenueEntry_IsEmpty(entry) &&
-                JoinAvenueEntry_GetParam(entry, JOIN_AVE_PARAM_SHOP_KIND, NULL) == 5) {
+                JoinAvenueEntry_GetParam(entry, JOIN_AVENUE_PARAM_SHOP_KIND, NULL) == 5) {
                 add = FALSE;
                 break;
             }
         }
-        JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_SPECIAL_ENTRY_CHECKED, 1);
+        JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_SPECIAL_ENTRY_CHECKED, 1);
     }
     if (add) {
         u16 chance = JoinAvenueBinary_Get(
-            table, JoinAvenueBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL)), 10);
+            table, JoinAvenueBinary_FindRange(table, JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, NULL)), 10);
         if (JoinAvenueInfo_Random(info, 21, 100) < chance) {
             JoinAvenueEntry *entry = JoinAvenueEntry_Create(HEAPID_TAIL(heapId));
             JoinAvenueSystem_MakeShopEntry(sys, gameData, entry, 5, 0, heapId);
-            if (JoinAvenue_Add(joinAvenue, gameData, entry, 2) == JOIN_AVE_ADD_ADDED) {
-                JoinAvenueInfo_SetParam(info, JOIN_AVE_INFO_UNK_DC_13, 0);
+            if (JoinAvenue_Add(joinAvenue, gameData, entry, 2) == JOIN_AVENUE_ADD_ADDED) {
+                JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_UNK_DC_13, 0);
             }
             JoinAvenueEntry_Free(entry);
         }
@@ -2032,7 +2032,7 @@ void JoinAvenueField0_Setup(Field *field) {
     systemSetup.entries = JoinAvenue_GetEntryList(joinAvenue);
     systemSetup.info = JoinAvenue_GetInfo(joinAvenue);
     work->sys = JoinAvenueSystem_Create(&systemSetup, joinAvenueWork, heapId);
-    if (JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVE_INFO_UNOPENED, NULL) == 0) {
+    if (JoinAvenue_GetParam(JoinAvenueSystem_GetInfo(work->sys), JOIN_AVENUE_INFO_UNOPENED, NULL) == 0) {
         fill = TRUE;
     }
 

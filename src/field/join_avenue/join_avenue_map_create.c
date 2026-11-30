@@ -53,7 +53,7 @@ u32 JoinAvenueMapCreate_PatchShops(JoinAvenueMapCreateWork *work, void *map, Fie
     BOOL addBuildings;
     LandDataPatch *patch;
 
-    for (i = 0; i < JOIN_AVE_OCCUPANT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_OCCUPANT_COUNT; i++) {
         column = JoinAvenueBinary_Get(table, i, 1);
         row = JoinAvenueBinary_Get(table, i, 2);
         rows = 7;
@@ -103,7 +103,7 @@ void JoinAvenueMapCreate_MoveShopEntities(JoinAvenueMapCreateWork *work, EventDa
     const u16 *shop;
     u16 position[2];
 
-    for (i = 0; i < JOIN_AVE_OCCUPANT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_OCCUPANT_COUNT; i++) {
         person = JoinAvenueOccupants_GetPerson(work->occupants, i);
         entity = JoinAvenueBinary_Get(table, i, 3);
         if (JoinAvenuePerson_IsEmpty(person)) {

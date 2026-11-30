@@ -166,8 +166,8 @@ void JoinAvenueSlots_Fill(JoinAvenueSlots *slots) {
         if (JoinAvenueData_IsEmpty(data)) {
             continue;
         }
-        slot = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SLOT, NULL);
-        dataRow = JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_ROW, NULL);
+        slot = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_SLOT, NULL);
+        dataRow = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_ROW, NULL);
         if (dataRow < 1 || dataRow >= JOIN_AVENUE_SLOT_ROWS) {
             continue;
         }
@@ -215,7 +215,7 @@ u32 JoinAvenueSlots_FindEmpty(JoinAvenueSlots *slots, u32 row) {
 u16 JoinAvenueData_RaffleShopItem(JoinAvenuePersonData *data, JoinAvenueBinary *raffles, JoinAvenueBinary *ranks,
                                   JoinAvenueInfo *info) {
     u32 value = JoinAvenueData_Roll(data, 0, 100);
-    u32 row = JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, 0));
+    u32 row = JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, 0));
     if (value < JoinAvenueBinary_Get(ranks, row, 8)) {
         u16 shopRow = JoinAvenueBinary_Get(ranks, row, 7);
         u32 prize = join_ave_raffle_shop(raffles, shopRow,
@@ -285,8 +285,8 @@ u32 JoinAvenueData_Roll(JoinAvenuePersonData *data, u32 count, u32 max) {
 }
 
 u32 JoinAvenueData_RollPair(JoinAvenuePersonData *data, JoinAvenuePersonData *other, u32 count, u32 max) {
-    return JoinAvenue_RandomFromSeed(JoinAvenueData_GetParam(data, JOIN_AVE_PARAM_SEED, NULL) +
-                                         JoinAvenueData_GetParam(other, JOIN_AVE_PARAM_SEED, NULL),
+    return JoinAvenue_RandomFromSeed(JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_SEED, NULL) +
+                                         JoinAvenueData_GetParam(other, JOIN_AVENUE_PARAM_SEED, NULL),
                                      count, max);
 }
 

@@ -1,10 +1,10 @@
 // resonance_resort_data.c: the Join Avenue's saved data. The people on the avenue, the lists of people met through
 // beacons, the entries and records that stand in for them, and the avenue's own info: how each is filled, checked,
 // merged and read or written field by field. Named by the file name string at 0x0209a820.
-// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0): getYearMonthDay, getSpecialJoinAveTextToBuf,
-// JoinAvenuePerson_IsEmpty, joinAveTextHandler, JoinAvenuePerson_SetParam, JoinAvenuePersonList_Create,
-// JoinAvenuePersonList_Free, JoinAvenuePersonList_GetCount, JoinAvenuePersonList_Get, JoinAvenue_GetParam,
-// setImportantJABlockAddresses and gfRand. The rest are ours
+// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0): getYearMonthDay,
+// getSpecialJoinAvenueTextToBuf, JoinAvenuePerson_IsEmpty, joinAveTextHandler, JoinAvenuePerson_SetParam,
+// JoinAvenuePersonList_Create, JoinAvenuePersonList_Free, JoinAvenuePersonList_GetCount, JoinAvenuePersonList_Get,
+// JoinAvenue_GetParam, setImportantJABlockAddresses and gfRand. The rest are ours
 #include "types.h"
 #include "constants/arc.h"
 #include "constants/pokemon.h"
@@ -50,10 +50,10 @@
 // Set once the player has entered the Hall of Fame
 #define EVENT_FLAG_HALL_OF_FAME 0x960
 // What a person's adventure gives as species for an egg
-#define JOIN_AVE_SPECIES_EGG 650
+#define JOIN_AVENUE_SPECIES_EGG 650
 
 // How long a person with JoinAvenueShopChoice.unk0 set stays, in seconds (sStayDurations has the others)
-#define JOIN_AVE_STAY_SHORT (3 * 60 * 60)
+#define JOIN_AVENUE_STAY_SHORT (3 * 60 * 60)
 
 typedef void (*JoinAvenueDataFillFunction)(JoinAvenueData *data, GameData *gameData);
 typedef BOOL (*JoinAvenueDataCheckFunction)(JoinAvenueData *data);
@@ -101,7 +101,7 @@ static void JoinAvenueData_FillRecent(JoinAvenueData *data, GameData *gameData);
 static BOOL JoinAvenueData_CheckRecent(JoinAvenueData *data);
 static void JoinAvenueData_FillMessage1(JoinAvenueData *data, GameData *gameData);
 static BOOL JoinAvenueData_CheckMessage1(JoinAvenueData *data);
-static void getSpecialJoinAveTextToBuf(const JoinAvenueMessage *message, u16 *dest, int trainerId);
+static void getSpecialJoinAvenueTextToBuf(const JoinAvenueMessage *message, u16 *dest, int trainerId);
 static void JoinAvenueData_FillMessage2(JoinAvenueData *data, GameData *gameData);
 static BOOL JoinAvenueData_CheckMessage2(JoinAvenueData *data);
 static void JoinAvenue_GetMessage2(const JoinAvenueMessage *message, u16 *dest, int trainerId);
@@ -144,19 +144,19 @@ const u64 GF_RAND_INCREMENT = 0x26a693;
 // The most each value of a person's extra data 3 can be
 static const u8 sValueMax[16] = { 4, 2, 5, 2, 4, 8, 2, 2, 3, 2, 9, 5, 2, 2, 2, 2 };
 
-static const JoinAvenueDataCheckFunction sDataCheckFuncs[JOIN_AVE_DATA_COUNT] = {
+static const JoinAvenueDataCheckFunction sDataCheckFuncs[JOIN_AVENUE_DATA_COUNT] = {
     JoinAvenueData_CheckAdventure, JoinAvenueData_CheckRecords1, JoinAvenueData_CheckRecords2,
     JoinAvenueData_CheckValues,    JoinAvenueData_CheckRecent,   JoinAvenueData_CheckMessage1,
     JoinAvenueData_CheckMessage2,
 };
 
-static const JoinAvenueDataFillFunction sDataFillFuncs[JOIN_AVE_DATA_COUNT] = {
+static const JoinAvenueDataFillFunction sDataFillFuncs[JOIN_AVENUE_DATA_COUNT] = {
     JoinAvenueData_FillAdventure, JoinAvenueData_FillRecords1, JoinAvenueData_FillRecords2, JoinAvenueData_FillValues,
     JoinAvenueData_FillRecent,    JoinAvenueData_FillMessage1, JoinAvenueData_FillMessage2,
 };
 
 // How long a person stays, by the number of extra data the person brought
-static const u32 sStayDurations[JOIN_AVE_DATA_COUNT + 1] = {
+static const u32 sStayDurations[JOIN_AVENUE_DATA_COUNT + 1] = {
     10 * 60, 20 * 60, 30 * 60, 40 * 60, 50 * 60, 60 * 60, 70 * 60, 24 * 60 * 60,
 };
 
@@ -214,13 +214,13 @@ static void JoinAvenueShop_Init(JoinAvenueShop *shop) {
 
 u32 JoinAvenueShop_GetField(JoinAvenueShop *shop, u32 which) {
     switch (which) {
-    case JOIN_AVE_SHOP_FIELD_ID:
+    case JOIN_AVENUE_SHOP_FIELD_ID:
         return shop->id;
-    case JOIN_AVE_SHOP_FIELD_LEVEL:
+    case JOIN_AVENUE_SHOP_FIELD_LEVEL:
         return shop->level;
-    case JOIN_AVE_SHOP_FIELD_EXPERIENCE:
+    case JOIN_AVENUE_SHOP_FIELD_EXPERIENCE:
         return shop->experience;
-    case JOIN_AVE_SHOP_FIELD_FLAGS:
+    case JOIN_AVENUE_SHOP_FIELD_FLAGS:
         return shop->flags;
     }
     return 0;
@@ -228,16 +228,16 @@ u32 JoinAvenueShop_GetField(JoinAvenueShop *shop, u32 which) {
 
 void JoinAvenueShop_SetField(JoinAvenueShop *shop, u32 which, u32 value) {
     switch (which) {
-    case JOIN_AVE_SHOP_FIELD_ID:
+    case JOIN_AVENUE_SHOP_FIELD_ID:
         shop->id = value;
         break;
-    case JOIN_AVE_SHOP_FIELD_LEVEL:
+    case JOIN_AVENUE_SHOP_FIELD_LEVEL:
         shop->level = value;
         break;
-    case JOIN_AVE_SHOP_FIELD_EXPERIENCE:
+    case JOIN_AVENUE_SHOP_FIELD_EXPERIENCE:
         shop->experience = value;
         break;
-    case JOIN_AVE_SHOP_FIELD_FLAGS:
+    case JOIN_AVENUE_SHOP_FIELD_FLAGS:
         shop->flags = value;
         break;
     }
@@ -392,7 +392,7 @@ static void JoinAvenueShopChoice_SetFromGameData(JoinAvenueShopChoice *choice, G
     info = JoinAvenue_GetInfo(joinAvenue);
     player = JoinAvenueOccupants_GetPlayerPerson(getAddressOfBeginningOfOccupants(joinAvenue));
     playerInfo = GetGameDataPlayerInfo(gameData);
-    choice->rank = JoinAvenue_GetParam(info, JOIN_AVE_INFO_RANK, NULL);
+    choice->rank = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, NULL);
     choice->shopId = JoinAvenuePerson_GetShopId(player, playerInfo);
     choice->keepShopLevel = FALSE;
 }
@@ -446,32 +446,32 @@ static void JoinAvenueData_FillAdventure(JoinAvenueData *data, GameData *gameDat
     }
 
     occupants = getAddressOfBeginningOfOccupants(SaveControl_GetJoinAvenue(save));
-    for (i = 0; i < JOIN_AVE_OCCUPANT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_OCCUPANT_COUNT; i++) {
         person = JoinAvenueOccupants_GetPerson(occupants, i);
         if (!JoinAvenuePerson_IsEmpty(person)) {
-            switch (joinAveTextHandler(person, JOIN_AVE_PARAM_SHOP_KIND, NULL)) {
-            case JOIN_AVE_SHOP_KIND_NURSERY:
+            switch (joinAveTextHandler(person, JOIN_AVENUE_PARAM_SHOP_KIND, NULL)) {
+            case JOIN_AVENUE_SHOP_KIND_NURSERY:
                 adventure->shopCount5++;
                 break;
-            case JOIN_AVE_SHOP_KIND_DOJO:
+            case JOIN_AVENUE_SHOP_KIND_DOJO:
                 adventure->shopCount4++;
                 break;
-            case JOIN_AVE_SHOP_KIND_RAFFLE:
+            case JOIN_AVENUE_SHOP_KIND_RAFFLE:
                 adventure->shopCount0++;
                 break;
-            case JOIN_AVE_SHOP_KIND_ANTIQUE:
+            case JOIN_AVENUE_SHOP_KIND_ANTIQUE:
                 adventure->shopCount6++;
                 break;
-            case JOIN_AVE_SHOP_KIND_BEAUTY_SALON:
+            case JOIN_AVENUE_SHOP_KIND_BEAUTY_SALON:
                 adventure->shopCount1++;
                 break;
-            case JOIN_AVE_SHOP_KIND_MARKET:
+            case JOIN_AVENUE_SHOP_KIND_MARKET:
                 adventure->shopCount2++;
                 break;
-            case JOIN_AVE_SHOP_KIND_CAFE:
+            case JOIN_AVENUE_SHOP_KIND_CAFE:
                 adventure->shopCount7++;
                 break;
-            case JOIN_AVE_SHOP_KIND_FLOWER:
+            case JOIN_AVENUE_SHOP_KIND_FLOWER:
                 adventure->shopCount3++;
                 break;
             }
@@ -484,7 +484,7 @@ static void JoinAvenueData_FillAdventure(JoinAvenueData *data, GameData *gameDat
     if (PokemonParty_GetPkmCount(party) >= 1) {
         pkm = PokemonParty_GetPkm(party, 0);
         if (PokemonParty_GetParam(pkm, PKM_PARAM_IS_EGG, NULL)) {
-            adventure->species = JOIN_AVE_SPECIES_EGG;
+            adventure->species = JOIN_AVENUE_SPECIES_EGG;
         } else {
             adventure->species = PokemonParty_GetParam(pkm, PKM_PARAM_SPECIES, NULL);
         }
@@ -561,7 +561,7 @@ static void JoinAvenueData_FillValues(JoinAvenueData *data, GameData *gameData) 
 
     MI_CpuFill8(data, 0, sizeof(JoinAvenueData));
     for (i = 0; i < 16; i++) {
-        data->values[i] = joinAveTextHandler(player, JOIN_AVE_PARAM_VALUE + i, NULL);
+        data->values[i] = joinAveTextHandler(player, JOIN_AVENUE_PARAM_VALUE + i, NULL);
     }
 }
 
@@ -582,16 +582,16 @@ static void JoinAvenueData_FillRecent(JoinAvenueData *data, GameData *gameData) 
     int i;
 
     MI_CpuFill8(data, 0, sizeof(JoinAvenueData));
-    for (i = 0; i < JOIN_AVE_RECENT_COUNT; i++) {
-        data->recent.ids[i] = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + i, NULL);
-        data->recent.dates[i] = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_DATE + i, NULL);
+    for (i = 0; i < JOIN_AVENUE_RECENT_COUNT; i++) {
+        data->recent.ids[i] = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + i, NULL);
+        data->recent.dates[i] = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_DATE + i, NULL);
     }
 }
 
 static BOOL JoinAvenueData_CheckRecent(JoinAvenueData *data) {
     int i;
 
-    for (i = 0; i < JOIN_AVE_RECENT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_RECENT_COUNT; i++) {
         if (data->recent.ids[i] >= 33) {
             data->recent.ids[0] = 0;
             data->recent.ids[1] = 0;
@@ -607,7 +607,7 @@ static void JoinAvenueData_FillMessage1(JoinAvenueData *data, GameData *gameData
     MI_CpuFill8(data, 0, sizeof(JoinAvenueData));
     MI_CpuCopy8((void *)joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(getAddressOfBeginningOfOccupants(
                                                SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData)))),
-                                           JOIN_AVE_PARAM_MESSAGE1_RAW, NULL),
+                                           JOIN_AVENUE_PARAM_MESSAGE1_RAW, NULL),
                 data, sizeof(JoinAvenueMessage));
 }
 
@@ -615,7 +615,7 @@ static BOOL JoinAvenueData_CheckMessage1(JoinAvenueData *data) {
     return TRUE;
 }
 
-static void getSpecialJoinAveTextToBuf(const JoinAvenueMessage *message, u16 *dest, int trainerId) {
+static void getSpecialJoinAvenueTextToBuf(const JoinAvenueMessage *message, u16 *dest, int trainerId) {
     MessageData *messageData;
     StringBuf *str;
 
@@ -636,7 +636,7 @@ static void JoinAvenueData_FillMessage2(JoinAvenueData *data, GameData *gameData
     MI_CpuFill8(data, 0, sizeof(JoinAvenueData));
     MI_CpuCopy8((void *)joinAveTextHandler(JoinAvenueOccupants_GetPlayerPerson(getAddressOfBeginningOfOccupants(
                                                SaveControl_GetJoinAvenue(GameData_GetSaveControl(gameData)))),
-                                           JOIN_AVE_PARAM_MESSAGE2_RAW, NULL),
+                                           JOIN_AVENUE_PARAM_MESSAGE2_RAW, NULL),
                 data, sizeof(JoinAvenueMessage));
 }
 
@@ -680,16 +680,16 @@ void JoinAvenuePerson_InitPlayer(JoinAvenuePerson *person, GameData *gameData) {
     JoinAvenuePerson_Clear(person);
     JoinAvenueProfile_SetFromGameData(&person->profile, gameData);
     JoinAvenueShopChoice_SetFromGameData(&person->choice, gameData);
-    for (data = person->data, i = 0; i < JOIN_AVE_DATA_COUNT; i++, data++) {
+    for (data = person->data, i = 0; i < JOIN_AVENUE_DATA_COUNT; i++, data++) {
         sDataFillFuncs[i](data, gameData);
     }
-    person->dataMask = (1 << JOIN_AVE_DATA_COUNT) - 1;
+    person->dataMask = (1 << JOIN_AVENUE_DATA_COUNT) - 1;
 }
 
 void JoinAvenuePerson_Clear(JoinAvenuePerson *person) {
     MI_CpuFill8(person, 0, sizeof(JoinAvenuePerson));
-    person->data[JOIN_AVE_DATA_MESSAGE1].message.str[0] = GFL_StringBufGetTerminator();
-    person->data[JOIN_AVE_DATA_MESSAGE2].message.str[0] = GFL_StringBufGetTerminator();
+    person->data[JOIN_AVENUE_DATA_MESSAGE1].message.str[0] = GFL_StringBufGetTerminator();
+    person->data[JOIN_AVENUE_DATA_MESSAGE2].message.str[0] = GFL_StringBufGetTerminator();
     person->profile.greeting[0] = GFL_StringBufGetTerminator();
     JoinAvenueShop_Init(&person->shop);
 }
@@ -722,19 +722,19 @@ static void JoinAvenuePerson_Stamp(JoinAvenuePerson *person) {
     RTCTime time;
 
     RTC_GetCachedDateTime(&date, &time);
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_YEAR, date.year);
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_MONTH, date.month);
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_DAY, date.day);
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_HOUR, time.hour);
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_MINUTE, time.minute);
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_SEED, GFL_RandomLC(0));
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_YEAR, date.year);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_MONTH, date.month);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_DAY, date.day);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_HOUR, time.hour);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_MINUTE, time.minute);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_SEED, GFL_RandomLC(0));
 }
 
 static BOOL JoinAvenuePerson_SetFromVisitor(JoinAvenuePerson *person, const JoinAvenueVisitor *visitor) {
     JoinAvenuePerson_Clear(person);
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_ARRIVAL_METHOD, visitor->arrivalMethod);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_ARRIVAL_METHOD, visitor->arrivalMethod);
     person->profile = visitor->profile;
-    if (visitor->dataIndex < JOIN_AVE_DATA_COUNT) {
+    if (visitor->dataIndex < JOIN_AVENUE_DATA_COUNT) {
         person->choice = visitor->choice;
         JoinAvenuePerson_AddVisitorData(person, visitor);
     }
@@ -751,21 +751,21 @@ static BOOL JoinAvenuePerson_Copy(JoinAvenuePerson *person, const JoinAvenuePers
 static u32 JoinAvenuePerson_MergeVisitor(JoinAvenuePerson *person, const JoinAvenueVisitor *visitor) {
     BOOL changed = FALSE;
 
-    if (joinAveTextHandler(person, JOIN_AVE_PARAM_TALKING, NULL)) {
+    if (joinAveTextHandler(person, JOIN_AVENUE_PARAM_TALKING, NULL)) {
         return 2;
     }
     if (person->profile.trainerType != visitor->profile.trainerType) {
         changed = TRUE;
     }
     person->profile = visitor->profile;
-    if (visitor->dataIndex < JOIN_AVE_DATA_COUNT) {
+    if (visitor->dataIndex < JOIN_AVENUE_DATA_COUNT) {
         person->choice = visitor->choice;
         JoinAvenuePerson_AddVisitorData(person, visitor);
     }
     if (changed) {
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_CHANGED);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_CHANGED);
     } else {
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_UPDATED);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_UPDATED);
     }
     return 1;
 }
@@ -776,7 +776,7 @@ static u32 JoinAvenuePerson_MergePerson(JoinAvenuePerson *person, const JoinAven
     JoinAvenueData *data;
     BOOL changed;
 
-    if (joinAveTextHandler(person, JOIN_AVE_PARAM_TALKING, NULL)) {
+    if (joinAveTextHandler(person, JOIN_AVENUE_PARAM_TALKING, NULL)) {
         return 2;
     }
     changed = FALSE;
@@ -785,16 +785,16 @@ static u32 JoinAvenuePerson_MergePerson(JoinAvenuePerson *person, const JoinAven
     }
     person->profile = src->profile;
     person->choice = src->choice;
-    for (srcData = src->data, data = person->data, i = 0; i < JOIN_AVE_DATA_COUNT; i++, srcData++, data++) {
+    for (srcData = src->data, data = person->data, i = 0; i < JOIN_AVENUE_DATA_COUNT; i++, srcData++, data++) {
         if (src->dataMask & (1 << i)) {
             MI_CpuCopy8(srcData, data, sizeof(JoinAvenueData));
             person->dataMask |= 1 << i;
         }
     }
     if (changed) {
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_CHANGED);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_CHANGED);
     } else {
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_UPDATED);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_UPDATED);
     }
     return 1;
 }
@@ -802,7 +802,7 @@ static u32 JoinAvenuePerson_MergePerson(JoinAvenuePerson *person, const JoinAven
 static u32 JoinAvenuePerson_MergeEntry(JoinAvenuePerson *person, const JoinAvenueEntry *entry) {
     BOOL changed = FALSE;
 
-    if (joinAveTextHandler(person, JOIN_AVE_PARAM_TALKING, NULL)) {
+    if (joinAveTextHandler(person, JOIN_AVENUE_PARAM_TALKING, NULL)) {
         return 2;
     }
     if (person->profile.trainerType != entry->profile.trainerType) {
@@ -810,9 +810,9 @@ static u32 JoinAvenuePerson_MergeEntry(JoinAvenuePerson *person, const JoinAvenu
     }
     person->profile.trainerType = entry->profile.trainerType;
     if (changed) {
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_CHANGED);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_CHANGED);
     } else {
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_UPDATED);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_UPDATED);
     }
     return 1;
 }
@@ -827,7 +827,7 @@ BOOL JoinAvenuePerson_IsValid(JoinAvenuePerson *person) {
     if (!JoinAvenueShopChoice_IsValid(&person->choice)) {
         return FALSE;
     }
-    for (data = person->data, i = 0; i < JOIN_AVE_DATA_COUNT; i++, data++) {
+    for (data = person->data, i = 0; i < JOIN_AVENUE_DATA_COUNT; i++, data++) {
         if (!sDataCheckFuncs[i](data)) {
             return FALSE;
         }
@@ -837,402 +837,403 @@ BOOL JoinAvenuePerson_IsValid(JoinAvenuePerson *person) {
 
 u32 joinAveTextHandler(const JoinAvenuePerson *person, JoinAvenuePersonParam param, void *buffer) {
     switch (param) {
-    case JOIN_AVE_PARAM_SLOT:
+    case JOIN_AVENUE_PARAM_SLOT:
         return person->slot;
-    case JOIN_AVE_PARAM_ROW:
+    case JOIN_AVENUE_PARAM_ROW:
         return person->row;
-    case JOIN_AVE_PARAM_GENDER:
+    case JOIN_AVENUE_PARAM_GENDER:
         return person->profile.gender;
-    case JOIN_AVE_PARAM_TRAINER_TYPE:
+    case JOIN_AVENUE_PARAM_TRAINER_TYPE:
         return person->profile.trainerType;
-    case JOIN_AVE_PARAM_NAME:
+    case JOIN_AVENUE_PARAM_NAME:
         JoinAvenueProfile_GetName(&person->profile, buffer);
         return 0;
-    case JOIN_AVE_PARAM_GREETING:
+    case JOIN_AVENUE_PARAM_GREETING:
         JoinAvenueProfile_GetGreeting(&person->profile, buffer);
         return 0;
-    case JOIN_AVE_PARAM_UNK_32:
+    case JOIN_AVENUE_PARAM_UNK_32:
         return 0;
-    case JOIN_AVE_PARAM_VISIT_TYPE:
+    case JOIN_AVENUE_PARAM_VISIT_TYPE:
         return person->visitType;
-    case JOIN_AVE_PARAM_COUNTRY:
+    case JOIN_AVENUE_PARAM_COUNTRY:
         return person->profile.country;
-    case JOIN_AVE_PARAM_AREA:
+    case JOIN_AVENUE_PARAM_AREA:
         return person->profile.region;
-    case JOIN_AVE_PARAM_PLAY_HOURS:
+    case JOIN_AVENUE_PARAM_PLAY_HOURS:
         return person->profile.playHours;
-    case JOIN_AVE_PARAM_PLAY_MINUTES:
+    case JOIN_AVENUE_PARAM_PLAY_MINUTES:
         return person->profile.playMinutes;
-    case JOIN_AVE_PARAM_JOB:
+    case JOIN_AVENUE_PARAM_JOB:
         return person->profile.job;
-    case JOIN_AVE_PARAM_HOBBY:
+    case JOIN_AVENUE_PARAM_HOBBY:
         return person->profile.hobby;
-    case JOIN_AVE_PARAM_TRAINER_ID:
+    case JOIN_AVENUE_PARAM_TRAINER_ID:
         return person->profile.trainerId;
-    case JOIN_AVE_PARAM_VERSION:
+    case JOIN_AVENUE_PARAM_VERSION:
         return person->profile.version;
-    case JOIN_AVE_PARAM_LANGUAGE:
+    case JOIN_AVENUE_PARAM_LANGUAGE:
         return person->profile.language;
-    case JOIN_AVE_PARAM_KEEP_SHOP_LEVEL:
+    case JOIN_AVENUE_PARAM_KEEP_SHOP_LEVEL:
         return person->choice.keepShopLevel;
-    case JOIN_AVE_PARAM_RANK:
+    case JOIN_AVENUE_PARAM_RANK:
         return person->choice.rank;
-    case JOIN_AVE_PARAM_SHOP_ID:
+    case JOIN_AVENUE_PARAM_SHOP_ID:
         return person->choice.shopId;
-    case JOIN_AVE_PARAM_RAFFLED:
+    case JOIN_AVENUE_PARAM_RAFFLED:
         return person->raffled;
-    case JOIN_AVE_PARAM_YEAR:
+    case JOIN_AVENUE_PARAM_YEAR:
         return person->year;
-    case JOIN_AVE_PARAM_MONTH:
+    case JOIN_AVENUE_PARAM_MONTH:
         return person->month;
-    case JOIN_AVE_PARAM_DAY:
+    case JOIN_AVENUE_PARAM_DAY:
         return person->day;
-    case JOIN_AVE_PARAM_HOUR:
+    case JOIN_AVENUE_PARAM_HOUR:
         return person->hour;
-    case JOIN_AVE_PARAM_MINUTE:
+    case JOIN_AVENUE_PARAM_MINUTE:
         return person->minute;
-    case JOIN_AVE_PARAM_ARRIVAL_METHOD:
+    case JOIN_AVENUE_PARAM_ARRIVAL_METHOD:
         return person->arrivalMethod;
-    case JOIN_AVE_PARAM_TALKING:
+    case JOIN_AVENUE_PARAM_TALKING:
         return person->talking;
-    case JOIN_AVE_PARAM_STATUS:
+    case JOIN_AVENUE_PARAM_STATUS:
         return person->status;
-    case JOIN_AVE_PARAM_UNK_29:
+    case JOIN_AVENUE_PARAM_UNK_29:
         return person->unkAA_0;
-    case JOIN_AVE_PARAM_UNK_30:
+    case JOIN_AVENUE_PARAM_UNK_30:
         return person->unkA9_7;
-    case JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED:
+    case JOIN_AVENUE_PARAM_SHOP_CHANGE_BLOCKED:
         return person->shopChangeBlocked;
-    case JOIN_AVE_PARAM_NO_EXPIRY:
+    case JOIN_AVENUE_PARAM_NO_EXPIRY:
         return person->noExpiry;
-    case JOIN_AVE_PARAM_SHOP_KIND:
+    case JOIN_AVENUE_PARAM_SHOP_KIND:
         return person->shopKind;
-    case JOIN_AVE_PARAM_DATA_MASK:
+    case JOIN_AVENUE_PARAM_DATA_MASK:
         return person->dataMask;
-    case JOIN_AVE_PARAM_DATA_COUNT: {
+    case JOIN_AVENUE_PARAM_DATA_COUNT: {
         u32 count = 0;
         int i;
 
-        for (i = 0; i < JOIN_AVE_DATA_COUNT; i++) {
+        for (i = 0; i < JOIN_AVENUE_DATA_COUNT; i++) {
             if ((1 << i) & person->dataMask) {
                 count++;
             }
         }
         return count;
     }
-    case JOIN_AVE_PARAM_UNK_39:
+    case JOIN_AVENUE_PARAM_UNK_39:
         return person->unkA9_2;
-    case JOIN_AVE_PARAM_UNK_36:
+    case JOIN_AVENUE_PARAM_UNK_36:
         return person->unkB8;
-    case JOIN_AVE_PARAM_SEED:
+    case JOIN_AVENUE_PARAM_SEED:
         return person->seed;
-    case JOIN_AVE_PARAM_LAST_MEDAL:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.lastMedal;
-    case JOIN_AVE_PARAM_MEDAL_DATE:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.medalDate;
-    case JOIN_AVE_PARAM_MEDAL_COUNT:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.medalCount;
-    case JOIN_AVE_PARAM_MEDAL_RANK:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.medalRank;
-    case JOIN_AVE_PARAM_START_DATE:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.startDate;
-    case JOIN_AVE_PARAM_HALL_OF_FAME_DATE:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.hallOfFameDate;
-    case JOIN_AVE_PARAM_DEX_CAUGHT:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.dexCaught;
-    case JOIN_AVE_PARAM_SPECIES:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.species;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 0:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount0;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 1:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount1;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 2:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount2;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 3:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount3;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 4:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount4;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 5:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount5;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 6:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount6;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 7:
-        return person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount7;
-    case JOIN_AVE_PARAM_RECORD1 + 0:
-    case JOIN_AVE_PARAM_RECORD1 + 1:
-    case JOIN_AVE_PARAM_RECORD1 + 2:
-    case JOIN_AVE_PARAM_RECORD1 + 3:
-        return person->data[JOIN_AVE_DATA_RECORDS1].records[param - JOIN_AVE_PARAM_RECORD1];
-    case JOIN_AVE_PARAM_RECORD2 + 0:
-    case JOIN_AVE_PARAM_RECORD2 + 1:
-    case JOIN_AVE_PARAM_RECORD2 + 2:
-    case JOIN_AVE_PARAM_RECORD2 + 3:
-        return person->data[JOIN_AVE_DATA_RECORDS2].records[param - JOIN_AVE_PARAM_RECORD2];
-    case JOIN_AVE_PARAM_VALUE + 0:
-    case JOIN_AVE_PARAM_VALUE + 1:
-    case JOIN_AVE_PARAM_VALUE + 2:
-    case JOIN_AVE_PARAM_VALUE + 3:
-    case JOIN_AVE_PARAM_VALUE + 4:
-    case JOIN_AVE_PARAM_VALUE + 5:
-    case JOIN_AVE_PARAM_VALUE + 6:
-    case JOIN_AVE_PARAM_VALUE + 7:
-    case JOIN_AVE_PARAM_VALUE + 8:
-    case JOIN_AVE_PARAM_VALUE + 9:
-    case JOIN_AVE_PARAM_VALUE + 10:
-    case JOIN_AVE_PARAM_VALUE + 11:
-    case JOIN_AVE_PARAM_VALUE + 12:
-    case JOIN_AVE_PARAM_VALUE + 13:
-    case JOIN_AVE_PARAM_VALUE + 14:
-    case JOIN_AVE_PARAM_VALUE + 15:
-        return person->data[JOIN_AVE_DATA_VALUES].values[param - JOIN_AVE_PARAM_VALUE];
-    case JOIN_AVE_PARAM_RECENT_ID + 0:
-    case JOIN_AVE_PARAM_RECENT_ID + 1:
-    case JOIN_AVE_PARAM_RECENT_ID + 2:
-    case JOIN_AVE_PARAM_RECENT_ID + 3:
-        return person->data[JOIN_AVE_DATA_RECENT].recent.ids[param - JOIN_AVE_PARAM_RECENT_ID];
-    case JOIN_AVE_PARAM_RECENT_DATE + 0:
-    case JOIN_AVE_PARAM_RECENT_DATE + 1:
-    case JOIN_AVE_PARAM_RECENT_DATE + 2:
-    case JOIN_AVE_PARAM_RECENT_DATE + 3:
-        return person->data[JOIN_AVE_DATA_RECENT].recent.dates[param - JOIN_AVE_PARAM_RECENT_DATE];
-    case JOIN_AVE_PARAM_MESSAGE1:
-        getSpecialJoinAveTextToBuf(&person->data[JOIN_AVE_DATA_MESSAGE1].message, buffer, person->profile.trainerId);
+    case JOIN_AVENUE_PARAM_LAST_MEDAL:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.lastMedal;
+    case JOIN_AVENUE_PARAM_MEDAL_DATE:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.medalDate;
+    case JOIN_AVENUE_PARAM_MEDAL_COUNT:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.medalCount;
+    case JOIN_AVENUE_PARAM_MEDAL_RANK:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.medalRank;
+    case JOIN_AVENUE_PARAM_START_DATE:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.startDate;
+    case JOIN_AVENUE_PARAM_HALL_OF_FAME_DATE:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.hallOfFameDate;
+    case JOIN_AVENUE_PARAM_DEX_CAUGHT:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.dexCaught;
+    case JOIN_AVENUE_PARAM_SPECIES:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.species;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 0:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount0;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 1:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount1;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 2:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount2;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 3:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount3;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 4:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount4;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 5:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount5;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 6:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount6;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 7:
+        return person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount7;
+    case JOIN_AVENUE_PARAM_RECORD1 + 0:
+    case JOIN_AVENUE_PARAM_RECORD1 + 1:
+    case JOIN_AVENUE_PARAM_RECORD1 + 2:
+    case JOIN_AVENUE_PARAM_RECORD1 + 3:
+        return person->data[JOIN_AVENUE_DATA_RECORDS1].records[param - JOIN_AVENUE_PARAM_RECORD1];
+    case JOIN_AVENUE_PARAM_RECORD2 + 0:
+    case JOIN_AVENUE_PARAM_RECORD2 + 1:
+    case JOIN_AVENUE_PARAM_RECORD2 + 2:
+    case JOIN_AVENUE_PARAM_RECORD2 + 3:
+        return person->data[JOIN_AVENUE_DATA_RECORDS2].records[param - JOIN_AVENUE_PARAM_RECORD2];
+    case JOIN_AVENUE_PARAM_VALUE + 0:
+    case JOIN_AVENUE_PARAM_VALUE + 1:
+    case JOIN_AVENUE_PARAM_VALUE + 2:
+    case JOIN_AVENUE_PARAM_VALUE + 3:
+    case JOIN_AVENUE_PARAM_VALUE + 4:
+    case JOIN_AVENUE_PARAM_VALUE + 5:
+    case JOIN_AVENUE_PARAM_VALUE + 6:
+    case JOIN_AVENUE_PARAM_VALUE + 7:
+    case JOIN_AVENUE_PARAM_VALUE + 8:
+    case JOIN_AVENUE_PARAM_VALUE + 9:
+    case JOIN_AVENUE_PARAM_VALUE + 10:
+    case JOIN_AVENUE_PARAM_VALUE + 11:
+    case JOIN_AVENUE_PARAM_VALUE + 12:
+    case JOIN_AVENUE_PARAM_VALUE + 13:
+    case JOIN_AVENUE_PARAM_VALUE + 14:
+    case JOIN_AVENUE_PARAM_VALUE + 15:
+        return person->data[JOIN_AVENUE_DATA_VALUES].values[param - JOIN_AVENUE_PARAM_VALUE];
+    case JOIN_AVENUE_PARAM_RECENT_ID + 0:
+    case JOIN_AVENUE_PARAM_RECENT_ID + 1:
+    case JOIN_AVENUE_PARAM_RECENT_ID + 2:
+    case JOIN_AVENUE_PARAM_RECENT_ID + 3:
+        return person->data[JOIN_AVENUE_DATA_RECENT].recent.ids[param - JOIN_AVENUE_PARAM_RECENT_ID];
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 0:
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 1:
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 2:
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 3:
+        return person->data[JOIN_AVENUE_DATA_RECENT].recent.dates[param - JOIN_AVENUE_PARAM_RECENT_DATE];
+    case JOIN_AVENUE_PARAM_MESSAGE1:
+        getSpecialJoinAvenueTextToBuf(&person->data[JOIN_AVENUE_DATA_MESSAGE1].message, buffer,
+                                      person->profile.trainerId);
         return 0;
-    case JOIN_AVE_PARAM_MESSAGE2:
-        JoinAvenue_GetMessage2(&person->data[JOIN_AVE_DATA_MESSAGE2].message, buffer, person->profile.trainerId);
+    case JOIN_AVENUE_PARAM_MESSAGE2:
+        JoinAvenue_GetMessage2(&person->data[JOIN_AVENUE_DATA_MESSAGE2].message, buffer, person->profile.trainerId);
         return 0;
-    case JOIN_AVE_PARAM_MESSAGE1_RAW:
+    case JOIN_AVENUE_PARAM_MESSAGE1_RAW:
         if (buffer != NULL) {
-            MI_CpuCopy8(&person->data[JOIN_AVE_DATA_MESSAGE1].message, buffer, sizeof(JoinAvenueMessage));
+            MI_CpuCopy8(&person->data[JOIN_AVENUE_DATA_MESSAGE1].message, buffer, sizeof(JoinAvenueMessage));
             ((u16 *)buffer)[8] = GFL_StringBufGetTerminator();
         }
-        return (u32)&person->data[JOIN_AVE_DATA_MESSAGE1].message;
-    case JOIN_AVE_PARAM_MESSAGE2_RAW:
+        return (u32)&person->data[JOIN_AVENUE_DATA_MESSAGE1].message;
+    case JOIN_AVENUE_PARAM_MESSAGE2_RAW:
         if (buffer != NULL) {
-            MI_CpuCopy8(&person->data[JOIN_AVE_DATA_MESSAGE2].message, buffer, sizeof(JoinAvenueMessage));
+            MI_CpuCopy8(&person->data[JOIN_AVENUE_DATA_MESSAGE2].message, buffer, sizeof(JoinAvenueMessage));
             ((u16 *)buffer)[8] = GFL_StringBufGetTerminator();
         }
-        return (u32)&person->data[JOIN_AVE_DATA_MESSAGE2].message;
+        return (u32)&person->data[JOIN_AVENUE_DATA_MESSAGE2].message;
     }
     return 0;
 }
 
 void JoinAvenuePerson_SetParam(JoinAvenuePerson *person, JoinAvenuePersonParam param, u32 value) {
     switch (param) {
-    case JOIN_AVE_PARAM_SLOT:
+    case JOIN_AVENUE_PARAM_SLOT:
         person->slot = value;
         break;
-    case JOIN_AVE_PARAM_ROW:
+    case JOIN_AVENUE_PARAM_ROW:
         person->row = value;
         break;
-    case JOIN_AVE_PARAM_VISIT_TYPE:
+    case JOIN_AVENUE_PARAM_VISIT_TYPE:
         person->visitType = value;
         break;
-    case JOIN_AVE_PARAM_COUNTRY:
+    case JOIN_AVENUE_PARAM_COUNTRY:
         person->profile.country = value;
         break;
-    case JOIN_AVE_PARAM_AREA:
+    case JOIN_AVENUE_PARAM_AREA:
         person->profile.region = value;
         break;
-    case JOIN_AVE_PARAM_PLAY_HOURS:
+    case JOIN_AVENUE_PARAM_PLAY_HOURS:
         person->profile.playHours = value;
         break;
-    case JOIN_AVE_PARAM_PLAY_MINUTES:
+    case JOIN_AVENUE_PARAM_PLAY_MINUTES:
         person->profile.playMinutes = value;
         break;
-    case JOIN_AVE_PARAM_JOB:
+    case JOIN_AVENUE_PARAM_JOB:
         person->profile.job = value;
         break;
-    case JOIN_AVE_PARAM_HOBBY:
+    case JOIN_AVENUE_PARAM_HOBBY:
         person->profile.hobby = value;
         break;
-    case JOIN_AVE_PARAM_TRAINER_ID:
+    case JOIN_AVENUE_PARAM_TRAINER_ID:
         person->profile.trainerId = value;
         break;
-    case JOIN_AVE_PARAM_VERSION:
+    case JOIN_AVENUE_PARAM_VERSION:
         person->profile.version = value;
         break;
-    case JOIN_AVE_PARAM_LANGUAGE:
+    case JOIN_AVENUE_PARAM_LANGUAGE:
         person->profile.language = value;
         break;
-    case JOIN_AVE_PARAM_NAME:
+    case JOIN_AVENUE_PARAM_NAME:
         MI_CpuCopy8((void *)value, person->profile.name, sizeof(person->profile.name));
         break;
-    case JOIN_AVE_PARAM_GREETING:
+    case JOIN_AVENUE_PARAM_GREETING:
         MI_CpuCopy8((void *)value, person->profile.greeting, sizeof(person->profile.greeting));
         break;
-    case JOIN_AVE_PARAM_SHOP_ID:
+    case JOIN_AVENUE_PARAM_SHOP_ID:
         person->choice.shopId = value;
         break;
-    case JOIN_AVE_PARAM_TRAINER_TYPE:
+    case JOIN_AVENUE_PARAM_TRAINER_TYPE:
         person->profile.trainerType = value;
         break;
-    case JOIN_AVE_PARAM_GENDER:
+    case JOIN_AVENUE_PARAM_GENDER:
         person->profile.gender = value;
         break;
-    case JOIN_AVE_PARAM_KEEP_SHOP_LEVEL:
+    case JOIN_AVENUE_PARAM_KEEP_SHOP_LEVEL:
         person->choice.keepShopLevel = value;
         break;
-    case JOIN_AVE_PARAM_RANK:
+    case JOIN_AVENUE_PARAM_RANK:
         person->choice.rank = value;
         break;
-    case JOIN_AVE_PARAM_RAFFLED:
+    case JOIN_AVENUE_PARAM_RAFFLED:
         person->raffled = value;
         break;
-    case JOIN_AVE_PARAM_YEAR:
+    case JOIN_AVENUE_PARAM_YEAR:
         person->year = value;
         break;
-    case JOIN_AVE_PARAM_MONTH:
+    case JOIN_AVENUE_PARAM_MONTH:
         person->month = value;
         break;
-    case JOIN_AVE_PARAM_DAY:
+    case JOIN_AVENUE_PARAM_DAY:
         person->day = value;
         break;
-    case JOIN_AVE_PARAM_HOUR:
+    case JOIN_AVENUE_PARAM_HOUR:
         person->hour = value;
         break;
-    case JOIN_AVE_PARAM_MINUTE:
+    case JOIN_AVENUE_PARAM_MINUTE:
         person->minute = value;
         break;
-    case JOIN_AVE_PARAM_ARRIVAL_METHOD:
+    case JOIN_AVENUE_PARAM_ARRIVAL_METHOD:
         person->arrivalMethod = value;
         break;
-    case JOIN_AVE_PARAM_TALKING:
+    case JOIN_AVENUE_PARAM_TALKING:
         person->talking = value;
         break;
-    case JOIN_AVE_PARAM_STATUS:
+    case JOIN_AVENUE_PARAM_STATUS:
         // Keeps the lowest status set since it was cleared
-        if (person->status == JOIN_AVE_STATUS_NONE) {
+        if (person->status == JOIN_AVENUE_STATUS_NONE) {
             person->status = value;
         } else if (person->status > value) {
             person->status = value;
         }
         break;
-    case JOIN_AVE_PARAM_UNK_29:
+    case JOIN_AVENUE_PARAM_UNK_29:
         person->unkAA_0 = value;
         break;
-    case JOIN_AVE_PARAM_UNK_30:
+    case JOIN_AVENUE_PARAM_UNK_30:
         person->unkA9_7 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED:
+    case JOIN_AVENUE_PARAM_SHOP_CHANGE_BLOCKED:
         person->shopChangeBlocked = value;
         break;
-    case JOIN_AVE_PARAM_NO_EXPIRY:
+    case JOIN_AVENUE_PARAM_NO_EXPIRY:
         person->noExpiry = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_KIND:
+    case JOIN_AVENUE_PARAM_SHOP_KIND:
         person->shopKind = value;
         break;
-    case JOIN_AVE_PARAM_DATA_MASK:
+    case JOIN_AVENUE_PARAM_DATA_MASK:
         person->dataMask = value;
         break;
-    case JOIN_AVE_PARAM_DATA_RECEIVED:
+    case JOIN_AVENUE_PARAM_DATA_RECEIVED:
         person->dataMask |= 1 << value;
         break;
-    case JOIN_AVE_PARAM_UNK_39:
+    case JOIN_AVENUE_PARAM_UNK_39:
         person->unkA9_2 = value;
         break;
-    case JOIN_AVE_PARAM_UNK_36:
+    case JOIN_AVENUE_PARAM_UNK_36:
         person->unkB8 = value;
         break;
-    case JOIN_AVE_PARAM_SEED:
+    case JOIN_AVENUE_PARAM_SEED:
         person->seed = value;
         break;
-    case JOIN_AVE_PARAM_LAST_MEDAL:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.lastMedal = value;
+    case JOIN_AVENUE_PARAM_LAST_MEDAL:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.lastMedal = value;
         break;
-    case JOIN_AVE_PARAM_MEDAL_DATE:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.medalDate = value;
+    case JOIN_AVENUE_PARAM_MEDAL_DATE:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.medalDate = value;
         break;
-    case JOIN_AVE_PARAM_MEDAL_COUNT:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.medalCount = value;
+    case JOIN_AVENUE_PARAM_MEDAL_COUNT:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.medalCount = value;
         break;
-    case JOIN_AVE_PARAM_MEDAL_RANK:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.medalRank = value;
+    case JOIN_AVENUE_PARAM_MEDAL_RANK:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.medalRank = value;
         break;
-    case JOIN_AVE_PARAM_START_DATE:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.startDate = value;
+    case JOIN_AVENUE_PARAM_START_DATE:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.startDate = value;
         break;
-    case JOIN_AVE_PARAM_HALL_OF_FAME_DATE:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.hallOfFameDate = value;
+    case JOIN_AVENUE_PARAM_HALL_OF_FAME_DATE:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.hallOfFameDate = value;
         break;
-    case JOIN_AVE_PARAM_DEX_CAUGHT:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.dexCaught = value;
+    case JOIN_AVENUE_PARAM_DEX_CAUGHT:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.dexCaught = value;
         break;
-    case JOIN_AVE_PARAM_SPECIES:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.species = value;
+    case JOIN_AVENUE_PARAM_SPECIES:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.species = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 0:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount0 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 0:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount0 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 1:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount1 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 1:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount1 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 2:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount2 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 2:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount2 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 3:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount3 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 3:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount3 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 4:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount4 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 4:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount4 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 5:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount5 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 5:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount5 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 6:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount6 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 6:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount6 = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_COUNT + 7:
-        person->data[JOIN_AVE_DATA_ADVENTURE].adventure.shopCount7 = value;
+    case JOIN_AVENUE_PARAM_SHOP_COUNT + 7:
+        person->data[JOIN_AVENUE_DATA_ADVENTURE].adventure.shopCount7 = value;
         break;
-    case JOIN_AVE_PARAM_RECORD1 + 0:
-    case JOIN_AVE_PARAM_RECORD1 + 1:
-    case JOIN_AVE_PARAM_RECORD1 + 2:
-    case JOIN_AVE_PARAM_RECORD1 + 3:
-        person->data[JOIN_AVE_DATA_RECORDS1].records[param - JOIN_AVE_PARAM_RECORD1] = value;
+    case JOIN_AVENUE_PARAM_RECORD1 + 0:
+    case JOIN_AVENUE_PARAM_RECORD1 + 1:
+    case JOIN_AVENUE_PARAM_RECORD1 + 2:
+    case JOIN_AVENUE_PARAM_RECORD1 + 3:
+        person->data[JOIN_AVENUE_DATA_RECORDS1].records[param - JOIN_AVENUE_PARAM_RECORD1] = value;
         break;
-    case JOIN_AVE_PARAM_RECORD2 + 0:
-    case JOIN_AVE_PARAM_RECORD2 + 1:
-    case JOIN_AVE_PARAM_RECORD2 + 2:
-    case JOIN_AVE_PARAM_RECORD2 + 3:
-        person->data[JOIN_AVE_DATA_RECORDS2].records[param - JOIN_AVE_PARAM_RECORD2] = value;
+    case JOIN_AVENUE_PARAM_RECORD2 + 0:
+    case JOIN_AVENUE_PARAM_RECORD2 + 1:
+    case JOIN_AVENUE_PARAM_RECORD2 + 2:
+    case JOIN_AVENUE_PARAM_RECORD2 + 3:
+        person->data[JOIN_AVENUE_DATA_RECORDS2].records[param - JOIN_AVENUE_PARAM_RECORD2] = value;
         break;
-    case JOIN_AVE_PARAM_VALUE + 0:
-    case JOIN_AVE_PARAM_VALUE + 1:
-    case JOIN_AVE_PARAM_VALUE + 2:
-    case JOIN_AVE_PARAM_VALUE + 3:
-    case JOIN_AVE_PARAM_VALUE + 4:
-    case JOIN_AVE_PARAM_VALUE + 5:
-    case JOIN_AVE_PARAM_VALUE + 6:
-    case JOIN_AVE_PARAM_VALUE + 7:
-    case JOIN_AVE_PARAM_VALUE + 8:
-    case JOIN_AVE_PARAM_VALUE + 9:
-    case JOIN_AVE_PARAM_VALUE + 10:
-    case JOIN_AVE_PARAM_VALUE + 11:
-    case JOIN_AVE_PARAM_VALUE + 12:
-    case JOIN_AVE_PARAM_VALUE + 13:
-    case JOIN_AVE_PARAM_VALUE + 14:
-    case JOIN_AVE_PARAM_VALUE + 15:
-        person->data[JOIN_AVE_DATA_VALUES].values[param - JOIN_AVE_PARAM_VALUE] = value;
+    case JOIN_AVENUE_PARAM_VALUE + 0:
+    case JOIN_AVENUE_PARAM_VALUE + 1:
+    case JOIN_AVENUE_PARAM_VALUE + 2:
+    case JOIN_AVENUE_PARAM_VALUE + 3:
+    case JOIN_AVENUE_PARAM_VALUE + 4:
+    case JOIN_AVENUE_PARAM_VALUE + 5:
+    case JOIN_AVENUE_PARAM_VALUE + 6:
+    case JOIN_AVENUE_PARAM_VALUE + 7:
+    case JOIN_AVENUE_PARAM_VALUE + 8:
+    case JOIN_AVENUE_PARAM_VALUE + 9:
+    case JOIN_AVENUE_PARAM_VALUE + 10:
+    case JOIN_AVENUE_PARAM_VALUE + 11:
+    case JOIN_AVENUE_PARAM_VALUE + 12:
+    case JOIN_AVENUE_PARAM_VALUE + 13:
+    case JOIN_AVENUE_PARAM_VALUE + 14:
+    case JOIN_AVENUE_PARAM_VALUE + 15:
+        person->data[JOIN_AVENUE_DATA_VALUES].values[param - JOIN_AVENUE_PARAM_VALUE] = value;
         break;
-    case JOIN_AVE_PARAM_RECENT_ID + 0:
-    case JOIN_AVE_PARAM_RECENT_ID + 1:
-    case JOIN_AVE_PARAM_RECENT_ID + 2:
-    case JOIN_AVE_PARAM_RECENT_ID + 3:
-        person->data[JOIN_AVE_DATA_RECENT].recent.ids[param - JOIN_AVE_PARAM_RECENT_ID] = value;
+    case JOIN_AVENUE_PARAM_RECENT_ID + 0:
+    case JOIN_AVENUE_PARAM_RECENT_ID + 1:
+    case JOIN_AVENUE_PARAM_RECENT_ID + 2:
+    case JOIN_AVENUE_PARAM_RECENT_ID + 3:
+        person->data[JOIN_AVENUE_DATA_RECENT].recent.ids[param - JOIN_AVENUE_PARAM_RECENT_ID] = value;
         break;
-    case JOIN_AVE_PARAM_RECENT_DATE + 0:
-    case JOIN_AVE_PARAM_RECENT_DATE + 1:
-    case JOIN_AVE_PARAM_RECENT_DATE + 2:
-    case JOIN_AVE_PARAM_RECENT_DATE + 3:
-        person->data[JOIN_AVE_DATA_RECENT].recent.dates[param - JOIN_AVE_PARAM_RECENT_DATE] = value;
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 0:
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 1:
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 2:
+    case JOIN_AVENUE_PARAM_RECENT_DATE + 3:
+        person->data[JOIN_AVENUE_DATA_RECENT].recent.dates[param - JOIN_AVENUE_PARAM_RECENT_DATE] = value;
         break;
-    case JOIN_AVE_PARAM_MESSAGE1:
-        MI_CpuCopy8((void *)value, &person->data[JOIN_AVE_DATA_MESSAGE1].message, sizeof(JoinAvenueMessage));
+    case JOIN_AVENUE_PARAM_MESSAGE1:
+        MI_CpuCopy8((void *)value, &person->data[JOIN_AVENUE_DATA_MESSAGE1].message, sizeof(JoinAvenueMessage));
         break;
-    case JOIN_AVE_PARAM_MESSAGE2:
-        MI_CpuCopy8((void *)value, &person->data[JOIN_AVE_DATA_MESSAGE2].message, sizeof(JoinAvenueMessage));
+    case JOIN_AVENUE_PARAM_MESSAGE2:
+        MI_CpuCopy8((void *)value, &person->data[JOIN_AVENUE_DATA_MESSAGE2].message, sizeof(JoinAvenueMessage));
         break;
     }
 }
@@ -1256,9 +1257,9 @@ static BOOL JoinAvenuePerson_IsExpired(const JoinAvenuePerson *person, s64 now) 
     time.hour = person->hour;
     time.minute = person->minute;
     arrived = RTC_ConvertDateTimeToSecond(&date, &time);
-    count = joinAveTextHandler(person, JOIN_AVE_PARAM_DATA_COUNT, NULL);
+    count = joinAveTextHandler(person, JOIN_AVENUE_PARAM_DATA_COUNT, NULL);
     if (person->choice.keepShopLevel) {
-        if (now - arrived > JOIN_AVE_STAY_SHORT) {
+        if (now - arrived > JOIN_AVENUE_STAY_SHORT) {
             expired = TRUE;
         }
     } else if (now - arrived > sStayDurations[count]) {
@@ -1268,14 +1269,14 @@ static BOOL JoinAvenuePerson_IsExpired(const JoinAvenuePerson *person, s64 now) 
 }
 
 u32 JoinAvenuePerson_Random(JoinAvenuePerson *person, int count, u32 max) {
-    return JoinAvenue_RandomFromSeed(joinAveTextHandler(person, JOIN_AVE_PARAM_SEED, NULL), count, max);
+    return JoinAvenue_RandomFromSeed(joinAveTextHandler(person, JOIN_AVENUE_PARAM_SEED, NULL), count, max);
 }
 
 JoinAvenueVisitor *JoinAvenueVisitor_Create(HeapID heapId) {
     JoinAvenueVisitor *visitor =
         GFL_HeapAllocate(heapId, sizeof(JoinAvenueVisitor), TRUE, "resonance_resort_data.c", 2367);
 
-    visitor->dataIndex = JOIN_AVE_DATA_COUNT;
+    visitor->dataIndex = JOIN_AVENUE_DATA_COUNT;
     return visitor;
 }
 
@@ -1286,8 +1287,8 @@ void JoinAvenueVisitor_Free(JoinAvenueVisitor *visitor) {
 void JoinAvenueVisitor_InitPlayer(JoinAvenueVisitor *visitor, int index, GameData *gameData) {
     JoinAvenueProfile_SetFromGameData(&visitor->profile, gameData);
     JoinAvenueShopChoice_SetFromGameData(&visitor->choice, gameData);
-    visitor->arrivalMethod = JOIN_AVE_ARRIVAL_PASSERBY;
-    if (index >= JOIN_AVE_DATA_COUNT) {
+    visitor->arrivalMethod = JOIN_AVENUE_ARRIVAL_PASSERBY;
+    if (index >= JOIN_AVENUE_DATA_COUNT) {
         index = 0;
     }
     sDataFillFuncs[index](&visitor->data, gameData);
@@ -1305,15 +1306,15 @@ void JoinAvenueVisitor_InitFromBeacon(JoinAvenueVisitor *visitor, const GameBeac
     visitor->arrivalMethod = arrivalMethod;
     JoinAvenueProfile_SetFromBeacon(&visitor->profile, beacon);
     if (beacon->version == VERSION_WHITE2 || beacon->version == VERSION_BLACK2) {
-        if (arrivalMethod == JOIN_AVE_ARRIVAL_PASSERBY) {
+        if (arrivalMethod == JOIN_AVENUE_ARRIVAL_PASSERBY) {
             MI_CpuCopy8(&GameBeacon_GetAvenuePayload(beacon)->choice, &visitor->choice, sizeof(JoinAvenueShopChoice));
             MI_CpuCopy8(&GameBeacon_GetAvenuePayload(beacon)->data, &visitor->data, sizeof(JoinAvenueData));
             visitor->dataIndex = beacon->arg.value;
         } else {
-            visitor->dataIndex = JOIN_AVE_DATA_COUNT;
+            visitor->dataIndex = JOIN_AVENUE_DATA_COUNT;
         }
     } else {
-        visitor->dataIndex = JOIN_AVE_DATA_COUNT;
+        visitor->dataIndex = JOIN_AVENUE_DATA_COUNT;
     }
 }
 
@@ -1328,10 +1329,10 @@ BOOL JoinAvenueVisitor_IsValid(JoinAvenueVisitor *visitor) {
     if (!JoinAvenueShopChoice_IsValid(&visitor->choice)) {
         return FALSE;
     }
-    if (visitor->dataIndex > JOIN_AVE_DATA_COUNT) {
+    if (visitor->dataIndex > JOIN_AVENUE_DATA_COUNT) {
         return FALSE;
     }
-    if (visitor->dataIndex < JOIN_AVE_DATA_COUNT && !sDataCheckFuncs[visitor->dataIndex](&visitor->data)) {
+    if (visitor->dataIndex < JOIN_AVENUE_DATA_COUNT && !sDataCheckFuncs[visitor->dataIndex](&visitor->data)) {
         return FALSE;
     }
     return TRUE;
@@ -1374,11 +1375,11 @@ void JoinAvenueEntry_Init(JoinAvenueEntry *entry, PlayerInfo *playerInfo, u16 sp
     JoinAvenueEntry_Clear(entry);
     switch (type) {
     default:
-        type = JOIN_AVE_ARRIVAL_GTS;
-    case JOIN_AVE_ARRIVAL_GTS:
+        type = JOIN_AVENUE_ARRIVAL_GTS;
+    case JOIN_AVENUE_ARRIVAL_GTS:
         entry->shopKind = 0;
         break;
-    case JOIN_AVE_ARRIVAL_DREAM_WORLD:
+    case JOIN_AVENUE_ARRIVAL_DREAM_WORLD:
         entry->shopKind = 1;
         break;
     }
@@ -1397,70 +1398,70 @@ void JoinAvenueEntry_Init(JoinAvenueEntry *entry, PlayerInfo *playerInfo, u16 sp
 
 u32 JoinAvenueEntry_GetParam(JoinAvenueEntry *entry, JoinAvenuePersonParam param, void *buffer) {
     switch (param) {
-    case JOIN_AVE_PARAM_SLOT:
+    case JOIN_AVENUE_PARAM_SLOT:
         return entry->slot;
-    case JOIN_AVE_PARAM_ROW:
+    case JOIN_AVENUE_PARAM_ROW:
         return entry->row;
-    case JOIN_AVE_PARAM_GENDER:
+    case JOIN_AVENUE_PARAM_GENDER:
         return entry->profile.gender;
-    case JOIN_AVE_PARAM_TRAINER_TYPE:
+    case JOIN_AVENUE_PARAM_TRAINER_TYPE:
         return entry->profile.trainerType;
-    case JOIN_AVE_PARAM_NAME:
+    case JOIN_AVENUE_PARAM_NAME:
         MI_CpuCopy8(entry->profile.name, buffer, sizeof(entry->profile.name));
         ((u16 *)buffer)[7] = GFL_StringBufGetTerminator();
         return 0;
-    case JOIN_AVE_PARAM_RAFFLED:
+    case JOIN_AVENUE_PARAM_RAFFLED:
         return entry->raffled;
-    case JOIN_AVE_PARAM_SEED:
+    case JOIN_AVENUE_PARAM_SEED:
         return entry->seed;
-    case JOIN_AVE_PARAM_SHOP_KIND:
+    case JOIN_AVENUE_PARAM_SHOP_KIND:
         return entry->shopKind;
-    case JOIN_AVE_PARAM_ARRIVAL_METHOD:
+    case JOIN_AVENUE_PARAM_ARRIVAL_METHOD:
         return entry->arrivalMethod;
-    case JOIN_AVE_PARAM_SHOP_ID:
+    case JOIN_AVENUE_PARAM_SHOP_ID:
         return entry->shopId;
-    case JOIN_AVE_PARAM_COUNTRY:
+    case JOIN_AVENUE_PARAM_COUNTRY:
         return entry->profile.country;
-    case JOIN_AVE_PARAM_AREA:
+    case JOIN_AVENUE_PARAM_AREA:
         return entry->profile.region;
-    case JOIN_AVE_PARAM_PLAY_HOURS:
+    case JOIN_AVENUE_PARAM_PLAY_HOURS:
         return 0;
-    case JOIN_AVE_PARAM_PLAY_MINUTES:
+    case JOIN_AVENUE_PARAM_PLAY_MINUTES:
         return 0;
-    case JOIN_AVE_PARAM_TRAINER_ID:
+    case JOIN_AVENUE_PARAM_TRAINER_ID:
         return entry->profile.trainerId;
-    case JOIN_AVE_PARAM_VERSION:
+    case JOIN_AVENUE_PARAM_VERSION:
         return entry->profile.version;
-    case JOIN_AVE_PARAM_LANGUAGE:
+    case JOIN_AVENUE_PARAM_LANGUAGE:
         return entry->profile.language;
-    case JOIN_AVE_PARAM_MESSAGE1:
-        getSpecialJoinAveTextToBuf(&entry->message1, buffer, entry->profile.trainerId);
+    case JOIN_AVENUE_PARAM_MESSAGE1:
+        getSpecialJoinAvenueTextToBuf(&entry->message1, buffer, entry->profile.trainerId);
         return 0;
-    case JOIN_AVE_PARAM_MESSAGE2:
+    case JOIN_AVENUE_PARAM_MESSAGE2:
         JoinAvenue_GetMessage2(&entry->message2, buffer, entry->profile.trainerId);
         return 0;
-    case JOIN_AVE_PARAM_GREETING:
+    case JOIN_AVENUE_PARAM_GREETING:
         JoinAvenueProfile_GetGreeting(&entry->profile, buffer);
         return 0;
-    case JOIN_AVE_PARAM_DATA_COUNT:
+    case JOIN_AVENUE_PARAM_DATA_COUNT:
         return 0;
-    case JOIN_AVE_PARAM_VISIT_TYPE:
+    case JOIN_AVENUE_PARAM_VISIT_TYPE:
         return entry->visitType;
-    case JOIN_AVE_PARAM_YEAR:
+    case JOIN_AVENUE_PARAM_YEAR:
         return entry->year;
-    case JOIN_AVE_PARAM_MONTH:
+    case JOIN_AVENUE_PARAM_MONTH:
         return entry->month;
-    case JOIN_AVE_PARAM_DAY:
+    case JOIN_AVENUE_PARAM_DAY:
         return entry->day;
-    case JOIN_AVE_PARAM_KEEP_SHOP_LEVEL:
+    case JOIN_AVENUE_PARAM_KEEP_SHOP_LEVEL:
         return 0;
-    case JOIN_AVE_PARAM_ENTRY_SPECIES:
+    case JOIN_AVENUE_PARAM_ENTRY_SPECIES:
         return entry->species;
-    case JOIN_AVE_PARAM_JOB:
+    case JOIN_AVENUE_PARAM_JOB:
         return 0;
-    case JOIN_AVE_PARAM_HOBBY:
+    case JOIN_AVENUE_PARAM_HOBBY:
         return 0;
-    case JOIN_AVE_PARAM_RANK:
+    case JOIN_AVENUE_PARAM_RANK:
         return 0;
     }
     return 0;
@@ -1468,72 +1469,72 @@ u32 JoinAvenueEntry_GetParam(JoinAvenueEntry *entry, JoinAvenuePersonParam param
 
 void JoinAvenueEntry_SetParam(JoinAvenueEntry *entry, JoinAvenuePersonParam param, u32 value) {
     switch (param) {
-    case JOIN_AVE_PARAM_SLOT:
+    case JOIN_AVENUE_PARAM_SLOT:
         entry->slot = value;
         break;
-    case JOIN_AVE_PARAM_ROW:
+    case JOIN_AVENUE_PARAM_ROW:
         entry->row = value;
         break;
-    case JOIN_AVE_PARAM_NAME:
+    case JOIN_AVENUE_PARAM_NAME:
         MI_CpuCopy8((void *)value, entry->profile.name, sizeof(entry->profile.name));
         break;
-    case JOIN_AVE_PARAM_MESSAGE1:
+    case JOIN_AVENUE_PARAM_MESSAGE1:
         MI_CpuCopy8((void *)value, &entry->message1, sizeof(JoinAvenueMessage));
         break;
-    case JOIN_AVE_PARAM_MESSAGE2:
+    case JOIN_AVENUE_PARAM_MESSAGE2:
         MI_CpuCopy8((void *)value, &entry->message2, sizeof(JoinAvenueMessage));
         break;
-    case JOIN_AVE_PARAM_GREETING:
+    case JOIN_AVENUE_PARAM_GREETING:
         MI_CpuCopy8((void *)value, entry->profile.greeting, sizeof(entry->profile.greeting));
         break;
-    case JOIN_AVE_PARAM_GENDER:
+    case JOIN_AVENUE_PARAM_GENDER:
         entry->profile.gender = value;
         break;
-    case JOIN_AVE_PARAM_VERSION:
+    case JOIN_AVENUE_PARAM_VERSION:
         entry->profile.version = value;
         break;
-    case JOIN_AVE_PARAM_LANGUAGE:
+    case JOIN_AVENUE_PARAM_LANGUAGE:
         entry->profile.language = value;
         break;
-    case JOIN_AVE_PARAM_SEED:
+    case JOIN_AVENUE_PARAM_SEED:
         entry->seed = value;
         break;
-    case JOIN_AVE_PARAM_TRAINER_TYPE:
+    case JOIN_AVENUE_PARAM_TRAINER_TYPE:
         entry->profile.trainerType = value;
         break;
-    case JOIN_AVE_PARAM_TRAINER_ID:
+    case JOIN_AVENUE_PARAM_TRAINER_ID:
         entry->profile.trainerId = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_KIND:
+    case JOIN_AVENUE_PARAM_SHOP_KIND:
         entry->shopKind = value;
         break;
-    case JOIN_AVE_PARAM_VISIT_TYPE:
+    case JOIN_AVENUE_PARAM_VISIT_TYPE:
         entry->visitType = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_ID:
+    case JOIN_AVENUE_PARAM_SHOP_ID:
         entry->shopId = value;
         break;
-    case JOIN_AVE_PARAM_YEAR:
+    case JOIN_AVENUE_PARAM_YEAR:
         entry->year = value;
         break;
-    case JOIN_AVE_PARAM_MONTH:
+    case JOIN_AVENUE_PARAM_MONTH:
         entry->month = value;
         break;
-    case JOIN_AVE_PARAM_DAY:
+    case JOIN_AVENUE_PARAM_DAY:
         entry->day = value;
         break;
-    case JOIN_AVE_PARAM_RAFFLED:
+    case JOIN_AVENUE_PARAM_RAFFLED:
         entry->raffled = value;
         break;
-    case JOIN_AVE_PARAM_NO_EXPIRY:
+    case JOIN_AVENUE_PARAM_NO_EXPIRY:
         break;
-    case JOIN_AVE_PARAM_ENTRY_SPECIES:
+    case JOIN_AVENUE_PARAM_ENTRY_SPECIES:
         break;
     }
 }
 
 static BOOL JoinAvenueEntry_Merge(JoinAvenueEntry *entry, const JoinAvenueEntry *src) {
-    if (entry->shopKind == JOIN_AVE_SHOP_KIND_DOJO) {
+    if (entry->shopKind == JOIN_AVENUE_SHOP_KIND_DOJO) {
         u16 greeting[8];
 
         MI_CpuCopy8(entry->profile.greeting, greeting, sizeof(greeting));
@@ -1556,7 +1557,7 @@ static BOOL JoinAvenueEntry_Copy(JoinAvenueEntry *entry, const JoinAvenueEntry *
 }
 
 u32 JoinAvenueEntry_Random(JoinAvenueEntry *entry, int count, u32 max) {
-    return JoinAvenue_RandomFromSeed(JoinAvenueEntry_GetParam(entry, JOIN_AVE_PARAM_SEED, NULL), count, max);
+    return JoinAvenue_RandomFromSeed(JoinAvenueEntry_GetParam(entry, JOIN_AVENUE_PARAM_SEED, NULL), count, max);
 }
 
 void JoinAvenueEntryList_Init(JoinAvenueEntryList *list, u32 count) {
@@ -1578,9 +1579,9 @@ u32 JoinAvenueEntryList_Add(JoinAvenueEntryList *list, JoinAvenueEntry *entry) {
         return 2;
     }
     skipFirst = FALSE;
-    if (JoinAvenue_GetParam(sJoinAvenue.info, JOIN_AVE_INFO_UNOPENED, NULL)) {
-        kind = JoinAvenueEntry_GetParam(entry, JOIN_AVE_PARAM_SHOP_KIND, NULL);
-        if (kind != JOIN_AVE_SHOP_KIND_MARKET && kind != JOIN_AVE_SHOP_KIND_FLOWER) {
+    if (JoinAvenue_GetParam(sJoinAvenue.info, JOIN_AVENUE_INFO_UNOPENED, NULL)) {
+        kind = JoinAvenueEntry_GetParam(entry, JOIN_AVENUE_PARAM_SHOP_KIND, NULL);
+        if (kind != JOIN_AVENUE_SHOP_KIND_MARKET && kind != JOIN_AVENUE_SHOP_KIND_FLOWER) {
             skipFirst = TRUE;
         }
     }
@@ -1753,7 +1754,7 @@ u32 JoinAvenuePersonList_AddVisitor(JoinAvenuePersonList *list, const JoinAvenue
         person = JoinAvenuePersonList_FindEmpty(list);
         if (person != NULL) {
             JoinAvenuePerson_SetFromVisitor(person, visitor);
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_ADDED);
+            JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_ADDED);
             JoinAvenueInfo_AddVisitorId(sJoinAvenue.info, trainerId);
             return 1;
         }
@@ -1761,7 +1762,7 @@ u32 JoinAvenuePersonList_AddVisitor(JoinAvenuePersonList *list, const JoinAvenue
         if (person != NULL) {
             JoinAvenuePerson_Clear(person);
             JoinAvenuePerson_SetFromVisitor(person, visitor);
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_NEW);
+            JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_NEW);
             JoinAvenueInfo_AddVisitorId(sJoinAvenue.info, trainerId);
             return 1;
         }
@@ -1778,14 +1779,14 @@ u32 JoinAvenuePersonList_AddPerson(JoinAvenuePersonList *list, const JoinAvenueP
     person = JoinAvenuePersonList_FindEmpty(list);
     if (person != NULL) {
         JoinAvenuePerson_Copy(person, src);
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_ADDED);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_ADDED);
         return 1;
     }
     person = JoinAvenuePersonList_FindExpired(list);
     if (person != NULL) {
         JoinAvenuePerson_Clear(person);
         JoinAvenuePerson_Copy(person, src);
-        JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_STATUS, JOIN_AVE_STATUS_NEW);
+        JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_STATUS, JOIN_AVENUE_STATUS_NEW);
         return 1;
     }
     return 0;
@@ -1836,7 +1837,7 @@ void JoinAvenuePerson_InitFromPerson(JoinAvenuePerson *person, const JoinAvenueP
     }
     person->slot = slot;
     person->row = row;
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 0);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_TALKING, 0);
     JoinAvenuePerson_SetupShopKind(person, shops);
 }
 
@@ -1844,8 +1845,8 @@ void JoinAvenuePerson_InitFromEntry(JoinAvenuePerson *person, const JoinAvenueEn
                                     u32 slot, u16 row) {
     JoinAvenuePerson_Clear(person);
     person->profile = entry->profile;
-    person->data[JOIN_AVE_DATA_MESSAGE1].message = entry->message1;
-    person->data[JOIN_AVE_DATA_MESSAGE2].message = entry->message2;
+    person->data[JOIN_AVENUE_DATA_MESSAGE1].message = entry->message1;
+    person->data[JOIN_AVENUE_DATA_MESSAGE2].message = entry->message2;
     person->year = entry->year;
     person->month = entry->month;
     person->day = entry->day;
@@ -1853,26 +1854,26 @@ void JoinAvenuePerson_InitFromEntry(JoinAvenuePerson *person, const JoinAvenueEn
     person->choice.shopId = entry->shopId;
     person->slot = slot;
     person->row = row;
-    JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_TALKING, 0);
+    JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_TALKING, 0);
     JoinAvenuePerson_SetupShopKind(person, shops);
 }
 
 static void JoinAvenuePerson_SetupShop(JoinAvenuePerson *person, JoinAvenueShopData *shops) {
-    u32 shopId = joinAveTextHandler(person, JOIN_AVE_PARAM_SHOP_ID, NULL);
-    u32 trainerId = joinAveTextHandler(person, JOIN_AVE_PARAM_TRAINER_ID, NULL);
-    u32 version = joinAveTextHandler(person, JOIN_AVE_PARAM_VERSION, NULL);
-    u32 keepShopLevel = joinAveTextHandler(person, JOIN_AVE_PARAM_KEEP_SHOP_LEVEL, NULL);
+    u32 shopId = joinAveTextHandler(person, JOIN_AVENUE_PARAM_SHOP_ID, NULL);
+    u32 trainerId = joinAveTextHandler(person, JOIN_AVENUE_PARAM_TRAINER_ID, NULL);
+    u32 version = joinAveTextHandler(person, JOIN_AVENUE_PARAM_VERSION, NULL);
+    u32 keepShopLevel = joinAveTextHandler(person, JOIN_AVENUE_PARAM_KEEP_SHOP_LEVEL, NULL);
     u16 id = JoinAvenue_ChooseShop(shopId, trainerId, version, keepShopLevel, sJoinAvenue.info, shops);
     u16 level = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shops, id), 2);
     JoinAvenueShop *shop = JoinAvenuePerson_GetShop(person);
 
     JoinAvenueShop_Init(shop);
-    JoinAvenueShop_SetField(shop, JOIN_AVE_SHOP_FIELD_ID, id);
-    JoinAvenueShop_SetField(shop, JOIN_AVE_SHOP_FIELD_LEVEL, level);
+    JoinAvenueShop_SetField(shop, JOIN_AVENUE_SHOP_FIELD_ID, id);
+    JoinAvenueShop_SetField(shop, JOIN_AVENUE_SHOP_FIELD_LEVEL, level);
 }
 
 static void JoinAvenuePerson_AddVisitorData(JoinAvenuePerson *person, const JoinAvenueVisitor *visitor) {
-    if (visitor->dataIndex < JOIN_AVE_DATA_COUNT) {
+    if (visitor->dataIndex < JOIN_AVENUE_DATA_COUNT) {
         JoinAvenueData *data = person->data;
 
         data += visitor->dataIndex;
@@ -1924,9 +1925,9 @@ static BOOL JoinAvenueRecord_MatchesEntry(JoinAvenueRecord *record, const JoinAv
 
 static u32 JoinAvenueRecord_MergeVisitor(JoinAvenueRecord *record, const JoinAvenueVisitor *visitor) {
     record->profile = visitor->profile;
-    if (visitor->dataIndex == JOIN_AVE_DATA_MESSAGE1) {
+    if (visitor->dataIndex == JOIN_AVENUE_DATA_MESSAGE1) {
         MI_CpuCopy8(&visitor->data, &record->message1, sizeof(JoinAvenueMessage));
-    } else if (visitor->dataIndex == JOIN_AVE_DATA_MESSAGE2) {
+    } else if (visitor->dataIndex == JOIN_AVENUE_DATA_MESSAGE2) {
         MI_CpuCopy8(&visitor->data, &record->message2, sizeof(JoinAvenueMessage));
     }
     return 1;
@@ -1935,10 +1936,10 @@ static u32 JoinAvenueRecord_MergeVisitor(JoinAvenueRecord *record, const JoinAve
 static u32 JoinAvenueRecord_MergePerson(JoinAvenueRecord *record, const JoinAvenuePerson *person) {
     record->profile = person->profile;
     if (person->dataMask & (1 << 5)) {
-        record->message1 = person->data[JOIN_AVE_DATA_MESSAGE1].message;
+        record->message1 = person->data[JOIN_AVENUE_DATA_MESSAGE1].message;
     }
     if (person->dataMask & (1 << 6)) {
-        record->message2 = person->data[JOIN_AVE_DATA_MESSAGE2].message;
+        record->message2 = person->data[JOIN_AVENUE_DATA_MESSAGE2].message;
     }
     return 1;
 }
@@ -1950,39 +1951,39 @@ static u32 JoinAvenueRecord_MergeEntry(JoinAvenueRecord *record, const JoinAvenu
 
 u32 JoinAvenueRecord_GetParam(JoinAvenueRecord *record, JoinAvenuePersonParam param, void *buffer) {
     switch (param) {
-    case JOIN_AVE_PARAM_SLOT:
+    case JOIN_AVENUE_PARAM_SLOT:
         return record->slot;
-    case JOIN_AVE_PARAM_ROW:
+    case JOIN_AVENUE_PARAM_ROW:
         return record->row;
-    case JOIN_AVE_PARAM_NAME:
+    case JOIN_AVENUE_PARAM_NAME:
         JoinAvenueProfile_GetName(&record->profile, buffer);
         return 0;
-    case JOIN_AVE_PARAM_GREETING:
+    case JOIN_AVENUE_PARAM_GREETING:
         JoinAvenueProfile_GetGreeting(&record->profile, buffer);
         return 0;
-    case JOIN_AVE_PARAM_GENDER:
+    case JOIN_AVENUE_PARAM_GENDER:
         return record->profile.gender;
-    case JOIN_AVE_PARAM_TRAINER_TYPE:
+    case JOIN_AVENUE_PARAM_TRAINER_TYPE:
         return record->profile.trainerType;
-    case JOIN_AVE_PARAM_RAFFLED:
+    case JOIN_AVENUE_PARAM_RAFFLED:
         return record->raffled;
-    case JOIN_AVE_PARAM_SEED:
+    case JOIN_AVENUE_PARAM_SEED:
         return record->seed;
-    case JOIN_AVE_PARAM_YEAR:
+    case JOIN_AVENUE_PARAM_YEAR:
         return record->year;
-    case JOIN_AVE_PARAM_MONTH:
+    case JOIN_AVENUE_PARAM_MONTH:
         return record->month;
-    case JOIN_AVE_PARAM_DAY:
+    case JOIN_AVENUE_PARAM_DAY:
         return record->day;
-    case JOIN_AVE_PARAM_SHOP_KIND:
+    case JOIN_AVENUE_PARAM_SHOP_KIND:
         return record->shopKind;
-    case JOIN_AVE_PARAM_MESSAGE1:
-        getSpecialJoinAveTextToBuf(&record->message1, buffer, record->profile.trainerId);
+    case JOIN_AVENUE_PARAM_MESSAGE1:
+        getSpecialJoinAvenueTextToBuf(&record->message1, buffer, record->profile.trainerId);
         return 0;
-    case JOIN_AVE_PARAM_MESSAGE2:
+    case JOIN_AVENUE_PARAM_MESSAGE2:
         JoinAvenue_GetMessage2(&record->message2, buffer, record->profile.trainerId);
         return 0;
-    case JOIN_AVE_PARAM_TRAINER_ID:
+    case JOIN_AVENUE_PARAM_TRAINER_ID:
         return record->profile.trainerId;
     }
     return 0;
@@ -1990,28 +1991,28 @@ u32 JoinAvenueRecord_GetParam(JoinAvenueRecord *record, JoinAvenuePersonParam pa
 
 void JoinAvenueRecord_SetParam(JoinAvenueRecord *record, JoinAvenuePersonParam param, u32 value) {
     switch (param) {
-    case JOIN_AVE_PARAM_SLOT:
+    case JOIN_AVENUE_PARAM_SLOT:
         record->slot = value;
         break;
-    case JOIN_AVE_PARAM_ROW:
+    case JOIN_AVENUE_PARAM_ROW:
         record->row = value;
         break;
-    case JOIN_AVE_PARAM_YEAR:
+    case JOIN_AVENUE_PARAM_YEAR:
         record->year = value;
         break;
-    case JOIN_AVE_PARAM_MONTH:
+    case JOIN_AVENUE_PARAM_MONTH:
         record->month = value;
         break;
-    case JOIN_AVE_PARAM_DAY:
+    case JOIN_AVENUE_PARAM_DAY:
         record->day = value;
         break;
-    case JOIN_AVE_PARAM_RAFFLED:
+    case JOIN_AVENUE_PARAM_RAFFLED:
         record->raffled = value;
         break;
-    case JOIN_AVE_PARAM_SEED:
+    case JOIN_AVENUE_PARAM_SEED:
         record->seed = value;
         break;
-    case JOIN_AVE_PARAM_SHOP_KIND:
+    case JOIN_AVENUE_PARAM_SHOP_KIND:
         record->shopKind = value;
         break;
     }
@@ -2024,8 +2025,8 @@ void JoinAvenueRecord_InitFromPerson(JoinAvenueRecord *record, const JoinAvenueP
     record->year = person->year;
     record->month = person->month;
     record->day = person->day;
-    record->message1 = person->data[JOIN_AVE_DATA_MESSAGE1].message;
-    record->message2 = person->data[JOIN_AVE_DATA_MESSAGE2].message;
+    record->message1 = person->data[JOIN_AVENUE_DATA_MESSAGE1].message;
+    record->message2 = person->data[JOIN_AVENUE_DATA_MESSAGE2].message;
     record->shopKind = shopKind;
     record->slot = slot;
     record->row = row;
@@ -2045,21 +2046,21 @@ void JoinAvenueRecord_InitFromEntry(JoinAvenueRecord *record, const JoinAvenueEn
 }
 
 u32 JoinAvenueRecord_Random(JoinAvenueRecord *record, int count, u32 max) {
-    return JoinAvenue_RandomFromSeed(JoinAvenueRecord_GetParam(record, JOIN_AVE_PARAM_SEED, NULL), count, max);
+    return JoinAvenue_RandomFromSeed(JoinAvenueRecord_GetParam(record, JOIN_AVENUE_PARAM_SEED, NULL), count, max);
 }
 
 void JoinAvenueOccupants_Init(JoinAvenueOccupants *occupants) {
     int i;
 
     MI_CpuFill8(occupants, 0, sizeof(JoinAvenueOccupants));
-    for (i = 0; i < JOIN_AVE_OCCUPANT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_OCCUPANT_COUNT; i++) {
         JoinAvenuePerson_Clear(&occupants->people[i]);
     }
-    for (i = 0; i < JOIN_AVE_RECORD_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_RECORD_COUNT; i++) {
         JoinAvenueRecord_Clear(&occupants->records[i]);
     }
     JoinAvenuePerson_Clear(&occupants->player);
-    JoinAvenuePerson_SetParam(&occupants->player, JOIN_AVE_PARAM_SHOP_ID, 0);
+    JoinAvenuePerson_SetParam(&occupants->player, JOIN_AVENUE_PARAM_SHOP_ID, 0);
 }
 
 JoinAvenuePerson *JoinAvenueOccupants_GetPerson(JoinAvenueOccupants *occupants, u32 index) {
@@ -2070,7 +2071,7 @@ u32 JoinAvenueOccupants_CountPeople(JoinAvenueOccupants *occupants) {
     int i;
     u32 count = 0;
 
-    for (i = 0; i < JOIN_AVE_OCCUPANT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_OCCUPANT_COUNT; i++) {
         if (!JoinAvenuePerson_IsEmpty(JoinAvenueOccupants_GetPerson(occupants, i))) {
             count++;
         }
@@ -2086,7 +2087,7 @@ u32 JoinAvenueOccupants_CountRecords(JoinAvenueOccupants *occupants) {
     int i;
     u32 count = 0;
 
-    for (i = 0; i < JOIN_AVE_RECORD_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_RECORD_COUNT; i++) {
         if (!JoinAvenueRecord_IsEmpty(JoinAvenueOccupants_GetRecord(occupants, i))) {
             count++;
         }
@@ -2097,7 +2098,7 @@ u32 JoinAvenueOccupants_CountRecords(JoinAvenueOccupants *occupants) {
 JoinAvenueRecord *JoinAvenueOccupants_GetEmptyRecord(JoinAvenueOccupants *occupants) {
     int i;
 
-    for (i = 0; i < JOIN_AVE_RECORD_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_RECORD_COUNT; i++) {
         JoinAvenueRecord *record = JoinAvenueOccupants_GetRecord(occupants, i);
 
         if (JoinAvenueRecord_IsEmpty(record)) {
@@ -2111,7 +2112,7 @@ u32 JoinAvenueOccupants_Merge(JoinAvenueOccupants *occupants, const void *source
     int i;
     u32 result;
 
-    for (i = 0; i < JOIN_AVE_OCCUPANT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_OCCUPANT_COUNT; i++) {
         JoinAvenuePerson *person = JoinAvenueOccupants_GetPerson(occupants, i);
 
         if (!JoinAvenuePerson_IsEmpty(person) && sMergeFuncs[kind].personMatches(person, source)) {
@@ -2124,7 +2125,7 @@ u32 JoinAvenueOccupants_Merge(JoinAvenueOccupants *occupants, const void *source
             }
         }
     }
-    for (i = 0; i < JOIN_AVE_RECORD_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_RECORD_COUNT; i++) {
         JoinAvenueRecord *record = JoinAvenueOccupants_GetRecord(occupants, i);
 
         if (!JoinAvenueRecord_IsEmpty(record) && sMergeFuncs[kind].recordMatches(record, source)) {
@@ -2143,17 +2144,17 @@ u32 JoinAvenueOccupants_Merge(JoinAvenueOccupants *occupants, const void *source
 void JoinAvenueOccupants_ResetDaily(JoinAvenueOccupants *occupants, BOOL fullDay) {
     int i;
 
-    for (i = 0; i < JOIN_AVE_OCCUPANT_COUNT; i++) {
+    for (i = 0; i < JOIN_AVENUE_OCCUPANT_COUNT; i++) {
         JoinAvenuePerson *person = JoinAvenueOccupants_GetPerson(occupants, i);
 
         if (!JoinAvenuePerson_IsEmpty(person) && !fullDay) {
             JoinAvenueShop *shop = JoinAvenuePerson_GetShop(person);
 
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_UNK_30, 0);
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_SHOP_CHANGE_BLOCKED, 0);
-            JoinAvenuePerson_SetParam(person, JOIN_AVE_PARAM_SEED,
-                                      gfRand(joinAveTextHandler(person, JOIN_AVE_PARAM_SEED, NULL)));
-            JoinAvenueShop_SetField(shop, JOIN_AVE_SHOP_FIELD_FLAGS, 0);
+            JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_UNK_30, 0);
+            JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_SHOP_CHANGE_BLOCKED, 0);
+            JoinAvenuePerson_SetParam(person, JOIN_AVENUE_PARAM_SEED,
+                                      gfRand(joinAveTextHandler(person, JOIN_AVENUE_PARAM_SEED, NULL)));
+            JoinAvenueShop_SetField(shop, JOIN_AVENUE_SHOP_FIELD_FLAGS, 0);
         }
     }
 }
@@ -2167,7 +2168,7 @@ JoinAvenuePerson *JoinAvenueOccupants_GetPlayerPerson(JoinAvenueOccupants *occup
 }
 
 u32 JoinAvenuePerson_GetShopId(JoinAvenuePerson *person, PlayerInfo *playerInfo) {
-    u16 shopId = joinAveTextHandler(person, JOIN_AVE_PARAM_SHOP_ID, NULL);
+    u16 shopId = joinAveTextHandler(person, JOIN_AVENUE_PARAM_SHOP_ID, NULL);
     u8 version = PlayerInfo_GetVersion(playerInfo);
     u16 trainerId = getIDAsUInt(playerInfo);
 
@@ -2180,8 +2181,8 @@ u32 JoinAvenuePerson_GetShopId(JoinAvenuePerson *person, PlayerInfo *playerInfo)
 static u32 JoinAvenue_GetDefaultShop(u16 trainerId, u16 version) {
     switch (sDefaultShopKinds[trainerId % 7][0]) {
     default:
-    case JOIN_AVE_SHOP_KIND_RAFFLE:
-    case JOIN_AVE_SHOP_KIND_NURSERY:
+    case JOIN_AVENUE_SHOP_KIND_RAFFLE:
+    case JOIN_AVENUE_SHOP_KIND_NURSERY:
         switch (version) {
         case VERSION_BLACK:
             return 1;
@@ -2193,7 +2194,7 @@ static u32 JoinAvenue_GetDefaultShop(u16 trainerId, u16 version) {
         default:
             return 241;
         }
-    case JOIN_AVE_SHOP_KIND_DOJO:
+    case JOIN_AVENUE_SHOP_KIND_DOJO:
         switch (version) {
         case VERSION_BLACK:
             return 41;
@@ -2205,7 +2206,7 @@ static u32 JoinAvenue_GetDefaultShop(u16 trainerId, u16 version) {
         default:
             return 281;
         }
-    case JOIN_AVE_SHOP_KIND_MARKET:
+    case JOIN_AVENUE_SHOP_KIND_MARKET:
         switch (version) {
         case VERSION_BLACK:
             return 21;
@@ -2217,7 +2218,7 @@ static u32 JoinAvenue_GetDefaultShop(u16 trainerId, u16 version) {
         default:
             return 261;
         }
-    case JOIN_AVE_SHOP_KIND_FLOWER:
+    case JOIN_AVENUE_SHOP_KIND_FLOWER:
         switch (version) {
         case VERSION_BLACK:
             return 31;
@@ -2229,7 +2230,7 @@ static u32 JoinAvenue_GetDefaultShop(u16 trainerId, u16 version) {
         default:
             return 271;
         }
-    case JOIN_AVE_SHOP_KIND_ANTIQUE:
+    case JOIN_AVENUE_SHOP_KIND_ANTIQUE:
         switch (version) {
         case VERSION_BLACK:
             return 61;
@@ -2241,7 +2242,7 @@ static u32 JoinAvenue_GetDefaultShop(u16 trainerId, u16 version) {
         default:
             return 301;
         }
-    case JOIN_AVE_SHOP_KIND_BEAUTY_SALON:
+    case JOIN_AVENUE_SHOP_KIND_BEAUTY_SALON:
         switch (version) {
         case VERSION_BLACK:
             return 11;
@@ -2253,7 +2254,7 @@ static u32 JoinAvenue_GetDefaultShop(u16 trainerId, u16 version) {
         default:
             return 251;
         }
-    case JOIN_AVE_SHOP_KIND_CAFE:
+    case JOIN_AVENUE_SHOP_KIND_CAFE:
         switch (version) {
         case VERSION_BLACK:
             return 71;
@@ -2286,76 +2287,76 @@ void JoinAvenue_RecordActivity(u32 id) {
     todayDays = RTC_ConvertDateToDay(&today);
 
     // Forget the activities dated after today
-    for (i = 0; i < JOIN_AVE_RECENT_COUNT; i++) {
-        u32 recentId = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + i, NULL);
+    for (i = 0; i < JOIN_AVENUE_RECENT_COUNT; i++) {
+        u32 recentId = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + i, NULL);
 
-        JoinAvenue_UnpackDate(joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_DATE + i, NULL), &date);
+        JoinAvenue_UnpackDate(joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_DATE + i, NULL), &date);
         days = RTC_ConvertDateToDay(&date);
         if (recentId == 0) {
             days = 0;
         }
         if (days > todayDays) {
-            JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID + i, 0);
-            JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE + i, 0);
+            JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID + i, 0);
+            JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE + i, 0);
         }
     }
 
-    if (joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID, NULL) == 0) {
+    if (joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID, NULL) == 0) {
         // The first activity
-        JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID, id);
+        JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID, id);
     } else {
-        for (i = 0; i < JOIN_AVE_RECENT_COUNT; i++) {
-            if (id == joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + i, 0)) {
-                JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID + i, 0);
-                JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE + i, 0);
+        for (i = 0; i < JOIN_AVENUE_RECENT_COUNT; i++) {
+            if (id == joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + i, 0)) {
+                JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID + i, 0);
+                JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE + i, 0);
                 found = TRUE;
                 break;
             }
         }
         if (found) {
             // Close the gap the activity leaves
-            for (i = JOIN_AVE_RECENT_COUNT - 1; i >= 1; i--) {
-                u32 recentId = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + i, NULL);
-                u16 recentDate = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_DATE + i, NULL);
+            for (i = JOIN_AVENUE_RECENT_COUNT - 1; i >= 1; i--) {
+                u32 recentId = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + i, NULL);
+                u16 recentDate = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_DATE + i, NULL);
                 u32 prev = i - 1;
 
                 if (recentId == 0) {
-                    u32 previousId = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + prev, NULL);
-                    u16 previousDate = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_DATE + prev, NULL);
+                    u32 previousId = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + prev, NULL);
+                    u16 previousDate = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_DATE + prev, NULL);
 
-                    JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID + i, previousId);
-                    JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE + i, previousDate);
-                    JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID + prev, recentId);
-                    JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE + prev, recentDate);
+                    JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID + i, previousId);
+                    JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE + i, previousDate);
+                    JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID + prev, recentId);
+                    JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE + prev, recentDate);
                 }
             }
         } else {
             // Make room at the front, forgetting the oldest
-            for (i = JOIN_AVE_RECENT_COUNT - 1; i >= 0; i--) {
+            for (i = JOIN_AVENUE_RECENT_COUNT - 1; i >= 0; i--) {
                 u32 next = i + 1;
 
-                if (next < JOIN_AVE_RECENT_COUNT) {
-                    u32 recentId = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + i, NULL);
-                    u16 recentDate = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_DATE + i, NULL);
+                if (next < JOIN_AVENUE_RECENT_COUNT) {
+                    u32 recentId = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + i, NULL);
+                    u16 recentDate = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_DATE + i, NULL);
 
-                    JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID + next, recentId);
-                    JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE + next, recentDate);
+                    JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID + next, recentId);
+                    JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE + next, recentDate);
                 }
             }
         }
-        JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID, id);
+        JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID, id);
     }
-    JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE, todayPacked);
+    JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE, todayPacked);
 
     // Sort them, the latest first
-    for (i = 0; i < JOIN_AVE_RECENT_COUNT - 1; i++) {
-        for (j = JOIN_AVE_RECENT_COUNT - 1; j > i; j--) {
+    for (i = 0; i < JOIN_AVENUE_RECENT_COUNT - 1; i++) {
+        for (j = JOIN_AVENUE_RECENT_COUNT - 1; j > i; j--) {
             s16 a = j - 1;
             s16 b = j;
-            u32 idA = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + a, NULL);
-            u16 packedA = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_DATE + a, NULL);
-            u32 idB = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_ID + b, NULL);
-            u16 packedB = joinAveTextHandler(player, JOIN_AVE_PARAM_RECENT_DATE + b, NULL);
+            u32 idA = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + a, NULL);
+            u16 packedA = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_DATE + a, NULL);
+            u32 idB = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_ID + b, NULL);
+            u16 packedB = joinAveTextHandler(player, JOIN_AVENUE_PARAM_RECENT_DATE + b, NULL);
             s32 daysB;
 
             JoinAvenue_UnpackDate(packedA, &dateA);
@@ -2369,10 +2370,10 @@ void JoinAvenue_RecordActivity(u32 id) {
                 daysB = 0;
             }
             if (days < daysB) {
-                JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID + a, idB);
-                JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE + a, packedB);
-                JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_ID + b, idA);
-                JoinAvenuePerson_SetParam(player, JOIN_AVE_PARAM_RECENT_DATE + b, packedA);
+                JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID + a, idB);
+                JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE + a, packedB);
+                JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_ID + b, idA);
+                JoinAvenuePerson_SetParam(player, JOIN_AVENUE_PARAM_RECENT_DATE + b, packedA);
             }
         }
     }
@@ -2388,7 +2389,7 @@ void JoinAvenueInfo_Init(JoinAvenueInfo *info) {
     info->seed = GFL_RandomLC(0);
     info->rank = 1;
     info->unopened = TRUE;
-    MIi_CpuClear32(JOIN_AVE_VISITOR_ID_NONE, info->visitorIds, sizeof(info->visitorIds));
+    MIi_CpuClear32(JOIN_AVENUE_VISITOR_ID_NONE, info->visitorIds, sizeof(info->visitorIds));
 
     messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, MESSAGE_JOIN_AVENUE_NAMES,
                                             HEAPID_TAIL(HEAPID_SAVE_DATA));
@@ -2407,67 +2408,67 @@ void JoinAvenueInfo_Init(JoinAvenueInfo *info) {
 
 u32 JoinAvenue_GetParam(JoinAvenueInfo *info, u32 param, void *buffer) {
     switch (param) {
-    case JOIN_AVE_INFO_NAME:
+    case JOIN_AVENUE_INFO_NAME:
         if (buffer != NULL) {
             wcharsncpy(info->name, buffer, NELEMS(info->name));
         }
         return (u32)info->name;
-    case JOIN_AVE_INFO_TITLE:
+    case JOIN_AVENUE_INFO_TITLE:
         if (buffer != NULL) {
             wcharsncpy(info->title, buffer, 11);
         }
         return (u32)info->title;
-    case JOIN_AVE_INFO_RANK:
+    case JOIN_AVENUE_INFO_RANK:
         return info->rank;
-    case JOIN_AVE_INFO_POPULARITY:
+    case JOIN_AVENUE_INFO_POPULARITY:
         return info->popularity;
-    case JOIN_AVE_INFO_SEED:
+    case JOIN_AVENUE_INFO_SEED:
         return info->seed;
-    case JOIN_AVE_INFO_SEASON:
+    case JOIN_AVENUE_INFO_SEASON:
         return info->season;
-    case JOIN_AVE_INFO_ENTRIES_ADDED:
+    case JOIN_AVENUE_INFO_ENTRIES_ADDED:
         return info->entriesAdded;
-    case JOIN_AVE_INFO_UNOPENED:
+    case JOIN_AVENUE_INFO_UNOPENED:
         return info->unopened;
-    case JOIN_AVE_INFO_UNLOCKED_1:
+    case JOIN_AVENUE_INFO_UNLOCKED_1:
         return info->unlocked1;
-    case JOIN_AVE_INFO_UNLOCKED_2:
+    case JOIN_AVENUE_INFO_UNLOCKED_2:
         return info->unlocked2;
-    case JOIN_AVE_INFO_UNLOCKED_3:
+    case JOIN_AVENUE_INFO_UNLOCKED_3:
         return info->unlocked3;
-    case JOIN_AVE_INFO_UNLOCKED_4:
+    case JOIN_AVENUE_INFO_UNLOCKED_4:
         return info->unlocked4;
-    case JOIN_AVE_INFO_UNLOCKED_5:
+    case JOIN_AVENUE_INFO_UNLOCKED_5:
         return info->unlocked5;
-    case JOIN_AVE_INFO_UNLOCKED_6:
+    case JOIN_AVENUE_INFO_UNLOCKED_6:
         return info->unlocked6;
-    case JOIN_AVE_INFO_UNLOCKED_7:
+    case JOIN_AVENUE_INFO_UNLOCKED_7:
         return info->unlocked7;
-    case JOIN_AVE_INFO_UNLOCKED_8:
+    case JOIN_AVENUE_INFO_UNLOCKED_8:
         return info->unlocked8;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_1:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_1:
         return info->unlockPending1;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_2:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_2:
         return info->unlockPending2;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_3:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_3:
         return info->unlockPending3;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_4:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_4:
         return info->unlockPending4;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_5:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_5:
         return info->unlockPending5;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_6:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_6:
         return info->unlockPending6;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_7:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_7:
         return info->unlockPending7;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_8:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_8:
         return info->unlockPending8;
-    case JOIN_AVE_INFO_SPECIAL_ENTRY_CHECKED:
+    case JOIN_AVENUE_INFO_SPECIAL_ENTRY_CHECKED:
         return info->specialEntryChecked;
-    case JOIN_AVE_INFO_UNK_DC_13:
+    case JOIN_AVENUE_INFO_UNK_DC_13:
         return info->unkDC_13;
-    case JOIN_AVE_INFO_MAX_LEVEL_DAYS:
+    case JOIN_AVENUE_INFO_MAX_LEVEL_DAYS:
         return info->maxLevelDays;
-    case JOIN_AVE_INFO_MAX_LEVEL_WEEK:
+    case JOIN_AVENUE_INFO_MAX_LEVEL_WEEK:
         return info->maxLevelWeek;
     }
     return 0;
@@ -2475,87 +2476,87 @@ u32 JoinAvenue_GetParam(JoinAvenueInfo *info, u32 param, void *buffer) {
 
 void JoinAvenueInfo_SetParam(JoinAvenueInfo *info, u32 param, u32 value) {
     switch (param) {
-    case JOIN_AVE_INFO_NAME:
+    case JOIN_AVENUE_INFO_NAME:
         wcharsncpy((const u16 *)value, info->name, NELEMS(info->name));
         break;
-    case JOIN_AVE_INFO_TITLE:
+    case JOIN_AVENUE_INFO_TITLE:
         wcharsncpy((const u16 *)value, info->title, 11);
         break;
-    case JOIN_AVE_INFO_RANK:
+    case JOIN_AVENUE_INFO_RANK:
         info->rank = value;
         break;
-    case JOIN_AVE_INFO_POPULARITY:
+    case JOIN_AVENUE_INFO_POPULARITY:
         info->popularity = value;
         break;
-    case JOIN_AVE_INFO_SEED:
+    case JOIN_AVENUE_INFO_SEED:
         break;
-    case JOIN_AVE_INFO_SEASON:
+    case JOIN_AVENUE_INFO_SEASON:
         info->season = value;
         break;
-    case JOIN_AVE_INFO_ENTRIES_ADDED:
+    case JOIN_AVENUE_INFO_ENTRIES_ADDED:
         info->entriesAdded = value;
         break;
-    case JOIN_AVE_INFO_UNOPENED:
+    case JOIN_AVENUE_INFO_UNOPENED:
         info->unopened = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_1:
+    case JOIN_AVENUE_INFO_UNLOCKED_1:
         info->unlocked1 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_2:
+    case JOIN_AVENUE_INFO_UNLOCKED_2:
         info->unlocked2 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_3:
+    case JOIN_AVENUE_INFO_UNLOCKED_3:
         info->unlocked3 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_4:
+    case JOIN_AVENUE_INFO_UNLOCKED_4:
         info->unlocked4 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_5:
+    case JOIN_AVENUE_INFO_UNLOCKED_5:
         info->unlocked5 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_6:
+    case JOIN_AVENUE_INFO_UNLOCKED_6:
         info->unlocked6 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_7:
+    case JOIN_AVENUE_INFO_UNLOCKED_7:
         info->unlocked7 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCKED_8:
+    case JOIN_AVENUE_INFO_UNLOCKED_8:
         info->unlocked8 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_1:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_1:
         info->unlockPending1 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_2:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_2:
         info->unlockPending2 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_3:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_3:
         info->unlockPending3 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_4:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_4:
         info->unlockPending4 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_5:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_5:
         info->unlockPending5 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_6:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_6:
         info->unlockPending6 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_7:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_7:
         info->unlockPending7 = value;
         break;
-    case JOIN_AVE_INFO_UNLOCK_PENDING_8:
+    case JOIN_AVENUE_INFO_UNLOCK_PENDING_8:
         info->unlockPending8 = value;
         break;
-    case JOIN_AVE_INFO_SPECIAL_ENTRY_CHECKED:
+    case JOIN_AVENUE_INFO_SPECIAL_ENTRY_CHECKED:
         info->specialEntryChecked = value;
         break;
-    case JOIN_AVE_INFO_UNK_DC_13:
+    case JOIN_AVENUE_INFO_UNK_DC_13:
         info->unkDC_13 = value;
         break;
-    case JOIN_AVE_INFO_MAX_LEVEL_DAYS:
+    case JOIN_AVENUE_INFO_MAX_LEVEL_DAYS:
         info->maxLevelDays = value;
         break;
-    case JOIN_AVE_INFO_MAX_LEVEL_WEEK:
+    case JOIN_AVENUE_INFO_MAX_LEVEL_WEEK:
         info->maxLevelWeek = value;
         break;
     }
@@ -2563,7 +2564,7 @@ void JoinAvenueInfo_SetParam(JoinAvenueInfo *info, u32 param, u32 value) {
 
 void JoinAvenueInfo_ResetDaily(JoinAvenueInfo *info, BOOL fullDay) {
     if (!fullDay) {
-        MIi_CpuClear32(JOIN_AVE_VISITOR_ID_NONE, info->visitorIds, sizeof(info->visitorIds));
+        MIi_CpuClear32(JOIN_AVENUE_VISITOR_ID_NONE, info->visitorIds, sizeof(info->visitorIds));
         info->visitorIdIndex = 0;
         info->visitorIdCount = 0;
         info->seed = gfRand(info->seed);
@@ -2584,17 +2585,17 @@ static void JoinAvenueInfo_AddVisitorId(JoinAvenueInfo *info, u32 id) {
 
     info->visitorIds[info->visitorIdIndex] = id;
     info->visitorIdIndex++;
-    info->visitorIdIndex %= JOIN_AVE_VISITOR_ID_COUNT;
+    info->visitorIdIndex %= JOIN_AVENUE_VISITOR_ID_COUNT;
     info->visitorIdCount++;
     count = info->visitorIdCount;
-    info->visitorIdCount = count > JOIN_AVE_VISITOR_ID_COUNT ? JOIN_AVE_VISITOR_ID_COUNT : count;
+    info->visitorIdCount = count > JOIN_AVENUE_VISITOR_ID_COUNT ? JOIN_AVENUE_VISITOR_ID_COUNT : count;
 }
 
 static BOOL JoinAvenueInfo_HasVisitorId(const JoinAvenueInfo *info, u32 id) {
     int i;
 
     for (i = 0; i < info->visitorIdCount; i++) {
-        if (info->visitorIds[i] != JOIN_AVE_VISITOR_ID_NONE && id == info->visitorIds[i]) {
+        if (info->visitorIds[i] != JOIN_AVENUE_VISITOR_ID_NONE && id == info->visitorIds[i]) {
             return TRUE;
         }
     }
@@ -2602,7 +2603,7 @@ static BOOL JoinAvenueInfo_HasVisitorId(const JoinAvenueInfo *info, u32 id) {
 }
 
 u32 JoinAvenueInfo_Random(JoinAvenueInfo *info, int count, u32 max) {
-    return JoinAvenue_RandomFromSeed(JoinAvenue_GetParam(info, JOIN_AVE_INFO_SEED, NULL), count, max);
+    return JoinAvenue_RandomFromSeed(JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_SEED, NULL), count, max);
 }
 
 void setImportantJABlockAddresses(SaveControl *save) {
@@ -2637,12 +2638,13 @@ static u32 gfRand(u32 seed) {
 
 u16 JoinAvenue_ChooseShop(u16 shopId, u16 trainerId, u16 version, BOOL keepShopLevel, JoinAvenueInfo *info,
                           JoinAvenueShopData *shops) {
-    u32 nurseryUnlocked = JoinAvenue_GetParam(info, JOIN_AVE_INFO_UNLOCKED_6, NULL);
+    u32 nurseryUnlocked = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNLOCKED_6, NULL);
     const u16 *shop = JoinAvenueShopData_GetShop(shops, shopId);
     u16 level = JoinAvenueShopData_GetShopParam(shop, 2);
     u16 kind = JoinAvenueShopData_GetShopParam(shop, 0);
 
-    if (shopId == 0 || (nurseryUnlocked == 0 && kind == JOIN_AVE_SHOP_KIND_NURSERY) || (level != 0 && !keepShopLevel)) {
+    if (shopId == 0 || (nurseryUnlocked == 0 && kind == JOIN_AVENUE_SHOP_KIND_NURSERY) ||
+        (level != 0 && !keepShopLevel)) {
         return JoinAvenue_GetDefaultShop(trainerId, version);
     }
     return shopId;
