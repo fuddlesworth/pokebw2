@@ -168,7 +168,8 @@ what it is, rename it.
 gives: the saved flags from 1, among them each trainer's from 0x5f0 (`EVENT_FLAG_TRAINER_LEADER_CHEREN`,
 `TrainerFlagGet`), the ones set on first arriving at a place, which let the player fly there, from 0x9a5
 (`EVENT_FLAG_ARRIVED_NUVEMA_TOWN`, from the town map's places and the respawn table), the daily ones from 0xaa0 to 0xb03
-(`EventWork_ResetDailyFlags`) and the hidden items' from 0xb04 (`EVENT_FLAG_HIDDEN_ITEM_<n>`), then 64 temporary flags
+(`EventWork_ResetDailyFlags`) and the hidden items' from 0xb04, named after their zone and item from their scripts in `global_8000.s` and their zones'
+events (`EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_STARDUST`), then 64 temporary flags
 from 0x4000; and the variables from 0x4000 to 0x41ae. The game
 names none of them, so the rest are placeholders by value, as pokeplatinum's are (`EVENT_FLAG_0x0404`,
 `EVENT_WORK_0x4150`): rename one with `rename_constant.py` when the code or a script shows what it does, and write the

@@ -587,8 +587,10 @@ def main():
     if args.flags:
         from tools.data.gen_constants import load
 
-        named_flags = {v: k for k, v in load("flags").items() if not k.startswith(("EVENT_FLAG_0x", "EVENT_FLAG_TRAINER_",
-                       "EVENT_FLAG_DAILY_0x", "EVENT_FLAG_HIDDEN_ITEM_", "EVENT_FLAG_TEMP_"))}
+        # The placeholders, and the trainers' flags, which are written from the trainers again; a hidden item's flag
+        # named after its zone and item keeps its name
+        placeholder = re.compile(r"EVENT_FLAG_(0x|TRAINER_|DAILY_0x|HIDDEN_ITEM_\d+$|TEMP_)")
+        named_flags = {v: k for k, v in load("flags").items() if not placeholder.match(k)}
         named_vars = {v: k for k, v in load("vars").items() if not k.startswith("EVENT_WORK_0x")}
         write_list(args.output / "flags.txt", flag_names(named_flags),
                    "Event flags: the saved ones from 1, with the trainers' from 0x5f0, the daily ones from 0xaa0 and "
