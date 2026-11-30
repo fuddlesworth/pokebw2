@@ -453,7 +453,7 @@
             "zone": "ZONE_DREAMYARD_2",
             "warp": 0,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 840,
                 "y": 0,
@@ -467,7 +467,7 @@
             "zone": "ZONE_DREAMYARD_2",
             "warp": 1,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 840,
                 "y": 0,
@@ -481,7 +481,7 @@
             "zone": "ZONE_STRIATON_CITY",
             "warp": 6,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 136,
                 "y": 0,
@@ -495,7 +495,7 @@
             "zone": "ZONE_DREAMYARD_2",
             "warp": 2,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 328,
                 "y": 0,

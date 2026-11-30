@@ -87,7 +87,7 @@
             "zone": "ZONE_CASTELIA_SEWERS",
             "warp": 1,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 168,
                 "y": 0,

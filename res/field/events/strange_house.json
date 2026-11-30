@@ -48,7 +48,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN",
             "warp": 6,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 280,
                 "y": 0,
@@ -62,7 +62,7 @@
             "zone": "ZONE_STRANGE_HOUSE_2",
             "warp": 0,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 104,
                 "y": 0,

@@ -562,7 +562,7 @@
             "zone": "ZONE_POKESTAR_STUDIOS",
             "warp": 2,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 232,
                 "y": 0,

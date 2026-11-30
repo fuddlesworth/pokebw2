@@ -38,7 +38,7 @@
             "zone": "ZONE_TUBELINE_BRIDGE_GATE",
             "warp": 0,
             "unk4": 0,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 3880,
                 "y": 0,

@@ -57,7 +57,7 @@
             "zone": "ZONE_ASPERTIA_CITY",
             "warp": 0,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 72,
                 "y": 0,
@@ -71,7 +71,7 @@
             "zone": "ZONE_ROUTE_19",
             "warp": 0,
             "unk4": 2,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 72,
                 "y": 0,

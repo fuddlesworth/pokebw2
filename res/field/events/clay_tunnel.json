@@ -561,7 +561,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY",
             "warp": 13,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 264,
                 "y": 0,
@@ -575,7 +575,7 @@
             "zone": "ZONE_CLAY_TUNNEL_2",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 56,
                 "y": 0,

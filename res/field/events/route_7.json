@@ -623,7 +623,7 @@
             "zone": "ZONE_CELESTIAL_TOWER_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 16,
+            "transition": "ENTRANCE_CAMERA_CELESTIAL_TOWER_2",
             "grid": {
                 "x": 1720,
                 "y": 0,
@@ -637,7 +637,7 @@
             "zone": "ZONE_ROUTE_7_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 1640,
                 "y": 0,
@@ -651,7 +651,7 @@
             "zone": "ZONE_ROUTE_7_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2088,
                 "y": 0,

@@ -351,7 +351,7 @@
             "zone": "ZONE_BLACK_GATE",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 808,
                 "y": 0,
@@ -365,7 +365,7 @@
             "zone": "ZONE_BLACK_GATE_GATE",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 152,
                 "y": 0,
@@ -379,7 +379,7 @@
             "zone": "ZONE_BLACK_CITY_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 35,
+            "transition": "ENTRANCE_CAMERA_BLACK_CITY",
             "grid": {
                 "x": 680,
                 "y": 0,
@@ -393,7 +393,7 @@
             "zone": "ZONE_BLACK_CITY_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 35,
+            "transition": "ENTRANCE_CAMERA_BLACK_CITY",
             "grid": {
                 "x": 680,
                 "y": 0,
@@ -407,7 +407,7 @@
             "zone": "ZONE_BLACK_CITY_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 35,
+            "transition": "ENTRANCE_CAMERA_BLACK_CITY",
             "grid": {
                 "x": 440,
                 "y": 0,
@@ -421,7 +421,7 @@
             "zone": "ZONE_BLACK_TOWER",
             "warp": 0,
             "unk4": 2,
-            "transition": 35,
+            "transition": "ENTRANCE_CAMERA_BLACK_CITY",
             "rail": {
                 "component": 0,
                 "front": 11,

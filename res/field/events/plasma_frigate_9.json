@@ -27,7 +27,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_7",
             "warp": 3,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 200,
                 "y": 0,
@@ -41,7 +41,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_14",
             "warp": 2,
             "unk4": 0,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 40,
                 "y": 0,
@@ -55,7 +55,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_17",
             "warp": 3,
             "unk4": 0,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 168,
                 "y": 0,
@@ -69,7 +69,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_16",
             "warp": 3,
             "unk4": 0,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 40,
                 "y": 0,
@@ -83,7 +83,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_16",
             "warp": 1,
             "unk4": 0,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 168,
                 "y": 0,

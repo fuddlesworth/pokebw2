@@ -124,7 +124,7 @@
             "zone": "ZONE_DRIFTVEIL_DRAWBRIDGE_GATE",
             "warp": 1,
             "unk4": 3,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 3896,
                 "y": 0,

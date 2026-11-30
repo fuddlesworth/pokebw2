@@ -27,7 +27,7 @@
             "zone": "ZONE_VICTORY_ROAD_22",
             "warp": 6,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 72,
                 "y": 256,
@@ -41,7 +41,7 @@
             "zone": "ZONE_NS_CASTLE_2",
             "warp": 2,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 472,
                 "y": 65496,

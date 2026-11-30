@@ -141,7 +141,7 @@
             "zone": "ZONE_UNITY_TOWER",
             "warp": 0,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 264,
                 "y": 0,

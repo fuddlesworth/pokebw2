@@ -254,7 +254,7 @@
             "zone": "ZONE_POKESTAR_STUDIOS_3",
             "warp": 2,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 296,
                 "y": 48,

@@ -27,7 +27,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_7",
             "warp": 8,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 200,
                 "y": 0,

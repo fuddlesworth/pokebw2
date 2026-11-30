@@ -532,7 +532,7 @@
             "zone": "ZONE_ANVILLE_TOWN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 648,
                 "y": 80,
@@ -546,7 +546,7 @@
             "zone": "ZONE_ANVILLE_TOWN_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 568,
                 "y": 80,
@@ -560,7 +560,7 @@
             "zone": "ZONE_ANVILLE_TOWN_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 712,
                 "y": 80,

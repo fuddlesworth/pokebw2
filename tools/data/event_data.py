@@ -42,6 +42,14 @@ SCRIPT_ENTRIES: dict[str, tuple[str, int]] | None = None
 TRAINER_SCRIPTS, TRAINER_PAIR_SCRIPTS, TRAINER_SCRIPTS_END = 3000, 5000, 7000
 
 
+FIRST_ENTRANCE_CAMERA = 7  # WARP_TRANSITION_CAMERA
+
+
+def transition_name(transition: int) -> str | int:
+    """A warp's transition type by its name: a WARP_TRANSITION_*, or from WARP_TRANSITION_CAMERA on its entrance camera."""
+    return name("ENTRANCE_CAMERA_" if transition >= FIRST_ENTRANCE_CAMERA else "WARP_TRANSITION_", transition)
+
+
 def script_value(script, zone: str, where: str) -> int:
     """A script by its entry's label (res/field/scripts), which a zone's own scripts or the global ones give, or by
     its ID"""
@@ -178,7 +186,7 @@ def events_json(data: bytes) -> dict:
     for _ in range(counts[2]):
         zone, warp, unk4, transition, is_rail, union = WARP.unpack_from(data, pos)
         events["warps"].append({"zone": NO_ZONE if zone == NO_ZONE else name("ZONE_", zone), "warp": warp,
-                                "unk4": unk4, "transition": transition, **grid_or_rail(is_rail, union, *WARP_POSITION)})
+                                "unk4": unk4, "transition": transition_name(transition), **grid_or_rail(is_rail, union, *WARP_POSITION)})
         pos += WARP.size
     for _ in range(counts[3]):
         script, work_value, var, kind, is_rail, union, unk14 = TRIGGER.unpack_from(data, pos)
@@ -256,7 +264,8 @@ def events_bytes(events: dict, where: str, zone: str = "") -> bytes:
                             is_rail, union)
     for warp in events["warps"]:
         is_rail, union = position_bytes(warp, WARP_POSITION, 12, where)
-        records += WARP.pack(value(warp["zone"], where), warp["warp"], warp["unk4"], warp["transition"], is_rail, union)
+        records += WARP.pack(value(warp["zone"], where), warp["warp"], warp["unk4"], value(warp["transition"], where), is_rail,
+                            union)
     for trigger in events["triggers"]:
         is_rail, union = position_bytes(trigger, TRIGGER_POSITION, 10, where)
         records += TRIGGER.pack(script_value(trigger["script"], zone, where), trigger["value"], value(trigger["var"], where), trigger["type"],

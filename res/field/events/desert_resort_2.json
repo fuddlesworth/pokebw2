@@ -686,7 +686,7 @@
             "zone": "ZONE_ROUTE_GATE",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1320,
                 "y": 0,
@@ -700,7 +700,7 @@
             "zone": "ZONE_RELIC_CASTLE",
             "warp": 2,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 984,
                 "y": 32,

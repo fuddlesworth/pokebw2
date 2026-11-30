@@ -68,7 +68,7 @@
             "zone": "ZONE_STRANGE_HOUSE_4",
             "warp": 1,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 488,
                 "y": 0,
@@ -82,7 +82,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN",
             "warp": 6,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 280,
                 "y": 0,
@@ -96,7 +96,7 @@
             "zone": "ZONE_STRANGE_HOUSE_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 296,
                 "y": 64,
@@ -110,7 +110,7 @@
             "zone": "ZONE_STRANGE_HOUSE_9",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 184,
                 "y": 64,
@@ -124,7 +124,7 @@
             "zone": "ZONE_STRANGE_HOUSE_10",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 408,
                 "y": 64,

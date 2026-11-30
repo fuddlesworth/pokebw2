@@ -469,7 +469,7 @@
             "zone": "ZONE_UNDELLA_TOWN_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12168,
                 "y": 65472,
@@ -483,7 +483,7 @@
             "zone": "ZONE_UNDELLA_TOWN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 11656,
                 "y": 65472,
@@ -497,7 +497,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_8",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 11784,
                 "y": 65472,
@@ -511,7 +511,7 @@
             "zone": "ZONE_UNDELLA_GATE",
             "warp": 1,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12040,
                 "y": 65456,
@@ -525,7 +525,7 @@
             "zone": "ZONE_UNDELLA_TOWN_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 11928,
                 "y": 65472,
@@ -539,7 +539,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_7",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 11352,
                 "y": 65440,
@@ -553,7 +553,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_13",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 11352,
                 "y": 65440,

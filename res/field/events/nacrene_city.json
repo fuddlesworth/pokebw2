@@ -467,7 +467,7 @@
             "zone": "ZONE_NACRENE_CITY_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10520,
                 "y": 0,
@@ -481,7 +481,7 @@
             "zone": "ZONE_NACRENE_CITY_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10536,
                 "y": 0,
@@ -495,7 +495,7 @@
             "zone": "ZONE_NACRENE_CITY_7",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10376,
                 "y": 0,
@@ -509,7 +509,7 @@
             "zone": "ZONE_NACRENE_CITY_8",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10024,
                 "y": 0,
@@ -523,7 +523,7 @@
             "zone": "ZONE_NACRENE_CITY_9",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 9944,
                 "y": 0,
@@ -537,7 +537,7 @@
             "zone": "ZONE_NACRENE_CITY_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10200,
                 "y": 0,
@@ -551,7 +551,7 @@
             "zone": "ZONE_NACRENE_CITY_10",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 9992,
                 "y": 0,
@@ -565,7 +565,7 @@
             "zone": "ZONE_NACRENE_CITY_8",
             "warp": 1,
             "unk4": 4,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 10072,
                 "y": 32,
@@ -579,7 +579,7 @@
             "zone": "ZONE_NACRENE_CITY_7",
             "warp": 1,
             "unk4": 4,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 10424,
                 "y": 32,
@@ -593,7 +593,7 @@
             "zone": "ZONE_NACRENE_CITY_6",
             "warp": 1,
             "unk4": 4,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 10568,
                 "y": 32,
@@ -607,7 +607,7 @@
             "zone": "ZONE_NACRENE_GATE",
             "warp": 1,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 10744,
                 "y": 0,
@@ -621,7 +621,7 @@
             "zone": "ZONE_NACRENE_CITY_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 8,
+            "transition": "ENTRANCE_CAMERA_NACRENE_CITY_2",
             "grid": {
                 "x": 10312,
                 "y": 0,

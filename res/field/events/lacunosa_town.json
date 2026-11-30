@@ -444,7 +444,7 @@
             "zone": "ZONE_LACUNOSA_TOWN_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10568,
                 "y": 0,
@@ -458,7 +458,7 @@
             "zone": "ZONE_LACUNOSA_TOWN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10376,
                 "y": 0,
@@ -472,7 +472,7 @@
             "zone": "ZONE_LACUNOSA_TOWN_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10440,
                 "y": 0,
@@ -486,7 +486,7 @@
             "zone": "ZONE_LACUNOSA_TOWN_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10520,
                 "y": 0,
@@ -500,7 +500,7 @@
             "zone": "ZONE_LACUNOSA_TOWN_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10680,
                 "y": 80,

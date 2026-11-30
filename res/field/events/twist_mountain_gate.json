@@ -7,7 +7,7 @@
             "zone": "ZONE_ICIRRUS_CITY_GATE",
             "warp": 0,
             "unk4": 0,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 2248,
                 "y": 80,

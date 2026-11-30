@@ -124,7 +124,7 @@
             "zone": "ZONE_MISTRALTON_CAVE_2",
             "warp": 1,
             "unk4": 1,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 264,
                 "y": 0,

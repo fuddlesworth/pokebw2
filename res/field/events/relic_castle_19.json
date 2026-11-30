@@ -148,7 +148,7 @@
             "zone": "ZONE_RELIC_CASTLE_17",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 8,
                 "y": 0,

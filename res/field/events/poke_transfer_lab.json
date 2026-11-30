@@ -84,7 +84,7 @@
             "zone": "ZONE_ROUTE_15",
             "warp": 2,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 152,
                 "y": 0,

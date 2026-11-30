@@ -46,7 +46,7 @@
             "zone": "ZONE_CASTELIA_CITY",
             "warp": 19,
             "unk4": 2,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "grid": {
                 "x": 232,
                 "y": 0,
@@ -60,7 +60,7 @@
             "zone": "ZONE_CASTELIA_CITY",
             "warp": 6,
             "unk4": 2,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "grid": {
                 "x": 248,
                 "y": 0,

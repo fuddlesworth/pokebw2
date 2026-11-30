@@ -86,7 +86,7 @@
             "zone": "ZONE_CHARGESTONE_CAVE_GATE",
             "warp": 0,
             "unk4": 0,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 1656,
                 "y": 0,

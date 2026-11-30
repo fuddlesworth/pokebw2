@@ -84,7 +84,7 @@
             "zone": "ZONE_CASTELIA_CITY",
             "warp": 14,
             "unk4": 4,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "grid": {
                 "x": 24,
                 "y": 4,
@@ -98,7 +98,7 @@
             "zone": "ZONE_CASTELIA_CITY",
             "warp": 1,
             "unk4": 4,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "grid": {
                 "x": 24,
                 "y": 4,
@@ -112,7 +112,7 @@
             "zone": "ZONE_CASTELIA_SEWERS",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 296,
                 "y": 65520,

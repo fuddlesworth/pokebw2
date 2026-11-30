@@ -1004,7 +1004,7 @@
             "zone": "ZONE_PINWHEEL_FOREST",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1384,
                 "y": 0,
@@ -1018,7 +1018,7 @@
             "zone": "ZONE_BRIDGE_GATE",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1160,
                 "y": 0,
@@ -1032,7 +1032,7 @@
             "zone": "ZONE_RUMINATION_FIELD",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1720,
                 "y": 0,

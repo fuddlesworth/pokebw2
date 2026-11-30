@@ -460,7 +460,7 @@
             "zone": "ZONE_ROUTE_GATE_GATE",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 11880,
                 "y": 0,

@@ -65,7 +65,7 @@
             "zone": "ZONE_LENTIMAS_TOWN",
             "warp": 2,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 88,
                 "y": 0,

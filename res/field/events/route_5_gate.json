@@ -57,7 +57,7 @@
             "zone": "ZONE_NIMBASA_CITY_GATE",
             "warp": 0,
             "unk4": 3,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 5992,
                 "y": 0,
@@ -71,7 +71,7 @@
             "zone": "ZONE_DRIFTVEIL_DRAWBRIDGE_GATE",
             "warp": 0,
             "unk4": 4,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 5304,
                 "y": 0,

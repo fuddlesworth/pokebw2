@@ -18,7 +18,7 @@
             "zone": "ZONE_FLOCCESY_TOWN",
             "warp": 4,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 248,
                 "y": 0,

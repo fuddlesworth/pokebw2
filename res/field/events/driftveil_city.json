@@ -698,7 +698,7 @@
             "zone": "ZONE_DRIFTVEIL_DRAWBRIDGE",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 3944,
                 "y": 0,
@@ -712,7 +712,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2808,
                 "y": 0,
@@ -726,7 +726,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2744,
                 "y": 0,
@@ -740,7 +740,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 3032,
                 "y": 0,
@@ -754,7 +754,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 3224,
                 "y": 0,
@@ -768,7 +768,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_7",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2792,
                 "y": 0,
@@ -782,7 +782,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_7",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2856,
                 "y": 0,
@@ -796,7 +796,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_7",
             "warp": 2,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2792,
                 "y": 0,
@@ -810,7 +810,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 3016,
                 "y": 0,
@@ -824,7 +824,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_GYM_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 14,
+            "transition": "ENTRANCE_CAMERA_DRIFTVEIL_CITY_GYM_2",
             "grid": {
                 "x": 3400,
                 "y": 0,
@@ -838,7 +838,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 3160,
                 "y": 32,
@@ -852,7 +852,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_7",
             "warp": 3,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2728,
                 "y": 0,
@@ -866,7 +866,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_8",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2824,
                 "y": 0,
@@ -880,7 +880,7 @@
             "zone": "ZONE_CLAY_TUNNEL",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2680,
                 "y": 65504,

@@ -232,7 +232,7 @@
             "zone": "ZONE_ASPERTIA_CITY",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 72,
                 "y": 0,

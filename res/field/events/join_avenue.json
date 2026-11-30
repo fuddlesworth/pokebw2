@@ -354,7 +354,7 @@
             "zone": "ZONE_ROUTE_4",
             "warp": 6,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 184,
                 "y": 0,
@@ -368,7 +368,7 @@
             "zone": "ZONE_ROUTE_4_16",
             "warp": 6,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 184,
                 "y": 0,
@@ -382,7 +382,7 @@
             "zone": "ZONE_NIMBASA_CITY",
             "warp": 0,
             "unk4": 2,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 200,
                 "y": 0,
@@ -396,7 +396,7 @@
             "zone": "ZONE_JOIN_AVENUE_2",
             "warp": 0,
             "unk4": 4,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 168,
                 "y": 0,

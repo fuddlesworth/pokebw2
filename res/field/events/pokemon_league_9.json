@@ -27,7 +27,7 @@
             "zone": "ZONE_POKEMON_LEAGUE_3",
             "warp": 0,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 248,
                 "y": 0,

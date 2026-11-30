@@ -1191,7 +1191,7 @@
             "zone": "ZONE_VIRBANK_GATE_GATE",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 488,
                 "y": 0,
@@ -1205,7 +1205,7 @@
             "zone": "ZONE_POKESTAR_STUDIOS_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 58,
+            "transition": "ENTRANCE_CAMERA_POKESTAR_STUDIOS_3",
             "grid": {
                 "x": 312,
                 "y": 16,
@@ -1219,7 +1219,7 @@
             "zone": "ZONE_POKESTAR_STUDIOS_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 59,
+            "transition": "ENTRANCE_CAMERA_POKESTAR_STUDIOS_4",
             "grid": {
                 "x": 712,
                 "y": 40,

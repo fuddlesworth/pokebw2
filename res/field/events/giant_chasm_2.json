@@ -486,7 +486,7 @@
             "zone": "ZONE_GIANT_CHASM",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 376,
                 "y": 0,
@@ -500,7 +500,7 @@
             "zone": "ZONE_GIANT_CHASM_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 376,
                 "y": 65440,
@@ -514,7 +514,7 @@
             "zone": "ZONE_GIANT_CHASM_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 376,
                 "y": 65440,
@@ -528,7 +528,7 @@
             "zone": "ZONE_ROUTE_22",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1000,
                 "y": 0,
@@ -542,7 +542,7 @@
             "zone": "ZONE_ROUTE_23",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 24,
                 "y": 0,

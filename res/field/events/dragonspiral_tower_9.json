@@ -38,7 +38,7 @@
             "zone": "ZONE_DRAGONSPIRAL_TOWER_8",
             "warp": 1,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 184,
                 "y": 0,

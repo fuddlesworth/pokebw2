@@ -242,7 +242,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_8",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 2,
                 "front": 62,
@@ -256,7 +256,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_9",
             "warp": 1,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 0,
                 "front": 3,

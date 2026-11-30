@@ -7,7 +7,7 @@
             "zone": "ZONE_PINWHEEL_FOREST_2",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 248,
                 "y": 16,
@@ -21,7 +21,7 @@
             "zone": "ZONE_BRIDGE_GATE_2",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 328,
                 "y": 16,

@@ -68,7 +68,7 @@
             "zone": "ZONE_CLAY_TUNNEL_3",
             "warp": 3,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 184,
                 "y": 0,

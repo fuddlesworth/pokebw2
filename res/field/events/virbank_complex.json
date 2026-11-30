@@ -136,7 +136,7 @@
             "zone": "ZONE_VIRBANK_COMPLEX_2",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 3336,
                 "y": 0,

@@ -27,7 +27,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE",
             "warp": 8,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 264,
                 "y": 0,

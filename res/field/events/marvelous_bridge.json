@@ -194,7 +194,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_7",
             "warp": 1,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 232,
                 "y": 0,
@@ -208,7 +208,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2584,
                 "y": 0,

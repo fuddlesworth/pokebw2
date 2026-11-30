@@ -468,7 +468,7 @@
             "zone": "ZONE_NS_CASTLE_2",
             "warp": 0,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 136,
                 "y": 0,

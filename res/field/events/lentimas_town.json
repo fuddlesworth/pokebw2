@@ -331,7 +331,7 @@
             "zone": "ZONE_LENTIMAS_TOWN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10024,
                 "y": 65456,
@@ -345,7 +345,7 @@
             "zone": "ZONE_LENTIMAS_TOWN_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10152,
                 "y": 65456,
@@ -359,7 +359,7 @@
             "zone": "ZONE_LENTIMAS_TOWN_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10024,
                 "y": 65456,

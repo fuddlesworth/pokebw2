@@ -216,7 +216,7 @@
             "zone": "ZONE_DRAGONSPIRAL_TOWER_3",
             "warp": 1,
             "unk4": 1,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 248,
                 "y": 0,
@@ -230,7 +230,7 @@
             "zone": "ZONE_DRAGONSPIRAL_TOWER_5",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 8,
                 "y": 48,

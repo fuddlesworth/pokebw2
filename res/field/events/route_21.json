@@ -301,7 +301,7 @@
             "zone": "ZONE_SEASIDE_CAVE",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 12520,
                 "y": 65456,
@@ -315,7 +315,7 @@
             "zone": "ZONE_SEASIDE_CAVE",
             "warp": 4,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 12664,
                 "y": 65456,
@@ -329,7 +329,7 @@
             "zone": "ZONE_PLASMA_FRIGATE",
             "warp": 6,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 12808,
                 "y": 65456,

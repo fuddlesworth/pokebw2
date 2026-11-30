@@ -194,7 +194,7 @@
             "zone": "ZONE_GEAR_STATION_2",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 3,
                 "front": 9,
@@ -208,7 +208,7 @@
             "zone": "ZONE_GEAR_STATION_3",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 3,
                 "front": 2,
@@ -222,7 +222,7 @@
             "zone": "ZONE_GEAR_STATION_4",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 1,
                 "front": 12,
@@ -236,7 +236,7 @@
             "zone": "ZONE_GEAR_STATION_5",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 1,
                 "front": 6,
@@ -250,7 +250,7 @@
             "zone": "ZONE_GEAR_STATION_6",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 2,
                 "front": 12,
@@ -264,7 +264,7 @@
             "zone": "ZONE_GEAR_STATION_7",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 0,
                 "front": 3,
@@ -278,7 +278,7 @@
             "zone": "ZONE_GEAR_STATION_8",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 2,
                 "front": 6,
@@ -292,7 +292,7 @@
             "zone": "ZONE_GEAR_STATION_9",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 0,
                 "front": 9,
@@ -306,7 +306,7 @@
             "zone": 65535,
             "warp": 65535,
             "unk4": 3,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "rail": {
                 "component": 5,
                 "front": 0,

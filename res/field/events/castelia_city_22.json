@@ -103,7 +103,7 @@
             "zone": "ZONE_CASTELIA_CITY_7",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 72,
                 "y": 0,

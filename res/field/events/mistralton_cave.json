@@ -355,7 +355,7 @@
             "zone": "ZONE_ROUTE_6",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 24,
                 "y": 0,
@@ -369,7 +369,7 @@
             "zone": "ZONE_MISTRALTON_CAVE_2",
             "warp": 0,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 216,
                 "y": 16,
@@ -383,7 +383,7 @@
             "zone": "ZONE_CLAY_TUNNEL_2",
             "warp": 2,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 424,
                 "y": 65520,

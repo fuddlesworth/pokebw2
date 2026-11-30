@@ -160,7 +160,7 @@
             "zone": "ZONE_POKEMON_LEAGUE",
             "warp": 2,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 104,
                 "y": 0,

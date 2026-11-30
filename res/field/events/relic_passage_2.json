@@ -467,7 +467,7 @@
             "zone": "ZONE_RELIC_PASSAGE",
             "warp": 1,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1496,
                 "y": 32,
@@ -481,7 +481,7 @@
             "zone": "ZONE_RELIC_PASSAGE",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1464,
                 "y": 32,
@@ -495,7 +495,7 @@
             "zone": "ZONE_RELIC_PASSAGE_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 408,
                 "y": 32,
@@ -509,7 +509,7 @@
             "zone": "ZONE_RELIC_CASTLE_21",
             "warp": 1,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1432,
                 "y": 0,

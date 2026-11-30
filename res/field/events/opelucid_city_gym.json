@@ -162,7 +162,7 @@
             "zone": "ZONE_OPELUCID_CITY",
             "warp": 2,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 360,
                 "y": 0,

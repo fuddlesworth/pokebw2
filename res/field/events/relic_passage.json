@@ -348,7 +348,7 @@
             "zone": "ZONE_RELIC_PASSAGE_2",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 40,
                 "y": 0,
@@ -362,7 +362,7 @@
             "zone": "ZONE_RELIC_PASSAGE_2",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 72,
                 "y": 0,
@@ -376,7 +376,7 @@
             "zone": "ZONE_CASTELIA_SEWERS",
             "warp": 2,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 824,
                 "y": 0,

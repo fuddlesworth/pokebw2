@@ -76,7 +76,7 @@
             "zone": "ZONE_ROUTE_15",
             "warp": 0,
             "unk4": 4,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 24,
                 "y": 0,
@@ -90,7 +90,7 @@
             "zone": "ZONE_BLACK_CITY",
             "warp": 1,
             "unk4": 3,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 248,
                 "y": 0,

@@ -236,7 +236,7 @@
             "zone": "ZONE_POKESTAR_STUDIOS",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 216,
                 "y": 0,
@@ -250,7 +250,7 @@
             "zone": "ZONE_POKESTAR_STUDIOS_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 232,
                 "y": 0,
@@ -264,7 +264,7 @@
             "zone": "ZONE_POKESTAR_STUDIOS_5",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 24,
                 "y": 48,

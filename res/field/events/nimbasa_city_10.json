@@ -334,7 +334,7 @@
             "zone": "ZONE_NIMBASA_CITY_8",
             "warp": 2,
             "unk4": 0,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 104,
                 "y": 0,

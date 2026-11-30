@@ -389,7 +389,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_5",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 9336,
                 "y": 0,

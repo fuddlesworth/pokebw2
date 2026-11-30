@@ -65,7 +65,7 @@
             "zone": "ZONE_NS_CASTLE_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 168,
                 "y": 0,
@@ -79,7 +79,7 @@
             "zone": "ZONE_NS_CASTLE_4",
             "warp": 0,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 680,
                 "y": 0,
@@ -93,7 +93,7 @@
             "zone": "ZONE_VICTORY_ROAD_26",
             "warp": 1,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 120,
                 "y": 0,

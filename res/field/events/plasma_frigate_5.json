@@ -103,7 +103,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_2",
             "warp": 1,
             "unk4": 0,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 200,
                 "y": 0,
@@ -117,7 +117,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_12",
             "warp": 1,
             "unk4": 0,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 200,
                 "y": 0,

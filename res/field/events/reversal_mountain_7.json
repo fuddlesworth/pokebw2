@@ -27,7 +27,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_4",
             "warp": 4,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 344,
                 "y": 0,
@@ -41,7 +41,7 @@
             "zone": "ZONE_UNDELLA_TOWN",
             "warp": 5,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 440,
                 "y": 65504,

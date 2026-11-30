@@ -8,7 +8,8 @@ field and battle lighting archives (a/0/6/0 and a/0/6/1) from them, which the bu
 A set is a file of 0x34-byte periods, which FieldLight_FlushCore applies: when it ends, four lights (whether each is on,
 its color and its direction), then the materials' diffuse, ambient, specular and emission colors, the fog's and the
 clear color. The field's sets are res/lighting/field/<set>.json, which areas name by their lights, named after their
-constants in generated/field_lights.txt, and the battle's res/lighting/battle/<n>.json, numbered in archive order. lights.schema.json describes the fields.
+constants in generated/field_lights.txt, and the weathers' res/lighting/battle/<set>.json (ARCID_LIGHTS_BATTLE), named
+after theirs in generated/weather_lights.txt. lights.schema.json describes the fields.
 """
 import argparse
 import struct
@@ -24,6 +25,8 @@ PERIOD = struct.Struct("<Hh4B4H12h6H")
 assert PERIOD.size == 0x34
 ARCHIVES = {"field": "a/0/6/0", "battle": "a/0/6/1"}
 COLORS = ["diffuse", "ambient", "specular", "emission", "fog", "clear"]
+# The lists that name each kind's sets
+LISTS = {"field": ("field_lights", "FIELD_LIGHTS_"), "battle": ("weather_lights", "WEATHER_LIGHTS_")}
 
 
 def color(value: int) -> dict:
@@ -55,8 +58,7 @@ def set_json(data: bytes) -> dict:
 def dump(files: Path, output: Path):
     for kind, archive in ARCHIVES.items():
         sets = read_narc((files / archive).read_bytes())
-        paths = (ordered_files("field_lights", "FIELD_LIGHTS_", output / kind, ".json") if kind == "field"
-                 else [output / kind / f"{i:03d}.json" for i in range(len(sets))])
+        paths = ordered_files(*LISTS[kind], output / kind, ".json")
         for path, data in zip(paths, sets):
             write(path, set_json(data), flat_objects=True)
         print(f"wrote {len(sets)} {kind} lighting sets to {output / kind}")
@@ -76,12 +78,7 @@ def set_bytes(data: dict) -> bytes:
 def pack(root: Path, outputs: list[Path]):
     schema = load_schema(root / "lights.schema.json")
     for kind, output in zip(ARCHIVES, outputs):
-        if kind == "field":
-            paths = listed_files("field_lights", "FIELD_LIGHTS_", root / kind)
-        else:
-            paths = sorted((root / kind).glob("*.json"), key=lambda p: int(p.stem))
-            if [int(p.stem) for p in paths] != list(range(len(paths))):
-                raise DataError(f"{label(root / kind)}: the sets are numbered from 000 without gaps")
+        paths = listed_files(*LISTS[kind], root / kind)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(write_narc([set_bytes(load(path, schema)) for path in paths]))
 

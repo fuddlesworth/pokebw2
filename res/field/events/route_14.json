@@ -503,7 +503,7 @@
             "zone": "ZONE_ABUNDANT_SHRINE",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 10840,
                 "y": 0,
@@ -517,7 +517,7 @@
             "zone": "ZONE_BLACK_GATE",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 11064,
                 "y": 48,

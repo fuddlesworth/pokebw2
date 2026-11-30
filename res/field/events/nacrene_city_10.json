@@ -141,7 +141,7 @@
             "zone": "ZONE_NACRENE_CITY",
             "warp": 6,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 120,
                 "y": 32,

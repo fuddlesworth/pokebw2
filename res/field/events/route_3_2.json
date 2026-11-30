@@ -198,7 +198,7 @@
             "zone": "ZONE_ROUTE_3",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 72,
                 "y": 0,
@@ -212,7 +212,7 @@
             "zone": "ZONE_ROUTE_3",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 104,
                 "y": 0,
@@ -226,7 +226,7 @@
             "zone": "ZONE_ROUTE_3",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 88,
                 "y": 0,

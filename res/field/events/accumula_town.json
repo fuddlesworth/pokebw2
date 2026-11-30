@@ -368,7 +368,7 @@
             "zone": "ZONE_ACCUMULA_TOWN_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12744,
                 "y": 0,
@@ -382,7 +382,7 @@
             "zone": "ZONE_ACCUMULA_TOWN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12344,
                 "y": 65455,
@@ -396,7 +396,7 @@
             "zone": "ZONE_ACCUMULA_TOWN_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12568,
                 "y": 0,
@@ -410,7 +410,7 @@
             "zone": "ZONE_ACCUMULA_TOWN_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12440,
                 "y": 0,
@@ -424,7 +424,7 @@
             "zone": "ZONE_ACCUMULA_TOWN_8",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12712,
                 "y": 80,
@@ -438,7 +438,7 @@
             "zone": "ZONE_ACCUMULA_GATE",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 12296,
                 "y": 0,

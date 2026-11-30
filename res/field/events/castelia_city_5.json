@@ -162,7 +162,7 @@
             "zone": "ZONE_CASTELIA_CITY",
             "warp": 15,
             "unk4": 1,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "grid": {
                 "x": 200,
                 "y": 0,
@@ -176,7 +176,7 @@
             "zone": "ZONE_CASTELIA_CITY_14",
             "warp": 0,
             "unk4": 3,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 360,
                 "y": 0,
@@ -190,7 +190,7 @@
             "zone": "ZONE_CASTELIA_CITY_2",
             "warp": 3,
             "unk4": 2,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "grid": {
                 "x": 200,
                 "y": 0,
@@ -204,7 +204,7 @@
             "zone": "ZONE_CASTELIA_CITY",
             "warp": 2,
             "unk4": 1,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "grid": {
                 "x": 264,
                 "y": 0,

@@ -109,7 +109,7 @@
             "zone": "ZONE_VICTORY_ROAD_22",
             "warp": 3,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 456,
                 "y": 0,
@@ -123,7 +123,7 @@
             "zone": "ZONE_VICTORY_ROAD_22",
             "warp": 4,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 200,
                 "y": 65392,

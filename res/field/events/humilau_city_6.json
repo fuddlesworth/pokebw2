@@ -87,7 +87,7 @@
             "zone": "ZONE_HUMILAU_CITY",
             "warp": 6,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 88,
                 "y": 0,

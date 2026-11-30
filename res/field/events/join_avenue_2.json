@@ -84,7 +84,7 @@
             "zone": "ZONE_JOIN_AVENUE",
             "warp": 3,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 120,
                 "y": 0,

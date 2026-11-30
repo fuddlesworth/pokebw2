@@ -1,5 +1,6 @@
 #include "types.h"
 #include "constants/arc.h"
+#include "constants/weather_lights.h"
 #include "field/weather/weather.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/heap/heap.h"
@@ -34,7 +35,23 @@ static FieldLightData *FieldLightStatus_LoadData(u32 arcId, u32 fileId, u32 *cou
 static void FieldLightStatus_GetColors(FieldLightData *data, u32 count, int seconds, u32 season, GXRgb *colors);
 
 // The weather's lights of ARCID_LIGHTS_BATTLE
-static const u32 sWeatherLightIds[] = { 0xffff, 8, 7, 9, 8, 8, 6, 0, 8, 1, 4, 2, 9, 5, 3 };
+static const u32 sWeatherLightIds[] = {
+    0xffff,                                   // WEATHER_SUNNY
+    WEATHER_LIGHTS_FLAKE,                     // WEATHER_FLAKE
+    WEATHER_LIGHTS_RAIN,                      // WEATHER_RAIN
+    WEATHER_LIGHTS_SANDSTORM,                 // WEATHER_SANDSTORM
+    WEATHER_LIGHTS_FLAKE,                     // WEATHER_BLIZZARD
+    WEATHER_LIGHTS_FLAKE,                     // WEATHER_FLUTTER
+    WEATHER_LIGHTS_THUNDERSTORM,              // WEATHER_THUNDERSTORM
+    WEATHER_LIGHTS_GUSTY_RAIN,                // WEATHER_GUSTY_RAIN
+    WEATHER_LIGHTS_FLAKE,                     // WEATHER_DIAMOND_DUST
+    WEATHER_LIGHTS_TINT_9,                    // WEATHER_TINT_9
+    WEATHER_LIGHTS_ENTRALINK_WHITE,           // WEATHER_ENTRALINK_WHITE
+    WEATHER_LIGHTS_ENTRALINK_BLACK,           // WEATHER_ENTRALINK_BLACK
+    WEATHER_LIGHTS_SANDSTORM,                 // WEATHER_SANDSTORM_2
+    WEATHER_LIGHTS_ENTRALINK_WHITE_UNVISITED, // WEATHER_ENTRALINK_WHITE_UNVISITED
+    WEATHER_LIGHTS_ENTRALINK_BLACK_UNVISITED, // WEATHER_ENTRALINK_BLACK_UNVISITED
+};
 
 void FieldLightStatus_Get(u32 zoneId, u32 hour, u32 minute, u32 weather, u32 season, GXRgb *colors, HeapID heapId) {
     FieldLightData *data = NULL;

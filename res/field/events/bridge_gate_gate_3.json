@@ -65,7 +65,7 @@
             "zone": "ZONE_TUBELINE_BRIDGE",
             "warp": 1,
             "unk4": 4,
-            "transition": 34,
+            "transition": "ENTRANCE_CAMERA_TUBELINE_BRIDGE_2",
             "grid": {
                 "x": 8,
                 "y": 0,
@@ -79,7 +79,7 @@
             "zone": "ZONE_ROUTE_9",
             "warp": 0,
             "unk4": 3,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 232,
                 "y": 0,
@@ -93,7 +93,7 @@
             "zone": "ZONE_TUBELINE_BRIDGE",
             "warp": 1,
             "unk4": 4,
-            "transition": 34,
+            "transition": "ENTRANCE_CAMERA_TUBELINE_BRIDGE_2",
             "grid": {
                 "x": 8,
                 "y": 0,
@@ -107,7 +107,7 @@
             "zone": "ZONE_TUBELINE_BRIDGE",
             "warp": 1,
             "unk4": 4,
-            "transition": 34,
+            "transition": "ENTRANCE_CAMERA_TUBELINE_BRIDGE_2",
             "grid": {
                 "x": 8,
                 "y": 0,

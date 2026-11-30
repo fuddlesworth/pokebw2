@@ -7,7 +7,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_4",
             "warp": 1,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 136,
                 "y": 32,
@@ -21,7 +21,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN",
             "warp": 4,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 216,
                 "y": 32,
@@ -35,7 +35,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN",
             "warp": 2,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 136,
                 "y": 32,

@@ -274,7 +274,7 @@
             "zone": "ZONE_STRIATON_CITY",
             "warp": 5,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 168,
                 "y": 0,

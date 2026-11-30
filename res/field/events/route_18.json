@@ -597,7 +597,7 @@
             "zone": "ZONE_ROUTE_18_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10184,
                 "y": 80,

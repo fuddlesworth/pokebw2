@@ -410,7 +410,7 @@
             "zone": "ZONE_VICTORY_ROAD_20",
             "warp": 3,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 120,
                 "y": 64,
@@ -424,7 +424,7 @@
             "zone": "ZONE_VICTORY_ROAD_20",
             "warp": 4,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 504,
                 "y": 80,
@@ -438,7 +438,7 @@
             "zone": "ZONE_VICTORY_ROAD_20",
             "warp": 5,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 920,
                 "y": 64,
@@ -452,7 +452,7 @@
             "zone": "ZONE_VICTORY_ROAD_18",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 120,
                 "y": 32,
@@ -466,7 +466,7 @@
             "zone": "ZONE_VICTORY_ROAD_17",
             "warp": 3,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1304,
                 "y": 32,
@@ -480,7 +480,7 @@
             "zone": "ZONE_VICTORY_ROAD_17",
             "warp": 2,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1048,
                 "y": 0,

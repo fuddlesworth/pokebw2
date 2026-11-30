@@ -12,8 +12,8 @@ from them, which the build does.
 - boundaries/<boundary>.json is a boundary set, named after its constant in generated/camera_boundaries.txt, a zone's
   "cam_bound": the rectangles and circles that keep the camera's target or eye inside or out of them, which
   FieldCameraBoundary_LoadFile reads, up to four.
-- entrances/<n>.json is the entrance camera of transition type n, a warp's "transition" (res/field/events/), from
-  WARP_TRANSITION_CAMERA (7) on: where the camera moves to as the player goes in or comes out (entrance_camera.c).
+- entrances/<camera>.json is the entrance camera of a transition type, a warp's "transition" (res/field/events/), from
+  WARP_TRANSITION_CAMERA (7) on, named after its constant in generated/entrance_cameras.txt: where the camera moves to as the player goes in or comes out (entrance_camera.c).
 
 Both versions have the same files. setup.schema.json, boundary.schema.json and entrance.schema.json describe the fields.
 """
@@ -137,17 +137,11 @@ def dump(files: Path, output: Path):
     for path, data in zip(paths, boundaries):
         write(path, boundary_json(data))
     entrances = read_narc((files / ARCHIVES["entrances"]).read_bytes())
-    for i, data in enumerate(entrances):
-        write(output / "entrances" / f"{FIRST_ENTRANCE + i:03d}.json", entrance_json(i, data))
+    paths = ordered_files("entrance_cameras", "ENTRANCE_CAMERA_", output / "entrances", ".json")
+    for i, (path, data) in enumerate(zip(paths, entrances)):
+        write(path, entrance_json(i, data))
     print(f"wrote {len(setups)} camera setups, {len(boundaries)} boundary sets and {len(entrances)} entrance cameras "
           f"to {output}")
-
-
-def numbered(directory: Path, first: int = 0) -> list[Path]:
-    paths = sorted(directory.glob("*.json"), key=lambda p: int(p.stem))
-    if [int(p.stem) for p in paths] != list(range(first, first + len(paths))):
-        raise DataError(f"{label(directory)}: the files are numbered from {first:03d} without gaps")
-    return paths
 
 
 def pack(root: Path, outputs: list[Path]):
@@ -155,8 +149,8 @@ def pack(root: Path, outputs: list[Path]):
     setups = b"".join(SETUP.pack(*setup_values(load(path, schemas["setup"]))) for path in listed_files("camera_setups", "CAMERA_SETUP_", root / "setups"))
     boundaries = [boundary_bytes(load(path, schemas["boundary"]), label(path))
                   for path in listed_files("camera_boundaries", "CAMERA_BOUNDARY_", root / "boundaries")]
-    entrances = [entrance_bytes(int(path.stem), load(path, schemas["entrance"]))
-                 for path in numbered(root / "entrances", FIRST_ENTRANCE)]
+    entrances = [entrance_bytes(FIRST_ENTRANCE + i, load(path, schemas["entrance"]))
+                 for i, path in enumerate(listed_files("entrance_cameras", "ENTRANCE_CAMERA_", root / "entrances"))]
     for output, members in zip(outputs, ([setups], boundaries, entrances)):
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(write_narc(members))

@@ -172,7 +172,7 @@
             "zone": "ZONE_LIBERTY_GARDEN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 4872,
                 "y": 32,

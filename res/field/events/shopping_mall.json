@@ -376,7 +376,7 @@
             "zone": "ZONE_ROUTE_9",
             "warp": 2,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 232,
                 "y": 0,
@@ -390,7 +390,7 @@
             "zone": "ZONE_SHOPPING_MALL_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 376,
                 "y": 0,

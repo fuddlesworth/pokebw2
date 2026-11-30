@@ -629,7 +629,7 @@
             "zone": "ZONE_OPELUCID_GATE",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 6152,
                 "y": 0,
@@ -643,7 +643,7 @@
             "zone": "ZONE_OPELUCID_CITY_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 6808,
                 "y": 0,
@@ -657,7 +657,7 @@
             "zone": "ZONE_OPELUCID_CITY_GYM",
             "warp": 0,
             "unk4": 2,
-            "transition": 21,
+            "transition": "ENTRANCE_CAMERA_OPELUCID_CITY_GYM",
             "grid": {
                 "x": 6488,
                 "y": 0,
@@ -671,7 +671,7 @@
             "zone": "ZONE_OPELUCID_CITY_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 6696,
                 "y": 0,
@@ -685,7 +685,7 @@
             "zone": "ZONE_OPELUCID_CITY_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 6792,
                 "y": 0,
@@ -699,7 +699,7 @@
             "zone": "ZONE_OPELUCID_CITY_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 6376,
                 "y": 0,
@@ -713,7 +713,7 @@
             "zone": "ZONE_OPELUCID_CITY_8",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 6808,
                 "y": 0,
@@ -727,7 +727,7 @@
             "zone": "ZONE_OPELUCID_GATE_GATE_2",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 7160,
                 "y": 0,
@@ -741,7 +741,7 @@
             "zone": "ZONE_OPELUCID_CITY_10",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 6648,
                 "y": 0,

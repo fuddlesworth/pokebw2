@@ -38,7 +38,7 @@
             "zone": "ZONE_UNDELLA_TOWN_GATE",
             "warp": 0,
             "unk4": 0,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 12056,
                 "y": 65456,

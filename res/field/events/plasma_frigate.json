@@ -540,7 +540,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 296,
                 "y": 0,
@@ -554,7 +554,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_7",
             "warp": 0,
             "unk4": 1,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 280,
                 "y": 0,
@@ -568,7 +568,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_7",
             "warp": 1,
             "unk4": 2,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 280,
                 "y": 0,
@@ -582,7 +582,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_12",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 296,
                 "y": 0,
@@ -596,7 +596,7 @@
             "zone": "ZONE_PWT",
             "warp": 3,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 136,
                 "y": 0,
@@ -610,7 +610,7 @@
             "zone": "ZONE_PLASMA_FRIGATE_3",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 296,
                 "y": 0,
@@ -624,7 +624,7 @@
             "zone": "ZONE_ROUTE_21",
             "warp": 2,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 136,
                 "y": 0,
@@ -638,7 +638,7 @@
             "zone": "ZONE_P2_LABORATORY",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 136,
                 "y": 0,

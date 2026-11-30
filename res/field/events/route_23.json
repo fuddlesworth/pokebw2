@@ -1044,7 +1044,7 @@
             "zone": "ZONE_VICTORY_ROAD",
             "warp": 2,
             "unk4": 2,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 9912,
                 "y": 119,
@@ -1058,7 +1058,7 @@
             "zone": "ZONE_GIANT_CHASM_2",
             "warp": 4,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 10632,
                 "y": 65504,
@@ -1072,7 +1072,7 @@
             "zone": "ZONE_ROUTE_23_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10600,
                 "y": 0,
@@ -1086,7 +1086,7 @@
             "zone": "ZONE_ROUTE_23_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10680,
                 "y": 0,

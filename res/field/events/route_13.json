@@ -834,7 +834,7 @@
             "zone": "ZONE_ROUTE_13_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10312,
                 "y": 65456,
@@ -848,7 +848,7 @@
             "zone": "ZONE_UNDELLA_GATE",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 12040,
                 "y": 65456,
@@ -862,7 +862,7 @@
             "zone": "ZONE_ROUTE_13_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 10840,
                 "y": 65456,

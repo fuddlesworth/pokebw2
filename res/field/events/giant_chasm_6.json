@@ -236,7 +236,7 @@
             "zone": "ZONE_GIANT_CHASM_5",
             "warp": 2,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 248,
                 "y": 0,

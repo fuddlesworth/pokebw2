@@ -7,7 +7,7 @@
             "zone": "ZONE_ROUTE_5_GATE",
             "warp": 1,
             "unk4": 3,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 3384,
                 "y": 0,
@@ -21,7 +21,7 @@
             "zone": "ZONE_DRIFTVEIL_CITY_GATE",
             "warp": 0,
             "unk4": 4,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 712,
                 "y": 0,

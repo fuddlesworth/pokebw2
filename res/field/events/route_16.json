@@ -383,7 +383,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_7",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 8056,
                 "y": 0,
@@ -397,7 +397,7 @@
             "zone": "ZONE_NIMBASA_GATE_GATE_2",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 7272,
                 "y": 0,
@@ -411,7 +411,7 @@
             "zone": "ZONE_LOSTLORN_FOREST",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 7736,
                 "y": 0,

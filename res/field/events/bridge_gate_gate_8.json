@@ -105,7 +105,7 @@
             "zone": "ZONE_UNDELLA_TOWN",
             "warp": 2,
             "unk4": 1,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 88,
                 "y": 12,
@@ -119,7 +119,7 @@
             "zone": "ZONE_MARINE_TUBE",
             "warp": 0,
             "unk4": 2,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 424,
                 "y": 65524,

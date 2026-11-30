@@ -1190,7 +1190,8 @@ and `tools/data/area_data.py` packs them. Both versions have the same matrices a
 
 An area's lights are a lighting set, `res/lighting/field/<set>.json` (`a/0/6/0`, `ARCID_LIGHTS_FIELD`), by its
 `FIELD_LIGHTS_*` constant of `generated/field_lights.txt`, named after the first area that names each;
-the battles' are `res/lighting/battle/<n>.json` (`a/0/6/1`). A set is the periods of the day, which
+the weathers' are `res/lighting/battle/<set>.json` (`a/0/6/1`, `ARCID_LIGHTS_BATTLE`), by their `WEATHER_LIGHTS_*`
+constants of `generated/weather_lights.txt`, which `sWeatherLightIds` gives each weather. A set is the periods of the day, which
 `FieldLight_FlushCore` applies in turn: when each ends (an hour of the season's table and minutes after it), the four
 lights (on or off, color and direction in 4096ths), the materials' diffuse, ambient, specular and emission colors, the
 fog's color and the color the screen clears to. Colors are 0 to 31 per component. `tools/data/light_data.py`
@@ -1235,7 +1236,8 @@ versions. A zone's header names its camera setup, `setups/<setup>.json` after it
 clipping planes, depth buffer mode, and whether it follows the player at an offset or looks at a point. Its `cam_bound`
 names a boundary set, `boundaries/<boundary>.json` after its `CAMERA_BOUNDARY_*` constant (`a/1/0/9`), or null for none: up to four rectangles and circles on the X-Z
 plane that keep the camera's target or eye inside them, or out of a rectangle (`FieldCameraBoundary_LoadFile`). A warp's
-transition type from `WARP_TRANSITION_CAMERA` (7) on has an entrance camera, `entrances/<n>.json` (`a/1/7/7`), where the
+transition type from `WARP_TRANSITION_CAMERA` (7) on has an entrance camera, `entrances/<camera>.json` (`a/1/7/7`), by its `ENTRANCE_CAMERA_*` constant of
+`generated/entrance_cameras.txt`, named after the zone its warps lead to, where the
 camera moves as the player goes in or comes out (`entrance_camera.c`). Distances and positions are in whole units,
 except the setups' clipping planes and target and the circles, which are in 4096ths; angles are in 65536ths of a turn.
 `setup.schema.json`, `boundary.schema.json` and `entrance.schema.json` describe the fields.
@@ -1495,7 +1497,8 @@ second of a pair (`script_trainer_script.c`); and 0 for none.
 ```
 
 An event is at a `grid` position or, in a zone with rails, a `rail` one. A warp names the zone it leads to and the warp
-of that zone it arrives at, and an NPC the direction it faces (`DIR_*`), its move code (`MOVE_CODE_*` of `constants/move_codes.h`,
+of that zone it arrives at, its transition (`WARP_TRANSITION_*` of `constants/warp_transitions.h`, or its
+`ENTRANCE_CAMERA_*`), and an NPC the direction it faces (`DIR_*`), its move code (`MOVE_CODE_*` of `constants/move_codes.h`,
 such as a random walk) and its event type (`ACTOR_EVENT_TYPE_*` of `constants/actor_event_types.h`, such as a
 Trainer that sees the way it faces). An NPC's spawn flag and a trigger's variable
 are written by name where the constant lists have one, and otherwise as their IDs in hex, as `"0x4176"`, as IDs are

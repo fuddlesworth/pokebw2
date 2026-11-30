@@ -250,7 +250,7 @@
             "zone": "ZONE_CHARGESTONE_CAVE_3",
             "warp": 3,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 152,
                 "y": 0,

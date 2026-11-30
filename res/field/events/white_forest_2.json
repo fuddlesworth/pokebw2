@@ -84,7 +84,7 @@
             "zone": "ZONE_WHITE_FOREST",
             "warp": 3,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 88,
                 "y": 0,

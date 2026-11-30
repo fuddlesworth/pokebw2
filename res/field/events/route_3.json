@@ -816,7 +816,7 @@
             "zone": "ZONE_NACRENE_GATE",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 10856,
                 "y": 0,
@@ -830,7 +830,7 @@
             "zone": "ZONE_ROUTE_3_2",
             "warp": 2,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 11848,
                 "y": 16,
@@ -844,7 +844,7 @@
             "zone": "ZONE_ROUTE_3_3",
             "warp": 2,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 11992,
                 "y": 16,
@@ -858,7 +858,7 @@
             "zone": "ZONE_WELLSPRING_CAVE",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 10872,
                 "y": 16,

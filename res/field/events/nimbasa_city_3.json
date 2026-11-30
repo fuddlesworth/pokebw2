@@ -160,7 +160,7 @@
             "zone": "ZONE_NIMBASA_CITY",
             "warp": 3,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 168,
                 "y": 0,
@@ -174,7 +174,7 @@
             "zone": 65535,
             "warp": 65535,
             "unk4": 2,
-            "transition": 5,
+            "transition": "WARP_TRANSITION_WARP_PAD",
             "grid": {
                 "x": 184,
                 "y": 65504,
@@ -188,7 +188,7 @@
             "zone": "ZONE_NIMBASA_CITY_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 184,
                 "y": 32,

@@ -203,7 +203,7 @@
             "zone": "ZONE_NUVEMA_TOWN_2",
             "warp": 1,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 152,
                 "y": 0,

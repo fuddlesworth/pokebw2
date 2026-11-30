@@ -699,7 +699,7 @@
             "zone": "ZONE_VIRBANK_GATE",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2968,
                 "y": 0,
@@ -713,7 +713,7 @@
             "zone": "ZONE_CAVE_OF_BEING",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2200,
                 "y": 32,

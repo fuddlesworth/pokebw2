@@ -7,7 +7,7 @@
             "zone": "ZONE_VICTORY_ROAD_16",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 1,
                 "front": 1,
@@ -21,7 +21,7 @@
             "zone": 65535,
             "warp": 65535,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 0,
                 "front": 2,

@@ -446,7 +446,7 @@
             "zone": "ZONE_ROUTE_8",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 472,
                 "y": 0,

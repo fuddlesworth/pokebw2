@@ -7,7 +7,7 @@
             "zone": "ZONE_LIBERTY_GARDEN_2",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 56,
                 "y": 0,

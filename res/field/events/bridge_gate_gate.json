@@ -114,7 +114,7 @@
             "zone": "ZONE_SKYARROW_BRIDGE",
             "warp": 1,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 136,
                 "y": 0,
@@ -128,7 +128,7 @@
             "zone": "ZONE_CASTELIA_CITY",
             "warp": 9,
             "unk4": 4,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 24,
                 "y": 0,

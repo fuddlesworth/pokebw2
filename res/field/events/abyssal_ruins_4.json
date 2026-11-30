@@ -7,7 +7,7 @@
             "zone": "ZONE_ABYSSAL_RUINS_5",
             "warp": 1,
             "unk4": 2,
-            "transition": 36,
+            "transition": "ENTRANCE_CAMERA_CASTELIA_CITY",
             "rail": {
                 "component": 3,
                 "front": 4,

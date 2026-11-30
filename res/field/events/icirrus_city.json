@@ -535,7 +535,7 @@
             "zone": "ZONE_ICIRRUS_CITY_4",
             "warp": 1,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2936,
                 "y": 48,
@@ -549,7 +549,7 @@
             "zone": "ZONE_ICIRRUS_CITY_POKEMON_CENTER",
             "warp": 1,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2952,
                 "y": 48,
@@ -563,7 +563,7 @@
             "zone": "ZONE_ICIRRUS_CITY_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2968,
                 "y": 48,
@@ -577,7 +577,7 @@
             "zone": "ZONE_ICIRRUS_CITY_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2744,
                 "y": 48,
@@ -591,7 +591,7 @@
             "zone": "ZONE_TWIST_MOUNTAIN_5",
             "warp": 3,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2728,
                 "y": 0,
@@ -605,7 +605,7 @@
             "zone": "ZONE_ICIRRUS_CITY_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 2712,
                 "y": 48,
@@ -619,7 +619,7 @@
             "zone": "ZONE_ICIRRUS_CITY_5",
             "warp": 1,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 3368,
                 "y": 0,

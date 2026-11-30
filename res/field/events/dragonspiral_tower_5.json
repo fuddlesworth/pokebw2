@@ -46,7 +46,7 @@
             "zone": "ZONE_DRAGONSPIRAL_TOWER_4",
             "warp": 1,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 0,
                 "front": 1,
@@ -60,7 +60,7 @@
             "zone": "ZONE_DRAGONSPIRAL_TOWER_6",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 4,
                 "front": 1,

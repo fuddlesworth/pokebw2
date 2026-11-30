@@ -689,7 +689,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_4",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 40,
                 "y": 0,
@@ -703,7 +703,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_5",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1496,
                 "y": 0,
@@ -717,7 +717,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "rail": {
                 "component": 3,
                 "front": 3,
@@ -731,7 +731,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "rail": {
                 "component": 8,
                 "front": 13,
@@ -745,7 +745,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "rail": {
                 "component": 14,
                 "front": 3,
@@ -759,7 +759,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE_7",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "rail": {
                 "component": 12,
                 "front": 2,
@@ -773,7 +773,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "rail": {
                 "component": 10,
                 "front": 2,
@@ -787,7 +787,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "rail": {
                 "component": 5,
                 "front": 3,
@@ -801,7 +801,7 @@
             "zone": "ZONE_VILLAGE_BRIDGE_9",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 488,
                 "y": 0,

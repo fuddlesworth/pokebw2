@@ -459,7 +459,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_2",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 3912,
                 "y": 0,
@@ -473,7 +473,7 @@
             "zone": "ZONE_MOOR_OF_ICIRRUS",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 3736,
                 "y": 0,

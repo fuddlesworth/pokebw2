@@ -27,7 +27,7 @@
             "zone": "ZONE_ROUTE_4_9",
             "warp": 0,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 168,
                 "y": 0,

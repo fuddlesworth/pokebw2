@@ -280,7 +280,7 @@
             "zone": "ZONE_RELIC_CASTLE",
             "warp": 1,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 424,
                 "y": 0,
@@ -294,7 +294,7 @@
             "zone": "ZONE_RELIC_CASTLE",
             "warp": 0,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 296,
                 "y": 0,

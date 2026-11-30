@@ -266,7 +266,7 @@
             "zone": "ZONE_NUVEMA_TOWN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12520,
                 "y": 0,
@@ -280,7 +280,7 @@
             "zone": "ZONE_NUVEMA_TOWN_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12424,
                 "y": 0,
@@ -294,7 +294,7 @@
             "zone": "ZONE_NUVEMA_TOWN_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12600,
                 "y": 0,
@@ -308,7 +308,7 @@
             "zone": "ZONE_NUVEMA_TOWN_LAB",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12440,
                 "y": 0,

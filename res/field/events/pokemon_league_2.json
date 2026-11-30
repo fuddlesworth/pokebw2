@@ -18,7 +18,7 @@
             "zone": 65535,
             "warp": 65535,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 488,
                 "y": 8,
@@ -32,7 +32,7 @@
             "zone": "ZONE_POKEMON_LEAGUE_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 38,
+            "transition": "ENTRANCE_CAMERA_POKEMON_LEAGUE_5",
             "rail": {
                 "component": 1,
                 "front": 5,
@@ -46,7 +46,7 @@
             "zone": "ZONE_POKEMON_LEAGUE_7",
             "warp": 0,
             "unk4": 2,
-            "transition": 41,
+            "transition": "ENTRANCE_CAMERA_POKEMON_LEAGUE_7",
             "rail": {
                 "component": 8,
                 "front": 5,
@@ -60,7 +60,7 @@
             "zone": "ZONE_POKEMON_LEAGUE_8",
             "warp": 0,
             "unk4": 2,
-            "transition": 42,
+            "transition": "ENTRANCE_CAMERA_POKEMON_LEAGUE_8",
             "rail": {
                 "component": 6,
                 "front": 3,
@@ -74,7 +74,7 @@
             "zone": "ZONE_POKEMON_LEAGUE_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 39,
+            "transition": "ENTRANCE_CAMERA_POKEMON_LEAGUE_6",
             "rail": {
                 "component": 3,
                 "front": 3,

@@ -503,7 +503,7 @@
             "zone": "ZONE_CLAY_TUNNEL_2",
             "warp": 1,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 248,
                 "y": 0,
@@ -517,7 +517,7 @@
             "zone": "ZONE_CLAY_TUNNEL_3",
             "warp": 2,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 456,
                 "y": 0,
@@ -531,7 +531,7 @@
             "zone": "ZONE_CLAY_TUNNEL_3",
             "warp": 1,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 584,
                 "y": 0,
@@ -545,7 +545,7 @@
             "zone": "ZONE_UNDERGROUND_RUINS",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 456,
                 "y": 0,
@@ -559,7 +559,7 @@
             "zone": "ZONE_TWIST_MOUNTAIN_6",
             "warp": 1,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 152,
                 "y": 0,

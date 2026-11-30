@@ -370,7 +370,7 @@
             "zone": "ZONE_FLOCCESY_TOWN_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 1688,
                 "y": 16,
@@ -384,7 +384,7 @@
             "zone": "ZONE_FLOCCESY_TOWN_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 1880,
                 "y": 16,
@@ -398,7 +398,7 @@
             "zone": "ZONE_FLOCCESY_TOWN_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 1960,
                 "y": 16,
@@ -412,7 +412,7 @@
             "zone": "ZONE_FLOCCESY_TOWN_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 1720,
                 "y": 32,
@@ -426,7 +426,7 @@
             "zone": "ZONE_PLEDGE_GROVE",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1880,
                 "y": 32,

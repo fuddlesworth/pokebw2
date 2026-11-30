@@ -65,7 +65,7 @@
             "zone": "ZONE_ASPERTIA_CITY",
             "warp": 6,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 88,
                 "y": 0,
@@ -79,7 +79,7 @@
             "zone": "ZONE_ASPERTIA_CITY_8",
             "warp": 0,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 120,
                 "y": 0,

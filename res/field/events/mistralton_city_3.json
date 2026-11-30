@@ -217,7 +217,7 @@
             "zone": "ZONE_MISTRALTON_CITY",
             "warp": 3,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 216,
                 "y": 0,
@@ -231,7 +231,7 @@
             "zone": "ZONE_MISTRALTON_CITY",
             "warp": 3,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 232,
                 "y": 0,
@@ -245,7 +245,7 @@
             "zone": "ZONE_MISTRALTON_CITY",
             "warp": 3,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 248,
                 "y": 0,

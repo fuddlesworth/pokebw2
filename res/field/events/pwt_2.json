@@ -418,7 +418,7 @@
             "zone": "ZONE_PWT",
             "warp": 0,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 232,
                 "y": 0,
@@ -432,7 +432,7 @@
             "zone": "ZONE_PWT_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 232,
                 "y": 0,

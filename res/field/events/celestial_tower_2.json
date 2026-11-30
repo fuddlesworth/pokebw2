@@ -155,7 +155,7 @@
             "zone": "ZONE_ROUTE_7",
             "warp": 0,
             "unk4": 1,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 248,
                 "y": 0,
@@ -169,7 +169,7 @@
             "zone": "ZONE_CELESTIAL_TOWER_3",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "rail": {
                 "component": 0,
                 "front": 23,

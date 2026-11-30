@@ -547,7 +547,7 @@
             "zone": "ZONE_STRANGE_HOUSE",
             "warp": 1,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 56,
                 "y": 0,
@@ -561,7 +561,7 @@
             "zone": "ZONE_STRANGE_HOUSE_3",
             "warp": 2,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 456,
                 "y": 0,

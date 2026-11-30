@@ -38,7 +38,7 @@
             "zone": "ZONE_TUBELINE_BRIDGE_GATE",
             "warp": 1,
             "unk4": 0,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 5384,
                 "y": 0,
@@ -52,7 +52,7 @@
             "zone": "ZONE_OPELUCID_CITY_GATE",
             "warp": 0,
             "unk4": 3,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 5992,
                 "y": 0,

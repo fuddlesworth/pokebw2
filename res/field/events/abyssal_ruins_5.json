@@ -540,7 +540,7 @@
             "zone": "ZONE_ABYSSAL_RUINS",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1384,
                 "y": 48,
@@ -554,7 +554,7 @@
             "zone": "ZONE_ABYSSAL_RUINS_4",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1096,
                 "y": 48,
@@ -568,7 +568,7 @@
             "zone": "ZONE_ABYSSAL_RUINS_2",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 88,
                 "y": 48,
@@ -582,7 +582,7 @@
             "zone": "ZONE_ABYSSAL_RUINS_3",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 2248,
                 "y": 48,

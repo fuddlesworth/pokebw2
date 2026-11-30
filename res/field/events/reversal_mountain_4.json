@@ -602,7 +602,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_2",
             "warp": 0,
             "unk4": 4,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 72,
                 "y": 0,
@@ -616,7 +616,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_6",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 136,
                 "y": 32,
@@ -630,7 +630,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_3",
             "warp": 0,
             "unk4": 1,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 1256,
                 "y": 32,
@@ -644,7 +644,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 648,
                 "y": 0,
@@ -658,7 +658,7 @@
             "zone": "ZONE_REVERSAL_MOUNTAIN_7",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1464,
                 "y": 0,

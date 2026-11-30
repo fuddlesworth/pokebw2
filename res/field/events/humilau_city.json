@@ -533,7 +533,7 @@
             "zone": "ZONE_HUMILAU_CITY_POKEMON_CENTER",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12408,
                 "y": 65456,
@@ -547,7 +547,7 @@
             "zone": "ZONE_HUMILAU_CITY_GYM",
             "warp": 0,
             "unk4": 2,
-            "transition": 64,
+            "transition": "ENTRANCE_CAMERA_HUMILAU_CITY_GYM",
             "grid": {
                 "x": 12536,
                 "y": 65472,
@@ -561,7 +561,7 @@
             "zone": "ZONE_HUMILAU_CITY_2",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12728,
                 "y": 65480,
@@ -575,7 +575,7 @@
             "zone": "ZONE_HUMILAU_CITY_3",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12440,
                 "y": 65480,
@@ -589,7 +589,7 @@
             "zone": "ZONE_HUMILAU_CITY_4",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12472,
                 "y": 65480,
@@ -603,7 +603,7 @@
             "zone": "ZONE_HUMILAU_CITY_5",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12760,
                 "y": 65480,
@@ -617,7 +617,7 @@
             "zone": "ZONE_HUMILAU_CITY_6",
             "warp": 0,
             "unk4": 2,
-            "transition": 3,
+            "transition": "WARP_TRANSITION_DOOR",
             "grid": {
                 "x": 12360,
                 "y": 65480,
@@ -631,7 +631,7 @@
             "zone": "ZONE_BRIDGE_GATE_GATE_9",
             "warp": 0,
             "unk4": 3,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 12664,
                 "y": 65472,

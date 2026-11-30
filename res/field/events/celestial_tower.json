@@ -48,7 +48,7 @@
             "zone": "ZONE_CELESTIAL_TOWER_5",
             "warp": 1,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 344,
                 "y": 80,

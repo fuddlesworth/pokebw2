@@ -78,7 +78,7 @@
                     },
                     "warp": { "$ref": "#/$defs/u16", "description": "The warp of that zone it leads to" },
                     "unk4": { "$ref": "#/$defs/u8" },
-                    "transition": { "$ref": "#/$defs/u8" },
+                    "transition": { "type": [ "string", "integer" ], "minimum": 0, "maximum": 255, "description": "The transition type, a WARP_TRANSITION_* constant (constants/warp_transitions.h), or from WARP_TRANSITION_CAMERA on the entrance camera, an ENTRANCE_CAMERA_* constant (generated/entrance_cameras.txt)" },
                     "grid": {
                         "type": "object", "additionalProperties": false,
                         "required": [ "x", "y", "z", "width", "height", "unk0a" ],

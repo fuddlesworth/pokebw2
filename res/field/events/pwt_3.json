@@ -7,7 +7,7 @@
             "zone": "ZONE_PWT_2",
             "warp": 1,
             "unk4": 3,
-            "transition": 1,
+            "transition": "WARP_TRANSITION_MAT",
             "grid": {
                 "x": 680,
                 "y": 0,

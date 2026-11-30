@@ -555,7 +555,7 @@
             "zone": "ZONE_CHARGESTONE_CAVE",
             "warp": 0,
             "unk4": 1,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 120,
                 "y": 0,
@@ -569,7 +569,7 @@
             "zone": "ZONE_MISTRALTON_CITY",
             "warp": 5,
             "unk4": 2,
-            "transition": 4,
+            "transition": "WARP_TRANSITION_WALK_IN",
             "grid": {
                 "x": 1208,
                 "y": 0,
@@ -583,7 +583,7 @@
             "zone": "ZONE_CHARGESTONE_CAVE_3",
             "warp": 1,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 1064,
                 "y": 0,
@@ -597,7 +597,7 @@
             "zone": "ZONE_CHARGESTONE_CAVE_3",
             "warp": 0,
             "unk4": 3,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 360,
                 "y": 0,
@@ -611,7 +611,7 @@
             "zone": "ZONE_CHARGESTONE_CAVE_3",
             "warp": 2,
             "unk4": 4,
-            "transition": 2,
+            "transition": "WARP_TRANSITION_WALK_IN_2",
             "grid": {
                 "x": 888,
                 "y": 0,

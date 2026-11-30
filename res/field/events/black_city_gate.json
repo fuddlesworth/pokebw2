@@ -86,7 +86,7 @@
             "zone": "ZONE_ROUTE_15_GATE",
             "warp": 1,
             "unk4": 0,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 184,
                 "y": 0,
@@ -100,7 +100,7 @@
             "zone": "ZONE_ROUTE_14_GATE",
             "warp": 0,
             "unk4": 0,
-            "transition": 6,
+            "transition": "WARP_TRANSITION_GATE",
             "grid": {
                 "x": 824,
                 "y": 0,
