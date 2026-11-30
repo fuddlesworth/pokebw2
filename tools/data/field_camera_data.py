@@ -6,10 +6,12 @@ from them, which the build does.
     field_camera_data.py dump extract/b2_us/files res/field/cameras
     field_camera_data.py pack res/field/cameras SETUPS BOUNDARIES ENTRANCES
 
-- setups/<n>.json is camera setup n, the zone's "camera" (res/field/zones/), which FieldCamera_CoordsLoadDefaults
-  applies: ARCID_FIELD_CAMERA_DEFAULT's one file holds them in order.
-- boundaries/<n>.json is boundary set n, the zone's "cam_bound": the rectangles and circles that keep the camera's
-  target or eye inside or out of them, which FieldCameraBoundary_LoadFile reads, up to four.
+- setups/<setup>.json is a camera setup, named after its constant in generated/camera_setups.txt, a zone's "camera"
+  (res/field/zones/), which FieldCamera_CoordsLoadDefaults applies: ARCID_FIELD_CAMERA_DEFAULT's one file holds them
+  in that list's order.
+- boundaries/<boundary>.json is a boundary set, named after its constant in generated/camera_boundaries.txt, a zone's
+  "cam_bound": the rectangles and circles that keep the camera's target or eye inside or out of them, which
+  FieldCameraBoundary_LoadFile reads, up to four.
 - entrances/<n>.json is the entrance camera of transition type n, a warp's "transition" (res/field/events/), from
   WARP_TRANSITION_CAMERA (7) on: where the camera moves to as the player goes in or comes out (entrance_camera.c).
 
@@ -22,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.data.datajson import DataError, label, load, load_schema, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVES = {"setups": "a/0/5/9", "boundaries": "a/1/0/9", "entrances": "a/1/7/7"}
@@ -127,11 +130,12 @@ def entrance_bytes(transition: int, data: dict) -> bytes:
 
 def dump(files: Path, output: Path):
     setups = list(SETUP.iter_unpack(read_narc((files / ARCHIVES["setups"]).read_bytes())[0]))
-    for i, values in enumerate(setups):
-        write(output / "setups" / f"{i:03d}.json", setup_json(values))
+    for path, values in zip(ordered_files("camera_setups", "CAMERA_SETUP_", output / "setups", ".json"), setups):
+        write(path, setup_json(values))
     boundaries = read_narc((files / ARCHIVES["boundaries"]).read_bytes())
-    for i, data in enumerate(boundaries):
-        write(output / "boundaries" / f"{i:03d}.json", boundary_json(data))
+    paths = ordered_files("camera_boundaries", "CAMERA_BOUNDARY_", output / "boundaries", ".json")
+    for path, data in zip(paths, boundaries):
+        write(path, boundary_json(data))
     entrances = read_narc((files / ARCHIVES["entrances"]).read_bytes())
     for i, data in enumerate(entrances):
         write(output / "entrances" / f"{FIRST_ENTRANCE + i:03d}.json", entrance_json(i, data))
@@ -146,11 +150,20 @@ def numbered(directory: Path, first: int = 0) -> list[Path]:
     return paths
 
 
+def listed(name: str, prefix: str, directory: Path) -> list[Path]:
+    """The files named after a list's constants, in its order, which must be all the directory's."""
+    paths = ordered_files(name, prefix, directory, ".json")
+    others = set(directory.glob("*.json")) - set(paths)
+    if others or not all(path.exists() for path in paths):
+        raise DataError(f"{label(directory)}: the files are not those of generated/{name}.txt")
+    return paths
+
+
 def pack(root: Path, outputs: list[Path]):
     schemas = {kind: load_schema(root / f"{kind}.schema.json") for kind in ("setup", "boundary", "entrance")}
-    setups = b"".join(SETUP.pack(*setup_values(load(path, schemas["setup"]))) for path in numbered(root / "setups"))
+    setups = b"".join(SETUP.pack(*setup_values(load(path, schemas["setup"]))) for path in listed("camera_setups", "CAMERA_SETUP_", root / "setups"))
     boundaries = [boundary_bytes(load(path, schemas["boundary"]), label(path))
-                  for path in numbered(root / "boundaries")]
+                  for path in listed("camera_boundaries", "CAMERA_BOUNDARY_", root / "boundaries")]
     entrances = [entrance_bytes(int(path.stem), load(path, schemas["entrance"]))
                  for path in numbered(root / "entrances", FIRST_ENTRANCE)]
     for output, members in zip(outputs, ([setups], boundaries, entrances)):

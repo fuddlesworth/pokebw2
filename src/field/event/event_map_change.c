@@ -3,6 +3,7 @@
 #include "communication/union/union_main.h"
 #include "constants/arc.h"
 #include "constants/flags.h"
+#include "constants/npc_caches.h"
 #include "constants/sound.h"
 #include "constants/vars.h"
 #include "constants/zones.h"
@@ -363,7 +364,7 @@ GameEventReturnCode EventFieldContinue_Callback(GameEvent *event, u32 *state, vo
             UpdateWeatherToDefault(gameData, work->zoneId);
             cacheIdx = GetZoneNPCInfoCacheIdx(work->zoneId);
             mmSystem = GameData_GetMMSystem(gameData);
-            if (cacheIdx < 24) {
+            if (cacheIdx < NPC_CACHE_NONE) {
                 LoadMModelSystemInfoCache(mmSystem, cacheIdx);
             } else {
                 FieldActorSystem_ClearCache(mmSystem);
@@ -1602,7 +1603,7 @@ void FieldMapControl_InitSpawn(GameSystem *gsys, ZoneSpawnInfo *next) {
 
     cacheIdx = GetZoneNPCInfoCacheIdx(spawn.zoneId);
     mmSystem = GameData_GetMMSystem(gameData);
-    if (cacheIdx < 24) {
+    if (cacheIdx < NPC_CACHE_NONE) {
         LoadMModelSystemInfoCache(mmSystem, cacheIdx);
     } else {
         FieldActorSystem_ClearCache(mmSystem);

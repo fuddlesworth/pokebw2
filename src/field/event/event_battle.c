@@ -6,6 +6,7 @@
 #include "battle/battle_proc.h"
 #include "battle/battle_result.h"
 #include "constants/battle.h"
+#include "constants/battle_bgs.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "constants/sound.h"
@@ -396,7 +397,7 @@ GameEvent *EventCaptureDemo_Create(GameSystem *gsys, Field *field, HeapID heapId
     PokemonParty_AddPkm(enemyParty, pkm);
     SaveBattleFieldStatus(&status, gameData, field);
     status.terrain = 5;
-    status.bgId = 1;
+    status.bgId = BATTLE_BG_GRASS_SEASONAL;
     BattleSetup_SetCaptureDemo(setup, gameData, party, enemyParty, &status, heapId);
     GFL_HeapFree(pkm);
     GFL_HeapFree(enemyParty);

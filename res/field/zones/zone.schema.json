@@ -12,7 +12,7 @@
     "properties": {
         "$schema": { "type": "string", "description": "This schema, for editors" },
         "map_type": { "$ref": "#/$defs/u8", "description": "GetZoneMapType" },
-        "npc_cache": { "$ref": "#/$defs/u8", "description": "The NPC info cache index" },
+        "npc_cache": { "type": [ "string", "integer" ], "x-constant": "NPC_CACHE_", "minimum": 0, "maximum": 255, "description": "The NPC info cache, an NPC_CACHE_* constant (generated/npc_caches.txt), NPC_CACHE_NONE for none" },
         "area": { "type": [ "string", "integer" ], "x-constant": "AREA_", "minimum": 0, "maximum": 65535, "description": "The area, an AREA_* constant (generated/areas.txt): its textures and buildings" },
         "matrix": { "type": "string", "x-constant": "MAP_MATRIX_", "description": "The map matrix, a MAP_MATRIX_* constant, res/field/matrices/<name>.json" },
         "scripts": {
@@ -57,14 +57,14 @@
             "description": "The place, a PLACE_* constant, whose name res/field/places/ has"
         },
         "place_display": { "type": "integer", "minimum": 0, "maximum": 63, "description": "How the place name is shown" },
-        "weather": { "type": "integer", "minimum": 0, "maximum": 63, "description": "The default weather" },
+        "weather": { "type": [ "string", "integer" ], "x-constant": "WEATHER_", "minimum": 0, "maximum": 63, "description": "The default weather, a WEATHER_* constant (constants/weather.h)" },
         "projection": {
             "type": "integer", "minimum": 0, "maximum": 7,
             "description": "ZoneData_GetObjectProjectionMatrixType"
         },
-        "camera": { "type": "integer", "minimum": 0, "maximum": 127, "description": "The default camera" },
+        "camera": { "type": [ "string", "integer" ], "x-constant": "CAMERA_SETUP_", "minimum": 0, "maximum": 127, "description": "The camera setup, a CAMERA_SETUP_* constant (generated/camera_setups.txt)" },
         "transition": { "type": "integer", "minimum": 0, "maximum": 31, "description": "The effect of entering the map" },
-        "battle_bg": { "type": "integer", "minimum": 0, "maximum": 31, "description": "The battle background" },
+        "battle_bg": { "type": [ "string", "integer" ], "x-constant": "BATTLE_BG_", "minimum": 0, "maximum": 31, "description": "The battle background type, a BATTLE_BG_* constant (generated/battle_bgs.txt)" },
         "cycling": { "type": "boolean", "description": "Whether the zone allows cycling" },
         "escape_rope": { "type": "boolean", "description": "Whether the zone allows Escape Rope" },
         "fly_from": { "type": "boolean", "description": "Whether the player can fly from the zone" },
@@ -74,8 +74,8 @@
             "type": "boolean",
             "description": "Left out, as in every zone, it is set; nothing reads it"
         },
-        "cam_bound": { "$ref": "#/$defs/u16", "description": "The camera boundary, 65535 for none" },
-        "name_icon": { "type": "integer", "minimum": 0, "maximum": 8191, "description": "The icon of the place name" },
+        "cam_bound": { "type": [ "string", "integer", "null" ], "x-constant": "CAMERA_BOUNDARY_", "minimum": 0, "maximum": 65534, "description": "The camera boundary set, a CAMERA_BOUNDARY_* constant (generated/camera_boundaries.txt), or null for none" },
+        "name_icon": { "type": [ "string", "integer" ], "x-constant": "NARC_FIELD_PLACE_NAME_ICON_", "minimum": 0, "maximum": 8191, "description": "The icon beside the place name, the first member of its files in the banner's archive, a NARC_FIELD_PLACE_NAME_ICON_*_NANR constant (generated/narc_field_place_name.txt)" },
         "easy_level": { "type": "integer", "minimum": 0, "maximum": 7, "description": "The level adjustment of Easy Mode" },
         "fly": {
             "type": "object", "additionalProperties": false, "required": [ "x", "y", "z" ],

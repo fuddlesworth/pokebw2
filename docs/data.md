@@ -154,8 +154,18 @@ SPECIES_IVYSAUR
 `tools/data/gen_constants.py` writes the headers, and its `load()` and `header_text()` give the scripts the same
 constants without a build. The lists were written once from the game's own text, and from the sound archive's symbols,
 by `tools/data/make_constants.py`, which can write them again; constants the game has no text for, such as
-`ITEM_LAST` or `TYPE_NULL`, were added by hand. Constants whose names come from the code rather than from the game's
-data, such as the battle and field script constants, stay hand-written headers in `include/constants/`.
+`ITEM_LAST` or `TYPE_NULL`, were added by hand. A list in `generated/` names the game's data: the entries of an
+archive or a table, whose files are often named after them, wherever their names come from, the game's text, the data
+that points at them or the code that loads them (`battle_view_effects.txt`, `tr_ai_scripts.txt`). Constants of the
+code's own, such as the battle and field script constants, the actors' move codes and event types (`move_codes.h`,
+`actor_event_types.h`) and the weathers (`weather.h`), stay hand-written headers in `include/constants/`. The data's
+JSON can use both by name.
+
+What a zone's header points at has a list each, named after the first zone that names each entry, or its number where
+none does: its NPC info cache (`npc_caches.txt`, `NPC_CACHE_NONE` for none), its camera setup (`camera_setups.txt`,
+`CAMERA_SETUP_DEFAULT`, `CAMERA_SETUP_POKEMON_CENTER`), its camera boundary set (`camera_boundaries.txt`) and its battle
+background type (`battle_bgs.txt`, named after the kind of place that has each, such as `BATTLE_BG_CAVE`), and its place
+name icon is a member of `narc_field_place_name.txt`.
 
 Zones are named after their place name, which most zones share with others: the one the player can fly from, or else
 the first, gets the place name alone (`ZONE_CASTELIA_CITY`); a Pokémon Center, gate, lab or gym, told by its music,
@@ -861,7 +871,9 @@ and the code that reads it.
 
 A header names the zone's map, its scripts and script messages, its music (`SEQ_*`, or one for each season), its wild
 encounter table (an `ENCOUNTERS_*` constant, or null), the zone it belongs to, its place (`PLACE_*`), its default
-weather and camera, its battle background, what it allows (cycling, Escape Rope, flying from it), and where flying
+weather (`WEATHER_*`) and camera setup (`CAMERA_SETUP_*`), its camera boundaries (`CAMERA_BOUNDARY_*`), its NPC info
+cache (`NPC_CACHE_*`), its battle background (`BATTLE_BG_*`), the icon beside its place name
+(`NARC_FIELD_PLACE_NAME_ICON_*_NANR`), what it allows (cycling, Escape Rope, flying from it), and where flying
 lands. Both versions have the same zone headers.
 
 ## In-game trades
@@ -975,7 +987,7 @@ it, the same in both versions, and `pwt_trainers.schema.json` describes the fiel
 ## Battle backgrounds and regulations
 
 The battle backgrounds' tables (`a/1/5/1`, `ARCID_BATTLE_BG_DATA`) are `res/battle/backgrounds/`, a list for each of
-the archive's files, which `tools/data/battle_bg_data.py` packs. `types.json` is the background types, a zone's
+the archive's files, which `tools/data/battle_bg_data.py` packs. `types.json` is the background types, `BATTLE_BG_*` of `generated/battle_bgs.txt`, a zone's
 `battle_bg` (`BattleViewEffectBgData`, `move_effect/move_effect_battle_view_effect.c`): whether the zone's light lights the battle, whether the season picks
 the variant, and for each of the battle's 20 terrains the field, the backdrop, and the stage, the ground the Pokémon
 stand on, by their places in the other two lists; the stage is also the terrain that Burmy changes its form for.
@@ -1200,7 +1212,7 @@ and `ZONE_LIGHT_TABLE_FILE` in `system/zone/zone_data.c`), the number of fogs an
 
 Twenty-four zones have a weather for each day of the year: `res/field/weather/calendar.json` (`a/0/9/6`,
 `ARCID_CALENDAR`), which `Calendar_GetWeather` (`field/event/event_calendar.c`) reads when the season is the real one, and which gives
-each zone, by its constant, the weather of each day of each month by its `WEATHER_*` name of `system/zone/zone_weather.h`,
+each zone, by its constant, the weather of each day of each month by its `WEATHER_*` name of `constants/weather.h`,
 February with 29 days. A zone it doesn't have keeps its header's weather. The code reads all 24 zones, so the
 calendar has 24. `tools/data/weather_calendar_data.py` packs it, the same in both versions, and
 `calendar.schema.json` describes the fields.
@@ -1212,10 +1224,10 @@ scripts a passer-by of each object code picks from. `tools/data/castelia_rush_da
 versions, and `castelia_rush.schema.json` describes the fields.
 
 The field camera's data is in `res/field/cameras/`, which `tools/data/field_camera_data.py` packs, the same in both
-versions. A zone's header names its camera setup by number, `setups/<n>.json` (the records of `a/0/5/9`'s one file,
+versions. A zone's header names its camera setup, `setups/<setup>.json` after its `CAMERA_SETUP_*` constant (the records of `a/0/5/9`'s one file,
 `FieldCameraDefaults`, which `FieldCamera_CoordsLoadDefaults` applies): its distance, pitch, yaw and field of view,
 clipping planes, depth buffer mode, and whether it follows the player at an offset or looks at a point. Its `cam_bound`
-names a boundary set, `boundaries/<n>.json` (`a/1/0/9`), 65535 for none: up to four rectangles and circles on the X-Z
+names a boundary set, `boundaries/<boundary>.json` after its `CAMERA_BOUNDARY_*` constant (`a/1/0/9`), or null for none: up to four rectangles and circles on the X-Z
 plane that keep the camera's target or eye inside them, or out of a rectangle (`FieldCameraBoundary_LoadFile`). A warp's
 transition type from `WARP_TRANSITION_CAMERA` (7) on has an entrance camera, `entrances/<n>.json` (`a/1/7/7`), where the
 camera moves as the player goes in or comes out (`entrance_camera.c`). Distances and positions are in whole units,
@@ -1413,9 +1425,10 @@ beside its `data.json`: the species, the sex (null for either) and the form that
 `tools/data/walking_pokemon_data.py` packs the table from the codes that have one, in the list's order, the same in
 both versions, and `res/field/actors/walking_pokemon.schema.json` describes the fields.
 
-A zone's header names an NPC info cache by its `"npc_cache"`, `res/field/actors/npc_caches/<n>.json` (`a/0/5/7`),
+A zone's header names an NPC info cache by its `"npc_cache"`, `res/field/actors/npc_caches/<cache>.json` after its
+`NPC_CACHE_*` constant (`a/0/5/7`),
 which the field loads as the player enters the zone (`LoadMModelSystemInfoCache`) and takes the records of its object
-codes from before it reads the model table (`GetNPCMdlInfoForOBJCODE`); a number from 24 on is none. Each cache lists
+codes from before it reads the model table (`GetNPCMdlInfoForOBJCODE`); `NPC_CACHE_NONE` (24), which is empty, and any number after it are none. Each cache lists
 its codes, at most 26, and `tools/data/npc_cache_data.py` writes each code's record into it from its `data.json`, as
 the table has it, so a cache follows its actors. Scripts play an actor's animations by number,
 `res/field/actors/animations/<n>.json` (`a/2/0/0`, `field/actor/actor_animation.c`): curves of a scale, a rotation in
@@ -1474,8 +1487,8 @@ second of a pair (`script_trainer_script.c`); and 0 for none.
 ```
 
 An event is at a `grid` position or, in a zone with rails, a `rail` one. A warp names the zone it leads to and the warp
-of that zone it arrives at, and an NPC the direction it faces (`DIR_*`), its move code (`MOVE_CODE_*` of `generated/move_codes.txt`,
-such as a random walk) and its event type (`ACTOR_EVENT_TYPE_*` of `generated/actor_event_types.txt`, such as a
+of that zone it arrives at, and an NPC the direction it faces (`DIR_*`), its move code (`MOVE_CODE_*` of `constants/move_codes.h`,
+such as a random walk) and its event type (`ACTOR_EVENT_TYPE_*` of `constants/actor_event_types.h`, such as a
 Trainer that sees the way it faces). An NPC's spawn flag and a trigger's variable
 are written by name where the constant lists have one, and otherwise as their IDs in hex, as `"0x4176"`, as IDs are
 read; a file can write any ID that way. The init scripts are a map script table (see [Scripts](scripts.md)): a script by

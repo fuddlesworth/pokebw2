@@ -9,6 +9,7 @@
 #include "battle/battle_result.h"
 #include "constants/arc.h"
 #include "constants/battle.h"
+#include "constants/battle_bgs.h"
 #include "constants/flags.h"
 #include "constants/pokemon.h"
 #include "constants/sound.h"
@@ -380,7 +381,7 @@ static BattleSetup *EventPokestar_CreateFilmSetup(GameSystem *gsys, Field *field
     u32 grade;
 
     ResetBattleFieldStatus(&status);
-    status.bgId = 9;
+    status.bgId = BATTLE_BG_INDOOR;
     status.terrain = 14;
     BattleSetup_SetTrainer1v1Single(setup, gameData, &status, 0, heapId);
     BattleSetup_AllocRecordBuffer(setup, heapId);

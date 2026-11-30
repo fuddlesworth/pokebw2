@@ -6,8 +6,9 @@ does.
     npc_cache_data.py dump extract/b2_us/files res/field/actors/npc_caches
     npc_cache_data.py pack res/field/actors/npc_caches ARCHIVE
 
-<n>.json is cache n, which a zone's header names by its "npc_cache" (res/field/zones/), and LoadMModelSystemInfoCache
-loads when the player enters the zone (event_mapchange.c): the object codes whose records GetNPCMdlInfoForOBJCODE then
+<cache>.json is a cache, named after its constant in generated/npc_caches.txt, which a zone's header names by its
+"npc_cache" (res/field/zones/), and LoadMModelSystemInfoCache loads when the player enters the zone
+(event_map_change.c), except NPC_CACHE_NONE, an empty one: the object codes whose records GetNPCMdlInfoForOBJCODE then
 takes from it instead of the model table (field_actor.c). The cache holds a copy of each code's record of the table
 (a/0/4/7), which the packer writes from res/field/actors/ as field_actor_data.py does, so a cache follows its actors'
 data.json.
@@ -22,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.data import field_actor_data  # noqa: E402
 from tools.data.datajson import DataError, label, load, load_schema, name, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVE = "a/0/5/7"
@@ -62,17 +64,17 @@ def dump(files: Path, output: Path):
     size = field_actor_data.RECORD.size
     records = {struct.unpack_from("<H", table, o)[0]: table[o:o + size] for o in range(4, len(table), size)}
     members = read_narc((files / ARCHIVE).read_bytes())
-    for i, data in enumerate(members):
-        write(output / f"{i:03d}.json", cache_json(data, records))
+    for path, data in zip(ordered_files("npc_caches", "NPC_CACHE_", output, ".json"), members):
+        write(path, cache_json(data, records))
     print(f"wrote {len(members)} NPC info caches to {output}")
 
 
 def pack(root: Path, output: Path):
     schema = load_schema(root.parent / "npc_cache.schema.json")
     records = field_actor_data.table(root.parent)[0]
-    paths = sorted(root.glob("*.json"), key=lambda p: int(p.stem))
-    if [int(p.stem) for p in paths] != list(range(len(paths))):
-        raise DataError(f"{label(root)}: the caches are numbered from 000 without gaps")
+    paths = ordered_files("npc_caches", "NPC_CACHE_", root, ".json")
+    if set(root.glob("*.json")) != set(paths):
+        raise DataError(f"{label(root)}: the caches are not those of generated/npc_caches.txt")
     members = [cache_bytes(load(path, schema), records, label(path)) for path in paths]
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(write_narc(members))

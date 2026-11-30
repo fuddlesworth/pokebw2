@@ -9,7 +9,7 @@ The calendar gives CALENDAR_ZONE_MAX zones a weather for each day of the year (c
 and each zone's CalendarZone, its ZONE_* and the offset of its days in file 0, which has a byte for each of 366 days,
 February with 29, that Calendar_GetDayOfYear counts. A zone the calendar doesn't have keeps its own weather
 (GetZoneEnvFlagsWeather). The file gives each zone's days by month, each day's weather by its WEATHER_* name of
-system/zone/zone_weather.h.
+constants/weather.h.
 
 Both versions have the same file. calendar.schema.json describes the fields.
 """
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, name, value, write  # noqa: E402
+from tools.data.datajson import DataError, label, load, load_schema, name, names, value, write  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ZONE_MAX = 24  # CALENDAR_ZONE_MAX
@@ -27,10 +27,9 @@ MONTHS = {"january": 31, "february": 29, "march": 31, "april": 30, "may": 31, "j
           "september": 30, "october": 31, "november": 30, "december": 31}
 DAYS = sum(MONTHS.values())
 ZONE = struct.Struct("<HH")  # CalendarZone
-# The weathers of system/zone/zone_weather.h
-WEATHERS = ["WEATHER_SUNNY", "WEATHER_FLAKE", "WEATHER_RAIN", "WEATHER_SANDSTORM", "WEATHER_BLIZZARD",
-            "WEATHER_FLUTTER", "WEATHER_THUNDERSTORM", "WEATHER_GUSTY_RAIN", "WEATHER_DIAMOND_DUST", "WEATHER_TINT_9",
-            "WEATHER_ENTRALINK_WHITE", "WEATHER_ENTRALINK_BLACK", "WEATHER_SANDSTORM_2", "WEATHER_ENTRALINK_WHITE_UNVISITED", "WEATHER_ENTRALINK_BLACK_UNVISITED"]
+# The weathers of constants/weather.h, by number
+WEATHERS = [weather for number, weather in sorted(names("WEATHER_").items())
+            if number < 0xFFFF and weather != "WEATHER_COUNT"]
 
 
 def dump(files: Path, output: Path):

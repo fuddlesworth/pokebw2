@@ -1,6 +1,7 @@
 // The ROM names this file tr_tool.c.
 #include "types.h"
 #include "constants/arc.h"
+#include "constants/battle_bgs.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "constants/sound.h"
@@ -78,7 +79,7 @@ static void TrainerUtil_SetupPkm(int trainerId, PartyPkm *pkm, u32 form, u8 gend
 static u8 TrainerUtil_IsIDBattleInst(int trainerId);
 
 static const TrainerClassBattleBG TRAINER_CLASS_BATTLE_BG_OVERRIDES[] = {
-    { TRAINER_CLASS_TEAM_PLASMA_GHETSIS, 20 },
+    { TRAINER_CLASS_TEAM_PLASMA_GHETSIS, BATTLE_BG_GHETSIS },
 };
 
 static const SpecialTrainerClass SPECIAL_TRAINER_CLASSES[TRAINER_CLASS_SPECIAL_COUNT] = {

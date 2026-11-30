@@ -4,6 +4,7 @@
 #include "app/name_input/name_input_profanity_words.h"
 #include "app/name_input/name_input_setup.h"
 #include "constants/arc.h"
+#include "constants/narc_field_place_name.h"
 #include "constants/pokemon.h"
 #include "constants/sound.h"
 #include "constants/text_banks.h"
@@ -2842,10 +2843,10 @@ static void NameEntryIcon_Init(NameEntryIcon *icon, u32 type, u32 species, u32 f
         break;
     case ICON_TYPE_AVENUE:
         arcId = ARCID_FIELD_PLACE_NAME;
-        paletteFile = 14;
-        charsFile = 13;
-        cellFile = 12;
-        animFile = 11;
+        paletteFile = NARC_FIELD_PLACE_NAME_ICON_CITY_NCLR;
+        charsFile = NARC_FIELD_PLACE_NAME_ICON_CITY_NCGR;
+        cellFile = NARC_FIELD_PLACE_NAME_ICON_CITY_NCER;
+        animFile = NARC_FIELD_PLACE_NAME_ICON_CITY_NANR;
         y = 28;
         break;
     case ICON_TYPE_BOX:

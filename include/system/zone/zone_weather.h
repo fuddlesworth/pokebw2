@@ -2,36 +2,11 @@
 #define POKEBW2_SYSTEM_ZONE_ZONE_WEATHER_H
 
 #include "types.h"
+#include "constants/weather.h"
 #include "struct_decls.h"
 
 // zone_weather.c: which weather a zone has. The ROM doesn't name the file; the name is a guess. Names from swan
-// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0), except WEATHER_NONE
-
-// No weather chosen, so the next rule decides
-#define WEATHER_NONE 0xffff
-
-// The weathers, in the order of weather.c's WEATHER_OVERLAYS, by their effects (field/weather_*.h); the specks of
-// weather 8 are diamond dust, which gives its medal
-enum {
-    WEATHER_SUNNY,
-    WEATHER_FLAKE,
-    WEATHER_RAIN,
-    WEATHER_SANDSTORM,
-    WEATHER_BLIZZARD,
-    WEATHER_FLUTTER,
-    WEATHER_THUNDERSTORM,
-    WEATHER_GUSTY_RAIN,
-    WEATHER_DIAMOND_DUST,
-    WEATHER_TINT_9,
-    WEATHER_ENTRALINK_WHITE,
-    WEATHER_ENTRALINK_BLACK,
-    WEATHER_SANDSTORM_2,
-    // For an Entralink zone whose place flag (0x9aa to 0x9b5, the flags the Pokedex's habitat map lists places by) is
-    // unset; the four Entralink weathers differ only in their light
-    WEATHER_ENTRALINK_WHITE_UNVISITED,
-    WEATHER_ENTRALINK_BLACK_UNVISITED,
-    WEATHER_COUNT,
-};
+// (https://github.com/ds-pokemon-hacking/swan, GPL-3.0)
 
 // A zone's weather: a forced one, the Entralink's by the connected game, the Route 7 event's, the player's birthday's
 // on Routes 14 and 15, the date's if the season is the real one, else the zone's own

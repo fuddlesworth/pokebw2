@@ -41,7 +41,7 @@
                             "november",
                             "december"
                         ],
-                        "description": "The weather of each day of each month, a WEATHER_* of system/zone_weather.h; February has 29 days, as Calendar_GetDayOfYear counts",
+                        "description": "The weather of each day of each month, a WEATHER_* of constants/weather.h; February has 29 days, as Calendar_GetDayOfYear counts",
                         "properties": {
                             "january": {
                                 "type": "array",

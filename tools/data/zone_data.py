@@ -23,6 +23,7 @@ HEADER = struct.Struct("<BBHHHHH4HHHHHHHHHiii")
 assert HEADER.size == 0x30
 SEASONS = ["spring", "summer", "autumn", "winter"]
 NO_ENCOUNTERS = 0x1FFF
+NO_CAMERA_BOUNDARY = 0xFFFF  # ZONE_CAMERA_BOUNDARY_NONE
 FLAGS = [("cycling", 10), ("flag11", 11), ("escape_rope", 12), ("fly_from", 13), ("cycle_surf_bgm", 14),
          ("entralink_warp", 15)]
 
@@ -42,7 +43,7 @@ def zone_json(header: bytes) -> dict:
     # The entities file is the zone's events, res/field/events/<zone>.json, at its place in res/field/events/order.json
     (map_type, npc_cache, area, matrix, scripts, init_scripts, text, *rest) = HEADER.unpack(header)
     bgm, (encounters, entities, parent, place, env, flags, cam_bound, icon, fly_x, fly_y, fly_z) = rest[:4], rest[4:]
-    data = {"$schema": "zone.schema.json", "map_type": map_type, "npc_cache": npc_cache, "area": name("AREA_", area),
+    data = {"$schema": "zone.schema.json", "map_type": map_type, "npc_cache": name("NPC_CACHE_", npc_cache), "area": name("AREA_", area),
             "matrix": name("MAP_MATRIX_", matrix), "scripts": name("SCRIPTS_", scripts)}
     if init_scripts != scripts + 1:
         data["init_scripts"] = name("SCRIPTS_", init_scripts)
@@ -55,16 +56,17 @@ def zone_json(header: bytes) -> dict:
         "parent": name("ZONE_", parent),
         "place": name("PLACE_", place & 0x3FF),
         "place_display": place >> 10,
-        "weather": env & 0x3F,
+        "weather": name("WEATHER_", env & 0x3F),
         "projection": env >> 6 & 7,
-        "camera": env >> 9,
+        "camera": name("CAMERA_SETUP_", env >> 9),
         "transition": flags & 0x1F,
-        "battle_bg": flags >> 5 & 0x1F,
+        "battle_bg": name("BATTLE_BG_", flags >> 5 & 0x1F),
     })
     for flag, bit in FLAGS:
         if flag != "flag11" or not flags >> bit & 1:
             data[flag] = bool(flags >> bit & 1)
-    data.update({"cam_bound": cam_bound, "name_icon": icon & 0x1FFF, "easy_level": icon >> 13,
+    data.update({"cam_bound": None if cam_bound == NO_CAMERA_BOUNDARY else name("CAMERA_BOUNDARY_", cam_bound),
+                 "name_icon": name("NARC_FIELD_PLACE_NAME_ICON_", icon & 0x1FFF), "easy_level": icon >> 13,
                  "fly": {"x": fly_x, "y": fly_y, "z": fly_z}})
     return data
 
@@ -83,15 +85,16 @@ def zone_bytes(data: dict, entities: int, where: str) -> bytes:
     bgm = data["bgm"]
     seasons = [value(bgm[s], where) for s in SEASONS] if isinstance(bgm, dict) else [value(bgm, where)] * 4
     encounters = NO_ENCOUNTERS if data["encounters"] is None else value(data["encounters"], where)
-    flags = data["transition"] | data["battle_bg"] << 5
+    flags = data["transition"] | value(data["battle_bg"], where) << 5
+    cam_bound = NO_CAMERA_BOUNDARY if data["cam_bound"] is None else value(data["cam_bound"], where)
     for flag, bit in FLAGS:
         flags |= data.get(flag, flag == "flag11") << bit
     return HEADER.pack(
-        data["map_type"], data["npc_cache"], value(data["area"], where), value(data["matrix"], where), value(data["scripts"], where),
+        data["map_type"], value(data["npc_cache"], where), value(data["area"], where), value(data["matrix"], where), value(data["scripts"], where),
         value(data.get("init_scripts", value(data["scripts"], where) + 1), where), value(data["text"], where),
         *seasons, encounters | data["enc_slot"] << 13, entities, value(data["parent"], where), value(data["place"], where) | data["place_display"] << 10,
-        data["weather"] | data["projection"] << 6 | data["camera"] << 9, flags, data["cam_bound"],
-        data["name_icon"] | data["easy_level"] << 13, data["fly"]["x"], data["fly"]["y"], data["fly"]["z"],
+        value(data["weather"], where) | data["projection"] << 6 | value(data["camera"], where) << 9, flags, cam_bound,
+        value(data["name_icon"], where) | data["easy_level"] << 13, data["fly"]["x"], data["fly"]["y"], data["fly"]["z"],
     )
 
 

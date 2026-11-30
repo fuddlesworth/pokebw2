@@ -1,0 +1,25 @@
+# The battle background types, the entries of res/battle/backgrounds/types.json (a/1/5/1's first file), which a
+# battle's bgId picks and a zone's header gives (its "battle_bg"): named after the zones that have each, _SEASONAL
+# where the season picks the variant. The battle setup's default is BATTLE_BG_INDOOR, Ghetsis's trainer class has
+# BATTLE_BG_GHETSIS (pml_trainer_tool.c), and nothing found yet picks 18 and 19
+BATTLE_BG_GRASS = 0
+BATTLE_BG_GRASS_SEASONAL
+BATTLE_BG_CITY
+BATTLE_BG_CITY_SEASONAL
+BATTLE_BG_CAVE
+BATTLE_BG_CAVE_2
+BATTLE_BG_ENTREE_FOREST
+BATTLE_BG_MOUNTAIN
+BATTLE_BG_ABYSSAL_RUINS
+BATTLE_BG_INDOOR
+BATTLE_BG_DESERT
+BATTLE_BG_SHAUNTAL
+BATTLE_BG_MARSHAL
+BATTLE_BG_GRIMSLEY
+BATTLE_BG_CAITLIN
+BATTLE_BG_NS_CASTLE
+BATTLE_BG_CHAMPION
+BATTLE_BG_DRAGONSPIRAL_TOWER
+BATTLE_BG_18
+BATTLE_BG_19
+BATTLE_BG_GHETSIS

@@ -1,6 +1,7 @@
 // The ROM names this file btl_setup.c.
 #include "types.h"
 #include "battle/battle_result.h"
+#include "constants/battle_bgs.h"
 #include "constants/flags.h"
 #include "constants/pokemon.h"
 #include "constants/sound.h"
@@ -125,7 +126,7 @@ void BattleSetup_ApplyRegulation(BattleSetup *setup, Regulation *regulation, Hea
 }
 
 void ResetBattleFieldStatus(BattleFieldStatus *status) {
-    status->bgId = 9;
+    status->bgId = BATTLE_BG_INDOOR;
     status->terrain = 0;
     status->weather = 0;
     status->zoneId = 0;
@@ -314,7 +315,7 @@ static void BattleSetup_SetNetImpl(BattleSetup *setup, GameData *gameData, u32 s
 
     BattleSetup_Reset(setup);
     ResetBattleFieldStatus(&status);
-    status.bgId = 9;
+    status.bgId = BATTLE_BG_INDOOR;
     status.terrain = 1;
     BattleSetup_LoadGameData(setup, gameData, &status);
     BattleSetup_LoadPlayerParty(setup, gameData, heapId);

@@ -4,6 +4,7 @@
 #include "communication/xtransceiver/local/local_common.h"
 #include "communication/xtransceiver/local/local_person_secret.h"
 #include "constants/arc.h"
+#include "constants/battle_bgs.h"
 #include "constants/zones.h"
 #include "field/player/player_state.h"
 #include "gfl/archive/archive_arc_util.h"
@@ -157,30 +158,30 @@ BOOL LocalXtransceiverCallData_IsListed(LocalXtransceiverCallData *data, u16 per
 
 u32 LocalXtransceiverCallData_GetZoneBackground(LocalXtransceiverCallData *data, u16 zoneId) {
     switch (GetZoneBattleBGID(zoneId)) {
-    case 0:
-    case 1:
-    case 6:
+    case BATTLE_BG_GRASS:
+    case BATTLE_BG_GRASS_SEASONAL:
+    case BATTLE_BG_ENTREE_FOREST:
         return 3;
-    case 2:
-    case 3:
+    case BATTLE_BG_CITY:
+    case BATTLE_BG_CITY_SEASONAL:
         return 2;
-    case 4:
-    case 5:
+    case BATTLE_BG_CAVE:
+    case BATTLE_BG_CAVE_2:
         return 1;
-    case 7:
+    case BATTLE_BG_MOUNTAIN:
         return 4;
-    case 8:
+    case BATTLE_BG_ABYSSAL_RUINS:
         return 5;
-    case 9:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
+    case BATTLE_BG_INDOOR:
+    case BATTLE_BG_SHAUNTAL:
+    case BATTLE_BG_MARSHAL:
+    case BATTLE_BG_GRIMSLEY:
+    case BATTLE_BG_CAITLIN:
+    case BATTLE_BG_NS_CASTLE:
+    case BATTLE_BG_CHAMPION:
+    case BATTLE_BG_DRAGONSPIRAL_TOWER:
         return 0;
-    case 10:
+    case BATTLE_BG_DESERT:
         return 6;
     }
     return 3;

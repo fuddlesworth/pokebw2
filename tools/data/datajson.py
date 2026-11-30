@@ -56,10 +56,12 @@ def evaluate(expression: str, values: dict[str, int]) -> int:
 
 @cache
 def list_prefixes() -> list[str]:
-    """Returns each list's prefix in generated/: what all its constants start with, up to an underscore."""
+    """Returns each list's prefix in generated/ and each hand-written header's in include/constants/: what all its
+    constants start with, up to an underscore (none for a header of several families)."""
     prefixes = []
-    for path in sorted(LISTS_DIR.glob("*.txt")):
-        listed = list(parse(path))
+    families = [list(parse(path)) for path in sorted(LISTS_DIR.glob("*.txt"))]
+    families += [[name for name, _ in DEFINE.findall(path.read_text())] for path in sorted(HEADERS_DIR.glob("*.h"))]
+    for listed in families:
         if listed:
             common = listed[0]
             for name in listed[1:]:
