@@ -15,6 +15,7 @@
 #include "battle/view/view_multi_cell_sprite.h"
 #include "constants/arc.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/moves.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/archive/archive_arc_util.h"
@@ -623,7 +624,8 @@ void BattleViewEffectVM_Start(VM *vm, u32 attacker, u32 defender, u16 move, Batt
     work->defender = defender;
     work->multiCellSpriteCameraMode = EFFECT_VM_MULTI_CELL_SPRITE_CAMERA_DEPTH;
     work->move = move;
-    if (work->move >= BATTLE_VIEW_EFFECT_FIRST && (work->move == 0x261 || work->move == 0x262) &&
+    if (work->move >= BATTLE_VIEW_EFFECT_FIRST &&
+        (work->move == BATTLE_VIEW_EFFECT_STAT_RAISE || work->move == BATTLE_VIEW_EFFECT_STAT_LOWER) &&
         work->lastMove == work->move && work->lastAttacker == attacker) {
         return;
     }

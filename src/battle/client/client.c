@@ -23,6 +23,7 @@
 #include "battle/view/view_timer.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
@@ -1660,11 +1661,11 @@ static BOOL Studio_PlayTurnMessages(BattleClient *client) {
         BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
         BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-        BattleViewEffect_Start(0x298);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_IN);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_START_EFFECT_2);
         break;
     case STUDIO_TURN_SEQUENCE_START_EFFECT_2:
-        BattleViewEffect_Start(0x294);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_IN);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_MESSAGE_1);
         break;
     case STUDIO_TURN_SEQUENCE_MESSAGE_1:
@@ -1698,11 +1699,11 @@ static BOOL Studio_PlayTurnMessages(BattleClient *client) {
         }
         break;
     case STUDIO_TURN_SEQUENCE_END_EFFECT_1:
-        BattleViewEffect_Start(0x299);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_OUT);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_END_EFFECT_2);
         break;
     case STUDIO_TURN_SEQUENCE_END_EFFECT_2:
-        BattleViewEffect_Start(0x295);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_OUT);
         Studio_SetSequence(&client->studio, STUDIO_TURN_SEQUENCE_WAIT_EFFECT, STUDIO_TURN_SEQUENCE_END);
         break;
     case STUDIO_TURN_SEQUENCE_END:
@@ -1945,11 +1946,11 @@ static BOOL Studio_PlayScene(BattleClient *client) {
         client->studio.messageStep++;
         break;
     case STUDIO_SCENE_SEQUENCE_END_EFFECT_1:
-        BattleViewEffect_Start(0x299);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_OUT);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_END_EFFECT_2);
         break;
     case STUDIO_SCENE_SEQUENCE_END_EFFECT_2:
-        BattleViewEffect_Start(0x295);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_OUT);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_END);
         client->studio.stagingState = 0;
         break;
@@ -2021,12 +2022,12 @@ static BOOL Studio_PlayScene(BattleClient *client) {
         }
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_START_EFFECT_1:
-        BattleViewEffect_Start(0x29e);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_CUTIN_HIDE_OPPONENT);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT,
                            STUDIO_SCENE_SEQUENCE_CUTIN_START_EFFECT_2);
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_START_EFFECT_2:
-        BattleViewEffect_Start(0x29f);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_CUTIN_HIDE_PLAYER);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_CUTIN_START);
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_START: {
@@ -2049,12 +2050,12 @@ static BOOL Studio_PlayScene(BattleClient *client) {
         }
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_END_EFFECT_1:
-        BattleViewEffect_Start(0x2a0);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_CUTIN_SHOW_OPPONENT);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT,
                            STUDIO_SCENE_SEQUENCE_CUTIN_END_EFFECT_2);
         break;
     case STUDIO_SCENE_SEQUENCE_CUTIN_END_EFFECT_2:
-        BattleViewEffect_Start(0x2a1);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_CUTIN_SHOW_PLAYER);
         Studio_SetSequence(&client->studio, STUDIO_SCENE_SEQUENCE_WAIT_EFFECT, STUDIO_SCENE_SEQUENCE_END);
         break;
     }
@@ -2137,32 +2138,32 @@ static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BattleClient 
         BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
         BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-        BattleViewEffect_Start(0x298);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_IN);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf) | 0x10;
         break;
     case 2:
-        BattleViewEffect_Start(0x294);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_IN);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf0) | 0x01;
         break;
     case 3:
-        BattleViewEffect_Start(0x299);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_OUT);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = client->studio.stagingState & 0xf;
         break;
     case 4:
-        BattleViewEffect_Start(0x295);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_OUT);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = client->studio.stagingState & 0xf0;
         break;
     case 5:
-        BattleViewEffect_Start(0x29a);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_EXIT);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf) | 0x20;
         break;
     case 6:
-        BattleViewEffect_Start(0x29b);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_EXIT);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf0) | 0x02;
         break;
@@ -2170,13 +2171,13 @@ static BOOL Studio_UpdateStaging(const BattleScriptedRules *rules, BattleClient 
         BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
         BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-        BattleViewEffect_Start(0x298);
-        BattleViewEffect_Start(0x29c);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_IN);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_FADE_IN);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf) | 0x10;
         break;
     case 8:
-        BattleViewEffect_Start(0x29d);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_FADE_IN);
         Studio_SetStagingWait(&client->studio, 0);
         client->studio.stagingState = (client->studio.stagingState & 0xf0) | 0x01;
         break;
@@ -2292,18 +2293,18 @@ static BOOL Studio_ShowResult(BattleClient *client) {
         client->studio.seq = STUDIO_RESULT_SEQUENCE_RESULT_EFFECT;
         break;
     case STUDIO_RESULT_SEQUENCE_RESULT_EFFECT:
-        BattleViewEffect_Start(0x2a2);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_RESULT);
         Studio_SetSequence(&client->studio, STUDIO_RESULT_SEQUENCE_WAIT_EFFECT, STUDIO_RESULT_SEQUENCE_START_EFFECT_1);
         break;
     case STUDIO_RESULT_SEQUENCE_START_EFFECT_1:
         BattleViewEffect_SetTrainer(
             GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0, 0);
         BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-        BattleViewEffect_Start(0x298);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_OPPONENT_ACTOR_IN);
         Studio_SetSequence(&client->studio, STUDIO_RESULT_SEQUENCE_WAIT_EFFECT, STUDIO_RESULT_SEQUENCE_START_EFFECT_2);
         break;
     case STUDIO_RESULT_SEQUENCE_START_EFFECT_2:
-        BattleViewEffect_Start(0x294);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_POKESTAR_PLAYER_ACTOR_IN);
         Studio_SetSequence(&client->studio, STUDIO_RESULT_SEQUENCE_WAIT_EFFECT, STUDIO_RESULT_SEQUENCE_MESSAGE_1);
         break;
     case STUDIO_RESULT_SEQUENCE_MESSAGE_1:
@@ -2666,7 +2667,7 @@ static BOOL BattleClient_ActionTrainerHint(BattleClient *client, s32 *seq) {
         u8 clientId = GetPlayerOpponentClientID(client->mainModule, 0);
         u16 trainerId = GetClientTrainerID(client->mainModule, clientId);
         BattleViewEffect_SetTrainer(GetClientTrainerClass(client->mainModule, clientId), 9, 0, 0, 0);
-        BattleViewEffect_Start(0x270);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_IN);
         BattleViewCore_StartMessageTrainer(client->viewCore, trainerId, client->hintMessageId);
         // The last-mon hints, 0x13 and 0x14 of sTrainerHintMsgs, are the ones that start the superior BGM
         if ((client->hintMessageId == 0x13 || client->hintMessageId == 0x14) &&
@@ -2691,7 +2692,7 @@ static BOOL BattleClient_ActionTrainerHint(BattleClient *client, s32 *seq) {
         break;
     case TRAINER_HINT_SEQUENCE_WAIT_EFFECT:
         if (!BattleViewEffect_IsBusy() && BattleViewCore_WaitMessage(client->viewCore)) {
-            BattleViewEffect_Start(0x271);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_OUT);
             (*seq)++;
         }
         break;
@@ -4734,7 +4735,7 @@ static BOOL BattleClient_ExitTrainerBattle(BattleClient *client, s32 *seq) {
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 0)), 9, 0, 0,
                 0);
             BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-            BattleViewEffect_Start(0x270);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_IN);
             *seq = EXIT_TRAINER_SEQUENCE_TRAINER_1_MESSAGE;
         }
         break;
@@ -4750,7 +4751,7 @@ static BOOL BattleClient_ExitTrainerBattle(BattleClient *client, s32 *seq) {
         if (BattleViewCore_WaitMessage(client->viewCore)) {
             name1 = GetPlayerOpponentClientID(client->mainModule, 0);
             if (name1 != GetPlayerOpponentClientID(client->mainModule, 1)) {
-                BattleViewEffect_Start(0x271);
+                BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_OUT);
                 *seq = EXIT_TRAINER_SEQUENCE_TRAINER_2_IN;
             } else {
                 *seq = EXIT_TRAINER_SEQUENCE_PRIZE_MONEY;
@@ -4763,7 +4764,7 @@ static BOOL BattleClient_ExitTrainerBattle(BattleClient *client, s32 *seq) {
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0,
                 0);
             BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-            BattleViewEffect_Start(0x270);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_IN);
             *seq = EXIT_TRAINER_SEQUENCE_TRAINER_2_MESSAGE;
         }
         break;
@@ -4893,7 +4894,7 @@ static BOOL BattleClient_ExitFacilityBattle(BattleClient *client, s32 *seq) {
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 0)), 9, 0, 0,
                 0);
             BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-            BattleViewEffect_Start(0x270);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_IN);
             ShowTrainerWinLoseMessage(client, result, 0);
             *seq = EXIT_FACILITY_SEQUENCE_FIRST_MESSAGE;
             break;
@@ -4910,7 +4911,7 @@ static BOOL BattleClient_ExitFacilityBattle(BattleClient *client, s32 *seq) {
             if (GetPlayerOpponentClientID(client->mainModule, 0) == GetPlayerOpponentClientID(client->mainModule, 1)) {
                 return TRUE;
             }
-            BattleViewEffect_Start(0x271);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_OUT);
             *seq = EXIT_FACILITY_SEQUENCE_SECOND_TRAINER;
         }
         break;
@@ -4921,7 +4922,7 @@ static BOOL BattleClient_ExitFacilityBattle(BattleClient *client, s32 *seq) {
                 GetClientTrainerClass(client->mainModule, GetPlayerOpponentClientID(client->mainModule, 1)), 9, 0, 0,
                 0);
             BattleViewMultiCellSprite_SetAnimation(BattleViewEffect_GetMultiCellSprite(), 9, 1);
-            BattleViewEffect_Start(0x270);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_TRAINER_SLIDE_IN);
             ShowTrainerWinLoseMessage(client, result, 1);
             *seq = EXIT_FACILITY_SEQUENCE_SECOND_MESSAGE;
         }
@@ -6071,7 +6072,7 @@ enum {
 static BOOL BattleClient_ScMoveToCenter(BattleClient *client, s32 *seq, const u32 *args) {
     switch (*seq) {
     case MOVE_CENTER_SEQUENCE_EFFECT:
-        BattleViewEffect_Start(0x281);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_MOVE_TO_CENTER);
         (*seq)++;
         break;
     case MOVE_CENTER_SEQUENCE_FIRST_SWAP:

@@ -7,6 +7,7 @@
 #include "battle/server/server_calculation.h"
 #include "battle/server/server_flow.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/types.h"
 #include "gfl/gfl_gf_standard.h"
 #include "pml/pml_move_tool.h"
@@ -546,7 +547,7 @@ static void HandlerSideSeaOfFire(BattleEventItem *item, BattleServerFlow *flow, 
             effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
             effect->position1 = BattleServerFlow_MonIDToPosition(flow, monId);
             effect->pos2 = 6;
-            effect->effect = 0x28e;
+            effect->effect = BATTLE_VIEW_EFFECT_SEA_OF_FIRE;
             BattleHandler_PopWork(flow, effect);
 
             damage = BattleHandler_PushWork(flow, BATTLE_HANDLER_DAMAGE, BATTLE_MONID_NONE);

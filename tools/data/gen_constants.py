@@ -36,13 +36,15 @@ def parse(path: Path) -> dict[str, int]:
 
 
 def ordered_names(name: str) -> list[str]:
-    """Returns the constants of a list in value order, the first of each value, which must run from 0 without gaps."""
+    """Returns the constants of a list in value order, the first of each value, which must run without gaps: from 0,
+    or from the first value of a list whose values are IDs of their own, as the battle effects' from 0x231."""
     first: dict[int, str] = {}
     for constant, number in load(name).items():
         first.setdefault(number, constant)
-    if sorted(first) != list(range(len(first))):
-        sys.exit(f"{name}.txt doesn't number its constants from 0 without gaps")
-    return [first[number] for number in range(len(first))]
+    start = min(first, default=0)
+    if sorted(first) != list(range(start, start + len(first))):
+        sys.exit(f"{name}.txt doesn't number its constants without gaps")
+    return [first[number] for number in range(start, start + len(first))]
 
 
 def ordered_files(name: str, prefix: str, directory: Path, suffix: str) -> list[Path]:

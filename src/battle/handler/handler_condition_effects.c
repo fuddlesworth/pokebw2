@@ -6,6 +6,7 @@
 #include "battle/server/server_calculation.h"
 #include "battle/server/server_flow.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/moves.h"
 #include "constants/types.h"
 
@@ -184,25 +185,25 @@ static void ConditionEndTurnBind(BattleServerFlow *flow, BattleMon *mon, u8 monI
         effect = -1;
         switch (move) {
         case MOVE_WRAP:
-            effect = 0x277;
+            effect = BATTLE_VIEW_EFFECT_WRAP_DAMAGE;
             break;
         case MOVE_BIND:
-            effect = 0x276;
+            effect = BATTLE_VIEW_EFFECT_BIND_DAMAGE;
             break;
         case MOVE_FIRE_SPIN:
-            effect = 0x278;
+            effect = BATTLE_VIEW_EFFECT_FIRE_SPIN_DAMAGE;
             break;
         case MOVE_MAGMA_STORM:
-            effect = 0x279;
+            effect = BATTLE_VIEW_EFFECT_MAGMA_STORM_DAMAGE;
             break;
         case MOVE_CLAMP:
-            effect = 0x27a;
+            effect = BATTLE_VIEW_EFFECT_CLAMP_DAMAGE;
             break;
         case MOVE_WHIRLPOOL:
-            effect = 0x27b;
+            effect = BATTLE_VIEW_EFFECT_WHIRLPOOL_DAMAGE;
             break;
         case MOVE_SAND_TOMB:
-            effect = 0x27c;
+            effect = BATTLE_VIEW_EFFECT_SAND_TOMB_DAMAGE;
             break;
         }
         damage = BattleHandler_PushWork(flow, BATTLE_HANDLER_DAMAGE, monId);

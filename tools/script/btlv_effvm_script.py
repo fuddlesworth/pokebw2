@@ -181,6 +181,8 @@ NO_FALLTHROUGH = {71, 72, 74, 77}
 CONSTANTS = {
     "effect": ("constants/moves.h", "MOVE_"),
     "se": ("constants/sound.h", "SEQ_"),
+    # Not an argument's own kind: the effects from BATTLE_VIEW_EFFECT_FIRST, generated/battle_view_effects.txt
+    "effect_name": ("constants/battle_view_effects.h", "BATTLE_VIEW_EFFECT_"),
 }
 # The VM's own codes, which the macros define: the positions BattleViewEffectVM_GetTargetPositions (targets) and
 # BattleViewEffectVM_GetTargetPosition (target) take besides the positions 0 to 13 themselves, the emitters' positions of
@@ -443,7 +445,7 @@ class Script:
             return "0" if signed == 0 else f"-{-signed:#x}" if signed < 0 else f"{signed:#x}"
         if kind == "effect":
             if value >= self.first:
-                return f"BATTLE_VIEW_EFFECT_FIRST + {value - self.first}"
+                return self.constants["effect_name"].get(value, f"BATTLE_VIEW_EFFECT_FIRST + {value - self.first}")
         if kind == "var":
             for name, first, count, _ in VARIABLES:
                 if first <= value < first + count:
@@ -510,9 +512,10 @@ def camel(name: str) -> str:
 
 
 def script_names(kind: str, count: int) -> list[str]:
-    """The files' names, without .s: the moves' after generated/moves.txt (configure.py's ARCHIVE_LISTS) and the
-    members past the last move by number, and the effects by number."""
-    names = [constant.removeprefix("MOVE_").lower() for constant in ordered_names("moves")] if kind == "moves" else []
+    """The files' names, without .s: the moves' after generated/moves.txt and the effects' after
+    generated/battle_view_effects.txt (configure.py's ARCHIVE_LISTS), and the members past the list's end by number."""
+    names = [constant.removeprefix("MOVE_" if kind == "moves" else "BATTLE_VIEW_EFFECT_").lower()
+             for constant in ordered_names("moves" if kind == "moves" else "battle_view_effects")]
     return (names + [f"{i:03d}" for i in range(len(names), count)])[:count]
 
 
@@ -529,8 +532,9 @@ def disassemble(archive: Path, output: Path, kind: str):
             what = f"{move_names[i]}'s animation" if i in move_names else f"Move {i}, past the last move"
             header = f"// {what}: member {i} of a/0/6/5"
         else:
-            prefix = f"Effect{name}"
-            header = f"// Effect BATTLE_VIEW_EFFECT_FIRST + {i} ({first + i:#x}): member {i} of a/0/6/6"
+            prefix = camel(name) if not name.isdigit() else f"Effect{name}"
+            effect = f"BATTLE_VIEW_EFFECT_{name.upper()}" if not name.isdigit() else f"BATTLE_VIEW_EFFECT_FIRST + {i}"
+            header = f"// Effect {effect} ({first + i:#x}): member {i} of a/0/6/6"
         script = Script(data, prefix, constants, names, first)
         text = f'{header}\n\n#include "asm/btlv_effvm.inc"\n\n{script.disassemble()}'
         (output / f"{name}.s").write_text(text)

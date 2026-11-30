@@ -13,6 +13,7 @@
 #include "battle/view/view_multi_cell_sprite.h"
 #include "constants/arc.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/moves.h"
 #include "constants/sound.h"
 #include "constants/text_banks.h"
@@ -451,7 +452,10 @@ static const int PARTY_ICON_SLIDE_Y[2][2] = { { 136, 136 }, { 24, 48 } };
 // Where each move tile's type icon goes
 static const CellActorPosition MOVE_TYPE_ICON_POSITION[4] = { { 34, 65 }, { 162, 65 }, { 34, 113 }, { 162, 113 } };
 static const BGSystemLCDConfig LCD_CONFIG = { GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BGMODE_3, GX_BG0_AS_3D };
-static const u32 ROTATION_SWITCH_EFFECTS[3][2] = { { 0x247, 0x246 }, { 0x245, 0 }, { 0, 0x245 } };
+static const u32 ROTATION_SWITCH_EFFECTS[3][2] = { { BATTLE_VIEW_EFFECT_ROTATION_ZOOM_ROTATE_LEFT,
+                                                     BATTLE_VIEW_EFFECT_ROTATION_ZOOM_ROTATE_RIGHT },
+                                                   { BATTLE_VIEW_EFFECT_ROTATION_ZOOM_FRONT, 0 },
+                                                   { 0, BATTLE_VIEW_EFFECT_ROTATION_ZOOM_FRONT } };
 static const s32 MOVE_FLASH_ROWS[7] = { 0x200, 0x400, 0x800, 0x1000, 0x10, 0x4, 0x8 };
 static const s32 NO_MOVE_BUTTON_FLAGS[7] = { 0, 0, 0, 0, BATTLE_VIEW_INPUT_FLAG_CANCEL, 0, 0 };
 static const s32 NO_MOVE_FLASH_ROWS[7] = { 0, 0, 0, 0, 0x10, 0x4, 0x8 };
@@ -1124,7 +1128,7 @@ void BattleViewInput_SetScreen(BattleViewInput *work, u32 screen, void *param) {
         }
         if (work->inBattle == TRUE && (work->rule == BTL_STYLE_DOUBLE || work->rule == BTL_STYLE_TRIPLE)) {
             BattleViewEffect_RestartIdleEffect(BATTLE_VIEW_IDLE_EFFECT_COMMAND);
-            BattleViewEffect_Start(0x244);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_MOVE_SELECT_ZOOM_OUT);
         }
         if (work->screen == BATTLE_VIEW_INPUT_SCREEN_TARGET) {
             BattleViewInput_AddTask(work,

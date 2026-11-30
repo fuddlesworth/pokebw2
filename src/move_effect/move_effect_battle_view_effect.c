@@ -19,6 +19,7 @@
 #include "battle/view/view_timer.h"
 #include "constants/arc.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/sound.h"
 #include "constants/trainer_classes.h"
 #include "gfl/archive/archive_arc_tool.h"
@@ -203,8 +204,11 @@ static void BattleViewEffect_UpdateIdleEffect(void);
 
 // The idle effects BattleViewEffect_UpdateIdleEffect picks from: while a message waits in a battle of type 0x400, and
 // in the others
-static u32 sIdleEffectsWaitMessage[] = { 0x24a, 0x24b };
-static u32 sIdleEffects[] = { 0x235, 0x24c, 0x24d, 0x24e, 0x24f, 0x250 };
+static u32 sIdleEffectsWaitMessage[] = { BATTLE_VIEW_EFFECT_IDLE_MESSAGE_WAIT_1,
+                                         BATTLE_VIEW_EFFECT_IDLE_MESSAGE_WAIT_2 };
+static u32 sIdleEffects[] = { BATTLE_VIEW_EFFECT_IDLE_CAMERA_1, BATTLE_VIEW_EFFECT_IDLE_CAMERA_2,
+                              BATTLE_VIEW_EFFECT_IDLE_CAMERA_3, BATTLE_VIEW_EFFECT_IDLE_CAMERA_4,
+                              BATTLE_VIEW_EFFECT_IDLE_CAMERA_5, BATTLE_VIEW_EFFECT_IDLE_CAMERA_6 };
 
 // Whether the Pokémon cast shadows, by GetStudioMovieId, in a movie's playback
 static u8 sStudioMovieShadows[] = {
@@ -533,7 +537,7 @@ void BattleViewEffect_StartDamage(u32 pos, u16 move) {
 }
 
 void BattleViewEffect_StartEffect23B(u8 viewPosition) {
-    BattleViewEffect_StartPosition(viewPosition, 0x23b);
+    BattleViewEffect_StartPosition(viewPosition, BATTLE_VIEW_EFFECT_FAINT);
     BattleViewEffect_SetAbility(viewPosition, 0);
 }
 
@@ -582,19 +586,19 @@ void BattleViewEffect_ChangeSprite(PartyPkm *pkm, u32 viewPosition) {
 }
 
 void BattleViewEffect_StartEffect285(u8 pos) {
-    BattleViewEffect_StartPosition(pos, 0x285);
+    BattleViewEffect_StartPosition(pos, BATTLE_VIEW_EFFECT_POKEMON_HIDE);
 }
 
 void BattleViewEffect_StartEffect286(u8 pos) {
-    BattleViewEffect_StartPosition(pos, 0x286);
+    BattleViewEffect_StartPosition(pos, BATTLE_VIEW_EFFECT_POKEMON_SHOW);
 }
 
 void BattleViewEffect_StartEffect26E(u8 pos) {
-    BattleViewEffect_StartPosition(pos, 0x26e);
+    BattleViewEffect_StartPosition(pos, BATTLE_VIEW_EFFECT_SUBSTITUTE_CREATE);
 }
 
 void BattleViewEffect_StartEffect26F(u8 pos) {
-    BattleViewEffect_StartPosition(pos, 0x26f);
+    BattleViewEffect_StartPosition(pos, BATTLE_VIEW_EFFECT_SUBSTITUTE_REMOVE);
 }
 
 BOOL BattleViewEffect_IsBusy(void) {
@@ -912,26 +916,26 @@ void BattleViewEffect_ZoomCamera(u32 pos, u32 mode, int frames, int wait, int br
     } else {
         switch (sBattleViewEffect->setup.battleStyle) {
         case BTL_STYLE_SINGLE:
-            BattleViewEffect_Start(0x23f);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_COMMAND_ZOOM_SINGLE);
             break;
         case BTL_STYLE_DOUBLE:
             if (pos == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_1) {
-                BattleViewEffect_Start(0x240);
+                BattleViewEffect_Start(BATTLE_VIEW_EFFECT_COMMAND_ZOOM_DOUBLE_FIRST);
             } else {
-                BattleViewEffect_Start(0x241);
+                BattleViewEffect_Start(BATTLE_VIEW_EFFECT_COMMAND_ZOOM_DOUBLE_SECOND);
             }
             break;
         case BTL_STYLE_TRIPLE:
             if (pos == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_1) {
-                BattleViewEffect_Start(0x242);
+                BattleViewEffect_Start(BATTLE_VIEW_EFFECT_COMMAND_ZOOM_TRIPLE_FIRST);
             } else if (pos == BATTLE_VIEW_MULTI_CELL_SPRITE_POSITION_PLAYER_2) {
-                BattleViewEffect_Start(0x23f);
+                BattleViewEffect_Start(BATTLE_VIEW_EFFECT_COMMAND_ZOOM_SINGLE);
             } else {
-                BattleViewEffect_Start(0x243);
+                BattleViewEffect_Start(BATTLE_VIEW_EFFECT_COMMAND_ZOOM_TRIPLE_THIRD);
             }
             break;
         case BTL_STYLE_ROTATION:
-            BattleViewEffect_Start(0x245);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_ROTATION_ZOOM_FRONT);
             break;
         }
     }
@@ -1158,9 +1162,9 @@ void BattleViewEffect_StopIdleEffect(void) {
     BattleViewEffect_Stop();
     if (sBattleViewEffect->idleEffectMode == BATTLE_VIEW_IDLE_EFFECT_WAIT_MESSAGE &&
         BattleSetup_IsBattleType(sBattleViewEffect->setup.mainModule, BATTLE_SETUP_FLAG_MESSAGE_IDLE_EFFECTS)) {
-        BattleViewEffect_Start(0x251);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_IDLE_MESSAGE_WAIT_END);
     } else {
-        BattleViewEffect_Start(0x236);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_CAMERA_RESET);
     }
     sBattleViewEffect->idleEffectMode = BATTLE_VIEW_IDLE_EFFECT_OFF;
 }
@@ -1403,7 +1407,7 @@ static void BattleViewEffect_UpdateIdleEffect(void) {
     if (sBattleViewEffect->idleEffectMode != BATTLE_VIEW_IDLE_EFFECT_COMMAND &&
         sBattleViewEffect->idleEffectMode != BATTLE_VIEW_IDLE_EFFECT_WAIT_MESSAGE && (keys != 0 || touched)) {
         BattleViewEffect_Stop();
-        BattleViewEffect_Start(0x252);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_IDLE_INTERRUPT);
         sBattleViewEffect->idleEffectSequence = IDLE_SEQUENCE_WAIT;
         sBattleViewEffect->idleEffectTimer = 0;
     }

@@ -19,6 +19,7 @@
 #include "battle/server/server_handler_work.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
@@ -7213,7 +7214,7 @@ static void HandlerFocuspunch(BattleEventItem *item, BattleServerFlow *flow, u8 
 
         if (!IsSemiInvulnMove(GetBattleMon(flow, monId))) {
             effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
-            effect->effect = 0x272;
+            effect->effect = BATTLE_VIEW_EFFECT_FOCUS_PUNCH_FOCUS;
             effect->position1 = BattleServerFlow_MonIDToPosition(flow, monId);
             effect->pos2 = 6;
             effect->hideMessageWindow = 1;
@@ -8935,20 +8936,20 @@ static void HandlerWaterPledgeFieldEffect(BattleEventItem *item, BattleServerFlo
             effectSide = side;
             effect = SIDE_CONDITION_RAINBOW;
             positionMonId = monId;
-            positionEffect = 0x28d;
+            positionEffect = BATTLE_VIEW_EFFECT_RAINBOW;
             break;
         case PLEDGE_COMBO_SEA_OF_FIRE:
             message = 0xa8;
             effectSide = targetSide;
             effect = SIDE_CONDITION_SEA_OF_FIRE;
-            positionEffect = 0x28e;
+            positionEffect = BATTLE_VIEW_EFFECT_SEA_OF_FIRE;
             positionMonId = BattleEventVar_GetValue(BATTLE_EVAR_TARGET_1);
             break;
         case PLEDGE_COMBO_SWAMP:
             message = 0xac;
             effectSide = targetSide;
             effect = SIDE_CONDITION_SWAMP;
-            positionEffect = 0x28f;
+            positionEffect = BATTLE_VIEW_EFFECT_SWAMP;
             positionMonId = BattleEventVar_GetValue(BATTLE_EVAR_TARGET_1);
             break;
         }

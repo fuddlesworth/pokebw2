@@ -274,6 +274,7 @@ ARCHIVES = {
 # The constant list that names and orders each assembled archive's files, and the prefix of its constants. Members
 # past the list's end are numbered, NNN.s, and so are all of an archive without a list.
 ARCHIVE_LISTS = {"a/0/5/6": ("field_scripts", "SCRIPTS_"), "a/0/6/5": ("moves", "MOVE_"),
+                 "a/0/6/6": ("battle_view_effects", "BATTLE_VIEW_EFFECT_"),
                  "a/1/6/9": ("tr_ai_scripts", "TR_AI_SCRIPT_")}
 
 

@@ -9,6 +9,7 @@
 #include "battle/select/select_bag_main.h"
 #include "battle/view/view_input.h"
 #include "constants/arc.h"
+#include "constants/battle_view_effects.h"
 #include "constants/sound.h"
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_graphics.h"
@@ -33,8 +34,6 @@
 #include "system/ui/ui_gf_font.h"
 
 // The effects of the battle view that the scene plays: the Pokémon appearing, and its entrance
-#define ENTREE_FOREST_CAPTURE_EFFECT_APPEAR 0x231
-#define ENTREE_FOREST_CAPTURE_EFFECT_APPEAR_END 0x23e
 
 // The proc's return when the player leaves
 #define ENTREE_FOREST_CAPTURE_RESULT_CAUGHT 1
@@ -232,7 +231,7 @@ static u32 EntreeForestCaptureMain_ProcIntro(EntreeForestCaptureMain *work) {
     case ENTREE_FOREST_CAPTURE_INTRO_WAIT_HIDE:
         if (EntreeForestCaptureMessage_IsHideDone(work->msg)) {
             BattleViewEffect_AddPokemon(work->pkm, 1);
-            BattleViewEffect_Start(ENTREE_FOREST_CAPTURE_EFFECT_APPEAR);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_WILD_APPEAR);
             EntreeForestCaptureMain_FadeIn(2);
             work->seq++;
         }
@@ -253,7 +252,7 @@ static u32 EntreeForestCaptureMain_ProcIntro(EntreeForestCaptureMain *work) {
         break;
     case ENTREE_FOREST_CAPTURE_INTRO_WAIT_HIDE_GAUGE:
         if (EntreeForestCaptureMessage_IsHideDone(work->msg)) {
-            BattleViewEffect_Start(ENTREE_FOREST_CAPTURE_EFFECT_APPEAR_END);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_ENTREE_FOREST_PLAYER_ENTER);
             work->seq++;
         }
         break;

@@ -15,6 +15,7 @@
 #include "battle/server/server_handler_work.h"
 #include "constants/abilities.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
@@ -2894,7 +2895,7 @@ static void HandlerBlackSludge(BattleEventItem *item, BattleServerFlow *flow, u8
             damageParam->targetIndex = monId;
             damageParam->amount = DivideMaxHPZeroCheck(mon, 8);
             damageParam->showViewEffect = 1;
-            damageParam->effect = 0x25f;
+            damageParam->effect = BATTLE_VIEW_EFFECT_HELD_ITEM;
             damageParam->effectArg1 = BattleServerFlow_MonIDToPosition(flow, monId);
             damageParam->effectArg2 = 6;
             BattleHandler_StringSetup(&damageParam->string, 2, 0x40e);
@@ -2971,7 +2972,7 @@ static void HandlerStickyBarbTurnCheck(BattleEventItem *item, BattleServerFlow *
         param->targetIndex = monId;
         param->amount = DivideMaxHPZeroCheck(mon, CommonGetItemParam(item, 2));
         param->showViewEffect = 1;
-        param->effect = 0x25f;
+        param->effect = BATTLE_VIEW_EFFECT_HELD_ITEM;
         param->effectArg1 = BattleServerFlow_MonIDToPosition(flow, monId);
         param->effectArg2 = 6;
         BattleHandler_StringSetup(&param->string, 2, 0x40e);
@@ -3937,7 +3938,7 @@ static void HandlerRedCard(BattleEventItem *item, BattleServerFlow *flow, u8 mon
             switchParam = BattleHandler_PushWork(flow, BATTLE_HANDLER_FORCE_SWITCH, monId);
             switchParam->targetIndex = BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER);
             switchParam->ignoreLevel = 1;
-            switchParam->effect = 0x28c;
+            switchParam->effect = BATTLE_VIEW_EFFECT_DRAGON_TAIL_OUT;
             BattleHandler_PopWork(flow, switchParam);
         }
     }

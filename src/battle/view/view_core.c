@@ -19,6 +19,7 @@
 #include "battle/view/view_lower_screen.h"
 #include "constants/arc.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/text_banks.h"
 #include "gfl/g3d/g3d_system.h"
 #include "gfl/gfl_graphics.h"
@@ -1579,11 +1580,11 @@ BOOL BattleViewCore_WaitUpdateAbilityWindow(BattleViewCore *core, u8 pos) {
 }
 
 void BattleViewCore_StartRankDownEffect(BattleViewCore *core, u32 pos) {
-    BattleViewEffect_StartPosition(pos, 0x262);
+    BattleViewEffect_StartPosition(pos, BATTLE_VIEW_EFFECT_STAT_LOWER);
 }
 
 void BattleViewCore_StartRankUpEffect(BattleViewCore *core, u32 pos) {
-    BattleViewEffect_StartPosition(pos, 0x261);
+    BattleViewEffect_StartPosition(pos, BATTLE_VIEW_EFFECT_STAT_RAISE);
 }
 
 BOOL BattleViewCore_WaitRankEffect(BattleViewCore *core, u32 pos) {

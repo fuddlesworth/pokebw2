@@ -38,6 +38,7 @@ NAMED_DATA = [
     ("species", "res/pokemon", "SPECIES_", "/"),
     ("moves", "res/moves", "MOVE_", "/"),
     ("moves", "res/battle/animations/moves", "MOVE_", ".s"),
+    ("battle_view_effects", "res/battle/animations/effects", "BATTLE_VIEW_EFFECT_", ".s"),
     ("items", "res/items", "ITEM_", "/"),
     ("abilities", "res/abilities", "ABILITY_", ".json"),
     ("types", "res/types", "TYPE_", ".json"),

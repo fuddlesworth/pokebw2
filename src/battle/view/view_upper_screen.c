@@ -7,6 +7,7 @@
 #include "battle/view/view_timer.h"
 #include "constants/arc.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 #include "constants/sound.h"
 #include "gfl/archive/archive_arc_tool.h"
 #include "gfl/archive/archive_arc_util.h"
@@ -718,7 +719,7 @@ static BOOL BattleViewUpperScreen_EncounterWildSingle(s32 *seq, void *arg) {
         }
         break;
     case BATTLE_VIEW_UPPER_SCREEN_WILD_SINGLE_SEQUENCE_ENEMY_APPEAR:
-        BattleViewEffect_StartPosition(work->viewPosition, 0x231);
+        BattleViewEffect_StartPosition(work->viewPosition, BATTLE_VIEW_EFFECT_WILD_APPEAR);
         BattleViewUpperScreen_EncounterFadeIn(2);
         (*seq)++;
         break;
@@ -751,7 +752,7 @@ static BOOL BattleViewUpperScreen_EncounterWildSingle(s32 *seq, void *arg) {
             work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
             work->monId = GetMonID(work->mon);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
-            BattleViewEffect_Start(0x234);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_SEND_OUT);
             BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monId);
             BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
@@ -841,7 +842,7 @@ static BOOL BattleViewUpperScreen_EncounterTrainerSingle(s32 *seq, void *arg) {
     }
     case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_TRAINER_APPEAR:
         if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
-            BattleViewEffect_StartPosition(work->viewPosition, 0x237);
+            BattleViewEffect_StartPosition(work->viewPosition, BATTLE_VIEW_EFFECT_TRAINER_APPEAR);
             BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
@@ -859,7 +860,7 @@ static BOOL BattleViewUpperScreen_EncounterTrainerSingle(s32 *seq, void *arg) {
         break;
     case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_WAIT_TRAINER_MESSAGE:
         if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
-            BattleViewEffect_StartPosition(work->viewPosition, 0x238);
+            BattleViewEffect_StartPosition(work->viewPosition, BATTLE_VIEW_EFFECT_TRAINER_ANIMATION_WAIT);
             BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
@@ -874,7 +875,7 @@ static BOOL BattleViewUpperScreen_EncounterTrainerSingle(s32 *seq, void *arg) {
     case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_SHOW_ENEMY:
         if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
-            BattleViewEffect_StartPosition(work->viewPosition, 0x239);
+            BattleViewEffect_StartPosition(work->viewPosition, BATTLE_VIEW_EFFECT_ENEMY_SEND_OUT);
             BattleViewEffect_DelBallGauge(1);
             BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
@@ -891,7 +892,7 @@ static BOOL BattleViewUpperScreen_EncounterTrainerSingle(s32 *seq, void *arg) {
         break;
     case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_EFFECT:
         BattleViewUpperScreenGauge_Show(&upperScreen->gauges[work->pos]);
-        BattleViewEffect_Start(0x232);
+        BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_TRAINER_APPEAR);
         (*seq)++;
         break;
     case BATTLE_VIEW_UPPER_SCREEN_TRAINER_SINGLE_SEQUENCE_PLAYER_SEND_OUT:
@@ -901,7 +902,7 @@ static BOOL BattleViewUpperScreen_EncounterTrainerSingle(s32 *seq, void *arg) {
             work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
             work->monId = GetMonID(work->mon);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
-            BattleViewEffect_Start(0x234);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_SEND_OUT);
             BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monId);
             BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
@@ -996,7 +997,7 @@ static BOOL BattleViewUpperScreen_EncounterWildDouble(s32 *seq, void *arg) {
         if (!BattleViewEffect_IsBusy()) {
             viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, work->pos[1]);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPosition);
-            BattleViewEffect_StartPosition(viewPosition, 0x231);
+            BattleViewEffect_StartPosition(viewPosition, BATTLE_VIEW_EFFECT_WILD_APPEAR);
             BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
@@ -1018,7 +1019,7 @@ static BOOL BattleViewUpperScreen_EncounterWildDouble(s32 *seq, void *arg) {
         break;
     case BATTLE_VIEW_UPPER_SCREEN_WILD_DOUBLE_SEQUENCE_PLAYER_EFFECT:
         if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
-            BattleViewEffect_Start(0x232);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_TRAINER_APPEAR);
             (*seq)++;
         }
         break;
@@ -1036,7 +1037,7 @@ static BOOL BattleViewUpperScreen_EncounterWildDouble(s32 *seq, void *arg) {
             }
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
-            BattleViewEffect_Start(0x234);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_SEND_OUT);
             BattleString_FormatStdMessage(upperScreen->stringBuffer, 12, 2, work->monIds[0], work->monIds[1]);
             BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
@@ -1216,7 +1217,7 @@ static BOOL BattleViewUpperScreen_StepWildDoubleAppear(BattleViewUpperScreen *up
         if (!BattleViewEffect_IsBusy()) {
             viewPosition = BattlePositionToViewPosition(upperScreen->mainModule, work->pos[1]);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), viewPosition);
-            BattleViewEffect_StartPosition(viewPosition, 0x231);
+            BattleViewEffect_StartPosition(viewPosition, BATTLE_VIEW_EFFECT_WILD_APPEAR);
             BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
@@ -1285,7 +1286,7 @@ static BOOL BattleViewUpperScreen_StepOneTrainerAppear(BattleViewUpperScreen *up
         break;
     case BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_TRAINER_APPEAR:
         if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
-            BattleViewEffect_StartPosition(work->viewPosition[1], 0x237);
+            BattleViewEffect_StartPosition(work->viewPosition[1], BATTLE_VIEW_EFFECT_TRAINER_APPEAR);
             BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
@@ -1308,7 +1309,7 @@ static BOOL BattleViewUpperScreen_StepOneTrainerAppear(BattleViewUpperScreen *up
         break;
     case BATTLE_VIEW_UPPER_SCREEN_TRAINER_APPEAR_SEQUENCE_WAIT_TRAINER_MESSAGE:
         if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
-            BattleViewEffect_StartPosition(work->viewPosition[1], 0x238);
+            BattleViewEffect_StartPosition(work->viewPosition[1], BATTLE_VIEW_EFFECT_TRAINER_ANIMATION_WAIT);
             BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
@@ -1352,7 +1353,7 @@ static BOOL BattleViewUpperScreen_StepTwoTrainersAppear(BattleViewUpperScreen *u
         break;
     case BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_TRAINERS_APPEAR:
         if (BattleViewUpperScreenWindowFade_Update(&upperScreen->messageFade)) {
-            BattleViewEffect_StartPosition(work->viewPosition[0], 0x237);
+            BattleViewEffect_StartPosition(work->viewPosition[0], BATTLE_VIEW_EFFECT_TRAINER_APPEAR);
             BattleViewUpperScreen_EncounterFadeIn(2);
             (*seq)++;
         }
@@ -1375,7 +1376,7 @@ static BOOL BattleViewUpperScreen_StepTwoTrainersAppear(BattleViewUpperScreen *u
         break;
     case BATTLE_VIEW_UPPER_SCREEN_TWO_TRAINERS_APPEAR_SEQUENCE_WAIT_TRAINERS_MESSAGE:
         if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
-            BattleViewEffect_StartPosition(work->viewPosition[0], 0x238);
+            BattleViewEffect_StartPosition(work->viewPosition[0], BATTLE_VIEW_EFFECT_TRAINER_ANIMATION_WAIT);
             BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
         }
@@ -1423,7 +1424,7 @@ static BOOL BattleViewUpperScreen_StepEnemySendOutSingle(BattleViewUpperScreen *
         break;
     case BATTLE_VIEW_UPPER_SCREEN_ENEMY_SINGLE_SEQUENCE_SHOW_ENEMY:
         BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
-        BattleViewEffect_StartPosition(work->viewPosition, 0x239);
+        BattleViewEffect_StartPosition(work->viewPosition, BATTLE_VIEW_EFFECT_ENEMY_SEND_OUT);
         BattleViewEffect_DelBallGauge(1);
         (*seq)++;
         break;
@@ -1495,7 +1496,7 @@ static BOOL BattleViewUpperScreen_StepEnemySendOutDoubleOneTrainer(BattleViewUpp
         if (work->count == 2) {
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
         }
-        BattleViewEffect_StartPosition(work->viewPosition[0], 0x239);
+        BattleViewEffect_StartPosition(work->viewPosition[0], BATTLE_VIEW_EFFECT_ENEMY_SEND_OUT);
         BattleViewEffect_DelBallGauge(1);
         (*seq)++;
         break;
@@ -1563,7 +1564,7 @@ static BOOL BattleViewUpperScreen_StepEnemySendOutDoubleTwoTrainers(BattleViewUp
         if (BattleViewUpperScreen_WaitMessage(upperScreen)) {
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
-            BattleViewEffect_StartPosition(work->viewPosition[0], 0x239);
+            BattleViewEffect_StartPosition(work->viewPosition[0], BATTLE_VIEW_EFFECT_ENEMY_SEND_OUT);
             BattleViewEffect_DelBallGauge(1);
             BattleViewUpperScreenWindowFade_StartHide(&upperScreen->messageFade);
             (*seq)++;
@@ -1632,7 +1633,7 @@ static BOOL BattleViewUpperScreen_StepEnemySendOutTriple(BattleViewUpperScreen *
         if (work->count > 2) {
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[2]), work->viewPosition[2]);
         }
-        BattleViewEffect_StartPosition(work->viewPosition[0], 0x239);
+        BattleViewEffect_StartPosition(work->viewPosition[0], BATTLE_VIEW_EFFECT_ENEMY_SEND_OUT);
         BattleViewEffect_DelBallGauge(1);
         (*seq)++;
         break;
@@ -1678,7 +1679,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutSingle(BattleViewUpperScreen 
         break;
     case BATTLE_VIEW_UPPER_SCREEN_PLAYER_SINGLE_SEQUENCE_START_EFFECT:
         if (!BattleViewEffect_IsBusy()) {
-            BattleViewEffect_Start(0x232);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_TRAINER_APPEAR);
             (*seq)++;
         }
         break;
@@ -1690,7 +1691,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutSingle(BattleViewUpperScreen 
             work->mon = PokemonCon_GetPositionMonInner(upperScreen->pokemonCon, work->pos);
             work->monId = GetMonID(work->mon);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mon), work->viewPosition);
-            BattleViewEffect_Start(0x234);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_SEND_OUT);
             BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monId);
             BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
@@ -1751,7 +1752,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleAlone(BattleViewUpperSc
         break;
     case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_SEQUENCE_START_EFFECT:
         if (!BattleViewEffect_IsBusy()) {
-            BattleViewEffect_Start(0x232);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_TRAINER_APPEAR);
             (*seq)++;
         }
         break;
@@ -1780,7 +1781,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleAlone(BattleViewUpperSc
             if (work->count > 1) {
                 BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
             }
-            BattleViewEffect_Start(0x234);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_SEND_OUT);
             message = work->count == 2 ? 12 : 11;
             BattleString_FormatStdMessage(upperScreen->stringBuffer, message, 2, work->monIds[0], work->monIds[1]);
             BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
@@ -1842,7 +1843,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleWithPartner(BattleViewU
         break;
     case BATTLE_VIEW_UPPER_SCREEN_PLAYER_DOUBLE_PARTNER_SEQUENCE_START_EFFECT:
         if (!BattleViewEffect_IsBusy()) {
-            BattleViewEffect_Start(0x233);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_AND_PARTNER_APPEAR);
             (*seq)++;
         }
         break;
@@ -1877,7 +1878,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutDoubleWithPartner(BattleViewU
             playerIdx = GetPlayerMultiTrainerIndex(upperScreen->mainModule);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[0]), work->viewPosition[0]);
             BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[1]), work->viewPosition[1]);
-            BattleViewEffect_Start(0x234);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_SEND_OUT);
             BattleString_FormatStdMessage(upperScreen->stringBuffer, 11, 1, work->monIds[playerIdx]);
             BattleViewUpperScreen_StartMessage(upperScreen, upperScreen->stringBuffer, 80, NULL);
             (*seq)++;
@@ -1925,7 +1926,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutTriple(BattleViewUpperScreen 
         break;
     case BATTLE_VIEW_UPPER_SCREEN_PLAYER_TRIPLE_SEQUENCE_START_EFFECT:
         if (!BattleViewEffect_IsBusy()) {
-            BattleViewEffect_Start(0x232);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_TRAINER_APPEAR);
             (*seq)++;
         }
         break;
@@ -1953,7 +1954,7 @@ static BOOL BattleViewUpperScreen_StepPlayerSendOutTriple(BattleViewUpperScreen 
             if (work->count > 2) {
                 BattleViewEffect_AddPokemon(BattleMon_GetViewSrcData(work->mons[2]), work->viewPosition[2]);
             }
-            BattleViewEffect_Start(0x234);
+            BattleViewEffect_Start(BATTLE_VIEW_EFFECT_PLAYER_SEND_OUT);
             if (work->count == 3) {
                 message = 13;
             } else {

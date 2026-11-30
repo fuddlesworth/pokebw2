@@ -6,6 +6,7 @@
 #include "battle/server/server_calculation.h"
 #include "battle/server/server_flow.h"
 #include "constants/battle.h"
+#include "constants/battle_view_effects.h"
 
 // One entry of the position effect table: an effect and the function that returns its handlers
 typedef struct PositionEventAddEntry {
@@ -155,7 +156,7 @@ static void HandlerPositionLunarDance(BattleEventItem *item, BattleServerFlow *f
     }
     if (needsHeal) {
         effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
-        effect->effect = 0x280;
+        effect->effect = BATTLE_VIEW_EFFECT_LUNAR_DANCE;
         effect->position1 = pos;
         effect->pos2 = 6;
         effect->hideMessageWindow = 1;
@@ -223,7 +224,7 @@ static void HandlerPositionHealingWish(BattleEventItem *item, BattleServerFlow *
     }
     if (needsHeal) {
         effect = BattleHandler_PushWork(flow, BATTLE_HANDLER_EFFECT_AT_POSITION, monId);
-        effect->effect = 0x27f;
+        effect->effect = BATTLE_VIEW_EFFECT_HEALING_WISH;
         effect->position1 = pos;
         effect->pos2 = 6;
         BattleHandler_StringSetup(&effect->string, 2, 0x2b9);

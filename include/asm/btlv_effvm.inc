@@ -1,5 +1,6 @@
 // Macros for the battle effect VM's scripts, written by tools/script/btlv_effvm_script.py inc
 
+#include "constants/battle_view_effects.h"
 #include "constants/moves.h"
 #include "constants/sound.h"
 

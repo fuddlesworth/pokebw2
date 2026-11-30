@@ -66,8 +66,10 @@ which the encounters' openings and the sending in of Pokémon (`battle/view/view
 `BATTLE_VIEW_EFFECT_FIRST` (0x231) is a move, whose script is the member of archive `a/0/6/5` with the move's number, written
 in `moves/<move>.s` after `generated/moves.txt`; the 41 members past the last move are copies of Pound's, numbered
 `560.s` to `600.s`, which nothing plays. The other effects are the 115 members of `a/0/6/6`, from `BATTLE_VIEW_EFFECT_FIRST`
-up, written in `effects/NNN.s` by their member: the code that starts them (`BattleViewEffect_Start` and the others) gives only
-their numbers. Both versions have the same archives, and members with the same bytes keep a file
+up, each written in `effects/<name>.s` after its constant in `generated/battle_view_effects.txt`
+(`BATTLE_VIEW_EFFECT_STAT_RAISE`, `effects/stat_raise.s`), which the C code that starts them uses too. They are named
+after what starts them: the battle view's sequences, the server's effect commands, the move and item handlers and
+Pokéstar Studios' battles; the few that nothing starts, after their scripts. Both versions have the same archives, and members with the same bytes keep a file
 each.
 
 A script file starts with the number of its variants and their code, in `ScriptHeader` and `ScriptVariant`. A variant
@@ -88,8 +90,7 @@ Pound:
 Each macro is one command of `move_effect/move_effect_battle_view_effect_vm.c`'s `MOVE_SCRIPT_COMMAND`, named after its handler as the field's are:
 `BattleViewEffectVM_CommandCameraMove` is `CameraMove`. Its arguments are 32-bit, in the order the handler reads them. Particles are
 the resources of `ARCID_BTLV_EFFVM_PARTICLES` (`res/particles/btlv_effvm_particles/`) and their emitters, by number;
-sounds are `SEQ_*` constants, and `Call` and `ChangeScript` take a move or `BATTLE_VIEW_EFFECT_FIRST + N`, the script of
-`effects/NNN.s`. fx32 values are written in hex, 0x1000 for 1. Jumps are labels, relative to the end of the command.
+sounds are `SEQ_*` constants, and `Call` and `ChangeScript` take a move or an effect, `BATTLE_VIEW_EFFECT_*`. fx32 values are written in hex, 0x1000 for 1. Jumps are labels, relative to the end of the command.
 The macros define the VM's own codes, where the handlers show what they are: the attacker, the defender and the other
 targets besides the positions 0 to 13 (`EFFECT_VM_ATTACKER`), the emitters' positions (`EFFVM_EMIT_*`), what `Wait` waits
 for (`EFFVM_WAIT_*`), the comparisons of `IfVarConst` (`EFFVM_CMP_*`), and the variables that the scripts test and set
@@ -110,7 +111,8 @@ python3 tools/script/btlv_effvm_script.py sync
 The disassembler follows the code from each variant. Bytes it does not reach are decoded as commands where they trace
 cleanly, and otherwise kept as `.byte`; every byte of both archives decodes as commands. `ninja` builds the archives
 as it builds the trainer AI's. `configure.py`'s `ARCHIVE_LISTS` orders the move scripts by `generated/moves.txt`, and
-the numbered files follow; the effects, which have no list, are all numbered.
+the numbered files follow, and the effects by `generated/battle_view_effects.txt`, which numbers them from
+`BATTLE_VIEW_EFFECT_FIRST`.
 
 ## Musical stage scripts
 
