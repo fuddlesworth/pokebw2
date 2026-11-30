@@ -1,4 +1,5 @@
 #include "app/party_list/party_list.h"
+#include "app/ui/ui_touch_bar.h"
 #include "constants/arc.h"
 #include "constants/items.h"
 #include "constants/moves.h"
@@ -54,12 +55,12 @@
 
 // The common touch bar and the party cursor use separate animation resources
 enum {
-    TOUCHBAR_ANIM_CLOSE = 0,
-    TOUCHBAR_ANIM_BACK = 1,
-    TOUCHBAR_ANIM_SHORTCUT_OFF = 6,
-    TOUCHBAR_ANIM_SHORTCUT_ON = 7,
-    TOUCHBAR_ANIM_CLOSE_PRESS = 8,
-    TOUCHBAR_ANIM_BACK_PRESS = 9,
+    TOUCHBAR_ANIM_CLOSE = TOUCHBAR_SEQUENCE_CLOSE,
+    TOUCHBAR_ANIM_BACK = TOUCHBAR_SEQUENCE_RETURN,
+    TOUCHBAR_ANIM_SHORTCUT_OFF = TOUCHBAR_SEQUENCE_CHECK_OFF,
+    TOUCHBAR_ANIM_SHORTCUT_ON = TOUCHBAR_SEQUENCE_CHECK_ON,
+    TOUCHBAR_ANIM_CLOSE_PRESS = TOUCHBAR_SEQUENCE_CLOSE_PRESSED,
+    TOUCHBAR_ANIM_BACK_PRESS = TOUCHBAR_SEQUENCE_RETURN_PRESSED,
 };
 
 enum {

@@ -2,6 +2,7 @@
 #include "app/ui/ui_frame_list.h"
 #include "app/ui/ui_print_message.h"
 #include "app/ui/ui_scene.h"
+#include "app/ui/ui_touch_bar.h"
 #include "constants/arc.h"
 #include "constants/sound.h"
 #include "constants/species.h"
@@ -185,14 +186,14 @@ enum {
 
 // The shared touch-bar animations selected for each button and its input state
 enum {
-    BUTTON_ANIM_RETURN = 1,
-    BUTTON_ANIM_UP = 4,
-    BUTTON_ANIM_DOWN = 5,
-    BUTTON_ANIM_RETURN_PRESS = 9,
-    BUTTON_ANIM_UP_PRESS = 12,
-    BUTTON_ANIM_DOWN_PRESS = 13,
-    BUTTON_ANIM_UP_DISABLED = 18,
-    BUTTON_ANIM_DOWN_DISABLED = 19,
+    BUTTON_ANIM_RETURN = TOUCHBAR_SEQUENCE_RETURN,
+    BUTTON_ANIM_UP = TOUCHBAR_SEQUENCE_LEFT,
+    BUTTON_ANIM_DOWN = TOUCHBAR_SEQUENCE_RIGHT,
+    BUTTON_ANIM_RETURN_PRESS = TOUCHBAR_SEQUENCE_RETURN_PRESSED,
+    BUTTON_ANIM_UP_PRESS = TOUCHBAR_SEQUENCE_LEFT_PRESSED,
+    BUTTON_ANIM_DOWN_PRESS = TOUCHBAR_SEQUENCE_RIGHT_PRESSED,
+    BUTTON_ANIM_UP_DISABLED = TOUCHBAR_SEQUENCE_LEFT_INACTIVE,
+    BUTTON_ANIM_DOWN_DISABLED = TOUCHBAR_SEQUENCE_RIGHT_INACTIVE,
 };
 
 // The record-list bar and marks in the Pokestar animation resource

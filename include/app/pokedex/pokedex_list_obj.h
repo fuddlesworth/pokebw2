@@ -3,18 +3,19 @@
 
 #include "types.h"
 #include "app/pokedex/pokedex_list_main.h"
+#include "app/ui/ui_touch_bar.h"
 
 // pokedex_list_obj.c: the actors of the Pokédex's list. The ROM doesn't name this file; pokedex_list_obj.c is a guess
 // after the search screen's pokedex_search_obj.c. The names are ours
 
 // The animations of the page buttons: ready, pressed and unavailable
 enum {
-    POKEDEX_LIST_PAGE_UP_ANIM_READY = 4,
-    POKEDEX_LIST_PAGE_DOWN_ANIM_READY,
-    POKEDEX_LIST_PAGE_UP_ANIM_PRESSED = 12,
-    POKEDEX_LIST_PAGE_DOWN_ANIM_PRESSED,
-    POKEDEX_LIST_PAGE_UP_ANIM_UNAVAILABLE = 18,
-    POKEDEX_LIST_PAGE_DOWN_ANIM_UNAVAILABLE,
+    POKEDEX_LIST_PAGE_UP_ANIM_READY = TOUCHBAR_SEQUENCE_LEFT,
+    POKEDEX_LIST_PAGE_DOWN_ANIM_READY = TOUCHBAR_SEQUENCE_RIGHT,
+    POKEDEX_LIST_PAGE_UP_ANIM_PRESSED = TOUCHBAR_SEQUENCE_LEFT_PRESSED,
+    POKEDEX_LIST_PAGE_DOWN_ANIM_PRESSED = TOUCHBAR_SEQUENCE_RIGHT_PRESSED,
+    POKEDEX_LIST_PAGE_UP_ANIM_UNAVAILABLE = TOUCHBAR_SEQUENCE_LEFT_INACTIVE,
+    POKEDEX_LIST_PAGE_DOWN_ANIM_UNAVAILABLE = TOUCHBAR_SEQUENCE_RIGHT_INACTIVE,
 };
 
 void PokedexListObj_Init(PokedexListWork *work);

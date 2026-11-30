@@ -2,6 +2,7 @@
 #include "app/ui/ui_frame_list.h"
 #include "app/ui/ui_print_message.h"
 #include "app/ui/ui_scene.h"
+#include "app/ui/ui_touch_bar.h"
 #include "constants/arc.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
@@ -249,14 +250,14 @@ enum {
 
 // Touch-bar sequence IDs, named for their callers rather than their appearance.
 enum {
-    BAR_ANIM_RETURN = 1,
-    BAR_ANIM_LEFT = 4,
-    BAR_ANIM_RIGHT = 5,
-    BAR_ANIM_RETURN_SELECTED = 9,
-    BAR_ANIM_LEFT_SELECTED = 12,
-    BAR_ANIM_RIGHT_SELECTED = 13,
-    BAR_ANIM_LEFT_AT_START = 18,
-    BAR_ANIM_RIGHT_AT_END = 19,
+    BAR_ANIM_RETURN = TOUCHBAR_SEQUENCE_RETURN,
+    BAR_ANIM_LEFT = TOUCHBAR_SEQUENCE_LEFT,
+    BAR_ANIM_RIGHT = TOUCHBAR_SEQUENCE_RIGHT,
+    BAR_ANIM_RETURN_SELECTED = TOUCHBAR_SEQUENCE_RETURN_PRESSED,
+    BAR_ANIM_LEFT_SELECTED = TOUCHBAR_SEQUENCE_LEFT_PRESSED,
+    BAR_ANIM_RIGHT_SELECTED = TOUCHBAR_SEQUENCE_RIGHT_PRESSED,
+    BAR_ANIM_LEFT_AT_START = TOUCHBAR_SEQUENCE_LEFT_INACTIVE,
+    BAR_ANIM_RIGHT_AT_END = TOUCHBAR_SEQUENCE_RIGHT_INACTIVE,
 };
 
 // Movie-file trainer columns: filming and watching, separate from cast-party sides.

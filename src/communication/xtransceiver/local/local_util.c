@@ -1,6 +1,7 @@
 // The ROM names this file local_tvt_util.c.
 #include "communication/xtransceiver/local/local_util.h"
 #include "types.h"
+#include "app/ui/ui_touch_bar.h"
 #include "communication/xtransceiver/local/local_common.h"
 #include "communication/xtransceiver/local/local_message.h"
 #include "communication/xtransceiver/local/local_person.h"
@@ -78,9 +79,9 @@ enum {
 
 // The animations of the return button
 enum {
-    RETURN_SEQUENCE_ACTIVE = 1,
-    RETURN_SEQUENCE_PRESSED = 9,
-    RETURN_SEQUENCE_INACTIVE = 15,
+    RETURN_SEQUENCE_ACTIVE = TOUCHBAR_SEQUENCE_RETURN,
+    RETURN_SEQUENCE_PRESSED = TOUCHBAR_SEQUENCE_RETURN_PRESSED,
+    RETURN_SEQUENCE_INACTIVE = TOUCHBAR_SEQUENCE_RETURN_INACTIVE,
 };
 
 // How fast the cursor's color pulses, and for how long the entry the player decided on flashes

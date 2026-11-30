@@ -9,6 +9,33 @@
 typedef struct TouchBar TouchBar;
 typedef struct TouchBarIcon TouchBarIcon;
 
+// The sequences of the touch bar's cell file, which the bar's icons and the screens that draw their own buttons
+// with it share: each icon at rest, pressed and inactive. The check icon is off or on, and 20 is none of these
+enum {
+    TOUCHBAR_SEQUENCE_CLOSE = 0,
+    TOUCHBAR_SEQUENCE_RETURN,
+    TOUCHBAR_SEQUENCE_DOWN,
+    TOUCHBAR_SEQUENCE_UP,
+    TOUCHBAR_SEQUENCE_LEFT,
+    TOUCHBAR_SEQUENCE_RIGHT,
+    TOUCHBAR_SEQUENCE_CHECK_OFF,
+    TOUCHBAR_SEQUENCE_CHECK_ON,
+    TOUCHBAR_SEQUENCE_CLOSE_PRESSED,
+    TOUCHBAR_SEQUENCE_RETURN_PRESSED,
+    TOUCHBAR_SEQUENCE_DOWN_PRESSED,
+    TOUCHBAR_SEQUENCE_UP_PRESSED,
+    TOUCHBAR_SEQUENCE_LEFT_PRESSED,
+    TOUCHBAR_SEQUENCE_RIGHT_PRESSED,
+    TOUCHBAR_SEQUENCE_CLOSE_INACTIVE,
+    TOUCHBAR_SEQUENCE_RETURN_INACTIVE,
+    TOUCHBAR_SEQUENCE_DOWN_INACTIVE,
+    TOUCHBAR_SEQUENCE_UP_INACTIVE,
+    TOUCHBAR_SEQUENCE_LEFT_INACTIVE,
+    TOUCHBAR_SEQUENCE_RIGHT_INACTIVE,
+    TOUCHBAR_SEQUENCE_CHECK_OFF_INACTIVE = 21,
+    TOUCHBAR_SEQUENCE_CHECK_ON_INACTIVE,
+};
+
 // An icon of the bar: one of the bar's own, by the key that does what touching it does (X, B, the four directions of
 // the + Control Pad and Y), or from TOUCHBAR_ICON_CUSTOM on, one drawn from the caller's resources and animations.
 // TouchBar_GetDecided and TouchBar_GetTouched return TOUCHBAR_ICON_NONE when there is none

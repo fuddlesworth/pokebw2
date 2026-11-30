@@ -343,7 +343,7 @@ static void PokedexListObj_CreateActors(PokedexListWork *work) {
         PokedexListObj_SetVisible(work, POKEDEX_LIST_OBJ_NATIONAL, FALSE);
         PokedexListObj_SetVisible(work, POKEDEX_LIST_OBJ_HABITAT, FALSE);
     } else if (GameData_IsShortcutRegistered(work->param->gameData, SHORTCUT_POKEDEX_LIST) == TRUE) {
-        PokedexListObj_SetAnim(work, POKEDEX_LIST_OBJ_SHORTCUT, 7);
+        PokedexListObj_SetAnim(work, POKEDEX_LIST_OBJ_SHORTCUT, TOUCHBAR_SEQUENCE_CHECK_ON);
     }
 }
 
