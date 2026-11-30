@@ -10,12 +10,12 @@
 
 TwistMountain2_Init_SeasonFlags:
     RTCGetSeason 0x8020
-    FlagSet EVENT_FLAG_0x02aa
+    FlagSet EVENT_FLAG_TWIST_MOUNTAIN_2_HIDE_WORKER
     VMStackPush 0x8020
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
-    FlagReset EVENT_FLAG_0x02aa
+    FlagReset EVENT_FLAG_TWIST_MOUNTAIN_2_HIDE_WORKER
 
 L_0037:
     VMHalt

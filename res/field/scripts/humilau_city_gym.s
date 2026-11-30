@@ -122,11 +122,11 @@ L_0148:
     TrainerFlagSet TRAINER_ACE_TRAINER_MELINA
     TrainerFlagSet TRAINER_ACE_TRAINER_JEANNE
     TrainerFlagSet TRAINER_ACE_TRAINER_SABLE
-    FlagSet EVENT_FLAG_0x0975
-    WorkSetConst EVENT_WORK_0x40df, 1
-    WorkSetConst EVENT_WORK_0x40e3, 1
-    FlagReset EVENT_FLAG_0x032a
-    FlagSet EVENT_FLAG_0x03ea
+    FlagSet EVENT_FLAG_BEAT_MARLON_HUMILAU_GYM
+    WorkSetConst EVENT_WORK_HUMILAU_CITY_MARLON_TALK_STATE, 1
+    WorkSetConst EVENT_WORK_ROUTE_22_COLRESS_TERRAKION_STATE, 1
+    FlagReset EVENT_FLAG_ROUTE_22_HIDE_TERRAKION
+    FlagSet EVENT_FLAG_HUMILAU_CITY_GYM_HIDE_MARLON
     HollowRivalSetValue 1, 27
     PlayerGetDirection 0x8020
     ActorCommandExec 0, HumilauCityGym_Movement_Marlon_Npc0_1
@@ -217,7 +217,7 @@ HumilauCityGym_Movement_GymWarning_Npc7:
 
 HumilauCityGym_Npc_Guide:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x411f
+    VMStackPush EVENT_WORK_HUMILAU_CITY_MARLON_GYM_WARNING_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034B
@@ -235,7 +235,7 @@ L_034B:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03DB
-    VMStackPushFlag EVENT_FLAG_0x0075
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_GYM_TALKED_TO_GUIDE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C1
@@ -255,7 +255,7 @@ L_034B:
     ParentActorMessage MSGFILE_SCRIPT, HumilauCityGym_Text_HumilausPokemonGymProceed, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x0075
+    FlagSet EVENT_FLAG_HUMILAU_CITY_GYM_TALKED_TO_GUIDE
     VMJump L_03D5
 
 L_03C1:

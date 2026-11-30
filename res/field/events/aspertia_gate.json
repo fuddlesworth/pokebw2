@@ -85,7 +85,7 @@
     "triggers": [
         {
             "script": 2,
-            "var": "EVENT_WORK_0x40e0",
+            "var": "EVENT_WORK_ASPERTIA_GATE_POKEMON_HEALTH_CHECK_STATE",
             "value": 0,
             "type": 0,
             "grid": {

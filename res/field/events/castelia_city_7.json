@@ -132,7 +132,7 @@
     "triggers": [
         {
             "script": 2,
-            "var": "EVENT_WORK_0x4137",
+            "var": "EVENT_WORK_CASTELIA_CITY_7_MEOWTH_FLASH_STATE",
             "value": 0,
             "type": 0,
             "grid": {

@@ -6,7 +6,7 @@
 
 PlasmaFrigate9_Npc_GruntLegendaryPokemon:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01da
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_TALKED_TO_LEGENDARY_POKEMON_GRUNT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0085
@@ -34,7 +34,7 @@ PlasmaFrigate9_Npc_GruntLegendaryPokemon:
     ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate9_Text_IfHaveThesePokemon, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x01da
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_TALKED_TO_LEGENDARY_POKEMON_GRUNT
     VMJump L_0099
 
 L_0085:

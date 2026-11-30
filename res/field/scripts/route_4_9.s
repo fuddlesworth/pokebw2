@@ -238,7 +238,7 @@ L_035C:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_040A
-    VMStackPushFlag EVENT_FLAG_0x016b
+    VMStackPushFlag EVENT_FLAG_ROUTE_4_TALKED_TO_CRY_MIMIC
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03F4
@@ -253,7 +253,7 @@ L_035C:
     RTCallGlobal 2806
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x016b
+    FlagSet EVENT_FLAG_ROUTE_4_TALKED_TO_CRY_MIMIC
     VMJump L_0404
 
 L_03F4:

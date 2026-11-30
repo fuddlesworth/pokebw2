@@ -13,8 +13,8 @@
 
 DroppedItem_Global_ReturnLostItem:
     ActorsPauseAll
-    DebugPrint EVENT_WORK_0x4188
-    WorkCmpConst EVENT_WORK_0x4188, 2
+    DebugPrint EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE, 2
     VMJumpIf CMP_EQ, L_0049
     VMJump L_0096
 
@@ -40,7 +40,7 @@ L_008E:
     VMJump L_0155
 
 L_0096:
-    WorkCmpConst EVENT_WORK_0x4188, 1
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE, 1
     VMJumpIf CMP_EQ, L_00A9
     VMJump L_014F
 
@@ -70,7 +70,7 @@ L_00EB:
 
 L_00FE:
     WorkSetConst 0x8026, 2
-    FlagSet EVENT_FLAG_0x01e4
+    FlagSet EVENT_FLAG_DROPPED_ITEM_RETURNED
     VMJump L_0133
 
 L_010E:
@@ -130,7 +130,7 @@ L_0161:
     ActorCommandWait
     WorkSetConst 0x8028, 9
     WorkAdd 0x8028, 0x8026
-    VMStackPush EVENT_WORK_0x4188
+    VMStackPush EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0216
@@ -154,7 +154,7 @@ L_0216:
     BGMChangeMap
     WorkSetConst 0x8029, 0
     HollowRivalGetCounter 0x8029
-    VMStackPush EVENT_WORK_0x4188
+    VMStackPush EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_028E
@@ -189,7 +189,7 @@ L_028E:
     LastKeyWait
     ActorMessageClose
     ActorWalkRoute 0x8011, 45, 15, 0, 8, 1
-    VMStackPush EVENT_WORK_0x4188
+    VMStackPush EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0314
@@ -264,7 +264,7 @@ L_03FB:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0456
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_043D
@@ -272,7 +272,7 @@ L_03FB:
     VMJump L_0456
 
 L_043D:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0456
@@ -310,7 +310,7 @@ L_04BC:
     WorkSetConst 0x802b, 0
 
 L_04C2:
-    WorkAdd 0x802b, EVENT_WORK_0x4189
+    WorkAdd 0x802b, EVENT_WORK_DROPPED_ITEM_RETURN_COUNTER
     FieldTradeGetSpecies 0x802c, 0x802b
     WordSetPokemonSpecies 1, 0x802c
     WordSetPlayerName 0
@@ -385,12 +385,12 @@ L_05BD:
     ActorMessageClose
     PokemonPartyGetParam 0x802e, 0x802d, 5
     FieldTradeStart 0x802b, 0x802d
-    WorkAdd EVENT_WORK_0x4189, 1
-    VMStackPush EVENT_WORK_0x4189
+    WorkAdd EVENT_WORK_DROPPED_ITEM_RETURN_COUNTER, 1
+    VMStackPush EVENT_WORK_DROPPED_ITEM_RETURN_COUNTER
     VMStackPushConst 12
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0617
-    WorkSetConst EVENT_WORK_0x4189, 0
+    WorkSetConst EVENT_WORK_DROPPED_ITEM_RETURN_COUNTER, 0
 
 L_0617:
     HollowRivalSetSpecies 0x802e
@@ -669,19 +669,19 @@ L_0AAB:
     VMStackPush 0x803b
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0171
+    VMStackPushFlag EVENT_FLAG_LOST_ITEM_RETURN_SLOT_1
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0172
+    VMStackPushFlag EVENT_FLAG_LOST_ITEM_RETURN_SLOT_2
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0173
+    VMStackPushFlag EVENT_FLAG_LOST_ITEM_RETURN_SLOT_3
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0174
+    VMStackPushFlag EVENT_FLAG_LOST_ITEM_RETURN_SLOT_4
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0175
+    VMStackPushFlag EVENT_FLAG_LOST_ITEM_RETURN_SLOT_5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

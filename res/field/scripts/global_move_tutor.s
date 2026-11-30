@@ -300,13 +300,13 @@ MoveTutor_Global_SpecialMove:
     VMHalt
 
 L_0402:
-    VMStackPushFlag EVENT_FLAG_0x00fd
+    VMStackPushFlag EVENT_FLAG_MOVE_TUTOR_TAUGHT_SPECIAL_MOVE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0429
     // "Heya![f000]븁\u0000\nThe professor gave you a Pokémon to\nstart your journey, right?[f000]븁\u0000\nIf that Pokémon is still with you, and if\nyou two have a strong bond, there's a[f000]븀\u0000\nspecial move it can learn...[f000]븁\u0000\nWant me to teach it a battle-combo move?"
     ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_HeyaProfessorGavePokemon, 0, 0
-    FlagSet EVENT_FLAG_0x00fd
+    FlagSet EVENT_FLAG_MOVE_TUTOR_TAUGHT_SPECIAL_MOVE
     VMJump L_0433
 
 L_0429:
@@ -451,14 +451,14 @@ MoveTutor_Global_MasterDriftveil:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8024, 72
-    VMStackPushFlag EVENT_FLAG_0x0145
+    VMStackPushFlag EVENT_FLAG_MOVE_TUTOR_MASTER_DRIFTVEIL_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0638
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
-    FlagSet EVENT_FLAG_0x0145
+    FlagSet EVENT_FLAG_MOVE_TUTOR_MASTER_DRIFTVEIL_DONE
     VMJump L_0642
 
 L_0638:
@@ -476,14 +476,14 @@ MoveTutor_Global_MasterLentimas:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8024, 73
-    VMStackPushFlag EVENT_FLAG_0x0146
+    VMStackPushFlag EVENT_FLAG_MOVE_TUTOR_MASTER_LENTIMAS_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_068B
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
-    FlagSet EVENT_FLAG_0x0146
+    FlagSet EVENT_FLAG_MOVE_TUTOR_MASTER_LENTIMAS_DONE
     VMJump L_0695
 
 L_068B:
@@ -501,14 +501,14 @@ MoveTutor_Global_MasterHumilau:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8024, 74
-    VMStackPushFlag EVENT_FLAG_0x0147
+    VMStackPushFlag EVENT_FLAG_MOVE_TUTOR_MASTER_HUMILAU_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06DE
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
-    FlagSet EVENT_FLAG_0x0147
+    FlagSet EVENT_FLAG_MOVE_TUTOR_MASTER_HUMILAU_DONE
     VMJump L_06E8
 
 L_06DE:
@@ -526,14 +526,14 @@ MoveTutor_Global_MasterNacrene:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8024, 75
-    VMStackPushFlag EVENT_FLAG_0x0148
+    VMStackPushFlag EVENT_FLAG_MOVE_TUTOR_MASTER_NACRENE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0731
     WordSetItemNameEx 0, 0x8024, 2, 0
     // "I'm the master Move Tutor![f000]븁\u0000\nAnd I'm also obsessed with\n[f000]ĉ\u0001\u0000![f000]븁\u0000\nGive me [f000]ĉ\u0001\u0000,\nand I'll thank you by teaching[f000]븀\u0000\nyour Pokémon a move![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, Global2280_Text_ImMasterMoveTutor, 0, 0
-    FlagSet EVENT_FLAG_0x0148
+    FlagSet EVENT_FLAG_MOVE_TUTOR_MASTER_NACRENE_DONE
     VMJump L_073B
 
 L_0731:

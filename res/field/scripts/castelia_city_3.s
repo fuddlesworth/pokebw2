@@ -12,7 +12,7 @@
 
 CasteliaCity3_Npc_GymGuideBurghMissing:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40b1
+    VMStackPush EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0150
@@ -68,8 +68,8 @@ CasteliaCity3_Npc_GymGuideBurghMissing:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    WorkSetConst EVENT_WORK_0x40b1, 1
-    FlagReset EVENT_FLAG_0x02ef
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE, 1
+    FlagReset EVENT_FLAG_CASTELIA_CITY_HIDE_IRIS_PASSERBY
     VMJump L_0164
 
 L_0150:

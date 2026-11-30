@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_124",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03a0",
+            "flag": "EVENT_FLAG_RELIC_CASTLE_23_HIDE_VOLCARONA",
             "script": 1,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

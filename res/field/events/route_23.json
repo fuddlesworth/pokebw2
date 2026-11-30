@@ -582,7 +582,7 @@
             "model": "OBJ_CODE_POKEMON_AZELF",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0398",
+            "flag": "EVENT_FLAG_ROUTE_23_HIDE_AZELF",
             "script": 3,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -1076,7 +1076,7 @@
     "triggers": [
         {
             "script": 2,
-            "var": "EVENT_WORK_0x4118",
+            "var": "EVENT_WORK_ROUTE_23_AZELF_APPEARS_STATE",
             "value": 1,
             "type": 0,
             "grid": {

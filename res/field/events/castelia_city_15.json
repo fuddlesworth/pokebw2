@@ -95,7 +95,7 @@
             "model": "OBJ_CODE_JANITOR",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0354",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_15_HIDE_JANITOR_BUILDING",
             "script": 6,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -148,7 +148,7 @@
     "triggers": [
         {
             "script": 7,
-            "var": "EVENT_WORK_0x40fc",
+            "var": "EVENT_WORK_CASTELIA_CITY_15_JANITOR_EXP_SHARE_STATE",
             "value": 0,
             "type": 0,
             "grid": {

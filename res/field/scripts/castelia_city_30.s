@@ -99,7 +99,7 @@ CasteliaCity30_Npc_ScientistFennel:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0189
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_30_TALKED_TO_SCIENTIST_FENNEL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0208
@@ -147,7 +147,7 @@ L_01DA:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity30_Text_WhatsMoreWeLearned, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0189
+    FlagSet EVENT_FLAG_CASTELIA_CITY_30_TALKED_TO_SCIENTIST_FENNEL
     VMJump L_0249
 
 L_0208:
@@ -198,7 +198,7 @@ CasteliaCity30_Npc_SchoolKidGiveEevee:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8024, 0
-    VMStackPushFlag EVENT_FLAG_0x096b
+    VMStackPushFlag EVENT_FLAG_RECEIVED_EEVEE_CASTELIA_CITY_30
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C5
@@ -209,14 +209,14 @@ CasteliaCity30_Npc_SchoolKidGiveEevee:
     ActorCommandWait
     // "Oh!\nYou have a Pal Pad, I see![f000]븁\u0000\nYou can register your friends in your\nPal Pad.[f000]븁\u0000\nAfter you register, you can link with\nthose friends over Nintendo Wi-Fi[f000]븀\u0000\nConnection to do all kinds of fun things![f000]븁\u0000\nYou can trade Pokémon, challenge\nyour friends to a battle, and so on.[f000]븁\u0000\nLet me give you a quick how-to on\nregistering your friends.[f000]븁\u0000\nYou can either input your friend's code\ndirectly by using your Pal Pad...[f000]븁\u0000\nOr you can use the IR Connection\nfeature of the C-Gear.[f000]븁\u0000\nThen, you can register your friend![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity30_Text_OhHavePalPad, 1, 2, 0
-    FlagSet EVENT_FLAG_0x096b
+    FlagSet EVENT_FLAG_RECEIVED_EEVEE_CASTELIA_CITY_30
 
 L_02C5:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0414
-    VMStackPushFlag EVENT_FLAG_0x018a
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_30_RECEIVED_EEVEE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_031E
@@ -286,7 +286,7 @@ L_03DE:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity30_Text_EeveeAmazingPokemonHas, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x018a
+    FlagSet EVENT_FLAG_CASTELIA_CITY_30_RECEIVED_EEVEE
     WorkSetConst EVENT_WORK_0x400a, 1
 
 L_03F6:

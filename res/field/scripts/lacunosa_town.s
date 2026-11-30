@@ -35,24 +35,24 @@ LacunosaTown_Init_DayPart:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_009B
-    FlagSet EVENT_FLAG_0x0313
-    FlagSet EVENT_FLAG_0x030c
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_TOWNSPEOPLE
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_OLD_TALE_NPC
     VMJump L_00A3
 
 L_009B:
-    FlagReset EVENT_FLAG_0x0313
-    FlagReset EVENT_FLAG_0x030c
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_HIDE_TOWNSPEOPLE
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_HIDE_OLD_TALE_NPC
 
 L_00A3:
-    VMStackPush EVENT_WORK_0x40cc
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE
     VMStackPushConst 4
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00BE
     DebugPrint 2323
-    FlagSet EVENT_FLAG_0x030c
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_OLD_TALE_NPC
 
 L_00BE:
-    VMStackPush EVENT_WORK_0x40cc
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E9
@@ -60,7 +60,7 @@ L_00BE:
     ObjInitNPCGPosition 9, 0, 655, 0, 171
 
 L_00E9:
-    VMStackPush EVENT_WORK_0x40ce
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_ZINZOLIN_CHALLENGE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0120
@@ -72,7 +72,7 @@ L_0120:
     VMHalt
 
 LacunosaTown_Init_PlaceNpcs:
-    VMStackPush EVENT_WORK_0x40cc
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014D
@@ -80,7 +80,7 @@ LacunosaTown_Init_PlaceNpcs:
     ActorSetGPosition 9, 655, 0, 171, 0
 
 L_014D:
-    VMStackPush EVENT_WORK_0x40ce
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_ZINZOLIN_CHALLENGE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0184
@@ -93,9 +93,9 @@ L_0184:
 
 LacunosaTown_Trigger_JuniperBiancaArrival:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40cc, 1
-    FlagSet EVENT_FLAG_0x03c0
-    FlagSet EVENT_FLAG_0x0308
+    WorkSetConst EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE, 1
+    FlagSet EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_UNDELLA
+    FlagSet EVENT_FLAG_LENTIMAS_TOWN_HIDE_DRAYDEN_FAN
     FlagSet EVENT_FLAG_ARRIVED_LACUNOSA_TOWN
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
@@ -293,7 +293,7 @@ L_04F1:
     ActorCommandExec 255, LacunosaTown_Movement_JuniperBiancaArrival_Npc6_3
     ActorCommandWait
     RTReserveScript 3
-    FlagSet EVENT_FLAG_0x030c
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_OLD_TALE_NPC
     MapChangeWarp ZONE_LACUNOSA_TOWN_3, 6, 9, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -301,7 +301,7 @@ L_04F1:
 
 LacunosaTown_Init_JuniperBiancaTalk:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40cc, 3
+    WorkSetConst EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE, 3
     ActorWalkRoute 255, 653, 170, 1, 8, 1
     ActorCommandWait
     // "Professor Juniper: Wasn't that\nan interesting folktale?[f000]븁\u0000\nThe Pokémon's true identity may be\nunknown, but the power mentioned[f000]븀\u0000\nin the story is incredible![f000]븁\u0000"
@@ -405,8 +405,8 @@ L_05CE:
     ActorCommandExec 9, LacunosaTown_Movement_JuniperBiancaTalk_Npc9
     ActorCommandWait
     ActorDelete 9
-    FlagSet EVENT_FLAG_0x030a
-    FlagSet EVENT_FLAG_0x030b
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_JUNIPER_PASSERBY
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_BIANCA_PASSERBY
     HollowRivalSetValue 3, 7
     HollowRivalSetValue 0, 6
     FinishAllEvents
@@ -417,7 +417,7 @@ LacunosaTown_Npc_RivalReady:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40ce
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_ZINZOLIN_CHALLENGE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0748
@@ -521,12 +521,12 @@ LacunosaTown_Trigger_ZinzolinChallenge:
 
 L_0895:
     PlayerGetGPosition 0x8021, 0x8022
-    VMStackPush EVENT_WORK_0x40ce
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_ZINZOLIN_CHALLENGE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A51
-    WorkSetConst EVENT_WORK_0x40ce, 2
-    FlagReset EVENT_FLAG_0x0311
+    WorkSetConst EVENT_WORK_LACUNOSA_TOWN_ZINZOLIN_CHALLENGE_STATE, 2
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_HIDE_PLASMA_PASSERBYS
     HollowRivalSetValue 1, 22
     ActorAdd 10
     ActorAdd 11
@@ -752,7 +752,7 @@ L_0C1F:
     ActorCommandWait
     ActorDelete 10
     ActorDelete 11
-    FlagSet EVENT_FLAG_0x0311
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_PLASMA_PASSERBYS
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Get back here![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, LacunosaTown_Text_GetBackHere, 12, 0, 1
@@ -760,9 +760,9 @@ L_0C1F:
     ActorWalkRoute 12, 638, 186, 1, 4, 0
     ActorCommandWait
     ActorDelete 12
-    FlagSet EVENT_FLAG_0x0310
-    WorkSetConst EVENT_WORK_0x40ce, 3
-    WorkSetConst EVENT_WORK_0x40cc, 4
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_HIDE_RIVAL
+    WorkSetConst EVENT_WORK_LACUNOSA_TOWN_ZINZOLIN_CHALLENGE_STATE, 3
+    WorkSetConst EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE, 4
     HollowRivalSetValue 1, 23
     VMReturn
 

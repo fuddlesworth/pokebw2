@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x05bd",
+            "flag": "EVENT_FLAG_ABYSSAL_RUINS_8_HIDE_ITEM_BALL",
             "script": 9,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

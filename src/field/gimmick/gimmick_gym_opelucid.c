@@ -500,7 +500,7 @@ static BOOL GymOpelucid_IsTierCleared(EventWork *eventWork, int tier) {
 }
 
 static BOOL GymOpelucid_IsTier0Cleared(EventWork *eventWork) {
-    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x40cf);
+    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE);
 
     if (TrainerFlagGet(eventWork, TRAINER_VETERAN_LUCIUS) == TRUE && progress == TIER_PROGRESS_DONE) {
         return TRUE;
@@ -509,7 +509,7 @@ static BOOL GymOpelucid_IsTier0Cleared(EventWork *eventWork) {
 }
 
 static BOOL GymOpelucid_IsTier1Cleared(EventWork *eventWork) {
-    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x40d0);
+    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK);
     BOOL jerry = TrainerFlagGet(eventWork, TRAINER_VETERAN_JERRY);
     BOOL rhona = TrainerFlagGet(eventWork, TRAINER_VETERAN_RHONA);
 
@@ -520,7 +520,7 @@ static BOOL GymOpelucid_IsTier1Cleared(EventWork *eventWork) {
 }
 
 static BOOL GymOpelucid_IsTier2Cleared(EventWork *eventWork) {
-    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x40d1);
+    u16 progress = *EventWork_GetWorkPtr(eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK);
     BOOL ron = TrainerFlagGet(eventWork, TRAINER_VETERAN_RON);
     BOOL denae = TrainerFlagGet(eventWork, TRAINER_VETERAN_DENAE);
 
@@ -651,8 +651,8 @@ static GameEventReturnCode GymOpelucid_MoveEventCallback(GameEvent *event, u32 *
         *state = MOVE_STEP_CHECK_BUTTONS;
         break;
     case MOVE_STEP_CHECK_BUTTONS: {
-        u16 tier1 = *EventWork_GetWorkPtr(ev->eventWork, EVENT_WORK_0x40d0);
-        u16 tier2 = *EventWork_GetWorkPtr(ev->eventWork, EVENT_WORK_0x40d1);
+        u16 tier1 = *EventWork_GetWorkPtr(ev->eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK);
+        u16 tier2 = *EventWork_GetWorkPtr(ev->eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK);
         GameSystem *gsys = Field_GetGameSystem(ev->field);
 
         if (tier1 == TIER_PROGRESS_BUTTON_PENDING) {
@@ -1033,13 +1033,15 @@ static GameEventReturnCode GymOpelucid_ButtonEventCallback(GameEvent *event, u32
     case BUTTON_STEP_SET_PROGRESS:
         switch (ev->button) {
         case TIER_0:
-            GymOpelucid_SetWork(ev->eventWork, EVENT_WORK_0x40cf, TIER_PROGRESS_DONE);
+            GymOpelucid_SetWork(ev->eventWork, EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE, TIER_PROGRESS_DONE);
             break;
         case TIER_1:
-            GymOpelucid_SetWork(ev->eventWork, EVENT_WORK_0x40d0, TIER_PROGRESS_DONE);
+            GymOpelucid_SetWork(ev->eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK,
+                                TIER_PROGRESS_DONE);
             break;
         case TIER_2:
-            GymOpelucid_SetWork(ev->eventWork, EVENT_WORK_0x40d1, TIER_PROGRESS_DONE);
+            GymOpelucid_SetWork(ev->eventWork, EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK,
+                                TIER_PROGRESS_DONE);
             break;
         }
         GymOpelucid_ShowState(ev->work);

@@ -13,7 +13,7 @@
     ScriptEntriesEnd
 
 PokemonLeague7_Init_Empty:
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
@@ -30,7 +30,7 @@ PokemonLeague7_Init_SetPosition:
     ActorSetGPosition 0, 15, 22, 7, 1
 
 L_0058:
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0073
@@ -52,7 +52,7 @@ L_0096:
     ActorSetGPosition 0, 15, 22, 7, 1
 
 L_00A2:
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BD
@@ -69,7 +69,7 @@ PokemonLeague7_Npc_MarshalBattle:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025C
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F1
@@ -88,7 +88,7 @@ L_0114:
     MessageWindowCloseAll
 
 L_0122:
-    FlagSet EVENT_FLAG_0x0969
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
@@ -116,16 +116,16 @@ L_0184:
     CallTrainerLose
 
 L_0186:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -146,16 +146,16 @@ L_01E7:
     VMJump L_0256
 
 L_01F1:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -178,14 +178,14 @@ L_0256:
     VMJump L_03B1
 
 L_025C:
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034C
     // "I thank you deeply for the chance for\nanother round of combat against you.[f000]븁\u0000\nIn myself, I seek to develop\nthe strength of a fighter.[f000]븁\u0000\nAnd shatter any weakness in myself![f000]븁\u0000\nPrevailing with the force of\nmy convictions![f000]븁\u0000\nVictory, decisive victory, is my intention!\nChallenger, here I come![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague7_Text_ThankDeeplyChanceAnother, 0, 1, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0969
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
@@ -213,16 +213,16 @@ L_02DF:
     CallTrainerLose
 
 L_02E1:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -243,16 +243,16 @@ L_0342:
     VMJump L_03B1
 
 L_034C:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

@@ -24,7 +24,7 @@ MarineTube_Npc_ThirstyBackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0142
@@ -66,9 +66,9 @@ L_00F4:
     ActorCommandExec 255, MarineTube_Movement_ThirstyBackersM_Player
     ActorCommandWait
     ActorDelete 4
-    WorkSetConst EVENT_WORK_0x4108, 6
-    FlagSet EVENT_FLAG_0x035f
-    FlagReset EVENT_FLAG_0x035a
+    WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 6
+    FlagSet EVENT_FLAG_MARINE_TUBE_HIDE_THIRSTY_RUNNER
+    FlagReset EVENT_FLAG_SKYARROW_BRIDGE_HIDE_THIRSTY_RUNNER
     VMJump L_0128
 
 L_011A:
@@ -90,7 +90,7 @@ L_013C:
     VMJump L_0163
 
 L_0142:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0163
@@ -184,7 +184,7 @@ MarineTube_Npc_PoisonCheck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0185
+    VMStackPushFlag EVENT_FLAG_MARINE_TUBE_CHECKED_POISON
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0316
@@ -235,7 +235,7 @@ L_02AB:
     ParentActorMessage MSGFILE_SCRIPT, MarineTube_Text_BlackSludgeFewPokemon, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0185
+    FlagSet EVENT_FLAG_MARINE_TUBE_CHECKED_POISON
     VMJump L_0310
 
 L_0302:

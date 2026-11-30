@@ -22,11 +22,11 @@ AbyssalRuins_Global_ClickSound:
     InfoMessage Global10470_Text_ClickSoundReverberates, 2
     LastKeyWait
     InfoMessageClose
-    FlagReset EVENT_FLAG_0x00d7
-    FlagReset EVENT_FLAG_0x00d6
-    WorkSetConst EVENT_WORK_0x4094, 0
-    WorkSetConst EVENT_WORK_0x4095, 0
-    WorkSetConst EVENT_WORK_0x4096, 0
+    FlagReset EVENT_FLAG_ABYSSAL_RUINS_WALL_A_MOVED
+    FlagReset EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE, 0
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_6_WALL_PUZZLE_STATE, 0
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_7_WALL_PUZZLE_STATE, 0
     ActorSetGPosition 0, 80, 3, 79, 1
     ActorSetGPosition 1, 80, 3, 77, 1
     FinishAllEvents
@@ -81,18 +81,18 @@ AbyssalRuins_Global_TorrentWater:
     EvCameraShake 10, 0, 3, 20, 1, 0, 1, 5
     SEWait
     CallDiving 2
-    FlagReset EVENT_FLAG_0x00d7
-    FlagReset EVENT_FLAG_0x00d6
-    WorkSetConst EVENT_WORK_0x4094, 0
-    WorkSetConst EVENT_WORK_0x4095, 0
-    WorkSetConst EVENT_WORK_0x4096, 0
+    FlagReset EVENT_FLAG_ABYSSAL_RUINS_WALL_A_MOVED
+    FlagReset EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE, 0
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_6_WALL_PUZZLE_STATE, 0
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_7_WALL_PUZZLE_STATE, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 AbyssalRuins_Global_WallMovedA:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x00d7
+    VMStackPushFlag EVENT_FLAG_ABYSSAL_RUINS_WALL_A_MOVED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016F
@@ -106,8 +106,8 @@ AbyssalRuins_Global_WallMovedA:
     InfoMessage Global10470_Text_WallMovedCanProceed, 2
     LastKeyWait
     InfoMessageClose
-    FlagSet EVENT_FLAG_0x00d7
-    WorkSetConst EVENT_WORK_0x4095, 1
+    FlagSet EVENT_FLAG_ABYSSAL_RUINS_WALL_A_MOVED
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_6_WALL_PUZZLE_STATE, 1
 
 L_016F:
     FinishAllEvents
@@ -116,7 +116,7 @@ L_016F:
 
 AbyssalRuins_Global_WallMovedB:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x00d6
+    VMStackPushFlag EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C7
@@ -130,8 +130,8 @@ AbyssalRuins_Global_WallMovedB:
     InfoMessage Global10470_Text_WallMovedCanProceed, 2
     LastKeyWait
     InfoMessageClose
-    FlagSet EVENT_FLAG_0x00d6
-    WorkSetConst EVENT_WORK_0x4096, 1
+    FlagSet EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_7_WALL_PUZZLE_STATE, 1
 
 L_01C7:
     FinishAllEvents

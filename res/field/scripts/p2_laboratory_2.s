@@ -9,8 +9,8 @@
     ScriptEntriesEnd
 
 P2Laboratory2_Init_ResetFlags:
-    FlagReset EVENT_FLAG_0x0290
-    VMStackPush EVENT_WORK_0x408f
+    FlagReset EVENT_FLAG_P2_LABORATORY_2_HIDE_SCIENTIST_DUDLEY
+    VMStackPush EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0066
@@ -20,11 +20,11 @@ P2Laboratory2_Init_ResetFlags:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005C
-    WorkSetConst EVENT_WORK_0x408f, 1
+    WorkSetConst EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE, 1
     VMJump L_0060
 
 L_005C:
-    FlagSet EVENT_FLAG_0x0290
+    FlagSet EVENT_FLAG_P2_LABORATORY_2_HIDE_SCIENTIST_DUDLEY
 
 L_0060:
     WorkSetConst 0x8020, 0
@@ -33,7 +33,7 @@ L_0066:
     VMHalt
 
 P2Laboratory2_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x408f
+    VMStackPush EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0087
@@ -44,7 +44,7 @@ L_0087:
 
 P2Laboratory2_Init_BattleScientist:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x408f, 2
+    WorkSetConst EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE, 2
     VMCall L_012A
     // "Battle the Scientist?"
     SystemMessage P2Laboratory2_Text_BattleScientist, 0
@@ -59,7 +59,7 @@ P2Laboratory2_Npc_ScientistDudley:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x408f, 2
+    WorkCmpConst EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE, 2
     VMJumpIf CMP_EQ, L_00CA
     VMJump L_00FB
 
@@ -78,7 +78,7 @@ L_00EF:
     VMJump L_0124
 
 L_00FB:
-    WorkCmpConst EVENT_WORK_0x408f, 3
+    WorkCmpConst EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE, 3
     VMJumpIf CMP_EQ, L_010E
     VMJump L_0124
 
@@ -206,7 +206,7 @@ L_0297:
     VMStackPop 0x8000
     ActorCommandExec 0, P2Laboratory2_Movement_ScientistDudley_ScientistM52_5
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x408f, 3
+    WorkSetConst EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE, 3
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8021, 0

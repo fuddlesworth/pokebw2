@@ -19,7 +19,7 @@ ReversalMountain7_Trigger_BiancaUndella:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F8
-    VMStackPush EVENT_WORK_0x4121
+    VMStackPush EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006F
@@ -51,10 +51,10 @@ L_00AE:
     RTCallGlobal 10536
     VMStackPop 0x8001
     VMStackPop 0x8000
-    WorkSetConst EVENT_WORK_0x4120, 3
-    WorkSetConst EVENT_WORK_0x4121, 3
-    FlagSet EVENT_FLAG_0x03bf
-    FlagReset EVENT_FLAG_0x03c0
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 3
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE, 3
+    FlagSet EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING
+    FlagReset EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_UNDELLA
     HollowRivalSetValue 3, 0
     ActorAdd 0
     ActorDelete 254

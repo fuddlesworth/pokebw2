@@ -15,11 +15,11 @@
     WorkSetConst 0x8021, 0
 
 AbyssalRuins8_Init_Setup:
-    VMStackPush EVENT_WORK_0x418f
+    VMStackPush EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE
     VMStackPushConst 5
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_004B
-    WorkSetConst EVENT_WORK_0x418f, 6
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 6
 
 L_004B:
     VMHalt
@@ -45,7 +45,7 @@ AbyssalRuins8_Movement_FadeInPlaceSign_Player:
 L_0078:
     SEPlay SEQ_SE_MESSAGE
     MessagePlaceSignFont4 0x8020, 0
-    VMStackPush EVENT_WORK_0x418f
+    VMStackPush EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_009D
@@ -244,8 +244,8 @@ AbyssalRuins8_Npc_ItemBall:
     RTCallGlobal 2807
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x05bd
-    WorkSetConst EVENT_WORK_0x418f, 8
+    FlagSet EVENT_FLAG_ABYSSAL_RUINS_8_HIDE_ITEM_BALL
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 8
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

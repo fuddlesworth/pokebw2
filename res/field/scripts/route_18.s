@@ -116,8 +116,8 @@ Route18_Npc_Model110:
     RTCallGlobal 2807
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x03af
-    WorkSetConst EVENT_WORK_0x4074, 1
+    FlagSet EVENT_FLAG_ROUTE_18_HIDE_ITEM_BALL
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_HEATRAN_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

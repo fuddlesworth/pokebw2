@@ -757,7 +757,7 @@
             "model": "OBJ_CODE_223",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x038c",
+            "flag": "EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_CHEREN_SCENE",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -814,7 +814,7 @@
             "model": "OBJ_CODE_19",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03e7",
+            "flag": "EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_LEGENDARY_POKEMON",
             "script": 7,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -1009,7 +1009,7 @@
     "triggers": [
         {
             "script": 3,
-            "var": "EVENT_WORK_0x4111",
+            "var": "EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -1023,7 +1023,7 @@
         },
         {
             "script": 4,
-            "var": "EVENT_WORK_0x4111",
+            "var": "EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE",
             "value": 0,
             "type": 0,
             "grid": {

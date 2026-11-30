@@ -9,7 +9,7 @@ HumilauCity3_Npc_RoughneckTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0195
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_3_ROUGHNECK_TRADE_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0039
@@ -49,7 +49,7 @@ L_0039:
     ParentActorMessage MSGFILE_SCRIPT, HumilauCity3_Text_HeyHeyHeyTangrowth, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0195
+    FlagSet EVENT_FLAG_HUMILAU_CITY_3_ROUGHNECK_TRADE_DONE
     VMJump L_00DE
 
 L_00D0:

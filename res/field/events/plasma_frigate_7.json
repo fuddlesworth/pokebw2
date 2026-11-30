@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0345",
+            "flag": "EVENT_FLAG_PLASMA_FRIGATE_7_HIDE_GRUNT_ORDERS",
             "script": 1,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -26,7 +26,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03e6",
+            "flag": "EVENT_FLAG_PLASMA_FRIGATE_7_HIDE_GRUNT_JOINED",
             "script": 6,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -45,7 +45,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03e5",
+            "flag": "EVENT_FLAG_PLASMA_FRIGATE_7_HIDE_GRUNT_DISBANDED",
             "script": 7,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -140,7 +140,7 @@
             "model": "OBJ_CODE_291",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x040c",
+            "flag": "EVENT_FLAG_PLASMA_FRIGATE_7_HIDE_RIVAL_DISGUISE_SCENE",
             "script": 2000,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -371,7 +371,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x40ff",
+                    "var": "EVENT_WORK_PLASMA_FRIGATE_7_DISGUISE_SCENE_STATE",
                     "value": 1,
                     "script": 5
                 }

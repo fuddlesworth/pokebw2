@@ -30,7 +30,7 @@
     WorkSetConst 0x8021, 0
 
 VirbankCity_Init_NpcPosition:
-    VMStackPush EVENT_WORK_0x40ac
+    VMStackPush EVENT_WORK_VIRBANK_CITY_STORY_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C3
@@ -42,7 +42,7 @@ VirbankCity_Init_NpcPosition:
     VMJump L_00EE
 
 L_00C3:
-    VMStackPush EVENT_WORK_0x40ac
+    VMStackPush EVENT_WORK_VIRBANK_CITY_STORY_STATE
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EE
@@ -53,7 +53,7 @@ L_00EE:
     VMHalt
 
 VirbankCity_Init_Position:
-    VMStackPush EVENT_WORK_0x40ac
+    VMStackPush EVENT_WORK_VIRBANK_CITY_STORY_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013F
@@ -98,8 +98,8 @@ VirbankCity_Trigger_RoxieIntro:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    WorkSetConst EVENT_WORK_0x40ac, 2
-    FlagSet EVENT_FLAG_0x02d6
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 2
+    FlagSet EVENT_FLAG_VIRBANK_CITY_HIDE_ROXIE_PASSERBYS
     FlagSet EVENT_FLAG_ARRIVED_VIRBANK_CITY
     FinishAllEvents
     ActorsUnpauseAll
@@ -178,7 +178,7 @@ VirbankCity_Movement_RoxieMovie_Npc0_1:
 
 VirbankCity_Npc_Roughneck:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01ec
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_TALKED_TO_ROUGHNECK
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B3
@@ -203,7 +203,7 @@ L_02B3:
     RTCallGlobal 2806
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01ec
+    FlagSet EVENT_FLAG_VIRBANK_CITY_TALKED_TO_ROUGHNECK
 
 L_02EB:
     FinishAllEvents
@@ -404,7 +404,7 @@ VirbankCity_Trigger_Xtransceiver:
     CallXTransceiver 1, 0
     FadeInBlackQ
     FadeWait
-    WorkSetConst EVENT_WORK_0x40ac, 1
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -454,12 +454,12 @@ L_0555:
     ActorMessage MSGFILE_SCRIPT, VirbankCity_Text_IllCrushNewPlans, 8, 0, 0
     MessageWindowCloseAll
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40ac, 5
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 5
     VMReturn
 
 VirbankCity_Npc_RoxieHelp:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40ac
+    VMStackPush EVENT_WORK_VIRBANK_CITY_STORY_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_064C
@@ -487,7 +487,7 @@ L_0666:
 
 VirbankCity_Npc_Rival:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40ac
+    VMStackPush EVENT_WORK_VIRBANK_CITY_STORY_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_069F
@@ -628,12 +628,12 @@ L_076B:
     ActorCommandWait
     ActorDelete 8
     SEWait
-    WorkSetConst EVENT_WORK_0x40ac, 6
-    FlagSet EVENT_FLAG_0x02d4
-    FlagReset EVENT_FLAG_0x02bd
-    FlagReset EVENT_FLAG_0x02be
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 6
+    FlagSet EVENT_FLAG_VIRBANK_CITY_HIDE_ROXIE_HELP_SCENE_NPCS
+    FlagReset EVENT_FLAG_ROUTE_20_HIDE_CHEREN
+    FlagReset EVENT_FLAG_ROUTE_20_HIDE_PLASMA_GRUNT
     FlagSet EVENT_FLAG_0x09fe
-    WorkSetConst EVENT_WORK_0x40ab, 5
+    WorkSetConst EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE, 5
     VMJump L_0929
 
 L_091B:
@@ -934,11 +934,11 @@ L_0C82:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    FlagSet EVENT_FLAG_0x02d6
-    FlagReset EVENT_FLAG_0x02fb
-    WorkSetConst EVENT_WORK_0x40ac, 8
-    FlagReset EVENT_FLAG_0x02d2
-    FlagReset EVENT_FLAG_0x02d3
+    FlagSet EVENT_FLAG_VIRBANK_CITY_HIDE_ROXIE_PASSERBYS
+    FlagReset EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_ROXIE
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 8
+    FlagReset EVENT_FLAG_VIRBANK_CITY_5_HIDE_RIVAL_FERRY
+    FlagReset EVENT_FLAG_VIRBANK_CITY_5_HIDE_FERRY_ATTENDANT
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

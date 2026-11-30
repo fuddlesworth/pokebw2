@@ -29,7 +29,7 @@
     WorkSetConst 0x8022, 0
 
 HumilauCity_Init_Flags:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0adc
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_FACE_BOARD
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007D
@@ -39,14 +39,14 @@ L_007D:
     VMHalt
 
 HumilauCity_Init_Actors:
-    VMStackPush EVENT_WORK_0x40df
+    VMStackPush EVENT_WORK_HUMILAU_CITY_MARLON_TALK_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009E
     ActorSetGPosition 0, 787, 65532, 176, 2
 
 L_009E:
-    VMStackPushFlag EVENT_FLAG_0x0137
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_TALKED_TO_RICH_BOY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -54,25 +54,25 @@ L_009E:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_010F
-    VMStackPushFlag EVENT_FLAG_0x0326
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_HIDE_LADY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0327
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_HIDE_RICH_BOY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00F4
-    FlagSet EVENT_FLAG_0x0326
-    FlagSet EVENT_FLAG_0x0327
+    FlagSet EVENT_FLAG_HUMILAU_CITY_HIDE_LADY
+    FlagSet EVENT_FLAG_HUMILAU_CITY_HIDE_RICH_BOY
     ActorDelete 2
     ActorDelete 3
 
 L_00F4:
-    VMStackPushFlag EVENT_FLAG_0x0328
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_HIDE_RICH_BOY_FUNFEST
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_010F
-    FlagReset EVENT_FLAG_0x0328
+    FlagReset EVENT_FLAG_HUMILAU_CITY_HIDE_RICH_BOY_FUNFEST
     ActorAdd 5
 
 L_010F:
@@ -95,7 +95,7 @@ L_013A:
     ActorMessage MSGFILE_SCRIPT, HumilauCity_Text_WellGetDnaSplicers, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40de, 2
+    WorkSetConst EVENT_WORK_HUMILAU_CITY_DNA_SPLICERS_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -141,7 +141,7 @@ L_0203:
     ActorCommandExec 255, HumilauCity_Movement_Marlon_Player_2
     ActorCommandWait
     ActorDelete 251
-    WorkSetConst EVENT_WORK_0x411f, 1
+    WorkSetConst EVENT_WORK_HUMILAU_CITY_MARLON_GYM_WARNING_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -177,7 +177,7 @@ HumilauCity_Init_MarlonTalk:
     // "[f000]Ā\u0001\u0001: You got all of the Badges!\nYou're really something![f000]븁\u0000\nUsually, you'd go to\nthe Pokémon League now, but...[f000]븀\u0000\ndealing with Team Plasma comes first![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, HumilauCity_Text_GotAllBadgesYoure, 0, 5, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0325
+    FlagReset EVENT_FLAG_HUMILAU_CITY_HIDE_MARLON_CUTSCENE
     ActorAdd 1
     ActorWalkRoute 1, 783, 178, 1, 8, 1
     VMSleep 32
@@ -226,9 +226,9 @@ L_031D:
     ActorWalkRoute 0, 783, 184, 1, 8, 1
     ActorCommandWait
     ActorDelete 0
-    WorkSetConst EVENT_WORK_0x40df, 2
-    FlagSet EVENT_FLAG_0x0324
-    FlagSet EVENT_FLAG_0x0325
+    WorkSetConst EVENT_WORK_HUMILAU_CITY_MARLON_TALK_STATE, 2
+    FlagSet EVENT_FLAG_HUMILAU_CITY_HIDE_DNA_SPLICERS
+    FlagSet EVENT_FLAG_HUMILAU_CITY_HIDE_MARLON_CUTSCENE
     HollowRivalSetValue 1, 28
     FinishAllEvents
     ActorsUnpauseAll
@@ -241,7 +241,7 @@ HumilauCity_Movement_MarlonTalk_Player:
 
 HumilauCity_Npc_DnaSplicers:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40de
+    VMStackPush EVENT_WORK_HUMILAU_CITY_DNA_SPLICERS_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CE
@@ -252,7 +252,7 @@ HumilauCity_Npc_DnaSplicers:
     ActorMessage MSGFILE_SCRIPT, HumilauCity_Text_WellGetDnaSplicers, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40de, 2
+    WorkSetConst EVENT_WORK_HUMILAU_CITY_DNA_SPLICERS_STATE, 2
     VMJump L_03E5
 
 L_03CE:
@@ -289,11 +289,11 @@ HumilauCity_Npc_RichBoy:
     ParentActorMessage MSGFILE_SCRIPT, HumilauCity_Text_HaHaHeyWait, 0, 0
     LastKeyWait
     ActorMessageClose
-    VMStackPushFlag EVENT_FLAG_0x0326
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_HIDE_LADY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0434
-    FlagSet EVENT_FLAG_0x0137
+    FlagSet EVENT_FLAG_HUMILAU_CITY_TALKED_TO_RICH_BOY
 
 L_0434:
     FinishAllEvents
@@ -302,7 +302,7 @@ L_0434:
 
 HumilauCity_Npc_RichBoyFunfest:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0993
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_RICH_BOY_HUMILAU_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0482
@@ -318,7 +318,7 @@ HumilauCity_Npc_RichBoyFunfest:
     SEWait
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0993
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_RICH_BOY_HUMILAU_CITY
     VMJump L_0496
 
 L_0482:
@@ -354,12 +354,12 @@ L_04C3:
     InfoMessage HumilauCity_Text_ItsFaceBoard, 2
     LastKeyWait
     InfoMessageClose
-    FlagSet EVENT_FLAG_DAILY_0x0adc
+    FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_FACE_BOARD
     WorkSetConst EVENT_WORK_0x4000, 1
     VMJump L_070A
 
 L_04EF:
-    FlagReset EVENT_FLAG_0x03d9
+    FlagReset EVENT_FLAG_HUMILAU_CITY_HIDE_VETERAN_FACE_BOARD
     WorkSetConst EVENT_WORK_0x4000, 1
     // "There's a face board![f000]븁\u0000"
     InfoMessage HumilauCity_Text_TheresFaceBoard, 2
@@ -481,8 +481,8 @@ L_06F0:
     ActorDelete 251
     VMSleep 16
     MedalGive 98
-    FlagSet EVENT_FLAG_0x03d9
-    FlagSet EVENT_FLAG_DAILY_0x0adc
+    FlagSet EVENT_FLAG_HUMILAU_CITY_HIDE_VETERAN_FACE_BOARD
+    FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_FACE_BOARD
 
 L_070A:
     FinishAllEvents
@@ -664,7 +664,7 @@ HumilauCity_Npc_Backers:
 
 HumilauCity_Npc_ArtistFunfest:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0996
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_ARTIST_HUMILAU_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_090A
@@ -684,7 +684,7 @@ HumilauCity_Npc_ArtistFunfest:
     ParentActorMessage MSGFILE_SCRIPT, HumilauCity_Text_AhhhhTodaySunday, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0996
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_ARTIST_HUMILAU_CITY
     VMJump L_091E
 
 L_090A:

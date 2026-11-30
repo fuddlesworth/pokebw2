@@ -87,8 +87,8 @@ L_00F7:
     ActorCommandExec 255, Route6_Movement_CherenIntro_Player_2
     ActorCommandWait
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40c9, 2
-    FlagSet EVENT_FLAG_0x0304
+    WorkSetConst EVENT_WORK_ROUTE_6_CHEREN_INTRO_STATE, 2
+    FlagSet EVENT_FLAG_ROUTE_6_HIDE_CHEREN_PASSERBY
     RTReserveScript 3
     MapChangeWarp ZONE_ROUTE_6_2, 6, 9, 0
     FinishAllEvents
@@ -126,8 +126,8 @@ Route6_Movement_CherenIntro_Player_2:
 
 Route6_Trigger_CobalionAppear:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x0305
-    FlagReset EVENT_FLAG_0x0306
+    FlagReset EVENT_FLAG_ROUTE_6_HIDE_COBALION_WITNESS
+    FlagReset EVENT_FLAG_ROUTE_6_HIDE_ARTIST
     ActorNew 110, 353, 1, 251, 369, 0
     PVPlay 638, 0
     // "Kawbraa!"
@@ -226,9 +226,9 @@ L_02F2:
     ActorMessage MSGFILE_SCRIPT, Route6_Text_DidCobalionAppearFront, 10, 6, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0305
-    FlagSet EVENT_FLAG_0x0306
-    WorkSetConst EVENT_WORK_0x40ca, 2
+    FlagSet EVENT_FLAG_ROUTE_6_HIDE_COBALION_WITNESS
+    FlagSet EVENT_FLAG_ROUTE_6_HIDE_ARTIST
+    WorkSetConst EVENT_WORK_ROUTE_6_COBALION_APPEAR_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -309,7 +309,7 @@ Route6_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nYou can register certain items with\nthe Y Button to use them easily![f000]븁\u0000\nLook for a square check box beside\nthe name of a Key Item."
     MessagePlaceSign Route6_Text_TrainerTipsCanRegister, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a6d
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_6
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

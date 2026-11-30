@@ -48,7 +48,7 @@ PlasmaFrigate11_Npc_CherenShadowTriad:
     ActorsPauseAll
     WordSetLoadRivalName 1
     WordSetPlayerName 0
-    VMStackPushFlag EVENT_FLAG_0x01e7
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_11_SEEN_CHEREN_SHADOW_TRIAD
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FD
@@ -74,7 +74,7 @@ L_00E5:
     ActorCommandWait
 
 L_00F3:
-    FlagSet EVENT_FLAG_0x01e7
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_11_SEEN_CHEREN_SHADOW_TRIAD
     VMJump L_0117
 
 L_00FD:

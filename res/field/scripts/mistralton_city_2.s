@@ -23,7 +23,7 @@ MistraltonCity2_Npc_Lass:
     VMJump L_0088
 
 L_0047:
-    VMStackPushFlag EVENT_FLAG_0x008b
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_RECEIVED_DUCKLET_TREASURE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0074
@@ -64,7 +64,7 @@ MistraltonCity2_Npc_YoungsterAerialAce:
     VMJump L_0108
 
 L_00C3:
-    VMStackPushFlag EVENT_FLAG_0x008b
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_RECEIVED_DUCKLET_TREASURE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F4
@@ -74,7 +74,7 @@ L_00C3:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity2_Text_WowJetBadgeWon, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagReset EVENT_FLAG_0x0267
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_HIDE_DUCKLET_TREASURE_NPC
     VMJump L_0108
 
 L_00F4:

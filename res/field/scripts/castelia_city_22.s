@@ -28,7 +28,7 @@ CasteliaCity22_Npc_Meloetta:
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x00db
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_22_MELOETTA_ENCOUNTERED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -104,8 +104,8 @@ L_019B:
 
 L_01D6:
     VMCall L_0335
-    FlagSet EVENT_FLAG_0x00db
-    VMStackPushFlag EVENT_FLAG_0x09fd
+    FlagSet EVENT_FLAG_CASTELIA_CITY_22_MELOETTA_ENCOUNTERED
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_VETERAN_CASTELIA_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F9
@@ -128,7 +128,7 @@ L_0213:
 
 L_0219:
     WorkSetConst 0x8024, 0
-    VMStackPushFlag EVENT_FLAG_0x00db
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_22_MELOETTA_ENCOUNTERED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_023E
@@ -168,8 +168,8 @@ L_0284:
 
 L_02A7:
     VMCall L_0335
-    FlagSet EVENT_FLAG_0x00db
-    VMStackPushFlag EVENT_FLAG_0x09fd
+    FlagSet EVENT_FLAG_CASTELIA_CITY_22_MELOETTA_ENCOUNTERED
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_VETERAN_CASTELIA_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02CA
@@ -364,7 +364,7 @@ CasteliaCity22_Npc_PersonGuitar:
 
 CasteliaCity22_Npc_VeteranFunfest:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x00db
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_22_MELOETTA_ENCOUNTERED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0563
@@ -377,7 +377,7 @@ CasteliaCity22_Npc_VeteranFunfest:
     VMJump L_05D5
 
 L_0563:
-    VMStackPushFlag EVENT_FLAG_0x09fd
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_VETERAN_CASTELIA_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05C1
@@ -393,7 +393,7 @@ L_0563:
     SEWait
     MessageWaitAdvance
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x09fd
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_VETERAN_CASTELIA_CITY
     WorkSetConst EVENT_WORK_0x400a, 2
     // "I'm going to have fun gathering Berries\nwith the people living in the countryside[f000]븀\u0000\nand the Pokémon I've met here in[f000]븀\u0000\nCastelia City![f000]븁\u0000\nOf course, I'll be humming\nMeloetta's tune while I gather them!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity22_Text_ImGoingHaveFun, 4, 0, 0
@@ -462,7 +462,7 @@ L_0640:
     SEWait
     MessageWaitAdvance
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x09fd
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_VETERAN_CASTELIA_CITY
     // "I'm going to have fun gathering Berries\nwith the people living in the countryside[f000]븀\u0000\nand the Pokémon I've met here in[f000]븀\u0000\nCastelia City![f000]븁\u0000\nOf course, I'll be humming\nMeloetta's tune while I gather them!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity22_Text_ImGoingHaveFun, 4, 0, 0
     MessageWaitAdvance

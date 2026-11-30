@@ -11,16 +11,16 @@
     WorkSetConst 0x8022, 0
 
 CelestialTower_Init_Setup:
-    VMStackPushFlag EVENT_FLAG_0x0397
+    VMStackPushFlag EVENT_FLAG_CELESTIAL_TOWER_HIDE_MESPRIT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4117
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_MESPRIT_APPEARS_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0051
-    FlagSet EVENT_FLAG_0x0397
-    WorkSetConst EVENT_WORK_0x4117, 1
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_HIDE_MESPRIT
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_MESPRIT_APPEARS_STATE, 1
 
 L_0051:
     VMHalt
@@ -36,12 +36,12 @@ CelestialTower_Bg_Bell:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F0
-    VMStackPushFlag EVENT_FLAG_0x0198
+    VMStackPushFlag EVENT_FLAG_CELESTIAL_TOWER_BELL_RUNG
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0095
     FunfestMissionBroadcast 24, 0
-    FlagSet EVENT_FLAG_0x0198
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_BELL_RUNG
 
 L_0095:
     FadeBgmVolume 64, 30
@@ -59,11 +59,11 @@ L_0095:
     InfoMessage CelestialTower_Text_SoundBellReverberatesThrough, 2
     LastKeyWait
     InfoMessageClose
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EA
-    WorkSetConst EVENT_WORK_0x40ee, 6
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE, 6
 
 L_00EA:
     VMJump L_00F9
@@ -90,8 +90,8 @@ CelestialTower_Trigger_MespritAppear:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0397
-    WorkSetConst EVENT_WORK_0x4117, 2
+    FlagReset EVENT_FLAG_CELESTIAL_TOWER_HIDE_MESPRIT
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_MESPRIT_APPEARS_STATE, 2
     VMSleep 30
     PVPlay 481, 0
     // "Kyauun!"
@@ -143,8 +143,8 @@ CelestialTower_Npc_PokemonMesprit:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0206
-    FlagSet EVENT_FLAG_0x0397
-    WorkSetConst EVENT_WORK_0x4117, 3
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_HIDE_MESPRIT
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_MESPRIT_APPEARS_STATE, 3
     ActorDelete 0
     CallWildBattleEnd
     VMJump L_0208
@@ -159,7 +159,7 @@ L_0208:
     VMJump L_0229
 
 L_021F:
-    FlagSet EVENT_FLAG_0x018d
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_MESPRIT_ENCOUNTERED
     VMJump L_0259
 
 L_0229:

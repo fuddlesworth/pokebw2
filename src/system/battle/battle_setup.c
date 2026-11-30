@@ -243,7 +243,7 @@ static void BattleSetup_LoadGameData(BattleSetup *setup, GameData *gameData, Bat
     setup->fieldSituation.bgm = SEQ_BGM_VS_NORAPOKE;
     setup->fieldSituation.windowBgm = SEQ_BGM_WIN1;
     setup->result = BATTLE_RESULT_VICTORY;
-    if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_0x096b)) {
+    if (EventWork_FlagGet(GameData_GetEventWork(gameData), EVENT_FLAG_RECEIVED_EEVEE_CASTELIA_CITY_30)) {
         BattleSetup_SetFlag(setup, BATTLE_SETUP_FLAG_MET_AMANITA);
     }
 }

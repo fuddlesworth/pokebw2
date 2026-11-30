@@ -94,8 +94,8 @@ L_013A:
     ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_5
     ActorCommandWait
     ActorDelete 0
-    FlagSet EVENT_FLAG_0x029c
-    WorkSetConst EVENT_WORK_0x413b, 1
+    FlagSet EVENT_FLAG_TWIST_MOUNTAIN_HIDE_MARSHAL
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_MARSHAL_STATE, 1
 
 L_0152:
     FinishAllEvents
@@ -153,8 +153,8 @@ L_01AD:
     ActorCommandExec 0, TwistMountain_Movement_Marshal_Npc0_5
     ActorCommandWait
     ActorDelete 0
-    FlagSet EVENT_FLAG_0x029c
-    WorkSetConst EVENT_WORK_0x413b, 1
+    FlagSet EVENT_FLAG_TWIST_MOUNTAIN_HIDE_MARSHAL
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_MARSHAL_STATE, 1
 
 L_024E:
     FinishAllEvents

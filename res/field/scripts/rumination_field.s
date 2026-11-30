@@ -12,7 +12,7 @@ RuminationField_Npc_RangerStory:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x014b
+    VMStackPushFlag EVENT_FLAG_RUMINATION_FIELD_HEARD_RANGER_STORY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_003B
@@ -31,7 +31,7 @@ L_003B:
     ParentActorMessage MSGFILE_SCRIPT, RuminationField_Text_IveHeardItsCalled, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x014b
+    FlagSet EVENT_FLAG_RUMINATION_FIELD_HEARD_RANGER_STORY
 
 L_0061:
     FinishAllEvents

@@ -3,7 +3,7 @@
     "news": [
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x096e",
+            "flag": "EVENT_FLAG_BEAT_CHEREN_ASPERTIA_GYM",
             "clear_flag": true,
             "message": 3,
             "type": 2,
@@ -11,7 +11,7 @@
         },
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x096f",
+            "flag": "EVENT_FLAG_BEAT_ROXIE_VIRBANK_GYM",
             "clear_flag": true,
             "message": 4,
             "type": 2,
@@ -19,7 +19,7 @@
         },
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x0970",
+            "flag": "EVENT_FLAG_BEAT_BURGH_CASTELIA_GYM",
             "clear_flag": true,
             "message": 5,
             "type": 2,
@@ -27,7 +27,7 @@
         },
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x0971",
+            "flag": "EVENT_FLAG_BEAT_ELESA_NIMBASA_GYM",
             "clear_flag": true,
             "message": 6,
             "type": 2,
@@ -35,7 +35,7 @@
         },
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x0972",
+            "flag": "EVENT_FLAG_BEAT_CLAY_DRIFTVEIL_GYM",
             "clear_flag": true,
             "message": 7,
             "type": 2,
@@ -43,7 +43,7 @@
         },
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x0973",
+            "flag": "EVENT_FLAG_BEAT_SKYLA_MISTRALTON_GYM",
             "clear_flag": true,
             "message": 8,
             "type": 2,
@@ -51,7 +51,7 @@
         },
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x0974",
+            "flag": "EVENT_FLAG_BEAT_DRAYDEN_OPELUCID_GYM",
             "clear_flag": true,
             "message": 9,
             "type": 2,
@@ -59,7 +59,7 @@
         },
         {
             "version": null,
-            "flag": "EVENT_FLAG_0x0975",
+            "flag": "EVENT_FLAG_BEAT_MARLON_HUMILAU_GYM",
             "clear_flag": true,
             "message": 10,
             "type": 2,

@@ -15,7 +15,7 @@
     ScriptEntriesEnd
 
 MedalOffice_Init_PlaceNpcs:
-    VMStackPush EVENT_WORK_0x409e
+    VMStackPush EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004D
@@ -26,7 +26,7 @@ L_004D:
 
 MedalOffice_Init_FirstMedalCeremony:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x03f6
+    FlagReset EVENT_FLAG_MEDAL_OFFICE_HIDE_MEDAL_LEGEND
     WordSetPlayerName 0
     ActorCommandExec 1, MedalOffice_Movement_FirstMedalCeremony_ClerkF_1
     VMSleep 12
@@ -95,9 +95,9 @@ MedalOffice_Init_FirstMedalCeremony:
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_MedalRallyFarFrom, 4, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x409e, 3
+    WorkSetConst EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE, 3
     MedalAcknowledge 1, 1
-    FlagSet EVENT_FLAG_0x03f6
+    FlagSet EVENT_FLAG_MEDAL_OFFICE_HIDE_MEDAL_LEGEND
     WorkSetConst 0x8020, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -105,7 +105,7 @@ MedalOffice_Init_FirstMedalCeremony:
 
 MedalOffice_Init_AllMedalsCeremony:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x03f6
+    FlagReset EVENT_FLAG_MEDAL_OFFICE_HIDE_MEDAL_LEGEND
     ActorCommandExec 1, MedalOffice_Movement_FirstMedalCeremony_ClerkF_1
     VMSleep 12
     ActorCommandExec 0, MedalOffice_Movement_FirstMedalCeremony_Janitor
@@ -194,7 +194,7 @@ MedalOffice_Init_AllMedalsCeremony:
     ActorMessage MSGFILE_SCRIPT, MedalOffice_Text_LegendWhoCollectedAll, 4, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x409e, 5
+    WorkSetConst EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE, 5
     MedalAcknowledge 6, 1
     WorkSetConst 0x8021, 0
     FinishAllEvents
@@ -236,7 +236,7 @@ MedalOffice_Movement_FirstMedalCeremony_Player_3:
 MedalOffice_Npc_MedalLegend:
     ActorsPauseAll
     WordSetPlayerName 0
-    VMStackPush EVENT_WORK_0x409e
+    VMStackPush EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_042E
@@ -410,7 +410,7 @@ L_065D:
 
 MedalOffice_Npc_Gentleman:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x409e
+    VMStackPush EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_069E
@@ -423,7 +423,7 @@ MedalOffice_Npc_Gentleman:
     VMJump L_06F2
 
 L_069E:
-    VMStackPush EVENT_WORK_0x409e
+    VMStackPush EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06CB
@@ -436,7 +436,7 @@ L_069E:
     VMJump L_06F2
 
 L_06CB:
-    VMStackPush EVENT_WORK_0x409e
+    VMStackPush EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F2
@@ -498,10 +498,10 @@ MedalOffice_Npc_Harlequin:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 6
     VMStackCmp CMP_NE
-    VMStackPushFlag EVENT_FLAG_0x0138
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_MEDAL_OFFICE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -509,8 +509,8 @@ MedalOffice_Npc_Harlequin:
     SEPlay SEQ_SE_FLD_41
     // "I'm from the Castelia Harlequin Hunt![f000]븁\u0000\nYou found the Medal Office.\nAll riiight!"
     ParentActorMessage MSGFILE_SCRIPT, MedalOffice_Text_ImFromCasteliaHarlequin, 0, 0
-    FlagSet EVENT_FLAG_0x0138
-    WorkAdd EVENT_WORK_0x40e2, 1
+    FlagSet EVENT_FLAG_FOUND_HARLEQUIN_MEDAL_OFFICE
+    WorkAdd EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 1
     SEWait
     LastKeyWait
     MessageWindowCloseAll

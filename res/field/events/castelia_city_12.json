@@ -26,7 +26,7 @@
             "model": "OBJ_CODE_355",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f1",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_12_HIDE_IRIS_SEWERS",
             "script": 2,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -45,7 +45,7 @@
             "model": "OBJ_CODE_291",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f2",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_12_HIDE_RIVAL_PASSERBY",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -126,7 +126,7 @@
     "triggers": [
         {
             "script": 6,
-            "var": "EVENT_WORK_0x40b2",
+            "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
             "value": 3,
             "type": 0,
             "grid": {
@@ -140,7 +140,7 @@
         },
         {
             "script": 7,
-            "var": "EVENT_WORK_0x40b2",
+            "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
             "value": 3,
             "type": 0,
             "grid": {
@@ -166,7 +166,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x40b2",
+                    "var": "EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE",
                     "value": 1,
                     "script": 1
                 }

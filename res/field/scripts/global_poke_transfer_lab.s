@@ -23,7 +23,7 @@ PokeTransferLab_Global_ScientistA:
 
 PokeTransferLab_Global_TransferIntro:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4085, 1
+    WorkSetConst EVENT_WORK_POKE_TRANSFER_LAB_INTRO_STATE, 1
     VMCall L_0560
     VMCall L_004E
     FinishAllEvents
@@ -31,11 +31,11 @@ PokeTransferLab_Global_TransferIntro:
     VMHalt
 
 L_004E:
-    VMStackPushFlag EVENT_FLAG_0x007b
+    VMStackPushFlag EVENT_FLAG_POKE_TRANSFER_LAB_SEEN_INTRODUCTION
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
-    FlagSet EVENT_FLAG_0x007b
+    FlagSet EVENT_FLAG_POKE_TRANSFER_LAB_SEEN_INTRODUCTION
     // "...So! You![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_SoYou, 0, 0, 0
     // "You are a fantastic Pokémon Trainer![f000]븁\u0000\nWill you participate in the great\nexperiment of the century?[f000]븁\u0000\nYou need two DS systems to use\nPoké Transfer![f000]븁\u0000\nWe will conduct the experiment with\nanother DS. Is that OK?"
@@ -192,9 +192,9 @@ L_0276:
     ActorMessage MSGFILE_SCRIPT, Global10290_Text_OkOkComeHere, 0, 0, 0
     ActorMessageClose
     VMCall L_0460
-    WorkSetConst EVENT_WORK_0x408d, 1
+    WorkSetConst EVENT_WORK_POKE_TRANSFER_LAB_CALL_STATE, 1
     CallMultibootParent
-    WorkSetConst EVENT_WORK_0x408d, 0
+    WorkSetConst EVENT_WORK_POKE_TRANSFER_LAB_CALL_STATE, 0
     VMCall L_04CA
     Palpark_GetInfo 0, 0x8024
     VMStackPush 0x8024
@@ -695,6 +695,6 @@ PokeTransferLab_Movement_TransferIntro_Npc0_6:
 
 PokeTransferLab_Global_EndHelper:
     VMCall L_04EE
-    WorkSetConst EVENT_WORK_0x408d, 0
+    WorkSetConst EVENT_WORK_POKE_TRANSFER_LAB_CALL_STATE, 0
     RTEndGlobal
     VMHalt

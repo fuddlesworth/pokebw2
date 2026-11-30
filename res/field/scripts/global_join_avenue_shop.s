@@ -1063,7 +1063,7 @@ L_11AF:
     SetWord 4, 255, 0, 0
     // "...Oh?[f000]븁\u0000\nThe owner is here![f000]븁\u0000\nGo to [f000]ĺ\u0001\u0000's office.[f000]븁\u0000"
     SystemMessage Global10685_Text_OhOwnerHereGo, 2
-    WorkSetConst EVENT_WORK_0x4119, 1
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_2_SHOP_OWNER_THANKS_STATE, 1
 
 L_11E8:
     FadeEx 3, 0, 16, 2
@@ -2777,7 +2777,7 @@ L_2DD0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2E15
     ActorMessageClose
-    WorkSetConst EVENT_WORK_0x413a, 1
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_RANK_CEREMONY_STATE, 1
     FlagSet EVENT_FLAG_0x09f1
     MapChangeWarp ZONE_JOIN_AVENUE, 15, 70, 0
     WorkSetConst 0x8021, 0
@@ -4132,7 +4132,7 @@ L_44BF:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_44DE
-    WorkSetConst EVENT_WORK_0x4110, 3
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_VISITOR_TALK_STATE, 3
 
 L_44DE:
     VMJump L_4509
@@ -4205,7 +4205,7 @@ L_45C5:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_45E8
-    WorkSetConst EVENT_WORK_0x4110, 5
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_VISITOR_TALK_STATE, 5
     RTReserveScript 6
 
 L_45E8:
@@ -4417,12 +4417,12 @@ L_48C3:
     VMJump L_491D
 
 L_48D6:
-    VMStackPush EVENT_WORK_0x4110
+    VMStackPush EVENT_WORK_JOIN_AVENUE_VISITOR_TALK_STATE
     VMStackPushConst 6
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_4917
-    WorkSetConst EVENT_WORK_0x4110, 6
-    WorkSetConst EVENT_WORK_0x410b, 1
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_VISITOR_TALK_STATE, 6
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_INTRODUCTION_STATE, 1
     SetOwnValue 18, 0
     AddEntryOrRecord 3, 4
     AddEntryOrRecord 3, 5
@@ -4438,7 +4438,7 @@ L_491D:
     VMJump L_4950
 
 L_4930:
-    WorkSetConst EVENT_WORK_0x413a, 1
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_RANK_CEREMONY_STATE, 1
     FlagSet EVENT_FLAG_0x09f1
     MapChangeWarp ZONE_JOIN_AVENUE, 15, 70, 0
     WorkSetConst 0x8021, 0

@@ -277,7 +277,7 @@
             "model": "OBJ_CODE_FISHERMAN",
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0317",
+            "flag": "EVENT_FLAG_ROUTE_8_HIDE_SUPER_ROD_FISHERMAN",
             "script": 5,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],

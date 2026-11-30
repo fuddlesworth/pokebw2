@@ -77,7 +77,7 @@
             "model": "OBJ_CODE_104",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03f4",
+            "flag": "EVENT_FLAG_DRAGONSPIRAL_TOWER_2_HIDE_CEDRIC_JUNIPER",
             "script": 1,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -125,7 +125,7 @@
     "triggers": [
         {
             "script": 2,
-            "var": "EVENT_WORK_0x4148",
+            "var": "EVENT_WORK_DRAGONSPIRAL_TOWER_2_CEDRIC_JUNIPER_STATE",
             "value": 1,
             "type": 0,
             "grid": {

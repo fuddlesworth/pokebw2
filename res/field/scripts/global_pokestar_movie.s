@@ -11,7 +11,7 @@
     ScriptEntriesEnd
 
 PokestarMovie_Global_InitPosition:
-    VMStackPush EVENT_WORK_0x410a
+    VMStackPush EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE
     VMStackPushConst 3
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0041
@@ -426,7 +426,7 @@ L_0632:
     VMCall L_0764
 
 L_06B3:
-    VMStackPush EVENT_WORK_0x413c
+    VMStackPush EVENT_WORK_POKESTAR_STUDIOS_SPECIAL_DAY_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06E3
@@ -435,7 +435,7 @@ L_06B3:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06E3
-    WorkSetConst EVENT_WORK_0x413c, 1
+    WorkSetConst EVENT_WORK_POKESTAR_STUDIOS_SPECIAL_DAY_STATE, 1
 
 L_06E3:
     PlayerGetGPosition 0x8027, 0x8028
@@ -483,24 +483,24 @@ L_0764:
     VMStackPush 0x8010
     VMStackPush 0
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x03d4
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_1
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0797
-    FlagReset EVENT_FLAG_0x03d4
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_1
     ActorAdd 1
 
 L_0797:
     VMStackPush 0x8010
     VMStackPush 1
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x03d5
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_2
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_07CA
-    FlagReset EVENT_FLAG_0x03d5
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_2
     ActorAdd 2
     ActorAdd 3
     ActorAdd 4
@@ -509,12 +509,12 @@ L_07CA:
     VMStackPush 0x8010
     VMStackPush 2
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x03d6
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_3
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0801
-    FlagReset EVENT_FLAG_0x03d6
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_3
     ActorAdd 5
     ActorAdd 10
     ActorAdd 7
@@ -524,12 +524,12 @@ L_0801:
     VMStackPush 0x8010
     VMStackPush 3
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x03d7
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_4
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0840
-    FlagReset EVENT_FLAG_0x03d7
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_4
     ActorAdd 9
     ActorAdd 6
     ActorAdd 11
@@ -541,12 +541,12 @@ L_0840:
     VMStackPush 0x8010
     VMStackPush 4
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x03d8
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0887
-    FlagReset EVENT_FLAG_0x03d8
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_4_HIDE_AUDIENCE_GROUP_5
     ActorAdd 15
     ActorAdd 16
     ActorAdd 17

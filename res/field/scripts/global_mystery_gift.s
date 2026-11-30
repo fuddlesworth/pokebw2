@@ -35,7 +35,7 @@ L_0059:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009F
-    FlagSet EVENT_FLAG_0x0266
+    FlagSet EVENT_FLAG_HIDE_MYSTERY_GIFT_DELIVERY_NPC
     MysteryGifts 6, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -48,7 +48,7 @@ L_0099:
     VMJump L_00DE
 
 L_009F:
-    FlagReset EVENT_FLAG_0x0266
+    FlagReset EVENT_FLAG_HIDE_MYSTERY_GIFT_DELIVERY_NPC
     MysteryGifts 6, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1

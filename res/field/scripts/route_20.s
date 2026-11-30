@@ -24,14 +24,14 @@ Route20_Init_SetSeason:
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0067
-    FlagSet EVENT_FLAG_0x038e
+    FlagSet EVENT_FLAG_ROUTE_20_HIDE_POKEMON_RANGERS
     VMJump L_006B
 
 L_0067:
-    FlagReset EVENT_FLAG_0x038e
+    FlagReset EVENT_FLAG_ROUTE_20_HIDE_POKEMON_RANGERS
 
 L_006B:
-    VMStackPush EVENT_WORK_0x40ab
+    VMStackPush EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0090
@@ -39,14 +39,14 @@ L_006B:
     VMJump L_00AF
 
 L_0090:
-    VMStackPush EVENT_WORK_0x40ab
+    VMStackPush EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AF
     ObjInitNPCGPosition 21, 1, 151, 2, 646
 
 L_00AF:
-    VMStackPush EVENT_WORK_0x40ab
+    VMStackPush EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00CE
@@ -164,7 +164,7 @@ L_0234:
     ActorCommandWait
     ActorCommandExec 0, Route20_Movement_HikerChallenge_Player_1
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40ab, 2
+    WorkSetConst EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -182,7 +182,7 @@ Route20_Movement_HikerJeromeBattle_Hiker_3:
 
 Route20_Npc_Hiker:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40ab
+    VMStackPush EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_02B3
@@ -296,9 +296,9 @@ L_0359:
     ActorWalkRoute 21, 162, 668, 1, 8, 0
     ActorCommandWait
     ActorDelete 23
-    WorkSetConst EVENT_WORK_0x40ab, 3
-    FlagSet EVENT_FLAG_0x02bf
-    FlagSet EVENT_FLAG_0x0408
+    WorkSetConst EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE, 3
+    FlagSet EVENT_FLAG_ROUTE_20_HIDE_CHEREN_PASSERBY
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_9_HIDE_GYM_GUIDE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -340,7 +340,7 @@ Route20_Npc_CherenCheckRoute:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    VMStackPush EVENT_WORK_0x40ab
+    VMStackPush EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0531
@@ -465,11 +465,11 @@ L_06DB:
     ActorCommandWait
     ActorDelete 21
     ActorDelete 22
-    FlagSet EVENT_FLAG_0x02bd
-    FlagSet EVENT_FLAG_0x02be
-    WorkSetConst EVENT_WORK_0x40ab, 6
-    FlagReset EVENT_FLAG_0x02d6
-    WorkSetConst EVENT_WORK_0x40ac, 7
+    FlagSet EVENT_FLAG_ROUTE_20_HIDE_CHEREN
+    FlagSet EVENT_FLAG_ROUTE_20_HIDE_PLASMA_GRUNT
+    WorkSetConst EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE, 6
+    FlagReset EVENT_FLAG_VIRBANK_CITY_HIDE_ROXIE_PASSERBYS
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 7
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

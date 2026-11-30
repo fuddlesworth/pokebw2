@@ -31,7 +31,7 @@ OpelucidCity6_Npc_PropCaseGentleman:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_007A
-    WorkSetConst EVENT_WORK_0x4084, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_PROP_CASE_GENTLEMAN_STATE, 1
 
 L_007A:
     ItemCheckAmount ITEM_PROP_CASE, 1, 0x8010
@@ -39,7 +39,7 @@ L_007A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0222
-    VMStackPush EVENT_WORK_0x4084
+    VMStackPush EVENT_WORK_OPELUCID_CITY_PROP_CASE_GENTLEMAN_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BE
@@ -50,7 +50,7 @@ L_007A:
     VMJump L_021C
 
 L_00BE:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aaa
+    VMStackPushFlag EVENT_FLAG_DAILY_OPELUCID_CITY_6_PROP_CASE_GENTLEMAN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E7
@@ -128,7 +128,7 @@ L_01CF:
     ActorMessageClose
 
 L_0202:
-    FlagSet EVENT_FLAG_DAILY_0x0aaa
+    FlagSet EVENT_FLAG_DAILY_OPELUCID_CITY_6_PROP_CASE_GENTLEMAN
     VMJump L_021C
 
 L_020C:

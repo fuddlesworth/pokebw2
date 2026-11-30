@@ -22,21 +22,21 @@ LacunosaTown3_Init_DayPart:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0063
-    FlagReset EVENT_FLAG_0x0312
-    FlagReset EVENT_FLAG_0x030f
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_OLD_TALE_NPC
     VMJump L_006B
 
 L_0063:
-    FlagSet EVENT_FLAG_0x0312
-    FlagSet EVENT_FLAG_0x030f
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_OLD_TALE_NPC
 
 L_006B:
-    VMStackPush EVENT_WORK_0x40cc
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE
     VMStackPushConst 4
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0086
     DebugPrint 2323
-    FlagReset EVENT_FLAG_0x030f
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_OLD_TALE_NPC
 
 L_0086:
     VMHalt
@@ -46,10 +46,10 @@ LacunosaTown3_Init_PlaceNpcs:
 
 LacunosaTown3_Event_MeteoriteStory:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40cc, 2
+    WorkSetConst EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE, 2
     ActorWalkRoute 255, 6, 5, 1, 8, 1
     ActorCommandWait
-    FlagReset EVENT_FLAG_0x030e
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_BIANCA_PASSERBY
     ActorAdd 2
     SEPlay SEQ_SE_KAIDAN
     SEWait
@@ -131,10 +131,10 @@ L_0113:
     ActorDelete 1
     ActorDelete 2
     SEWait
-    FlagSet EVENT_FLAG_0x030d
-    FlagSet EVENT_FLAG_0x030e
-    FlagReset EVENT_FLAG_0x0310
-    WorkSetConst EVENT_WORK_0x40ce, 1
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_JUNIPER_PASSERBY
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_BIANCA_PASSERBY
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_HIDE_RIVAL
+    WorkSetConst EVENT_WORK_LACUNOSA_TOWN_ZINZOLIN_CHALLENGE_STATE, 1
     HollowRivalSetValue 3, 6
     HollowRivalSetValue 0, 5
     FinishAllEvents
@@ -145,7 +145,7 @@ LacunosaTown3_Npc_OldTale:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40cc
+    VMStackPush EVENT_WORK_LACUNOSA_TOWN_JUNIPER_BIANCA_STATE
     VMStackPushConst 4
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0284

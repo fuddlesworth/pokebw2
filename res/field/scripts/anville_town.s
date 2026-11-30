@@ -26,8 +26,8 @@
     ScriptEntriesEnd
 
 AnvilleTown_Init_Setup:
-    FlagSet EVENT_FLAG_0x02a8
-    FlagSet EVENT_FLAG_0x02a9
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_HIDE_SCHOOL_KID_AND_PICTURE_WANTER
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_HIDE_TRADE_ITEMS_NPCS
     VMStackPush EVENT_WORK_0x4162
     VMStackPushConst 0
     VMStackCmp CMP_NE
@@ -41,8 +41,8 @@ AnvilleTown_Init_Setup:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_00A4
-    FlagReset EVENT_FLAG_0x02a8
-    FlagReset EVENT_FLAG_0x02a9
+    FlagReset EVENT_FLAG_ANVILLE_TOWN_HIDE_SCHOOL_KID_AND_PICTURE_WANTER
+    FlagReset EVENT_FLAG_ANVILLE_TOWN_HIDE_TRADE_ITEMS_NPCS
 
 L_00A4:
     VMStackPush EVENT_WORK_0x4162
@@ -53,7 +53,7 @@ L_00A4:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_00CB
-    FlagReset EVENT_FLAG_0x02a8
+    FlagReset EVENT_FLAG_ANVILLE_TOWN_HIDE_SCHOOL_KID_AND_PICTURE_WANTER
 
 L_00CB:
     VMHalt
@@ -99,7 +99,7 @@ AnvilleTown_Npc_WorkerTrainExplanation:
     VMStackPush EVENT_WORK_0x4162
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0105
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_HEARD_TRAIN_EXPLANATION
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -143,11 +143,11 @@ L_01F9:
 L_0203:
     MessageWindowCloseAll
     VMCall L_0267
-    VMStackPushFlag EVENT_FLAG_0x0105
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_HEARD_TRAIN_EXPLANATION
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0222
-    FlagSet EVENT_FLAG_0x0105
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_HEARD_TRAIN_EXPLANATION
 
 L_0222:
     VMJump L_0257
@@ -400,7 +400,7 @@ L_058E:
     VMJump L_05AB
 
 L_05A1:
-    FlagSet EVENT_FLAG_0x0a76
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_1
     VMJump L_0697
 
 L_05AB:
@@ -409,7 +409,7 @@ L_05AB:
     VMJump L_05C8
 
 L_05BE:
-    FlagSet EVENT_FLAG_0x0a77
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_2
     VMJump L_0697
 
 L_05C8:
@@ -418,7 +418,7 @@ L_05C8:
     VMJump L_05E5
 
 L_05DB:
-    FlagSet EVENT_FLAG_0x0a78
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_3
     VMJump L_0697
 
 L_05E5:
@@ -427,7 +427,7 @@ L_05E5:
     VMJump L_0602
 
 L_05F8:
-    FlagSet EVENT_FLAG_0x0a79
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_4
     VMJump L_0697
 
 L_0602:
@@ -436,7 +436,7 @@ L_0602:
     VMJump L_061F
 
 L_0615:
-    FlagSet EVENT_FLAG_0x0a7a
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_5
     VMJump L_0697
 
 L_061F:
@@ -445,7 +445,7 @@ L_061F:
     VMJump L_063C
 
 L_0632:
-    FlagSet EVENT_FLAG_0x0a7b
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_6
     VMJump L_0697
 
 L_063C:
@@ -454,7 +454,7 @@ L_063C:
     VMJump L_0659
 
 L_064F:
-    FlagSet EVENT_FLAG_0x0a7c
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_7
     VMJump L_0697
 
 L_0659:
@@ -463,7 +463,7 @@ L_0659:
     VMJump L_0676
 
 L_066C:
-    FlagSet EVENT_FLAG_0x0a7d
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_8
     VMJump L_0697
 
 L_0676:
@@ -472,11 +472,11 @@ L_0676:
     VMJump L_0693
 
 L_0689:
-    FlagSet EVENT_FLAG_0x0a7e
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_9
     VMJump L_0697
 
 L_0693:
-    FlagSet EVENT_FLAG_0x0a7f
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TRAIN_EXPLANATION_10
 
 L_0697:
     FadeEx 3, 0, 16, 4
@@ -559,7 +559,7 @@ L_07EB:
     VMCall L_0898
     // "Hehe! It was a delightful trade,\nwasn't it?"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_HeheDelightfulTradeWasnt, 0, 0
-    VMStackPushFlag EVENT_FLAG_0x0995
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_RECEIVED_TRADE_ITEMS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0820
@@ -676,7 +676,7 @@ L_09A2:
     VMCall L_0898
     // "Hah! It was a mutually beneficial trade!\nThis is a win-win relationship, right?"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_HahMutuallyBeneficialTrade, 0, 0
-    VMStackPushFlag EVENT_FLAG_0x0995
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_RECEIVED_TRADE_ITEMS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09D7
@@ -756,7 +756,7 @@ L_0ACF:
     VMCall L_0898
     // "Ooh-la-la! This luster!\nI really like [f000]ĉ\u0001\u0000s.[f000]븁\u0000\nAn experienced person like me can tell\nthe difference of the luster of each one!"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_OohLaLaLuster, 0, 0
-    VMStackPushFlag EVENT_FLAG_0x0995
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_RECEIVED_TRADE_ITEMS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B04
@@ -798,7 +798,7 @@ L_0B56:
 
 L_0B63:
     SEWait
-    FlagSet EVENT_FLAG_0x0995
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_RECEIVED_TRADE_ITEMS
     VMReturn
 
 AnvilleTown_Npc_PersonTune:
@@ -1069,10 +1069,10 @@ AnvilleTown_Npc_SchoolKidPansage:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x016d
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_TALKED_TO_SCHOOL_KID_PANSAGE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0362
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_HIDE_POKEMON_CRY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -1081,25 +1081,25 @@ AnvilleTown_Npc_SchoolKidPansage:
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_OhPansageWhereCould, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    VMStackPushFlag EVENT_FLAG_0x0360
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_HIDE_DEPOT_AGENT
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0361
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_HIDE_POKEMON_CRY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0EC4
-    FlagReset EVENT_FLAG_0x0360
-    FlagReset EVENT_FLAG_0x0361
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_DEPOT_AGENT
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_POKEMON_CRY
 
 L_0EC4:
     VMJump L_0F54
 
 L_0ECA:
-    VMStackPushFlag EVENT_FLAG_0x016d
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_TALKED_TO_SCHOOL_KID_PANSAGE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0362
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_HIDE_POKEMON_CRY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -1119,11 +1119,11 @@ L_0ECA:
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown_Text_OhSillyPansagePerson, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x016d
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_TALKED_TO_SCHOOL_KID_PANSAGE
     VMJump L_0F54
 
 L_0F33:
-    VMStackPushFlag EVENT_FLAG_0x016d
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_TALKED_TO_SCHOOL_KID_PANSAGE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F54

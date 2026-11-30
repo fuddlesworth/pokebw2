@@ -152,8 +152,8 @@ PlasmaFrigate_Global_Trigger1:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 2, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015c
-    WorkSetConst EVENT_WORK_0x414a, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_A_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_1_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -289,8 +289,8 @@ PlasmaFrigate_Global_Trigger2:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 4, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015d
-    WorkSetConst EVENT_WORK_0x414b, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_B_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_2_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -418,8 +418,8 @@ PlasmaFrigate_Global_Trigger3:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 5, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015e
-    WorkSetConst EVENT_WORK_0x414c, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_MOVE_POKEMON_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_3_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -555,8 +555,8 @@ PlasmaFrigate_Global_Trigger4:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 7, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015f
-    WorkSetConst EVENT_WORK_0x414d, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_POKERUS_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_4_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -692,8 +692,8 @@ PlasmaFrigate_Global_Trigger5:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0161
-    WorkSetConst EVENT_WORK_0x414e, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_POKERUS_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_5_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -799,8 +799,8 @@ PlasmaFrigate_Global_Trigger6:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015c
-    WorkSetConst EVENT_WORK_0x414a, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_A_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_1_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -906,8 +906,8 @@ PlasmaFrigate_Global_Trigger7:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015d
-    WorkSetConst EVENT_WORK_0x414b, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_B_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_2_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1013,8 +1013,8 @@ PlasmaFrigate_Global_Trigger8:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015e
-    WorkSetConst EVENT_WORK_0x414c, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_MOVE_POKEMON_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_3_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1121,8 +1121,8 @@ PlasmaFrigate_Global_Trigger9:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015f
-    WorkSetConst EVENT_WORK_0x414d, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_POKERUS_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_4_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1227,8 +1227,8 @@ PlasmaFrigate_Global_Trigger10:
     ActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0161
-    WorkSetConst EVENT_WORK_0x414e, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_POKERUS_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_5_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1387,8 +1387,8 @@ PlasmaFrigate_Global_GruntFlagA:
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015c
-    WorkSetConst EVENT_WORK_0x414a, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_A_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_1_STATE, 1
     VMJump L_06EE
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
@@ -1556,8 +1556,8 @@ PlasmaFrigate_Global_GruntFlagB:
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015d
-    WorkSetConst EVENT_WORK_0x414b, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_B_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_2_STATE, 1
     VMJump L_07BF
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
@@ -1721,8 +1721,8 @@ PlasmaFrigate_Global_GruntMovePokemon:
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015e
-    WorkSetConst EVENT_WORK_0x414c, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_MOVE_POKEMON_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_3_STATE, 1
     VMJump L_0890
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
@@ -1885,8 +1885,8 @@ PlasmaFrigate_Global_GruntPokerus:
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x015f
-    WorkSetConst EVENT_WORK_0x414d, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_GRUNT_POKERUS_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_4_STATE, 1
     VMJump L_0961
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
@@ -2061,8 +2061,8 @@ PlasmaFrigate_Global_FemaleGruntPokerus:
     VMNop
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0161
-    WorkSetConst EVENT_WORK_0x414e, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_POKERUS_DEFEATED
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_5_STATE, 1
     VMJump L_0A4E
     ParentActorMessage MSGFILE_SCRIPT, 0x8022, 0, 0
     LastKeyWait
@@ -2084,7 +2084,7 @@ PlasmaFrigate_Global_FemaleGruntBattle:
     GameGetVersion 0x8020
     WorkSetConst 0x8022, 32
     WorkAdd 0x8022, 0x8021
-    VMStackPushFlag EVENT_FLAG_0x0162
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_BATTLE_STARTED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B3B
@@ -2128,12 +2128,12 @@ L_0AED:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0164
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_DEFEATED
     // "With the Plasma Card,\nyou can enter the password![f000]븁\u0000\nDo the rest by yourself."
     ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_PlasmaCardCanEnter, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0162
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_BATTLE_STARTED
     VMJump L_0B49
 
 L_0B3B:

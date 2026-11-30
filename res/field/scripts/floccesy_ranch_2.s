@@ -28,7 +28,7 @@ FloccesyRanch2_Init_Setup:
     VMHalt
 
 FloccesyRanch2_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
@@ -36,7 +36,7 @@ FloccesyRanch2_Init_SetPosition:
     VMJump L_00CD
 
 L_0083:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A8
@@ -44,7 +44,7 @@ L_0083:
     VMJump L_00CD
 
 L_00A8:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00CD
@@ -52,10 +52,10 @@ L_00A8:
     VMJump L_00CD
 
 L_00CD:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_LT
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
@@ -66,7 +66,7 @@ L_00CD:
     VMJump L_015D
 
 L_011A:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_015D
@@ -136,7 +136,7 @@ L_0221:
     // "[f000]Ā\u0001\u0001: Tch...\nShe didn't have to do that...[f000]븁\u0000\nThanks to you, too. We just left,\nand you've already helped me out.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_TchSheDidntHave, 0, 0, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x02d7
+    FlagReset EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_BREEDER_FAMILY
     ActorAdd 2
     ActorWalkRoute 2, 44, 45, 1, 8, 1
     VMSleep 4
@@ -209,7 +209,7 @@ L_0221:
     LastKeyWait
     MessageWindowCloseAll
     ActorSetGPosition 0, 25, 2, 44, 0
-    WorkSetConst EVENT_WORK_0x40a7, 1
+    WorkSetConst EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -258,7 +258,7 @@ L_0484:
     ActorCommandExec 255, FloccesyRanch2_Movement_HerdierMissing_Player_2
     ActorCommandWait
     ActorSetGPosition 0, 22, 3, 22, 0
-    WorkSetConst EVENT_WORK_0x40a7, 2
+    WorkSetConst EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -328,7 +328,7 @@ L_0541:
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_StillPokemonDontJust, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40a7, 3
+    WorkSetConst EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE, 3
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -410,7 +410,7 @@ L_06A7:
     // "I'll check this area![f000]븁\u0000\nYou go deeper in the grove\nand look![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_IllCheckAreaGo, 0, 0, 0
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40a7, 4
+    WorkSetConst EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE, 4
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -555,10 +555,10 @@ L_07BF:
     ActorSetGPosition 3, 47, 2, 40, 2
     FadeEx 3, 16, 0, 4
     FadeExWait
-    WorkSetConst EVENT_WORK_0x40a7, 5
-    WorkSetConst EVENT_WORK_0x40a5, 3
-    FlagSet EVENT_FLAG_0x02d9
-    FlagSet EVENT_FLAG_0x02d8
+    WorkSetConst EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE, 5
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE, 3
+    FlagSet EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_RIVAL
+    FlagSet EVENT_FLAG_FLOCCESY_RANCH_2_HIDE_PLASMA_GRUNT_PASSERBY
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -684,7 +684,7 @@ FloccesyRanch2_Movement_HerdierRescue_PkmnBreederM_2:
 FloccesyRanch2_Npc_Rival:
     ActorsPauseAll
     WordSetLoadRivalName 1
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B2E
@@ -697,7 +697,7 @@ FloccesyRanch2_Npc_Rival:
     VMJump L_0BAF
 
 L_0B2E:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B5B
@@ -710,7 +710,7 @@ L_0B2E:
     VMJump L_0BAF
 
 L_0B5B:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B88
@@ -723,7 +723,7 @@ L_0B5B:
     VMJump L_0BAF
 
 L_0B88:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0BAF
@@ -741,10 +741,10 @@ L_0BAF:
 
 FloccesyRanch2_Npc_BreederOwner:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01e2
+    VMStackPushFlag EVENT_FLAG_FLOCCESY_RANCH_2_TALKED_TO_BREEDER_OWNER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -755,14 +755,14 @@ FloccesyRanch2_Npc_BreederOwner:
     ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_OwnerThanksItsAll, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x01e2
+    FlagSet EVENT_FLAG_FLOCCESY_RANCH_2_TALKED_TO_BREEDER_OWNER
     VMJump L_0C49
 
 L_0BF8:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01e2
+    VMStackPushFlag EVENT_FLAG_FLOCCESY_RANCH_2_TALKED_TO_BREEDER_OWNER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -790,10 +790,10 @@ L_0C49:
 
 FloccesyRanch2_Npc_BreederWife:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x010c
+    VMStackPushFlag EVENT_FLAG_FLOCCESY_RANCH_2_TALKED_TO_BREEDER_WIFE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -804,7 +804,7 @@ FloccesyRanch2_Npc_BreederWife:
     ParentActorMessage MSGFILE_SCRIPT, FloccesyRanch2_Text_PokemonFoundHerdierGreat, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x010c
+    FlagSet EVENT_FLAG_FLOCCESY_RANCH_2_TALKED_TO_BREEDER_WIFE
     VMJump L_0D69
 
 L_0C92:
@@ -888,7 +888,7 @@ FloccesyRanch2_Npc_HerdierA:
 
 FloccesyRanch2_Npc_HerdierB:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DE8

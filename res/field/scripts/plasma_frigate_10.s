@@ -34,20 +34,20 @@
     WorkSetConst 0x8023, 0
 
 PlasmaFrigate10_Init_SetFlag:
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0091
-    FlagSet EVENT_FLAG_0x034c
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_GRUNT_TROUBLES
 
 L_0091:
     VMHalt
 
 PlasmaFrigate10_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LT
-    VMStackPush EVENT_WORK_0x4104
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_10_ZINZOLIN_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -63,7 +63,7 @@ PlasmaFrigate10_Init_SetLights:
     VMHalt
 
 L_00D2:
-    VMStackPush EVENT_WORK_0x40fa
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_10_PASSWORD_DEVICE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FD
@@ -95,7 +95,7 @@ PlasmaFrigate10_Init_GruntSpying:
     // "Oh! I nearly forgot to tell you!\nThis floor is a maze of pipes.[f000]븁\u0000\nYou've got to step on switches\nto connect or disconnect the pipes.[f000]븁\u0000\nIt's a good thing you can walk\non the pipes.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_OhNearlyForgotTell, 11, 0, 0
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4102, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_10_GRUNT_SPYING_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -126,7 +126,7 @@ PlasmaFrigate10_Npc_Zinzolin:
 
 PlasmaFrigate10_Trigger_ZinzolinBattle:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x034a
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_ZINZOLIN
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xf8000, 0, 0xaf000, 28
@@ -158,7 +158,7 @@ PlasmaFrigate10_Trigger_ZinzolinBattle:
     VMJump L_023B
 
 L_0235:
-    FlagSet EVENT_FLAG_0x034a
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_ZINZOLIN
     CallTrainerLose
 
 L_023B:
@@ -168,8 +168,8 @@ L_023B:
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate10_Text_ZinzolinBeatenAgainNo, 10, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4104, 1
-    WorkSetConst EVENT_WORK_0x40f3, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_10_ZINZOLIN_BATTLE_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -284,7 +284,7 @@ PlasmaFrigate10_Trigger_BeatColress:
 
 PlasmaFrigate10_Npc_GruntBlocker:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4125
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_COLRESS_CONTINUE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D3
@@ -327,8 +327,8 @@ L_0430:
     ActorCommandExec 255, PlasmaFrigate10_Movement_GruntSpying_Player
     ActorCommandWait
     ActorDelete 9
-    FlagSet EVENT_FLAG_0x0348
-    WorkSetConst EVENT_WORK_0x4125, 2
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_GRUNT_BLOCKER
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_COLRESS_CONTINUE_STATE, 2
     VMReturn
     .balign 4, 0
 
@@ -445,7 +445,7 @@ PlasmaFrigate10_Trigger_SwitchD:
 PlasmaFrigate10_Bg_PasswordDevice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_0x0164
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_DEFEATED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05AF
@@ -456,7 +456,7 @@ PlasmaFrigate10_Bg_PasswordDevice:
     VMJump L_067A
 
 L_05AF:
-    VMStackPush EVENT_WORK_0x40fa
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_10_PASSWORD_DEVICE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0670
@@ -495,8 +495,8 @@ L_05AF:
     SystemMessage PlasmaFrigate10_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40fa, 1
-    FlagSet EVENT_FLAG_0x0165
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_10_PASSWORD_DEVICE_STATE, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_PASSWORD_DEVICE_USED
     VMJump L_0662
 
 L_0652:

@@ -46,7 +46,7 @@ AspertiaCity_Init_Setup:
     VMHalt
 
 AspertiaCity_Init_PlaceActors:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D1
@@ -55,14 +55,14 @@ AspertiaCity_Init_PlaceActors:
     VMJump L_0121
 
 L_00D1:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EA
     VMJump L_0121
 
 L_00EA:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0121
@@ -71,10 +71,10 @@ L_00EA:
     ActorSetGPosition 3, 38, 1, 741, 3
 
 L_0121:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LT
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMStackCmp CMP_OR
@@ -82,21 +82,21 @@ L_0121:
     ActorSetGPosition 6, 36, 1, 741, 3
 
 L_0150:
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016F
     ActorSetGPosition 2, 42, 1, 741, 2
 
 L_016F:
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018E
     ActorSetGPosition 2, 40, 1, 741, 1
 
 L_018E:
-    VMStackPush EVENT_WORK_0x4115
+    VMStackPush EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B9
@@ -117,7 +117,7 @@ AspertiaCity_Trigger_BiancaOutlook:
     // "[f000]Ā\u0001\u0001: Oh, I get it![f000]븁\u0000\nThe outlook is Aspertia's\nmost famous spot![f000]븁\u0000\nI'll bet Bianca is up there\nlooking at the scenery![f000]븁\u0000\nC'mon!\nGo get your Pokémon already![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_OhGetOutlookAspertias, 254, 0, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x02e9
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING
     ActorAdd 0
     PlayerGetGPosition 0x8021, 0x8022
     ActorSetGPosition 0, 0x8021, 7, 720, 0
@@ -139,8 +139,8 @@ AspertiaCity_Trigger_BiancaOutlook:
     ActorCommandWait
 
 L_0255:
-    WorkSetConst EVENT_WORK_0x40a4, 1
-    WorkSetConst EVENT_WORK_0x40a1, 2
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_OUTLOOK_STATE, 1
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -149,7 +149,7 @@ AspertiaCity_Npc_BiancaWaiting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_029B
@@ -161,7 +161,7 @@ AspertiaCity_Npc_BiancaWaiting:
     VMJump L_02D1
 
 L_029B:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C7
@@ -183,7 +183,7 @@ L_02D1:
 
 AspertiaCity_Npc_BiancaCGear:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_02F8
@@ -191,7 +191,7 @@ AspertiaCity_Npc_BiancaCGear:
     VMJump L_03E5
 
 L_02F8:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0317
@@ -199,7 +199,7 @@ L_02F8:
     VMJump L_03E5
 
 L_0317:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0346
@@ -212,7 +212,7 @@ L_0317:
     VMJump L_03E5
 
 L_0346:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0373
@@ -225,7 +225,7 @@ L_0346:
     VMJump L_03E5
 
 L_0373:
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D1
@@ -344,7 +344,7 @@ L_050D:
     LastKeyWait
     MessageWindowCloseAll
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40a1, 3
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 3
     VMReturn
     .balign 4, 0
 
@@ -460,7 +460,7 @@ L_069F:
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_BiancaWantKnowWhat, 2, 1, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40a1, 4
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 4
     VMReturn
 
 L_06C6:
@@ -740,7 +740,7 @@ L_0A50:
     MessageWindowCloseAll
     ActorCommandExec 2, AspertiaCity_Movement_BiancaPokedex_Npc2_2
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40a1, 5
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 5
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -850,7 +850,7 @@ L_0C5C:
     ActorWalkRoute 0, 37, 724, 2, 8, 0
 
 L_0C6A:
-    FlagSet EVENT_FLAG_0x02e9
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING
     VMSleep 20
     ActorCommandExec 255, AspertiaCity_Movement_BiancaOutlook_Player
     BGMChangeMap
@@ -960,7 +960,7 @@ L_0D8C:
     MapChangeWarp ZONE_ASPERTIA_CITY_POKEMON_CENTER, 7, 19, 0
     EvCameraRebind
     EvCameraEnd
-    FlagSet EVENT_FLAG_0x02e9
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING
     WorkSetConst 0x8028, 0
     VMReturn
 
@@ -1102,10 +1102,10 @@ L_109A:
     ActorMessage MSGFILE_SCRIPT, AspertiaCity_Text_MomBonVoyageTake, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40a1, 7
-    FlagSet EVENT_FLAG_0x02e6
-    FlagSet EVENT_FLAG_0x02e4
-    FlagSet EVENT_FLAG_0x0323
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 7
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_CGEAR
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_4_HIDE_LIEPARD_TWINS
     HollowRivalSetValue 4, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -1144,7 +1144,7 @@ AspertiaCity_Init_BiancaCherenReunion:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x278000, 0x1000f, 0x2e2b000, 24
     SEPlay SEQ_SE_KAIDAN
-    FlagReset EVENT_FLAG_0x02e5
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_CHEREN_AND_BIANCA
     ActorAdd 7
     SEWait
     EvCameraWait
@@ -1269,12 +1269,12 @@ AspertiaCity_Init_BiancaCherenReunion:
     VMCall L_1406
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40a8, 3
-    WorkSetConst EVENT_WORK_0x40ab, 1
-    WorkSetConst EVENT_WORK_0x4153, 1
-    FlagSet EVENT_FLAG_0x02e5
-    FlagSet EVENT_FLAG_0x006a
-    FlagReset EVENT_FLAG_0x0408
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE, 3
+    WorkSetConst EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE, 1
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_BIANCA_POKEDEX_STATE, 1
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_CHEREN_AND_BIANCA
+    FlagSet EVENT_FLAG_RECEIVED_RUNNING_SHOES
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_9_HIDE_GYM_GUIDE
     HollowRivalSetValue 3, 1
     StartMenuUnlockItem 1
     StartMenuUnlockItem 2
@@ -1489,9 +1489,9 @@ L_16B6:
     VMStackPop 0x8002
     VMStackPop 0x8001
     VMStackPop 0x8000
-    WorkSetConst EVENT_WORK_0x40a1, 1
-    FlagSet EVENT_FLAG_0x02e8
-    FlagSet EVENT_FLAG_0x02e9
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 1
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_TWINS_SISTER
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1588,7 +1588,7 @@ L_186F:
 
 AspertiaCity_Npc_YoungsterTrainersSchool:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_18B0
@@ -1615,7 +1615,7 @@ L_18C4:
 
 AspertiaCity_Npc_LassGymLeaderCheren:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_18F9
@@ -1736,7 +1736,7 @@ AspertiaCity_Sign_AspertiaCityOutlook:
 
 AspertiaCity_Sign_TrainersSchoolGym:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_1A1D
@@ -1802,9 +1802,9 @@ AspertiaCity_Init_SisterPurrloin:
     ActorCommandWait
     ActorDelete 0
     ActorDelete 3
-    FlagSet EVENT_FLAG_0x02e9
-    FlagSet EVENT_FLAG_0x02e8
-    WorkSetConst EVENT_WORK_0x4115, 2
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_TWINS_SISTER
+    WorkSetConst EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE, 2
     HollowRivalSetValue 0, 10
     HollowRivalSetValue 1, 41
     FinishAllEvents
@@ -1941,7 +1941,7 @@ L_1D8B:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    FlagSet EVENT_FLAG_0x03ef
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -80,7 +80,7 @@ Route6_2_Event_CherenTalk:
     ActorMessage MSGFILE_SCRIPT, Route62_Text_SorryHaveSlowedDown, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0987
+    FlagSet EVENT_FLAG_TALKED_TO_CHEREN_ROUTE_6_2
     HollowRivalSetValue 2, 6
     FinishAllEvents
     ActorsUnpauseAll
@@ -218,7 +218,7 @@ Route6_2_Npc_DeerlingGift:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01aa
+    VMStackPushFlag EVENT_FLAG_ROUTE_6_2_RECEIVED_DEERLING
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0335
@@ -328,7 +328,7 @@ L_048C:
     ActorMessage MSGFILE_SCRIPT, Route62_Text_ItsAbilitySereneGrace, 8, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01aa
+    FlagSet EVENT_FLAG_ROUTE_6_2_RECEIVED_DEERLING
 
 L_04A0:
     WorkSetConst 0x8026, 0

@@ -64,7 +64,7 @@
             "model": "OBJ_CODE_BACKERS_M",
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x035c",
+            "flag": "EVENT_FLAG_TUBELINE_BRIDGE_HIDE_THIRSTY_RUNNER",
             "script": 8,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

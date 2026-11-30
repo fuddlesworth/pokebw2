@@ -13,7 +13,7 @@ SeasideCave_Npc_BlackBelt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40d8
+    VMStackPush EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0041
@@ -33,7 +33,7 @@ L_004F:
 
 SeasideCave_Trigger_RockyBattle:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x4152, 1
+    WorkSetConst EVENT_WORK_SEASIDE_CAVE_ROCKY_BATTLE_STATE, 1
     ActorCommandExec 12, SeasideCave_Movement_RockyBattle_BlackBelt_1
     ActorCommandWait
     WorkSetConst 0x8020, 0
@@ -77,8 +77,8 @@ L_00A8:
     ActorDelete 8
     ActorDelete 10
     ActorDelete 11
-    FlagSet EVENT_FLAG_0x0363
-    WorkSetConst EVENT_WORK_0x4152, 1
+    FlagSet EVENT_FLAG_SEASIDE_CAVE_HIDE_ROGGENROLA_AND_BLACK_BELT
+    WorkSetConst EVENT_WORK_SEASIDE_CAVE_ROCKY_BATTLE_STATE, 1
     FadeEx 3, 16, 0, 4
     FadeExWait
     VMSleep 30
@@ -153,7 +153,7 @@ SeasideCave_Npc_RoggenrolaCry_3:
 SeasideCave_Npc_BoulderColressMachine:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_0x0170
+    VMStackPushFlag EVENT_FLAG_ROUTE_22_SEEN_COLRESS_AND_TERRAKION
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FD
@@ -217,7 +217,7 @@ L_0286:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02CE
-    FlagSet EVENT_FLAG_0x0364
+    FlagSet EVENT_FLAG_SEASIDE_CAVE_HIDE_COLRESS_MACHINE_BOULDER
     ActorDelete 9
     CallWildBattleEnd
     VMJump L_02D0

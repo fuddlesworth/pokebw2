@@ -505,7 +505,7 @@
             "model": "OBJ_CODE_249",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03bf",
+            "flag": "EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING",
             "script": 6,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -652,7 +652,7 @@
     "triggers": [
         {
             "script": 5,
-            "var": "EVENT_WORK_0x4121",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -666,7 +666,7 @@
         },
         {
             "script": 5,
-            "var": "EVENT_WORK_0x4121",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -680,7 +680,7 @@
         },
         {
             "script": 4,
-            "var": "EVENT_WORK_0x4120",
+            "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE",
             "value": 2,
             "type": 0,
             "grid": {
@@ -706,7 +706,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x4120",
+                    "var": "EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE",
                     "value": 1,
                     "script": 3
                 }

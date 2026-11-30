@@ -7,7 +7,7 @@
 
 PokemonLeague4_Event_CenterAnimation:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x03ef
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS
     ActorAdd 1
     ActorAdd 0
     ActorAdd 3

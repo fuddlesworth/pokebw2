@@ -11,7 +11,7 @@ NimbasaCity16_Npc_AceTrainerMSunStones:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x00d5
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_16_RECEIVED_SUN_STONES
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005F
@@ -25,7 +25,7 @@ NimbasaCity16_Npc_AceTrainerMSunStones:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x00d5
+    FlagSet EVENT_FLAG_NIMBASA_CITY_16_RECEIVED_SUN_STONES
 
 L_005F:
     // "Sun Stones are stones that make certain\nPokémon evolve![f000]븁\u0000\nI gave it to Petilil as a present!"

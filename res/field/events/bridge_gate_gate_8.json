@@ -47,7 +47,7 @@
             "model": "OBJ_CODE_JANITOR",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03b3",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_JANITOR_SCENE",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -85,7 +85,7 @@
             "model": "OBJ_CODE_JANITOR",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03da",
+            "flag": "EVENT_FLAG_BRIDGE_GATE_GATE_8_HIDE_JANITOR",
             "script": 6,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -133,7 +133,7 @@
     "triggers": [
         {
             "script": 5,
-            "var": "EVENT_WORK_0x411e",
+            "var": "EVENT_WORK_BRIDGE_GATE_8_JANITOR_CLEANING_STATE",
             "value": 0,
             "type": 0,
             "grid": {

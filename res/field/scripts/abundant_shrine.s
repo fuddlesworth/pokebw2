@@ -20,7 +20,7 @@ AbundantShrine_Init_ResetLandorusFlag:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4150
+    VMStackPush EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE
     VMStackPushConst 2
     VMStackCmp CMP_NE
     VMStackPush 0x8025
@@ -29,24 +29,24 @@ AbundantShrine_Init_ResetLandorusFlag:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_008D
-    FlagReset EVENT_FLAG_0x0404
-    WorkSetConst EVENT_WORK_0x4150, 1
+    FlagReset EVENT_FLAG_ABUNDANT_SHRINE_HIDE_ARTIST_SHRINE_SCENE
+    WorkSetConst EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE, 1
     VMJump L_00AA
 
 L_008D:
-    FlagSet EVENT_FLAG_0x0404
-    VMStackPush EVENT_WORK_0x4150
+    FlagSet EVENT_FLAG_ABUNDANT_SHRINE_HIDE_ARTIST_SHRINE_SCENE
+    VMStackPush EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AA
-    WorkSetConst EVENT_WORK_0x4150, 0
+    WorkSetConst EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE, 0
 
 L_00AA:
-    VMStackPush EVENT_WORK_0x4155
+    VMStackPush EVENT_WORK_ABUNDANT_SHRINE_LANDORUS_QUESTION_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C1
-    FlagReset EVENT_FLAG_0x040e
+    FlagReset EVENT_FLAG_ABUNDANT_SHRINE_HIDE_LANDORUS_QUESTION_ACTORS
 
 L_00C1:
     WorkSetConst 0x8025, 0
@@ -118,8 +118,8 @@ L_01F7:
     ActorCommandExec 255, AbundantShrine_Movement_ShrinePlacedRevealGlass_Artist_2
     ActorCommandWait
     ActorDelete 11
-    FlagSet EVENT_FLAG_0x0404
-    WorkSetConst EVENT_WORK_0x4150, 2
+    FlagSet EVENT_FLAG_ABUNDANT_SHRINE_HIDE_ARTIST_SHRINE_SCENE
+    WorkSetConst EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -198,8 +198,8 @@ L_0275:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 14
     SEWait
-    WorkSetConst EVENT_WORK_0x4155, 1
-    FlagSet EVENT_FLAG_0x040e
+    WorkSetConst EVENT_WORK_ABUNDANT_SHRINE_LANDORUS_QUESTION_STATE, 1
+    FlagSet EVENT_FLAG_ABUNDANT_SHRINE_HIDE_LANDORUS_QUESTION_ACTORS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -256,7 +256,7 @@ AbundantShrine_Movement_LandorusQuestion_Npc14_2:
 
 AbundantShrine_Npc_BreederFunfestMission:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0992
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_BREEDER_ABUNDANT_SHRINE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0436
@@ -276,7 +276,7 @@ AbundantShrine_Npc_BreederFunfestMission:
     ParentActorMessage MSGFILE_SCRIPT, AbundantShrine_Text_StinkyStinkyMulchGrows, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0992
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_BREEDER_ABUNDANT_SHRINE
     VMJump L_044A
 
 L_0436:

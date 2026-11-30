@@ -15,7 +15,7 @@ VictoryRoad22_Init_Setup:
     VMHalt
 
 VictoryRoad22_Init_Position:
-    VMStackPush EVENT_WORK_0x4123
+    VMStackPush EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004F
@@ -23,7 +23,7 @@ VictoryRoad22_Init_Position:
     VMJump L_006E
 
 L_004F:
-    VMStackPush EVENT_WORK_0x4123
+    VMStackPush EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006E
@@ -49,7 +49,7 @@ VictoryRoad22_Trigger_FleeingPokemon:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
     SEWait
-    WorkSetConst EVENT_WORK_0x4123, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -69,8 +69,8 @@ VictoryRoad22_Trigger_FleeingPokemon_2:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 9
     SEWait
-    WorkSetConst EVENT_WORK_0x4123, 3
-    FlagSet EVENT_FLAG_0x03c1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE, 3
+    FlagSet EVENT_FLAG_VICTORY_ROAD_22_HIDE_BLOCKING_POKEMON
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

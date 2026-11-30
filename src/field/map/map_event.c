@@ -309,7 +309,7 @@ static GameEvent *FieldEventProvider_Grid_CheckForEvent(GameSystem *gsys, Field 
     {
         u32 contactFlags = 0;
 
-        if (EventWork_FlagGet(GameData_GetEventWork(work.gameData), EVENT_FLAG_0x0964) == TRUE) {
+        if (EventWork_FlagGet(GameData_GetEventWork(work.gameData), EVENT_FLAG_STRENGTH_ACTIVE) == TRUE) {
             contactFlags |= OBJ_CONTACT_STRENGTH;
         }
         event = FieldPlayer_CheckObjContactEvent(work.player, work.pressed, work.held, contactFlags);

@@ -33,7 +33,7 @@ Route13_2_Npc_Model29Pokestar:
 
 Route13_2_Npc_Model14Mail:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0130
+    VMStackPushFlag EVENT_FLAG_ROUTE_13_2_RECEIVED_MAIL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FC
@@ -75,7 +75,7 @@ L_00E4:
     ParentActorMessage MSGFILE_SCRIPT, Route132_Text_DoesntMatterPokemonEven, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0130
+    FlagSet EVENT_FLAG_ROUTE_13_2_RECEIVED_MAIL
     VMJump L_0110
 
 L_00FC:

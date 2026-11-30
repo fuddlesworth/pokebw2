@@ -21,7 +21,7 @@ VirbankComplex_Npc_BallTrader:
     WorkSetConst 0x8020, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acb
+    VMStackPushFlag EVENT_FLAG_DAILY_VIRBANK_COMPLEX_BALL_TRADER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0102
@@ -67,7 +67,7 @@ L_00B2:
     MessageWindowCloseAll
     // "See? It's a good deal, isn't it?\nWe can trade again tomorrow if you want!"
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex_Text_SeeItsGoodDeal, 0, 0
-    FlagSet EVENT_FLAG_DAILY_0x0acb
+    FlagSet EVENT_FLAG_DAILY_VIRBANK_COMPLEX_BALL_TRADER
 
 L_00E8:
     VMJump L_00F8

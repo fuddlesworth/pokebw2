@@ -12,9 +12,9 @@ HumilauCity4_Init_Flags:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0031
-    FlagSet EVENT_FLAG_0x0334
-    FlagReset EVENT_FLAG_0x0335
-    FlagReset EVENT_FLAG_0x0336
+    FlagSet EVENT_FLAG_HUMILAU_CITY_4_HIDE_BACKERS
+    FlagReset EVENT_FLAG_HUMILAU_CITY_4_HIDE_LADY
+    FlagReset EVENT_FLAG_HUMILAU_CITY_4_HIDE_RICH_BOY_BELL
 
 L_0031:
     VMHalt
@@ -33,7 +33,7 @@ HumilauCity4_Npc_Backers:
 
 HumilauCity4_Npc_Lady:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007E
@@ -62,7 +62,7 @@ HumilauCity4_Npc_RichBoyBell:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0112
@@ -77,11 +77,11 @@ HumilauCity4_Npc_RichBoyBell:
     ParentActorMessage MSGFILE_SCRIPT, HumilauCity4_Text_YoureNiceWouldGreat, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ee, 1
-    FlagReset EVENT_FLAG_0x0337
-    FlagReset EVENT_FLAG_0x0338
-    FlagReset EVENT_FLAG_0x0339
-    FlagReset EVENT_FLAG_0x033a
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE, 1
+    FlagReset EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_WAITRESS_JAN
+    FlagReset EVENT_FLAG_CELESTIAL_TOWER_3_HIDE_NURSERY_AIDE_ILSE
+    FlagReset EVENT_FLAG_CELESTIAL_TOWER_4_HIDE_CLERK_LANA
+    FlagReset EVENT_FLAG_CELESTIAL_TOWER_5_HIDE_MAID_TAMMY
     VMJump L_010C
 
 L_00FE:
@@ -94,10 +94,10 @@ L_010C:
     VMJump L_01C5
 
 L_0112:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_LE
     VMStackCmp CMP_AND
@@ -109,7 +109,7 @@ L_0112:
     VMJump L_01C5
 
 L_0149:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A4
@@ -128,11 +128,11 @@ L_0149:
     ParentActorMessage MSGFILE_SCRIPT, HumilauCity4_Text_WishTheirHappiness, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ee, 7
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE, 7
     VMJump L_01C5
 
 L_01A4:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C5

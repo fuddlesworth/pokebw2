@@ -46,7 +46,7 @@ ExamineFlag_Global_FloccesyRanch:
     ActorsPauseAll
     WorkSetConst 0x8020, 0
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a50
+    FlagSet EVENT_FLAG_EXAMINED_FLOCCESY_RANCH
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -55,7 +55,7 @@ ExamineFlag_Global_Route5:
     ActorsPauseAll
     WorkSetConst 0x8020, 1
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a51
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_5
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -64,7 +64,7 @@ ExamineFlag_Global_LostlornForest:
     ActorsPauseAll
     WorkSetConst 0x8020, 2
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a52
+    FlagSet EVENT_FLAG_EXAMINED_LOSTLORN_FOREST
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -73,7 +73,7 @@ ExamineFlag_Global_Route6A:
     ActorsPauseAll
     WorkSetConst 0x8020, 3
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a53
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_6_A
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -82,7 +82,7 @@ ExamineFlag_Global_Route6B:
     ActorsPauseAll
     WorkSetConst 0x8020, 4
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a54
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_6_B
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -91,7 +91,7 @@ ExamineFlag_Global_Route7:
     ActorsPauseAll
     WorkSetConst 0x8020, 5
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a55
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_7
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -100,7 +100,7 @@ ExamineFlag_Global_Route13A:
     ActorsPauseAll
     WorkSetConst 0x8020, 6
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a56
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_13_A
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -109,7 +109,7 @@ ExamineFlag_Global_Route13B:
     ActorsPauseAll
     WorkSetConst 0x8020, 7
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a57
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_13_B
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -118,7 +118,7 @@ ExamineFlag_Global_Route9:
     ActorsPauseAll
     WorkSetConst 0x8020, 8
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a58
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_9
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -127,7 +127,7 @@ ExamineFlag_Global_GiantChasm:
     ActorsPauseAll
     WorkSetConst 0x8020, 9
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a59
+    FlagSet EVENT_FLAG_EXAMINED_GIANT_CHASM
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -136,7 +136,7 @@ ExamineFlag_Global_Route22:
     ActorsPauseAll
     WorkSetConst 0x8020, 10
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a5a
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_22
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -145,7 +145,7 @@ ExamineFlag_Global_Route23:
     ActorsPauseAll
     WorkSetConst 0x8020, 11
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a5b
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_23
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -154,7 +154,7 @@ ExamineFlag_Global_AbundantShrineA:
     ActorsPauseAll
     WorkSetConst 0x8020, 12
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a5c
+    FlagSet EVENT_FLAG_EXAMINED_ABUNDANT_SHRINE_A
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -163,7 +163,7 @@ ExamineFlag_Global_AbundantShrineB:
     ActorsPauseAll
     WorkSetConst 0x8020, 13
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a5d
+    FlagSet EVENT_FLAG_EXAMINED_ABUNDANT_SHRINE_B
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -172,7 +172,7 @@ ExamineFlag_Global_PinwheelForest2:
     ActorsPauseAll
     WorkSetConst 0x8020, 14
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a5e
+    FlagSet EVENT_FLAG_EXAMINED_PINWHEEL_FOREST_2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -181,7 +181,7 @@ ExamineFlag_Global_PinwheelForest:
     ActorsPauseAll
     WorkSetConst 0x8020, 15
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a5f
+    FlagSet EVENT_FLAG_EXAMINED_PINWHEEL_FOREST
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -190,7 +190,7 @@ ExamineFlag_Global_Route3A:
     ActorsPauseAll
     WorkSetConst 0x8020, 16
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a60
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_3_A
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -199,7 +199,7 @@ ExamineFlag_Global_Route3B:
     ActorsPauseAll
     WorkSetConst 0x8020, 17
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a61
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_3_B
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -208,7 +208,7 @@ ExamineFlag_Global_Route2:
     ActorsPauseAll
     WorkSetConst 0x8020, 18
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a62
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -217,7 +217,7 @@ ExamineFlag_Global_Route18:
     ActorsPauseAll
     WorkSetConst 0x8020, 19
     VMCall L_0058
-    FlagSet EVENT_FLAG_0x0a63
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_18
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

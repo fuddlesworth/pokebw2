@@ -29,20 +29,20 @@ DriftveilCity6_Init_Setup:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x404a
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_FADE_IN_SCENE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x413f
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_6_POKEMON_LEAVE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00AB
-    FlagSet EVENT_FLAG_0x02ca
-    FlagSet EVENT_FLAG_0x02b8
-    FlagSet EVENT_FLAG_0x03ce
-    FlagReset EVENT_FLAG_0x02b9
-    WorkSetConst EVENT_WORK_0x413f, 2
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_YEOWWLN_POKEMON
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_ROOD_SCENE_NPCS
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_RIVAL_BATTLE
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_HIDE_PLASMA_PASSERBY
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_6_POKEMON_LEAVE_STATE, 2
 
 L_00AB:
     VMStackPushFlag EVENT_FLAG_0x01a1
@@ -92,21 +92,21 @@ DriftveilCity6_Event_FadeIn:
     ActorsPauseAll
     FadeInBlack
     FadeWait
-    WorkSetConst EVENT_WORK_0x413f, 3
-    WorkSetConst EVENT_WORK_0x404a, 1
-    FlagReset EVENT_FLAG_0x02b8
-    VMStackPushFlag EVENT_FLAG_0x0121
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_6_POKEMON_LEAVE_STATE, 3
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_FADE_IN_SCENE, 1
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_ROOD_SCENE_NPCS
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_6_RECEIVED_ZORUA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0176
-    FlagReset EVENT_FLAG_0x02ca
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_YEOWWLN_POKEMON
 
 L_0176:
     VMStackPushFlag EVENT_FLAG_0x01a1
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018D
-    FlagReset EVENT_FLAG_0x03ce
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_RIVAL_BATTLE
 
 L_018D:
     FinishAllEvents
@@ -195,8 +195,8 @@ L_0310:
     VMCall L_03A6
 
 L_0316:
-    FlagSet EVENT_FLAG_0x02cf
-    WorkSetConst EVENT_WORK_0x413f, 1
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_HIDE_GYM_WORKER_CLAY
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_6_POKEMON_LEAVE_STATE, 1
     HollowRivalSetValue 1, 10
     FinishAllEvents
     ActorsUnpauseAll
@@ -204,7 +204,7 @@ L_0316:
 
 DriftveilCity6_Npc_RoodGiveZorua:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0121
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_6_RECEIVED_ZORUA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_038C
@@ -423,8 +423,8 @@ L_067D:
 L_0689:
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0121
-    FlagSet EVENT_FLAG_0x02ca
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_6_RECEIVED_ZORUA
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_YEOWWLN_POKEMON
 
 L_0695:
     WorkSetConst 0x8023, 0
@@ -624,11 +624,11 @@ DriftveilCity6_Npc_RivalBattle:
     ActorSetEyeToEye
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    VMStackPushFlag EVENT_FLAG_0x01ae
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_6_RIVAL_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0912
-    FlagSet EVENT_FLAG_0x01ae
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_6_RIVAL_BATTLE_DONE
     // "[f000]Ā\u0001\u0001: What?[f000]븁\u0000\nI heard that Team Plasma left\nmany Pokémon behind when they fled.[f000]븁\u0000\nAnd I'm helping find their\nreal Trainers...[f000]븁\u0000\nThat aside...[f000]븁\u0000\nSince you're here, you should have a\nbattle with me before you go!"
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_WhatHeardTeamPlasma, 0, 0
     YesNoWindow 0x8010
@@ -651,7 +651,7 @@ L_090C:
     VMJump L_0974
 
 L_0912:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0adb
+    VMStackPushFlag EVENT_FLAG_DAILY_DRIFTVEIL_CITY_6_RIVAL_BATTLE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0966
@@ -724,7 +724,7 @@ L_09F1:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCity6_Text_SupposeThatsIfWinning, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0adb
+    FlagSet EVENT_FLAG_DAILY_DRIFTVEIL_CITY_6_RIVAL_BATTLE
     VMReturn
     .balign 4, 0
     Move MOVEMENT_WALK_DOWN_8F, 1

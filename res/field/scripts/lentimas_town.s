@@ -16,7 +16,7 @@ LentimasTown_Event_FadeInFromPlane:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    VMStackPush EVENT_WORK_0x40cb
+    VMStackPush EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0045
@@ -82,9 +82,9 @@ L_00FC:
     ActorCommandExec 255, LentimasTown_Movement_JuniperBiancaTalk_Npc2_1
     ActorCommandWait
     ActorDelete 5
-    FlagSet EVENT_FLAG_0x0309
-    WorkSetConst EVENT_WORK_0x40cb, 2
-    WorkSetConst EVENT_WORK_0x4120, 1
+    FlagSet EVENT_FLAG_LENTIMAS_TOWN_HIDE_BIANCA_PASSERBY
+    WorkSetConst EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE, 2
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 1
     HollowRivalSetValue 3, 4
     HollowRivalSetValue 0, 4
     FinishAllEvents

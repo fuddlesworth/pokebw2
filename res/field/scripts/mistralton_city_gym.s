@@ -15,7 +15,7 @@ MistraltonCityGym_Init_Setup:
     VMHalt
 
 MistraltonCityGym_Init_PlaceNpcs:
-    VMStackPush EVENT_WORK_0x409f
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_GYM_WIND_CANNON_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0049
@@ -46,7 +46,7 @@ L_007E:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40cb
+    VMStackPush EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -148,7 +148,7 @@ L_01A2:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCityGym_Text_WonderWhatProfessorJuniper, 0, 0
     LastKeyWait
     ActorMessageClose
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0211
@@ -165,14 +165,14 @@ L_0217:
     TrainerFlagSet TRAINER_PILOT_EWING
     TrainerFlagSet TRAINER_PILOT_CHASE
     TrainerFlagSet TRAINER_PILOT_ELRON
-    FlagSet EVENT_FLAG_0x0973
-    WorkSetConst EVENT_WORK_0x40c1, 1
-    WorkAdd EVENT_WORK_0x40c2, 1
+    FlagSet EVENT_FLAG_BEAT_SKYLA_MISTRALTON_GYM
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_SKYLA_JUNIPER_MEETING_STATE, 1
+    WorkAdd EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE, 1
     VMReturn
 
 MistraltonCityGym_Trigger_WindCannon:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x409f
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_GYM_WIND_CANNON_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0326
@@ -188,7 +188,7 @@ MistraltonCityGym_Trigger_WindCannon:
     VMSleep 30
     ActorCommandExec 255, MistraltonCityGym_Movement_WindCannon_Player_2
     ActorCommandWait
-    VMStackPushFlag EVENT_FLAG_0x0070
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_GYM_SEEN_WIND_CANNON
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02DD
@@ -202,7 +202,7 @@ MistraltonCityGym_Trigger_WindCannon:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0070
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_GYM_SEEN_WIND_CANNON
 
 L_02DD:
     ActorWalkRoute 5, 12, 46, 1, 8, 0
@@ -216,7 +216,7 @@ L_02DD:
     InfoMessage MistraltonCityGym_Text_GymWindTunnelWhen_2, 2
     MessageWindowCloseAll
     VMCall L_036A
-    WorkSetConst EVENT_WORK_0x409f, 1
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_GYM_WIND_CANNON_STATE, 1
 
 L_0326:
     FinishAllEvents

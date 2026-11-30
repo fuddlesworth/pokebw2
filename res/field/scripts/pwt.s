@@ -25,10 +25,10 @@
     WorkSetConst 0x8022, 0
 
 L_005C:
-    VMStackPush EVENT_WORK_0x40c6
+    VMStackPush EVENT_WORK_PWT_CLAY_BUILDING_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LT
-    VMStackPush EVENT_WORK_0x40c6
+    VMStackPush EVENT_WORK_PWT_CLAY_BUILDING_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GT
     VMStackCmp CMP_OR
@@ -40,7 +40,7 @@ L_0089:
 
 PWT_Init_SetNpcPosition:
     VMCall L_005C
-    VMStackPush EVENT_WORK_0x40c6
+    VMStackPush EVENT_WORK_PWT_CLAY_BUILDING_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B0
@@ -54,7 +54,7 @@ PWT_Init_Empty:
     VMHalt
 
 PWT_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40c6
+    VMStackPush EVENT_WORK_PWT_CLAY_BUILDING_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00DF
@@ -62,7 +62,7 @@ PWT_Init_SetPosition:
     VMJump L_010A
 
 L_00DF:
-    VMStackPush EVENT_WORK_0x40c6
+    VMStackPush EVENT_WORK_PWT_CLAY_BUILDING_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_010A
@@ -142,10 +142,10 @@ L_01B8:
     VMSleep 12
     ActorCommandExec 6, PWT_Movement_ClayBuilding_Npc6_2
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40c6, 1
-    FlagSet EVENT_FLAG_0x02c7
-    FlagSet EVENT_FLAG_0x02c9
-    FlagSet EVENT_FLAG_0x03e8
+    WorkSetConst EVENT_WORK_PWT_CLAY_BUILDING_STATE, 1
+    FlagSet EVENT_FLAG_PWT_HIDE_RIVAL_PASSERBY
+    FlagSet EVENT_FLAG_PWT_HIDE_CLAY_PASSERBY
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_GYM_HIDE_CHEREN
     RTReserveScript 8
     MapChangeWarp ZONE_PWT_2, 15, 26, 0
     FinishAllEvents
@@ -184,9 +184,9 @@ PWT_Movement_ClayBuilding_Npc6_2:
 
 PWT_Init_CherenColressScene:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x02c7
-    FlagReset EVENT_FLAG_0x02c8
-    FlagReset EVENT_FLAG_0x02c6
+    FlagReset EVENT_FLAG_PWT_HIDE_RIVAL_PASSERBY
+    FlagReset EVENT_FLAG_PWT_HIDE_CHEREN_PASSERBY
+    FlagReset EVENT_FLAG_PWT_HIDE_COLRESS
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xc58000, 0, 0x1d48000, 10
@@ -270,14 +270,14 @@ PWT_Init_CherenColressScene:
     ActorDelete 6
     ActorDelete 8
     ActorDelete 251
-    WorkSetConst EVENT_WORK_0x40c6, 3
-    FlagSet EVENT_FLAG_0x02c7
-    FlagSet EVENT_FLAG_0x02c8
-    FlagSet EVENT_FLAG_0x037a
-    FlagReset EVENT_FLAG_0x033e
-    FlagReset EVENT_FLAG_0x033f
-    FlagReset EVENT_FLAG_0x033d
-    WorkSetConst EVENT_WORK_0x40f0, 1
+    WorkSetConst EVENT_WORK_PWT_CLAY_BUILDING_STATE, 3
+    FlagSet EVENT_FLAG_PWT_HIDE_RIVAL_PASSERBY
+    FlagSet EVENT_FLAG_PWT_HIDE_CHEREN_PASSERBY
+    FlagSet EVENT_FLAG_PWT_2_HIDE_COLRESS
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_CHEREN_MULTI_BATTLE
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CHEREN
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE, 1
     HollowRivalSetValue 1, 15
     HollowRivalSetValue 2, 3
     FinishAllEvents
@@ -348,15 +348,15 @@ PWT_Event_ShadowTriadChase:
     ActorWalkRoute 8, 197, 476, 1, 8, 1
     ActorCommandWait
     ActorDelete 8
-    WorkSetConst EVENT_WORK_0x40c6, 5
-    FlagSet EVENT_FLAG_0x02c7
-    FlagSet EVENT_FLAG_0x02c8
-    FlagReset EVENT_FLAG_0x0304
-    FlagReset EVENT_FLAG_0x0307
-    WorkSetConst EVENT_WORK_0x4135, 3
-    WorkSetConst EVENT_WORK_0x40c9, 1
-    WorkSetConst EVENT_WORK_0x40ca, 1
-    FlagSet EVENT_FLAG_0x03c2
+    WorkSetConst EVENT_WORK_PWT_CLAY_BUILDING_STATE, 5
+    FlagSet EVENT_FLAG_PWT_HIDE_RIVAL_PASSERBY
+    FlagSet EVENT_FLAG_PWT_HIDE_CHEREN_PASSERBY
+    FlagReset EVENT_FLAG_ROUTE_6_HIDE_CHEREN_PASSERBY
+    FlagReset EVENT_FLAG_ROUTE_6_2_HIDE_CHEREN
+    WorkSetConst EVENT_WORK_WORLD_TOURNAMENT_PREPARATION_STATE, 3
+    WorkSetConst EVENT_WORK_ROUTE_6_CHEREN_INTRO_STATE, 1
+    WorkSetConst EVENT_WORK_ROUTE_6_COBALION_APPEAR_STATE, 1
+    FlagSet EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_WORKER
     HollowRivalSetValue 2, 5
     HollowRivalSetValue 1, 17
     FinishAllEvents
@@ -527,13 +527,13 @@ PWT_Npc_HiddenPowerGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0087
+    VMStackPushFlag EVENT_FLAG_PWT_TALKED_TO_HIDDEN_POWER_GUIDE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0779
     // "When a Pokémon learns the move\nHidden Power, somehow I can tell[f000]븀\u0000\nwhat type that move will be![f000]븁\u0000\nShould I tell you what type of\nHidden Power your Pokémon will learn?"
     ParentActorMessage MSGFILE_SCRIPT, Pwt_Text_WhenPokemonLearnsMove, 0, 0
-    FlagSet EVENT_FLAG_0x0087
+    FlagSet EVENT_FLAG_PWT_TALKED_TO_HIDDEN_POWER_GUIDE
     VMJump L_0783
 
 L_0779:

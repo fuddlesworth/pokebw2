@@ -128,7 +128,7 @@
             "model": "OBJ_CODE_103",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0385",
+            "flag": "EVENT_FLAG_VICTORY_ROAD_HIDE_N_ENCOUNTER_ACTOR",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -261,7 +261,7 @@
     "triggers": [
         {
             "script": 2,
-            "var": "EVENT_WORK_0x40e4",
+            "var": "EVENT_WORK_VICTORY_ROAD_BASIC_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -275,7 +275,7 @@
         },
         {
             "script": 4,
-            "var": "EVENT_WORK_0x40e6",
+            "var": "EVENT_WORK_VICTORY_ROAD_INSECT_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -289,7 +289,7 @@
         },
         {
             "script": 7,
-            "var": "EVENT_WORK_0x40e9",
+            "var": "EVENT_WORK_VICTORY_ROAD_JET_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -303,7 +303,7 @@
         },
         {
             "script": 3,
-            "var": "EVENT_WORK_0x40e5",
+            "var": "EVENT_WORK_VICTORY_ROAD_TOXIC_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -317,7 +317,7 @@
         },
         {
             "script": 5,
-            "var": "EVENT_WORK_0x40e7",
+            "var": "EVENT_WORK_VICTORY_ROAD_BOLT_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -331,7 +331,7 @@
         },
         {
             "script": 6,
-            "var": "EVENT_WORK_0x40e8",
+            "var": "EVENT_WORK_VICTORY_ROAD_QUAKE_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -345,7 +345,7 @@
         },
         {
             "script": 8,
-            "var": "EVENT_WORK_0x40ea",
+            "var": "EVENT_WORK_VICTORY_ROAD_LEGEND_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -359,7 +359,7 @@
         },
         {
             "script": 9,
-            "var": "EVENT_WORK_0x40eb",
+            "var": "EVENT_WORK_VICTORY_ROAD_WAVE_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -373,7 +373,7 @@
         },
         {
             "script": 10,
-            "var": "EVENT_WORK_0x40ec",
+            "var": "EVENT_WORK_VICTORY_ROAD_ARRIVAL_BADGE_CHECK_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -387,7 +387,7 @@
         },
         {
             "script": 11,
-            "var": "EVENT_WORK_0x410d",
+            "var": "EVENT_WORK_VICTORY_ROAD_N_ENCOUNTER_STATE",
             "value": 0,
             "type": 0,
             "grid": {

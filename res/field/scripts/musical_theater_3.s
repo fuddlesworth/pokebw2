@@ -65,7 +65,7 @@ MusicalTheater3_Event_PropCase:
     FadeWait
     EvCameraWait
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x4087
+    VMStackPush EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0153
@@ -78,7 +78,7 @@ L_0153:
 L_0157:
     EvCameraRebind
     EvCameraEnd
-    VMStackPush EVENT_WORK_0x4087
+    VMStackPush EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0180

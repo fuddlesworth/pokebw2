@@ -22,7 +22,7 @@ StriatonCity3_Npc_DreamyardRumor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0186
+    VMStackPushFlag EVENT_FLAG_DREAMYARD_LATIOS_LATIAS_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0059

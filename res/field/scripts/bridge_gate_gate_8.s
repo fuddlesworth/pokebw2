@@ -18,7 +18,7 @@ BridgeGateGate8_Init_Load:
 
 BridgeGateGate8_Npc_GateAttendant:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x411e
+    VMStackPush EVENT_WORK_BRIDGE_GATE_8_JANITOR_CLEANING_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0061

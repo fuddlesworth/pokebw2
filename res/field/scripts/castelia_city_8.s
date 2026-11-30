@@ -50,11 +50,11 @@ CasteliaCity8_Npc_PilotLibertyGarden:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B2
-    VMStackPushFlag EVENT_FLAG_0x00f8
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_8_TALKED_TO_LIBERTY_GARDEN_PILOT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009E
-    FlagSet EVENT_FLAG_0x00f8
+    FlagSet EVENT_FLAG_CASTELIA_CITY_8_TALKED_TO_LIBERTY_GARDEN_PILOT
     // "It is small compared to a luxury liner.[f000]븁\u0000\nBut the size of a ship doesn't change the\nfeeling of adventure when you're out on[f000]븀\u0000\nthe open sea.[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity8_Text_SmallComparedLuxuryLiner, 0, 0
 

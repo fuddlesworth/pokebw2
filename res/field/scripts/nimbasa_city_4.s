@@ -38,7 +38,7 @@ NimbasaCity4_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x4160, 3
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 3
     VMJumpIf CMP_EQ, L_007C
     VMJump L_008C
 
@@ -48,7 +48,7 @@ L_007C:
     VMJump L_00B9
 
 L_008C:
-    WorkCmpConst EVENT_WORK_0x4160, 1
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 1
     VMJumpIf CMP_EQ, L_009F
     VMJump L_00AF
 

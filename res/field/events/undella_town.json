@@ -278,7 +278,7 @@
             "model": "OBJ_CODE_BACKERS_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02a6",
+            "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
             "script": 5,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -297,7 +297,7 @@
             "model": "OBJ_CODE_ACE_TRAINER_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02a6",
+            "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
             "script": 6,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -316,7 +316,7 @@
             "model": "OBJ_CODE_65",
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02a6",
+            "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
             "script": 7,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -335,7 +335,7 @@
             "model": "OBJ_CODE_PARASOL_LADY",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02a6",
+            "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
             "script": 8,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -354,7 +354,7 @@
             "model": "OBJ_CODE_TWINS",
             "movement": "MOVE_CODE_WALK_BACK_AND_FORTH",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02a6",
+            "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS",
             "script": 9,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -392,7 +392,7 @@
             "model": "OBJ_CODE_291",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03b0",
+            "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_RIVAL",
             "script": 10,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -411,7 +411,7 @@
             "model": "OBJ_CODE_192",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03d3",
+            "flag": "EVENT_FLAG_UNDELLA_TOWN_HIDE_N_TALK",
             "script": 11,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -567,7 +567,7 @@
     "triggers": [
         {
             "script": 4,
-            "var": "EVENT_WORK_0x40cd",
+            "var": "EVENT_WORK_UNDELLA_TOWN_RIVAL_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -581,7 +581,7 @@
         },
         {
             "script": 10860,
-            "var": "EVENT_WORK_0x412a",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_05",
             "value": 1,
             "type": 0,
             "grid": {
@@ -595,7 +595,7 @@
         },
         {
             "script": 12,
-            "var": "EVENT_WORK_0x4146",
+            "var": "EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -609,7 +609,7 @@
         },
         {
             "script": 12,
-            "var": "EVENT_WORK_0x4146",
+            "var": "EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -623,7 +623,7 @@
         },
         {
             "script": 12,
-            "var": "EVENT_WORK_0x4146",
+            "var": "EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE",
             "value": 1,
             "type": 0,
             "grid": {

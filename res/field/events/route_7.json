@@ -644,7 +644,7 @@
     "triggers": [
         {
             "script": 5,
-            "var": "EVENT_WORK_0x4099",
+            "var": "EVENT_WORK_ROUTE_7_XTRANSCEIVER_SCENE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -658,7 +658,7 @@
         },
         {
             "script": 10860,
-            "var": "EVENT_WORK_0x412e",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_09",
             "value": 1,
             "type": 0,
             "grid": {

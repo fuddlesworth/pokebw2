@@ -21,11 +21,11 @@
     WorkSetConst 0x8023, 0
 
 LibertyGarden_Init_VictiniCheck:
-    VMStackPush EVENT_WORK_0x4138
+    VMStackPush EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012F
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_012F
@@ -53,7 +53,7 @@ L_00BC:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00DB
-    WorkSetConst EVENT_WORK_0x4138, 1
+    WorkSetConst EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE, 1
     VMJump L_012F
 
 L_00DB:
@@ -62,7 +62,7 @@ L_00DB:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0108
-    WorkSetConst EVENT_WORK_0x4138, 1
+    WorkSetConst EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE, 1
     WorkSetConst EVENT_WORK_0x400a, 2
     VMJump L_012F
 
@@ -72,7 +72,7 @@ L_0108:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012F
-    WorkSetConst EVENT_WORK_0x4138, 1
+    WorkSetConst EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE, 1
     WorkSetConst EVENT_WORK_0x400a, 3
 
 L_012F:
@@ -138,7 +138,7 @@ L_01DE:
     ActorCommandWait
     BGMChangeMap
     ActorDelete 251
-    WorkSetConst EVENT_WORK_0x4138, 2
+    WorkSetConst EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -153,7 +153,7 @@ LibertyGarden_Event_FadeIn:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    VMStackPush EVENT_WORK_0x4138
+    VMStackPush EVENT_WORK_LIBERTY_GARDEN_JUNIPER_VICTINI_STATE
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_026B

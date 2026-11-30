@@ -13,7 +13,7 @@
 
 DragonspiralTower9_Init_Version:
     GameGetVersion 0x8020
-    VMStackPushFlag EVENT_FLAG_0x029b
+    VMStackPushFlag EVENT_FLAG_DRAGONSPIRAL_TOWER_9_HIDE_LEGENDARY_DRAGON
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005C
@@ -68,8 +68,8 @@ L_00E5:
     VMSleep 8
     CallDT9ReleaseEvent
     BGMPlayEx 1002, 6
-    FlagReset EVENT_FLAG_0x029b
-    WorkSetConst EVENT_WORK_0x411b, 2
+    FlagReset EVENT_FLAG_DRAGONSPIRAL_TOWER_9_HIDE_LEGENDARY_DRAGON
+    WorkSetConst EVENT_WORK_DRAGONSPIRAL_TOWER_9_STONE_REACTION_STATE, 2
     WorkSetConst EVENT_WORK_0x4020, 365
     // "The Dark Stone draws in the aura of\nthe surroundings and converts it into[f000]븀\u0000\na powerful force, which is...now...[f000]븁\u0000\nBeing released!"
     SystemMessage DragonspiralTower9_Text_DarkStoneDrawsAura, 2
@@ -120,8 +120,8 @@ L_01B2:
     VMSleep 8
     CallDT9ReleaseEvent
     BGMPlayEx 1002, 6
-    FlagReset EVENT_FLAG_0x029b
-    WorkSetConst EVENT_WORK_0x411b, 2
+    FlagReset EVENT_FLAG_DRAGONSPIRAL_TOWER_9_HIDE_LEGENDARY_DRAGON
+    WorkSetConst EVENT_WORK_DRAGONSPIRAL_TOWER_9_STONE_REACTION_STATE, 2
     WorkSetConst EVENT_WORK_0x4020, 364
     // "The Light Stone draws in the aura of\nthe surroundings and converts it into[f000]븀\u0000\na powerful force, which is...now...[f000]븁\u0000\nBeing released!"
     SystemMessage DragonspiralTower9_Text_LightStoneDrawsAura, 2
@@ -258,7 +258,7 @@ L_03A1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D6
     ActorDelete 0
-    FlagSet EVENT_FLAG_0x029b
+    FlagSet EVENT_FLAG_DRAGONSPIRAL_TOWER_9_HIDE_LEGENDARY_DRAGON
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveToDefault 1
@@ -279,7 +279,7 @@ L_03D8:
     VMJump L_03FF
 
 L_03F5:
-    FlagSet EVENT_FLAG_0x00ea
+    FlagSet EVENT_FLAG_DRAGONSPIRAL_TOWER_9_LEGENDARY_DRAGON_ENCOUNTERED
     VMJump L_0456
 
 L_03FF:
@@ -311,7 +311,7 @@ L_0450:
     VMJump L_0456
 
 L_0456:
-    VMStackPushFlag EVENT_FLAG_0x01e0
+    VMStackPushFlag EVENT_FLAG_DRAGONSPIRAL_TOWER_9_LEGENDARY_DRAGON_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_046F
@@ -416,9 +416,9 @@ L_057F:
     EvCameraWait
     ActorCommandWait
     ActorDelete 251
-    FlagSet EVENT_FLAG_0x01e0
-    FlagSet EVENT_FLAG_0x0390
-    FlagReset EVENT_FLAG_0x03ec
+    FlagSet EVENT_FLAG_DRAGONSPIRAL_TOWER_9_LEGENDARY_DRAGON_DONE
+    FlagSet EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_AFTER
     EvCameraRebind
     EvCameraEnd
     VMReturn

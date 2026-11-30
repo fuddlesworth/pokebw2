@@ -40,28 +40,28 @@ StriatonCity_Init_Flags:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_00A8
-    FlagReset EVENT_FLAG_0x032f
+    FlagReset EVENT_FLAG_STRIATON_CITY_HIDE_POKEMON_CRY
     VMJump L_00AC
 
 L_00A8:
-    FlagSet EVENT_FLAG_0x032f
+    FlagSet EVENT_FLAG_STRIATON_CITY_HIDE_POKEMON_CRY
 
 L_00AC:
     VMJump L_00B6
 
 L_00B2:
-    FlagSet EVENT_FLAG_0x032f
+    FlagSet EVENT_FLAG_STRIATON_CITY_HIDE_POKEMON_CRY
 
 L_00B6:
-    VMStackPushFlag EVENT_FLAG_0x0176
+    VMStackPushFlag EVENT_FLAG_DREAMYARD_LATIOS_LATIAS_APPEARED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x410c
+    VMStackPush EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE
     VMStackPushConst 6
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00DF
-    WorkSetConst EVENT_WORK_0x410c, 0
+    WorkSetConst EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE, 0
 
 L_00DF:
     VMHalt
@@ -436,7 +436,7 @@ StriatonCity_Npc_RestaurantGuide:
     BMHndAudioVisualAnimPlay 0x8010, 1
     BMHndAnimWait 0x8010
     BMReleaseHandle 0x8010
-    FlagSet EVENT_FLAG_0x03f5
+    FlagSet EVENT_FLAG_STRIATON_CITY_HIDE_RESTAURANT_GUIDE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

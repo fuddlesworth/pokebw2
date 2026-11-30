@@ -21,45 +21,45 @@ UnityTower3_Init_VisitorFlags:
     UnityTowerGetTrainerClass 2, EVENT_WORK_0x4022
     UnityTowerGetTrainerClass 3, EVENT_WORK_0x4023
     UnityTowerGetTrainerClass 4, EVENT_WORK_0x4024
-    FlagSet EVENT_FLAG_0x0260
-    FlagSet EVENT_FLAG_0x0261
-    FlagSet EVENT_FLAG_0x0262
-    FlagSet EVENT_FLAG_0x0263
-    FlagSet EVENT_FLAG_0x0264
+    FlagSet EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_1
+    FlagSet EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_2
+    FlagSet EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_3
+    FlagSet EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_4
+    FlagSet EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_5
     UnityTowerGetStateParam 0, 0x8021
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_0085
-    FlagReset EVENT_FLAG_0x0260
+    FlagReset EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_1
 
 L_0085:
     VMStackPush 0x8021
     VMStackPushConst 1
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_009C
-    FlagReset EVENT_FLAG_0x0261
+    FlagReset EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_2
 
 L_009C:
     VMStackPush 0x8021
     VMStackPushConst 2
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00B3
-    FlagReset EVENT_FLAG_0x0262
+    FlagReset EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_3
 
 L_00B3:
     VMStackPush 0x8021
     VMStackPushConst 3
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00CA
-    FlagReset EVENT_FLAG_0x0263
+    FlagReset EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_4
 
 L_00CA:
     VMStackPush 0x8021
     VMStackPushConst 4
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_00E1
-    FlagReset EVENT_FLAG_0x0264
+    FlagReset EVENT_FLAG_HIDE_UNITY_TOWER_VISITOR_5
 
 L_00E1:
     VMHalt
@@ -139,7 +139,7 @@ L_01BB:
     VMJumpIf CMP_STACK, L_0236
     VMCall L_03FA
     UnityTowerSetFloor 0x8025, 0x8024
-    WorkSetConst EVENT_WORK_0x417e, 1
+    WorkSetConst EVENT_WORK_UNITY_TOWER_ELEVATOR_STATE, 1
     RTReserveScript 9
     SEPlay SEQ_SE_FLD_23
     FadeOutBlackQ

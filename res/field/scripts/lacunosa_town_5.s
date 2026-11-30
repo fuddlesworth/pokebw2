@@ -17,11 +17,11 @@ LacunosaTown5_Init_DayPart:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0045
-    FlagReset EVENT_FLAG_0x0312
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE
     VMJump L_0049
 
 L_0045:
-    FlagSet EVENT_FLAG_0x0312
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE
 
 L_0049:
     VMHalt
@@ -40,7 +40,7 @@ LacunosaTown5_Npc_ParasolLady:
 
 LacunosaTown5_Npc_Clerk:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ae0
+    VMStackPushFlag EVENT_FLAG_DAILY_LACUNOSA_TOWN_5_CLERK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0142
@@ -91,7 +91,7 @@ L_0128:
     ActorMessage MSGFILE_SCRIPT, LacunosaTown5_Text_TomorrowItsWorkAlways, 2, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_DAILY_0x0ae0
+    FlagSet EVENT_FLAG_DAILY_LACUNOSA_TOWN_5_CLERK
     VMJump L_0156
 
 L_0142:

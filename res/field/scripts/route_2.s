@@ -14,7 +14,7 @@
     WorkSetConst 0x8021, 0
 
 Route2_Init_Empty:
-    VMStackPush EVENT_WORK_0x4186
+    VMStackPush EVENT_WORK_ROUTE_2_DAWN_STONE_MUSICIAN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004D
@@ -77,7 +77,7 @@ Route2_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nPokémon that participate in battle\nreceive Exp. Points.[f000]븁\u0000\nHave your Pokémon battle often,\nand make them stronger and stronger!"
     MessagePlaceSign Route2_Text_TrainerTipsPokemonParticipate, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a69
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -90,7 +90,7 @@ Route2_Npc_DawnStoneMusician:
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8027, 0
-    VMStackPush EVENT_WORK_0x4186
+    VMStackPush EVENT_WORK_ROUTE_2_DAWN_STONE_MUSICIAN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0245
@@ -117,8 +117,8 @@ L_0130:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0195
-    PokemonPartyGetSpecies EVENT_WORK_0x4186, 0x8023
-    WordSetPokemonSpecies 0, EVENT_WORK_0x4186
+    PokemonPartyGetSpecies EVENT_WORK_ROUTE_2_DAWN_STONE_MUSICIAN_STATE, 0x8023
+    WordSetPokemonSpecies 0, EVENT_WORK_ROUTE_2_DAWN_STONE_MUSICIAN_STATE
     WorkSetConst 0x8025, 1
 
 L_0195:
@@ -144,7 +144,7 @@ L_01A1:
     ParentActorMessage MSGFILE_SCRIPT, Route2_Text_OhCantFitAny, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4186, 0
+    WorkSetConst EVENT_WORK_ROUTE_2_DAWN_STONE_MUSICIAN_STATE, 0
     VMJump L_0235
 
 L_01FF:
@@ -187,7 +187,7 @@ L_0245:
 
 L_0272:
     SEPlay SEQ_SE_MESSAGE
-    WordSetPokemonSpecies 0, EVENT_WORK_0x4186
+    WordSetPokemonSpecies 0, EVENT_WORK_ROUTE_2_DAWN_STONE_MUSICIAN_STATE
     // "Jugga jya jaaaan![f000]븁\u0000\nDeedley deeedly deeedly deeedly,\nmeedley meedley meedley meedley,[f000]븀\u0000\nMEEEEEEE![f000]븁\u0000\nYeeeeah! Your [f000]ā\u0001\u0000's\nhard-rockin' Ability opened my eyes![f000]븁\u0000\nJuggah juggah jah!\nDuddah daaaaaah, bwan![f000]븁\u0000\nThat's it! I should join Roxie's band!\nI could rock out with her! Dual guitars![f000]븀\u0000\nAwesome!"
     ParentActorMessage MSGFILE_SCRIPT, Route2_Text_JuggaJyaJaaaanDeedley, 0, 0
     LastKeyWait

@@ -40,21 +40,21 @@
     WorkSetConst 0x8023, 0
 
 NimbasaCity_Init_Setup:
-    WorkSetConst EVENT_WORK_0x417c, 1
-    WorkSetConst EVENT_WORK_0x4160, 0
+    WorkSetConst EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE, 1
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 0
     FlagReset EVENT_FLAG_0x00dc
-    FlagSet EVENT_FLAG_0x026e
-    FlagSet EVENT_FLAG_0x026f
-    FlagSet EVENT_FLAG_0x0270
-    FlagSet EVENT_FLAG_0x0271
-    FlagSet EVENT_FLAG_0x0272
-    FlagSet EVENT_FLAG_0x0295
-    FlagSet EVENT_FLAG_0x0296
-    FlagSet EVENT_FLAG_0x0297
-    FlagSet EVENT_FLAG_0x0298
-    FlagSet EVENT_FLAG_0x0299
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BACKERS_M
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_LASS
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BAKER
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BREEDER_F
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_HIKER
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BATTLE_GIRL
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_CLERK_F
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ROUGHNECK
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_PSYCHIC_F
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ARTIST
     FlagSet EVENT_FLAG_0x00f2
-    VMStackPushFlag EVENT_FLAG_0x02fc
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_HIDE_SUBWAY_BOSSES_AND_WORKER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0112
@@ -70,7 +70,7 @@ L_010C:
     WorkSetConst EVENT_WORK_0x4020, 231
 
 L_0112:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -82,7 +82,7 @@ L_0112:
     VMJump L_016A
 
 L_0141:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -100,7 +100,7 @@ NimbasaCity_Init_PlaceNpcs:
     VMHalt
 
 L_0174:
-    VMStackPush EVENT_WORK_0x40c0
+    VMStackPush EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C3
@@ -190,7 +190,7 @@ NimbasaCity_Sign_TrainerTipsGames:
     // "Trainer Tips![f000]븁\u0000\n\nGames occur at specific times in\nBig Stadium and Small Court![f000]븁\u0000\nYou might be able to have a Pokémon\nbattle with your favorite athlete!"
     MessagePlaceSign NimbasaCity_Text_TrainerTipsGamesOccur, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a64
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_NIMBASA_CITY_GAMES
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -202,7 +202,7 @@ NimbasaCity_Sign_TrainerTipsMusical:
     // "Trainer Tips![f000]븁\u0000\n\nThe Musical Theater is always\nlooking for participants![f000]븁\u0000\nYou might get more wonderful Props\nif you participate repeatedly!"
     MessagePlaceSign NimbasaCity_Text_TrainerTipsMusicalTheater, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a65
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_NIMBASA_CITY_MUSICAL
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -331,7 +331,7 @@ NimbasaCity_Npc_PokefanF:
 
 NimbasaCity_Trigger_PlasmaEncounter:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40c0, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 2
     HollowRivalSetValue 1, 7
     EvCameraInit
     EvCameraUnbind
@@ -438,12 +438,12 @@ L_0544:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0581
-    WorkAdd EVENT_WORK_0x40c0, 1
+    WorkAdd EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 1
     CallTrainerBattleEnd
     VMJump L_0589
 
 L_0581:
-    WorkSetConst EVENT_WORK_0x40c0, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 2
     CallTrainerLose
 
 L_0589:
@@ -473,12 +473,12 @@ L_0589:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0626
-    WorkAdd EVENT_WORK_0x40c0, 1
+    WorkAdd EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 1
     CallTrainerBattleEnd
     VMJump L_062E
 
 L_0626:
-    WorkSetConst EVENT_WORK_0x40c0, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 2
     CallTrainerLose
 
 L_062E:
@@ -516,12 +516,12 @@ L_0685:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06C2
-    WorkAdd EVENT_WORK_0x40c0, 1
+    WorkAdd EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 1
     CallTrainerBattleEnd
     VMJump L_06CA
 
 L_06C2:
-    WorkSetConst EVENT_WORK_0x40c0, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 2
     CallTrainerLose
 
 L_06CA:
@@ -584,12 +584,12 @@ L_07AF:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07EC
-    WorkAdd EVENT_WORK_0x40c0, 1
+    WorkAdd EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 1
     CallTrainerBattleEnd
     VMJump L_07F4
 
 L_07EC:
-    WorkSetConst EVENT_WORK_0x40c0, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 2
     CallTrainerLose
 
 L_07F4:
@@ -607,7 +607,7 @@ L_07F4:
 
 L_0828:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40c0, 4
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 4
     ActorWalkRoute 1, 405, 438, 1, 8, 0
     ActorCommandWait
     ActorCommandExec 1, NimbasaCity_Movement_PlasmaEncounter_Npc3_3
@@ -646,7 +646,7 @@ L_08A4:
     ActorDelete 2
     BGMFadeOutAll 40
     VMSleep 45
-    FlagSet EVENT_FLAG_0x02fa
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_PLASMA_GRUNTS
     FadeEx 3, 16, 0, 4
     FadeExWait
     VMSleep 45
@@ -683,7 +683,7 @@ L_08A4:
     ActorWalkRoute 3, 411, 447, 1, 8, 1
     ActorCommandWait
     ActorDelete 3
-    FlagSet EVENT_FLAG_0x02f9
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_RIVAL_COVER
     HollowRivalSetValue 1, 8
     BGMChangeMap
     FinishAllEvents
@@ -692,7 +692,7 @@ L_08A4:
 
 NimbasaCity_Npc_SubwayBossChallenge:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0120
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_ACCEPTED_SUBWAY_BOSS_CHALLENGE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09D0
@@ -701,7 +701,7 @@ NimbasaCity_Npc_SubwayBossChallenge:
     // "I heard that in Gear Station\nyou can have Pokémon battles[f000]븀\u0000\nin the subway![f000]븁\u0000\nSo I came here to test my skills,\nand, what do you know...[f000]븀\u0000\nthe Subway Bosses were here![f000]븁\u0000\nIsn't that amazing? I mean, they're\nthe strongest Trainers in Gear Station![f000]븁\u0000\nAnd they said they'd battle\nif it's two on two![f000]븁\u0000\nThis is an a-MAZ-ing opportunity!\nWould you PLEASE battle with me?"
     // "I heard that in Gear Station\nyou can have Pokémon battles[f000]븀\u0000\nin the subway![f000]븁\u0000\nSo I came here to test my skills,\nand, what do you know...[f000]븀\u0000\nthe Subway Bosses were here![f000]븁\u0000\nIsn't that amazing? I mean, they're\nthe strongest Trainers in Gear Station![f000]븁\u0000\nAnd they said they'd battle\nif it's two on two![f000]븁\u0000\nThis is an awesome opportunity!\nWould you battle with me?"
     ActorMessageGendered 1024, NimbasaCity_Text_HeardGearStationCan, NimbasaCity_Text_HeardGearStationCan_2, 5, 2, 0
-    FlagSet EVENT_FLAG_0x0120
+    FlagSet EVENT_FLAG_NIMBASA_CITY_ACCEPTED_SUBWAY_BOSS_CHALLENGE
     VMJump L_09E4
 
 L_09D0:
@@ -917,7 +917,7 @@ L_0C83:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    FlagSet EVENT_FLAG_0x02fc
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_SUBWAY_BOSSES_AND_WORKER
     VMJump L_0DDC
 
 L_0DC0:
@@ -1019,9 +1019,9 @@ L_0F19:
     ActorDelete 9
     ActorDelete 8
     VMSleep 8
-    FlagSet EVENT_FLAG_0x0360
-    FlagSet EVENT_FLAG_0x0361
-    FlagReset EVENT_FLAG_0x0362
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_DEPOT_AGENT
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_POKEMON_CRY
+    FlagReset EVENT_FLAG_ANVILLE_TOWN_HIDE_POKEMON_CRY
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1210,13 +1210,13 @@ L_112B:
 L_1172:
     LastKeyWait
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0409
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_VS_RECORDER_ATTENDANT
     ActorAdd 19
     ActorDelete 251
 
 L_1182:
     BMReleaseHandle 0x8025
-    WorkSetConst EVENT_WORK_0x4141, 1
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_VS_RECORDER_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -20,7 +20,7 @@ MistraltonCity4_Npc_SweetHeartTrader:
 
 MistraltonCity4_Npc_TMMaster:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01c7
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_7
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005B
@@ -35,14 +35,14 @@ MistraltonCity4_Npc_TMMaster:
 L_005B:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01c1
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_1
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008A
     // "I'm very fussy about\nPokémon moves.[f000]븁\u0000\nI'm extra fussy about\nTechnical Machines! Yes, TMs![f000]븁\u0000\nHow many TMs have you collected\nso far?"
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity4_Text_ImVeryFussyAbout, 0, 0
     MessageWaitAdvance
-    FlagSet EVENT_FLAG_0x01c1
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_1
     VMJump L_0096
 
 L_008A:
@@ -59,65 +59,65 @@ L_0096:
     VMStackPush 0x8020
     VMStackPushConst 10
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x01c2
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_2
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00E0
     VMCall L_02CD
-    FlagSet EVENT_FLAG_0x01c2
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_2
     VMJump L_02C7
 
 L_00E0:
     VMStackPush 0x8020
     VMStackPushConst 20
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x01c3
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_3
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0113
     VMCall L_02CD
-    FlagSet EVENT_FLAG_0x01c3
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_3
     VMJump L_02C7
 
 L_0113:
     VMStackPush 0x8020
     VMStackPushConst 35
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x01c4
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_4
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0146
     VMCall L_02CD
-    FlagSet EVENT_FLAG_0x01c4
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_4
     VMJump L_02C7
 
 L_0146:
     VMStackPush 0x8020
     VMStackPushConst 50
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x01c5
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_5
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0179
     VMCall L_02CD
-    FlagSet EVENT_FLAG_0x01c5
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_5
     VMJump L_02C7
 
 L_0179:
     VMStackPush 0x8020
     VMStackPushConst 70
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x01c6
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_6
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01AC
     VMCall L_02CD
-    FlagSet EVENT_FLAG_0x01c6
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_6
     VMJump L_02C7
 
 L_01AC:
@@ -140,7 +140,7 @@ L_01AC:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity4_Text_WowGreatJobYouve, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01c7
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_4_TM_MASTER_STEP_7
     VMJump L_02C7
 
 L_0208:

@@ -9,7 +9,7 @@
 
 DriftveilDrawbridge_Npc_PokefanFunfestMission:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0999
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_POKEFAN_DRIFTVEIL_DRAWBRIDGE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005C
@@ -26,7 +26,7 @@ DriftveilDrawbridge_Npc_PokefanFunfestMission:
     SEWait
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0999
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_POKEFAN_DRIFTVEIL_DRAWBRIDGE
     VMJump L_0070
 
 L_005C:
@@ -56,7 +56,7 @@ DriftveilDrawbridge_Npc_BackersF:
 
 DriftveilDrawbridge_Npc_Youngster:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x011a
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_DRAWBRIDGE_TALKED_TO_YOUNGSTER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C1
@@ -101,7 +101,7 @@ L_0102:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x011a
+    FlagSet EVENT_FLAG_DRIFTVEIL_DRAWBRIDGE_TALKED_TO_YOUNGSTER
 
 L_014A:
     FinishAllEvents
@@ -155,7 +155,7 @@ DriftveilDrawbridge_Npc_BackersMFreshWater:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02D0
@@ -194,9 +194,9 @@ L_0282:
     ActorCommandExec 255, DriftveilDrawbridge_Movement_BackersMFreshWater_Player
     ActorCommandWait
     ActorDelete 3
-    WorkSetConst EVENT_WORK_0x4108, 2
-    FlagSet EVENT_FLAG_0x035b
-    FlagReset EVENT_FLAG_0x035c
+    WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 2
+    FlagSet EVENT_FLAG_DRIFTVEIL_DRAWBRIDGE_HIDE_THIRSTY_RUNNER
+    FlagReset EVENT_FLAG_TUBELINE_BRIDGE_HIDE_THIRSTY_RUNNER
     VMJump L_02B6
 
 L_02A8:
@@ -218,7 +218,7 @@ L_02CA:
     VMJump L_02F1
 
 L_02D0:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F1

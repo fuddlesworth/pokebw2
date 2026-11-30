@@ -142,7 +142,7 @@
             "model": "OBJ_CODE_229",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x031f",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_GYM_HIDE_DRAYDEN",
             "script": 12,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -624,7 +624,7 @@
         },
         {
             "script": 13,
-            "var": "EVENT_WORK_0x40cf",
+            "var": "EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -638,7 +638,7 @@
         },
         {
             "script": 15,
-            "var": "EVENT_WORK_0x4145",
+            "var": "EVENT_WORK_OPELUCID_CITY_GYM_WELCOME_STATE",
             "value": 0,
             "type": 0,
             "grid": {

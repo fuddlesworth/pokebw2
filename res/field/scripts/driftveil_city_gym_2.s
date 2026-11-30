@@ -38,8 +38,8 @@ DriftveilCityGym2_Event_LiftArriveClay:
     ActorCommandExec 255, DriftveilCityGym2_Movement_LiftArriveClay_Player_2
     ActorCommandWait
     ActorDelete 251
-    WorkSetConst EVENT_WORK_0x40c3, 4
-    FlagReset EVENT_FLAG_0x02cd
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE, 4
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_HIDE_CLAY_PASSERBY
     ObjInitPointGPosition 2, 31, 0, 0
     HollowRivalSetValue 1, 11
     FinishAllEvents

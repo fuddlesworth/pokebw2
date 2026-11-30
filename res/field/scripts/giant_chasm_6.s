@@ -40,7 +40,7 @@ L_0087:
     VMHalt
 
 GiantChasm6_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x4072
+    VMStackPush EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AE
@@ -48,7 +48,7 @@ GiantChasm6_Init_SetPosition:
     VMJump L_00D9
 
 L_00AE:
-    VMStackPush EVENT_WORK_0x4072
+    VMStackPush EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D9
@@ -56,10 +56,10 @@ L_00AE:
     ActorSetGPosition 0, 17, 0, 16, 2
 
 L_00D9:
-    VMStackPush EVENT_WORK_0x4072
+    VMStackPush EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x410d
+    VMStackPush EVENT_WORK_VICTORY_ROAD_N_ENCOUNTER_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -179,8 +179,8 @@ L_0293:
     FadeWait
     EvCameraRebind
     EvCameraEnd
-    FlagReset EVENT_FLAG_0x0376
-    FlagReset EVENT_FLAG_0x0378
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_N
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_SCENE_ACTOR_B
     MapChangeCore ZONE_GIANT_CHASM_6, 15, 0, 21, 0
     EvCameraInit
     EvCameraUnbind
@@ -202,7 +202,7 @@ L_0350:
     ShiftActor 4, 4, 0
     FadeInBlackQ
     FadeWait
-    FlagSet EVENT_FLAG_0x09fb
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_GHETSIS_KYUREM_STARTED
     FlagReset EVENT_FLAG_0x09fc
     VMSleep 7
     // "N: [f000]븉\u0001\u0001Reshiram told me\nKyurem is suffering![f000]븁\u0000\nI can't allow selfish humans\nto make Pokémon suffer![f000]븁\u0000\nAnd I like Unova.[f000]븁\u0000\nIt's the place that taught me\nhow to live as a human...[f000]븁\u0000\nIt's the place that made me notice the\nharmony between Pokémon and humans[f000]븀\u0000\nliving together...[f000]븁\u0000\nI will protect the Pokémon\nand humans who live here![f000]븉\u0001\u0000[f000]븁\u0000"
@@ -279,7 +279,7 @@ L_0470:
     ActorDelete 2
     WorkSetConst EVENT_WORK_0x4020, 366
     ActorAdd 2
-    FlagSet EVENT_FLAG_0x0378
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_SCENE_ACTOR_B
     ActorDelete 3
     FieldClose
     Call3DDemo 16, 0
@@ -336,7 +336,7 @@ L_0544:
     BGMPush 6
     FadeWait
     ActorDelete 251
-    FlagSet EVENT_FLAG_0x0377
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_SCENE_ACTOR_A
     ActorDelete 2
     EvCameraRebind
     EvCameraEnd
@@ -361,7 +361,7 @@ L_05C3:
     FieldOpen
 
 L_05D7:
-    FlagReset EVENT_FLAG_0x0379
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_BATTLE
     ActorAdd 1
     ActorSetGPosition 0, 17, 0, 16, 1
     ActorSetGPosition 255, 15, 0, 20, 0
@@ -400,7 +400,7 @@ L_05D7:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    WorkSetConst EVENT_WORK_0x4072, 2
+    WorkSetConst EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -482,7 +482,7 @@ L_0755:
     SEPlay SEQ_SE_FLD_176
     PokemonPartyRecoverAll
     SEWait
-    WorkSetConst EVENT_WORK_0x4072, 3
+    WorkSetConst EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE, 3
     VMCall L_08D4
     VMReturn
 
@@ -589,10 +589,10 @@ L_08D4:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0941
-    FlagSet EVENT_FLAG_0x0375
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_GHETSIS
     FlagReset EVENT_FLAG_0x03c8
-    FlagReset EVENT_FLAG_0x03c9
-    FlagSet EVENT_FLAG_0x0379
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_GHETSIS_CANE
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_BATTLE
     ActorDelete 0
     ActorAdd 5
     ActorSetGPosition 255, 15, 0, 16, 3
@@ -730,8 +730,8 @@ L_0AE3:
     FadeExWait
     VMSleep 160
     HideGC6Model3
-    FlagReset EVENT_FLAG_0x09fb
-    FlagReset EVENT_FLAG_0x0407
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_GHETSIS_KYUREM_STARTED
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_RIVAL
     ActorAdd 11
     BGMChangeMap
     ActorWalkRoute 11, 15, 18, 1, 8, 1
@@ -769,16 +769,16 @@ L_0BC9:
     LastKeyWait
     MessageWindowCloseAll
     FlagReset EVENT_FLAG_0x016c
-    WorkSetConst EVENT_WORK_0x4072, 4
-    FlagSet EVENT_FLAG_0x036c
-    FlagSet EVENT_FLAG_0x036e
-    FlagSet EVENT_FLAG_0x036f
-    FlagSet EVENT_FLAG_0x0372
-    FlagSet EVENT_FLAG_0x0375
+    WorkSetConst EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE, 4
+    FlagSet EVENT_FLAG_GIANT_CHASM_2_HIDE_PLASMA_GRUNT_WAIT
+    FlagSet EVENT_FLAG_GIANT_CHASM_2_HIDE_PLASMA_GRUNT_THANKS
+    FlagSet EVENT_FLAG_GIANT_CHASM_2_HIDE_PLASMA_GRUNT_GUARDS
+    FlagSet EVENT_FLAG_GIANT_CHASM_4_HIDE_SAGE_GRUNTS
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_GHETSIS
     FlagSet EVENT_FLAG_0x03c8
-    FlagSet EVENT_FLAG_0x0376
-    FlagSet EVENT_FLAG_0x0378
-    FlagSet EVENT_FLAG_0x0356
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_N
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_SCENE_ACTOR_B
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_CHEREN
     HollowRivalSetValue 0, 6
     HollowRivalSetValue 1, 36
     HollowRivalSetValue 2, 12
@@ -926,8 +926,8 @@ L_0DCA:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    FlagSet EVENT_FLAG_0x0379
-    FlagReset EVENT_FLAG_0x0378
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_BATTLE
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_SCENE_ACTOR_B
     ActorDelete 1
     ActorAdd 3
     ActorSetGPosition 255, 15, 0, 16, 0
@@ -951,18 +951,18 @@ L_0E58:
     EvCameraEnd
     ActorDelete 1
     ActorAdd 1
-    FlagReset EVENT_FLAG_0x0379
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_BATTLE
     CallWildBattleEnd
 
 L_0E87:
     VMJump L_0EA6
 
 L_0E8D:
-    VMStackPushFlag EVENT_FLAG_0x0379
+    VMStackPushFlag EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_BATTLE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0EA4
-    FlagReset EVENT_FLAG_0x0379
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_BATTLE
 
 L_0EA4:
     CallWildLose
@@ -1014,8 +1014,8 @@ GiantChasm6_Npc_HiddenItem:
     RTCallGlobal 2807
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x03eb
-    FlagSet EVENT_FLAG_0x01e1
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_HIDDEN_ITEM
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_TOOK_HIDDEN_ITEM
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1035,13 +1035,13 @@ GiantChasm6_Npc_KyuremAfter:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0FB5
-    FlagSet EVENT_FLAG_0x03ec
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_KYUREM_AFTER
     ActorDelete 8
-    VMStackPushFlag EVENT_FLAG_0x01e1
+    VMStackPushFlag EVENT_FLAG_GIANT_CHASM_6_TOOK_HIDDEN_ITEM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F8E
-    FlagReset EVENT_FLAG_0x03eb
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_HIDDEN_ITEM
     ActorAdd 7
 
 L_0F8E:
@@ -1096,7 +1096,7 @@ L_1025:
     VMHalt
 
 L_102B:
-    FlagReset EVENT_FLAG_0x03f3
+    FlagReset EVENT_FLAG_GIANT_CHASM_6_HIDE_CHEREN_BIANCA_ENDING
     ActorAdd 9
     ActorAdd 10
     ActorWalkRoute 9, 15, 18, 0, 8, 0
@@ -1111,7 +1111,7 @@ L_102B:
     MessageWindowCloseAll
     // "Bianca: [f000]Ā\u0001\u0000, you're amazing!\nYou've met so many Pokémon![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_BiancaYoureAmazingYouve, 10, 4, 0
-    VMStackPushFlag EVENT_FLAG_0x0184
+    VMStackPushFlag EVENT_FLAG_NUVEMA_TOWN_LAB_RECEIVED_JUNIPER_PERMIT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10B3
@@ -1141,8 +1141,8 @@ L_10BF:
     ActorDelete 9
     ActorDelete 10
     FlagSet EVENT_FLAG_0x01e3
-    FlagSet EVENT_FLAG_0x03f3
-    FlagReset EVENT_FLAG_0x02e3
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_CHEREN_BIANCA_ENDING
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_BIANCA_VISIT
     VMReturn
     TrainerBattleIsVictory 0x8010
     VMStackPush 0x8010

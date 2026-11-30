@@ -53,7 +53,7 @@ DriftveilCity3_Npc_ArtistPokedexShellBell:
     VMStackPushConst 70
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00FE
-    VMStackPushFlag EVENT_FLAG_0x013f
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_3_RECEIVED_SHELL_BELL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E8
@@ -71,7 +71,7 @@ DriftveilCity3_Npc_ArtistPokedexShellBell:
     ActorMessage MSGFILE_SCRIPT, DriftveilCity3_Text_PokemonHoldingShellBell, 0, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x013f
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_3_RECEIVED_SHELL_BELL
     VMJump L_00F8
 
 L_00E8:

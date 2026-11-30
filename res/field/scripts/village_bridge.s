@@ -26,7 +26,7 @@
     WorkSetConst 0x8025, 0
 
 VillageBridge_Init_Position:
-    VMStackPush EVENT_WORK_0x40d4
+    VMStackPush EVENT_WORK_VILLAGE_BRIDGE_STONEWALL_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
@@ -468,7 +468,7 @@ L_05B2:
     MessageWindowCloseAll
     CallTrainerBattle TRAINER_GENTLEMAN_STONEWALL, 0, 0
     VMCall L_03EB
-    WorkSetConst EVENT_WORK_0x40d4, 1
+    WorkSetConst EVENT_WORK_VILLAGE_BRIDGE_STONEWALL_BATTLE_STATE, 1
     // "I've steadily extended my win streak\nfor two years... And now it's over...[f000]븁\u0000\nBut I have a strong will.\nI declare that I'll try again[f000]븀\u0000\nto have a 1,000-win streak![f000]븁\u0000\nI won't battle you next time, though.\nYou'll just break my streak."
     ActorMessage MSGFILE_SCRIPT, VillageBridge_Text_IveSteadilyExtendedWin, 8, 0, 0
     MessageWaitAdvance
@@ -744,7 +744,7 @@ VillageBridge_Npc_ThirstyRunner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A87
@@ -786,9 +786,9 @@ L_0A39:
     ActorCommandExec 255, VillageBridge_Movement_ThirstyRunner_Player
     ActorCommandWait
     ActorDelete 18
-    WorkSetConst EVENT_WORK_0x4108, 4
-    FlagSet EVENT_FLAG_0x035d
-    FlagReset EVENT_FLAG_0x035e
+    WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 4
+    FlagSet EVENT_FLAG_VILLAGE_BRIDGE_HIDE_THIRSTY_RUNNER
+    FlagReset EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_THIRSTY_RUNNER
     VMJump L_0A6D
 
 L_0A5F:
@@ -810,7 +810,7 @@ L_0A81:
     VMJump L_0AA8
 
 L_0A87:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AA8
@@ -1025,7 +1025,7 @@ VillageBridge_Movement_StonewallBattle_Gentleman_3:
 
 VillageBridge_Npc_Lass:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01d4
+    VMStackPushFlag EVENT_FLAG_VILLAGE_BRIDGE_TALKED_TO_LASS
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0CD7
@@ -1038,7 +1038,7 @@ VillageBridge_Npc_Lass:
     VMJump L_0D68
 
 L_0CD7:
-    VMStackPushFlag EVENT_FLAG_0x01d2
+    VMStackPushFlag EVENT_FLAG_VILLAGE_BRIDGE_9_SEEN_CUTSCENE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0D54

@@ -9,34 +9,34 @@
     WorkSetConst 0x8020, 0
 
 AspertiaCity4_Init_Setup:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0045
-    FlagSet EVENT_FLAG_0x0323
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_4_HIDE_LIEPARD_TWINS
     VMJump L_0049
 
 L_0045:
-    FlagReset EVENT_FLAG_0x0323
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_4_HIDE_LIEPARD_TWINS
 
 L_0049:
-    VMStackPushFlag EVENT_FLAG_0x03c5
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_4_HIDE_POKEMON_CRY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
     VMStackPushFlag EVENT_FLAG_0x01e3
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01ea
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_4_TALKED_TO_LIEPARD_TWINS
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0083
-    FlagReset EVENT_FLAG_0x03c5
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_4_HIDE_POKEMON_CRY
 
 L_0083:
     VMHalt
@@ -45,7 +45,7 @@ AspertiaCity4_Npc_TwinsLiepard:
     ActorsPauseAll
     WordSetPlayerName 0
     RecordGet 71, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BD
@@ -58,10 +58,10 @@ AspertiaCity4_Npc_TwinsLiepard:
     VMJump L_01E1
 
 L_00BD:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 8
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -76,10 +76,10 @@ L_00BD:
     VMJump L_01E1
 
 L_0100:
-    VMStackPush EVENT_WORK_0x40a7
+    VMStackPush EVENT_WORK_FLOCCESY_RANCH_2_RIVAL_HERDIER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LE
     VMStackCmp CMP_AND
@@ -94,7 +94,7 @@ L_0100:
     VMJump L_01E1
 
 L_0143:
-    VMStackPush EVENT_WORK_0x4124
+    VMStackPush EVENT_WORK_VICTORY_ROAD_16_RIVAL_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C7
@@ -102,10 +102,10 @@ L_0143:
     VMStackPushFlag EVENT_FLAG_0x01e3
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01ea
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_4_TALKED_TO_LIEPARD_TWINS
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x03c5
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_4_HIDE_POKEMON_CRY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -126,7 +126,7 @@ L_01A9:
     ParentActorMessage MSGFILE_SCRIPT, AspertiaCity4_Text_KnowWhatBigBrother, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x01ea
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_4_TALKED_TO_LIEPARD_TWINS
 
 L_01C1:
     VMJump L_01E1

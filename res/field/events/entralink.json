@@ -75,7 +75,7 @@
             "model": "OBJ_CODE_8",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x028e",
+            "flag": "EVENT_FLAG_HIDE_DREAM_WORLD_ITEMS_NPC",
             "script": 10391,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -147,22 +147,22 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x404d",
+                    "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 0,
                     "script": 8
                 },
                 {
-                    "var": "EVENT_WORK_0x404d",
+                    "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 2,
                     "script": 12
                 },
                 {
-                    "var": "EVENT_WORK_0x404d",
+                    "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 3,
                     "script": 11
                 },
                 {
-                    "var": "EVENT_WORK_0x404d",
+                    "var": "EVENT_WORK_ENTRALINK_VISIT_STATE",
                     "value": 5,
                     "script": 13
                 }

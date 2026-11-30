@@ -9,7 +9,7 @@
 
 Route7_3_Npc_ForcesTrioShow:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01e5
+    VMStackPushFlag EVENT_FLAG_ROUTE_7_3_SEEN_FORCES_TRIO_SHOW
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
@@ -52,7 +52,7 @@ L_0051:
     SystemMessage Route73_Text_LandorusHasBeenRegistered, 0
     MessageWaitAdvance
     SystemMessageClose
-    FlagSet EVENT_FLAG_0x01e5
+    FlagSet EVENT_FLAG_ROUTE_7_3_SEEN_FORCES_TRIO_SHOW
 
 L_00D5:
     FinishAllEvents

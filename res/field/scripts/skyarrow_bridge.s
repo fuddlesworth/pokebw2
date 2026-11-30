@@ -185,7 +185,7 @@ SkyarrowBridge_Npc_ThirstyRunner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_036F
@@ -227,9 +227,9 @@ L_0321:
     ActorCommandExec 255, SkyarrowBridge_Movement_ThirstyRunner_Player
     ActorCommandWait
     ActorDelete 4
-    WorkSetConst EVENT_WORK_0x4108, 1
-    FlagSet EVENT_FLAG_0x035a
-    FlagReset EVENT_FLAG_0x035b
+    WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 1
+    FlagSet EVENT_FLAG_SKYARROW_BRIDGE_HIDE_THIRSTY_RUNNER
+    FlagReset EVENT_FLAG_DRIFTVEIL_DRAWBRIDGE_HIDE_THIRSTY_RUNNER
     VMJump L_0355
 
 L_0347:
@@ -251,7 +251,7 @@ L_0369:
     VMJump L_0431
 
 L_036F:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0396
@@ -262,7 +262,7 @@ L_036F:
     VMJump L_0431
 
 L_0396:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0410
@@ -281,7 +281,7 @@ L_0396:
     RTCallGlobal 2801
     VMStackPop 0x8001
     VMStackPop 0x8000
-    WorkSetConst EVENT_WORK_0x4108, 7
+    WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 7
     VMJump L_040A
 
 L_03FC:
@@ -294,7 +294,7 @@ L_040A:
     VMJump L_0431
 
 L_0410:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0431

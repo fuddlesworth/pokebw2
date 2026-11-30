@@ -49,7 +49,7 @@ BlackTower_Global_ChangeRoomReserve:
     VMCall L_2454
     RTReserveScript 10742
     SEStop
-    WorkSetConst EVENT_WORK_0x4191, 1
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ROOM_CHANGE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -224,12 +224,12 @@ L_032E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C2
     EvCameraMoveTo 3672, 0, 0xed000, 0x68000, 0x9a120, 0xfffe0000, 40
-    WorkSetConst EVENT_WORK_0x4190, 1
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 1
     VMJump L_03E0
 
 L_03C2:
     EvCameraMoveTo 4056, 0, 0xed000, 0x68000, 0xfff95ee0, 0xfffed000, 40
-    WorkSetConst EVENT_WORK_0x4190, 0
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 0
 
 L_03E0:
     VMJump L_043B
@@ -240,12 +240,12 @@ L_03E6:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_041D
     EvCameraMoveTo 3672, 0, 0xed000, 0x68000, 0xfffa5ee0, 0xfffe0000, 40
-    WorkSetConst EVENT_WORK_0x4190, 0
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 0
     VMJump L_043B
 
 L_041D:
     EvCameraMoveTo 4056, 0, 0xed000, 0x68000, 0x8a120, 0xfffed000, 40
-    WorkSetConst EVENT_WORK_0x4190, 1
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 1
 
 L_043B:
     VMCall L_2454
@@ -281,7 +281,7 @@ L_04BF:
     ChangeRoom 4, 8, 7
     RTReserveScript 10742
     SEStop
-    WorkSetConst EVENT_WORK_0x4191, 1
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ROOM_CHANGE_STATE, 1
     EvCameraRebind
     EvCameraEnd
     VMJump L_0503
@@ -652,12 +652,12 @@ L_0A42:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0A8C
     EvCameraMoveTo 2776, 0, 0xed000, 0x78000, 0x9c120, 0x17000, 40
-    WorkSetConst EVENT_WORK_0x4190, 1
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 1
     VMJump L_0AAA
 
 L_0A8C:
     EvCameraMoveTo 2776, 0, 0xed000, 0xb8000, 0x9c120, 0x17000, 40
-    WorkSetConst EVENT_WORK_0x4190, 1
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 1
 
 L_0AAA:
     VMJump L_0B05
@@ -668,12 +668,12 @@ L_0AB0:
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0AE7
     EvCameraMoveTo 3544, 0, 0xed000, 0x78000, 0xfff9eee0, 0x15000, 40
-    WorkSetConst EVENT_WORK_0x4190, 0
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 0
     VMJump L_0B05
 
 L_0AE7:
     EvCameraMoveTo 3544, 0, 0xed000, 0xb8000, 0xfff9eee0, 0x15000, 40
-    WorkSetConst EVENT_WORK_0x4190, 0
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE, 0
 
 L_0B05:
     VMCall L_2454
@@ -686,7 +686,7 @@ L_0B05:
     EvCameraEnd
     GetAreaValue EVENT_WORK_0x4020
     RTReserveScript 10743
-    WorkSetConst EVENT_WORK_0x4191, 0
+    WorkSetConst EVENT_WORK_BLACK_TOWER_ROOM_CHANGE_STATE, 0
     PedometerStart
     VMJump L_0B70
 
@@ -1068,7 +1068,7 @@ L_113E:
 
 L_1148:
     WordSetPlayerName 0
-    VMStackPush EVENT_WORK_0x4191
+    VMStackPush EVENT_WORK_BLACK_TOWER_ROOM_CHANGE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_11E7
@@ -1147,7 +1147,7 @@ BlackTower_Global_AreaSelect:
     BlackTower_GetInfo 6, 0x8021, 0x803e
     EvCameraInit
     EvCameraUnbind
-    VMStackPush EVENT_WORK_0x4190
+    VMStackPush EVENT_WORK_BLACK_TOWER_ELEVATOR_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12C8
@@ -1897,7 +1897,7 @@ L_1E4C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1EC7
-    FlagGet EVENT_FLAG_0x0110, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_01, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1914,7 +1914,7 @@ L_1EAB:
 
 L_1EB9:
     RTReserveScript 10748
-    FlagSet EVENT_FLAG_0x0110
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_01
 
 L_1EC1:
     VMJump L_2111
@@ -1924,7 +1924,7 @@ L_1EC7:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1F36
-    FlagGet EVENT_FLAG_0x0111, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_02, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1941,7 +1941,7 @@ L_1F1A:
 
 L_1F28:
     RTReserveScript 10748
-    FlagSet EVENT_FLAG_0x0111
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_02
 
 L_1F30:
     VMJump L_2111
@@ -1955,7 +1955,7 @@ L_1F36:
     VMStackPush 0x8020
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1FB2
-    FlagGet EVENT_FLAG_0x0112, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_03, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -1972,7 +1972,7 @@ L_1FA0:
     ActorNew 6, 8, 0, 251, 46, 0
 
 L_1FAE:
-    FlagSet EVENT_FLAG_0x0112
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_03
 
 L_1FB2:
     VMJump L_2111
@@ -1986,7 +1986,7 @@ L_1FB8:
     VMStackPush 0x8020
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2034
-    FlagGet EVENT_FLAG_0x0113, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_04, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -2003,7 +2003,7 @@ L_2022:
     ActorNew 6, 8, 0, 251, 46, 0
 
 L_2030:
-    FlagSet EVENT_FLAG_0x0113
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_04
 
 L_2034:
     VMJump L_2111
@@ -2017,7 +2017,7 @@ L_203A:
     VMStackPush 0x8020
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_20B6
-    FlagGet EVENT_FLAG_0x0114, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_05, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -2034,7 +2034,7 @@ L_20A4:
     ActorNew 6, 8, 0, 251, 46, 0
 
 L_20B2:
-    FlagSet EVENT_FLAG_0x0114
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_05
 
 L_20B6:
     VMJump L_2111
@@ -2048,14 +2048,14 @@ L_20BC:
     VMStackPush 0x8020
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2111
-    FlagGet EVENT_FLAG_0x01cc, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_09, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2111
     ActorNew 6, 8, 0, 251, 304, 0
     RTReserveScript 10747
-    FlagSet EVENT_FLAG_0x01cc
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_09
 
 L_2111:
     VMReturn
@@ -2177,8 +2177,8 @@ L_22F5:
     VMStackPush 0x8020
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_238C
-    WorkSetConst EVENT_WORK_0x4144, 1
-    FlagReset EVENT_FLAG_0x03e4
+    WorkSetConst EVENT_WORK_BLACK_TOWER_AREA_COMPLETE, 1
+    FlagReset EVENT_FLAG_FLOCCESY_TOWN_2_HIDE_GIFT_POKEMON
     WordSetPlayerName 0
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -2292,7 +2292,7 @@ L_247B:
     VMStackPushConst 10
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2511
-    FlagGet EVENT_FLAG_0x0166, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_06, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -2313,14 +2313,14 @@ L_24FB:
 
 L_2509:
     RTReserveScript 10749
-    FlagSet EVENT_FLAG_0x0166
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_06
 
 L_2511:
     VMStackPush 0x8053
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_258D
-    FlagGet EVENT_FLAG_0x01db, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_10, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -2341,14 +2341,14 @@ L_2577:
 
 L_2585:
     RTReserveScript 10750
-    FlagSet EVENT_FLAG_0x01db
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_10
 
 L_258D:
     VMStackPush 0x8053
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2609
-    FlagGet EVENT_FLAG_0x0168, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_08, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -2369,7 +2369,7 @@ L_25F3:
 
 L_2601:
     RTReserveScript 10751
-    FlagSet EVENT_FLAG_0x0168
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_08
 
 L_2609:
     WorkSetConst 0x8053, 0
@@ -2380,7 +2380,7 @@ L_2611:
     BlackTower_GetInfo 5, 0, 0x8054
     FlagSet EVENT_FLAG_0x0352
     FlagSet EVENT_FLAG_0x0353
-    FlagGet EVENT_FLAG_0x0167, 0x8010
+    FlagGet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_07, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -2401,7 +2401,7 @@ L_2611:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_26AE
     RTReserveScript 10752
-    FlagSet EVENT_FLAG_0x0167
+    FlagSet EVENT_FLAG_BLACK_TOWER_AREA_COMPLETE_07
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
@@ -2689,7 +2689,7 @@ L_2A32:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2A66
-    FlagReset EVENT_FLAG_0x03f8
+    FlagReset EVENT_FLAG_BLACK_CITY_5_HIDE_SHOP_CLERK_A
     VMJump L_2AB7
 
 L_2A66:
@@ -2697,7 +2697,7 @@ L_2A66:
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2A83
-    FlagReset EVENT_FLAG_0x03f9
+    FlagReset EVENT_FLAG_BLACK_CITY_5_HIDE_SHOP_CLERK_B
     VMJump L_2AB7
 
 L_2A83:
@@ -2705,7 +2705,7 @@ L_2A83:
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2AA0
-    FlagReset EVENT_FLAG_0x03fa
+    FlagReset EVENT_FLAG_BLACK_CITY_5_HIDE_SHOP_CLERK_C
     VMJump L_2AB7
 
 L_2AA0:
@@ -2713,7 +2713,7 @@ L_2AA0:
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2AB7
-    FlagReset EVENT_FLAG_0x03fb
+    FlagReset EVENT_FLAG_BLACK_CITY_5_HIDE_SHOP_CLERK_D
 
 L_2AB7:
     VMJump L_2B2B
@@ -2723,7 +2723,7 @@ L_2ABD:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2ADA
-    FlagReset EVENT_FLAG_0x03fc
+    FlagReset EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_1
     VMJump L_2B2B
 
 L_2ADA:
@@ -2731,7 +2731,7 @@ L_2ADA:
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2AF7
-    FlagReset EVENT_FLAG_0x03fd
+    FlagReset EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_2
     VMJump L_2B2B
 
 L_2AF7:
@@ -2739,7 +2739,7 @@ L_2AF7:
     VMStackPushConst 7
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2B14
-    FlagReset EVENT_FLAG_0x03fe
+    FlagReset EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_3
     VMJump L_2B2B
 
 L_2B14:
@@ -2747,7 +2747,7 @@ L_2B14:
     VMStackPushConst 9
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_2B2B
-    FlagReset EVENT_FLAG_0x03ff
+    FlagReset EVENT_FLAG_WHITE_FOREST_HIDE_CLERK_4
 
 L_2B2B:
     VMReturn

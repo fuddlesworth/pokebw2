@@ -218,7 +218,7 @@
             "model": "OBJ_CODE_291",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02e9",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING",
             "script": 1,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -237,7 +237,7 @@
             "model": "OBJ_CODE_251",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02e7",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE",
             "script": 9,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -256,7 +256,7 @@
             "model": "OBJ_CODE_249",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02e6",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_CGEAR",
             "script": 7,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -275,7 +275,7 @@
             "model": "OBJ_CODE_TWINS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02e8",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_TWINS_SISTER",
             "script": 10,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -351,7 +351,7 @@
             "model": "OBJ_CODE_223",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02e5",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CHEREN_AND_BIANCA",
             "script": 24,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -465,7 +465,7 @@
             "model": "OBJ_CODE_251",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03ef",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS",
             "script": 2000,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -583,7 +583,7 @@
     "triggers": [
         {
             "script": 18,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -597,7 +597,7 @@
         },
         {
             "script": 19,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -611,7 +611,7 @@
         },
         {
             "script": 3,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 3,
             "type": 0,
             "grid": {
@@ -625,7 +625,7 @@
         },
         {
             "script": 33,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 4,
             "type": 0,
             "grid": {
@@ -639,7 +639,7 @@
         },
         {
             "script": 2,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 2,
             "type": 0,
             "grid": {
@@ -653,7 +653,7 @@
         },
         {
             "script": 8,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 5,
             "type": 0,
             "grid": {
@@ -667,7 +667,7 @@
         },
         {
             "script": 22,
-            "var": "EVENT_WORK_0x40a4",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_OUTLOOK_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -681,7 +681,7 @@
         },
         {
             "script": 20,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -695,7 +695,7 @@
         },
         {
             "script": 21,
-            "var": "EVENT_WORK_0x40a1",
+            "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -721,17 +721,17 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x40a1",
+                    "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE",
                     "value": 6,
                     "script": 4
                 },
                 {
-                    "var": "EVENT_WORK_0x40a8",
+                    "var": "EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE",
                     "value": 2,
                     "script": 23
                 },
                 {
-                    "var": "EVENT_WORK_0x4115",
+                    "var": "EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE",
                     "value": 1,
                     "script": 25
                 }

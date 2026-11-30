@@ -50,7 +50,7 @@ CasteliaGate_Bg_GateBoard:
 
 CasteliaGate_Trigger_BiancaDowsingMachine:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x032e
+    FlagReset EVENT_FLAG_CASTELIA_GATE_HIDE_BIANCA_DOWSING_SCENE
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 2
     SEWait
@@ -100,8 +100,8 @@ L_00C6:
     ActorDelete 2
     SEWait
     BGMChangeMap
-    FlagSet EVENT_FLAG_0x032e
-    WorkSetConst EVENT_WORK_0x40ed, 1
+    FlagSet EVENT_FLAG_CASTELIA_GATE_HIDE_BIANCA_DOWSING_SCENE
+    WorkSetConst EVENT_WORK_CASTELIA_GATE_BIANCA_DOWSING_MACHINE_STATE, 1
     MedalDiscover 60
     FinishAllEvents
     ActorsUnpauseAll
@@ -136,13 +136,13 @@ CasteliaGate_Npc_HarlequinHunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 6
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_031F
     // "Free-for-all! It's the Castelia\nHarlequin Hunt! You haven't visited...[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaGate_Text_FreeAllItsCastelia, 0, 0
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_022E
@@ -160,7 +160,7 @@ CasteliaGate_Npc_HarlequinHunt:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaGate_Text_CasteliaHarlequinHuntWay, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40e2, 6
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 6
     VMJump L_0319
 
 L_022E:
@@ -175,7 +175,7 @@ L_023A:
     VMStackPush 0x8025
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0138
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_MEDAL_OFFICE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -189,7 +189,7 @@ L_0288:
     VMStackPush 0x8025
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0139
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_13_STATISTICS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -203,7 +203,7 @@ L_02C3:
     VMStackPush 0x8025
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x013a
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_15_COMPANY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

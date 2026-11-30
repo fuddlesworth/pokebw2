@@ -18,7 +18,7 @@ CasteliaCity12_Init_Setup:
     VMHalt
 
 CasteliaCity12_Init_PlaceActors:
-    VMStackPush EVENT_WORK_0x40b2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE
     VMStackPushConst 1
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0055
@@ -45,7 +45,7 @@ CasteliaCity12_Init_IrisSewers:
     VMSleep 120
     EvCameraMoveTo 9467, 0, 0x123000, 0x81000, 0, 0xdb000, 40
     ActorCommandWait
-    FlagReset EVENT_FLAG_0x02f2
+    FlagReset EVENT_FLAG_CASTELIA_CITY_12_HIDE_RIVAL_PASSERBY
     ActorAdd 2
     ActorCommandExec 1, CasteliaCity12_Movement_IrisSewers_Npc1_2
     ActorWalkRoute 2, 8, 15, 0, 4, 1
@@ -91,8 +91,8 @@ L_014F:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_IrisYepSewersPerfect, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40b2, 2
-    FlagSet EVENT_FLAG_0x02f2
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE, 2
+    FlagSet EVENT_FLAG_CASTELIA_CITY_12_HIDE_RIVAL_PASSERBY
     HollowRivalSetValue 1, 1
     FinishAllEvents
     ActorsUnpauseAll
@@ -124,8 +124,8 @@ CasteliaCity12_Trigger_IrisFriend:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40b2, 4
-    FlagSet EVENT_FLAG_0x02f0
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE, 4
+    FlagSet EVENT_FLAG_CASTELIA_CITY_3_HIDE_GYM_GUIDE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -147,15 +147,15 @@ CasteliaCity12_Trigger_IrisFriend2:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity12_Text_WhatGoingNowRan, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40b2, 4
-    FlagSet EVENT_FLAG_0x02f0
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE, 4
+    FlagSet EVENT_FLAG_CASTELIA_CITY_3_HIDE_GYM_GUIDE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 CasteliaCity12_Npc_IrisSewers:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40b2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GT
     VMJumpIf CMP_STACK, L_02C3
@@ -194,7 +194,7 @@ CasteliaCity12_Npc_RoughneckThumbs:
 
 CasteliaCity12_Npc_WorkerSewers:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40b2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE
     VMStackPushConst 1
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_0328
@@ -206,7 +206,7 @@ CasteliaCity12_Npc_WorkerSewers:
     VMJump L_0369
 
 L_0328:
-    VMStackPush EVENT_WORK_0x40b2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0355

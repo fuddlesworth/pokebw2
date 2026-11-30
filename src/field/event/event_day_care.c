@@ -247,13 +247,13 @@ static void setPartyHasSpaceToConst(Field *field) {
     PokemonParty *party = GameData_GetParty(gameData);
 
     if (PokemonParty_GetPkmCount(party) < PokemonParty_GetCapacity(party)) {
-        *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x417f) = 1;
+        *EventWork_GetWorkPtr(eventWork, EVENT_WORK_ROUTE_3_CALL_OUT_STATE) = 1;
     }
 }
 
 static void setPartyFullToConst(Field *field) {
     EventWork *eventWork = GameData_GetEventWork(GSYS_GetGameData(Field_GetGameSystem(field)));
-    *EventWork_GetWorkPtr(eventWork, EVENT_WORK_0x417f) = 0;
+    *EventWork_GetWorkPtr(eventWork, EVENT_WORK_ROUTE_3_CALL_OUT_STATE) = 0;
 }
 
 BOOL DayCare_CheckSpawnFlag(DayCare *dayCare) {

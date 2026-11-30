@@ -19,11 +19,11 @@
     ScriptEntriesEnd
 
 NimbasaCity2_Init_Setup:
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0055
-    FlagReset EVENT_FLAG_0x097d
+    FlagReset EVENT_FLAG_BEAT_BEAUTY_AMP_REBATTLE_NIMBASA_GYM
 
 L_0055:
     WorkSetConst 0x8020, 0
@@ -82,7 +82,7 @@ L_011B:
     WorkSetConst EVENT_WORK_0x4020, 289
 
 L_0121:
-    WorkSetConst EVENT_WORK_0x4188, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE, 2
     VMJump L_01E7
 
 L_012D:
@@ -99,7 +99,7 @@ L_012D:
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0172
     WorkGet EVENT_WORK_0x4020, 0x8021
-    WorkSetConst EVENT_WORK_0x4188, 1
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE, 1
     VMJump L_01E7
 
 L_0172:
@@ -125,7 +125,7 @@ L_0199:
     SeasonTrainerGetObjCode 0x8022, 0x8010
     WorkGet EVENT_WORK_0x4020, 0x8010
     WorkGet EVENT_WORK_0x4173, 0x8023
-    WorkSetConst EVENT_WORK_0x4188, 0
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_2_LOST_ITEM_RETURN_STATE, 0
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8022, 0
 
@@ -243,7 +243,7 @@ L_0387:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_03E2
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C9
@@ -251,7 +251,7 @@ L_0387:
     VMJump L_03E2
 
 L_03C9:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03E2
@@ -386,22 +386,22 @@ L_056D:
     FadeInBlackQ
     FadeWait
     HollowRivalSetFlag 5
-    FlagSet EVENT_FLAG_0x029f
-    WorkSetConst EVENT_WORK_0x4126, 1
-    WorkSetConst EVENT_WORK_0x4127, 1
-    WorkSetConst EVENT_WORK_0x4128, 1
-    WorkSetConst EVENT_WORK_0x4129, 1
-    WorkSetConst EVENT_WORK_0x412a, 1
-    WorkSetConst EVENT_WORK_0x412b, 1
-    WorkSetConst EVENT_WORK_0x412c, 1
-    WorkSetConst EVENT_WORK_0x412d, 1
-    WorkSetConst EVENT_WORK_0x412e, 1
-    WorkSetConst EVENT_WORK_0x412f, 1
-    WorkSetConst EVENT_WORK_0x4130, 1
-    WorkSetConst EVENT_WORK_0x4131, 1
-    WorkSetConst EVENT_WORK_0x4132, 1
-    WorkSetConst EVENT_WORK_0x4133, 1
-    WorkSetConst EVENT_WORK_0x4134, 1
+    FlagSet EVENT_FLAG_NIMBASA_CITY_2_HIDE_X_TRANSCEIVER_NPC
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_01, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_02, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_03, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_04, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_05, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_06, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_07, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_08, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_09, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_10, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_11, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_12, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_13, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_14, 1
+    WorkSetConst EVENT_WORK_XTRANSCEIVER_CALL_15, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

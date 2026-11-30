@@ -22,7 +22,7 @@ VirbankCityGym2_Init_BadgeCheck:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B3
-    VMStackPushFlag EVENT_FLAG_0x010e
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_BEAT_GYM_TRAINER_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007C
@@ -35,7 +35,7 @@ L_007C:
     WorkSetConst EVENT_WORK_0x4003, 0
 
 L_0088:
-    VMStackPushFlag EVENT_FLAG_0x010f
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_BEAT_GYM_TRAINER_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A7
@@ -53,7 +53,7 @@ L_00B3:
     WorkSetConst EVENT_WORK_0x4001, 0
 
 L_00BF:
-    VMStackPushFlag EVENT_FLAG_0x02fb
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_ROXIE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EA
@@ -160,8 +160,8 @@ L_0214:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B2
-    FlagSet EVENT_FLAG_0x02fb
-    FlagReset EVENT_FLAG_0x02d1
+    FlagSet EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_ROXIE
+    FlagReset EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_BANDMATE
     ActorDelete 0
     ActorAdd 4
     PlayerGetDirection 0x8010
@@ -245,11 +245,11 @@ L_030E:
     ActorMessageClose
     TrainerFlagSet TRAINER_ROUGHNECK_NICKY
     TrainerFlagSet TRAINER_GUITARIST_BILLY_JO
-    WorkSetConst EVENT_WORK_0x40ad, 1
-    WorkSetConst EVENT_WORK_0x410a, 1
-    WorkSetConst EVENT_WORK_0x40ac, 3
-    FlagSet EVENT_FLAG_0x02d5
-    FlagSet EVENT_FLAG_0x096f
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_GYM_2_AFTER_GYM_STATE, 1
+    WorkSetConst EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE, 1
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 3
+    FlagSet EVENT_FLAG_VIRBANK_CITY_HIDE_STUDIO_GUARD
+    FlagSet EVENT_FLAG_BEAT_ROXIE_VIRBANK_GYM
     VMReturn
 
 VirbankCityGym2_Npc_Bandmate:
@@ -269,7 +269,7 @@ VirbankCityGym2_Npc_GymTrainer:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8020, 178
-    VMStackPushFlag EVENT_FLAG_0x010e
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_BEAT_GYM_TRAINER_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CF
@@ -286,7 +286,7 @@ L_03CF:
     VMJumpIf CMP_STACK, L_03FE
     CallTrainerBattleEnd
     VMCall L_049D
-    FlagSet EVENT_FLAG_0x010e
+    FlagSet EVENT_FLAG_VIRBANK_CITY_GYM_2_BEAT_GYM_TRAINER_A
     VMJump L_0400
 
 L_03FE:
@@ -305,7 +305,7 @@ VirbankCityGym2_Npc_GymTrainer_2:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     WorkSetConst 0x8020, 179
-    VMStackPushFlag EVENT_FLAG_0x010f
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_BEAT_GYM_TRAINER_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_043D
@@ -322,7 +322,7 @@ L_043D:
     VMJumpIf CMP_STACK, L_046C
     CallTrainerBattleEnd
     VMCall L_04D0
-    FlagSet EVENT_FLAG_0x010f
+    FlagSet EVENT_FLAG_VIRBANK_CITY_GYM_2_BEAT_GYM_TRAINER_B
     VMJump L_046E
 
 L_046C:
@@ -496,11 +496,11 @@ L_0696:
     ActorCommandWait
     ActorDelete 3
     ActorDelete 4
-    WorkSetConst EVENT_WORK_0x40ad, 2
-    FlagSet EVENT_FLAG_0x02d1
-    FlagSet EVENT_FLAG_0x02d0
-    FlagSet EVENT_FLAG_0x02d5
-    WorkSetConst EVENT_WORK_0x40ac, 3
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_GYM_2_AFTER_GYM_STATE, 2
+    FlagSet EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_BANDMATE
+    FlagSet EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_GYM_GUIDE
+    FlagSet EVENT_FLAG_VIRBANK_CITY_HIDE_STUDIO_GUARD
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 3
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

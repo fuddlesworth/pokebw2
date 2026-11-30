@@ -81,7 +81,7 @@ AspertiaCity9_Bg_GymSign:
     VMJump L_012B
 
 L_0108:
-    VMStackPush EVENT_WORK_0x40ab
+    VMStackPush EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0126

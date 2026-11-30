@@ -47,12 +47,12 @@ VictoryRoad_Init_BadgeCheck:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40e4
+    VMStackPush EVENT_WORK_VICTORY_ROAD_BASIC_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00CC
-    WorkSetConst EVENT_WORK_0x40e4, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_BASIC_BADGE_CHECK_STATE, 1
 
 L_00CC:
     VMStackPush 0x8024
@@ -66,12 +66,12 @@ L_00E5:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40e5
+    VMStackPush EVENT_WORK_VICTORY_ROAD_TOXIC_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0114
-    WorkSetConst EVENT_WORK_0x40e5, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_TOXIC_BADGE_CHECK_STATE, 1
 
 L_0114:
     VMStackPush 0x8024
@@ -85,12 +85,12 @@ L_012D:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40e6
+    VMStackPush EVENT_WORK_VICTORY_ROAD_INSECT_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_015C
-    WorkSetConst EVENT_WORK_0x40e6, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_INSECT_BADGE_CHECK_STATE, 1
 
 L_015C:
     VMStackPush 0x8024
@@ -104,12 +104,12 @@ L_0175:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40e7
+    VMStackPush EVENT_WORK_VICTORY_ROAD_BOLT_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01A4
-    WorkSetConst EVENT_WORK_0x40e7, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_BOLT_BADGE_CHECK_STATE, 1
 
 L_01A4:
     VMStackPush 0x8024
@@ -123,12 +123,12 @@ L_01BD:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40e8
+    VMStackPush EVENT_WORK_VICTORY_ROAD_QUAKE_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01EC
-    WorkSetConst EVENT_WORK_0x40e8, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_QUAKE_BADGE_CHECK_STATE, 1
 
 L_01EC:
     VMStackPush 0x8024
@@ -142,12 +142,12 @@ L_0205:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40e9
+    VMStackPush EVENT_WORK_VICTORY_ROAD_JET_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0234
-    WorkSetConst EVENT_WORK_0x40e9, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_JET_BADGE_CHECK_STATE, 1
 
 L_0234:
     VMStackPush 0x8024
@@ -161,12 +161,12 @@ L_024D:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40ea
+    VMStackPush EVENT_WORK_VICTORY_ROAD_LEGEND_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_027C
-    WorkSetConst EVENT_WORK_0x40ea, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_LEGEND_BADGE_CHECK_STATE, 1
 
 L_027C:
     VMStackPush 0x8024
@@ -180,12 +180,12 @@ L_0295:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40eb
+    VMStackPush EVENT_WORK_VICTORY_ROAD_WAVE_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02C4
-    WorkSetConst EVENT_WORK_0x40eb, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_WAVE_BADGE_CHECK_STATE, 1
 
 L_02C4:
     VMStackPush 0x8024
@@ -195,11 +195,11 @@ L_02C4:
     WorkSetConst 0x8025, 0
 
 L_02DD:
-    VMStackPush EVENT_WORK_0x40ec
+    VMStackPush EVENT_WORK_VICTORY_ROAD_ARRIVAL_BADGE_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F6
-    WorkSetConst EVENT_WORK_0x40ec, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_ARRIVAL_BADGE_CHECK_STATE, 1
 
 L_02F6:
     WorkGet EVENT_WORK_0x4000, 0x8025
@@ -219,7 +219,7 @@ VictoryRoad_Trigger_BasicBadge:
     SystemMessage VictoryRoad_Text_BasicBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40e4, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_BASIC_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -231,7 +231,7 @@ VictoryRoad_Trigger_ToxicBadge:
     SystemMessage VictoryRoad_Text_ToxicBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40e5, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_TOXIC_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -243,7 +243,7 @@ VictoryRoad_Trigger_InsectBadge:
     SystemMessage VictoryRoad_Text_InsectBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40e6, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_INSECT_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -255,7 +255,7 @@ VictoryRoad_Trigger_BoltBadge:
     SystemMessage VictoryRoad_Text_BoltBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40e7, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_BOLT_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -267,7 +267,7 @@ VictoryRoad_Trigger_QuakeBadge:
     SystemMessage VictoryRoad_Text_QuakeBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40e8, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_QUAKE_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -279,7 +279,7 @@ VictoryRoad_Trigger_JetBadge:
     SystemMessage VictoryRoad_Text_JetBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40e9, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_JET_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -291,7 +291,7 @@ VictoryRoad_Trigger_LegendBadge:
     SystemMessage VictoryRoad_Text_LegendBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40ea, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_LEGEND_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -303,7 +303,7 @@ VictoryRoad_Trigger_WaveBadge:
     SystemMessage VictoryRoad_Text_WaveBadgeConfirmed, 2
     LastKeyWait
     SystemMessageClose
-    WorkSetConst EVENT_WORK_0x40eb, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_WAVE_BADGE_CHECK_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -334,7 +334,7 @@ L_045E:
     VMCall L_0498
     PlayLastGate
     VMCall L_049E
-    WorkSetConst EVENT_WORK_0x40ec, 2
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_ARRIVAL_BADGE_CHECK_STATE, 2
     FlagSet EVENT_FLAG_ARRIVED_VICTORY_ROAD
     VMJump L_0486
 
@@ -423,10 +423,10 @@ VictoryRoad_Trigger_NEncounter:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    FlagSet EVENT_FLAG_0x0385
-    WorkSetConst EVENT_WORK_0x410d, 1
+    FlagSet EVENT_FLAG_VICTORY_ROAD_HIDE_N_ENCOUNTER_ACTOR
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_N_ENCOUNTER_STATE, 1
     HollowRivalSetValue 1, 37
-    FlagSet EVENT_FLAG_0x0407
+    FlagSet EVENT_FLAG_GIANT_CHASM_6_HIDE_RIVAL
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

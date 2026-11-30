@@ -34,7 +34,7 @@ NacreneCity4_Npc_FossilChoice:
     WorkSetConst 0x8021, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01bd
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0073
@@ -80,7 +80,7 @@ L_00C8:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01bd
+    FlagSet EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE
     WorkSetConst 0x8021, 1
     VMJump L_0135
 
@@ -114,7 +114,7 @@ L_014E:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01bd
+    FlagSet EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE
     WorkSetConst 0x8021, 1
     VMJump L_01BB
 
@@ -149,11 +149,11 @@ L_0206:
     VMJump L_007F
 
 L_020C:
-    VMStackPushFlag EVENT_FLAG_0x01bf
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_4_RECEIVED_FOSSIL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0223
-    FlagSet EVENT_FLAG_0x01bf
+    FlagSet EVENT_FLAG_NACRENE_CITY_4_RECEIVED_FOSSIL
 
 L_0223:
     FinishAllEvents

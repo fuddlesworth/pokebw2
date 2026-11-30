@@ -198,7 +198,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0267",
+            "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_DUCKLET_TREASURE_NPC",
             "script": 4,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -217,7 +217,7 @@
             "model": "OBJ_CODE_YOUNGSTER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x026d",
+            "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_PASSERBYS",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -236,7 +236,7 @@
             "model": "OBJ_CODE_LASS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x026d",
+            "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_PASSERBYS",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -255,7 +255,7 @@
             "model": "OBJ_CODE_228",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02fd",
+            "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA",
             "script": 9,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -274,7 +274,7 @@
             "model": "OBJ_CODE_105",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02bb",
+            "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_JUNIPER_PASSERBY",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -350,7 +350,7 @@
             "model": "OBJ_CODE_316",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x026d",
+            "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_PASSERBYS",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -625,7 +625,7 @@
     "triggers": [
         {
             "script": 5,
-            "var": "EVENT_WORK_0x40c2",
+            "var": "EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -639,7 +639,7 @@
         },
         {
             "script": 10860,
-            "var": "EVENT_WORK_0x4128",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_03",
             "value": 1,
             "type": 0,
             "grid": {
@@ -679,12 +679,12 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x40c1",
+                    "var": "EVENT_WORK_MISTRALTON_CITY_SKYLA_JUNIPER_MEETING_STATE",
                     "value": 1,
                     "script": 6
                 },
                 {
-                    "var": "EVENT_WORK_0x4154",
+                    "var": "EVENT_WORK_MISTRALTON_CITY_GO_TO_UNDELLA_STATE",
                     "value": 1,
                     "script": 20
                 }

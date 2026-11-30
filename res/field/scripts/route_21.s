@@ -17,7 +17,7 @@
     WorkSetConst 0x8023, 0
 
 L_0036:
-    VMStackPush EVENT_WORK_0x4106
+    VMStackPush EVENT_WORK_ROUTE_21_GANGPLANK_STATE
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0053
@@ -31,7 +31,7 @@ Route21_Init_Empty:
     VMHalt
 
 Route21_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x4106
+    VMStackPush EVENT_WORK_ROUTE_21_GANGPLANK_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0082
@@ -39,10 +39,10 @@ Route21_Init_SetPosition:
     VMJump L_00E6
 
 L_0082:
-    VMStackPush EVENT_WORK_0x4106
+    VMStackPush EVENT_WORK_ROUTE_21_GANGPLANK_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0357
+    VMStackPushFlag EVENT_FLAG_ROUTE_21_HIDE_RIVAL_SCENE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -51,10 +51,10 @@ L_0082:
     VMJump L_00E6
 
 L_00B7:
-    VMStackPush EVENT_WORK_0x4106
+    VMStackPush EVENT_WORK_ROUTE_21_GANGPLANK_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0359
+    VMStackPushFlag EVENT_FLAG_ROUTE_21_HIDE_CHEREN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -72,8 +72,8 @@ Route21_Trigger_Gangplank:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    FlagReset EVENT_FLAG_0x0357
-    FlagReset EVENT_FLAG_0x0358
+    FlagReset EVENT_FLAG_ROUTE_21_HIDE_RIVAL_SCENE
+    FlagReset EVENT_FLAG_ROUTE_21_HIDE_MARLON_SCENE
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x3219000, 0xfffaffb1, 0xf02000, 48
@@ -159,7 +159,7 @@ L_0242:
     EvCameraEnd
     MapReplaceSetEvent 5, 0, 0
     MapReplaceSetEvent 6, 1, 1
-    WorkSetConst EVENT_WORK_0x4106, 2
+    WorkSetConst EVENT_WORK_ROUTE_21_GANGPLANK_STATE, 2
     RTReserveScript 7
     MapChangeCore ZONE_ROUTE_21, 797, 65531, 241, 3
     FinishAllEvents
@@ -272,31 +272,31 @@ Route21_Event_MarlonScene:
     EvCameraRebind
     EvCameraEnd
     ObjInitWarpGPosition 2, 800, 65531, 241
-    WorkSetConst EVENT_WORK_0x4106, 3
-    FlagSet EVENT_FLAG_0x0357
-    FlagSet EVENT_FLAG_0x0358
-    FlagReset EVENT_FLAG_0x033e
-    FlagReset EVENT_FLAG_0x0340
-    FlagSet EVENT_FLAG_0x033f
-    FlagSet EVENT_FLAG_0x033d
-    FlagReset EVENT_FLAG_0x03ea
+    WorkSetConst EVENT_WORK_ROUTE_21_GANGPLANK_STATE, 3
+    FlagSet EVENT_FLAG_ROUTE_21_HIDE_RIVAL_SCENE
+    FlagSet EVENT_FLAG_ROUTE_21_HIDE_MARLON_SCENE
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_CHEREN_MULTI_BATTLE
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_ALERT_GRUNTS
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CHEREN
+    FlagReset EVENT_FLAG_HUMILAU_CITY_GYM_HIDE_MARLON
     HollowRivalSetValue 1, 30
     GameGetVersion 0x8020
     VMStackPush 0x8020
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_049D
-    WorkSetConst EVENT_WORK_0x40f1, 0
-    WorkSetConst EVENT_WORK_0x40f2, 1
-    WorkSetConst EVENT_WORK_0x4103, 1
-    WorkSetConst EVENT_WORK_0x4102, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE, 0
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_13_GRUNT_SPYING_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_10_GRUNT_SPYING_STATE, 1
     VMJump L_04B5
 
 L_049D:
-    WorkSetConst EVENT_WORK_0x40f1, 1
-    WorkSetConst EVENT_WORK_0x40f2, 0
-    WorkSetConst EVENT_WORK_0x4103, 1
-    WorkSetConst EVENT_WORK_0x4102, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE, 0
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_13_GRUNT_SPYING_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_10_GRUNT_SPYING_STATE, 1
 
 L_04B5:
     FinishAllEvents
@@ -325,7 +325,7 @@ Route21_Event_KyuremChasm:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    FlagReset EVENT_FLAG_0x0359
+    FlagReset EVENT_FLAG_ROUTE_21_HIDE_CHEREN
     WordSetPlayerName 0
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: Team Plasma![f000]븁\u0000\nNo matter where you fly,\nI won't let you get away![f000]븁\u0000\nBut, what's over there anyway?[f000]븁\u0000"
@@ -374,9 +374,9 @@ Route21_Event_KyuremChasm:
     ActorMessageVersioned 1024, Route21_Text_ThenHowShouldWe, Route21_Text_ThenHowShouldWe_2, 11, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4106, 5
-    WorkSetConst EVENT_WORK_0x4070, 1
-    FlagSet EVENT_FLAG_0x0357
+    WorkSetConst EVENT_WORK_ROUTE_21_GANGPLANK_STATE, 5
+    WorkSetConst EVENT_WORK_GIANT_CHASM_EX_PLASMA_SCENE_STATE, 1
+    FlagSet EVENT_FLAG_ROUTE_21_HIDE_RIVAL_SCENE
     FlagSet EVENT_FLAG_0x016c
     HollowRivalSetValue 2, 9
     HollowRivalSetValue 1, 32

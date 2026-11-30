@@ -51,7 +51,7 @@ StriatonCity7_Npc_GTSMan:
 
 StriatonCity7_Npc_FunfestTwins:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0997
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_TWINS_STRIATON_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0245
@@ -155,7 +155,7 @@ L_01D8:
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity7_Text_UntilFigureOutWay, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0997
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_TWINS_STRIATON_CITY
     VMJump L_0259
 
 L_0245:

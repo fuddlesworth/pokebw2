@@ -13,7 +13,7 @@ RelicCastle23_Npc_VolcaronaBattle:
     PVWait
     MessageWaitAdvance
     InfoMessageClose
-    VMStackPushFlag EVENT_FLAG_0x0194
+    VMStackPushFlag EVENT_FLAG_RELIC_CASTLE_23_VOLCARONA_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_003E
@@ -29,8 +29,8 @@ L_0046:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0071
-    FlagSet EVENT_FLAG_0x03a0
-    FlagSet EVENT_FLAG_0x0194
+    FlagSet EVENT_FLAG_RELIC_CASTLE_23_HIDE_VOLCARONA
+    FlagSet EVENT_FLAG_RELIC_CASTLE_23_VOLCARONA_BATTLE_DONE
     ActorDelete 0
     CallWildBattleEnd
     VMJump L_0073
@@ -45,7 +45,7 @@ L_0073:
     VMJump L_0094
 
 L_008A:
-    FlagSet EVENT_FLAG_0x0193
+    FlagSet EVENT_FLAG_RELIC_CASTLE_23_VOLCARONA_ENCOUNTERED
     VMJump L_00C4
 
 L_0094:

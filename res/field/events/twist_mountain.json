@@ -68,7 +68,7 @@
             "model": "OBJ_CODE_95",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x029c",
+            "flag": "EVENT_FLAG_TWIST_MOUNTAIN_HIDE_MARSHAL",
             "script": 2,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -102,7 +102,7 @@
     "triggers": [
         {
             "script": 3,
-            "var": "EVENT_WORK_0x413b",
+            "var": "EVENT_WORK_TWIST_MOUNTAIN_MARSHAL_STATE",
             "value": 0,
             "type": 0,
             "grid": {

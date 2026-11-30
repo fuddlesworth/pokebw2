@@ -38,7 +38,7 @@ CasteliaCity16_Npc_ClerkClemens:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x00d2
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_16_TALKED_TO_CLERK_CLEMENS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F5
@@ -62,7 +62,7 @@ CasteliaCity16_Npc_ClerkClemens:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity16_Text_QuickBallMakesEasier, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x00d2
+    FlagSet EVENT_FLAG_CASTELIA_CITY_16_TALKED_TO_CLERK_CLEMENS
     VMJump L_0103
 
 L_00F5:
@@ -95,7 +95,7 @@ CasteliaCity16_Npc_ClerkWarren:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x016a
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_16_TALKED_TO_CLERK_WARREN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A7
@@ -119,7 +119,7 @@ CasteliaCity16_Npc_ClerkWarren:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity16_Text_TimerBallMakesEasier, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x016a
+    FlagSet EVENT_FLAG_CASTELIA_CITY_16_TALKED_TO_CLERK_WARREN
     VMJump L_01B5
 
 L_01A7:

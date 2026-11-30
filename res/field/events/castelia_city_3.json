@@ -28,7 +28,7 @@
             "model": "OBJ_CODE_187",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f0",
+            "flag": "EVENT_FLAG_CASTELIA_CITY_3_HIDE_GYM_GUIDE",
             "script": 2,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],

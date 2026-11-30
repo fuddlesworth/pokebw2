@@ -25,7 +25,7 @@ OpelucidCityGym_Init_ResetGimmick:
     GimmickResetOpelucid
     WorkSetConst 0x8023, 0
     TrainerFlagGet TRAINER_VETERAN_LUCIUS, 0x8023
-    VMStackPush EVENT_WORK_0x40cf
+    VMStackPush EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007D
@@ -127,11 +127,11 @@ OpelucidCityGym_Npc_VeteranAimTop:
     ParentActorMessage MSGFILE_SCRIPT, OpelucidCityGym_Text_TrainersFarStrongerThan, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x40cf
+    VMStackPush EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C8
-    WorkSetConst EVENT_WORK_0x40cf, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE, 1
 
 L_01C8:
     VMJump L_01DC
@@ -177,11 +177,11 @@ L_0248:
     MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
-    VMStackPush EVENT_WORK_0x40d1
+    VMStackPush EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0275
-    WorkSetConst EVENT_WORK_0x40d1, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK, 1
 
 L_0275:
     // "You are strong enough to challenge\nMayor Drayden![f000]븁\u0000\nYou have the power to unleash the\nfull force of your deep desire to win!"
@@ -234,11 +234,11 @@ L_0309:
     MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
-    VMStackPush EVENT_WORK_0x40d1
+    VMStackPush EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0336
-    WorkSetConst EVENT_WORK_0x40d1, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_TRIPLE_ROTATION_TALK, 1
 
 L_0336:
     // "A battle between you and Mayor\nDrayden must be stirring![f000]븁\u0000\nYou must desire victory\nmore than anything! Now, go!"
@@ -278,11 +278,11 @@ OpelucidCityGym_Npc_VeteranDefense:
     MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
-    VMStackPush EVENT_WORK_0x40d0
+    VMStackPush EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C4
-    WorkSetConst EVENT_WORK_0x40d0, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK, 1
 
 L_03C4:
     // "The Trainers that wait above\nhave different fighting styles.[f000]븁\u0000\nThe one on the right fights\nonly Triple Battles.[f000]븁\u0000\nThe one on the left fights\nonly Rotation Battles.[f000]븁\u0000\nChoose the style of battle\nyou're better at![f000]븁\u0000\nRemember, they won't even battle you\nif you don't have three or more[f000]븀\u0000\nPokémon with you!"
@@ -319,11 +319,11 @@ OpelucidCityGym_Npc_VeteranOffense:
     MessageWindowCloseAll
     VMCall L_0133
     OpelucidGymRefreshVars
-    VMStackPush EVENT_WORK_0x40d0
+    VMStackPush EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_044C
-    WorkSetConst EVENT_WORK_0x40d0, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_VETERAN_DEFENSE_OFFENSE_TALK, 1
 
 L_044C:
     // "As for the Trainers above me...[f000]븁\u0000\nThe one on the right fights\nonly Triple Battles.[f000]븁\u0000\nThe one on the left fights\nonly Rotation Battles.[f000]븁\u0000\nChoose the style of battle\nthat fits you better![f000]븁\u0000\nRemember, they won't even battle you\nif you don't have three or more[f000]븀\u0000\nPokémon with you!"
@@ -386,8 +386,8 @@ L_04BF:
     ActorCommandWait
 
 L_052F:
-    FlagSet EVENT_FLAG_0x0072
-    WorkSetConst EVENT_WORK_0x4145, 1
+    FlagSet EVENT_FLAG_OPELUCID_CITY_GYM_SEEN_WELCOME
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_WELCOME_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -533,8 +533,8 @@ L_06B7:
     TrainerFlagSet TRAINER_VETERAN_DENAE
     TrainerFlagSet TRAINER_VETERAN_RHONA
     TrainerFlagSet TRAINER_VETERAN_JERRY
-    FlagSet EVENT_FLAG_0x0974
-    WorkSetConst EVENT_WORK_0x40d6, 1
+    FlagSet EVENT_FLAG_BEAT_DRAYDEN_OPELUCID_GYM
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE, 1
     HollowRivalSetValue 1, 24
     VMJump L_0748
 
@@ -552,12 +552,12 @@ L_0748:
 
 OpelucidCityGym_Trigger_Button:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40cf
+    VMStackPush EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0775
     OpelucidGymCallButton 0
-    WorkSetConst EVENT_WORK_0x40cf, 2
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_GYM_BUTTON_STATE, 2
     OpelucidGymRefreshVars
 
 L_0775:

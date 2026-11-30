@@ -15,21 +15,21 @@
     WorkSetConst 0x8022, 0
 
 MarvelousBridge_Init_Setup:
-    VMStackPushFlag EVENT_FLAG_0x0381
+    VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_CRESSELIA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4073
+    VMStackPush EVENT_WORK_MARVELOUS_BRIDGE_CRESSELIA_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0061
-    FlagSet EVENT_FLAG_0x0381
-    WorkSetConst EVENT_WORK_0x4073, 1
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_CRESSELIA
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_CRESSELIA_STATE, 1
 
 L_0061:
-    FlagSet EVENT_FLAG_0x0403
-    WorkSetConst EVENT_WORK_0x414f, 0
-    VMStackPushFlag EVENT_FLAG_0x01e8
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_LASS_ACTOR
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_REMOVE_BACKERS_STATE, 0
+    VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_CRESSELIA_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A9
@@ -39,15 +39,15 @@ L_0061:
     VMStackPushConst 20
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_00A9
-    FlagReset EVENT_FLAG_0x0102
-    FlagReset EVENT_FLAG_0x0403
-    WorkSetConst EVENT_WORK_0x414f, 1
+    FlagReset EVENT_FLAG_MARVELOUS_BRIDGE_REMOVED_BACKERS
+    FlagReset EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_LASS_ACTOR
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_REMOVE_BACKERS_STATE, 1
 
 L_00A9:
     VMHalt
 
 MarvelousBridge_Init_RemoveNpc:
-    VMStackPushFlag EVENT_FLAG_0x0403
+    VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_LASS_ACTOR
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C4
@@ -101,13 +101,13 @@ L_015F:
 
 L_016D:
     ActorDelete 3
-    FlagSet EVENT_FLAG_0x0403
-    WorkSetConst EVENT_WORK_0x414f, 0
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_LASS_ACTOR
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_REMOVE_BACKERS_STATE, 0
     VMReturn
 
 MarvelousBridge_Npc_MagikarpSeller:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x00fa
+    VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_BOUGHT_MAGIKARP
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_019E
@@ -199,7 +199,7 @@ L_02C5:
     ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_ManOhYeahReturns, 0, 2, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x00fa
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_BOUGHT_MAGIKARP
 
 L_02D9:
     WorkSetConst 0x8029, 0
@@ -222,7 +222,7 @@ MarvelousBridge_Npc_ThirstyBackersM:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03F3
@@ -261,9 +261,9 @@ L_03A5:
     ActorCommandExec 255, MarvelousBridge_Movement_ThirstyBackersM_Player
     ActorCommandWait
     ActorDelete 1
-    WorkSetConst EVENT_WORK_0x4108, 5
-    FlagSet EVENT_FLAG_0x035e
-    FlagReset EVENT_FLAG_0x035f
+    WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 5
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_THIRSTY_RUNNER
+    FlagReset EVENT_FLAG_MARINE_TUBE_HIDE_THIRSTY_RUNNER
     VMJump L_03D9
 
 L_03CB:
@@ -285,7 +285,7 @@ L_03ED:
     VMJump L_0414
 
 L_03F3:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0414
@@ -327,8 +327,8 @@ MarvelousBridge_Trigger_CresseliaAppears:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04F6
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0381
-    WorkSetConst EVENT_WORK_0x4073, 2
+    FlagReset EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_CRESSELIA
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_CRESSELIA_STATE, 2
     ActorCommandExec 255, MarvelousBridge_Movement_CresseliaAppears_Player_1
     ActorCommandWait
     ActorCommandExec 255, MarvelousBridge_Movement_CresseliaAppears_Player_2
@@ -364,7 +364,7 @@ L_04F8:
 
 MarvelousBridge_Npc_CresseliaBattle:
     ActorsPauseAll
-    FlagSet EVENT_FLAG_0x01e8
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_CRESSELIA_BATTLE_DONE
     WorkSetConst EVENT_WORK_0x400a, 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
@@ -380,8 +380,8 @@ MarvelousBridge_Npc_CresseliaBattle:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0556
-    FlagSet EVENT_FLAG_0x0381
-    WorkSetConst EVENT_WORK_0x4073, 3
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_CRESSELIA
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_CRESSELIA_STATE, 3
     ActorDelete 2
     CallWildBattleEnd
     VMJump L_0558
@@ -396,7 +396,7 @@ L_0558:
     VMJump L_0579
 
 L_056F:
-    FlagSet EVENT_FLAG_0x017b
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_CRESSELIA_ENCOUNTERED
     VMJump L_059F
 
 L_0579:
@@ -410,7 +410,7 @@ L_0599:
     VMJump L_059F
 
 L_059F:
-    VMStackPushFlag EVENT_FLAG_0x017b
+    VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_CRESSELIA_ENCOUNTERED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05BC
@@ -456,9 +456,9 @@ MarvelousBridge_Trigger_RemoveBackersM:
     ActorMessage MSGFILE_SCRIPT, MarvelousBridge_Text_HuhWhaDDid, 4, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x414f, 2
-    FlagSet EVENT_FLAG_0x0403
-    FlagSet EVENT_FLAG_0x0102
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_REMOVE_BACKERS_STATE, 2
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_LASS_ACTOR
+    FlagSet EVENT_FLAG_MARVELOUS_BRIDGE_REMOVED_BACKERS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -499,7 +499,7 @@ MarvelousBridge_Movement_RemoveBackersM_BackersM:
 
 MarvelousBridge_Npc_BackersM:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01e8
+    VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_CRESSELIA_BATTLE_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x400a
@@ -516,7 +516,7 @@ MarvelousBridge_Npc_BackersM:
     VMJump L_0720
 
 L_06DF:
-    VMStackPushFlag EVENT_FLAG_0x0102
+    VMStackPushFlag EVENT_FLAG_MARVELOUS_BRIDGE_REMOVED_BACKERS
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_070C

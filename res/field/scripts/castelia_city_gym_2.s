@@ -191,12 +191,12 @@ L_0228:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCityGym2_Text_StruggleBugAlsoLowers, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x0970
-    WorkSetConst EVENT_WORK_0x40b4, 1
-    FlagReset EVENT_FLAG_0x02f4
+    FlagSet EVENT_FLAG_BEAT_BURGH_CASTELIA_GYM
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_2_SCIENTIST_ENCOUNTER_STATE, 1
+    FlagReset EVENT_FLAG_CASTELIA_CITY_2_HIDE_COLRESS_PASSERBY
     HollowRivalSetValue 1, 5
-    FlagSet EVENT_FLAG_0x02f1
-    WorkSetConst EVENT_WORK_0x40b2, 4
+    FlagSet EVENT_FLAG_CASTELIA_CITY_12_HIDE_IRIS_SEWERS
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE, 4
     TrainerFlagSet TRAINER_HARLEQUIN_ANDERS
     VMReturn
     .balign 4, 0

@@ -15,7 +15,7 @@
 
 HumilauCity6_Npc_Socialite:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x000f
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
@@ -23,7 +23,7 @@ HumilauCity6_Npc_Socialite:
     DebugPrint EVENT_WORK_0x400e
 
 L_0051:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad0
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007E
@@ -36,10 +36,10 @@ L_0051:
     VMJump L_032A
 
 L_007E:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad0
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x000f
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -107,7 +107,7 @@ L_016F:
     VMStackPop 0x8000
     PedometerStart
     WorkSetConst EVENT_WORK_0x400f, 1
-    FlagSet EVENT_FLAG_0x000f
+    FlagSet EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
     VMJump L_01DD
 
 L_01CD:
@@ -123,7 +123,7 @@ L_01E3:
     VMStackPush EVENT_WORK_0x400e
     VMStackPushConst 365
     VMStackCmp CMP_LT
-    VMStackPushFlag EVENT_FLAG_0x000f
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -154,8 +154,8 @@ L_01E3:
     VMCall L_0330
     PedometerEnd
     WorkSetConst EVENT_WORK_0x400f, 0
-    FlagSet EVENT_FLAG_DAILY_0x0ad0
-    FlagReset EVENT_FLAG_0x000f
+    FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
+    FlagReset EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
     VMJump L_02A6
 
 L_0296:
@@ -194,9 +194,9 @@ L_02AC:
     MessageWindowCloseAll
     PedometerEnd
     WorkSetConst EVENT_WORK_0x400f, 0
-    FlagSet EVENT_FLAG_DAILY_0x0ad0
-    FlagSet EVENT_FLAG_DAILY_0x0adf
-    FlagReset EVENT_FLAG_0x000f
+    FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
+    FlagSet EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_B
+    FlagReset EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
 
 L_032A:
     FinishAllEvents
@@ -484,7 +484,7 @@ HumilauCity6_Npc_Mienfoo:
     VMStackPushFlag EVENT_FLAG_0x0966
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad0
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -500,10 +500,10 @@ HumilauCity6_Npc_Mienfoo:
     VMJump L_08B0
 
 L_076F:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad0
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0adf
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -519,10 +519,10 @@ L_076F:
     VMJump L_08B0
 
 L_07B4:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad0
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0adf
+    VMStackPushFlag EVENT_FLAG_DAILY_HUMILAU_CITY_6_SOCIALITE_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -606,7 +606,7 @@ L_08B0:
 HumilauCity6_Bg_HomeVideo:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_0x000f
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08DF
@@ -641,7 +641,7 @@ L_091A:
 HumilauCity6_Bg_Expensive:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_0x000f
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_6_TALKED_TO_SOCIALITE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0949

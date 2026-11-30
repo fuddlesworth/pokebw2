@@ -12,13 +12,13 @@ UnionRoom_Npc_Receptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0066
+    VMStackPushFlag EVENT_FLAG_UNION_ROOM_RECEPTIONIST_GREETED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0030
     // "Welcome to the Union Room.[f000]븁\u0000\nIf there is anything you need help\nwith, please let me know![f000]븁\u0000"
     InfoMessage UnionRoom_Text_WelcomeUnionRoomIf, 2
-    FlagSet EVENT_FLAG_0x0066
+    FlagSet EVENT_FLAG_UNION_ROOM_RECEPTIONIST_GREETED
 
 L_0030:
     WorkSetConst 0x8020, 0

@@ -13,7 +13,7 @@
     WorkSetConst 0x8023, 0
 
 JoinAvenue2_Init_PlaceShops:
-    VMStackPush EVENT_WORK_0x413a
+    VMStackPush EVENT_WORK_JOIN_AVENUE_RANK_CEREMONY_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0056
@@ -22,10 +22,10 @@ JoinAvenue2_Init_PlaceShops:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0056
-    WorkSetConst EVENT_WORK_0x4119, 1
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_2_SHOP_OWNER_THANKS_STATE, 1
 
 L_0056:
-    VMStackPush EVENT_WORK_0x4119
+    VMStackPush EVENT_WORK_JOIN_AVENUE_2_SHOP_OWNER_THANKS_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0106
@@ -58,7 +58,7 @@ L_00D5:
     VMJump L_0100
 
 L_00E8:
-    WorkSetConst EVENT_WORK_0x4119, 0
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_2_SHOP_OWNER_THANKS_STATE, 0
     ActorDelete 1
     ActorDelete 2
     ActorDelete 3
@@ -68,13 +68,13 @@ L_0100:
     VMJump L_0118
 
 L_0106:
-    WorkSetConst EVENT_WORK_0x4119, 0
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_2_SHOP_OWNER_THANKS_STATE, 0
     ActorDelete 1
     ActorDelete 2
     ActorDelete 3
 
 L_0118:
-    VMStackPush EVENT_WORK_0x413a
+    VMStackPush EVENT_WORK_JOIN_AVENUE_RANK_CEREMONY_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014F
@@ -83,7 +83,7 @@ L_0118:
     AddRecordPerson 1, 0x8024
     AddRecordPerson 2, 0x8024
     AddRecordPerson 3, 0x8024
-    WorkSetConst EVENT_WORK_0x413a, 0
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_RANK_CEREMONY_STATE, 0
 
 L_014F:
     WorkSetConst 0x8024, 0
@@ -492,7 +492,7 @@ L_0757:
     VMJump L_0763
 
 L_0763:
-    WorkSetConst EVENT_WORK_0x4119, 0
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_2_SHOP_OWNER_THANKS_STATE, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -684,7 +684,7 @@ L_0B07:
     ActorMessage MSGFILE_SCRIPT, JoinAvenue2_Text_TodayHaveSurpriseEverybody, 1, 0, 0
     SetOwnValue 21, 7
     ActorMessageClose
-    WorkSetConst EVENT_WORK_0x413a, 1
+    WorkSetConst EVENT_WORK_JOIN_AVENUE_RANK_CEREMONY_STATE, 1
     FlagSet EVENT_FLAG_0x09f1
     MapChangeWarp ZONE_JOIN_AVENUE, 15, 70, 0
     VMReturn

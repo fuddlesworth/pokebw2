@@ -16,7 +16,7 @@ CasteliaCityPokemonCenter_Init_PlaceActors:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
     PlayerGetGPosition 0x8020, 0x8021
-    VMStackPushFlag EVENT_FLAG_0x0104
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_POKEMON_CENTER_TALKED_TO_SMASHER_GEONET
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007E
@@ -48,7 +48,7 @@ CasteliaCityPokemonCenter_Npc_SmasherGeonet:
     UnityTowerGetVisitorCountry 0x8023
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0104
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_POKEMON_CENTER_TALKED_TO_SMASHER_GEONET
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x4001
@@ -124,7 +124,7 @@ L_01B2:
     MessageWindowCloseAll
 
 L_01CC:
-    FlagSet EVENT_FLAG_0x0104
+    FlagSet EVENT_FLAG_CASTELIA_CITY_POKEMON_CENTER_TALKED_TO_SMASHER_GEONET
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

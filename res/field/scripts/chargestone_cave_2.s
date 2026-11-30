@@ -14,25 +14,25 @@
     WorkSetConst 0x8022, 0
 
 ChargestoneCave2_Init_SetFlag:
-    VMStackPush EVENT_WORK_0x40d2
+    VMStackPush EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_MEET_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0070
-    VMStackPushFlag EVENT_FLAG_0x0314
+    VMStackPushFlag EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_BIANCA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006A
-    FlagSet EVENT_FLAG_0x0314
+    FlagSet EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_BIANCA
 
 L_006A:
     VMJump L_0089
 
 L_0070:
-    VMStackPush EVENT_WORK_0x40d2
+    VMStackPush EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_MEET_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0089
@@ -42,7 +42,7 @@ L_0089:
     VMHalt
 
 ChargestoneCave2_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40d2
+    VMStackPush EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_MEET_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AA
@@ -98,13 +98,13 @@ L_011D:
     ActorCommandWait
     ActorWalkRoute 13, 15, 40, 1, 8, 0
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40d2, 1
-    VMStackPush EVENT_WORK_0x40f0
+    WorkSetConst EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_MEET_STATE, 1
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B3
     ActorDelete 13
-    FlagSet EVENT_FLAG_0x0314
+    FlagSet EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_BIANCA
     VMJump L_01BF
 
 L_01B3:
@@ -125,8 +125,8 @@ ChargestoneCave2_Trigger_BiancaLeave:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 11
     SEWait
-    FlagSet EVENT_FLAG_0x0315
-    WorkSetConst EVENT_WORK_0x40d3, 1
+    FlagSet EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_PASSERBY
+    WorkSetConst EVENT_WORK_CHARGESTONE_CAVE_2_BIANCA_LEAVE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -184,7 +184,7 @@ ChargestoneCave2_Movement_BiancaMeet_Npc13_1:
 
 ChargestoneCave2_Npc_LadyFunfestMission:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0990
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_LADY_CHARGESTONE_CAVE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02FC
@@ -217,7 +217,7 @@ L_02DE:
     ParentActorMessage MSGFILE_SCRIPT, ChargestoneCave2_Text_IllLiveHereFrom, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0990
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_LADY_CHARGESTONE_CAVE
     VMJump L_0310
 
 L_02FC:

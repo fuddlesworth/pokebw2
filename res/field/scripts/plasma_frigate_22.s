@@ -14,7 +14,7 @@
 
 PlasmaFrigate22_Npc_GruntFLegendary:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01da
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_TALKED_TO_LEGENDARY_POKEMON_GRUNT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009D
@@ -42,7 +42,7 @@ PlasmaFrigate22_Npc_GruntFLegendary:
     ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate22_Text_YearnedThemSinceChild, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x01da
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_TALKED_TO_LEGENDARY_POKEMON_GRUNT
     VMJump L_00B1
 
 L_009D:
@@ -141,7 +141,7 @@ PlasmaFrigate22_Init_IntruderWarning:
     InfoMessage PlasmaFrigate22_Text_WarningWarningIntrudersVessel, 2
     LastKeyWait
     InfoMessageClose
-    WorkSetConst EVENT_WORK_0x4149, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_INTRUDER_WARNING_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

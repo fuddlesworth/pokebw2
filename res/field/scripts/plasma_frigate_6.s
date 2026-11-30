@@ -25,10 +25,10 @@ PlasmaFrigate6_Init_Empty:
     VMHalt
 
 PlasmaFrigate6_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0356
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_CHEREN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -37,10 +37,10 @@ PlasmaFrigate6_Init_SetPosition:
     VMJump L_00B8
 
 L_0089:
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x0356
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_CHEREN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -56,8 +56,8 @@ PlasmaFrigate6_Init_EmptySecond:
 PlasmaFrigate6_Init_ShadowTriadScene:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    FlagReset EVENT_FLAG_0x0350
-    FlagReset EVENT_FLAG_0x0356
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_SHADOW_TRIAD
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_CHEREN
     ActorWalkRoute 255, 11, 8, 1, 8, 0
     ActorCommandWait
     EvCameraInit
@@ -109,7 +109,7 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ThatsRightKyuremWill, 4, 0, 0
     MessageWindowCloseAll
     ActorAdd 1
-    FlagSet EVENT_FLAG_0x09fa
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_ACTIVE
     ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadScene_Npc1
     BGMChangeMap
     ActorCommandWait
@@ -177,9 +177,9 @@ PlasmaFrigate6_Init_ShadowTriadScene:
     VMJump L_0327
 
 L_0319:
-    FlagSet EVENT_FLAG_0x0350
-    FlagSet EVENT_FLAG_0x0356
-    FlagReset EVENT_FLAG_0x09fa
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_SHADOW_TRIAD
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_CHEREN
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_ACTIVE
     CallTrainerLose
 
 L_0327:
@@ -192,12 +192,12 @@ L_0327:
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadYoureNot, 5, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x034f
-    WorkSetConst EVENT_WORK_0x40f4, 2
-    WorkSetConst EVENT_WORK_0x4101, 1
-    FlagSet EVENT_FLAG_0x034a
-    FlagSet EVENT_FLAG_0x034b
-    FlagSet EVENT_FLAG_0x0402
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_GHETSIS_SCENE
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_BATTLE_STATE, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_ZINZOLIN
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_13_HIDE_ZINZOLIN
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_11_HIDE_GRUNTS_AND_CHEREN
     FlagSet EVENT_FLAG_0x038d
     VMHalt
     .balign 4, 0
@@ -242,9 +242,9 @@ PlasmaFrigate6_Npc_ShadowTriadBattle:
     VMCall L_08C0
     // "Shadow Triad: Even if I lose,\nLord Ghetsis simply has to win..."
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadEvenIf, 5, 0, 0
-    WorkAdd EVENT_WORK_0x40f4, 1
+    WorkAdd EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE, 1
     TrainerFlagSet TRAINER_TEAM_PLASMA_SHADOW_2
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0426
@@ -289,9 +289,9 @@ PlasmaFrigate6_Npc_ShadowTriadMultiBattle:
     VMCall L_08C0
     // "Shadow Triad: Listen well![f000]븁\u0000\nThe only thing we want is\nthe world Lord Ghetsis desires!"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_ShadowTriadListenWell, 3, 0, 0
-    WorkAdd EVENT_WORK_0x40f4, 1
+    WorkAdd EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE, 1
     TrainerFlagSet TRAINER_TEAM_PLASMA_SHADOW_3
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04C0
@@ -356,7 +356,7 @@ L_0540:
     // "You...\nI'll return this Pokémon to you.[f000]븁\u0000\nConsidering what Lord Ghetsis\nis about to do,[f000]븀\u0000\nI have no further need of it.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate6_Text_IllReturnPokemonConsidering, 1, 0, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x09fa
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_ACTIVE
     ActorCommandExec 1, PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1
     ActorCommandExec 5, PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1
     ActorCommandExec 3, PlasmaFrigate6_Movement_ShadowTriadMultiBattle_Npc1
@@ -382,16 +382,16 @@ L_05D1:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    WorkSetConst EVENT_WORK_0x4101, 2
-    FlagSet EVENT_FLAG_0x0350
-    FlagSet EVENT_FLAG_0x0359
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_BATTLE_STATE, 2
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_6_HIDE_SHADOW_TRIAD
+    FlagSet EVENT_FLAG_ROUTE_21_HIDE_CHEREN
     VMReturn
 
 PlasmaFrigate6_Npc_Cheren:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_065D
@@ -446,7 +446,7 @@ PlasmaFrigate6_Npc_PokemonCry:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     PVPlay 510, 0
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_06D5
@@ -643,7 +643,7 @@ L_08C0:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0939
     PlayerGetGPosition 0x8022, 0x8023
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackPush 0x8022
@@ -655,7 +655,7 @@ L_08C0:
     VMJump L_0931
 
 L_0912:
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0931

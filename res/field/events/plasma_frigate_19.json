@@ -60,7 +60,7 @@
     "triggers": [
         {
             "script": 10901,
-            "var": "EVENT_WORK_0x414e",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_5_STATE",
             "value": 0,
             "type": 0,
             "grid": {

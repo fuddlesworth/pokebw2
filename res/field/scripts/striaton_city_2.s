@@ -63,14 +63,14 @@ L_00D7:
 
 L_00F5:
     DebugPrint EVENT_WORK_0x418e
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad8
+    VMStackPushFlag EVENT_FLAG_DAILY_STRIATON_CITY_2_CHILI
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0112
-    WorkSetConst EVENT_WORK_0x418d, 0
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_STATE, 0
 
 L_0112:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad9
+    VMStackPushFlag EVENT_FLAG_DAILY_STRIATON_CITY_2_SHOW_QUIZ
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012B
@@ -80,7 +80,7 @@ L_012B:
     VMHalt
 
 StriatonCity2_Init_SetActorPosition:
-    VMStackPush EVENT_WORK_0x4196
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_015E
@@ -89,7 +89,7 @@ StriatonCity2_Init_SetActorPosition:
     VMJump L_01BA
 
 L_015E:
-    VMStackPush EVENT_WORK_0x4196
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018F
@@ -98,7 +98,7 @@ L_015E:
     VMJump L_01BA
 
 L_018F:
-    VMStackPush EVENT_WORK_0x4196
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BA
@@ -116,7 +116,7 @@ StriatonCity2_Npc_MemoryLink:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4045
+    VMStackPush EVENT_WORK_STRIATON_CITY_TRIO_BADGE_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -139,7 +139,7 @@ StriatonCity2_Npc_MemoryLink_2:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4045
+    VMStackPush EVENT_WORK_STRIATON_CITY_TRIO_BADGE_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -162,7 +162,7 @@ StriatonCity2_Npc_Chili:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4045
+    VMStackPush EVENT_WORK_STRIATON_CITY_TRIO_BADGE_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -179,7 +179,7 @@ L_0295:
     VMHalt
 
 L_029B:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad8
+    VMStackPushFlag EVENT_FLAG_DAILY_STRIATON_CITY_2_CHILI
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C2
@@ -188,7 +188,7 @@ L_029B:
     VMJump L_0308
 
 L_02C1:
-    VMStackPush EVENT_WORK_0x418d
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02EE
@@ -217,7 +217,7 @@ L_0308:
     VMJump L_0362
 
 L_031B:
-    VMStackPush EVENT_WORK_0x418d
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0348
@@ -246,7 +246,7 @@ L_0362:
     VMJump L_03BC
 
 L_0375:
-    VMStackPush EVENT_WORK_0x418d
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03A2
@@ -280,13 +280,13 @@ L_03C2:
     VMJump L_0412
 
 L_03DB:
-    VMStackPushFlag EVENT_FLAG_0x0199
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_1
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0402
     // "I'm Chili! My Fire-type Pokémon\nand I are too hot to handle![f000]븁\u0000\nWhat it boils down to is\nI want you to be my partner!"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ImChiliFireType, 0, 0
-    FlagSet EVENT_FLAG_0x0199
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_1
     VMJump L_040C
 
 L_0402:
@@ -302,13 +302,13 @@ L_0412:
     VMJump L_045C
 
 L_0425:
-    VMStackPushFlag EVENT_FLAG_0x019a
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_2
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_044C
     // "I'm a Water-type specialist,\nand my name is Cress.[f000]븀\u0000\nPleased to make your acquaintance.[f000]븁\u0000\nYou there. Would you be so kind\nas to be my partner in a battle[f000]븀\u0000\nwith my siblings?"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_ImWaterTypeSpecialist, 0, 0
-    FlagSet EVENT_FLAG_0x019a
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_2
     VMJump L_0456
 
 L_044C:
@@ -324,13 +324,13 @@ L_045C:
     VMJump L_04A6
 
 L_046F:
-    VMStackPushFlag EVENT_FLAG_0x019b
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_3
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0496
     // "Um. My name is Cilan.\nI like Grass-type Pokémon.[f000]븁\u0000\nWe were Gym Leaders, but\nin order to improve ourselves further,[f000]븀\u0000\nwe are working at this Restaurant[f000]븀\u0000\nand spending every day with Pokémon.[f000]븁\u0000\nHow about it? Would you team up with me\nand take part in a Double Battle?"
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_UmNameCilanLike, 0, 0
-    FlagSet EVENT_FLAG_0x019b
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_3
     VMJump L_04A0
 
 L_0496:
@@ -383,7 +383,7 @@ L_0526:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xb8000, 0x1000f, 0x28000, 1
     EvCameraWait
-    FlagReset EVENT_FLAG_0x03ae
+    FlagReset EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
     ActorAdd 1
     ActorAdd 2
     ActorAdd 3
@@ -518,7 +518,7 @@ L_07D9:
     VMJump L_07E7
 
 L_07E1:
-    FlagSet EVENT_FLAG_0x03ae
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
     CallTrainerLose
 
 L_07E7:
@@ -630,7 +630,7 @@ L_096E:
     ActorSetGPosition 10, 5, 0, 8, 1
     ActorSetGPosition 9, 16, 0, 14, 2
     ActorSetGPosition 11, 13, 0, 10, 1
-    FlagSet EVENT_FLAG_0x03ae
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
     ActorDelete 1
     ActorDelete 2
     ActorDelete 3
@@ -671,13 +671,13 @@ L_0A57:
 L_0A67:
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad8
+    FlagSet EVENT_FLAG_DAILY_STRIATON_CITY_2_CHILI
     WorkCmpConst EVENT_WORK_0x400a, 1
     VMJumpIf CMP_EQ, L_0A82
     VMJump L_0A8E
 
 L_0A82:
-    WorkSetConst EVENT_WORK_0x418d, 1
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_STATE, 1
     VMJump L_0ACC
 
 L_0A8E:
@@ -686,7 +686,7 @@ L_0A8E:
     VMJump L_0AAD
 
 L_0AA1:
-    WorkSetConst EVENT_WORK_0x418d, 2
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_STATE, 2
     VMJump L_0ACC
 
 L_0AAD:
@@ -695,7 +695,7 @@ L_0AAD:
     VMJump L_0ACC
 
 L_0AC0:
-    WorkSetConst EVENT_WORK_0x418d, 3
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_STATE, 3
     VMJump L_0ACC
 
 L_0ACC:
@@ -772,19 +772,19 @@ L_0BA4:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C6A
-    VMStackPushFlag EVENT_FLAG_0x01cd
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_4
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01ce
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01cf
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_6
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0C0C
-    WorkSetConst EVENT_WORK_0x4196, 1
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE, 1
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Let us tell you why the Trio Badge\nno longer exists![f000]븁\u0000"
@@ -793,7 +793,7 @@ L_0BA4:
     VMJump L_0C64
 
 L_0C0C:
-    VMStackPushFlag EVENT_FLAG_0x01cd
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_4
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C3D
@@ -803,11 +803,11 @@ L_0C0C:
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HeyYouveGotOh, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x01cd
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_4
     VMJump L_0C64
 
 L_0C3D:
-    VMStackPushFlag EVENT_FLAG_0x01cd
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_4
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C64
@@ -826,19 +826,19 @@ L_0C6A:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0D30
-    VMStackPushFlag EVENT_FLAG_0x01cd
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_4
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01ce
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01cf
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_6
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0CD2
-    WorkSetConst EVENT_WORK_0x4196, 2
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE, 2
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "A day that's important to me, Cress...[f000]븁\u0000"
@@ -847,7 +847,7 @@ L_0C6A:
     VMJump L_0D2A
 
 L_0CD2:
-    VMStackPushFlag EVENT_FLAG_0x01ce
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_5
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0D03
@@ -857,11 +857,11 @@ L_0CD2:
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_HopeTodaySpecialDay, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x01ce
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_5
     VMJump L_0D2A
 
 L_0D03:
-    VMStackPushFlag EVENT_FLAG_0x01ce
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0D2A
@@ -880,19 +880,19 @@ L_0D30:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DF0
-    VMStackPushFlag EVENT_FLAG_0x01cd
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_4
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01ce
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_5
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01cf
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_6
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0D98
-    WorkSetConst EVENT_WORK_0x4196, 3
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE, 3
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Well, why don't I tell you\nwhat happened...[f000]븁\u0000"
@@ -901,7 +901,7 @@ L_0D30:
     VMJump L_0DF0
 
 L_0D98:
-    VMStackPushFlag EVENT_FLAG_0x01cf
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_6
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DC9
@@ -911,11 +911,11 @@ L_0D98:
     ParentActorMessage MSGFILE_SCRIPT, StriatonCity2_Text_WelcomeStriatonRestaurantPlace, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x01cf
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_6
     VMJump L_0DF0
 
 L_0DC9:
-    VMStackPushFlag EVENT_FLAG_0x01cf
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_2_CHILI_STEP_6
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DF0
@@ -942,7 +942,7 @@ StriatonCity2_Event_TrioBadgeTalk:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    VMStackPush EVENT_WORK_0x4196
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E3B
@@ -951,7 +951,7 @@ StriatonCity2_Event_TrioBadgeTalk:
     VMJump L_0E7F
 
 L_0E3B:
-    VMStackPush EVENT_WORK_0x4196
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E60
@@ -960,7 +960,7 @@ L_0E3B:
     VMJump L_0E7F
 
 L_0E60:
-    VMStackPush EVENT_WORK_0x4196
+    VMStackPush EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0E7F
@@ -970,8 +970,8 @@ L_0E60:
 L_0E7F:
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4045, 1
-    WorkSetConst EVENT_WORK_0x4196, 4
+    WorkSetConst EVENT_WORK_STRIATON_CITY_TRIO_BADGE_TALK, 1
+    WorkSetConst EVENT_WORK_STRIATON_CITY_2_CHILI_TRIO_BADGE_STATE, 4
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -1072,7 +1072,7 @@ L_0F31:
     ActorDelete 3
     ActorCommandExec 0, StriatonCity2_Movement_ShowStart_BackersF_2
     ActorCommandWait
-    FlagSet EVENT_FLAG_0x03ae
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
     WorkSetConst EVENT_WORK_0x400c, 0
     WorkSetConst EVENT_WORK_0x400b, 0
     VMJump L_1060
@@ -1122,7 +1122,7 @@ L_10B7:
     VMJump L_10C2
 
 L_10C2:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad9
+    VMStackPushFlag EVENT_FLAG_DAILY_STRIATON_CITY_2_SHOW_QUIZ
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_10EF
@@ -1216,7 +1216,7 @@ L_11C5:
     ActorCommandExec 0, StriatonCity2_Movement_ShowHost_BackersF
     VMSleep 10
     VMCall L_1389
-    FlagReset EVENT_FLAG_0x03ae
+    FlagReset EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
     ActorAdd 1
     ActorAdd 2
     ActorAdd 3
@@ -1539,7 +1539,7 @@ StriatonCity2_Npc_ShowQuiz:
     VMHalt
 
 L_17F0:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad9
+    VMStackPushFlag EVENT_FLAG_DAILY_STRIATON_CITY_2_SHOW_QUIZ
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1919
@@ -1673,7 +1673,7 @@ L_1975:
     ActorDelete 13
     WorkSetConst EVENT_WORK_0x400b, 77
     VMCall L_1AF7
-    FlagSet EVENT_FLAG_DAILY_0x0ad9
+    FlagSet EVENT_FLAG_DAILY_STRIATON_CITY_2_SHOW_QUIZ
     VMReturn
 
 L_1A04:
@@ -1832,7 +1832,7 @@ L_1C0B:
     ActorDelete 1
     ActorDelete 2
     ActorDelete 3
-    FlagSet EVENT_FLAG_0x03ae
+    FlagSet EVENT_FLAG_STRIATON_CITY_2_HIDE_SHOW_STAFF
     WorkSetConst EVENT_WORK_0x400c, 0
     WorkSetConst EVENT_WORK_0x400b, 0
     VMReturn

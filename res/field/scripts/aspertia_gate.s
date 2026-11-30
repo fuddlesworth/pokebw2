@@ -57,7 +57,7 @@ L_0088:
     ActorMessage MSGFILE_SCRIPT, AspertiaGate_Text_WhenPokemonGetHurt, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40e0, 1
+    WorkSetConst EVENT_WORK_ASPERTIA_GATE_POKEMON_HEALTH_CHECK_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -66,7 +66,7 @@ AspertiaGate_Npc_GateAttendantHealthCheck:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40e0
+    VMStackPush EVENT_WORK_ASPERTIA_GATE_POKEMON_HEALTH_CHECK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0162
@@ -89,7 +89,7 @@ AspertiaGate_Npc_GateAttendantHealthCheck:
     WordSetPlayerName 0
     // "When Pokémon get hurt, take it easy\nand go to a Pokémon Center."
     ActorMessage MSGFILE_SCRIPT, AspertiaGate_Text_WhenPokemonGetHurt, 0, 0, 0
-    WorkSetConst EVENT_WORK_0x40e0, 1
+    WorkSetConst EVENT_WORK_ASPERTIA_GATE_POKEMON_HEALTH_CHECK_STATE, 1
     VMJump L_016F
 
 L_0162:

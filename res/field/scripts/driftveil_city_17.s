@@ -130,7 +130,7 @@ DriftveilCity17_Event_GruntsConversation:
     FadeOutBlack
     FadeWait
     ActorCommandWait
-    FlagSet EVENT_FLAG_0x02b9
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_HIDE_PLASMA_PASSERBY
     EvCameraWait
     RTReserveScript 17
     EvCameraRebind

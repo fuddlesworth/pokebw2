@@ -28,35 +28,35 @@ NuvemaTown3_Init_Setup:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007D
-    FlagReset EVENT_FLAG_0x0273
+    FlagReset EVENT_FLAG_NUVEMA_TOWN_3_HIDE_UNOVA_DEX_AWARD
 
 L_007D:
     VMStackPush 0x8021
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0094
-    FlagReset EVENT_FLAG_0x0274
+    FlagReset EVENT_FLAG_NUVEMA_TOWN_3_HIDE_NATIONAL_DEX_AWARD
 
 L_0094:
     VMStackPush 0x8022
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AB
-    FlagReset EVENT_FLAG_0x0275
+    FlagReset EVENT_FLAG_NUVEMA_TOWN_3_HIDE_TROPHY_1
 
 L_00AB:
     VMStackPush 0x8023
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C2
-    FlagReset EVENT_FLAG_0x0276
+    FlagReset EVENT_FLAG_NUVEMA_TOWN_3_HIDE_TROPHY_2
 
 L_00C2:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D9
-    FlagReset EVENT_FLAG_0x0277
+    FlagReset EVENT_FLAG_NUVEMA_TOWN_3_HIDE_MULTI_TROPHY
 
 L_00D9:
     VMHalt

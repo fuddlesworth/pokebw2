@@ -178,7 +178,7 @@
             "model": "OBJ_CODE_WORKER_44",
             "movement": "MOVE_CODE_TURN_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02aa",
+            "flag": "EVENT_FLAG_TWIST_MOUNTAIN_2_HIDE_WORKER",
             "script": 2,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],

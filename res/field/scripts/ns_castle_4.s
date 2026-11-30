@@ -16,7 +16,7 @@ NsCastle4_Init_Setup:
     VMHalt
 
 NsCastle4_Init_PlaceNpcs:
-    VMStackPushFlag EVENT_FLAG_0x03ad
+    VMStackPushFlag EVENT_FLAG_NS_CASTLE_HIDE_N_ENTER_CASTLE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
@@ -124,8 +124,8 @@ L_01B0:
     VMReturn
 
 L_01BC:
-    FlagReset EVENT_FLAG_0x03ad
-    WorkSetConst EVENT_WORK_0x4113, 4
+    FlagReset EVENT_FLAG_NS_CASTLE_HIDE_N_ENTER_CASTLE
+    WorkSetConst EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE, 4
     VMStackPush 0x8000
     VMStackPush 0x8001
     WorkSet 0x8000, 4

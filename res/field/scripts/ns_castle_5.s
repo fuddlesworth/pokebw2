@@ -21,16 +21,16 @@ NsCastle5_Init_Setup:
     VMStackPushFlag EVENT_FLAG_0x01e3
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01e4
+    VMStackPushFlag EVENT_FLAG_DROPPED_ITEM_RETURNED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4194
+    VMStackPush EVENT_WORK_NS_CASTLE_5_N_BATTLE_SETUP_STATE
     VMStackPush 0x8026
     VMStackCmp CMP_NE
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0081
-    FlagReset EVENT_FLAG_0x0390
+    FlagReset EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE
 
 L_0081:
     WorkSetConst EVENT_WORK_0x400f, 0
@@ -71,7 +71,7 @@ NsCastle5_Init_Type3:
     VMHalt
 
 L_00F7:
-    VMStackPushFlag EVENT_FLAG_0x0390
+    VMStackPushFlag EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_011C
@@ -83,9 +83,9 @@ L_011C:
 
 NsCastle5_Trigger_NDragonScene:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x0390
-    FlagReset EVENT_FLAG_0x0391
-    FlagReset EVENT_FLAG_0x040b
+    FlagReset EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE
+    FlagReset EVENT_FLAG_NS_CASTLE_5_HIDE_N_BATTLE
+    FlagReset EVENT_FLAG_NS_CASTLE_5_HIDE_N_DRAGON_SCENE_ACTOR
     ActorAdd 0
     ActorSetGPosition 0, 16, 0, 48, 0
     BGMPlay SEQ_BGM_E_N_SWAN
@@ -234,11 +234,11 @@ L_0371:
     ActorCommandExec 255, NsCastle5_Movement_NDragonScene_Player_9
     ActorCommandWait
     ActorDelete 2
-    WorkSetConst EVENT_WORK_0x4114, 2
-    WorkSetConst EVENT_WORK_0x4112, 1
-    FlagSet EVENT_FLAG_0x03ad
-    WorkSetConst EVENT_WORK_0x411d, 2
-    FlagSet EVENT_FLAG_0x040b
+    WorkSetConst EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE, 2
+    WorkSetConst EVENT_WORK_NS_CASTLE_N_INTRODUCTION_STATE, 1
+    FlagSet EVENT_FLAG_NS_CASTLE_HIDE_N_ENTER_CASTLE
+    WorkSetConst EVENT_WORK_NS_CASTLE_4_ENTER_CASTLE_STATE, 2
+    FlagSet EVENT_FLAG_NS_CASTLE_5_HIDE_N_DRAGON_SCENE_ACTOR
     WorkSetConst EVENT_WORK_0x400f, 99
     VMCall L_057D
     FinishAllEvents
@@ -325,10 +325,10 @@ NsCastle5_Npc_DragonspiralGuide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4114
+    VMStackPush EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01e0
+    VMStackPushFlag EVENT_FLAG_DRAGONSPIRAL_TOWER_9_LEGENDARY_DRAGON_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -337,10 +337,10 @@ NsCastle5_Npc_DragonspiralGuide:
     VMJump L_0530
 
 L_04E9:
-    VMStackPush EVENT_WORK_0x4114
+    VMStackPush EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01e0
+    VMStackPushFlag EVENT_FLAG_DRAGONSPIRAL_TOWER_9_LEGENDARY_DRAGON_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -568,14 +568,14 @@ L_07FF:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    WorkSetConst EVENT_WORK_0x4114, 3
-    FlagSet EVENT_FLAG_0x0391
-    WorkSetConst EVENT_WORK_0x411b, 1
-    WorkSetConst EVENT_WORK_0x4148, 1
+    WorkSetConst EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE, 3
+    FlagSet EVENT_FLAG_NS_CASTLE_5_HIDE_N_BATTLE
+    WorkSetConst EVENT_WORK_DRAGONSPIRAL_TOWER_9_STONE_REACTION_STATE, 1
+    WorkSetConst EVENT_WORK_DRAGONSPIRAL_TOWER_2_CEDRIC_JUNIPER_STATE, 1
     VMReturn
 
 L_0833:
-    VMStackPushFlag EVENT_FLAG_0x01e6
+    VMStackPushFlag EVENT_FLAG_NS_CASTLE_5_N_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0858
@@ -655,9 +655,9 @@ L_0976:
     ActorCommandWait
     ActorDelete 0
     RTCGetDate 0x8028, EVENT_WORK_0x400f
-    WorkGet EVENT_WORK_0x4194, 0x8028
-    FlagSet EVENT_FLAG_0x0390
-    FlagReset EVENT_FLAG_0x01e6
+    WorkGet EVENT_WORK_NS_CASTLE_5_N_BATTLE_SETUP_STATE, 0x8028
+    FlagSet EVENT_FLAG_NS_CASTLE_5_HIDE_DRAGONSPIRAL_GUIDE
+    FlagReset EVENT_FLAG_NS_CASTLE_5_N_BATTLE_DONE
     WorkSetConst EVENT_WORK_0x400f, 0
     WorkSetConst 0x8028, 0
     VMJump L_09BE
@@ -667,7 +667,7 @@ L_09AA:
     ActorMessage MSGFILE_SCRIPT, NsCastle5_Text_VeryWellYoureFree, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01e6
+    FlagSet EVENT_FLAG_NS_CASTLE_5_N_BATTLE_DONE
 
 L_09BE:
     VMReturn
@@ -678,7 +678,7 @@ L_09C0:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A28
-    VMStackPush EVENT_WORK_0x4114
+    VMStackPush EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A20

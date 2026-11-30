@@ -24,19 +24,19 @@ Route4_Init_WeekdayFlags:
     VMStackPush 0x8023
     VMStackPushConst 4
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad6
+    VMStackPushFlag EVENT_FLAG_DAILY_ROUTE_4_WEEKDAY_POKEMON
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_007B
-    FlagReset EVENT_FLAG_0x0386
+    FlagReset EVENT_FLAG_ROUTE_4_HIDE_MANDIBUZZ_BRAVIARY
     VMJump L_007F
 
 L_007B:
-    FlagSet EVENT_FLAG_0x0386
+    FlagSet EVENT_FLAG_ROUTE_4_HIDE_MANDIBUZZ_BRAVIARY
 
 L_007F:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -48,7 +48,7 @@ L_007F:
     VMJump L_00D7
 
 L_00AE:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -227,17 +227,17 @@ L_039D:
     ActorCommandWait
     ActorDelete 15
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40b6, 3
-    FlagSet EVENT_FLAG_0x02f6
-    FlagSet EVENT_FLAG_0x02f5
-    FlagReset EVENT_FLAG_0x03dc
+    WorkSetConst EVENT_WORK_ROUTE_4_COLRESS_STATE, 3
+    FlagSet EVENT_FLAG_ROUTE_4_HIDE_TEAM_PLASMA_TALKERS
+    FlagSet EVENT_FLAG_ROUTE_4_HIDE_BOULDERS
+    FlagReset EVENT_FLAG_ROUTE_4_HIDE_BOULDER_WORKERS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 Route4_Npc_BoulderWorker:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40b6
+    VMStackPush EVENT_WORK_ROUTE_4_COLRESS_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_044E
@@ -381,7 +381,7 @@ Route4_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nPokémon have a source of energy\nfor using moves.[f000]븁\u0000\nIt's called PP, meaning Power Points.\nThey have PP for each move.[f000]븁\u0000\nWhen a move has no PP remaining,\nthat Pokémon cannot use that move.[f000]븁\u0000\nThat's a good time to head for\nthe Pokémon Center!"
     MessagePlaceSign Route4_Text_TrainerTipsPokemonHave, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a6b
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_4
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -427,8 +427,8 @@ Route4_Npc_Mandibuzz:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0620
-    FlagSet EVENT_FLAG_0x0386
-    FlagSet EVENT_FLAG_DAILY_0x0ad6
+    FlagSet EVENT_FLAG_ROUTE_4_HIDE_MANDIBUZZ_BRAVIARY
+    FlagSet EVENT_FLAG_DAILY_ROUTE_4_WEEKDAY_POKEMON
     ActorDelete 25
     CallWildBattleEnd
     VMJump L_0622

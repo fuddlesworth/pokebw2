@@ -32,12 +32,12 @@ IcirrusCity2_Init_Flags:
     VMStackPush EVENT_WORK_0x400c
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4047
+    VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_008D
-    FlagReset EVENT_FLAG_0x038b
+    FlagReset EVENT_FLAG_ICIRRUS_CITY_2_HIDE_SCIENTIST
 
 L_008D:
     VMCall L_0095
@@ -45,45 +45,45 @@ L_008D:
 
 L_0095:
     MemoryLinkCheckFlag 0, EVENT_WORK_0x400c
-    VMStackPushFlag EVENT_FLAG_0x01d0
+    VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x400c
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4047
+    VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00D2
-    FlagSet EVENT_FLAG_0x038b
+    FlagSet EVENT_FLAG_ICIRRUS_CITY_2_HIDE_SCIENTIST
 
 L_00D2:
     VMReturn
 
 L_00D4:
     MemoryLinkCheckFlag 0, EVENT_WORK_0x400c
-    VMStackPushFlag EVENT_FLAG_0x01d0
+    VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x400c
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4047
+    VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0128
-    VMStackPushFlag EVENT_FLAG_0x038b
+    VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_HIDE_SCIENTIST
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0124
     ActorDelete 10
 
 L_0124:
-    FlagSet EVENT_FLAG_0x038b
+    FlagSet EVENT_FLAG_ICIRRUS_CITY_2_HIDE_SCIENTIST
 
 L_0128:
     VMReturn
@@ -96,7 +96,7 @@ IcirrusCity2_Npc_Scientist:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4047
+    VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -105,7 +105,7 @@ IcirrusCity2_Npc_Scientist:
     VMJump L_01AF
 
 L_0167:
-    VMStackPushFlag EVENT_FLAG_0x01d0
+    VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0186
@@ -113,7 +113,7 @@ L_0167:
     VMJump L_01AF
 
 L_0186:
-    VMStackPushFlag EVENT_FLAG_0x01d0
+    VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x400f
@@ -136,7 +136,7 @@ L_01B5:
     RTReserveScript 1
     FadeWait
     MapChangeCore ZONE_FLOCCESY_TOWN_5, 6, 0, 3, 1
-    WorkSetConst EVENT_WORK_0x4047, 1
+    WorkSetConst EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK, 1
     VMReturn
 
 IcirrusCity2_Event_BrycenThanks:
@@ -147,7 +147,7 @@ IcirrusCity2_Event_BrycenThanks:
     ActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_ImGratefulEveryonesSupport, 10, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    VMStackPushFlag EVENT_FLAG_0x01d0
+    VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_020C
@@ -245,14 +245,14 @@ L_0346:
     // "Teaching is being taught...\nExcuse me, it's time for training.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, IcirrusCity2_Text_TeachingBeingTaughtExcuse, 10, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x4047
+    VMStackPush EVENT_WORK_ICIRRUS_CITY_SCIENTIST_TALK
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_036F
     VMCall L_0375
 
 L_036F:
-    FlagSet EVENT_FLAG_0x01d0
+    FlagSet EVENT_FLAG_ICIRRUS_CITY_2_BRYCEN_THANKED_PLAYER
     VMReturn
 
 L_0375:
@@ -278,12 +278,12 @@ L_03BE:
 L_03D8:
     ActorCommandWait
     ActorDelete 10
-    FlagSet EVENT_FLAG_0x038b
+    FlagSet EVENT_FLAG_ICIRRUS_CITY_2_HIDE_SCIENTIST
     VMReturn
 
 IcirrusCity2_Npc_GymGuide:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x038b
+    VMStackPushFlag EVENT_FLAG_ICIRRUS_CITY_2_HIDE_SCIENTIST
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0413

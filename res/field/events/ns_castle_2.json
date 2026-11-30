@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_103",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x038f",
+            "flag": "EVENT_FLAG_NS_CASTLE_2_HIDE_N_INTRODUCTION",
             "script": 2000,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -107,7 +107,7 @@
     "triggers": [
         {
             "script": 1,
-            "var": "EVENT_WORK_0x4112",
+            "var": "EVENT_WORK_NS_CASTLE_N_INTRODUCTION_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -121,7 +121,7 @@
         },
         {
             "script": 2,
-            "var": "EVENT_WORK_0x4113",
+            "var": "EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE",
             "value": 3,
             "type": 0,
             "grid": {
@@ -147,7 +147,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x4113",
+                    "var": "EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE",
                     "value": 2,
                     "script": 3
                 }

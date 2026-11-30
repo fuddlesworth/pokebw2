@@ -38,7 +38,7 @@ L_006B:
 
 L_0079:
     ActorCommandWait
-    FlagReset EVENT_FLAG_0x032b
+    FlagReset EVENT_FLAG_ROUTE_22_HIDE_COLRESS_TERRAKION_SCENE
     ActorAdd 7
     PlayerGetGPosition 0x8021, 0x8022
     BGMPlay SEQ_BGM_E_ACHROMA
@@ -260,11 +260,11 @@ L_040F:
     BGMChangeMap
     MapReplaceSetEvent 5, 1, 1
     MapReplaceSetEvent 6, 0, 0
-    FlagSet EVENT_FLAG_0x032b
-    FlagSet EVENT_FLAG_0x0170
+    FlagSet EVENT_FLAG_ROUTE_22_HIDE_COLRESS_TERRAKION_SCENE
+    FlagSet EVENT_FLAG_ROUTE_22_SEEN_COLRESS_AND_TERRAKION
     WorkSetConst EVENT_WORK_PLASMA_FRIGATE_LOCATION, 1
-    WorkSetConst EVENT_WORK_0x4106, 1
-    WorkSetConst EVENT_WORK_0x40e3, 2
+    WorkSetConst EVENT_WORK_ROUTE_21_GANGPLANK_STATE, 1
+    WorkSetConst EVENT_WORK_ROUTE_22_COLRESS_TERRAKION_STATE, 2
     HollowRivalSetValue 1, 29
     FinishAllEvents
     ActorsUnpauseAll
@@ -280,7 +280,7 @@ Route22_Npc_TerrakionBattle:
     PVWait
     MessageWaitAdvance
     InfoMessageClose
-    VMStackPushFlag EVENT_FLAG_0x0149
+    VMStackPushFlag EVENT_FLAG_ROUTE_22_TERRAKION_ENCOUNTERED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_049F
@@ -302,7 +302,7 @@ L_04B9:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04E0
-    FlagSet EVENT_FLAG_0x032a
+    FlagSet EVENT_FLAG_ROUTE_22_HIDE_TERRAKION
     ActorDelete 6
     CallWildBattleEnd
     VMJump L_04E2
@@ -317,7 +317,7 @@ L_04E2:
     VMJump L_0503
 
 L_04F9:
-    FlagSet EVENT_FLAG_0x014a
+    FlagSet EVENT_FLAG_ROUTE_22_TERRAKION_BATTLE_DONE
     VMJump L_0529
 
 L_0503:
@@ -331,7 +331,7 @@ L_0523:
     VMJump L_0529
 
 L_0529:
-    VMStackPushFlag EVENT_FLAG_0x014a
+    VMStackPushFlag EVENT_FLAG_ROUTE_22_TERRAKION_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0546
@@ -341,7 +341,7 @@ L_0529:
     SystemMessageClose
 
 L_0546:
-    FlagSet EVENT_FLAG_0x0149
+    FlagSet EVENT_FLAG_ROUTE_22_TERRAKION_ENCOUNTERED
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

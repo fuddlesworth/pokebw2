@@ -22,7 +22,7 @@ VirbankCity2_Npc_StudioFan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40ac
+    VMStackPush EVENT_WORK_VIRBANK_CITY_STORY_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0055

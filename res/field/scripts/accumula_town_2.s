@@ -65,15 +65,15 @@ AccumulaTown2_Npc_LassTradeDiana:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01b1
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_3
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01b2
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_4
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01B7
-    VMStackPushFlag EVENT_FLAG_0x01af
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_1
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x4000
@@ -85,7 +85,7 @@ AccumulaTown2_Npc_LassTradeDiana:
     VMJump L_01B1
 
 L_00FA:
-    VMStackPushFlag EVENT_FLAG_0x01af
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_1
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x4000
@@ -125,7 +125,7 @@ L_0191:
     CallTrainerLose
 
 L_0193:
-    FlagSet EVENT_FLAG_0x01b1
+    FlagSet EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_3
     VMCall L_03AB
     VMJump L_01B1
 
@@ -139,15 +139,15 @@ L_01B1:
     VMJump L_02DC
 
 L_01B7:
-    VMStackPushFlag EVENT_FLAG_0x01b1
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_3
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01b2
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_4
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02CE
-    VMStackPushFlag EVENT_FLAG_0x01b0
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_2
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x4000
@@ -159,7 +159,7 @@ L_01B7:
     VMJump L_02C8
 
 L_0209:
-    VMStackPushFlag EVENT_FLAG_0x01b0
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_2
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x4000
@@ -199,7 +199,7 @@ L_02A0:
     CallTrainerLose
 
 L_02A2:
-    FlagSet EVENT_FLAG_0x01b2
+    FlagSet EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_4
     // "Hey! I'm so glad we were able\nto trade Pokémon and have a battle!"
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown2_Text_HeyImGladWe, 0, 0
     LastKeyWait
@@ -254,7 +254,7 @@ L_02E2:
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown2_Text_AmbipomKnowsNastyPlot, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01af
+    FlagSet EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_1
     WorkSetConst EVENT_WORK_0x4000, 1
     VMJump L_0381
 
@@ -313,7 +313,7 @@ L_03AB:
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown2_Text_AlakazamKnowsPsychoCut, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01b0
+    FlagSet EVENT_FLAG_ACCUMULA_TOWN_2_LASS_TRADE_DIANA_STEP_2
     WorkSetConst EVENT_WORK_0x4000, 1
     VMJump L_044A
 

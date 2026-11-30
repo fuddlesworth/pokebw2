@@ -13,7 +13,7 @@ OpelucidCity2_Init_SetFlag:
     VMHalt
 
 OpelucidCity2_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40d9
+    VMStackPush EVENT_WORK_OPELUCID_CITY_2_DRAYDEN_STORY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_003B
@@ -56,7 +56,7 @@ OpelucidCity2_Init_DraydenStory:
     // "Boom![f000]븁\u0000"
     ScreamMessage OpelucidCity2_Text_Boom, 2
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x09f9
+    FlagSet EVENT_FLAG_OPELUCID_CITY_2_DRAYDEN_STORY_ACTIVE
     BGMChangeMap
     SEWait
     ActorCommandExec 0, OpelucidCity2_Movement_DraydenStory_Npc0_5
@@ -74,11 +74,11 @@ OpelucidCity2_Init_DraydenStory:
     SEWait
     ActorWalkRoute 255, 9, 14, 0, 8, 0
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40d9, 2
-    FlagSet EVENT_FLAG_0x0320
-    FlagReset EVENT_FLAG_0x031a
-    FlagReset EVENT_FLAG_0x040a
-    WorkSetConst EVENT_WORK_0x40d7, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_2_DRAYDEN_STORY_STATE, 2
+    FlagSet EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_ICE_WORLD_ACTOR
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE, 1
     RTReserveScript 21
     WorkSetConst 0x8020, 0
     GameGetVersion 0x8020

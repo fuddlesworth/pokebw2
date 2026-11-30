@@ -12,7 +12,7 @@ PlasmaFrigate17_Init_IntruderWarning:
     InfoMessage PlasmaFrigate17_Text_WarningWarningIntrudersVessel, 2
     LastKeyWait
     InfoMessageClose
-    WorkSetConst EVENT_WORK_0x4149, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_INTRUDER_WARNING_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

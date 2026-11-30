@@ -9,7 +9,7 @@
 StrangeHouse3_Trigger_DarkDream:
     ActorsPauseAll
     VMSleep 16
-    FlagReset EVENT_FLAG_0x0382
+    FlagReset EVENT_FLAG_STRANGE_HOUSE_HIDE_DARK_DREAM_LASS
     ActorAdd 0
     ActorCommandExec 0, StrangeHouse3_Movement_DarkDream_Lass_1
     ActorCommandWait
@@ -21,8 +21,8 @@ StrangeHouse3_Trigger_DarkDream:
     ActorCommandExec 0, StrangeHouse3_Movement_DarkDream_Lass_2
     ActorCommandWait
     ActorDelete 0
-    FlagSet EVENT_FLAG_0x0382
-    WorkSetConst EVENT_WORK_0x4075, 1
+    FlagSet EVENT_FLAG_STRANGE_HOUSE_HIDE_DARK_DREAM_LASS
+    WorkSetConst EVENT_WORK_STRANGE_HOUSE_DARK_DREAM_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

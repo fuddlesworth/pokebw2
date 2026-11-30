@@ -32,7 +32,7 @@ CasteliaCity32_Trigger_RoughneckRickyBattle:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity32_Text_ArentOneUsBut, 4, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4147, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE, 1
     TrainerFlagSet TRAINER_ROUGHNECK_RICKY
     ActorCommandExec 4, CasteliaCity32_Movement_RoughneckRickyBattle_Roughneck_3
     VMSleep 8
@@ -47,7 +47,7 @@ CasteliaCity32_Trigger_RoughneckRickyBattle:
 
 CasteliaCity32_Npc_RoughneckWarning:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4147
+    VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FD
@@ -75,7 +75,7 @@ L_0111:
 CasteliaCity32_Npc_DancerJeanPaul:
     ActorsPauseAll
     TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_0x400f
-    VMStackPush EVENT_WORK_0x4147
+    VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014C
@@ -115,7 +115,7 @@ CasteliaCity32_Npc_GuitaristTinaBattle:
     ActorsPauseAll
     TrainerFlagGet TRAINER_GUITARIST_TINA, EVENT_WORK_0x400f
     TrainerFlagGet TRAINER_DANCER_JEAN_PAUL, EVENT_WORK_0x400e
-    VMStackPush EVENT_WORK_0x4147
+    VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CC
@@ -166,7 +166,7 @@ L_020B:
     VMSleep 4
     ActorCommandExec 255, CasteliaCity32_Movement_GuitaristTinaBattle_Player
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x4147, 2
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE, 2
     TrainerFlagSet TRAINER_DANCER_JEAN_PAUL
     VMReturn
 
@@ -183,12 +183,12 @@ L_0265:
     ActorCommandExec 2, CasteliaCity32_Movement_GuitaristTinaBattle_Npc2_2
     ActorCommandWait
     MedalGive 95
-    WorkSetConst EVENT_WORK_0x4147, 3
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE, 3
     TrainerFlagSet TRAINER_GUITARIST_TINA
     VMReturn
 
 L_02AB:
-    VMStackPush EVENT_WORK_0x4147
+    VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F4
@@ -199,7 +199,7 @@ L_02AB:
     VMJump L_0380
 
 L_02F4:
-    VMStackPush EVENT_WORK_0x4147
+    VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_033D
@@ -210,7 +210,7 @@ L_02F4:
     VMJump L_0380
 
 L_033D:
-    VMStackPush EVENT_WORK_0x4147
+    VMStackPush EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0380

@@ -22,7 +22,7 @@
     ScriptEntriesEnd
 
 MusicalTheater_Init_PlaceNpcs:
-    VMStackPush EVENT_WORK_0x4087
+    VMStackPush EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006F
@@ -30,7 +30,7 @@ MusicalTheater_Init_PlaceNpcs:
     VMJump L_008E
 
 L_006F:
-    VMStackPush EVENT_WORK_0x4087
+    VMStackPush EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008E
@@ -99,7 +99,7 @@ L_012E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01C2
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4087, 1
+    WorkSetConst EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE, 1
     // "Oh, you!\nYou remind me of...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_OhRemind, 11, 0, 0
     MessageWindowCloseAll
@@ -185,7 +185,7 @@ L_02BE:
     ActorCommandExec 11, MusicalTheater_Movement_OwnerIntroduction_Gentleman_5
     ActorCommandWait
     ActorSetGPosition 11, 17, 6, 3, 1
-    WorkSetConst EVENT_WORK_0x4087, 2
+    WorkSetConst EVENT_WORK_MUSICAL_THEATER_OWNER_INTRODUCTION_STATE, 2
     VMReturn
 
 L_02FA:
@@ -285,7 +285,7 @@ MusicalTheater_Event_ReturnProps:
     // "I hope you'll be the superstar of a\nnew generation![f000]븁\u0000\nIt's time to play Dress Up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MusicalTheater_Text_HopeYoullSuperstarNew, 11, 0, 0
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x404b, 1
+    WorkSetConst EVENT_WORK_MUSICAL_PROPS_HANDOVER_STATE, 1
     VMCall L_026E
     WorkSetConst 0x8026, 0
     FinishAllEvents
@@ -579,7 +579,7 @@ L_07C8:
 L_07EE:
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x404b, 1
+    WorkSetConst EVENT_WORK_MUSICAL_PROPS_HANDOVER_STATE, 1
     WorkSetConst 0x802b, 0
     FinishAllEvents
     ActorsUnpauseAll

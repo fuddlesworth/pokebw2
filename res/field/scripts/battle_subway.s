@@ -11,7 +11,7 @@
 
 BattleSubway_Init_Load:
     WorkSetConst 0x8021, 0
-    VMStackPush EVENT_WORK_0x4178
+    VMStackPush EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00AF
@@ -226,7 +226,7 @@ BattleSubway_Init_Challenge1:
     ActorsPauseAll
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8026, 0
-    WorkSetConst EVENT_WORK_0x4178, 0
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE, 0
     Tool 310, 0, 0, 32805
     Tool 22, 0x8025, 0, 32806
     VMStackPush 0x8026
@@ -292,7 +292,7 @@ BattleSubway_Init_Challenge2:
     ActorsPauseAll
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8028, 0
-    WorkSetConst EVENT_WORK_0x4178, 0
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE, 0
     Tool 334, 0, 0, 0
     FadeInBlackQ
     FadeWait
@@ -686,7 +686,7 @@ L_0B0F:
     FadeOutBlackQ
     FadeWait
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x4179, 1
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_2_CHALLENGE_REWARD_STATE, 1
     Tool 347, 0, 0, 0
     Tool 202, 1, 0, 0
     MapChangeCore ZONE_BATTLE_SUBWAY_2, 75, 0, 12, 1
@@ -913,7 +913,7 @@ L_0E5A:
     Tool 350, 0, 0, 0
     FadeOutBlackQ
     FadeWait
-    WorkSetConst EVENT_WORK_0x4178, 2
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE, 2
     Tool 347, 0, 0, 0
     Tool 202, 1, 0, 0
     MapChangeCore ZONE_BATTLE_SUBWAY, 7, 0, 4, 0
@@ -942,7 +942,7 @@ L_0ECC:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F45
-    WorkSetConst EVENT_WORK_0x4176, 1
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 1
     Tool 322, 0, 0, 0
     Tool 306, 0, 0, 0
     Tool 347, 0, 0, 0
@@ -1115,7 +1115,7 @@ L_11BC:
     FadeWait
     Tool 347, 0, 0, 0
     Tool 202, 1, 0, 0
-    WorkSetConst EVENT_WORK_0x4178, 2
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE, 2
     MapChangeCore ZONE_BATTLE_SUBWAY, 7, 0, 4, 0
 
 L_11F6:
@@ -1508,7 +1508,7 @@ L_187E:
 
 L_1890:
     WorkSetConst 0x803f, 0
-    WorkSetConst EVENT_WORK_0x4176, 3
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 3
     Tool 310, 0, 0, 32831
     VMStackPush 0x803f
     VMStackPushConst 3
@@ -1541,7 +1541,7 @@ L_1904:
 
 L_1916:
     VMCall L_1619
-    WorkSetConst EVENT_WORK_0x4176, 3
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 3
     VMCall L_16E1
     VMReturn
 

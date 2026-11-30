@@ -51,7 +51,7 @@ TubelineBridge_Npc_NoiseStudy:
     WorkSetConst 0x8024, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4185
+    VMStackPush EVENT_WORK_TUBELINE_BRIDGE_NOISE_STUDY_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x4003
@@ -123,8 +123,8 @@ L_0167:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01CC
-    PokemonPartyGetSpecies EVENT_WORK_0x4185, 0x8021
-    WordSetPokemonSpecies 0, EVENT_WORK_0x4185
+    PokemonPartyGetSpecies EVENT_WORK_TUBELINE_BRIDGE_NOISE_STUDY_STATE, 0x8021
+    WordSetPokemonSpecies 0, EVENT_WORK_TUBELINE_BRIDGE_NOISE_STUDY_STATE
     WorkSetConst 0x8023, 1
 
 L_01CC:
@@ -153,7 +153,7 @@ L_0217:
     VMJump L_0230
 
 L_021D:
-    WordSetPokemonSpecies 0, EVENT_WORK_0x4185
+    WordSetPokemonSpecies 0, EVENT_WORK_TUBELINE_BRIDGE_NOISE_STUDY_STATE
     // "This is what I've discovered.[f000]븁\u0000\nWhen I speak in a low voice,\nI don't mind the train noise.[f000]븁\u0000\nI was the one being noisy, after all...[f000]븁\u0000\nThanks to you and your [f000]ā\u0001\u0000,\nnow I know. Thank you."
     ParentActorMessage MSGFILE_SCRIPT, TubelineBridge_Text_WhatIveDiscoveredWhen, 0, 0
     LastKeyWait
@@ -225,7 +225,7 @@ TubelineBridge_Npc_ThirstyRunner:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03DF
@@ -264,9 +264,9 @@ L_0391:
     ActorCommandExec 255, TubelineBridge_Movement_ThirstyRunner_Player
     ActorCommandWait
     ActorDelete 3
-    WorkSetConst EVENT_WORK_0x4108, 3
-    FlagSet EVENT_FLAG_0x035c
-    FlagReset EVENT_FLAG_0x035d
+    WorkSetConst EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE, 3
+    FlagSet EVENT_FLAG_TUBELINE_BRIDGE_HIDE_THIRSTY_RUNNER
+    FlagReset EVENT_FLAG_VILLAGE_BRIDGE_HIDE_THIRSTY_RUNNER
     VMJump L_03C5
 
 L_03B7:
@@ -288,7 +288,7 @@ L_03D9:
     VMJump L_0400
 
 L_03DF:
-    VMStackPush EVENT_WORK_0x4108
+    VMStackPush EVENT_WORK_THIRSTY_NPC_FRESH_WATER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0400

@@ -125,7 +125,7 @@ Entralink_Init_FirstVisit:
     MedalDiscover 225
     MedalDiscover 229
     MedalDiscover 227
-    WorkSetConst EVENT_WORK_0x404d, 1
+    WorkSetConst EVENT_WORK_ENTRALINK_VISIT_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -187,7 +187,7 @@ Entralink_Init_ReturnPassA:
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_GoAheadReceiveTalk, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x404d, 4
+    WorkSetConst EVENT_WORK_ENTRALINK_VISIT_STATE, 4
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -224,7 +224,7 @@ Entralink_Init_ReturnPassB:
     ActorMessage MSGFILE_SCRIPT, Entralink_Text_GoAheadReceiveTalk, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x404d, 4
+    WorkSetConst EVENT_WORK_ENTRALINK_VISIT_STATE, 4
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -242,7 +242,7 @@ Entralink_Init_PassPower:
     SystemMessage Entralink_Text_CanUsePassPower, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x404d, 6
+    WorkSetConst EVENT_WORK_ENTRALINK_VISIT_STATE, 6
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -251,7 +251,7 @@ Entralink_Npc_ArtistEntree:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x404d
+    VMStackPush EVENT_WORK_ENTRALINK_VISIT_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0351
@@ -260,7 +260,7 @@ Entralink_Npc_ArtistEntree:
     VMJump L_037C
 
 L_0351:
-    VMStackPush EVENT_WORK_0x404d
+    VMStackPush EVENT_WORK_ENTRALINK_VISIT_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0376

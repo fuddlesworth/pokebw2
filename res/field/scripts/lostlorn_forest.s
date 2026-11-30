@@ -83,7 +83,7 @@ L_0127:
     ActorCommandExec 251, LostlornForest_Movement_BackpackerZoroark_Npc251
     ActorCommandWait
     ActorDelete 251
-    FlagSet EVENT_FLAG_0x03c7
+    FlagSet EVENT_FLAG_LOSTLORN_FOREST_HIDE_ZOROARK_BACKPACKER
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

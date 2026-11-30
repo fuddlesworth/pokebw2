@@ -33,7 +33,7 @@ CasteliaCity19_Npc_ScientistDirector:
     VMJump L_019D
 
 L_0075:
-    VMStackPushFlag EVENT_FLAG_0x00dd
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_19_TALKED_TO_DIRECTOR_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FF
@@ -58,8 +58,8 @@ L_0075:
     LastKeyWait
     MessageWindowCloseAll
     MedalGive 44
-    FlagReset EVENT_FLAG_0x02e0
-    FlagSet EVENT_FLAG_0x00dd
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_UNOVA_DEX_AWARD_PASSERBY
+    FlagSet EVENT_FLAG_CASTELIA_CITY_19_TALKED_TO_DIRECTOR_A
     WorkSetConst EVENT_WORK_0x400a, 1
     VMJump L_00F9
 
@@ -75,7 +75,7 @@ L_00F9:
     VMJump L_019D
 
 L_00FF:
-    VMStackPushFlag EVENT_FLAG_0x00de
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_19_TALKED_TO_DIRECTOR_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0189
@@ -100,8 +100,8 @@ L_00FF:
     LastKeyWait
     MessageWindowCloseAll
     MedalGive 45
-    FlagReset EVENT_FLAG_0x02e1
-    FlagSet EVENT_FLAG_0x00de
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_NATIONAL_DEX_AWARD_PASSERBY
+    FlagSet EVENT_FLAG_CASTELIA_CITY_19_TALKED_TO_DIRECTOR_B
     WorkSetConst EVENT_WORK_0x400a, 1
     VMJump L_0183
 
@@ -159,7 +159,7 @@ CasteliaCity19_Npc_DeveloperMorimoto:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_028A
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ab3
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_MORIMOTO
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_021D
@@ -190,7 +190,7 @@ L_021D:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity19_Text_ThinkAboutBattlesVery, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ab3
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_MORIMOTO
     VMJump L_0284
 
 L_0276:
@@ -203,7 +203,7 @@ L_0284:
     VMJump L_031E
 
 L_028A:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ab3
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_MORIMOTO
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B7
@@ -234,7 +234,7 @@ L_02B7:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity19_Text_ThinkAboutBattlesVery, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ab3
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_MORIMOTO
     VMJump L_031E
 
 L_0310:
@@ -254,7 +254,7 @@ CasteliaCity19_Npc_DeveloperNishino:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03D3
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aca
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_NISHINO
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0366
@@ -285,7 +285,7 @@ L_0366:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity19_Text_AwwwWhatGreatPokemon, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0aca
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_NISHINO
     VMJump L_03CD
 
 L_03BF:
@@ -298,7 +298,7 @@ L_03CD:
     VMJump L_0467
 
 L_03D3:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aca
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_NISHINO
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0400
@@ -329,7 +329,7 @@ L_0400:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity19_Text_AwwwWhatGreatPokemon, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0aca
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_19_DEVELOPER_NISHINO
     VMJump L_0467
 
 L_0459:

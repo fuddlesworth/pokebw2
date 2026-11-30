@@ -25,7 +25,7 @@
     WorkSetConst 0x8023, 0
 
 FloccesyTown_Init_SetNpcPosition:
-    VMStackPush EVENT_WORK_0x40a5
+    VMStackPush EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
@@ -33,10 +33,10 @@ FloccesyTown_Init_SetNpcPosition:
     VMJump L_00B2
 
 L_0083:
-    VMStackPush EVENT_WORK_0x40a5
+    VMStackPush EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40a5
+    VMStackPush EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -73,7 +73,7 @@ L_00F5:
     ActorCommandExec 0, FloccesyTown_Movement_AlderIntro_Npc0_3
     ActorCommandWait
     ActorSetGPosition 0, 113, 2, 669, 1
-    WorkSetConst EVENT_WORK_0x40a5, 1
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -154,7 +154,7 @@ L_0206:
     EvCameraEnd
     ActorCommandExec 0, FloccesyTown_Movement_AlderTalk_Npc0_5
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40a5, 2
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -218,8 +218,8 @@ L_0312:
     BMHndAudioVisualAnimPlay 0x8020, 1
     BMHndAnimWait 0x8020
     BMReleaseHandle 0x8020
-    WorkSetConst EVENT_WORK_0x40a5, 4
-    FlagSet EVENT_FLAG_0x02db
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE, 4
+    FlagSet EVENT_FLAG_FLOCCESY_TOWN_HIDE_ALDER
     VMReturn
 
 FloccesyTown_Trigger_MovePlayerA:
@@ -336,11 +336,11 @@ L_04EE:
     BGMChangeMap
     ActorCommandWait
     ActorDelete 251
-    WorkSetConst EVENT_WORK_0x4153, 2
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_BIANCA_POKEDEX_STATE, 2
     HollowRivalSetValue 3, 0
-    FlagSet EVENT_FLAG_0x02e6
-    FlagSet EVENT_FLAG_0x02e5
-    WorkSetConst EVENT_WORK_0x40a8, 4
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_CGEAR
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_CHEREN_AND_BIANCA
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE, 4
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

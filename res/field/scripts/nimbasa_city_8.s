@@ -14,7 +14,7 @@
     ScriptEntriesEnd
 
 NimbasaCity8_Init_Setup:
-    VMStackPush EVENT_WORK_0x4160
+    VMStackPush EVENT_WORK_NIMBASA_CITY_SETUP_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0043
@@ -34,7 +34,7 @@ L_0045:
     VMJump L_00B5
 
 L_0076:
-    WorkSetConst EVENT_WORK_0x4160, 5
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 5
     WorkSetConst EVENT_WORK_0x4020, 133
     RTCGetTime 0x8008, 0x8009
     VMStackPush 0x8008
@@ -51,7 +51,7 @@ L_00AF:
     VMJump L_00DE
 
 L_00B5:
-    WorkSetConst EVENT_WORK_0x4160, 4
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 4
     WorkSetConst EVENT_WORK_0x4020, 60
     RTCGetTime 0x8008, 0x8009
     VMStackPush 0x8008
@@ -65,23 +65,23 @@ L_00DE:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FF
-    FlagReset EVENT_FLAG_0x028f
-    FlagSet EVENT_FLAG_0x029a
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_EVENT_CROWD
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_VISITORS
     VMJump L_0107
 
 L_00FF:
-    FlagSet EVENT_FLAG_0x028f
-    FlagReset EVENT_FLAG_0x029a
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_EVENT_CROWD
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_VISITORS
 
 L_0107:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ab5
+    VMStackPushFlag EVENT_FLAG_DAILY_NIMBASA_CITY_3_8_SETUP
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0148
     StadiumLoadTrainerTable
     StadiumResetTrainerFlags
     StadiumFreeTrainerTable
-    FlagSet EVENT_FLAG_DAILY_0x0ab5
+    FlagSet EVENT_FLAG_DAILY_NIMBASA_CITY_3_8_SETUP
     WorkSetConst EVENT_WORK_0x416d, 0
     WorkSetConst EVENT_WORK_0x416e, 0
     WorkSetConst EVENT_WORK_0x416f, 0
@@ -96,7 +96,7 @@ NimbasaCity8_Npc_CourtReceptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x4160, 4
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 4
     VMJumpIf CMP_EQ, L_0165
     VMJump L_0198
 
@@ -138,7 +138,7 @@ L_01C5:
 
 NimbasaCity8_Trigger_WarpPad:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4160
+    VMStackPush EVENT_WORK_NIMBASA_CITY_SETUP_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F4
@@ -229,7 +229,7 @@ NimbasaCity8_Npc_RankWaiting:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x4160, 4
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 4
     VMJumpIf CMP_EQ, L_02C7
     VMJump L_02D7
 

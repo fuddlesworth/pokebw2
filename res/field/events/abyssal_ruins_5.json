@@ -890,7 +890,7 @@
         },
         {
             "script": 19,
-            "var": "EVENT_WORK_0x4094",
+            "var": "EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE",
             "value": 0,
             "type": 6,
             "grid": {
@@ -904,7 +904,7 @@
         },
         {
             "script": 19,
-            "var": "EVENT_WORK_0x4094",
+            "var": "EVENT_WORK_ABYSSAL_RUINS_5_WALL_PUZZLE_STATE",
             "value": 1,
             "type": 6,
             "grid": {

@@ -697,7 +697,7 @@
             "model": "OBJ_CODE_115",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0322",
+            "flag": "EVENT_FLAG_ROUTE_13_HIDE_COBALION",
             "script": 5,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -854,7 +854,7 @@
     "triggers": [
         {
             "script": 10860,
-            "var": "EVENT_WORK_0x4132",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_13",
             "value": 1,
             "type": 0,
             "grid": {
@@ -868,7 +868,7 @@
         },
         {
             "script": 4,
-            "var": "EVENT_WORK_0x40db",
+            "var": "EVENT_WORK_ROUTE_13_COBALION_CRY_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -882,7 +882,7 @@
         },
         {
             "script": 4,
-            "var": "EVENT_WORK_0x40db",
+            "var": "EVENT_WORK_ROUTE_13_COBALION_CRY_STATE",
             "value": 0,
             "type": 0,
             "grid": {

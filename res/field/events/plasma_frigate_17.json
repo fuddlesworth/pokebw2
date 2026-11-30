@@ -86,7 +86,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x4149",
+                    "var": "EVENT_WORK_PLASMA_FRIGATE_INTRUDER_WARNING_STATE",
                     "value": 1,
                     "script": 1
                 }

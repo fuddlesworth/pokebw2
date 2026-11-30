@@ -24,7 +24,7 @@
 NimbasaCity17_Init_Setup:
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
-    VMStackPushFlag EVENT_FLAG_0x0179
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_17_COASTER_TRAINERS_BEATEN_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0075
@@ -35,7 +35,7 @@ L_0075:
     WorkSetConst 0x8020, 0
 
 L_007B:
-    VMStackPushFlag EVENT_FLAG_0x017a
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_17_COASTER_TRAINERS_BEATEN_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009A
@@ -50,14 +50,14 @@ L_00A0:
     VMHalt
 
 NimbasaCity17_Init_PlaceNpcs:
-    VMStackPushFlag EVENT_FLAG_0x0179
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_17_COASTER_TRAINERS_BEATEN_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C7
     ActorSetGPosition 1, 17, 2, 17, 2
 
 L_00C7:
-    VMStackPushFlag EVENT_FLAG_0x017a
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_17_COASTER_TRAINERS_BEATEN_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E6
@@ -127,12 +127,12 @@ L_0179:
     VMHalt
 
 L_018B:
-    FlagReset EVENT_FLAG_0x037f
+    FlagReset EVENT_FLAG_NIMBASA_CITY_17_HIDE_RICH_BOY
     ActorAdd 1
     VMReturn
 
 L_0195:
-    FlagReset EVENT_FLAG_0x0380
+    FlagReset EVENT_FLAG_NIMBASA_CITY_17_HIDE_LADY
     ActorAdd 0
     VMReturn
 
@@ -259,7 +259,7 @@ L_02E2:
     VMJump L_032B
 
 L_0325:
-    FlagSet EVENT_FLAG_0x037f
+    FlagSet EVENT_FLAG_NIMBASA_CITY_17_HIDE_RICH_BOY
     CallTrainerLose
 
 L_032B:
@@ -268,7 +268,7 @@ L_032B:
     ActorMessageClose
     ActorCommandExec 1, NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_2
     ActorCommandWait
-    FlagSet EVENT_FLAG_0x0179
+    FlagSet EVENT_FLAG_NIMBASA_CITY_17_COASTER_TRAINERS_BEATEN_A
     VMReturn
 
 L_0349:
@@ -288,7 +288,7 @@ L_0349:
     VMJump L_0392
 
 L_038C:
-    FlagSet EVENT_FLAG_0x0380
+    FlagSet EVENT_FLAG_NIMBASA_CITY_17_HIDE_LADY
     CallTrainerLose
 
 L_0392:
@@ -297,7 +297,7 @@ L_0392:
     ActorMessageClose
     ActorCommandExec 0, NimbasaCity17_Movement_CoasterTrainerBattles_RichBoy_2
     ActorCommandWait
-    FlagSet EVENT_FLAG_0x017a
+    FlagSet EVENT_FLAG_NIMBASA_CITY_17_COASTER_TRAINERS_BEATEN_B
     VMReturn
 
 NimbasaCity17_Movement_CoasterRideIntro_Player_1:
@@ -351,7 +351,7 @@ NimbasaCity17_Npc_Lady:
 
 NimbasaCity17_Npc_GymLeaderFan:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01cb
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_17_TALKED_TO_GYM_LEADER_FAN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0453
@@ -380,8 +380,8 @@ L_0453:
     ParentActorMessage MSGFILE_SCRIPT, NimbasaCity17_Text_HearGymLeaderLikes, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01cb
-    FlagSet EVENT_FLAG_0x029d
+    FlagSet EVENT_FLAG_NIMBASA_CITY_17_TALKED_TO_GYM_LEADER_FAN
+    FlagSet EVENT_FLAG_NIMBASA_CITY_2_HIDE_CHALLENGER
 
 L_049B:
     FinishAllEvents

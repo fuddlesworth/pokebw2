@@ -20,7 +20,7 @@
     WorkSetConst 0x8024, 0
 
 PinwheelForest2_Init_SetRivalValue:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0065
@@ -107,11 +107,11 @@ PinwheelForest2_Trigger_GormCheren:
     ActorDelete 21
     ActorDelete 251
     ActorDelete 24
-    WorkSetConst EVENT_WORK_0x4111, 1
-    FlagSet EVENT_FLAG_0x038c
-    FlagSet EVENT_FLAG_0x03e7
+    WorkSetConst EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE, 1
+    FlagSet EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_CHEREN_SCENE
+    FlagSet EVENT_FLAG_PINWHEEL_FOREST_2_HIDE_LEGENDARY_POKEMON
     HollowRivalSetValue 2, 0
-    FlagReset EVENT_FLAG_0x03e8
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_GYM_HIDE_CHEREN
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -143,17 +143,17 @@ PinwheelForest2_Event_CherenMeeting:
     WordSetPlayerName 0
     WordSetLoadRivalName 1
     WorkSetConst 0x8008, 5
-    WorkAdd 0x8008, EVENT_WORK_0x418a
+    WorkAdd 0x8008, EVENT_WORK_PINWHEEL_FOREST_2_CHEREN_MEETING_COUNTER
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     ActorMessage MSGFILE_SCRIPT, 0x8008, 254, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x418a
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_CHEREN_MEETING_COUNTER
     VMStackPushConst 4
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0263
-    WorkAdd EVENT_WORK_0x418a, 1
+    WorkAdd EVENT_WORK_PINWHEEL_FOREST_2_CHEREN_MEETING_COUNTER, 1
 
 L_0263:
     FinishAllEvents
@@ -186,7 +186,7 @@ L_02B4:
     ActorCommandWait
 
 L_02D1:
-    VMStackPushFlag EVENT_FLAG_0x0197
+    VMStackPushFlag EVENT_FLAG_PINWHEEL_FOREST_2_SEEN_CHEREN_MEETING
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F6
@@ -233,7 +233,7 @@ L_0342:
     VMStackPop 0x8002
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0197
+    FlagSet EVENT_FLAG_PINWHEEL_FOREST_2_SEEN_CHEREN_MEETING
     WorkSetConst EVENT_WORK_0x400f, 0
     VMJump L_03D6
 
@@ -362,7 +362,7 @@ PinwheelForest2_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nA forest is likely to contain many\nwell-hidden items![f000]븁\u0000\nThey may be hard to find,\nso look carefully!"
     MessagePlaceSign PinwheelForest2_Text_TrainerTipsForestLikely, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a67
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_PINWHEEL_FOREST_2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -414,7 +414,7 @@ PinwheelForest2_Movement_GormCheren_Player_2:
 
 PinwheelForest2_Npc_ScientistHabitat:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01d6
+    VMStackPushFlag EVENT_FLAG_PINWHEEL_FOREST_2_TALKED_TO_HABITAT_SCIENTIST
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0694
@@ -450,7 +450,7 @@ PinwheelForest2_Npc_ScientistHabitat:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01d6
+    FlagSet EVENT_FLAG_PINWHEEL_FOREST_2_TALKED_TO_HABITAT_SCIENTIST
     // "Finding the Pokémon that can\nonly be found in the rustling grass[f000]븀\u0000\nis really amazing!"
     ParentActorMessage MSGFILE_SCRIPT, PinwheelForest2_Text_FindingPokemonCanOnly, 0, 0
     LastKeyWait

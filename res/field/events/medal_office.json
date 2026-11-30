@@ -164,7 +164,7 @@
             "model": "OBJ_CODE_360",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03f6",
+            "flag": "EVENT_FLAG_MEDAL_OFFICE_HIDE_MEDAL_LEGEND",
             "script": 10,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -186,12 +186,12 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x409e",
+                    "var": "EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE",
                     "value": 2,
                     "script": 1
                 },
                 {
-                    "var": "EVENT_WORK_0x409e",
+                    "var": "EVENT_WORK_MEDAL_OFFICE_CEREMONY_STATE",
                     "value": 4,
                     "script": 2
                 }

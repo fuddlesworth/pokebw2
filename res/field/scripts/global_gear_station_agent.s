@@ -34,7 +34,7 @@
 GearStationAgent_Global_InitSetPosition:
     Tool 0, 0, 0, 32800
     Tool 18, 0x8020, 0, 0
-    WorkCmpConst EVENT_WORK_0x4176, 1
+    WorkCmpConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 1
     VMJumpIf CMP_EQ, L_009F
     VMJump L_01FE
 
@@ -106,7 +106,7 @@ L_01CA:
     VMJump L_01F2
 
 L_01DC:
-    WorkSetConst EVENT_WORK_0x4176, 4
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
     VMCall L_2F21
     Tool 201, 3, 0, 0
 
@@ -117,12 +117,12 @@ L_01F8:
     VMJump L_0229
 
 L_01FE:
-    WorkCmpConst EVENT_WORK_0x4176, 4
+    WorkCmpConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
     VMJumpIf CMP_EQ, L_0211
     VMJump L_0229
 
 L_0211:
-    WorkSetConst EVENT_WORK_0x4176, 4
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
     VMCall L_2F21
     VMCall L_32B0
     VMJump L_0229
@@ -133,7 +133,7 @@ L_0229:
 GearStationAgent_Global_InitSetup:
     Tool 0, 0, 0, 32800
     Tool 18, 0x8020, 0, 0
-    WorkCmpConst EVENT_WORK_0x4176, 1
+    WorkCmpConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 1
     VMJumpIf CMP_EQ, L_0252
     VMJump L_0399
 
@@ -201,7 +201,7 @@ L_0365:
     VMJump L_038D
 
 L_0377:
-    WorkSetConst EVENT_WORK_0x4176, 4
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
     VMCall L_2F21
     Tool 201, 3, 0, 0
 
@@ -212,12 +212,12 @@ L_0393:
     VMJump L_03C4
 
 L_0399:
-    WorkCmpConst EVENT_WORK_0x4176, 4
+    WorkCmpConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
     VMJumpIf CMP_EQ, L_03AC
     VMJump L_03C4
 
 L_03AC:
-    WorkSetConst EVENT_WORK_0x4176, 4
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
     VMCall L_2F21
     VMCall L_32B0
     VMJump L_03C4
@@ -1384,7 +1384,7 @@ L_15FA:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1661
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4176, 1
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 1
     Tool 322, 0, 0, 0
     Tool 306, 0, 0, 0
     FreeWork
@@ -1426,7 +1426,7 @@ GearStationAgent_Global_SaveGame:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_16FF
-    WorkSetConst EVENT_WORK_0x4176, 1
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 1
     FadeEx 3, 0, 16, 2
     FadeExWait
     GameCommDisconnect 0x8022
@@ -1960,28 +1960,28 @@ L_1ED3:
     VMReturn
 
 L_1EDD:
-    WorkSetConst EVENT_WORK_0x4176, 0
-    WorkSetConst EVENT_WORK_0x4178, 0
-    WorkSetConst EVENT_WORK_0x4179, 0
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 0
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE, 0
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_2_CHALLENGE_REWARD_STATE, 0
     Tool 5, 0, 0, 0
-    FlagSet EVENT_FLAG_0x0265
-    FlagSet EVENT_FLAG_0x025c
+    FlagSet EVENT_FLAG_HIDE_GEAR_STATION_PASSERBY
+    FlagSet EVENT_FLAG_HIDE_BATTLE_SUBWAY_WORKER
     FlagSet EVENT_FLAG_0x025d
     VMReturn
 
 L_1F07:
-    WorkSetConst EVENT_WORK_0x4176, 4
-    WorkSetConst EVENT_WORK_0x4178, 1
-    FlagSet EVENT_FLAG_0x0265
-    FlagSet EVENT_FLAG_0x025c
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE, 1
+    FlagSet EVENT_FLAG_HIDE_GEAR_STATION_PASSERBY
+    FlagSet EVENT_FLAG_HIDE_BATTLE_SUBWAY_WORKER
     FlagSet EVENT_FLAG_0x025d
     VMReturn
 
 L_1F21:
-    WorkSetConst EVENT_WORK_0x4176, 4
-    WorkSetConst EVENT_WORK_0x4178, 2
-    FlagSet EVENT_FLAG_0x0265
-    FlagSet EVENT_FLAG_0x025c
+    WorkSetConst EVENT_WORK_GEAR_STATION_2_TRAIN_STATE, 4
+    WorkSetConst EVENT_WORK_BATTLE_SUBWAY_CHALLENGE_STATE, 2
+    FlagSet EVENT_FLAG_HIDE_GEAR_STATION_PASSERBY
+    FlagSet EVENT_FLAG_HIDE_BATTLE_SUBWAY_WORKER
     FlagSet EVENT_FLAG_0x025d
     VMReturn
     .balign 4, 0
@@ -3063,7 +3063,7 @@ L_2EBA:
 L_2EE0:
     VMCall L_2E47
     WorkGet 0x8021, 0x8010
-    FlagReset EVENT_FLAG_0x0265
+    FlagReset EVENT_FLAG_HIDE_GEAR_STATION_PASSERBY
     Tool 25, 0x8021, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 1
@@ -3079,7 +3079,7 @@ L_2F11:
 L_2F21:
     VMCall L_2E47
     WorkGet 0x8021, 0x8010
-    FlagSet EVENT_FLAG_0x0265
+    FlagSet EVENT_FLAG_HIDE_GEAR_STATION_PASSERBY
     Tool 25, 0x8021, 0, 32802
     VMStackPush 0x8022
     VMStackPushConst 1

@@ -29,7 +29,7 @@ Route6_3_Npc_Twins:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x017f
+    VMStackPushFlag EVENT_FLAG_ROUTE_6_3_TALKED_TO_TWINS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B5
@@ -48,7 +48,7 @@ Route6_3_Npc_Twins:
     ParentActorMessage MSGFILE_SCRIPT, Route63_Text_KnowWhatWhenGave, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x017f
+    FlagSet EVENT_FLAG_ROUTE_6_3_TALKED_TO_TWINS
     VMJump L_00C3
 
 L_00B5:

@@ -39,7 +39,7 @@ L_0078:
     MessageWindowCloseAll
     ActorCommandExec 255, Route3_Movement_CallOut_Player
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x417f, 0
+    WorkSetConst EVENT_WORK_ROUTE_3_CALL_OUT_STATE, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -81,7 +81,7 @@ Route3_Sign_TrainerTips:
     // "Trainer Tips!\n[f000]븁\u0000\nTap the yellow button at the top of a\nPC Box to switch to Group Move mode.[f000]븁\u0000\nIt lets you move groups\nof Pokémon in your PC Boxes."
     MessagePlaceSign Route3_Text_TrainerTipsTapYellow, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a6a
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_3
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -194,7 +194,7 @@ L_020B:
 
 Route3_Npc_SchoolKidHabitat:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01d7
+    VMStackPushFlag EVENT_FLAG_ROUTE_3_TALKED_TO_HABITAT_SCHOOL_KID
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F1
@@ -230,7 +230,7 @@ Route3_Npc_SchoolKidHabitat:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01d7
+    FlagSet EVENT_FLAG_ROUTE_3_TALKED_TO_HABITAT_SCHOOL_KID
     // "Pokémon Trainers sure\nare good at meeting Pokémon."
     ParentActorMessage MSGFILE_SCRIPT, Route3_Text_PokemonTrainersSureGood, 0, 0
     LastKeyWait

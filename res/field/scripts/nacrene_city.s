@@ -26,16 +26,16 @@
     WorkSetConst 0x8022, 0
 
 NacreneCity_Init_Setup:
-    VMStackPushFlag EVENT_FLAG_0x0396
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_HIDE_UXIE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4116
+    VMStackPush EVENT_WORK_NACRENE_CITY_UXIE_APPEARS_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_008D
-    FlagSet EVENT_FLAG_0x0396
-    WorkSetConst EVENT_WORK_0x4116, 1
+    FlagSet EVENT_FLAG_NACRENE_CITY_HIDE_UXIE
+    WorkSetConst EVENT_WORK_NACRENE_CITY_UXIE_APPEARS_STATE, 1
 
 L_008D:
     VMHalt
@@ -203,8 +203,8 @@ NacreneCity_Trigger_UxieAppears:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_029E
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0396
-    WorkSetConst EVENT_WORK_0x4116, 2
+    FlagReset EVENT_FLAG_NACRENE_CITY_HIDE_UXIE
+    WorkSetConst EVENT_WORK_NACRENE_CITY_UXIE_APPEARS_STATE, 2
     PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 0
@@ -256,8 +256,8 @@ NacreneCity_Npc_UxieBattle:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F4
-    FlagSet EVENT_FLAG_0x0396
-    WorkSetConst EVENT_WORK_0x4116, 3
+    FlagSet EVENT_FLAG_NACRENE_CITY_HIDE_UXIE
+    WorkSetConst EVENT_WORK_NACRENE_CITY_UXIE_APPEARS_STATE, 3
     ActorDelete 0
     CallWildBattleEnd
     VMJump L_02F6
@@ -272,7 +272,7 @@ L_02F6:
     VMJump L_0317
 
 L_030D:
-    FlagSet EVENT_FLAG_0x018c
+    FlagSet EVENT_FLAG_NACRENE_CITY_UXIE_ENCOUNTERED
     VMJump L_0347
 
 L_0317:

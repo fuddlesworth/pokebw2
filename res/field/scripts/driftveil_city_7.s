@@ -227,7 +227,7 @@ DriftveilCity7_Npc_MoveTutor:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0144
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_7_USED_MOVE_TUTOR
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_040E
@@ -281,7 +281,7 @@ L_038F:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCity7_Text_GladCameGetGood, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0144
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_7_USED_MOVE_TUTOR
     VMJump L_03F4
 
 L_03E6:

@@ -40,7 +40,7 @@ VillageBridge9_Init_Cutscene:
     ActorCommandExec 255, VillageBridge9_Movement_Cutscene_Lady_4
     ActorCommandWait
     MapChangeWarp ZONE_VILLAGE_BRIDGE, 31, 39, 3
-    FlagSet EVENT_FLAG_0x01d2
+    FlagSet EVENT_FLAG_VILLAGE_BRIDGE_9_SEEN_CUTSCENE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

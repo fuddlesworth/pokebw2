@@ -34,12 +34,12 @@ CasteliaCity5_Init_Setup:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00AA
-    FlagReset EVENT_FLAG_0x0302
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
+    FlagReset EVENT_FLAG_CASTELIA_CITY_5_HIDE_TRAIN_NPCS
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AA
-    WorkSetConst EVENT_WORK_0x40c8, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE, 1
 
 L_00AA:
     VMHalt
@@ -78,7 +78,7 @@ CasteliaCity5_Npc_WaitressCasteliacone:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_034C
@@ -90,13 +90,13 @@ CasteliaCity5_Npc_WaitressCasteliacone:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0161
-    VMStackPushFlag EVENT_FLAG_0x0124
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_5_BOUGHT_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014F
     // "Wah ha ha ha![f000]븁\u0000\nThere's a rumor the new Champion\nloves our Casteliacones.[f000]븁\u0000\nAnd suddenly an avalanche of customers\nare screaming for our ice cream![f000]븁\u0000\nI'm screaming for joy! Eeeek!\nIt's the super-popular Casteliacone![f000]븀\u0000\nHow many do you want?"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_WahHaHaHa, 0, 0, 0
-    FlagSet EVENT_FLAG_0x0124
+    FlagSet EVENT_FLAG_CASTELIA_CITY_5_BOUGHT_CASTELIACONE
     VMJump L_015B
 
 L_014F:
@@ -107,13 +107,13 @@ L_015B:
     VMJump L_0196
 
 L_0161:
-    VMStackPushFlag EVENT_FLAG_0x0123
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_5_TALKED_TO_WAITRESS_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018A
     // "Castelia City's Casteliacone\nis the perfect souvenir![f000]븁\u0000\nA while ago, our store\nwas really popular.[f000]븁\u0000\nRecently, however, we don't\nget as many customers as we used to.[f000]븁\u0000\nBut, whining won't accomplish anything.\nI just have to work hard to sell them![f000]븁\u0000\nWell then, how about a Casteliacone?[f000]븁\u0000\nIt's $100.\nWould you like to buy one?"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_CasteliaCitysCasteliaconePerfect, 0, 0, 0
-    FlagSet EVENT_FLAG_0x0123
+    FlagSet EVENT_FLAG_CASTELIA_CITY_5_TALKED_TO_WAITRESS_CASTELIACONE
     VMJump L_0196
 
 L_018A:
@@ -194,7 +194,7 @@ L_028C:
     RTCallGlobal 2801
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_DAILY_0x0ac0
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushFlag EVENT_FLAG_0x0125
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -237,7 +237,7 @@ L_034C:
     MessageWindowCloseAll
 
 L_035C:
-    VMStackPush EVENT_WORK_0x40c8
+    VMStackPush EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CC
@@ -250,15 +250,15 @@ L_035C:
     VMSleep 4
     ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C6
-    WorkSetConst EVENT_WORK_0x40c8, 0
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE, 0
     VMJump L_03CC
 
 L_03C6:
-    WorkSetConst EVENT_WORK_0x40c8, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE, 1
 
 L_03CC:
     FinishAllEvents
@@ -266,7 +266,7 @@ L_03CC:
     VMHalt
 
 CasteliaCity5_Event_ShopSells:
-    FlagReset EVENT_FLAG_0x0303
+    FlagReset EVENT_FLAG_CASTELIA_CITY_5_HIDE_CLERK_PASSERBY
     ActorAdd 1
     ActorWalkRoute 1, 14, 35, 1, 8, 1
     ActorCommandWait
@@ -281,7 +281,7 @@ CasteliaCity5_Event_ShopSells:
     ActorWalkRoute 1, 14, 18, 1, 8, 1
     ActorCommandWait
     ActorDelete 1
-    FlagSet EVENT_FLAG_0x0303
+    FlagSet EVENT_FLAG_CASTELIA_CITY_5_HIDE_CLERK_PASSERBY
     VMReturn
 
 CasteliaCity5_Npc_PokefanMTrain:
@@ -344,7 +344,7 @@ CasteliaCity5_Npc_ClerkLine:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F1
@@ -355,7 +355,7 @@ CasteliaCity5_Npc_ClerkLine:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06DD
-    WorkSetConst EVENT_WORK_0x40c8, 2
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE, 2
     // "The line gets reeeally long!\nBut, it's worth lining up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_LineGetsReeeallyLong, 6, 0, 0
     MessageWindowCloseAll
@@ -458,7 +458,7 @@ CasteliaCity5_Trigger_ClerkLine:
     VMSleep 3
     ActorCommandExec 255, CasteliaCity5_Movement_ClerkF_ClerkF
     ActorCommandWait
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0905
@@ -469,7 +469,7 @@ CasteliaCity5_Trigger_ClerkLine:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08F1
-    WorkSetConst EVENT_WORK_0x40c8, 2
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE, 2
     // "The line gets reeeally long!\nBut, it's worth lining up![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_LineGetsReeeallyLong, 6, 0, 0
     MessageWindowCloseAll
@@ -552,17 +552,17 @@ L_0913:
     VMHalt
 
 CasteliaCity5_Event_BuyCasteliacone:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0ABF
-    VMStackPushFlag EVENT_FLAG_0x0124
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_5_BOUGHT_CASTELIACONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_095F
     // "Wah ha ha ha![f000]븁\u0000\nThere's a rumor the new Champion\nloves our Casteliacones.[f000]븁\u0000\nAnd suddenly an avalanche of customers\nare screaming for our ice cream![f000]븁\u0000\nI'm screaming for joy! Eeeek!\nIt's the super-popular Casteliacone![f000]븀\u0000\nHow many do you want?"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity5_Text_WahHaHaHa, 0, 0, 0
-    FlagSet EVENT_FLAG_0x0124
+    FlagSet EVENT_FLAG_CASTELIA_CITY_5_BOUGHT_CASTELIACONE
     VMJump L_096B
 
 L_095F:
@@ -641,7 +641,7 @@ L_0A61:
     RTCallGlobal 2801
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_DAILY_0x0ac0
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
 
 L_0AA1:
     VMJump L_0AB9
@@ -663,7 +663,7 @@ L_0ABF:
     MessageWindowCloseAll
 
 L_0ACF:
-    VMStackPush EVENT_WORK_0x40c8
+    VMStackPush EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B3F
@@ -676,15 +676,15 @@ L_0ACF:
     VMSleep 4
     ActorCommandExec 6, CasteliaCity5_Movement_WaitressCasteliacone_ClerkM67
     ActorCommandWait
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac0
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_5_CASTELIACONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0B39
-    WorkSetConst EVENT_WORK_0x40c8, 0
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE, 0
     VMJump L_0B3F
 
 L_0B39:
-    WorkSetConst EVENT_WORK_0x40c8, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_5_CLERK_LINE_STATE, 1
 
 L_0B3F:
     VMReturn

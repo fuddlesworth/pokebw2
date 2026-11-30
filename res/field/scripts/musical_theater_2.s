@@ -530,11 +530,11 @@ L_0813:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0875
-    FlagSet EVENT_FLAG_0x026e
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BACKERS_M
     VMJump L_0879
 
 L_0875:
-    FlagReset EVENT_FLAG_0x026e
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BACKERS_M
 
 L_0879:
     MusicalGetAudienceGift 1, 0, 0x8029
@@ -542,11 +542,11 @@ L_0879:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_089D
-    FlagSet EVENT_FLAG_0x026f
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_LASS
     VMJump L_08A1
 
 L_089D:
-    FlagReset EVENT_FLAG_0x026f
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_LASS
 
 L_08A1:
     MusicalGetAudienceGift 2, 0, 0x8029
@@ -554,11 +554,11 @@ L_08A1:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08C5
-    FlagSet EVENT_FLAG_0x0270
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BAKER
     VMJump L_08C9
 
 L_08C5:
-    FlagReset EVENT_FLAG_0x0270
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BAKER
 
 L_08C9:
     MusicalGetAudienceGift 3, 0, 0x8029
@@ -566,11 +566,11 @@ L_08C9:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08ED
-    FlagSet EVENT_FLAG_0x0271
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BREEDER_F
     VMJump L_08F1
 
 L_08ED:
-    FlagReset EVENT_FLAG_0x0271
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BREEDER_F
 
 L_08F1:
     MusicalGetAudienceGift 4, 0, 0x8029
@@ -578,11 +578,11 @@ L_08F1:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0915
-    FlagSet EVENT_FLAG_0x0272
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_HIKER
     VMJump L_0919
 
 L_0915:
-    FlagReset EVENT_FLAG_0x0272
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_HIKER
 
 L_0919:
     MusicalGetAudienceGift 5, 0, 0x8029
@@ -590,11 +590,11 @@ L_0919:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_093D
-    FlagSet EVENT_FLAG_0x0295
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BATTLE_GIRL
     VMJump L_0941
 
 L_093D:
-    FlagReset EVENT_FLAG_0x0295
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_BATTLE_GIRL
 
 L_0941:
     MusicalGetAudienceGift 6, 0, 0x8029
@@ -602,11 +602,11 @@ L_0941:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0965
-    FlagSet EVENT_FLAG_0x0296
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_CLERK_F
     VMJump L_0969
 
 L_0965:
-    FlagReset EVENT_FLAG_0x0296
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_CLERK_F
 
 L_0969:
     MusicalGetAudienceGift 7, 0, 0x8029
@@ -614,11 +614,11 @@ L_0969:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_098D
-    FlagSet EVENT_FLAG_0x0297
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ROUGHNECK
     VMJump L_0991
 
 L_098D:
-    FlagReset EVENT_FLAG_0x0297
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ROUGHNECK
 
 L_0991:
     MusicalGetAudienceGift 8, 0, 0x8029
@@ -626,11 +626,11 @@ L_0991:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09B5
-    FlagSet EVENT_FLAG_0x0298
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_PSYCHIC_F
     VMJump L_09B9
 
 L_09B5:
-    FlagReset EVENT_FLAG_0x0298
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_PSYCHIC_F
 
 L_09B9:
     MusicalGetAudienceGift 9, 0, 0x8029
@@ -638,11 +638,11 @@ L_09B9:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09DD
-    FlagSet EVENT_FLAG_0x0299
+    FlagSet EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ARTIST
     VMJump L_09E1
 
 L_09DD:
-    FlagReset EVENT_FLAG_0x0299
+    FlagReset EVENT_FLAG_HIDE_MUSICAL_AUDIENCE_ARTIST
 
 L_09E1:
     WorkSetConst 0x8029, 0

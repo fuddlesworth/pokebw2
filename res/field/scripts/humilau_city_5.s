@@ -30,7 +30,7 @@ L_0061:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0156
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_5_RECEIVED_HEART_SCALE_FROM_NURSE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -86,7 +86,7 @@ L_00EA:
     ParentActorMessage MSGFILE_SCRIPT, HumilauCity5_Text_StunfiskLuvdiscBothHave, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0156
+    FlagSet EVENT_FLAG_HUMILAU_CITY_5_RECEIVED_HEART_SCALE_FROM_NURSE
     VMJump L_01AC
 
 L_015B:
@@ -120,7 +120,7 @@ L_01B2:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0156
+    VMStackPushFlag EVENT_FLAG_HUMILAU_CITY_5_RECEIVED_HEART_SCALE_FROM_NURSE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

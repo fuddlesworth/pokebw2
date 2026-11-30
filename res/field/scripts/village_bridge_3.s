@@ -19,7 +19,7 @@
 
 VillageBridge3_Npc_BakerChris:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01c9
+    VMStackPushFlag EVENT_FLAG_VILLAGE_BRIDGE_3_BAKER_CHRIS_STEP_2
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0077
@@ -39,13 +39,13 @@ L_0077:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01DD
-    VMStackPushFlag EVENT_FLAG_0x01c8
+    VMStackPushFlag EVENT_FLAG_VILLAGE_BRIDGE_3_BAKER_CHRIS_STEP_1
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BD
     // "Oh!\nYou're a newcomer, aren't you?[f000]븁\u0000\nThen, let's battle without saying a word!\nAre you ready?"
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge3_Text_OhYoureNewcomerArent, 0, 0
-    FlagSet EVENT_FLAG_0x01c8
+    FlagSet EVENT_FLAG_VILLAGE_BRIDGE_3_BAKER_CHRIS_STEP_1
     VMJump L_00C7
 
 L_00BD:
@@ -107,7 +107,7 @@ L_0117:
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge3_Text_BreadWillHaveTons, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01c9
+    FlagSet EVENT_FLAG_VILLAGE_BRIDGE_3_BAKER_CHRIS_STEP_2
     VMJump L_01AF
 
 L_01AB:
@@ -168,7 +168,7 @@ L_01DD:
     ParentActorMessage MSGFILE_SCRIPT, VillageBridge3_Text_BreadWillHaveTons, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01c9
+    FlagSet EVENT_FLAG_VILLAGE_BRIDGE_3_BAKER_CHRIS_STEP_2
     VMJump L_0275
 
 L_0271:

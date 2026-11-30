@@ -28,7 +28,7 @@
             "model": "OBJ_CODE_351",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0399",
+            "flag": "EVENT_FLAG_ICEBERG_CHAMBER_HIDE_REGICE",
             "script": 6,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

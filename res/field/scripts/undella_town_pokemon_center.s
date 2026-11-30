@@ -13,7 +13,7 @@
 
 UndellaTownPokemonCenter_Npc_VillaPokefan:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0127
+    VMStackPushFlag EVENT_FLAG_UNDELLA_TOWN_POKEMON_CENTER_TALKED_TO_VILLA_POKEFAN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AE
@@ -47,7 +47,7 @@ L_0074:
     ActorMessage MSGFILE_SCRIPT, UndellaTownPokemonCenter_Text_IsntPrismScaleBeautiful, 8, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x0127
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_POKEMON_CENTER_TALKED_TO_VILLA_POKEFAN
     VMJump L_00C2
 
 L_00AE:
@@ -120,7 +120,7 @@ UndellaTownPokemonCenter_Npc_Nurse_2:
 
 UndellaTownPokemonCenter_Npc_FunfestMan:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x099b
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_MAN_UNDELLA_TOWN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E9
@@ -154,7 +154,7 @@ L_01B8:
     ParentActorMessage MSGFILE_SCRIPT, UndellaTownPokemonCenter_Text_HehHehWhatsImportant, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x099b
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_MAN_UNDELLA_TOWN
     VMJump L_01FD
 
 L_01E9:

@@ -227,11 +227,11 @@ L_034D:
     ActorDelete 0
     SEWait
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40b4, 2
-    FlagSet EVENT_FLAG_0x02f4
-    FlagReset EVENT_FLAG_0x02f6
-    WorkSetConst EVENT_WORK_0x40b6, 1
-    FlagSet EVENT_FLAG_0x03dc
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_2_SCIENTIST_ENCOUNTER_STATE, 2
+    FlagSet EVENT_FLAG_CASTELIA_CITY_2_HIDE_COLRESS_PASSERBY
+    FlagReset EVENT_FLAG_ROUTE_4_HIDE_TEAM_PLASMA_TALKERS
+    WorkSetConst EVENT_WORK_ROUTE_4_COLRESS_STATE, 1
+    FlagSet EVENT_FLAG_ROUTE_4_HIDE_BOULDER_WORKERS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -260,7 +260,7 @@ CasteliaCity2_Sign_Casteliacones:
 
 CasteliaCity2_Npc_ArtistFunfest:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0994
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_ARTIST_CASTELIA_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0437
@@ -280,7 +280,7 @@ CasteliaCity2_Npc_ArtistFunfest:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity2_Text_IfKeepBattlingYoull, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0994
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_ARTIST_CASTELIA_CITY
     VMJump L_044B
 
 L_0437:

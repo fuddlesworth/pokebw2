@@ -15,7 +15,7 @@ CelestialTower5_Npc_MaidTammy:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F0
@@ -28,11 +28,11 @@ CelestialTower5_Npc_MaidTammy:
     ParentActorMessage MSGFILE_SCRIPT, CelestialTower5_Text_SeeWeWereThinking, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ee, 5
-    FlagSet EVENT_FLAG_0x0337
-    FlagSet EVENT_FLAG_0x0338
-    FlagSet EVENT_FLAG_0x0339
-    FlagSet EVENT_FLAG_0x033a
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE, 5
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_WAITRESS_JAN
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_3_HIDE_NURSERY_AIDE_ILSE
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_4_HIDE_CLERK_LANA
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_5_HIDE_MAID_TAMMY
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 12
@@ -59,7 +59,7 @@ L_00D6:
     VMJump L_0111
 
 L_00F0:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0111

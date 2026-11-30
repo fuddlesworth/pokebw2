@@ -19,17 +19,17 @@
     WorkSetConst 0x8021, 0
 
 AbyssalRuins7_Init_Setup:
-    VMStackPush EVENT_WORK_0x418f
+    VMStackPush EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005B
-    WorkSetConst EVENT_WORK_0x418f, 4
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 4
 
 L_005B:
     VMHalt
 
 AbyssalRuins7_Init_PlaceActors:
-    VMStackPushFlag EVENT_FLAG_0x00d6
+    VMStackPushFlag EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0088
@@ -40,7 +40,7 @@ L_0088:
     VMHalt
 
 AbyssalRuins7_Init_EnterPlaceSign:
-    VMStackPushFlag EVENT_FLAG_0x00d6
+    VMStackPushFlag EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B5
@@ -53,7 +53,7 @@ L_00B5:
 L_00B7:
     SEPlay SEQ_SE_MESSAGE
     MessagePlaceSignFont4 0x8020, 0
-    VMStackPush EVENT_WORK_0x418f
+    VMStackPush EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00DC

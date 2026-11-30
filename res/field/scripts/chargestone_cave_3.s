@@ -21,7 +21,7 @@ ChargestoneCave3_Npc_Bianca:
 
 ChargestoneCave3_Npc_PokefanNugget:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0128
+    VMStackPushFlag EVENT_FLAG_CHARGESTONE_CAVE_3_TALKED_TO_NUGGET_MAN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
@@ -43,7 +43,7 @@ L_0067:
 
 ChargestoneCave3_Npc_YoungsterNugget:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0128
+    VMStackPushFlag EVENT_FLAG_CHARGESTONE_CAVE_3_TALKED_TO_NUGGET_MAN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008E
@@ -138,7 +138,7 @@ L_0146:
     ActorMessage MSGFILE_SCRIPT, ChargestoneCave3_Text_Nuggetaboutit, 1, 3, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0128
+    FlagSet EVENT_FLAG_CHARGESTONE_CAVE_3_TALKED_TO_NUGGET_MAN
     VMReturn
 
 ChargestoneCave3_Movement_NuggetMan_PokefanM_1:

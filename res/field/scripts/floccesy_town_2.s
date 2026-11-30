@@ -18,7 +18,7 @@ FloccesyTown2_Init_Setup:
     VMHalt
 
 FloccesyTown2_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40a6
+    VMStackPush EVENT_WORK_FLOCCESY_TOWN_2_ALDER_LESSON_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0057
@@ -151,10 +151,10 @@ L_0213:
     ActorMessage MSGFILE_SCRIPT, FloccesyTown2_Text_MeetingPokemonPeopleNever, 2, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40a6, 1
-    WorkSetConst EVENT_WORK_0x40a5, 5
-    FlagReset EVENT_FLAG_0x02da
-    WorkSetConst EVENT_WORK_0x40a3, 3
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_2_ALDER_LESSON_STATE, 1
+    WorkSetConst EVENT_WORK_FLOCCESY_TOWN_ALDER_STATE, 5
+    FlagReset EVENT_FLAG_FLOCCESY_TOWN_HIDE_MR_MEDAL_PASSERBY
+    WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 3
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -209,7 +209,7 @@ FloccesyTown2_Npc_Alder:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C8
-    VMStackPushFlag EVENT_FLAG_0x01ac
+    VMStackPushFlag EVENT_FLAG_FLOCCESY_TOWN_2_TALKED_TO_ALDER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0358
@@ -217,7 +217,7 @@ FloccesyTown2_Npc_Alder:
     VMJump L_03C2
 
 L_0358:
-    VMStackPushFlag EVENT_FLAG_0x01ac
+    VMStackPushFlag EVENT_FLAG_FLOCCESY_TOWN_2_TALKED_TO_ALDER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush 0x8023
@@ -678,8 +678,8 @@ L_0A40:
 L_0A4E:
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01ac
-    FlagSet EVENT_FLAG_0x02ee
+    FlagSet EVENT_FLAG_FLOCCESY_TOWN_2_TALKED_TO_ALDER
+    FlagSet EVENT_FLAG_HIDE_BENGA_ACE_TRAINER
     VMJump L_0A70
 
 L_0A60:
@@ -772,7 +772,7 @@ L_0BB5:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 3
     SEWait
-    FlagSet EVENT_FLAG_0x03e4
+    FlagSet EVENT_FLAG_FLOCCESY_TOWN_2_HIDE_GIFT_POKEMON
     VMJump L_0BDB
 
 L_0BCB:

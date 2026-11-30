@@ -27,11 +27,11 @@ Route1_Init_MemoryLink:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0079
-    VMStackPush EVENT_WORK_0x4136
+    VMStackPush EVENT_WORK_ROUTE_1_BIANCA_BATTLE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0079
-    WorkSetConst EVENT_WORK_0x4136, 1
+    WorkSetConst EVENT_WORK_ROUTE_1_BIANCA_BATTLE_STATE, 1
 
 L_0079:
     VMCall L_0081
@@ -43,7 +43,7 @@ L_0081:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A0
-    WorkSetConst EVENT_WORK_0x4136, 0
+    WorkSetConst EVENT_WORK_ROUTE_1_BIANCA_BATTLE_STATE, 0
 
 L_00A0:
     VMReturn
@@ -77,7 +77,7 @@ Route1_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nMake an effort to talk to all the\npeople you meet during your journey![f000]븁\u0000\nChances are they will have something\nuseful to tell you."
     MessagePlaceSign Route1_Text_TrainerTipsMakeEffort, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a68
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -391,7 +391,7 @@ L_054D:
     ActorCommandWait
     ActorDelete 251
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x4136, 2
+    WorkSetConst EVENT_WORK_ROUTE_1_BIANCA_BATTLE_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

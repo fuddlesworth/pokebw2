@@ -13,7 +13,7 @@
     ScriptEntriesEnd
 
 NuvemaTown_Init_Setup:
-    VMStackPush EVENT_WORK_0x4115
+    VMStackPush EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE
     VMStackPushConst 4
     VMStackCmp CMP_NE
     VMStackPushFlag EVENT_FLAG_0x0960

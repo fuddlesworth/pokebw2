@@ -209,7 +209,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0348",
+            "flag": "EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_GRUNT_BLOCKER",
             "script": 23,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -228,7 +228,7 @@
             "model": "OBJ_CODE_302",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x034a",
+            "flag": "EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_ZINZOLIN",
             "script": 24,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -247,7 +247,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x034c",
+            "flag": "EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_GRUNT_TROUBLES",
             "script": 14,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -554,7 +554,7 @@
         },
         {
             "script": 11,
-            "var": "EVENT_WORK_0x40fa",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_10_PASSWORD_DEVICE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -568,7 +568,7 @@
         },
         {
             "script": 15,
-            "var": "EVENT_WORK_0x4104",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_10_ZINZOLIN_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -582,7 +582,7 @@
         },
         {
             "script": 21,
-            "var": "EVENT_WORK_0x4125",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_COLRESS_CONTINUE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -596,7 +596,7 @@
         },
         {
             "script": 22,
-            "var": "EVENT_WORK_0x4125",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_COLRESS_CONTINUE_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -610,7 +610,7 @@
         },
         {
             "script": 10892,
-            "var": "EVENT_WORK_0x414a",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_1_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -624,7 +624,7 @@
         },
         {
             "script": 10893,
-            "var": "EVENT_WORK_0x414b",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_2_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -638,7 +638,7 @@
         },
         {
             "script": 10894,
-            "var": "EVENT_WORK_0x414c",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_3_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -652,7 +652,7 @@
         },
         {
             "script": 10895,
-            "var": "EVENT_WORK_0x414d",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_4_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -666,7 +666,7 @@
         },
         {
             "script": 10896,
-            "var": "EVENT_WORK_0x414e",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_5_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -696,7 +696,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x4102",
+                    "var": "EVENT_WORK_PLASMA_FRIGATE_10_GRUNT_SPYING_STATE",
                     "value": 1,
                     "script": 13
                 }

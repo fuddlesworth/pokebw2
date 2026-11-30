@@ -12,10 +12,10 @@
     ScriptEntriesEnd
 
 AspertiaCityPokemonCenter_Init_PlaceActors:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x03dd
+    VMStackPushFlag EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -119,10 +119,10 @@ AspertiaCityPokemonCenter_Event_BiancaTutorial:
     SEWait
     FlagReset EVENT_FLAG_0x097e
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40a1, 6
-    FlagSet EVENT_FLAG_0x02dc
-    FlagReset EVENT_FLAG_0x02e8
-    FlagReset EVENT_FLAG_0x02e7
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 6
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_POKEMON_CENTER_HIDE_BIANCA_PASSERBY
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_TWINS_SISTER
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

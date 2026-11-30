@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_295",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02fb",
+            "flag": "EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_ROXIE",
             "script": 3,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -64,7 +64,7 @@
             "model": "OBJ_CODE_358",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02d0",
+            "flag": "EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_GYM_GUIDE",
             "script": 7,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -83,7 +83,7 @@
             "model": "OBJ_CODE_224",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02d1",
+            "flag": "EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_BANDMATE",
             "script": 4,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -136,7 +136,7 @@
     "triggers": [
         {
             "script": 8,
-            "var": "EVENT_WORK_0x40ad",
+            "var": "EVENT_WORK_VIRBANK_CITY_GYM_2_AFTER_GYM_STATE",
             "value": 1,
             "type": 0,
             "grid": {

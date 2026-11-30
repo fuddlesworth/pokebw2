@@ -127,7 +127,7 @@ L_01C7:
 PokestarStudios3_Npc_PolicemanSpecialStars:
     ActorsPauseAll
     WordSetPlayerName 0
-    VMStackPushFlag EVENT_FLAG_0x01ca
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_SEEN_SPECIAL_DAY_SCENE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01FF

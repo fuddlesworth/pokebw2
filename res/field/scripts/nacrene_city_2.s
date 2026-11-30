@@ -33,10 +33,10 @@ NacreneCity2_Init_Unused:
     VMHalt
 
 NacreneCity2_Init_PlaceNpcs:
-    VMStackPush EVENT_WORK_0x407c
+    VMStackPush EVENT_WORK_NACRENE_CITY_FOSSIL_CHOICE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01bf
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_4_RECEIVED_FOSSIL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -44,7 +44,7 @@ NacreneCity2_Init_PlaceNpcs:
     ActorSetGPosition 2, 13, 0, 11, 0
 
 L_00A5:
-    VMStackPushFlag EVENT_FLAG_0x02b7
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C4
@@ -78,7 +78,7 @@ NacreneCity2_Init_Setup:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4046
+    VMStackPush EVENT_WORK_NACRENE_CITY_AFTER_CUTSCENE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x01ef
@@ -87,14 +87,14 @@ NacreneCity2_Init_Setup:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_014F
-    FlagReset EVENT_FLAG_0x02b7
-    WorkSetConst EVENT_WORK_0x4140, 1
+    FlagReset EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
+    WorkSetConst EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE, 1
 
 L_014F:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4046
+    VMStackPush EVENT_WORK_NACRENE_CITY_AFTER_CUTSCENE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x01ef
@@ -103,8 +103,8 @@ L_014F:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_018C
-    FlagSet EVENT_FLAG_0x02b7
-    WorkSetConst EVENT_WORK_0x4140, 2
+    FlagSet EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
+    WorkSetConst EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE, 2
 
 L_018C:
     VMCall L_01DE
@@ -136,13 +136,13 @@ L_01DE:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4046
+    VMStackPush EVENT_WORK_NACRENE_CITY_AFTER_CUTSCENE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0211
-    FlagSet EVENT_FLAG_0x02b7
-    WorkSetConst EVENT_WORK_0x4140, 0
+    FlagSet EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
+    WorkSetConst EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE, 0
 
 L_0211:
     VMReturn
@@ -152,20 +152,20 @@ L_0213:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4046
+    VMStackPush EVENT_WORK_NACRENE_CITY_AFTER_CUTSCENE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_025D
-    VMStackPushFlag EVENT_FLAG_0x02b7
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0253
     ActorDelete 9
 
 L_0253:
-    FlagSet EVENT_FLAG_0x02b7
-    WorkSetConst EVENT_WORK_0x4140, 0
+    FlagSet EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
+    WorkSetConst EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE, 0
 
 L_025D:
     VMReturn
@@ -208,7 +208,7 @@ L_02C7:
 
 NacreneCity2_Init_LenoraBurghCutscene:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x02b7
+    FlagReset EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
     ActorWalkRoute 255, 12, 6, 0, 8, 1
     ActorCommandWait
     ActorAdd 9
@@ -244,9 +244,9 @@ NacreneCity2_Event_AfterCutscene:
     VMSleep 8
     ActorDelete 9
     SEWait
-    WorkSetConst EVENT_WORK_0x4140, 3
-    WorkSetConst EVENT_WORK_0x4046, 1
-    FlagSet EVENT_FLAG_0x02b7
+    WorkSetConst EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE, 3
+    WorkSetConst EVENT_WORK_NACRENE_CITY_AFTER_CUTSCENE, 1
+    FlagSet EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -316,7 +316,7 @@ L_0496:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01bd
+    FlagSet EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE
     WorkSetConst 0x8025, 1
     VMJump L_0503
 
@@ -350,7 +350,7 @@ L_051C:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01bd
+    FlagSet EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE
     WorkSetConst 0x8025, 1
     VMJump L_0589
 
@@ -388,7 +388,7 @@ L_05D6:
     // "Hawes: Dear![f000]븁\u0000\nSuddenly interrupting my tours\nwill surprise the patrons.[f000]븁\u0000\nOh, and you haven't even\nintroduced yourself yet, have you?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_HawesDearSuddenlyInterrupting, 2, 0, 0
     MessageWindowCloseAll
-    VMStackPushFlag EVENT_FLAG_0x01bd
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_FOSSIL_CHOICE_MADE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0613
@@ -439,7 +439,7 @@ L_061F:
     ActorMessage MSGFILE_SCRIPT, NacreneCity2_Text_LibraryNextRoomBeyond, 2, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x407c, 1
+    WorkSetConst EVENT_WORK_NACRENE_CITY_FOSSIL_CHOICE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -471,7 +471,7 @@ NacreneCity2_Npc_Guide:
 
 NacreneCity2_Npc_ScientistM:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01bf
+    VMStackPushFlag EVENT_FLAG_NACRENE_CITY_4_RECEIVED_FOSSIL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0782

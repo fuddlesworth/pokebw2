@@ -36,7 +36,7 @@
     ScriptEntriesEnd
 
 RoyalUnova_Init_SetActorPosition:
-    VMStackPush EVENT_WORK_0x417b
+    VMStackPush EVENT_WORK_ROYAL_UNOVA_DEPARTURE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0099
@@ -141,13 +141,13 @@ RoyalUnova_Npc_CabinHint:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x00e4
+    VMStackPushFlag EVENT_FLAG_ROYAL_UNOVA_HEARD_CABIN_HINT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0252
     // "There are a lot of cabins in this big ship!\nI would like to give you advice 'cause[f000]븀\u0000\nyou need help finding Trainers![f000]븁\u0000\nDo you want to listen to my hint?"
     ParentActorMessage MSGFILE_SCRIPT, RoyalUnova_Text_ThereLotCabinsBig, 0, 0
-    FlagSet EVENT_FLAG_0x00e4
+    FlagSet EVENT_FLAG_ROYAL_UNOVA_HEARD_CABIN_HINT
     VMJump L_025C
 
 L_0252:
@@ -633,7 +633,7 @@ RoyalUnova_Event_DepartToCastelia:
     FadeInBlackQ
     FadeWait
     FadeExWait
-    WorkSetConst EVENT_WORK_0x417b, 1
+    WorkSetConst EVENT_WORK_ROYAL_UNOVA_DEPARTURE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -647,7 +647,7 @@ L_083D:
     VMStackPush 0x802f
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_086E
-    WorkSetConst EVENT_WORK_0x417b, 2
+    WorkSetConst EVENT_WORK_ROYAL_UNOVA_DEPARTURE_STATE, 2
 
 L_086E:
     PleasureBoat_Free

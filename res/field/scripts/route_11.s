@@ -16,10 +16,10 @@ Route11_Init_Empty:
     VMHalt
 
 Route11_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40da
+    VMStackPush EVENT_WORK_ROUTE_11_VIRIZION_APPEAR_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0321
+    VMStackPushFlag EVENT_FLAG_ROUTE_11_HIDE_VIRIZION
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -93,7 +93,7 @@ L_0124:
     PVWait
     MessageWaitAdvance
     InfoMessageClose
-    WorkSetConst EVENT_WORK_0x40da, 1
+    WorkSetConst EVENT_WORK_ROUTE_11_VIRIZION_APPEAR_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -114,7 +114,7 @@ Route11_Npc_VirizionBattle:
     VMHalt
 
 L_017A:
-    VMStackPushFlag EVENT_FLAG_0x012c
+    VMStackPushFlag EVENT_FLAG_ROUTE_11_VIRIZION_ENCOUNTERED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AD
@@ -136,9 +136,9 @@ L_01C7:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F8
-    FlagSet EVENT_FLAG_0x0321
-    FlagSet EVENT_FLAG_0x012c
-    WorkSetConst EVENT_WORK_0x40da, 1
+    FlagSet EVENT_FLAG_ROUTE_11_HIDE_VIRIZION
+    FlagSet EVENT_FLAG_ROUTE_11_VIRIZION_ENCOUNTERED
+    WorkSetConst EVENT_WORK_ROUTE_11_VIRIZION_APPEAR_STATE, 1
     ActorDelete 0
     CallWildBattleEnd
     VMJump L_01FA
@@ -153,7 +153,7 @@ L_01FA:
     VMJump L_021B
 
 L_0211:
-    FlagSet EVENT_FLAG_0x012d
+    FlagSet EVENT_FLAG_ROUTE_11_VIRIZION_BATTLE_DONE
     VMJump L_0241
 
 L_021B:
@@ -167,7 +167,7 @@ L_023B:
     VMJump L_0241
 
 L_0241:
-    VMStackPushFlag EVENT_FLAG_0x012d
+    VMStackPushFlag EVENT_FLAG_ROUTE_11_VIRIZION_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025E

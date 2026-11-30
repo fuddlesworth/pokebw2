@@ -50,7 +50,7 @@ L_00B4:
     LastKeyWait
     MessageWindowCloseAll
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x4098, 2
+    WorkSetConst EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE, 2
 
 L_00CC:
     FinishAllEvents
@@ -89,7 +89,7 @@ L_00F4:
     VMJump L_0134
 
 L_012C:
-    WorkSetConst EVENT_WORK_0x4098, 2
+    WorkSetConst EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE, 2
     CallTrainerLose
 
 L_0134:
@@ -97,7 +97,7 @@ L_0134:
     ActorMessage MSGFILE_SCRIPT, UndellaTown3_Text_CynthiaBeyondExpectationWhat, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4098, 3
+    WorkSetConst EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE, 3
     WorkSetConst EVENT_WORK_0x400f, 1
     VMReturn
 
@@ -108,7 +108,7 @@ UndellaTown3_Npc_Cynthia:
     WordSetPlayerName 0
     WorkSetConst 0x8021, 0
     RTCGetSeason 0x8021
-    VMStackPush EVENT_WORK_0x4098
+    VMStackPush EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01BF
@@ -132,7 +132,7 @@ L_01B9:
     VMJump L_044C
 
 L_01BF:
-    VMStackPush EVENT_WORK_0x4098
+    VMStackPush EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackPush EVENT_WORK_0x400f
@@ -150,7 +150,7 @@ L_01F8:
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ab9
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -158,21 +158,21 @@ L_01F8:
     VMStackPush EVENT_WORK_0x4166
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abc
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0254
     // "Cynthia: How terrific to see you again![f000]븁\u0000\nI've got to tell you...\nMy Pokémon are excited to battle yours.[f000]븁\u0000\nWould you care to be my opponent?"
     ActorMessage MSGFILE_SCRIPT, UndellaTown3_Text_CynthiaHowTerrificSee, 1, 0, 0
-    FlagSet EVENT_FLAG_DAILY_0x0abc
+    FlagSet EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_B
     VMJump L_02CE
 
 L_0254:
     VMStackPush EVENT_WORK_0x4166
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abc
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -185,14 +185,14 @@ L_0289:
     VMStackPush EVENT_WORK_0x4166
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abc
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02C2
     // "Cynthia: To live their lives to the\nfullest, people and Pokémon need[f000]븀\u0000\nthe chance to throw themselves into[f000]븀\u0000\nbattle against the fiercest opposition.[f000]븁\u0000\nThat's why I want to battle you.\nHow about it?"
     ActorMessage MSGFILE_SCRIPT, UndellaTown3_Text_CynthiaLiveTheirLives, 1, 0, 0
-    FlagSet EVENT_FLAG_DAILY_0x0abc
+    FlagSet EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_B
     VMJump L_02CE
 
 L_02C2:
@@ -225,7 +225,7 @@ L_0316:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0343
-    FlagSet EVENT_FLAG_DAILY_0x0ab9
+    FlagSet EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_A
     CallTrainerBattleEnd
     VMJump L_0345
 
@@ -274,7 +274,7 @@ L_03BB:
     VMStackPush 0x8021
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ab9
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_TOWN_3_CYNTHIA_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

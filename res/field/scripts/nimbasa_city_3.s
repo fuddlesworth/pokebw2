@@ -14,7 +14,7 @@
     ScriptEntriesEnd
 
 NimbasaCity3_Init_Setup:
-    VMStackPush EVENT_WORK_0x4160
+    VMStackPush EVENT_WORK_NIMBASA_CITY_SETUP_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0043
@@ -34,7 +34,7 @@ L_0045:
     VMJump L_00B5
 
 L_0076:
-    WorkSetConst EVENT_WORK_0x4160, 1
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 1
     WorkSetConst EVENT_WORK_0x4020, 57
     RTCGetTime 0x8008, 0x8009
     VMStackPush 0x8008
@@ -58,7 +58,7 @@ L_00B5:
     VMJump L_0114
 
 L_00D5:
-    WorkSetConst EVENT_WORK_0x4160, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 2
     WorkSetConst EVENT_WORK_0x4020, 58
     RTCGetTime 0x8008, 0x8009
     VMStackPush 0x8008
@@ -75,7 +75,7 @@ L_010E:
     VMJump L_014D
 
 L_0114:
-    WorkSetConst EVENT_WORK_0x4160, 3
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 3
     WorkSetConst EVENT_WORK_0x4020, 59
     RTCGetTime 0x8008, 0x8009
     VMStackPush 0x8008
@@ -93,23 +93,23 @@ L_014D:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016E
-    FlagReset EVENT_FLAG_0x028f
-    FlagSet EVENT_FLAG_0x029a
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_EVENT_CROWD
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_VISITORS
     VMJump L_0176
 
 L_016E:
-    FlagSet EVENT_FLAG_0x028f
-    FlagReset EVENT_FLAG_0x029a
+    FlagSet EVENT_FLAG_NIMBASA_CITY_HIDE_EVENT_CROWD
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_STADIUM_VISITORS
 
 L_0176:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ab5
+    VMStackPushFlag EVENT_FLAG_DAILY_NIMBASA_CITY_3_8_SETUP
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B7
     StadiumLoadTrainerTable
     StadiumResetTrainerFlags
     StadiumFreeTrainerTable
-    FlagSet EVENT_FLAG_DAILY_0x0ab5
+    FlagSet EVENT_FLAG_DAILY_NIMBASA_CITY_3_8_SETUP
     WorkSetConst EVENT_WORK_0x416d, 0
     WorkSetConst EVENT_WORK_0x416e, 0
     WorkSetConst EVENT_WORK_0x416f, 0
@@ -122,7 +122,7 @@ L_01B7:
 
 NimbasaCity3_Trigger_WarpPad:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4160
+    VMStackPush EVENT_WORK_NIMBASA_CITY_SETUP_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01DE
@@ -130,7 +130,7 @@ NimbasaCity3_Trigger_WarpPad:
     VMJump L_020B
 
 L_01DE:
-    VMStackPush EVENT_WORK_0x4160
+    VMStackPush EVENT_WORK_NIMBASA_CITY_SETUP_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0201
@@ -149,7 +149,7 @@ NimbasaCity3_Npc_StadiumReceptionist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x4160, 3
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 3
     VMJumpIf CMP_EQ, L_022C
     VMJump L_025F
 
@@ -170,7 +170,7 @@ L_0259:
     VMJump L_02D2
 
 L_025F:
-    WorkCmpConst EVENT_WORK_0x4160, 1
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 1
     VMJumpIf CMP_EQ, L_0272
     VMJump L_02A5
 
@@ -238,7 +238,7 @@ NimbasaCity3_Npc_Youngster:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x4160, 3
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 3
     VMJumpIf CMP_EQ, L_032F
     VMJump L_033F
 
@@ -248,7 +248,7 @@ L_032F:
     VMJump L_036C
 
 L_033F:
-    WorkCmpConst EVENT_WORK_0x4160, 1
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 1
     VMJumpIf CMP_EQ, L_0352
     VMJump L_0362
 
@@ -272,7 +272,7 @@ NimbasaCity3_Npc_Athlete:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x4160, 3
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 3
     VMJumpIf CMP_EQ, L_0391
     VMJump L_03A1
 
@@ -282,7 +282,7 @@ L_0391:
     VMJump L_03CE
 
 L_03A1:
-    WorkCmpConst EVENT_WORK_0x4160, 1
+    WorkCmpConst EVENT_WORK_NIMBASA_CITY_SETUP_STATE, 1
     VMJumpIf CMP_EQ, L_03B4
     VMJump L_03C4
 

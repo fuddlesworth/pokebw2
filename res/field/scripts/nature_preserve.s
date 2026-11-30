@@ -35,7 +35,7 @@ NaturePreserve_Npc_HaxorusBattle:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007E
-    FlagSet EVENT_FLAG_0x03b2
+    FlagSet EVENT_FLAG_NATURE_PRESERVE_HIDE_HAXORUS
     ActorDelete 1
     CallWildBattleEnd
     VMJump L_0080
@@ -50,7 +50,7 @@ L_0080:
     VMJump L_00A1
 
 L_0097:
-    FlagSet EVENT_FLAG_0x01a4
+    FlagSet EVENT_FLAG_NATURE_PRESERVE_HAXORUS_ENCOUNTERED
     VMJump L_00D1
 
 L_00A1:

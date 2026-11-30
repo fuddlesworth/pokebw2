@@ -29,7 +29,7 @@ Route7_2_Npc_HikerTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0100
+    VMStackPushFlag EVENT_FLAG_ROUTE_7_2_HIKER_TRADE_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007E
@@ -69,7 +69,7 @@ L_007E:
     ActorMessage MSGFILE_SCRIPT, Route72_Text_OhOhWhatCute, 0, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x0100
+    FlagSet EVENT_FLAG_ROUTE_7_2_HIKER_TRADE_DONE
     VMJump L_0129
 
 L_0119:

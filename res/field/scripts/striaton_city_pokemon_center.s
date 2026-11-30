@@ -74,7 +74,7 @@ StriatonCityPokemonCenter_Npc_ShayminFan:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0154
-    VMStackPushFlag EVENT_FLAG_0x017d
+    VMStackPushFlag EVENT_FLAG_STRIATON_CITY_POKEMON_CENTER_TALKED_TO_SHAYMIN_FAN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0106
@@ -103,7 +103,7 @@ L_0106:
     ActorMessage MSGFILE_SCRIPT, StriatonCityPokemonCenter_Text_SinceEarlyTimesSinnoh, 8, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x017d
+    FlagSet EVENT_FLAG_STRIATON_CITY_POKEMON_CENTER_TALKED_TO_SHAYMIN_FAN
 
 L_014E:
     VMJump L_0168

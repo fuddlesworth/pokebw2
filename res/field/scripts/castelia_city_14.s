@@ -85,16 +85,16 @@ CasteliaCity14_Npc_ClerkArtist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aab
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_14_CLERK_ARTIST_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D5
-    Random EVENT_WORK_0x417d, 16
-    FlagSet EVENT_FLAG_DAILY_0x0aab
+    Random EVENT_WORK_CASTELIA_CITY_14_CLERK_ARTIST_STATE, 16
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_14_CLERK_ARTIST_A
 
 L_00D5:
-    WordSetPokemonTypeName 0, EVENT_WORK_0x417d
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aac
+    WordSetPokemonTypeName 0, EVENT_WORK_CASTELIA_CITY_14_CLERK_ARTIST_STATE
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_14_CLERK_ARTIST_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CA
@@ -131,10 +131,10 @@ L_017C:
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
     PokemonPartyGetTypes 0x8023, 0x8024, 0x8020
-    VMStackPush EVENT_WORK_0x417d
+    VMStackPush EVENT_WORK_CASTELIA_CITY_14_CLERK_ARTIST_STATE
     VMStackPush 0x8023
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x417d
+    VMStackPush EVENT_WORK_CASTELIA_CITY_14_CLERK_ARTIST_STATE
     VMStackPush 0x8024
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -242,7 +242,7 @@ L_036E:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity14_Text_AwwBestPleaseCome, 1, 2, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_DAILY_0x0aac
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_14_CLERK_ARTIST_B
     VMJump L_0398
 
 L_0388:

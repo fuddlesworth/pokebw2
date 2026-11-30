@@ -68,9 +68,9 @@ NsCastle3_Init_NStory:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    WorkSetConst EVENT_WORK_0x4113, 2
-    FlagSet EVENT_FLAG_0x019f
-    FlagReset EVENT_FLAG_0x038f
+    WorkSetConst EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE, 2
+    FlagSet EVENT_FLAG_NS_CASTLE_SEEN_N_STORY
+    FlagReset EVENT_FLAG_NS_CASTLE_2_HIDE_N_INTRODUCTION
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -15,14 +15,14 @@ L_0014:
     ObjInitWarpGPosition 6, 65288, 80, 248
     ObjInitWarpGPosition 7, 65288, 80, 232
     ObjInitWarpGPosition 8, 65288, 80, 216
-    FlagSet EVENT_FLAG_0x036b
+    FlagSet EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_B
     VMJump L_0075
 
 L_0053:
     ObjInitWarpGPosition 3, 65288, 80, 248
     ObjInitWarpGPosition 4, 65288, 80, 232
     ObjInitWarpGPosition 5, 65288, 80, 216
-    FlagSet EVENT_FLAG_0x036a
+    FlagSet EVENT_FLAG_VICTORY_ROAD_HIDE_BOULDER_AND_ACE_TRAINERS_A
 
 L_0075:
     VMReturn

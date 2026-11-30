@@ -20,13 +20,13 @@ UndellaBay_Init_WeekdayFlags:
     VMStackPush 0x8023
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad7
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_BAY_JELLICENT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0077
-    FlagReset EVENT_FLAG_0x0387
+    FlagReset EVENT_FLAG_UNDELLA_BAY_HIDE_JELLICENT
     WorkSetConst EVENT_WORK_0x4020, 323
     VMJump L_00BE
 
@@ -37,18 +37,18 @@ L_0077:
     VMStackPush 0x8023
     VMStackPushConst 4
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad7
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_BAY_JELLICENT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00BA
-    FlagReset EVENT_FLAG_0x0387
+    FlagReset EVENT_FLAG_UNDELLA_BAY_HIDE_JELLICENT
     WorkSetConst EVENT_WORK_0x4020, 324
     VMJump L_00BE
 
 L_00BA:
-    FlagSet EVENT_FLAG_0x0387
+    FlagSet EVENT_FLAG_UNDELLA_BAY_HIDE_JELLICENT
 
 L_00BE:
     VMHalt
@@ -100,8 +100,8 @@ L_0166:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0191
-    FlagSet EVENT_FLAG_0x0387
-    FlagSet EVENT_FLAG_DAILY_0x0ad7
+    FlagSet EVENT_FLAG_UNDELLA_BAY_HIDE_JELLICENT
+    FlagSet EVENT_FLAG_DAILY_UNDELLA_BAY_JELLICENT
     ActorDelete 8
     CallWildBattleEnd
     VMJump L_0193
@@ -170,7 +170,7 @@ UndellaBay_Trigger_Xtransceiver:
     CallXTransceiver 8, 0
     FadeInBlackQ
     FadeWait
-    WorkSetConst EVENT_WORK_0x4146, 2
+    WorkSetConst EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

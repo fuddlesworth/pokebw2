@@ -121,7 +121,7 @@
     "triggers": [
         {
             "script": 5,
-            "var": "EVENT_WORK_0x411c",
+            "var": "EVENT_WORK_BRIDGE_GATE_3_BRIDGE_HALTED_STATE",
             "value": 0,
             "type": 0,
             "grid": {

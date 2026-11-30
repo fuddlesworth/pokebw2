@@ -17,10 +17,10 @@ PlasmaFrigate4_Init_Empty:
     VMHalt
 
 PlasmaFrigate4_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40f3
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01ad
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_4_COLRESS_REMATCH_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -29,10 +29,10 @@ PlasmaFrigate4_Init_SetPosition:
     VMJump L_0098
 
 L_0069:
-    VMStackPush EVENT_WORK_0x40f3
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01ad
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_4_COLRESS_REMATCH_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -80,7 +80,7 @@ PlasmaFrigate4_Init_ColressBattle:
     EvCameraRebind
     EvCameraEnd
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40f3, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE, 2
     VMHalt
     .balign 4, 0
 
@@ -184,9 +184,9 @@ L_02C2:
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate4_Text_ButHaveShownPotential, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40f3, 3
-    WorkSetConst EVENT_WORK_0x40f4, 1
-    WorkSetConst EVENT_WORK_0x4125, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE, 3
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_COLRESS_CONTINUE_STATE, 1
     VMReturn
 
 PlasmaFrigate4_Npc_ColressRematch:
@@ -194,7 +194,7 @@ PlasmaFrigate4_Npc_ColressRematch:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f3
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -206,7 +206,7 @@ L_0319:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f3
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -222,7 +222,7 @@ L_0319:
 L_0356:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01ad
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_4_COLRESS_REMATCH_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_040A
@@ -262,8 +262,8 @@ L_03B8:
     ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate4_Text_IfYoudLikePlease, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01ad
-    FlagSet EVENT_FLAG_DAILY_0x0ae9
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_4_COLRESS_REMATCH_DONE
+    FlagSet EVENT_FLAG_DAILY_PLASMA_FRIGATE_COLRESS_BATTLE
     VMJump L_0418
 
 L_040A:

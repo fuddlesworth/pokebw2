@@ -351,7 +351,7 @@
             "model": "OBJ_CODE_WORK_00",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0355",
+            "flag": "EVENT_FLAG_DREAMYARD_HIDE_LATIOS_LATIAS_ACTOR",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -427,7 +427,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x040d",
+            "flag": "EVENT_FLAG_DREAMYARD_HIDE_HIDDEN_ITEM",
             "script": 10,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -503,7 +503,7 @@
     "triggers": [
         {
             "script": 4,
-            "var": "EVENT_WORK_0x410c",
+            "var": "EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -517,7 +517,7 @@
         },
         {
             "script": 5,
-            "var": "EVENT_WORK_0x410c",
+            "var": "EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -531,7 +531,7 @@
         },
         {
             "script": 6,
-            "var": "EVENT_WORK_0x410c",
+            "var": "EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE",
             "value": 2,
             "type": 0,
             "grid": {
@@ -545,7 +545,7 @@
         },
         {
             "script": 7,
-            "var": "EVENT_WORK_0x410c",
+            "var": "EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE",
             "value": 3,
             "type": 0,
             "grid": {
@@ -559,7 +559,7 @@
         },
         {
             "script": 8,
-            "var": "EVENT_WORK_0x410c",
+            "var": "EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE",
             "value": 4,
             "type": 0,
             "grid": {
@@ -573,7 +573,7 @@
         },
         {
             "script": 9,
-            "var": "EVENT_WORK_0x410c",
+            "var": "EVENT_WORK_DREAMYARD_LATIOS_LATIAS_STATE",
             "value": 5,
             "type": 0,
             "grid": {

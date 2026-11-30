@@ -41,8 +41,8 @@ PlasmaFrigate5_Trigger_ZinzolinScene:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    FlagReset EVENT_FLAG_0x0346
-    FlagReset EVENT_FLAG_0x0347
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_ZINZOLIN_SCENE_ACTORS
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_SHADOW_TRIAD_SCENE
     PlayerGetGPosition 0x8022, 0x8023
     BGMPlayPush SEQ_BGM_E_7_SAGE
     ActorCommandExec 4, PlasmaFrigate5_Movement_ZinzolinScene_TeamPlasmaGruntM_1
@@ -180,11 +180,11 @@ L_0242:
     ActorCommandExec 255, PlasmaFrigate5_Movement_ZinzolinScene_Npc251_2
     ActorCommandExec 251, PlasmaFrigate5_Movement_ZinzolinScene_Player_3
     ActorCommandWait
-    FlagSet EVENT_FLAG_0x0346
-    FlagSet EVENT_FLAG_0x0347
-    WorkSetConst EVENT_WORK_0x4100, 2
-    FlagReset EVENT_FLAG_0x0357
-    WorkSetConst EVENT_WORK_0x4106, 4
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_ZINZOLIN_SCENE_ACTORS
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_SHADOW_TRIAD_SCENE
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_5_ZINZOLIN_SCENE_STATE, 2
+    FlagReset EVENT_FLAG_ROUTE_21_HIDE_RIVAL_SCENE
+    WorkSetConst EVENT_WORK_ROUTE_21_GANGPLANK_STATE, 4
     WorkSetConst EVENT_WORK_PLASMA_FRIGATE_LOCATION, 2
     MapReplaceSetEvent 5, 0, 0
     MapReplaceSetEvent 6, 0, 0
@@ -218,7 +218,7 @@ L_038A:
     VMJump L_0398
 
 L_0392:
-    FlagSet EVENT_FLAG_0x0347
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_5_HIDE_SHADOW_TRIAD_SCENE
     CallTrainerLose
 
 L_0398:

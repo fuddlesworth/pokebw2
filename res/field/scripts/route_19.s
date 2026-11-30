@@ -72,15 +72,15 @@ Route19_Trigger_BiancaCapture:
     ActorMessage MSGFILE_SCRIPT, Route19_Text_ByeNowMeetLots, 5, 0, 0
     MessageWindowCloseAll
     VMCall L_0205
-    WorkSetConst EVENT_WORK_0x40a3, 1
-    FlagSet EVENT_FLAG_0x03db
-    FlagReset EVENT_FLAG_0x02e3
-    FlagSet EVENT_FLAG_0x02e8
-    FlagSet EVENT_FLAG_0x02e7
-    FlagReset EVENT_FLAG_0x02e4
-    FlagReset EVENT_FLAG_0x0323
+    WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 1
+    FlagSet EVENT_FLAG_ROUTE_19_HIDE_BIANCA_CAPTURE_SCENE
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_BIANCA_VISIT
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_TWINS_SISTER
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_4_HIDE_LIEPARD_TWINS
     HollowRivalSetValue 4, 0
-    WorkSetConst EVENT_WORK_0x40a1, 8
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE, 8
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -221,8 +221,8 @@ L_037D:
     ActorCommandWait
     BGMChangeMap
     ActorDelete 1
-    WorkSetConst EVENT_WORK_0x40a3, 2
-    FlagSet EVENT_FLAG_0x02e2
+    WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 2
+    FlagSet EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -281,7 +281,7 @@ Route19_Movement_AlderMeeting_Npc1_4:
 
 Route19_Trigger_AlderFarewell:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x02e2
+    FlagReset EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY
     ActorAdd 1
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000![f000]븁\u0000"
@@ -343,8 +343,8 @@ Route19_Trigger_AlderFarewell:
     ActorCommandWait
     BGMChangeMap
     ActorDelete 1
-    WorkSetConst EVENT_WORK_0x40a3, 4
-    FlagSet EVENT_FLAG_0x02e2
+    WorkSetConst EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE, 4
+    FlagSet EVENT_FLAG_ROUTE_19_HIDE_ALDER_PASSERBY
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -372,7 +372,7 @@ Route19_Npc_YoungsterLedge:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0010
+    VMStackPushFlag EVENT_FLAG_ROUTE_19_TALKED_TO_YOUNGSTER_LEDGE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_069F
@@ -383,7 +383,7 @@ Route19_Npc_YoungsterLedge:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0689
-    FlagSet EVENT_FLAG_0x0010
+    FlagSet EVENT_FLAG_ROUTE_19_TALKED_TO_YOUNGSTER_LEDGE
     // "That so...\nWell then, watch me carefully![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Route19_Text_WellThenWatchCarefully, 0, 4, 0
     MessageWindowCloseAll
@@ -485,7 +485,7 @@ Route19_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nMake an effort to talk to all the\npeople you meet during your journey![f000]븁\u0000\nChances are they will have something\nuseful to tell you."
     MessagePlaceSign Route19_Text_TrainerTipsMakeEffort, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a75
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_19
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

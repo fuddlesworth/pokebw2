@@ -30,8 +30,8 @@ ClayTunnel3_Npc_WorkerRideA:
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
-    FlagSet EVENT_FLAG_0x03bc
-    FlagReset EVENT_FLAG_0x03b6
+    FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_A
+    FlagReset EVENT_FLAG_CLAY_TUNNEL_HIDE_WORKER_RIDE_TO_TUNNEL_3A
     RTReserveScript 7
     MapChangeCore ZONE_CLAY_TUNNEL, 16, 0, 7, 1
     VMJump L_0093
@@ -67,8 +67,8 @@ ClayTunnel3_Npc_WorkerRideB:
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
-    FlagSet EVENT_FLAG_0x03bd
-    FlagReset EVENT_FLAG_0x03b5
+    FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_B
+    FlagReset EVENT_FLAG_CLAY_TUNNEL_HIDE_WORKER_RIDE_TO_TUNNEL_3B
     RTReserveScript 7
     MapChangeCore ZONE_CLAY_TUNNEL, 24, 0, 14, 2
     VMJump L_010E
@@ -104,8 +104,8 @@ ClayTunnel3_Npc_WorkerRideC:
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
-    FlagSet EVENT_FLAG_0x03b8
-    FlagReset EVENT_FLAG_0x03b9
+    FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_C
+    FlagReset EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_D
     ActorDelete 9
     ActorAdd 12
     ActorSetGPosition 255, 26, 0, 73, 2
@@ -145,8 +145,8 @@ ClayTunnel3_Npc_WorkerRideD:
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
-    FlagSet EVENT_FLAG_0x03b9
-    FlagReset EVENT_FLAG_0x03b8
+    FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_D
+    FlagReset EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_C
     ActorDelete 12
     ActorAdd 9
     ActorSetGPosition 255, 58, 0, 90, 2
@@ -186,8 +186,8 @@ ClayTunnel3_Npc_WorkerRideE:
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
-    FlagSet EVENT_FLAG_0x03ba
-    FlagReset EVENT_FLAG_0x03bb
+    FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_E
+    FlagReset EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_F
     ActorDelete 10
     ActorAdd 11
     ActorSetGPosition 255, 26, 0, 48, 2
@@ -227,8 +227,8 @@ ClayTunnel3_Npc_WorkerRideF:
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
-    FlagSet EVENT_FLAG_0x03bb
-    FlagReset EVENT_FLAG_0x03ba
+    FlagSet EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_F
+    FlagReset EVENT_FLAG_CLAY_TUNNEL_3_HIDE_WORKER_RIDE_E
     ActorDelete 11
     ActorAdd 10
     ActorSetGPosition 255, 47, 0, 88, 1

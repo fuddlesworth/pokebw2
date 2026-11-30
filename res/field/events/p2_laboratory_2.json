@@ -18,7 +18,7 @@
             "model": "OBJ_CODE_SCIENTIST_M_52",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0290",
+            "flag": "EVENT_FLAG_P2_LABORATORY_2_HIDE_SCIENTIST_DUDLEY",
             "script": 1,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -74,7 +74,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x408f",
+                    "var": "EVENT_WORK_P2_LABORATORY_BATTLE_SCIENTIST_STATE",
                     "value": 1,
                     "script": 4
                 }

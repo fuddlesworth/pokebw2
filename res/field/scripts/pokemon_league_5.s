@@ -13,7 +13,7 @@
     ScriptEntriesEnd
 
 PokemonLeague5_Init_Empty:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
@@ -30,7 +30,7 @@ PokemonLeague5_Init_SetPosition:
     ActorSetGPosition 0, 15, 12, 7, 0
 
 L_0058:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0073
@@ -52,7 +52,7 @@ L_0096:
     ActorSetGPosition 0, 15, 12, 7, 0
 
 L_00A2:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BD
@@ -69,7 +69,7 @@ PokemonLeague5_Npc_ShauntalBattle:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0237
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CC
@@ -77,7 +77,7 @@ PokemonLeague5_Npc_ShauntalBattle:
     // "“There is one man\n  who wanders the world[f000]븀\u0000\n  with a black dragon Pokémon[f000]븀\u0000\n  to pursue ideals...\"[f000]븁\u0000\nThat's part of a novel I'm writing.\nI want to write down the event[f000]븀\u0000\nthat happened on that day...[f000]븁\u0000\nSorry, it has nothing to do with you...\nYou're a challenger, right?[f000]븁\u0000\nI'm the Elite Four's Ghost-type\nPokémon user, Shauntal, and I[f000]븀\u0000\nshall be your opponent.[f000]븁\u0000"
     ActorMessageVersioned 1024, PokemonLeague5_Text_ThereOneManWho_2, PokemonLeague5_Text_ThereOneManWho, 0, 1, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0967
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
@@ -105,16 +105,16 @@ L_015F:
     CallTrainerLose
 
 L_0161:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -135,16 +135,16 @@ L_01C2:
     VMJump L_0231
 
 L_01CC:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -167,7 +167,7 @@ L_0231:
     VMJump L_0426
 
 L_0237:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03C1
@@ -217,7 +217,7 @@ L_02E4:
 
 L_02F0:
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0967
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
@@ -245,16 +245,16 @@ L_0354:
     CallTrainerLose
 
 L_0356:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -275,16 +275,16 @@ L_03B7:
     VMJump L_0426
 
 L_03C1:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

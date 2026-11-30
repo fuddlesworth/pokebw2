@@ -9,13 +9,13 @@
 VillageBridge6_Init_DailyFlags:
     WorkSetConst 0x8020, 0
     Random 0x8020, 3
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac2
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac3
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac4
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_C
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -25,7 +25,7 @@ VillageBridge6_Init_DailyFlags:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_006A
-    FlagSet EVENT_FLAG_DAILY_0x0ac2
+    FlagSet EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_A
     VMJump L_009E
 
 L_006A:
@@ -33,7 +33,7 @@ L_006A:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0087
-    FlagSet EVENT_FLAG_DAILY_0x0ac3
+    FlagSet EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_B
     VMJump L_009E
 
 L_0087:
@@ -41,7 +41,7 @@ L_0087:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_009E
-    FlagSet EVENT_FLAG_DAILY_0x0ac4
+    FlagSet EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_C
 
 L_009E:
     VMHalt
@@ -50,7 +50,7 @@ VillageBridge6_Npc_Woman:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac2
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00CD
@@ -60,7 +60,7 @@ VillageBridge6_Npc_Woman:
     VMJump L_0111
 
 L_00CD:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac3
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F2
@@ -70,7 +70,7 @@ L_00CD:
     VMJump L_0111
 
 L_00F2:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac4
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_C
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0111
@@ -88,7 +88,7 @@ VillageBridge6_Npc_Aide:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac2
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0146
@@ -98,7 +98,7 @@ VillageBridge6_Npc_Aide:
     VMJump L_018A
 
 L_0146:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac3
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016B
@@ -108,7 +108,7 @@ L_0146:
     VMJump L_018A
 
 L_016B:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac4
+    VMStackPushFlag EVENT_FLAG_DAILY_VILLAGE_BRIDGE_6_C
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_018A

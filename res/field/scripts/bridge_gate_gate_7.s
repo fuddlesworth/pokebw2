@@ -60,7 +60,7 @@ BridgeGateGate7_Npc_RoughneckGiveUltraBall:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0181
+    VMStackPushFlag EVENT_FLAG_BRIDGE_GATE_7_RECEIVED_ULTRA_BALL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0126
@@ -83,7 +83,7 @@ BridgeGateGate7_Npc_RoughneckGiveUltraBall:
     ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate7_Text_IfKeepGettingExtra, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0181
+    FlagSet EVENT_FLAG_BRIDGE_GATE_7_RECEIVED_ULTRA_BALL
     VMJump L_0120
 
 L_0112:

@@ -16,7 +16,7 @@
     WorkSetConst 0x8024, 0
 
 CasteliaSewers_Init_Setup:
-    VMStackPush EVENT_WORK_0x40b3
+    VMStackPush EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x0966
@@ -24,7 +24,7 @@ CasteliaSewers_Init_Setup:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0063
-    FlagReset EVENT_FLAG_0x02f3
+    FlagReset EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY
 
 L_0063:
     VMHalt
@@ -149,7 +149,7 @@ L_01F7:
     VMStackPop 0x8000
 
 L_0241:
-    FlagSet EVENT_FLAG_0x02f3
+    FlagSet EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY
     HollowRivalSetValue 1, 2
     VMJump L_0269
 
@@ -213,7 +213,7 @@ L_02D7:
     RTCallGlobal 10536
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagReset EVENT_FLAG_0x02f3
+    FlagReset EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY
     HollowRivalSetValue 1, 3
     ActorAdd 0
     ActorDelete 254
@@ -448,12 +448,12 @@ L_052B:
     ActorDelete 19
     ActorDelete 20
     ActorDelete 21
-    WorkSetConst EVENT_WORK_0x40b3, 1
-    WorkSetConst EVENT_WORK_0x40b2, 3
-    FlagSet EVENT_FLAG_0x02f3
-    FlagSet EVENT_FLAG_0x02f7
-    FlagSet EVENT_FLAG_0x03ed
-    FlagSet EVENT_FLAG_0x02f0
+    WorkSetConst EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE, 3
+    FlagSet EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY
+    FlagSet EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS
+    FlagSet EVENT_FLAG_CASTELIA_SEWERS_HIDE_PERSON_DROPPED_SOMETHING
+    FlagSet EVENT_FLAG_CASTELIA_CITY_3_HIDE_GYM_GUIDE
     HollowRivalSetValue 1, 4
     MedalDiscover 58
     FinishAllEvents

@@ -44,7 +44,7 @@ L_006C:
 FieldMove_Global_StrengthBoulder:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    FlagGet EVENT_FLAG_0x0964, 0x8010
+    FlagGet EVENT_FLAG_STRENGTH_ACTIVE, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -93,7 +93,7 @@ L_00F9:
 
 L_0105:
     WorkSetConst 0x8021, 0
-    FlagSet EVENT_FLAG_0x0964
+    FlagSet EVENT_FLAG_STRENGTH_ACTIVE
     BroadcastGameBeacon 1, 70, 0
     PokemonPartyHasMoveAny 0x8021, 70
     WordSetPartyPokemonName 0, 0x8021
@@ -112,7 +112,7 @@ L_0105:
 
 FieldMove_Global_UseStrength:
     ActorsPauseAll
-    FlagGet EVENT_FLAG_0x0964, 0x8010
+    FlagGet EVENT_FLAG_STRENGTH_ACTIVE, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -121,7 +121,7 @@ FieldMove_Global_UseStrength:
     VMJump L_01A6
 
 L_0173:
-    FlagSet EVENT_FLAG_0x0964
+    FlagSet EVENT_FLAG_STRENGTH_ACTIVE
     BroadcastGameBeacon 1, 70, 0
     WordSetPartyPokemonName 0, 0x8000
     // "[f000]Ă\u0001\u0000 used Strength![f000]븁\u0000"
@@ -477,7 +477,7 @@ FieldMove_Global_SetPokemonName:
 
 FieldMove_Global_UseFlashB:
     ActorsPauseAll
-    FlagGet EVENT_FLAG_0x00d7, 0x8010
+    FlagGet EVENT_FLAG_ABYSSAL_RUINS_WALL_A_MOVED, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -497,7 +497,7 @@ L_0616:
 
 FieldMove_Global_UseStrengthB:
     ActorsPauseAll
-    FlagGet EVENT_FLAG_0x00d6, 0x8010
+    FlagGet EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ

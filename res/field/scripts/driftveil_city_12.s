@@ -34,7 +34,7 @@ DriftveilCity12_Npc_Pokemon:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0140
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_12_TALKED_TO_POKEMON
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00A9
@@ -53,7 +53,7 @@ DriftveilCity12_Npc_Pokemon:
     PVWait
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0140
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_12_TALKED_TO_POKEMON
     VMJump L_00C5
 
 L_00A9:

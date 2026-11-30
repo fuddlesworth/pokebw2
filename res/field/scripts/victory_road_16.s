@@ -84,7 +84,7 @@ L_00E8:
     ActorDelete 251
     SEWait
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x4124, 1
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_16_RIVAL_BATTLE_STATE, 1
     HollowRivalSetValue 1, 38
     FinishAllEvents
     ActorsUnpauseAll

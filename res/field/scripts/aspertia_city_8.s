@@ -22,11 +22,11 @@ AspertiaCity8_Npc_BackersFortuneTelling:
 L_0039:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0115
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_8_FORTUNE_TELLING_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00BD
-    VMStackPush EVENT_WORK_0x40a8
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00A9
@@ -44,7 +44,7 @@ L_0039:
     ParentActorMessage MSGFILE_SCRIPT, AspertiaCity8_Text_UltraBallReallyGood, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0115
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_8_FORTUNE_TELLING_DONE
     VMJump L_00B7
 
 L_00A9:

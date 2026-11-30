@@ -259,7 +259,7 @@
             "model": "OBJ_CODE_86",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02b7",
+            "flag": "EVENT_FLAG_NACRENE_CITY_2_HIDE_PASSERBY",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -326,7 +326,7 @@
     "triggers": [
         {
             "script": 3,
-            "var": "EVENT_WORK_0x407c",
+            "var": "EVENT_WORK_NACRENE_CITY_FOSSIL_CHOICE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -340,7 +340,7 @@
         },
         {
             "script": 18,
-            "var": "EVENT_WORK_0x4140",
+            "var": "EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -366,7 +366,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x4140",
+                    "var": "EVENT_WORK_NACRENE_CITY_LENORA_BURGH_CUTSCENE_STATE",
                     "value": 2,
                     "script": 20
                 }

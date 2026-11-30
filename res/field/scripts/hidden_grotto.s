@@ -163,7 +163,7 @@ HiddenGrotto_Movement_WarpOut_Player:
 
 HiddenGrotto_Event_HiddenPokemonFound:
     ActorsPauseAll
-    FlagSet EVENT_FLAG_0x0a51
+    FlagSet EVENT_FLAG_EXAMINED_ROUTE_5
     JoinAvenueRecordActivity 27
     ActorNew 15, 26, 0, 251, 249, 0
     ActorWalkRoute 251, 14, 14, 1, 8, 1

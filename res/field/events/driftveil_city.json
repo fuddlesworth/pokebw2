@@ -317,7 +317,7 @@
             "model": "OBJ_CODE_WORKER_44",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02cf",
+            "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_GYM_WORKER_CLAY",
             "script": 7,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -336,7 +336,7 @@
             "model": "OBJ_CODE_98",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02c2",
+            "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_EX_TEAM_PLASMA",
             "script": 9,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -355,7 +355,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02c3",
+            "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_TEAM_PLASMA_GRUNT_PASSERBY",
             "script": 2000,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -374,7 +374,7 @@
             "model": "OBJ_CODE_191",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02cb",
+            "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_ROOD",
             "script": 8,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -393,7 +393,7 @@
             "model": "OBJ_CODE_291",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02cc",
+            "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_RIVAL",
             "script": 10,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -412,7 +412,7 @@
             "model": "OBJ_CODE_227",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02cd",
+            "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_CLAY_PASSERBY",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -678,7 +678,7 @@
             "model": "OBJ_CODE_WORKER_44",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02ce",
+            "flag": "EVENT_FLAG_DRIFTVEIL_CITY_HIDE_CONSTRUCTION_WORKER",
             "script": 28,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -894,7 +894,7 @@
     "triggers": [
         {
             "script": 11,
-            "var": "EVENT_WORK_0x40c3",
+            "var": "EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -908,7 +908,7 @@
         },
         {
             "script": 10860,
-            "var": "EVENT_WORK_0x4127",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_02",
             "value": 1,
             "type": 0,
             "grid": {
@@ -922,7 +922,7 @@
         },
         {
             "script": 29,
-            "var": "EVENT_WORK_0x40c3",
+            "var": "EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE",
             "value": 1,
             "type": 0,
             "grid": {
@@ -936,7 +936,7 @@
         },
         {
             "script": 30,
-            "var": "EVENT_WORK_0x40c4",
+            "var": "EVENT_WORK_DRIFTVEIL_CITY_CONSTRUCTION_BLOCK_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -962,7 +962,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x40c3",
+                    "var": "EVENT_WORK_DRIFTVEIL_CITY_TEAM_PLASMA_ARRIVAL_STATE",
                     "value": 4,
                     "script": 14
                 }

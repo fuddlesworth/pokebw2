@@ -12,10 +12,10 @@
     WorkSetConst 0x8022, 0
 
 CelestialTower2_Init_PlaceActors:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x0337
+    VMStackPushFlag EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_WAITRESS_JAN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -30,7 +30,7 @@ CelestialTower2_Npc_JuniperBadgeCheck:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     TrainerCardHasBadge 0x8008, 5
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C0
@@ -48,11 +48,11 @@ CelestialTower2_Npc_JuniperBadgeCheck:
     ParentActorMessage MSGFILE_SCRIPT, CelestialTower2_Text_ProfessorJuniperGivingLucky, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkAdd EVENT_WORK_0x40c2, 1
+    WorkAdd EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE, 1
     VMJump L_0271
 
 L_00C0:
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackPush 0x8008
@@ -136,15 +136,15 @@ L_0210:
 
 L_022C:
     ActorDelete 0
-    WorkAdd EVENT_WORK_0x40c2, 1
-    FlagSet EVENT_FLAG_0x02fe
-    FlagReset EVENT_FLAG_0x0300
+    WorkAdd EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE, 1
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_JUNIPER
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_3_HIDE_JUNIPER
     HollowRivalSetValue 0, 3
     HollowRivalSetValue 1, 18
     VMJump L_0271
 
 L_0250:
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0271
@@ -203,7 +203,7 @@ CelestialTower2_Npc_WaitressJan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03AA
@@ -216,7 +216,7 @@ CelestialTower2_Npc_WaitressJan:
     ParentActorMessage MSGFILE_SCRIPT, CelestialTower2_Text_WinLoseImWaitress, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ee, 2
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE, 2
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 15
@@ -242,7 +242,7 @@ L_03A4:
     VMJump L_03CB
 
 L_03AA:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_03CB

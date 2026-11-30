@@ -60,9 +60,9 @@ L_00D4:
 
 L_00DC:
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40b1, 2
-    FlagSet EVENT_FLAG_0x02ef
-    FlagReset EVENT_FLAG_0x0406
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE, 2
+    FlagSet EVENT_FLAG_CASTELIA_CITY_HIDE_IRIS_PASSERBY
+    FlagReset EVENT_FLAG_CASTELIA_CITY_HIDE_IRIS_CALL_ACTOR
     ActorAdd 12
     ActorDelete 0
     WorkSetConst 0x8023, 0
@@ -90,10 +90,10 @@ CasteliaCity_Trigger_IrisHurry:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 12
     SEWait
-    WorkSetConst EVENT_WORK_0x40b1, 3
-    FlagSet EVENT_FLAG_0x0406
-    FlagReset EVENT_FLAG_0x02f1
-    WorkSetConst EVENT_WORK_0x40b2, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_IRIS_HURRY_STATE, 3
+    FlagSet EVENT_FLAG_CASTELIA_CITY_HIDE_IRIS_CALL_ACTOR
+    FlagReset EVENT_FLAG_CASTELIA_CITY_12_HIDE_IRIS_SEWERS
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_12_IRIS_SEWERS_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -413,7 +413,7 @@ L_0615:
 
 L_0650:
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40e2, 2
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 2
     MedalDiscover 19
     FlagSet EVENT_FLAG_ARRIVED_CASTELIA_CITY
     WorkSetConst 0x8026, 0
@@ -427,13 +427,13 @@ CasteliaCity_Npc_HarlequinHunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 6
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_07E7
     // "Free-for-all! It's the Castelia\nHarlequin Hunt! You haven't visited...[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_FreeAllItsCastelia, 0, 0
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F6
@@ -451,7 +451,7 @@ CasteliaCity_Npc_HarlequinHunt:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity_Text_CasteliaHarlequinHuntWay, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40e2, 6
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 6
     VMJump L_07E1
 
 L_06F6:
@@ -466,7 +466,7 @@ L_0702:
     VMStackPush 0x8028
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0138
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_MEDAL_OFFICE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -480,7 +480,7 @@ L_0750:
     VMStackPush 0x8028
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0139
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_13_STATISTICS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -494,7 +494,7 @@ L_078B:
     VMStackPush 0x8028
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x013a
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_15_COMPANY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

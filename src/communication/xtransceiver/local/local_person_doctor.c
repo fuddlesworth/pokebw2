@@ -474,23 +474,26 @@ static void LocalXtransceiverDoctor_EvaluatePokedex(PokemonDexSave *pokedex, Eve
 
     *award = FALSE;
     // The national Pokédex once the regional one has seen everything
-    if (EventWork_FlagGet(eventWork, EVENT_FLAG_0x008d)) {
+    if (EventWork_FlagGet(eventWork, EVENT_FLAG_UNOVA_POKEDEX_SEEN_ALL)) {
         *startMessage = 2;
         PokemonDex_GetEvaluationParams(pokedex, 3, heapId, &evalMessage, &evalCount, &evalJingle);
     } else {
         *startMessage = 1;
         PokemonDex_GetEvaluationParams(pokedex, 2, heapId, &evalMessage, &evalCount, &evalJingle);
         if (PokemonDex_IsSeenAllUnova(pokedex, heapId)) {
-            EventWork_FlagSet(eventWork, EVENT_FLAG_0x008d);
+            EventWork_FlagSet(eventWork, EVENT_FLAG_UNOVA_POKEDEX_SEEN_ALL);
         }
     }
-    if (PokemonDex_IsSeenAllUnova(pokedex, heapId) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0088)) {
+    if (PokemonDex_IsSeenAllUnova(pokedex, heapId) &&
+        !EventWork_FlagGet(eventWork, EVENT_FLAG_AWARDED_UNOVA_POKEDEX_SEEN)) {
         *award = TRUE;
     }
-    if (PokemonDex_IsCompleteUnova(pokedex, heapId) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x0089)) {
+    if (PokemonDex_IsCompleteUnova(pokedex, heapId) &&
+        !EventWork_FlagGet(eventWork, EVENT_FLAG_AWARDED_UNOVA_POKEDEX_COMPLETE)) {
         *award = TRUE;
     }
-    if (PokemonDex_IsCompleteNational(pokedex) && !EventWork_FlagGet(eventWork, EVENT_FLAG_0x008a)) {
+    if (PokemonDex_IsCompleteNational(pokedex) &&
+        !EventWork_FlagGet(eventWork, EVENT_FLAG_AWARDED_NATIONAL_POKEDEX_COMPLETE)) {
         *award = TRUE;
     }
     if (messageId != NULL) {

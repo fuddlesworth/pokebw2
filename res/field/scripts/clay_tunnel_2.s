@@ -25,8 +25,8 @@ ClayTunnel2_Npc_WorkerRide:
     ActorCommandWait
     SEPlay SEQ_SE_SW_YACONROAD_01
     SEWait
-    FlagSet EVENT_FLAG_0x03b7
-    FlagReset EVENT_FLAG_0x03b4
+    FlagSet EVENT_FLAG_CLAY_TUNNEL_2_HIDE_WORKER_RIDE
+    FlagReset EVENT_FLAG_CLAY_TUNNEL_HIDE_WORKER_RIDE_TO_TUNNEL_2
     RTReserveScript 7
     MapChangeCore ZONE_CLAY_TUNNEL, 27, 0, 38, 2
     VMJump L_007F

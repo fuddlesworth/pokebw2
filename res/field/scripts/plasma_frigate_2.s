@@ -42,7 +42,7 @@ L_0071:
     VMReturn
 
 L_0073:
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0092
@@ -53,7 +53,7 @@ L_0092:
     SetSwitchLightState 0, 1
 
 L_0098:
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B7
@@ -64,7 +64,7 @@ L_00B7:
     SetSwitchLightState 1, 1
 
 L_00BD:
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00DC
@@ -75,7 +75,7 @@ L_00DC:
     SetSwitchLightState 2, 1
 
 L_00E2:
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0101
@@ -166,11 +166,11 @@ L_019F:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
-    FlagSet EVENT_FLAG_0x0343
-    WorkSetConst EVENT_WORK_0x40ff, 1
-    WorkSetConst EVENT_WORK_0x4100, 1
-    WorkSetConst EVENT_WORK_0x40f2, 3
-    FlagSet EVENT_FLAG_0x033e
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_2_HIDE_MULTI_BATTLE_ACTORS
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_7_DISGUISE_SCENE_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_5_ZINZOLIN_SCENE_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE, 3
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_CHEREN_MULTI_BATTLE
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -211,20 +211,20 @@ PlasmaFrigate2_Movement_GruntMultiBattle_Npc0_3:
 
 PlasmaFrigate2_Trigger_SwitchA:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f5, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
     InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -242,16 +242,16 @@ L_0352:
     SEWait
     PlaySwitchAnim 0
     PlaySwitchLightAnim 0
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -270,20 +270,20 @@ L_03AA:
 
 PlasmaFrigate2_Trigger_SwitchB:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f6, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
     InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -301,16 +301,16 @@ L_040E:
     SEWait
     PlaySwitchAnim 1
     PlaySwitchLightAnim 1
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -329,20 +329,20 @@ L_0466:
 
 PlasmaFrigate2_Trigger_SwitchC:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f7, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
     InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -360,16 +360,16 @@ L_04CA:
     SEWait
     PlaySwitchAnim 2
     PlaySwitchLightAnim 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -388,20 +388,20 @@ L_0522:
 
 PlasmaFrigate2_Trigger_SwitchD:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f8, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "From behind the wall,\nyou heard the sound[f000]븀\u0000\nof a barrier being deactivated!"
     InfoMessage PlasmaFrigate2_Text_FromBehindWallHeard, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -419,16 +419,16 @@ L_0586:
     SEWait
     PlaySwitchAnim 3
     PlaySwitchLightAnim 3
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

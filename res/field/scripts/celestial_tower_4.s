@@ -9,10 +9,10 @@
     WorkSetConst 0x8022, 0
 
 CelestialTower4_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 4
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x0339
+    VMStackPushFlag EVENT_FLAG_CELESTIAL_TOWER_4_HIDE_CLERK_LANA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -26,7 +26,7 @@ CelestialTower4_Npc_ClerkLana:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00FF
@@ -39,7 +39,7 @@ CelestialTower4_Npc_ClerkLana:
     ParentActorMessage MSGFILE_SCRIPT, CelestialTower4_Text_PeopleWhoDontGive, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ee, 4
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE, 4
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 17
@@ -65,7 +65,7 @@ L_00F9:
     VMJump L_0120
 
 L_00FF:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 4
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0120

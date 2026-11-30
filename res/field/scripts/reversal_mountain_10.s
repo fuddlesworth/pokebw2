@@ -14,7 +14,7 @@
     WorkSetConst 0x8022, 0
 
 ReversalMountain10_Init_ResetFlag:
-    VMStackPush EVENT_WORK_0x4120
+    VMStackPush EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x0966
@@ -22,8 +22,8 @@ ReversalMountain10_Init_ResetFlag:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_005D
-    WorkSetConst EVENT_WORK_0x4120, 1
-    FlagReset EVENT_FLAG_0x03bf
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 1
+    FlagReset EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING
 
 L_005D:
     VMHalt
@@ -34,7 +34,7 @@ ReversalMountain10_Init_Empty:
 ReversalMountain10_Init_BiancaMeeting:
     ActorsPauseAll
     WordSetPlayerName 0
-    VMStackPushFlag EVENT_FLAG_0x01ab
+    VMStackPushFlag EVENT_FLAG_REVERSAL_MOUNTAIN_SEEN_BIANCA_MEETING
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013C
@@ -77,8 +77,8 @@ L_0094:
     VMStackPop 0x8002
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01ab
-    WorkSetConst EVENT_WORK_0x4121, 1
+    FlagSet EVENT_FLAG_REVERSAL_MOUNTAIN_SEEN_BIANCA_MEETING
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE, 1
     HollowRivalSetValue 1, 20
     VMJump L_01C3
 
@@ -116,8 +116,8 @@ L_0157:
     VMStackPop 0x8000
 
 L_01C3:
-    WorkSetConst EVENT_WORK_0x4120, 2
-    FlagSet EVENT_FLAG_0x03bf
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 2
+    FlagSet EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -139,21 +139,21 @@ ReversalMountain10_Trigger_BiancaLeave:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02BE
-    VMStackPush EVENT_WORK_0x4121
+    VMStackPush EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0241
     // "OK, then![f000]븁\u0000\nI want to do a little more research\nabout where Heatran might be![f000]븁\u0000\nThank you for coming with me!\nBe careful on the rest of your journey![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OkThenWantLittle, 254, 0, 0
-    WorkSetConst EVENT_WORK_0x4120, 3
-    FlagSet EVENT_FLAG_0x03bf
-    FlagReset EVENT_FLAG_0x03c0
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 3
+    FlagSet EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING
+    FlagReset EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_UNDELLA
     VMJump L_0251
 
 L_0241:
     // "Oh, OK![f000]븁\u0000\nI want to do a little more\ninvestigating about Heatran.[f000]븁\u0000\nHeatran is a very rarely seen Pokémon,\nso if I find out more about it,[f000]븀\u0000\nProfessor Juniper will be really happy![f000]븁\u0000\nThanks for helping me!\nBe careful on your journey![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_OhOkWantLittle, 254, 0, 0
-    FlagReset EVENT_FLAG_0x03bf
+    FlagReset EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_BIANCA_MEETING
 
 L_0251:
     MessageWindowCloseAll
@@ -168,7 +168,7 @@ L_0251:
     RTCallGlobal 10536
     VMStackPop 0x8001
     VMStackPop 0x8000
-    VMStackPush EVENT_WORK_0x4120
+    VMStackPush EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_02B8
@@ -230,7 +230,7 @@ L_0355:
     // "Oh! [f000]Ā\u0001\u0000![f000]븁\u0000\nHere! This is the place!\nLet's look around a little![f000]븁\u0000"
     ActorMessageGendered 1024, ReversalMountain10_Text_OhHerePlaceLets, ReversalMountain10_Text_OhHerePlaceLets_2, 254, 0, 0
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4121, 2
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_HEATRAN_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -294,7 +294,7 @@ L_0437:
 
 ReversalMountain10_Npc_ScientistHabitat:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01d5
+    VMStackPushFlag EVENT_FLAG_REVERSAL_MOUNTAIN_TALKED_TO_HABITAT_SCIENTIST
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04D5
@@ -317,7 +317,7 @@ ReversalMountain10_Npc_ScientistHabitat:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01d5
+    FlagSet EVENT_FLAG_REVERSAL_MOUNTAIN_TALKED_TO_HABITAT_SCIENTIST
     // "False Swipe leaves a Pokémon\nwith 1 HP when it would have fainted.[f000]븁\u0000\nIt's a very restrained move.[f000]븁\u0000\nIt's a great TM to use for catching\nPokémon and filling out the Habitat List!"
     ParentActorMessage MSGFILE_SCRIPT, ReversalMountain10_Text_FalseSwipeLeavesPokemon, 0, 0
     LastKeyWait

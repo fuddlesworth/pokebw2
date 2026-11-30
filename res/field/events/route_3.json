@@ -849,7 +849,7 @@
     "triggers": [
         {
             "script": 4,
-            "var": "EVENT_WORK_0x417f",
+            "var": "EVENT_WORK_ROUTE_3_CALL_OUT_STATE",
             "value": 1,
             "type": 0,
             "grid": {

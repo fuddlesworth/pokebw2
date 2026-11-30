@@ -61,7 +61,7 @@ L_00D2:
     ActorCommandWait
     ActorCommandExec 0, NuvemaTown2_Movement_MomWelcomeHome_Npc0_1
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x407d, 1
+    WorkSetConst EVENT_WORK_NUVEMA_TOWN_MOM_WELCOME_HOME, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_229",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0320",
+            "flag": "EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY",
             "script": 1,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -77,7 +77,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x40d9",
+                    "var": "EVENT_WORK_OPELUCID_CITY_2_DRAYDEN_STORY_STATE",
                     "value": 1,
                     "script": 3
                 }

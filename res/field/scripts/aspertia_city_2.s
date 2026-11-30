@@ -26,10 +26,10 @@ AspertiaCity2_Init_Setup:
     VMHalt
 
 AspertiaCity2_Init_PlaceActors:
-    VMStackPush EVENT_WORK_0x40a3
+    VMStackPush EVENT_WORK_ROUTE_19_BIANCA_ALDER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x02e3
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_2_HIDE_BIANCA_VISIT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -45,14 +45,14 @@ AspertiaCity2_Init_Enter:
     VMHalt
 
 L_0091:
-    VMStackPushFlag EVENT_FLAG_0x02e0
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_2_HIDE_UNOVA_DEX_AWARD_PASSERBY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AE
     ObjInitPointGPosition 7, 11, 0, 1
 
 L_00AE:
-    VMStackPushFlag EVENT_FLAG_0x02e1
+    VMStackPushFlag EVENT_FLAG_ASPERTIA_CITY_2_HIDE_NATIONAL_DEX_AWARD_PASSERBY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00CB
@@ -67,7 +67,7 @@ AspertiaCity2_Event_ComeHome:
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x58000, 0, 0xa8000, 1
     EvCameraWait
-    FlagReset EVENT_FLAG_0x02e4
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME
     ActorAdd 0
     ActorSetGPosition 0, 5, 0, 10, 0
     FadeInBlackQ
@@ -167,7 +167,7 @@ L_025B:
 L_0284:
     // "OK!\nStep two completed![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_OkStepTwoCompleted, 0, 1, 0
-    VMStackPushFlag EVENT_FLAG_0x0001
+    VMStackPushFlag EVENT_FLAG_HEARD_MOVE_REMINDER_INTRODUCTION
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02BC
@@ -204,7 +204,7 @@ L_0308:
     ActorCommandWait
     ActorCommandExec 0, AspertiaCity2_Movement_ComeHome_Player
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40a0, 1
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_2_BIANCA_JUNIPER_VISIT_STATE, 1
     HollowRivalSetFlag 4
     FinishAllEvents
     ActorsUnpauseAll
@@ -295,10 +295,10 @@ AspertiaCity2_Trigger_HallOfFameReturn:
     ActorMessage MSGFILE_SCRIPT, AspertiaCity2_Text_MomNoMatterWhat, 0, 1, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40a0, 3
-    FlagReset EVENT_FLAG_0x02e9
-    FlagReset EVENT_FLAG_0x02e8
-    WorkSetConst EVENT_WORK_0x4115, 1
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_2_BIANCA_JUNIPER_VISIT_STATE, 3
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_TWINS_SISTER
+    WorkSetConst EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -326,7 +326,7 @@ L_0515:
     VMJump L_0575
 
 L_0542:
-    VMStackPush EVENT_WORK_0x40a1
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_BIANCA_INTRO_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LT
     VMJumpIf CMP_STACK, L_056F
@@ -436,10 +436,10 @@ L_06AA:
 
 AspertiaCity2_Npc_BiancaVisit:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4115
+    VMStackPush EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4115
+    VMStackPush EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -453,7 +453,7 @@ AspertiaCity2_Npc_BiancaVisit:
     VMJump L_071E
 
 L_06EB:
-    VMStackPush EVENT_WORK_0x4115
+    VMStackPush EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_070A

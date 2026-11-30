@@ -28,7 +28,7 @@ GearStation_Init_PlaceName:
     ActorCommandExec 255, GearStation_Movement_PlaceName_Player
     ActorCommandWait
     PlayerSetRailPosition 2, 0, 1
-    WorkSetConst EVENT_WORK_0x417c, 0
+    WorkSetConst EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

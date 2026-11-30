@@ -20,7 +20,7 @@ GiantChasm4_Init_Setup:
     VMHalt
 
 GiantChasm4_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x4071
+    VMStackPush EVENT_WORK_GIANT_CHASM_ROOD_GRUNT_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0093
@@ -140,7 +140,7 @@ GiantChasm4_Trigger_RoodGruntBattle:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02EC
-    FlagReset EVENT_FLAG_0x0372
+    FlagReset EVENT_FLAG_GIANT_CHASM_4_HIDE_SAGE_GRUNTS
     ActorAdd 3
     ActorAdd 13
     CallTrainerBattleEnd
@@ -223,10 +223,10 @@ L_02EE:
     EvCameraRebind
     EvCameraEnd
     ActorDelete 6
-    FlagSet EVENT_FLAG_0x0374
-    WorkSetConst EVENT_WORK_0x4071, 1
-    WorkSetConst EVENT_WORK_0x4072, 1
-    FlagSet EVENT_FLAG_0x03cf
+    FlagSet EVENT_FLAG_GIANT_CHASM_4_HIDE_RIVAL_SCENE
+    WorkSetConst EVENT_WORK_GIANT_CHASM_ROOD_GRUNT_BATTLE_STATE, 1
+    WorkSetConst EVENT_WORK_GIANT_CHASM_GHETSIS_KYUREM_STATE, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_SLEEPING_GRUNT
     HollowRivalSetValue 0, 6
     HollowRivalSetValue 1, 35
     HollowRivalSetValue 2, 9

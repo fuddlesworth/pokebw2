@@ -207,7 +207,7 @@
     "triggers": [
         {
             "script": 10898,
-            "var": "EVENT_WORK_0x414b",
+            "var": "EVENT_WORK_PLASMA_FRIGATE_GRUNT_TRIGGER_SET_2_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -225,7 +225,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x4149",
+                    "var": "EVENT_WORK_PLASMA_FRIGATE_INTRUDER_WARNING_STATE",
                     "value": 1,
                     "script": 7
                 }

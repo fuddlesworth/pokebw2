@@ -14,7 +14,7 @@
     WorkSetConst 0x8022, 0
 
 AspertiaCityGym_Init_Setup:
-    VMStackPush EVENT_WORK_0x4111
+    VMStackPush EVENT_WORK_PINWHEEL_FOREST_2_GORM_CHEREN_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0049
@@ -24,7 +24,7 @@ L_0049:
     VMHalt
 
 AspertiaCityGym_Init_PlaceActors:
-    VMStackPush EVENT_WORK_0x40a9
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0082
@@ -107,8 +107,8 @@ AspertiaCityGym_Init_GymGuideIntro:
     ActorCommandWait
     ActorSetGPosition 0, 15, 2, 2, 1
     ActorSetGPosition 2, 13, 0, 9, 3
-    FlagSet EVENT_FLAG_0x0073
-    WorkSetConst EVENT_WORK_0x40a9, 1
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_GYM_SEEN_GUIDE_INTRO
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -142,7 +142,7 @@ AspertiaCityGym_Npc_CherenGymLeader:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C2
-    VMStackPush EVENT_WORK_0x40a9
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_02A6
@@ -290,11 +290,11 @@ L_0434:
     ParentActorMessage MSGFILE_SCRIPT, AspertiaCityGym_Text_UnovaRegionThereEight, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x096e
-    WorkSetConst EVENT_WORK_0x40a8, 2
-    FlagReset EVENT_FLAG_0x02e6
-    FlagSet EVENT_FLAG_0x02e3
-    FlagSet EVENT_FLAG_0x03f7
+    FlagSet EVENT_FLAG_BEAT_CHEREN_ASPERTIA_GYM
+    WorkSetConst EVENT_WORK_ASPERTIA_CITY_BIANCA_CHEREN_REUNION_STATE, 2
+    FlagReset EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_CGEAR
+    FlagSet EVENT_FLAG_ASPERTIA_CITY_2_HIDE_BIANCA_VISIT
+    FlagSet EVENT_FLAG_ROUTE_19_HIDE_SURF_YOUNGSTER
     MedalDiscover 130
     VMReturn
 
@@ -356,9 +356,9 @@ L_05B2:
     CallTrainerLose
 
 L_05B4:
-    WorkAdd EVENT_WORK_0x40a9, 1
+    WorkAdd EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE, 1
     TrainerFlagSet TRAINER_YOUNGSTER_PEDRO
-    VMStackPush EVENT_WORK_0x40a9
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_05E3
@@ -380,7 +380,7 @@ L_05EF:
     VMJump L_063C
 
 L_0603:
-    VMStackPush EVENT_WORK_0x40a9
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_062C
@@ -483,9 +483,9 @@ L_078D:
     CallTrainerLose
 
 L_078F:
-    WorkAdd EVENT_WORK_0x40a9, 1
+    WorkAdd EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE, 1
     TrainerFlagSet TRAINER_LASS_SERENA
-    VMStackPush EVENT_WORK_0x40a9
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_07C2
@@ -509,7 +509,7 @@ L_07D2:
     VMJump L_081B
 
 L_07E2:
-    VMStackPush EVENT_WORK_0x40a9
+    VMStackPush EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_080B

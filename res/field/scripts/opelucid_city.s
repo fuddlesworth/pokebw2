@@ -94,7 +94,7 @@ L_014B:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4048
+    VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x01ee
@@ -104,9 +104,9 @@ L_014B:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01A8
-    FlagReset EVENT_FLAG_0x031a
-    FlagSet EVENT_FLAG_0x0320
-    WorkSetConst EVENT_WORK_0x413e, 1
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
+    FlagSet EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE, 1
 
 L_01A8:
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -115,13 +115,13 @@ L_01A8:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4048
+    VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackPushFlag EVENT_FLAG_0x01ee
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0320
+    VMStackPushFlag EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -129,9 +129,9 @@ L_01A8:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0209
-    FlagSet EVENT_FLAG_0x031a
-    FlagSet EVENT_FLAG_0x0320
-    WorkSetConst EVENT_WORK_0x413e, 2
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
+    FlagSet EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE, 2
 
 L_0209:
     VMCall L_0215
@@ -146,15 +146,15 @@ L_0215:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4048
+    VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_025C
-    FlagSet EVENT_FLAG_0x031a
-    FlagReset EVENT_FLAG_0x0320
-    WorkSetConst EVENT_WORK_0x413e, 0
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
+    FlagReset EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE, 0
 
 L_025C:
     VMReturn
@@ -167,22 +167,22 @@ L_025E:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4048
+    VMStackPush EVENT_WORK_OPELUCID_CITY_AFTER_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02BC
-    VMStackPushFlag EVENT_FLAG_0x031a
+    VMStackPushFlag EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02AE
     ActorDelete 0
 
 L_02AE:
-    FlagSet EVENT_FLAG_0x031a
-    FlagReset EVENT_FLAG_0x0320
-    WorkSetConst EVENT_WORK_0x413e, 0
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
+    FlagReset EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE, 0
 
 L_02BC:
     VMReturn
@@ -190,10 +190,10 @@ L_02BC:
 OpelucidCity_Init_PlaceNpcs:
     WorkSetConst 0x8025, 0
     GameGetVersion 0x8025
-    VMStackPush EVENT_WORK_0x40d5
+    VMStackPush EVENT_WORK_OPELUCID_CITY_IRIS_ARRIVAL_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_LT
     VMStackCmp CMP_AND
@@ -202,7 +202,7 @@ OpelucidCity_Init_PlaceNpcs:
     ActorSetGPosition 13, 432, 0, 160, 2
 
 L_02FB:
-    VMStackPush EVENT_WORK_0x40d6
+    VMStackPush EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -215,7 +215,7 @@ L_02FB:
     VMJump L_056F
 
 L_0334:
-    VMStackPush EVENT_WORK_0x40d6
+    VMStackPush EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -228,7 +228,7 @@ L_0334:
     VMJump L_056F
 
 L_036D:
-    VMStackPush EVENT_WORK_0x40d6
+    VMStackPush EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -241,7 +241,7 @@ L_036D:
     VMJump L_056F
 
 L_03A6:
-    VMStackPush EVENT_WORK_0x40d6
+    VMStackPush EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -254,7 +254,7 @@ L_03A6:
     VMJump L_056F
 
 L_03DF:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -268,7 +268,7 @@ L_03DF:
     VMJump L_056F
 
 L_0424:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -282,10 +282,10 @@ L_0424:
     VMJump L_056F
 
 L_0469:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 6
     VMStackCmp CMP_LT
     VMStackPush 0x8025
@@ -300,10 +300,10 @@ L_0469:
     VMJump L_056F
 
 L_04BE:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 6
     VMStackCmp CMP_LT
     VMStackPush 0x8025
@@ -317,7 +317,7 @@ L_04BE:
     VMJump L_056F
 
 L_0507:
-    VMStackPush EVENT_WORK_0x40d8
+    VMStackPush EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_053C
@@ -327,7 +327,7 @@ L_0507:
     VMJump L_056F
 
 L_053C:
-    VMStackPush EVENT_WORK_0x40d8
+    VMStackPush EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -346,7 +346,7 @@ L_056F:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x413e
+    VMStackPush EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -366,7 +366,7 @@ L_05CA:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x413e
+    VMStackPush EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackPush 0x8025
@@ -411,8 +411,8 @@ OpelucidCity_Trigger_IrisArrival:
     ActorWalkRoute 11, 426, 0x8022, 0, 8, 0
     ActorCommandWait
     ActorDelete 11
-    WorkSetConst EVENT_WORK_0x40d5, 1
-    FlagSet EVENT_FLAG_0x0319
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_IRIS_ARRIVAL_STATE, 1
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_IRIS_PASSERBY
     FlagSet EVENT_FLAG_ARRIVED_OPELUCID_CITY
     FinishAllEvents
     ActorsUnpauseAll
@@ -425,8 +425,8 @@ OpelucidCity_Init_DraydenGuide:
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0x1958000, 0, 0x918000, 24
-    FlagReset EVENT_FLAG_0x031a
-    FlagSet EVENT_FLAG_0x031f
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
+    FlagSet EVENT_FLAG_OPELUCID_CITY_GYM_HIDE_DRAYDEN
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 0
     SEWait
@@ -463,7 +463,7 @@ L_0788:
     ActorSetGPosition 0, 418, 0, 169, 1
 
 L_07A7:
-    WorkSetConst EVENT_WORK_0x40d6, 2
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE, 2
     WorkSetConst 0x8026, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -479,8 +479,8 @@ OpelucidCity_Trigger_FollowDrayden:
     ActorCommandWait
     ActorCommandExec 0, OpelucidCity_Movement_FollowDrayden_Npc0
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40d6, 3
-    WorkSetConst EVENT_WORK_0x40d9, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE, 3
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_2_DRAYDEN_STORY_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -504,9 +504,9 @@ OpelucidCity_Trigger_ArriveAtGym:
     BMHndAudioVisualAnimPlay 0x8027, 1
     BMHndAnimWait 0x8027
     BMReleaseHandle 0x8027
-    WorkSetConst EVENT_WORK_0x40d6, 4
-    FlagReset EVENT_FLAG_0x0320
-    FlagSet EVENT_FLAG_0x031a
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_DRAYDEN_GUIDE_STATE, 4
+    FlagReset EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
     WorkSetConst 0x8027, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -538,11 +538,11 @@ L_08B2:
 L_08BC:
     WorkSetConst 0x8028, 0
     FlagSet EVENT_FLAG_0x01bc
-    FlagReset EVENT_FLAG_0x031c
-    FlagReset EVENT_FLAG_0x031b
-    FlagSet EVENT_FLAG_0x03e1
-    FlagSet EVENT_FLAG_0x03f1
-    FlagReset EVENT_FLAG_0x03f2
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_RESIDENTS
+    FlagSet EVENT_FLAG_OPELUCID_CITY_3_HIDE_LINEBACKER
+    FlagReset EVENT_FLAG_OPELUCID_CITY_3_HIDE_LINEBACKER_WHATS_HAPPENING
     MapReplaceSetEvent 0, 1, 1
     RTReserveScript 31
     GameGetVersion 0x8023
@@ -756,11 +756,11 @@ L_0D0F:
     EvCameraRebind
     EvCameraEnd
     ActorDelete 19
-    WorkSetConst EVENT_WORK_0x40d7, 2
-    FlagSet EVENT_FLAG_0x031b
-    FlagSet EVENT_FLAG_0x040a
-    FlagSet EVENT_FLAG_0x09f2
-    FlagReset EVENT_FLAG_0x09f9
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE, 2
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_ICE_WORLD_ACTOR
+    FlagSet EVENT_FLAG_OPELUCID_CITY_ICE_WORLD_ACTIVE
+    FlagReset EVENT_FLAG_OPELUCID_CITY_2_DRAYDEN_STORY_ACTIVE
     HollowRivalSetValue 1, 25
     BGMAmbienceResume
     FinishAllEvents
@@ -1151,8 +1151,8 @@ L_136D:
     ActorSetMoveCode 0, 5
     ActorSetGPosition 8, 442, 0, 175, 2
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40d8, 1
-    FlagSet EVENT_FLAG_0x031e
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE, 1
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_SHADOW_TRIAD_ICE_WORLD
     VMReturn
     .balign 4, 0
 
@@ -1621,14 +1621,14 @@ L_1A21:
 L_1A2D:
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40d8, 2
-    FlagSet EVENT_FLAG_0x031d
-    WorkSetConst EVENT_WORK_0x411e, 1
-    FlagSet EVENT_FLAG_0x03b3
-    FlagReset EVENT_FLAG_0x03da
-    FlagSet EVENT_FLAG_0x0307
-    WorkSetConst EVENT_WORK_0x40de, 1
-    WorkSetConst EVENT_WORK_0x4146, 1
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE, 2
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_BGM_NPC
+    WorkSetConst EVENT_WORK_BRIDGE_GATE_8_JANITOR_CLEANING_STATE, 1
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_JANITOR_SCENE
+    FlagReset EVENT_FLAG_BRIDGE_GATE_GATE_8_HIDE_JANITOR
+    FlagSet EVENT_FLAG_ROUTE_6_2_HIDE_CHEREN
+    WorkSetConst EVENT_WORK_HUMILAU_CITY_DNA_SPLICERS_STATE, 1
+    WorkSetConst EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE, 1
     HollowRivalSetValue 1, 26
     HollowRivalSetValue 2, 7
     VMReturn
@@ -1678,7 +1678,7 @@ OpelucidCity_Npc_DraydenGymEntry:
     ActorsPauseAll
     WordSetPlayerName 0
     TrainerCardHasBadge 0x8008, 7
-    VMStackPush EVENT_WORK_0x413e
+    VMStackPush EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1B34
@@ -1694,7 +1694,7 @@ OpelucidCity_Npc_DraydenGymEntry:
     VMJump L_1C2F
 
 L_1B34:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_1B61
@@ -1723,10 +1723,10 @@ L_1B61:
     VMJump L_1C2F
 
 L_1B9E:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40d8
+    VMStackPush EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -1740,7 +1740,7 @@ L_1B9E:
     VMJump L_1C2F
 
 L_1BDB:
-    VMStackPush EVENT_WORK_0x40d8
+    VMStackPush EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1C08
@@ -1753,7 +1753,7 @@ L_1BDB:
     VMJump L_1C2F
 
 L_1C08:
-    VMStackPush EVENT_WORK_0x40d8
+    VMStackPush EVENT_WORK_OPELUCID_CITY_SHADOW_TRIAD_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1C2F
@@ -1807,11 +1807,11 @@ L_1CC0:
     ActorDelete 6
     ActorDelete 4
     ActorDelete 7
-    FlagSet EVENT_FLAG_0x031b
-    FlagSet EVENT_FLAG_0x031c
-    FlagReset EVENT_FLAG_0x031d
-    FlagReset EVENT_FLAG_0x031e
-    WorkAdd EVENT_WORK_0x40d7, 1
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_PLASMA_GRUNTS
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_BGM_NPC
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_SHADOW_TRIAD_ICE_WORLD
+    WorkAdd EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE, 1
     FadeEx 3, 16, 0, 4
     FadeExWait
     VMCall L_0ED8
@@ -1834,17 +1834,17 @@ OpelucidCity_Npc_PlasmaGruntBattle:
     ActorMessageClose
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_41, 0, 0
     VMCall L_1EF9
-    WorkAdd EVENT_WORK_0x40d7, 1
+    WorkAdd EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE, 1
     TrainerFlagSet TRAINER_TEAM_PLASMA_GRUNT_41
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1D70
-    FlagReset EVENT_FLAG_0x031b
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN
     ActorAdd 1
 
 L_1D70:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1D99
@@ -1880,17 +1880,17 @@ OpelucidCity_Npc_PlasmaGruntBattle_2:
     ActorMessageClose
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_42, 0, 0
     VMCall L_1EF9
-    WorkAdd EVENT_WORK_0x40d7, 1
+    WorkAdd EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE, 1
     TrainerFlagSet TRAINER_TEAM_PLASMA_GRUNT_42
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1E15
-    FlagReset EVENT_FLAG_0x031b
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN
     ActorAdd 1
 
 L_1E15:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1E3E
@@ -1926,17 +1926,17 @@ OpelucidCity_Npc_PlasmaGruntFBattle:
     ActorMessageClose
     CallTrainerBattle TRAINER_TEAM_PLASMA_GRUNT_43, 0, 0
     VMCall L_1EF9
-    WorkAdd EVENT_WORK_0x40d7, 1
+    WorkAdd EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE, 1
     TrainerFlagSet TRAINER_TEAM_PLASMA_GRUNT_43
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1EBA
-    FlagReset EVENT_FLAG_0x031b
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN
     ActorAdd 1
 
 L_1EBA:
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1EE3
@@ -1974,7 +1974,7 @@ L_1F1A:
 
 OpelucidCity_Npc_PlasmaGruntM:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1F4B
@@ -2012,7 +2012,7 @@ OpelucidCity_Npc_PlasmaGruntM_2:
 
 OpelucidCity_Npc_PlasmaGruntF:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40d7
+    VMStackPush EVENT_WORK_OPELUCID_CITY_ICE_WORLD_CUTSCENE_STATE
     VMStackPushConst 5
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1FB0
@@ -2075,7 +2075,7 @@ L_2030:
 
 OpelucidCity_Init_ReturnToGym:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x031a
+    FlagReset EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
     ActorAdd 0
     ActorWalkRoute 255, 418, 162, 0, 8, 1
     ActorCommandWait
@@ -2119,10 +2119,10 @@ OpelucidCity_Event_AfterGym:
     ActorWalkRoute 0, 418, 161, 4, 8, 0
     ActorCommandWait
     ActorDelete 0
-    WorkSetConst EVENT_WORK_0x413e, 3
-    WorkSetConst EVENT_WORK_0x4048, 1
-    FlagSet EVENT_FLAG_0x031a
-    FlagReset EVENT_FLAG_0x0320
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_RETURN_TO_GYM_STATE, 3
+    WorkSetConst EVENT_WORK_OPELUCID_CITY_AFTER_GYM, 1
+    FlagSet EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY
+    FlagReset EVENT_FLAG_OPELUCID_CITY_2_HIDE_DRAYDEN_STORY
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -2362,7 +2362,7 @@ OpelucidCity_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nMayor Drayden will teach you if he\nrecognizes you as a strong Trainer.[f000]븁\u0000\nVisit his home to learn the\nmost powerful Dragon-type move!"
     MessagePlaceSign OpelucidCity_Text_TrainerTipsMayorDrayden, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a66
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_OPELUCID_CITY
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

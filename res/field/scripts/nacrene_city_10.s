@@ -88,7 +88,7 @@ L_012F:
 
 NacreneCity10_Npc_Waitress:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aaf
+    VMStackPushFlag EVENT_FLAG_DAILY_NACRENE_CITY_10_WAITRESS
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0160
@@ -118,7 +118,7 @@ L_0160:
     RTCallGlobal 2806
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_DAILY_0x0aaf
+    FlagSet EVENT_FLAG_DAILY_NACRENE_CITY_10_WAITRESS
     VMJump L_021A
 
 L_01B5:
@@ -138,7 +138,7 @@ L_01B5:
     RTCallGlobal 2806
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_DAILY_0x0aaf
+    FlagSet EVENT_FLAG_DAILY_NACRENE_CITY_10_WAITRESS
     VMJump L_021A
 
 L_0206:
@@ -163,7 +163,7 @@ NacreneCity10_Npc_WorkerHanky:
     VMJump L_0364
 
 L_023B:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02BD
@@ -185,7 +185,7 @@ L_023B:
     RTCallGlobal 2806
     VMStackPop 0x8001
     VMStackPop 0x8000
-    WorkSetConst EVENT_WORK_0x40dc, 1
+    WorkSetConst EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE, 1
     VMJump L_02B7
 
 L_02A9:
@@ -198,7 +198,7 @@ L_02B7:
     VMJump L_035E
 
 L_02BD:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E4
@@ -209,7 +209,7 @@ L_02BD:
     VMJump L_035E
 
 L_02E4:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_033D
@@ -227,11 +227,11 @@ L_02E4:
     ParentActorMessage MSGFILE_SCRIPT, NacreneCity10_Text_WorkMuchFunMean, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40dc, 3
+    WorkSetConst EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE, 3
     VMJump L_035E
 
 L_033D:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035E
@@ -249,7 +249,7 @@ L_0364:
     VMJump L_03B0
 
 L_0377:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_039C
@@ -273,7 +273,7 @@ L_03B0:
     VMJump L_03FC
 
 L_03C3:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03E8
@@ -297,7 +297,7 @@ L_03FC:
     VMJump L_0448
 
 L_040F:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0434
@@ -321,7 +321,7 @@ L_0448:
     VMJump L_04EC
 
 L_045B:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04B3
@@ -340,11 +340,11 @@ L_045B:
     // "Thank you so much for\nfinding that for me![f000]븁\u0000\nI need that handkerchief so I can wipe\nPatrat's cheeks after it eats Berries."
     ParentActorMessage MSGFILE_SCRIPT, NacreneCity10_Text_ThankMuchFindingNeed, 0, 0
     LastKeyWait
-    WorkSetConst EVENT_WORK_0x40dc, 2
+    WorkSetConst EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE, 2
     VMJump L_04E4
 
 L_04B3:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04D8
@@ -368,7 +368,7 @@ L_04EC:
     VMJump L_0538
 
 L_04FF:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0524
@@ -392,7 +392,7 @@ L_0538:
     VMJump L_0584
 
 L_054B:
-    VMStackPush EVENT_WORK_0x40dc
+    VMStackPush EVENT_WORK_NACRENE_CITY_10_WORKER_HANKY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0570

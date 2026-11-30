@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_110",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0383",
+            "flag": "EVENT_FLAG_STRANGE_HOUSE_5_HIDE_LUNAR_WING",
             "script": 1,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

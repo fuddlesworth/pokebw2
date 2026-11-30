@@ -9,11 +9,11 @@
     WorkSetConst 0x8022, 0
 
 VictoryRoad26_Init_Reset:
-    VMStackPush EVENT_WORK_0x4123
+    VMStackPush EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0033
-    FlagReset EVENT_FLAG_0x03c6
+    FlagReset EVENT_FLAG_VICTORY_ROAD_26_HIDE_FLEEING_POKEMON
 
 L_0033:
     VMHalt
@@ -31,8 +31,8 @@ VictoryRoad26_Trigger_FleeingPokemon:
     ActorWalkRoute 0, 28, 7, 1, 6, 0
     ActorCommandWait
     ActorDelete 0
-    WorkSetConst EVENT_WORK_0x4123, 4
-    FlagSet EVENT_FLAG_0x03c6
+    WorkSetConst EVENT_WORK_VICTORY_ROAD_FLEEING_POKEMON_STATE, 4
+    FlagSet EVENT_FLAG_VICTORY_ROAD_26_HIDE_FLEEING_POKEMON
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

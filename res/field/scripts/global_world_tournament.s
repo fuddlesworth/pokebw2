@@ -46,9 +46,9 @@ L_0099:
     VMReturn
 
 WorldTournament_Global_InitTrainers:
-    FlagSet EVENT_FLAG_0x0367
-    FlagSet EVENT_FLAG_0x0368
-    FlagSet EVENT_FLAG_0x0369
+    FlagSet EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_0
+    FlagSet EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_1
+    FlagSet EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_2
     VMHalt
 
 L_00A9:
@@ -64,7 +64,7 @@ L_00BE:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00E1
-    FlagReset EVENT_FLAG_0x0367
+    FlagReset EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_0
     ActorAdd 9
 
 L_00E1:
@@ -72,7 +72,7 @@ L_00E1:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00FC
-    FlagReset EVENT_FLAG_0x0368
+    FlagReset EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_1
     ActorAdd 10
 
 L_00FC:
@@ -80,7 +80,7 @@ L_00FC:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0117
-    FlagReset EVENT_FLAG_0x0369
+    FlagReset EVENT_FLAG_WORLD_TOURNAMENT_HIDE_SPECTATOR_2
     ActorAdd 11
 
 L_0117:
@@ -107,7 +107,7 @@ L_0147:
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0164
-    WorkSetConst EVENT_WORK_0x4135, 1
+    WorkSetConst EVENT_WORK_WORLD_TOURNAMENT_PREPARATION_STATE, 1
 
 L_0164:
     VMReturn
@@ -116,7 +116,7 @@ WorldTournament_Global_Preparing:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4135
+    VMStackPush EVENT_WORK_WORLD_TOURNAMENT_PREPARATION_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0197

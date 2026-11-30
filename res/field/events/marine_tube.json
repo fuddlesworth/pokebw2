@@ -184,7 +184,7 @@
             "model": "OBJ_CODE_BACKERS_M",
             "movement": "MOVE_CODE_RAIL_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x035f",
+            "flag": "EVENT_FLAG_MARINE_TUBE_HIDE_THIRSTY_RUNNER",
             "script": 2,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],

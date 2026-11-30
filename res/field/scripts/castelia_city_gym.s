@@ -17,7 +17,7 @@ CasteliaCityGym_Init_PlaceActors:
     VMStackPushFlag EVENT_FLAG_0x010a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x409d
+    VMStackPush EVENT_WORK_CASTELIA_CITY_GYM_HARLEQUIN_JACK_BATTLE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -29,7 +29,7 @@ L_005F:
     VMStackPushFlag EVENT_FLAG_0x010a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x409d
+    VMStackPush EVENT_WORK_CASTELIA_CITY_GYM_HARLEQUIN_JACK_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -143,13 +143,13 @@ L_01EF:
 CasteliaCityGym_Event_InsectObject:
     ActorCommandExec 255, CasteliaCityGym_Movement_Placeholder_Player_1
     ActorCommandWait
-    VMStackPushFlag EVENT_FLAG_0x0109
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_GYM_FOUND_INSECT_OBJECT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_023A
     GymInsectPlayObject 0
     VMCall L_025A
-    FlagSet EVENT_FLAG_0x0109
+    FlagSet EVENT_FLAG_CASTELIA_CITY_GYM_FOUND_INSECT_OBJECT
 
 L_023A:
     ActorCommandExec 255, CasteliaCityGym_Movement_InsectObject_Player
@@ -271,7 +271,7 @@ L_038B:
     ActorMessageClose
     ActorCommandExec 0, CasteliaCityGym_Movement_HarlequinJackBattle_Harlequin233_2
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x409d, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_GYM_HARLEQUIN_JACK_BATTLE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -313,7 +313,7 @@ CasteliaCityGym_Npc_GymGuideClyde:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_047E
-    VMStackPushFlag EVENT_FLAG_0x006d
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_GYM_TALKED_TO_GUIDE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_046A
@@ -331,7 +331,7 @@ CasteliaCityGym_Npc_GymGuideClyde:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCityGym_Text_ThemeGymNoneOther, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x006d
+    FlagSet EVENT_FLAG_CASTELIA_CITY_GYM_TALKED_TO_GUIDE
     VMJump L_0478
 
 L_046A:

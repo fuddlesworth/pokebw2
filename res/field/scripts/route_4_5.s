@@ -36,7 +36,7 @@ Route4_5_Npc_CottoneeTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x019c
+    VMStackPushFlag EVENT_FLAG_ROUTE_4_PETILIL_COTTONEE_TRADE_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0083
@@ -78,7 +78,7 @@ L_0083:
     ParentActorMessage MSGFILE_SCRIPT, Route45_Text_TheyWereCottoneePetilil, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x019c
+    FlagSet EVENT_FLAG_ROUTE_4_PETILIL_COTTONEE_TRADE_DONE
     VMJump L_012E
 
 L_0120:

@@ -357,10 +357,10 @@ ShoppingMall_Npc_HyperPotionTrade:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x4184
+    VMStackPush EVENT_WORK_SHOPPING_MALL_HYPER_POTION_TRADE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acd
+    VMStackPushFlag EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -382,8 +382,8 @@ ShoppingMall_Npc_HyperPotionTrade:
     LastKeyWait
     MessageWindowCloseAll
     MoneyAdd 1200
-    FlagSet EVENT_FLAG_DAILY_0x0acc
-    WorkSetConst EVENT_WORK_0x4184, 1
+    FlagSet EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_A
+    WorkSetConst EVENT_WORK_SHOPPING_MALL_HYPER_POTION_TRADE_STATE, 1
     VMJump L_04D6
 
 L_04C8:
@@ -396,15 +396,15 @@ L_04D6:
     VMJump L_06A2
 
 L_04DC:
-    VMStackPush EVENT_WORK_0x4184
+    VMStackPush EVENT_WORK_SHOPPING_MALL_HYPER_POTION_TRADE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acd
+    VMStackPushFlag EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0681
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acc
+    VMStackPushFlag EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0522
@@ -426,7 +426,7 @@ L_052C:
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acc
+    VMStackPushFlag EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -449,16 +449,16 @@ L_052C:
     ParentActorMessage MSGFILE_SCRIPT, ShoppingMall_Text_ShoppingMuchFunIm, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0acd
-    FlagReset EVENT_FLAG_DAILY_0x0acc
-    WorkSetConst EVENT_WORK_0x4184, 0
+    FlagSet EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_B
+    FlagReset EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_A
+    WorkSetConst EVENT_WORK_SHOPPING_MALL_HYPER_POTION_TRADE_STATE, 0
     VMJump L_0667
 
 L_05D2:
     VMStackPush 0x8010
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acc
+    VMStackPushFlag EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -481,9 +481,9 @@ L_05D2:
     ParentActorMessage MSGFILE_SCRIPT, ShoppingMall_Text_ShoppingMuchFunIm, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0acd
-    FlagReset EVENT_FLAG_DAILY_0x0acc
-    WorkSetConst EVENT_WORK_0x4184, 0
+    FlagSet EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_B
+    FlagReset EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_A
+    WorkSetConst EVENT_WORK_SHOPPING_MALL_HYPER_POTION_TRADE_STATE, 0
     VMJump L_0667
 
 L_0659:
@@ -505,7 +505,7 @@ L_067B:
     VMJump L_06A2
 
 L_0681:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acd
+    VMStackPushFlag EVENT_FLAG_DAILY_SHOPPING_MALL_HYPER_POTION_TRADE_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06A2

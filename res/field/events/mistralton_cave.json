@@ -331,7 +331,7 @@
             "model": "OBJ_CODE_VETERAN_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0284",
+            "flag": "EVENT_FLAG_MISTRALTON_CAVE_HIDE_VETERAN",
             "script": 2,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],

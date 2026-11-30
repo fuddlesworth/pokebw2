@@ -394,7 +394,7 @@
     "triggers": [
         {
             "script": 10860,
-            "var": "EVENT_WORK_0x4131",
+            "var": "EVENT_WORK_XTRANSCEIVER_CALL_12",
             "value": 1,
             "type": 0,
             "grid": {

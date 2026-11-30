@@ -174,7 +174,7 @@
             "model": "OBJ_CODE_ACE_TRAINER_M",
             "movement": "MOVE_CODE_RAIL_STAY",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x0285",
+            "flag": "EVENT_FLAG_HIDE_IV_JUDGE",
             "script": 10310,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -338,7 +338,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x417c",
+                    "var": "EVENT_WORK_GEAR_STATION_PLACE_NAME_STATE",
                     "value": 1,
                     "script": 5
                 }

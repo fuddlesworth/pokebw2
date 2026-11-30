@@ -1606,7 +1606,7 @@
             "variant": 0,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_DIVE_BALL",
-            "required_flag": "EVENT_FLAG_0x0985",
+            "required_flag": "EVENT_FLAG_RECEIVED_SUPER_ROD",
             "extra_seconds_index": 0,
             "levels": [
                 {
@@ -1774,7 +1774,7 @@
             "variant": 0,
             "reward_item": "ITEM_PASS_ORB",
             "second_item": "ITEM_RARE_CANDY",
-            "required_flag": "EVENT_FLAG_0x0069",
+            "required_flag": "EVENT_FLAG_DAYCARE_LADY_TALKED_TO",
             "extra_seconds_index": 0,
             "levels": [
                 {

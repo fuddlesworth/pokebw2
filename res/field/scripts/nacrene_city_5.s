@@ -15,7 +15,7 @@ NacreneCity5_Init_Setup:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0039
-    FlagReset EVENT_FLAG_0x03e0
+    FlagReset EVENT_FLAG_NACRENE_CITY_5_HIDE_VISITORS
 
 L_0039:
     VMHalt

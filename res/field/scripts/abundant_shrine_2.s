@@ -6,7 +6,7 @@
 
 AbundantShrine2_Npc_Janitor:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4150
+    VMStackPush EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0035

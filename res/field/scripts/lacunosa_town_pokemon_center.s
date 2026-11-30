@@ -22,11 +22,11 @@ LacunosaTownPokemonCenter_Init_DayPart:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0053
-    FlagReset EVENT_FLAG_0x0312
+    FlagReset EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE
     VMJump L_0057
 
 L_0053:
-    FlagSet EVENT_FLAG_0x0312
+    FlagSet EVENT_FLAG_LACUNOSA_TOWN_2_HIDE_TOWNSPEOPLE
 
 L_0057:
     VMHalt

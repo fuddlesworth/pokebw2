@@ -53,13 +53,13 @@ NacreneGate_Npc_Dancer:
 
 NacreneGate_Npc_BreederGiveEgg:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01b5
+    VMStackPushFlag EVENT_FLAG_NACRENE_GATE_RECEIVED_EGG_FROM_BREEDER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0153
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01b4
+    VMStackPushFlag EVENT_FLAG_NACRENE_GATE_OFFERED_EGG_BY_BREEDER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B4
@@ -70,7 +70,7 @@ NacreneGate_Npc_BreederGiveEgg:
 L_00B4:
     // "Um... Excuse me...\nTrainer?[f000]븁\u0000\nThis Pokémon Egg was found at the\nDay Care. Would you raise it?"
     ParentActorMessage MSGFILE_SCRIPT, NacreneGate_Text_UmExcuseTrainerPokemon, 0, 0
-    FlagSet EVENT_FLAG_0x01b4
+    FlagSet EVENT_FLAG_NACRENE_GATE_OFFERED_EGG_BY_BREEDER
 
 L_00C2:
     YesNoWindow 0x8010
@@ -86,7 +86,7 @@ L_00C2:
     // "Oh! OK![f000]븁\u0000\nPlease take good care of this Egg![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, NacreneGate_Text_OhOkPleaseTake, 0, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01b5
+    FlagSet EVENT_FLAG_NACRENE_GATE_RECEIVED_EGG_FROM_BREEDER
     WordSetPlayerName 0
     MEPlay SEQ_ME_TAMAGO_GET
     // "[f000]Ā\u0001\u0000 received the Egg!"

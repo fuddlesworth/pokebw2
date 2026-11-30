@@ -38,7 +38,7 @@ DriftveilCityGym_Init_SetPosition:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AE
     ActorSetGPosition 0, 9, 0, 84, 1
-    VMStackPushFlag EVENT_FLAG_0x03e9
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_GYM_HIDE_CLAY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AE
@@ -137,7 +137,7 @@ L_0190:
     TrainerFlagSet TRAINER_WORKER_TAVARIUS
     TrainerFlagSet TRAINER_WORKER_NOEL
     TrainerFlagSet TRAINER_WORKER_FRIEDRICH
-    FlagSet EVENT_FLAG_0x0972
+    FlagSet EVENT_FLAG_BEAT_CLAY_DRIFTVEIL_GYM
     ActorCommandExec 7, DriftveilCityGym_Movement_LeaderClay_Npc7_1
     ActorCommandWait
     VMSleep 30
@@ -233,7 +233,7 @@ DriftveilCityGym_Npc_Guide:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03B4
-    VMStackPushFlag EVENT_FLAG_0x006f
+    VMStackPushFlag EVENT_FLAG_DRIFTVEIL_CITY_GYM_TALKED_TO_GUIDE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03A0
@@ -251,7 +251,7 @@ DriftveilCityGym_Npc_Guide:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_GymLeaderClayUses, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x006f
+    FlagSet EVENT_FLAG_DRIFTVEIL_CITY_GYM_TALKED_TO_GUIDE
     VMJump L_03AE
 
 L_03A0:
@@ -538,7 +538,7 @@ DriftveilCityGym_Movement_WorkerNoel_Worker26_1:
 
 DriftveilCityGym_Npc_WorkerNoel:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40b9
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_NOEL_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07C4
@@ -567,7 +567,7 @@ L_07AA:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40b9, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_NOEL_STATE, 1
     VMJump L_07D8
 
 L_07C4:
@@ -653,7 +653,7 @@ L_08CF:
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_ClaysAwesomeHeCan, 6, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40b9, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_NOEL_STATE, 1
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8023, 0
     FinishAllEvents
@@ -662,7 +662,7 @@ L_08CF:
 
 DriftveilCityGym_Npc_WorkerTavarius:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40ba
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_TAVARIUS_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_096F
@@ -691,7 +691,7 @@ L_0955:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ba, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_TAVARIUS_STATE, 1
     VMJump L_0983
 
 L_096F:
@@ -750,7 +750,7 @@ L_0A17:
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_HaveUsedElevatorIf, 1, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ba, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_TAVARIUS_STATE, 1
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8025, 0
     FinishAllEvents
@@ -759,7 +759,7 @@ L_0A17:
 
 DriftveilCityGym_Npc_WorkerTibor:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40bb
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_TIBOR_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AB7
@@ -788,7 +788,7 @@ L_0A9D:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bb, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_TIBOR_STATE, 1
     VMJump L_0ACB
 
 L_0AB7:
@@ -831,14 +831,14 @@ L_0B22:
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_SomethingDistantButClose, 2, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bb, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_TIBOR_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 DriftveilCityGym_Npc_WorkerNiel:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40bc
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_NIEL_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0BB6
@@ -867,7 +867,7 @@ L_0B9C:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bc, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_NIEL_STATE, 1
     VMJump L_0BCA
 
 L_0BB6:
@@ -910,14 +910,14 @@ L_0C21:
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DriftveilCitysPokemonGym, 3, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bc, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_NIEL_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 DriftveilCityGym_Npc_WorkerPasqual:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40bd
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_PASQUAL_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0CB5
@@ -946,7 +946,7 @@ L_0C9B:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bd, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_PASQUAL_STATE, 1
     VMJump L_0CC9
 
 L_0CB5:
@@ -989,14 +989,14 @@ L_0D20:
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_DrilburExcadrillKnowMove, 4, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bd, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_PASQUAL_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 DriftveilCityGym_Npc_WorkerMaynard:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40be
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_MAYNARD_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DB4
@@ -1025,7 +1025,7 @@ L_0D9A:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40be, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_MAYNARD_STATE, 1
     VMJump L_0DC8
 
 L_0DB4:
@@ -1068,14 +1068,14 @@ L_0E1F:
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_IsntDarknessGreatIts, 5, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40be, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_MAYNARD_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 DriftveilCityGym_Npc_WorkerFriedrich:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40bf
+    VMStackPush EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_FRIEDRICH_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0EB3
@@ -1104,7 +1104,7 @@ L_0E99:
     ParentActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bf, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_FRIEDRICH_STATE, 1
     VMJump L_0EC7
 
 L_0EB3:
@@ -1147,7 +1147,7 @@ L_0F1E:
     ActorMessage MSGFILE_SCRIPT, DriftveilCityGym_Text_LifeFilledPitfallsIf, 8, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40bf, 1
+    WorkSetConst EVENT_WORK_DRIFTVEIL_CITY_GYM_WORKER_FRIEDRICH_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

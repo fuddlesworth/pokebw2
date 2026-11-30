@@ -20,7 +20,7 @@ OpelucidCity9_Npc_TympoleChoir:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0152
+    VMStackPushFlag EVENT_FLAG_OPELUCID_CITY_9_HEARD_TYMPOLE_CHOIR
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0142
@@ -59,7 +59,7 @@ OpelucidCity9_Npc_TympoleChoir:
     ParentActorMessage MSGFILE_SCRIPT, OpelucidCity9_Text_AaaahWonderfulChoirLove, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0152
+    FlagSet EVENT_FLAG_OPELUCID_CITY_9_HEARD_TYMPOLE_CHOIR
     VMJump L_0114
 
 L_0106:
@@ -125,7 +125,7 @@ L_0142:
     ParentActorMessage MSGFILE_SCRIPT, OpelucidCity9_Text_OhArentTympoleJust, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0152
+    FlagSet EVENT_FLAG_OPELUCID_CITY_9_HEARD_TYMPOLE_CHOIR
     VMJump L_01F7
 
 L_01E9:

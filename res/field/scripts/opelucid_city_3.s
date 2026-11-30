@@ -53,7 +53,7 @@ OpelucidCity3_Npc_DragonRing:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0163
-    VMStackPushFlag EVENT_FLAG_0x00f1
+    VMStackPushFlag EVENT_FLAG_OPELUCID_CITY_3_RECEIVED_DRAGON_RING
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0149
@@ -80,7 +80,7 @@ OpelucidCity3_Npc_DragonRing:
     ActorMessage MSGFILE_SCRIPT, OpelucidCity3_Text_IfPokemonHoldsRing, 1, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x00f1
+    FlagSet EVENT_FLAG_OPELUCID_CITY_3_RECEIVED_DRAGON_RING
     VMJump L_0143
 
 L_0133:

@@ -15,19 +15,19 @@
     ScriptEntriesEnd
 
 PokestarStudios_Global_InitFlags:
-    FlagSet EVENT_FLAG_0x0392
-    FlagReset EVENT_FLAG_0x0393
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_FILMING_ACTORS
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_2_HIDE_STAFF
     VMStackPushFlag EVENT_FLAG_0x0988
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004F
-    FlagReset EVENT_FLAG_0x03c3
-    FlagReset EVENT_FLAG_0x03c4
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_STAGE_DREAMS
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_ASSISTANT_AND_STAFF
     VMJump L_0057
 
 L_004F:
-    FlagSet EVENT_FLAG_0x03c3
-    FlagSet EVENT_FLAG_0x03c4
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_STAGE_DREAMS
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_ASSISTANT_AND_STAFF
 
 L_0057:
     VMHalt
@@ -56,7 +56,7 @@ L_00B5:
     WorkSetConst EVENT_WORK_0x4000, 0
 
 L_00BB:
-    VMStackPushFlag EVENT_FLAG_0x01ca
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_SEEN_SPECIAL_DAY_SCENE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00DA
@@ -315,8 +315,8 @@ L_043A:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0463
     WorkSetConst EVENT_WORK_0x4001, 1
-    FlagSet EVENT_FLAG_0x02bd
-    WorkSetConst EVENT_WORK_0x40ab, 4
+    FlagSet EVENT_FLAG_ROUTE_20_HIDE_CHEREN
+    WorkSetConst EVENT_WORK_ROUTE_20_CHEREN_HIKER_STATE, 4
 
 L_0463:
     VMCall L_0744
@@ -489,9 +489,9 @@ L_06C0:
 L_06CE:
     ActorCommandWait
     GetMovieActorObjCodes 0x8024, EVENT_WORK_0x4020, EVENT_WORK_0x4021
-    FlagReset EVENT_FLAG_0x0392
-    FlagSet EVENT_FLAG_0x0393
-    FlagSet EVENT_FLAG_0x03c3
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_FILMING_ACTORS
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_2_HIDE_STAFF
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_STAGE_DREAMS
     MapChangeWarp ZONE_POKESTAR_STUDIOS_2, 15, 16, 0
     VMReturn
 
@@ -511,8 +511,8 @@ PokestarStudios_Movement_Director_Player_5:
     MoveEnd
 
 L_0714:
-    FlagSet EVENT_FLAG_0x0392
-    FlagReset EVENT_FLAG_0x0393
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_FILMING_ACTORS
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_2_HIDE_STAFF
     ActorCommandExec 0, PokestarStudios_Movement_Director_Npc0
     ActorCommandExec 255, PokestarStudios_Movement_Director_Player_6
     ActorCommandWait
@@ -1003,8 +1003,8 @@ PokestarStudios_Global_InitMedal:
     ActorCommandExec 2, PokestarStudios_Movement_InitMedal_Npc2_2
     ActorCommandExec 1, PokestarStudios_Movement_InitMedal_Npc1_2
     ActorCommandWait
-    FlagSet EVENT_FLAG_0x03c3
-    FlagSet EVENT_FLAG_0x03c4
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_STAGE_DREAMS
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_ASSISTANT_AND_STAFF
     ActorDelete 2
     ActorDelete 1
     FlagReset EVENT_FLAG_0x0988

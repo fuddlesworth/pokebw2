@@ -15,7 +15,7 @@ PcAccess_Global_UsePc:
     WorkSetConst 0x8026, 0
     WorkSetConst 0x8020, 0
     WorkSetConst 0x8021, 0
-    FlagGet EVENT_FLAG_0x096b, 0x8025
+    FlagGet EVENT_FLAG_RECEIVED_EEVEE_CASTELIA_CITY_30, 0x8025
     FlagGet EVENT_FLAG_0x0962, 0x8026
     FlagGet EVENT_FLAG_0x0960, 0x8022
     HOFCheckIntegrity 0x8023
@@ -172,7 +172,7 @@ L_0242:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B2
-    FlagGet EVENT_FLAG_0x00f6, 0x8010
+    FlagGet EVENT_FLAG_PC_ACCESS_USED_PC_A, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -181,14 +181,14 @@ L_0242:
     MEWait
     // "Congratulations![f000]븁\u0000\nWallpapers were added to commemorate\nyour victory against the Champion.[f000]븁\u0000"
     SystemMessage Global10090_Text_CongratulationsWallpapersWereAdded, 2
-    FlagSet EVENT_FLAG_0x00f6
+    FlagSet EVENT_FLAG_PC_ACCESS_USED_PC_A
 
 L_02B2:
     VMStackPush 0x802b
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02EE
-    FlagGet EVENT_FLAG_0x00f7, 0x8010
+    FlagGet EVENT_FLAG_PC_ACCESS_USED_PC_B, 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
     VMStackCmp CMP_EQ
@@ -197,7 +197,7 @@ L_02B2:
     MEWait
     // "Congratulations![f000]븁\u0000\nWallpapers were added to commemorate\nyour catching Kyurem.[f000]븁\u0000"
     SystemMessage Global10090_Text_CongratulationsWallpapersWereAdded_2, 2
-    FlagSet EVENT_FLAG_0x00f7
+    FlagSet EVENT_FLAG_PC_ACCESS_USED_PC_B
 
 L_02EE:
     WorkSetConst 0x8027, 0

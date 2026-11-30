@@ -24,12 +24,12 @@
     ScriptEntriesEnd
 
 PWT2_Init_AddActor:
-    VMStackPush EVENT_WORK_0x4135
+    VMStackPush EVENT_WORK_WORLD_TOURNAMENT_PREPARATION_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0091
-    FlagReset EVENT_FLAG_0x037c
-    FlagReset EVENT_FLAG_0x037b
+    FlagReset EVENT_FLAG_PWT_2_HIDE_CHEREN
+    FlagReset EVENT_FLAG_PWT_2_HIDE_CHEREN_FRIEND
     ActorAdd 14
     ActorAdd 5
     ActorSetGPosition 13, 15, 0, 11, 0
@@ -43,7 +43,7 @@ PWT2_Event_ClayCherenScene:
     ActorsPauseAll
     ActorWalkRoute 255, 15, 25, 1, 8, 1
     VMSleep 8
-    FlagReset EVENT_FLAG_0x037b
+    FlagReset EVENT_FLAG_PWT_2_HIDE_CHEREN_FRIEND
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 5
     SEWait
@@ -94,8 +94,8 @@ PWT2_Event_ClayCherenScene:
     ActorCommandWait
     ActorDelete 14
     ActorDelete 5
-    FlagSet EVENT_FLAG_0x037c
-    FlagSet EVENT_FLAG_0x037b
+    FlagSet EVENT_FLAG_PWT_2_HIDE_CHEREN
+    FlagSet EVENT_FLAG_PWT_2_HIDE_CHEREN_FRIEND
     FlagSet EVENT_FLAG_0x0989
     HollowRivalSetValue 2, 1
     HollowRivalSetValue 1, 13
@@ -110,7 +110,7 @@ PWT2_Event_ClayRoxieScene:
     // "Clay: An outstandin' battle, runts![f000]븁\u0000\nNow everybody's gonna want to\njoin in on this here tournament[f000]븀\u0000\nan' show their stuff![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, Pwt2_Text_ClayOutstandinBattleRunts, 13, 0, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x037e
+    FlagReset EVENT_FLAG_PWT_2_HIDE_ROXIE_SCENE
     ActorAdd 16
     ActorCommandExec 16, PWT2_Movement_ClayRoxieScene_Npc16_1
     VMSleep 32
@@ -144,18 +144,18 @@ PWT2_Event_ClayRoxieScene:
     ActorDelete 13
     MapReplaceSetEvent 4, 1, 1
     MapReplaceSetEvent 3, 0, 0
-    FlagSet EVENT_FLAG_0x037e
-    FlagSet EVENT_FLAG_0x037d
-    FlagSet EVENT_FLAG_0x037c
-    FlagSet EVENT_FLAG_0x037b
-    FlagReset EVENT_FLAG_0x037a
-    WorkSetConst EVENT_WORK_0x40c6, 2
+    FlagSet EVENT_FLAG_PWT_2_HIDE_ROXIE_SCENE
+    FlagSet EVENT_FLAG_PWT_2_HIDE_CLAY_READY
+    FlagSet EVENT_FLAG_PWT_2_HIDE_CHEREN
+    FlagSet EVENT_FLAG_PWT_2_HIDE_CHEREN_FRIEND
+    FlagReset EVENT_FLAG_PWT_2_HIDE_COLRESS
+    WorkSetConst EVENT_WORK_PWT_CLAY_BUILDING_STATE, 2
     WorkSetConst EVENT_WORK_PLASMA_FRIGATE_LOCATION, 0
     FlagReset EVENT_FLAG_0x0989
-    FlagReset EVENT_FLAG_0x03e9
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_GYM_HIDE_CLAY
     HollowRivalSetValue 1, 14
     HollowRivalSetValue 2, 2
-    WorkSetConst EVENT_WORK_0x4135, 2
+    WorkSetConst EVENT_WORK_WORLD_TOURNAMENT_PREPARATION_STATE, 2
     ActorAdd 17
     FinishAllEvents
     ActorsUnpauseAll

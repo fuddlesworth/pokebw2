@@ -6,7 +6,7 @@
 
 RelicPassage3_Npc_WorkerShards:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x099a
+    VMStackPushFlag EVENT_FLAG_RELIC_PASSAGE_3_RECEIVED_SHARDS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0050
@@ -23,7 +23,7 @@ RelicPassage3_Npc_WorkerShards:
     SEWait
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x099a
+    FlagSet EVENT_FLAG_RELIC_PASSAGE_3_RECEIVED_SHARDS
     VMJump L_0064
 
 L_0050:

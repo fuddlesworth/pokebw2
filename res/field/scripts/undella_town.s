@@ -40,7 +40,7 @@ L_008B:
 
 UndellaTown_Init_SeasonFlags:
     VMCall L_005A
-    FlagSet EVENT_FLAG_0x02a6
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS
     WorkSetConst 0x8024, 0
     RTCGetSeason 0x8024
     WorkSetConst 0x8025, 0
@@ -49,49 +49,49 @@ UndellaTown_Init_SeasonFlags:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C4
-    FlagReset EVENT_FLAG_0x02a6
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_HIDE_SEASONAL_NPCS
 
 L_00C4:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0321
-    VMStackPush EVENT_WORK_0x4098
+    VMStackPush EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4098
+    VMStackPush EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0118
-    FlagSet EVENT_FLAG_0x02ac
-    FlagSet EVENT_FLAG_0x02ad
-    FlagSet EVENT_FLAG_0x02af
-    FlagSet EVENT_FLAG_0x02b0
-    FlagSet EVENT_FLAG_0x02b1
-    FlagReset EVENT_FLAG_0x02ab
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA
     VMJump L_031B
 
 L_0118:
-    VMStackPush EVENT_WORK_0x4098
+    VMStackPush EVENT_WORK_UNDELLA_TOWN_CYNTHIA_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_031B
     VMStackPush 0x8024
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aba
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_TOWN_SEASON
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01E6
-    FlagSet EVENT_FLAG_0x02ab
-    FlagSet EVENT_FLAG_0x02ac
-    FlagSet EVENT_FLAG_0x02ad
-    FlagSet EVENT_FLAG_0x02af
-    FlagSet EVENT_FLAG_0x02b0
-    FlagSet EVENT_FLAG_0x02b1
-    FlagReset EVENT_FLAG_0x02ab
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA
     Random 0x8026, 2
     WorkGet EVENT_WORK_0x4166, 0x8026
     Random 0x8025, 4
@@ -99,13 +99,13 @@ L_0118:
     VMStackPushConst 2
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_01A5
-    FlagReset EVENT_FLAG_0x02ac
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1
     Random 0x8026, 5
     WorkGet EVENT_WORK_0x4167, 0x8026
     VMJump L_01A9
 
 L_01A5:
-    FlagSet EVENT_FLAG_0x02ac
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1
 
 L_01A9:
     Random 0x8025, 2
@@ -113,49 +113,49 @@ L_01A9:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01D8
-    FlagReset EVENT_FLAG_0x02ad
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2
     Random 0x8026, 5
     WorkGet EVENT_WORK_0x4168, 0x8026
     VMJump L_01DC
 
 L_01D8:
-    FlagSet EVENT_FLAG_0x02ad
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2
 
 L_01DC:
-    FlagSet EVENT_FLAG_DAILY_0x0aba
+    FlagSet EVENT_FLAG_DAILY_UNDELLA_TOWN_SEASON
     VMJump L_031B
 
 L_01E6:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0aba
+    VMStackPushFlag EVENT_FLAG_DAILY_UNDELLA_TOWN_SEASON
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_02E0
-    FlagSet EVENT_FLAG_0x02ab
-    FlagSet EVENT_FLAG_0x02ac
-    FlagSet EVENT_FLAG_0x02ad
-    FlagSet EVENT_FLAG_0x02af
-    FlagSet EVENT_FLAG_0x02b0
-    FlagSet EVENT_FLAG_0x02b1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
     Random 0x8026, 5
     WorkGet EVENT_WORK_0x4166, 0x8026
-    FlagReset EVENT_FLAG_0x02ab
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA
     Random 0x8025, 4
     DebugPrint 0x8025
     VMStackPush 0x8025
     VMStackPushConst 2
     VMStackCmp CMP_LE
     VMJumpIf CMP_STACK, L_0264
-    FlagReset EVENT_FLAG_0x02af
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3
     Random 0x8026, 5
     WorkGet EVENT_WORK_0x416a, 0x8026
     VMJump L_0268
 
 L_0264:
-    FlagSet EVENT_FLAG_0x02af
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3
 
 L_0268:
     Random 0x8025, 2
@@ -164,13 +164,13 @@ L_0268:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_029B
-    FlagReset EVENT_FLAG_0x02b0
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4
     Random 0x8026, 5
     WorkGet EVENT_WORK_0x416b, 0x8026
     VMJump L_029F
 
 L_029B:
-    FlagSet EVENT_FLAG_0x02b0
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4
 
 L_029F:
     Random 0x8025, 4
@@ -179,16 +179,16 @@ L_029F:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02D2
-    FlagReset EVENT_FLAG_0x02b1
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
     Random 0x8026, 5
     WorkGet EVENT_WORK_0x416c, 0x8026
     VMJump L_02D6
 
 L_02D2:
-    FlagSet EVENT_FLAG_0x02b1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
 
 L_02D6:
-    FlagSet EVENT_FLAG_DAILY_0x0aba
+    FlagSet EVENT_FLAG_DAILY_UNDELLA_TOWN_SEASON
     VMJump L_031B
 
 L_02E0:
@@ -200,23 +200,23 @@ L_02E0:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_031B
-    FlagSet EVENT_FLAG_0x02ab
-    FlagSet EVENT_FLAG_0x02ac
-    FlagSet EVENT_FLAG_0x02ad
-    FlagSet EVENT_FLAG_0x02af
-    FlagSet EVENT_FLAG_0x02b0
-    FlagSet EVENT_FLAG_0x02b1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
 
 L_031B:
     VMJump L_0339
 
 L_0321:
-    FlagSet EVENT_FLAG_0x02ab
-    FlagSet EVENT_FLAG_0x02ac
-    FlagSet EVENT_FLAG_0x02ad
-    FlagSet EVENT_FLAG_0x02af
-    FlagSet EVENT_FLAG_0x02b0
-    FlagSet EVENT_FLAG_0x02b1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_5
 
 L_0339:
     VMStackPushFlag EVENT_FLAG_0x0960
@@ -227,7 +227,7 @@ L_0339:
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0366
-    FlagReset EVENT_FLAG_0x03b0
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_HIDE_RIVAL
     HollowRivalSetValue 1, 41
 
 L_0366:
@@ -320,7 +320,7 @@ L_04A9:
     ActorDelete 251
     SEWait
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x40cd, 1
+    WorkSetConst EVENT_WORK_UNDELLA_TOWN_RIVAL_BATTLE_STATE, 1
     HollowRivalSetValue 1, 21
     FinishAllEvents
     ActorsUnpauseAll
@@ -352,7 +352,7 @@ UndellaTown_Trigger_Xtransceiver:
     CallXTransceiver 7, 0
     FadeInBlackQ
     FadeWait
-    WorkSetConst EVENT_WORK_0x4146, 2
+    WorkSetConst EVENT_WORK_UNDELLA_XTRANSCEIVER_SCENE_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -496,7 +496,7 @@ UndellaTown_Npc_RivalAbyssalRuins:
     ActorSetEyeToEye
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    VMStackPushFlag EVENT_FLAG_0x019e
+    VMStackPushFlag EVENT_FLAG_UNDELLA_TOWN_SEEN_RIVAL_AT_ABYSSAL_RUINS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0800
@@ -510,7 +510,7 @@ UndellaTown_Npc_RivalAbyssalRuins:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x019e
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_SEEN_RIVAL_AT_ABYSSAL_RUINS
     WordSetPlayerName 0
     WordSetLoadRivalName 1
     // "[f000]Ā\u0001\u0001: It's Dive![f000]븁\u0000\nIf you have a Pokémon that knows it,\nyou can dive to the ocean floor.[f000]븁\u0000\nIf it wasn't for you, I wouldn't have\nfound my sister's Purrloin...[f000]븀\u0000\nOr should I say her Liepard...[f000]븁\u0000"
@@ -580,8 +580,8 @@ L_07B0:
     ActorDelete 6
     SEWait
     FlagSet EVENT_FLAG_0x01a1
-    FlagSet EVENT_FLAG_0x03b0
-    FlagReset EVENT_FLAG_0x03ce
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_HIDE_RIVAL
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_RIVAL_BATTLE
     HollowRivalSetValue 1, 42
     VMCall L_093B
     VMJump L_07FA
@@ -665,8 +665,8 @@ L_08EB:
     ActorDelete 6
     SEWait
     FlagSet EVENT_FLAG_0x01a1
-    FlagSet EVENT_FLAG_0x03b0
-    FlagReset EVENT_FLAG_0x03ce
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_HIDE_RIVAL
+    FlagReset EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_RIVAL_BATTLE
     HollowRivalSetValue 1, 42
     VMCall L_093B
     VMJump L_0935
@@ -685,7 +685,7 @@ L_0935:
     VMHalt
 
 L_093B:
-    FlagReset EVENT_FLAG_0x03d3
+    FlagReset EVENT_FLAG_UNDELLA_TOWN_HIDE_N_TALK
     ActorAdd 7
     ActorSetGPosition 7, 764, 65531, 304, 2
     PlayerGetGPosition 0x8021, 0x8022
@@ -778,11 +778,11 @@ L_0A84:
     ActorMessage MSGFILE_SCRIPT, UndellaTown_Text_JustMakeSureKnow, 7, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x418f
+    VMStackPush EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0ACA
-    WorkSetConst EVENT_WORK_0x418f, 1
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 1
 
 L_0ACA:
     VMReturn
@@ -832,16 +832,16 @@ UndellaTown_Npc_NTalk:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    WorkCmpConst EVENT_WORK_0x418f, 0
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 0
     VMJumpIf CMP_EQ, L_0B57
     VMJump L_0B61
 
 L_0B57:
-    DebugPrint EVENT_WORK_0x418f
+    DebugPrint EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE
     VMJump L_0D80
 
 L_0B61:
-    WorkCmpConst EVENT_WORK_0x418f, 1
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 1
     VMJumpIf CMP_EQ, L_0B74
     VMJump L_0B88
 
@@ -853,7 +853,7 @@ L_0B74:
     VMJump L_0D80
 
 L_0B88:
-    WorkCmpConst EVENT_WORK_0x418f, 2
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 2
     VMJumpIf CMP_EQ, L_0B9B
     VMJump L_0BB9
 
@@ -867,7 +867,7 @@ L_0B9B:
     VMJump L_0D80
 
 L_0BB9:
-    WorkCmpConst EVENT_WORK_0x418f, 3
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 3
     VMJumpIf CMP_EQ, L_0BCC
     VMJump L_0BEA
 
@@ -881,7 +881,7 @@ L_0BCC:
     VMJump L_0D80
 
 L_0BEA:
-    WorkCmpConst EVENT_WORK_0x418f, 4
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 4
     VMJumpIf CMP_EQ, L_0BFD
     VMJump L_0C2B
 
@@ -894,11 +894,11 @@ L_0BFD:
     ParentActorMessage MSGFILE_SCRIPT, UndellaTown_Text_KeepSearchingNeedWrite, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x418f, 5
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 5
     VMJump L_0D80
 
 L_0C2B:
-    WorkCmpConst EVENT_WORK_0x418f, 5
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 5
     VMJumpIf CMP_EQ, L_0C3E
     VMJump L_0C5C
 
@@ -912,7 +912,7 @@ L_0C3E:
     VMJump L_0D80
 
 L_0C5C:
-    WorkCmpConst EVENT_WORK_0x418f, 6
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 6
     VMJumpIf CMP_EQ, L_0C6F
     VMJump L_0C9D
 
@@ -925,11 +925,11 @@ L_0C6F:
     ParentActorMessage MSGFILE_SCRIPT, UndellaTown_Text_KeepSearchingNeedWrite, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x418f, 7
+    WorkSetConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 7
     VMJump L_0D80
 
 L_0C9D:
-    WorkCmpConst EVENT_WORK_0x418f, 7
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 7
     VMJumpIf CMP_EQ, L_0CB0
     VMJump L_0CCE
 
@@ -943,7 +943,7 @@ L_0CB0:
     VMJump L_0D80
 
 L_0CCE:
-    WorkCmpConst EVENT_WORK_0x418f, 8
+    WorkCmpConst EVENT_WORK_ABYSSAL_RUINS_PROGRESS_STATE, 8
     VMJumpIf CMP_EQ, L_0CE1
     VMJump L_0D80
 
@@ -981,7 +981,7 @@ L_0D5E:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 7
     SEWait
-    FlagSet EVENT_FLAG_0x03d3
+    FlagSet EVENT_FLAG_UNDELLA_TOWN_HIDE_N_TALK
     VMJump L_0D80
 
 L_0D80:

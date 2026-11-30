@@ -24,7 +24,7 @@ Route12_Sign_TrainerTips:
     // "Trainer Tips!\n[f000]븁\u0000\nTry pressing SELECT while\norganizing your PC Box.[f000]븁\u0000\nIt'll let you move your Pokémon\naround more easily![f000]븁\u0000\nThe more Pokémon you deposit,\nthe more Boxes you'll have."
     MessagePlaceSign Route12_Text_TrainerTipsTryPressing, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a71
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_12
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -56,7 +56,7 @@
             "model": "OBJ_CODE_249",
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x032e",
+            "flag": "EVENT_FLAG_CASTELIA_GATE_HIDE_BIANCA_DOWSING_SCENE",
             "script": 2000,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],
@@ -137,7 +137,7 @@
     "triggers": [
         {
             "script": 2,
-            "var": "EVENT_WORK_0x40ed",
+            "var": "EVENT_WORK_CASTELIA_GATE_BIANCA_DOWSING_MACHINE_STATE",
             "value": 0,
             "type": 0,
             "grid": {

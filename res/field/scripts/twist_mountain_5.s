@@ -7,14 +7,14 @@
     ScriptEntriesEnd
 
 TwistMountain5_Init_SeasonFlags:
-    FlagSet EVENT_FLAG_0x02b2
+    FlagSet EVENT_FLAG_TWIST_MOUNTAIN_HIDE_PASSERBY
     WorkSetConst 0x8020, 0
     RTCGetSeason 0x8020
     VMStackPush 0x8020
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0033
-    FlagReset EVENT_FLAG_0x02b2
+    FlagReset EVENT_FLAG_TWIST_MOUNTAIN_HIDE_PASSERBY
 
 L_0033:
     WorkSetConst 0x8020, 0
@@ -38,7 +38,7 @@ L_006A:
     VMStackPushFlag EVENT_FLAG_0x0960
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abb
+    VMStackPushFlag EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_ITEM_FINDER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -146,7 +146,7 @@ L_021D:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_IfComeAgainTomorrow, 2, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_DAILY_0x0abb
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_ITEM_FINDER
     VMJump L_024B
 
 L_0237:
@@ -169,11 +169,11 @@ TwistMountain5_Npc_MedalWorker:
     WorkSetConst 0x8023, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40fe
+    VMStackPush EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02EA
-    WorkSetConst EVENT_WORK_0x40fe, 1
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 1
     // "Hello!\nI'm a Heavy Machinery Pro![f000]븁\u0000\nAnd... You!\nDo you like construction trucks?"
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_HelloImHeavyMachinery, 7, 2, 0
     YesNoWindow 0x8010
@@ -200,15 +200,15 @@ L_02D0:
     VMJump L_0466
 
 L_02EA:
-    VMStackPush EVENT_WORK_0x40fe
+    VMStackPush EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
-    VMStackPush EVENT_WORK_0x40fe
+    VMStackPush EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE
     VMStackPushConst 5
     VMStackCmp CMP_LE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_040E
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad1
+    VMStackPushFlag EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_A
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0336
@@ -219,7 +219,7 @@ L_02EA:
     VMJump L_0408
 
 L_0336:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad2
+    VMStackPushFlag EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_B
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035F
@@ -233,7 +233,7 @@ L_035F:
     // "Hi! I've been waiting for you!\nOK. Let's get started!"
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_HiIveBeenWaiting, 7, 2, 0
     MessageWaitAdvance
-    WorkCmpConst EVENT_WORK_0x40fe, 1
+    WorkCmpConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 1
     VMJumpIf CMP_EQ, L_0380
     VMJump L_038C
 
@@ -242,7 +242,7 @@ L_0380:
     VMJump L_0408
 
 L_038C:
-    WorkCmpConst EVENT_WORK_0x40fe, 2
+    WorkCmpConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 2
     VMJumpIf CMP_EQ, L_039F
     VMJump L_03AB
 
@@ -251,7 +251,7 @@ L_039F:
     VMJump L_0408
 
 L_03AB:
-    WorkCmpConst EVENT_WORK_0x40fe, 3
+    WorkCmpConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 3
     VMJumpIf CMP_EQ, L_03BE
     VMJump L_03CA
 
@@ -260,7 +260,7 @@ L_03BE:
     VMJump L_0408
 
 L_03CA:
-    WorkCmpConst EVENT_WORK_0x40fe, 4
+    WorkCmpConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 4
     VMJumpIf CMP_EQ, L_03DD
     VMJump L_03E9
 
@@ -269,7 +269,7 @@ L_03DD:
     VMJump L_0408
 
 L_03E9:
-    WorkCmpConst EVENT_WORK_0x40fe, 5
+    WorkCmpConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 5
     VMJumpIf CMP_EQ, L_03FC
     VMJump L_0408
 
@@ -281,7 +281,7 @@ L_0408:
     VMJump L_0466
 
 L_040E:
-    VMStackPush EVENT_WORK_0x40fe
+    VMStackPush EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE
     VMStackPushConst 6
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0466
@@ -326,8 +326,8 @@ L_046C:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_CorrectWellDoneYoure, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad1
-    WorkSetConst EVENT_WORK_0x40fe, 2
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_A
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 2
     VMJump L_04EC
 
 L_04D8:
@@ -335,7 +335,7 @@ L_04D8:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_HmmCloseTooBad, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad2
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_B
 
 L_04EC:
     VMReturn
@@ -358,8 +358,8 @@ L_04EE:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_CorrectWellDoneYoure, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad1
-    WorkSetConst EVENT_WORK_0x40fe, 3
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_A
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 3
     VMJump L_056E
 
 L_055A:
@@ -367,7 +367,7 @@ L_055A:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_HmmCloseTooBad, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad2
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_B
 
 L_056E:
     VMReturn
@@ -390,8 +390,8 @@ L_0570:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_CorrectWellDoneYoure, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad1
-    WorkSetConst EVENT_WORK_0x40fe, 4
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_A
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 4
     VMJump L_05F0
 
 L_05DC:
@@ -399,7 +399,7 @@ L_05DC:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_HmmCloseTooBad, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad2
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_B
 
 L_05F0:
     VMReturn
@@ -422,8 +422,8 @@ L_05F2:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_CorrectWellDoneYoure, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad1
-    WorkSetConst EVENT_WORK_0x40fe, 5
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_A
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 5
     VMJump L_0672
 
 L_065E:
@@ -431,7 +431,7 @@ L_065E:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_HmmCloseTooBad, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad2
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_B
 
 L_0672:
     VMReturn
@@ -461,8 +461,8 @@ L_0674:
     LastKeyWait
     MessageWindowCloseAll
     MedalGive 99
-    FlagSet EVENT_FLAG_DAILY_0x0ad1
-    WorkSetConst EVENT_WORK_0x40fe, 6
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_A
+    WorkSetConst EVENT_WORK_TWIST_MOUNTAIN_5_MEDAL_WORKER_STATE, 6
     VMJump L_0714
 
 L_0700:
@@ -470,7 +470,7 @@ L_0700:
     ActorMessage MSGFILE_SCRIPT, TwistMountain5_Text_HmmCloseTooBad, 7, 2, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad2
+    FlagSet EVENT_FLAG_DAILY_TWIST_MOUNTAIN_5_MEDAL_WORKER_B
 
 L_0714:
     VMReturn

@@ -11,11 +11,11 @@ DreamWorldItems_Global_InitSetup:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_002D
-    FlagReset EVENT_FLAG_0x028e
+    FlagReset EVENT_FLAG_HIDE_DREAM_WORLD_ITEMS_NPC
     VMJump L_0031
 
 L_002D:
-    FlagSet EVENT_FLAG_0x028e
+    FlagSet EVENT_FLAG_HIDE_DREAM_WORLD_ITEMS_NPC
 
 L_0031:
     VMHalt

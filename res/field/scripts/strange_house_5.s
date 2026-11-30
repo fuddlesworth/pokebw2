@@ -9,7 +9,7 @@
 StrangeHouse5_Npc_LunarWing:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    FlagSet EVENT_FLAG_0x0383
+    FlagSet EVENT_FLAG_STRANGE_HOUSE_5_HIDE_LUNAR_WING
     ActorDelete 0
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -105,7 +105,7 @@ L_0170:
     ActorCommandExec 251, StrangeHouse5_Movement_LunarWing_Npc251_2
     ActorCommandWait
     ActorDelete 251
-    WorkSetConst EVENT_WORK_0x4073, 1
+    WorkSetConst EVENT_WORK_MARVELOUS_BRIDGE_CRESSELIA_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -10,16 +10,16 @@
     WorkSetConst 0x8022, 0
 
 Route23_Init_SetFlag:
-    VMStackPushFlag EVENT_FLAG_0x0398
+    VMStackPushFlag EVENT_FLAG_ROUTE_23_HIDE_AZELF
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4118
+    VMStackPush EVENT_WORK_ROUTE_23_AZELF_APPEARS_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_004D
-    FlagSet EVENT_FLAG_0x0398
-    WorkSetConst EVENT_WORK_0x4118, 1
+    FlagSet EVENT_FLAG_ROUTE_23_HIDE_AZELF
+    WorkSetConst EVENT_WORK_ROUTE_23_AZELF_APPEARS_STATE, 1
 
 L_004D:
     VMHalt
@@ -34,8 +34,8 @@ Route23_Trigger_AzelfAppears:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F8
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0398
-    WorkSetConst EVENT_WORK_0x4118, 2
+    FlagReset EVENT_FLAG_ROUTE_23_HIDE_AZELF
+    WorkSetConst EVENT_WORK_ROUTE_23_AZELF_APPEARS_STATE, 2
     PlayerGetDirection 0x8020
     VMStackPush 0x8020
     VMStackPushConst 2
@@ -87,8 +87,8 @@ Route23_Npc_AzelfBattle:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_014E
-    FlagSet EVENT_FLAG_0x0398
-    WorkSetConst EVENT_WORK_0x4118, 3
+    FlagSet EVENT_FLAG_ROUTE_23_HIDE_AZELF
+    WorkSetConst EVENT_WORK_ROUTE_23_AZELF_APPEARS_STATE, 3
     ActorDelete 16
     CallWildBattleEnd
     VMJump L_0150
@@ -103,7 +103,7 @@ L_0150:
     VMJump L_0171
 
 L_0167:
-    FlagSet EVENT_FLAG_0x018e
+    FlagSet EVENT_FLAG_ROUTE_23_AZELF_ENCOUNTERED
     VMJump L_01A1
 
 L_0171:

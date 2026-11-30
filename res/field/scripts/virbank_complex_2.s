@@ -14,7 +14,7 @@
     WorkSetConst 0x8022, 0
 
 VirbankComplex2_Init_Position:
-    WorkCmpConst EVENT_WORK_0x40dd, 0
+    WorkCmpConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 0
     VMJumpIf CMP_EQ, L_0043
     VMJump L_0055
 
@@ -23,7 +23,7 @@ L_0043:
     VMJump L_009F
 
 L_0055:
-    WorkCmpConst EVENT_WORK_0x40dd, 1
+    WorkCmpConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 1
     VMJumpIf CMP_EQ, L_0068
     VMJump L_007A
 
@@ -32,7 +32,7 @@ L_0068:
     VMJump L_009F
 
 L_007A:
-    WorkCmpConst EVENT_WORK_0x40dd, 2
+    WorkCmpConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 2
     VMJumpIf CMP_EQ, L_008D
     VMJump L_009F
 
@@ -45,7 +45,7 @@ L_009F:
 
 VirbankComplex2_Npc_WorkerHiring:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0132
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRING_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0109
@@ -62,7 +62,7 @@ VirbankComplex2_Npc_WorkerHiring:
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_YeahThatsWhatLike, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0132
+    FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_HIRING_DONE
     VMJump L_0103
 
 L_00F5:
@@ -75,13 +75,13 @@ L_0103:
     VMJump L_01BA
 
 L_0109:
-    VMStackPushFlag EVENT_FLAG_0x0133
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_ISAAC
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0134
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_MITCHELL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0135
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_NATHAN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -128,7 +128,7 @@ VirbankComplex2_Npc_WorkerIsaac:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0132
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRING_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01EF
@@ -139,7 +139,7 @@ VirbankComplex2_Npc_WorkerIsaac:
     VMJump L_025D
 
 L_01EF:
-    VMStackPushFlag EVENT_FLAG_0x0133
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_ISAAC
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0216
@@ -170,7 +170,7 @@ L_024B:
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_CameComplexPokemonCould, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0133
+    FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_ISAAC
 
 L_025D:
     FinishAllEvents
@@ -181,7 +181,7 @@ VirbankComplex2_Npc_WorkerMitchell:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0132
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRING_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0292
@@ -192,7 +192,7 @@ VirbankComplex2_Npc_WorkerMitchell:
     VMJump L_0300
 
 L_0292:
-    VMStackPushFlag EVENT_FLAG_0x0134
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_MITCHELL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02B9
@@ -223,7 +223,7 @@ L_02EE:
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_CompletelyForgotIfDont, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0134
+    FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_MITCHELL
 
 L_0300:
     FinishAllEvents
@@ -234,7 +234,7 @@ VirbankComplex2_Npc_WorkerNathan:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0132
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRING_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0335
@@ -245,7 +245,7 @@ VirbankComplex2_Npc_WorkerNathan:
     VMJump L_03A3
 
 L_0335:
-    VMStackPushFlag EVENT_FLAG_0x0135
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_NATHAN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_035C
@@ -276,7 +276,7 @@ L_0391:
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_ItsOkIfEvery, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0135
+    FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_HIRED_WORKER_NATHAN
 
 L_03A3:
     FinishAllEvents
@@ -286,7 +286,7 @@ L_03A3:
 VirbankComplex2_Npc_EtherScientist:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    WorkCmpConst EVENT_WORK_0x40dd, 0
+    WorkCmpConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 0
     VMJumpIf CMP_EQ, L_03C2
     VMJump L_04C6
 
@@ -354,11 +354,11 @@ L_04A0:
     ActorCommandExec 255, VirbankComplex2_Movement_EtherScientist_ScientistM52_2
     ActorCommandWait
     ActorSetGPosition 7, 8, 0, 47, 2
-    WorkSetConst EVENT_WORK_0x40dd, 1
+    WorkSetConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 1
     VMJump L_0710
 
 L_04C6:
-    WorkCmpConst EVENT_WORK_0x40dd, 1
+    WorkCmpConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 1
     VMJumpIf CMP_EQ, L_04D9
     VMJump L_05F1
 
@@ -433,11 +433,11 @@ L_05CB:
     ActorCommandExec 255, VirbankComplex2_Movement_EtherScientist_ScientistM52_4
     ActorCommandWait
     ActorSetGPosition 7, 20, 65535, 58, 3
-    WorkSetConst EVENT_WORK_0x40dd, 2
+    WorkSetConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 2
     VMJump L_0710
 
 L_05F1:
-    WorkCmpConst EVENT_WORK_0x40dd, 2
+    WorkCmpConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 2
     VMJumpIf CMP_EQ, L_0604
     VMJump L_0710
 
@@ -466,7 +466,7 @@ L_064A:
 
 L_0658:
     ActorCommandWait
-    VMStackPushFlag EVENT_FLAG_0x0136
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_RECEIVED_ETHER_FROM_SCIENTIST
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06F6
@@ -486,7 +486,7 @@ L_0658:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0136
+    FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_RECEIVED_ETHER_FROM_SCIENTIST
     VMCall L_0716
     VMJump L_06F0
 
@@ -543,7 +543,7 @@ L_075C:
     ActorCommandExec 255, VirbankComplex2_Movement_EtherScientist_ScientistM52_3
     ActorCommandWait
     ActorSetGPosition 7, 29, 0, 32, 0
-    WorkSetConst EVENT_WORK_0x40dd, 0
+    WorkSetConst EVENT_WORK_VIRBANK_COMPLEX_2_ETHER_SCIENTIST_STATE, 0
     VMReturn
     .balign 4, 0
 
@@ -630,7 +630,7 @@ VirbankComplex2_Movement_EtherScientist_ScientistM52_1:
 
 VirbankComplex2_Npc_HabitatBacker:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x01d3
+    VMStackPushFlag EVENT_FLAG_VIRBANK_COMPLEX_2_TALKED_TO_HABITAT_BACKER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08F2
@@ -653,7 +653,7 @@ VirbankComplex2_Npc_HabitatBacker:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x01d3
+    FlagSet EVENT_FLAG_VIRBANK_COMPLEX_2_TALKED_TO_HABITAT_BACKER
     // "If you fill up the Habitat Lists, you might\ncomplete the Pokédex before you know it!"
     ParentActorMessage MSGFILE_SCRIPT, VirbankComplex2_Text_IfFillUpHabitat, 0, 0
     LastKeyWait

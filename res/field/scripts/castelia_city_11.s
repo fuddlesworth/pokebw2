@@ -15,7 +15,7 @@ CasteliaCity11_Event_RoyalUnovaFinish:
     ActorCommandWait
     ActorCommandExec 0, CasteliaCity11_Movement_RoyalUnovaFinish_Npc0_2
     ActorCommandWait
-    VMStackPush EVENT_WORK_0x417b
+    VMStackPush EVENT_WORK_ROYAL_UNOVA_DEPARTURE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E8
@@ -133,7 +133,7 @@ L_01E8:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity11_Text_ThankSailingUsRoyal, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x417b, 0
+    WorkSetConst EVENT_WORK_ROYAL_UNOVA_DEPARTURE_STATE, 0
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -165,7 +165,7 @@ CasteliaCity11_Npc_AttendantRoyalUnova:
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8024, 0
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ab8
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_11_ATTENDANT_ROYAL_UNOVA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0414
@@ -336,8 +336,8 @@ L_048B:
     ActorCommandExec 255, CasteliaCity11_Movement_AttendantRoyalUnova_Player
     ActorCommandWait
     RecordAdd 126, 1
-    WorkSetConst EVENT_WORK_0x417b, 0
-    FlagSet EVENT_FLAG_DAILY_0x0ab8
+    WorkSetConst EVENT_WORK_ROYAL_UNOVA_DEPARTURE_STATE, 0
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_11_ATTENDANT_ROYAL_UNOVA
     RTReserveScript 29
     MapChangeWarp ZONE_ROYAL_UNOVA, 29, 29, 0
     VMReturn

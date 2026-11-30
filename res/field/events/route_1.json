@@ -462,7 +462,7 @@
     "triggers": [
         {
             "script": 7,
-            "var": "EVENT_WORK_0x4136",
+            "var": "EVENT_WORK_ROUTE_1_BIANCA_BATTLE_STATE",
             "value": 1,
             "type": 0,
             "grid": {

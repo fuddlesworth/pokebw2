@@ -30,11 +30,11 @@ BlackCity_Init_Load:
     VMStackCmp CMP_LE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0086
-    VMStackPushFlag EVENT_FLAG_0x03ca
+    VMStackPushFlag EVENT_FLAG_BLACK_CITY_HIDE_SCIENTIST_MARIE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0080
-    FlagReset EVENT_FLAG_0x03ca
+    FlagReset EVENT_FLAG_BLACK_CITY_HIDE_SCIENTIST_MARIE
     ActorAdd 3
 
 L_0080:
@@ -45,19 +45,19 @@ L_0086:
     VMStackPushConst 10
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00CF
-    VMStackPushFlag EVENT_FLAG_0x03ca
+    VMStackPushFlag EVENT_FLAG_BLACK_CITY_HIDE_SCIENTIST_MARIE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B4
-    FlagReset EVENT_FLAG_0x03ca
+    FlagReset EVENT_FLAG_BLACK_CITY_HIDE_SCIENTIST_MARIE
     ActorAdd 3
 
 L_00B4:
-    VMStackPushFlag EVENT_FLAG_0x03cb
+    VMStackPushFlag EVENT_FLAG_BLACK_CITY_HIDE_RANGER_ELIZA
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00CF
-    FlagReset EVENT_FLAG_0x03cb
+    FlagReset EVENT_FLAG_BLACK_CITY_HIDE_RANGER_ELIZA
     ActorAdd 6
 
 L_00CF:

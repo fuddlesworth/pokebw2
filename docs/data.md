@@ -171,8 +171,9 @@ gives: the saved flags from 1, among them each trainer's from 0x5f0 (`EVENT_FLAG
 (`EventWork_ResetDailyFlags`) and the hidden items' from 0xb04, named after their zone and item from their scripts in `global_hidden_item.s` and their zones'
 events (`EVENT_FLAG_HIDDEN_ITEM_ROUTE_4_STARDUST`), then 64 temporary flags
 from 0x4000; and the variables from 0x4000 to 0x41ae. The game
-names none of them, so the rest are placeholders by value, as pokeplatinum's are (`EVENT_FLAG_0x0404`,
-`EVENT_WORK_0x4150`): rename one with `rename_constant.py` when the code or a script shows what it does, and write the
+names none of them. Most of the field scripts' flags and variables are named after what the scripts and zone events do
+with them (`EVENT_FLAG_ROUTE_4_HIDE_BOULDER_WORKERS`, `EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE`), and the rest are placeholders by value, as pokeplatinum's are (`EVENT_FLAG_ABUNDANT_SHRINE_HIDE_ARTIST_SHRINE_SCENE`,
+`EVENT_WORK_ABUNDANT_SHRINE_REVEAL_GLASS_STATE`): rename one with `rename_constant.py` when the code or a script shows what it does, and write the
 field scripts and events again so that they use the name. `make_constants.py --flags` writes the lists again, keeping
 the names given.
 

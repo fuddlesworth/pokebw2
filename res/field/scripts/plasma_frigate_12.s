@@ -39,7 +39,7 @@ PlasmaFrigate12_Init_SwitchLight:
     VMHalt
 
 L_0067:
-    VMStackPush EVENT_WORK_0x40fb
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_12_PASSWORD_DEVICE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0092
@@ -135,12 +135,12 @@ L_012A:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 0
     SEWait
-    FlagSet EVENT_FLAG_0x0344
-    WorkSetConst EVENT_WORK_0x40ff, 1
-    WorkSetConst EVENT_WORK_0x4100, 1
-    WorkSetConst EVENT_WORK_0x40f1, 3
-    FlagSet EVENT_FLAG_0x033e
-    FlagSet EVENT_FLAG_0x0340
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_12_HIDE_MULTI_BATTLE_ACTORS
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_7_DISGUISE_SCENE_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_5_ZINZOLIN_SCENE_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE, 3
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_CHEREN_MULTI_BATTLE
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_ALERT_GRUNTS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -182,7 +182,7 @@ PlasmaFrigate12_Movement_GruntMultiBattle_Npc0_3:
 PlasmaFrigate12_Bg_PasswordDevice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_0x0164
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_DEFEATED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02C9
@@ -193,7 +193,7 @@ PlasmaFrigate12_Bg_PasswordDevice:
     VMJump L_0394
 
 L_02C9:
-    VMStackPush EVENT_WORK_0x40fb
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_12_PASSWORD_DEVICE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_038A
@@ -232,8 +232,8 @@ L_02C9:
     SystemMessage PlasmaFrigate12_Text_AllBarriersWereDeactivated, 2
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40fb, 1
-    FlagSet EVENT_FLAG_0x0165
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_12_PASSWORD_DEVICE_STATE, 1
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_PASSWORD_DEVICE_USED
     VMJump L_037C
 
 L_036C:

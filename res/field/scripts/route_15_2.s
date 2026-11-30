@@ -6,7 +6,7 @@
 
 Route15_2_Npc_ScientistDittoTrade:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0103
+    VMStackPushFlag EVENT_FLAG_ROUTE_15_2_DITTO_TRADE_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0035
@@ -50,7 +50,7 @@ L_0035:
     ActorMessage MSGFILE_SCRIPT, Route152_Text_ThankVeryMuchPlease, 0, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x0103
+    FlagSet EVENT_FLAG_ROUTE_15_2_DITTO_TRADE_DONE
     VMJump L_00E8
 
 L_00D8:

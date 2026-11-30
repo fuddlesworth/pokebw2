@@ -10,7 +10,7 @@ NimbasaCity13_Npc_SocialiteHappiness:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0106
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_13_CHECKED_HAPPINESS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00AA
@@ -31,7 +31,7 @@ NimbasaCity13_Npc_SocialiteHappiness:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0106
+    FlagSet EVENT_FLAG_NIMBASA_CITY_13_CHECKED_HAPPINESS
     // "If a Pokémon holds a Soothe Bell, it will\nbecome more friendly to you."
     ParentActorMessage MSGFILE_SCRIPT, NimbasaCity13_Text_IfPokemonHoldsSoothe, 0, 0
     LastKeyWait

@@ -197,7 +197,7 @@
             "model": "OBJ_CODE_91",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x038b",
+            "flag": "EVENT_FLAG_ICIRRUS_CITY_2_HIDE_SCIENTIST",
             "script": 1,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],

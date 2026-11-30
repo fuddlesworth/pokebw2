@@ -13,7 +13,7 @@
     ScriptEntriesEnd
 
 PokemonLeague8_Init_Empty:
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
@@ -31,7 +31,7 @@ PokemonLeague8_Init_SetPosition:
     ActorSetGPosition 0, 15, 15, 7, 1
 
 L_005A:
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0075
@@ -54,7 +54,7 @@ L_009A:
     ActorSetGPosition 0, 15, 15, 7, 1
 
 L_00A6:
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C1
@@ -71,14 +71,14 @@ PokemonLeague8_Npc_CaitlinBattle:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0239
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01CE
     // "It's me who appeared\nwhen the flower opened up.[f000]븁\u0000\nYou, standing over there...[f000]븁\u0000\nYou look like a Pokémon Trainer\nwith strength and kindness.[f000]븁\u0000\nWhat I look for in my opponent is\nsuperb strength...[f000]븁\u0000\nI'm counting on you![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague8_Text_ItsWhoAppearedWhen, 0, 1, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x096a
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
@@ -106,16 +106,16 @@ L_0161:
     CallTrainerLose
 
 L_0163:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -136,16 +136,16 @@ L_01C4:
     VMJump L_0233
 
 L_01CE:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -168,14 +168,14 @@ L_0233:
     VMJump L_038E
 
 L_0239:
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0329
     // "It's me who appeared\nwhen the flower opened up.[f000]븁\u0000\nYou who have been waiting...[f000]븁\u0000\nYou look like a Pokémon Trainer\nwith refined strength and[f000]븀\u0000\ndeepened kindness.[f000]븁\u0000\nWhat I look for in my opponent is\nsuperb strength...[f000]븁\u0000\nPlease unleash your power\nto the fullest![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague8_Text_ItsWhoAppearedWhen_2, 0, 1, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x096a
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
@@ -203,16 +203,16 @@ L_02BC:
     CallTrainerLose
 
 L_02BE:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -233,16 +233,16 @@ L_031F:
     VMJump L_038E
 
 L_0329:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

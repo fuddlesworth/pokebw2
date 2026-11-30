@@ -246,7 +246,7 @@ MistraltonCity3_Npc_VeteranF:
 MistraltonCity3_Npc_SkylaPlaneDeparture:
     ActorsPauseAll
     TrainerCardHasBadge 0x8008, 5
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 3
     VMStackCmp CMP_LE
     VMStackPush 0x8008
@@ -263,19 +263,19 @@ MistraltonCity3_Npc_SkylaPlaneDeparture:
     VMJump L_0524
 
 L_03B9:
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0524
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0122
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_3_SKYLA_PLANE_DEPARTED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03FB
     // "Looks like the Professor's reached a\nstopping point in her investigation.[f000]븁\u0000\nReady to hop aboard my plane?"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_LooksLikeProfessorsReached, 4, 0, 0
-    FlagSet EVENT_FLAG_0x0122
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_SKYLA_PLANE_DEPARTED
     VMJump L_0407
 
 L_03FB:
@@ -297,7 +297,7 @@ L_0407:
     // "OK, Skyla, we're ready.\nPlease take us to Lentimas Town![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_OkSkylaWereReady, 2, 0, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0301
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_3_HIDE_BIANCA_PASSERBY
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 3
     SEWait
@@ -336,12 +336,12 @@ L_04BA:
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_SkylaHeeHeeLooks, 4, 1, 0
     MessageWindowCloseAll
     VMCall L_07D6
-    FlagSet EVENT_FLAG_0x02ff
-    FlagSet EVENT_FLAG_0x0300
-    FlagSet EVENT_FLAG_0x0301
-    FlagSet EVENT_FLAG_0x0316
-    FlagReset EVENT_FLAG_0x03ee
-    WorkSetConst EVENT_WORK_0x40cb, 1
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_HIDE_SKYLA
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_HIDE_JUNIPER
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_HIDE_BIANCA_PASSERBY
+    FlagSet EVENT_FLAG_CHARGESTONE_CAVE_3_HIDE_BIANCA
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_GYM_HIDE_SKYLA
+    WorkSetConst EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE, 1
     VMJump L_0524
 
 L_0514:
@@ -377,7 +377,7 @@ MistraltonCity3_Npc_AcePilot:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05AE
-    VMStackPushFlag EVENT_FLAG_0x0177
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_3_TALKED_TO_ACE_PILOT_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_059A
@@ -385,7 +385,7 @@ MistraltonCity3_Npc_AcePilot:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_HrmphThereHaveAce, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0177
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_TALKED_TO_ACE_PILOT_A
     VMJump L_05A8
 
 L_059A:
@@ -402,7 +402,7 @@ L_05AE:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05FA
-    VMStackPushFlag EVENT_FLAG_0x0178
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_3_TALKED_TO_ACE_PILOT_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05EC
@@ -410,7 +410,7 @@ L_05AE:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_OohShinyThAce, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0178
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_TALKED_TO_ACE_PILOT_B
     VMJump L_05FA
 
 L_05EC:
@@ -429,7 +429,7 @@ MistraltonCity3_Npc_CargoService:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40cb
+    VMStackPush EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0637
@@ -471,7 +471,7 @@ L_06A5:
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x01a5
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_3_USED_CARGO_SERVICE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -488,7 +488,7 @@ L_06A5:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0721
-    FlagSet EVENT_FLAG_0x01a5
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_USED_CARGO_SERVICE
     // "OK. We will contact Skyla,\nso please board the plane and wait.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_OkWeWillContact, 6, 2, 0
     MessageWindowCloseAll
@@ -650,7 +650,7 @@ MistraltonCity3_Npc_WorkerFlyingType:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01d8
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_3_TALKED_TO_FLYING_TYPE_WORKER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09A2
@@ -683,7 +683,7 @@ MistraltonCity3_Npc_WorkerFlyingType:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity3_Text_HavingPokemonCanBig, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x01d8
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_3_TALKED_TO_FLYING_TYPE_WORKER
     VMJump L_099C
 
 L_098E:

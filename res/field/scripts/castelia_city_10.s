@@ -115,9 +115,9 @@ CasteliaCity10_Init_ArriveByShip:
     ActorDelete 1
     SEWait
     HollowRivalSetFlag 1
-    WorkSetConst EVENT_WORK_0x40ae, 2
-    WorkSetConst EVENT_WORK_0x40e2, 1
-    FlagSet EVENT_FLAG_0x02ec
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_10_ARRIVE_BY_SHIP_STATE, 2
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 1
+    FlagSet EVENT_FLAG_CASTELIA_CITY_10_HIDE_RIVAL_PASSERBY
     HollowRivalSetValue 1, 0
     FinishAllEvents
     ActorsUnpauseAll
@@ -201,7 +201,7 @@ CasteliaCity10_Event_ShowPlaceName:
     ActorsPauseAll
     FadeInBlackQ
     FadeWait
-    VMStackPush EVENT_WORK_0x40ae
+    VMStackPush EVENT_WORK_CASTELIA_CITY_10_ARRIVE_BY_SHIP_STATE
     VMStackPushConst 1
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_030B

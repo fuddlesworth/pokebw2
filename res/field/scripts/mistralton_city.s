@@ -36,10 +36,10 @@ MistraltonCity_Init_Setup:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4049
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40cb
+    VMStackPush EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMStackPushFlag EVENT_FLAG_0x01f0
@@ -49,17 +49,17 @@ MistraltonCity_Init_Setup:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00C9
-    FlagReset EVENT_FLAG_0x02fd
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
     ObjInitNPCGPosition 3, 1, 78, 0, 269
 
 L_00C9:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4049
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40cb
+    VMStackPush EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMStackPushFlag EVENT_FLAG_0x01f0
@@ -69,8 +69,8 @@ L_00C9:
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0116
-    WorkSetConst EVENT_WORK_0x4154, 1
-    FlagSet EVENT_FLAG_0x02fd
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_GO_TO_UNDELLA_STATE, 1
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
 
 L_0116:
     VMCall L_0122
@@ -82,17 +82,17 @@ L_0122:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4049
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40cb
+    VMStackPush EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0165
-    WorkSetConst EVENT_WORK_0x4154, 0
-    FlagSet EVENT_FLAG_0x02fd
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_GO_TO_UNDELLA_STATE, 0
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
 
 L_0165:
     VMReturn
@@ -102,24 +102,24 @@ L_0167:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x4049
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40cb
+    VMStackPush EVENT_WORK_LENTIMAS_TOWN_JUNIPER_BIANCA_TALK_STATE
     VMStackPushConst 1
     VMStackCmp CMP_GE
     VMStackCmp CMP_AND
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_01C1
-    VMStackPushFlag EVENT_FLAG_0x02fd
+    VMStackPushFlag EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B7
     ActorDelete 3
 
 L_01B7:
-    WorkSetConst EVENT_WORK_0x4154, 0
-    FlagSet EVENT_FLAG_0x02fd
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_GO_TO_UNDELLA_STATE, 0
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
 
 L_01C1:
     VMReturn
@@ -163,7 +163,7 @@ MistraltonCity_Sign_Gym:
 MistraltonCity_Npc_DuckletTreasure:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    FlagReset EVENT_FLAG_0x026d
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_HIDE_PASSERBYS
     ActorAdd 1
     ActorAdd 2
     ActorAdd 8
@@ -175,8 +175,8 @@ MistraltonCity_Npc_DuckletTreasure:
     RTCallGlobal 2814
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0267
-    FlagSet EVENT_FLAG_0x008b
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_DUCKLET_TREASURE_NPC
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_RECEIVED_DUCKLET_TREASURE
     // "Oh! You found our treasure![f000]븁\u0000"
     ScreamMessage MistraltonCity_Text_OhFoundOurTreasure, 1
     MessageWindowCloseAll
@@ -215,14 +215,14 @@ MistraltonCity_Npc_DuckletTreasure:
     ActorDelete 1
     ActorDelete 2
     ActorDelete 8
-    FlagSet EVENT_FLAG_0x026d
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_PASSERBYS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
 
 MistraltonCity_Trigger_JuniperSkylaPokedex:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40c2, 1
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE, 1
     PlayerGetGPosition 0x8021, 0x8022
     ActorWalkRoute 4, 0x8021, 297, 1, 8, 0
     ActorCommandWait
@@ -371,8 +371,8 @@ L_0550:
     ActorWalkRoute 3, 90, 297, 1, 8, 1
     ActorCommandWait
     ActorDelete 3
-    FlagSet EVENT_FLAG_0x02fd
-    FlagSet EVENT_FLAG_0x02bb
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_JUNIPER_PASSERBY
     HollowRivalSetValue 0, 2
     FinishAllEvents
     ActorsUnpauseAll
@@ -382,8 +382,8 @@ MistraltonCity_Init_SkylaJuniperMeeting:
     ActorsPauseAll
     ActorWalkRoute 255, 78, 271, 1, 8, 1
     ActorCommandWait
-    FlagReset EVENT_FLAG_0x02fd
-    FlagReset EVENT_FLAG_0x02bb
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_HIDE_JUNIPER_PASSERBY
     ActorAdd 3
     ActorAdd 4
     SEPlay SEQ_SE_KAIDAN
@@ -398,7 +398,7 @@ MistraltonCity_Init_SkylaJuniperMeeting:
     // "Skyla: Time for a quick hop in my plane![f000]븁\u0000\nHey, where did Professor Juniper get to?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_SkylaTimeQuickHop, 3, 0, 0
     MessageWindowCloseAll
-    VMStackPush EVENT_WORK_0x40c2
+    VMStackPush EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_071F
@@ -424,16 +424,16 @@ MistraltonCity_Init_SkylaJuniperMeeting:
     // "OK! You come, too![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_OkComeToo, 3, 0, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x02ff
-    FlagReset EVENT_FLAG_0x0300
-    FlagSet EVENT_FLAG_0x02fe
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_3_HIDE_SKYLA
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_3_HIDE_JUNIPER
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_JUNIPER
     VMJump L_0731
 
 L_071F:
     // "I wonder if she's still doing research\nin Celestial Tower?[f000]븁\u0000\nMmm... Could I ask you\nto go get the professor?[f000]븁\u0000\nI've got to finish flight preparations\nat Mistralton Cargo Service![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_WonderIfShesStill, 3, 0, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x02ff
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_3_HIDE_SKYLA
 
 L_0731:
     ActorCommandExec 3, MistraltonCity_Movement_SkylaJuniperMeeting_Npc3
@@ -442,11 +442,11 @@ L_0731:
     ActorCommandWait
     ActorDelete 3
     ActorDelete 4
-    FlagSet EVENT_FLAG_0x02fd
-    FlagSet EVENT_FLAG_0x02bb
-    FlagSet EVENT_FLAG_0x03ee
-    WorkSetConst EVENT_WORK_0x40c1, 2
-    WorkAdd EVENT_WORK_0x40c2, 1
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_JUNIPER_PASSERBY
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_GYM_HIDE_SKYLA
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_SKYLA_JUNIPER_MEETING_STATE, 2
+    WorkAdd EVENT_WORK_MISTRALTON_CITY_JUNIPER_SKYLA_POKEDEX_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -468,7 +468,7 @@ MistraltonCity_Npc_GoToUndella:
 
 MistraltonCity_Init_GoToUndella:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x02fd
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
     ActorWalkRoute 255, 78, 271, 0, 8, 1
     ActorCommandWait
     ActorAdd 3
@@ -503,9 +503,9 @@ MistraltonCity_Event_ArriveFromUndella:
     SEPlay SEQ_SE_KAIDAN
     ActorDelete 3
     SEWait
-    WorkSetConst EVENT_WORK_0x4049, 1
-    WorkSetConst EVENT_WORK_0x4154, 2
-    FlagSet EVENT_FLAG_0x02fd
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_ARRIVED_FROM_UNDELLA, 1
+    WorkSetConst EVENT_WORK_MISTRALTON_CITY_GO_TO_UNDELLA_STATE, 2
+    FlagSet EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -686,7 +686,7 @@ MistraltonCity_Movement_DuckletTreasure_Player_1:
 
 MistraltonCity_Npc_FunfestMission:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0991
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_MISTRALTON_CITY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A36
@@ -706,7 +706,7 @@ MistraltonCity_Npc_FunfestMission:
     ParentActorMessage MSGFILE_SCRIPT, MistraltonCity_Text_PokemonsFavoriteBerryLeppa, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0991
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_MISTRALTON_CITY
     VMJump L_0A4A
 
 L_0A36:

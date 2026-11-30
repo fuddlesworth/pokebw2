@@ -85,7 +85,7 @@
     "triggers": [
         {
             "script": 1,
-            "var": "EVENT_WORK_0x40fd",
+            "var": "EVENT_WORK_CASTELIA_CITY_17_SCHOOL_KID_NEIL_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {

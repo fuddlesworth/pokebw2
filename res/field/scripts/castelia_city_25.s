@@ -80,7 +80,7 @@ CasteliaCity25_Npc_NurseryAideMassage:
     WorkSetConst 0x8021, 0
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ac9
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_CITY_25_NURSERY_AIDE_MASSAGE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_025F
@@ -145,7 +145,7 @@ L_01FB:
     ActorMessageClose
 
 L_0213:
-    FlagSet EVENT_FLAG_DAILY_0x0ac9
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_CITY_25_NURSERY_AIDE_MASSAGE
     VMJump L_022D
 
 L_021D:

@@ -44,8 +44,8 @@ GiantChasm2_Trigger_ExPlasmaScene:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    FlagReset EVENT_FLAG_0x036e
-    FlagReset EVENT_FLAG_0x0370
+    FlagReset EVENT_FLAG_GIANT_CHASM_2_HIDE_PLASMA_GRUNT_THANKS
+    FlagReset EVENT_FLAG_GIANT_CHASM_2_HIDE_RIVAL_SCENE
     ActorAdd 9
     ActorAdd 10
     ActorWalkRoute 9, 61, 36, 1, 8, 1
@@ -114,11 +114,11 @@ GiantChasm2_Trigger_ExPlasmaScene:
     ActorCommandWait
     ActorDelete 9
     ActorDelete 10
-    FlagSet EVENT_FLAG_0x036c
-    FlagSet EVENT_FLAG_0x036e
-    FlagSet EVENT_FLAG_0x0370
-    FlagSet EVENT_FLAG_0x0359
-    WorkSetConst EVENT_WORK_0x4070, 2
+    FlagSet EVENT_FLAG_GIANT_CHASM_2_HIDE_PLASMA_GRUNT_WAIT
+    FlagSet EVENT_FLAG_GIANT_CHASM_2_HIDE_PLASMA_GRUNT_THANKS
+    FlagSet EVENT_FLAG_GIANT_CHASM_2_HIDE_RIVAL_SCENE
+    FlagSet EVENT_FLAG_ROUTE_21_HIDE_CHEREN
+    WorkSetConst EVENT_WORK_GIANT_CHASM_EX_PLASMA_SCENE_STATE, 2
     HollowRivalSetValue 1, 33
     FinishAllEvents
     ActorsUnpauseAll

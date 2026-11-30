@@ -44,7 +44,7 @@ L_0081:
     ActorMessage MSGFILE_SCRIPT, CaveOfBeing_Text_StillSpaceItsHard, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4115, 3
+    WorkSetConst EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE, 3
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -55,7 +55,7 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     SystemMessage CaveOfBeing_Text_MysteriousPresenceCanFelt, 2
     LastKeyWait
     SystemMessageClose
-    FlagReset EVENT_FLAG_0x0394
+    FlagReset EVENT_FLAG_CAVE_OF_BEING_HIDE_LAKE_TRIO
     ActorCommandExec 0, CaveOfBeing_Movement_LakeTrioAppear_Npc0
     ActorCommandExec 255, CaveOfBeing_Movement_LakeTrioAppear_Player_1
     ActorCommandWait
@@ -158,12 +158,12 @@ CaveOfBeing_Trigger_LakeTrioAppear:
     ActorWalkRoute 0, 18, 27, 1, 8, 1
     ActorCommandWait
     ActorDelete 0
-    WorkSetConst EVENT_WORK_0x4115, 4
-    WorkSetConst EVENT_WORK_0x4116, 1
-    WorkSetConst EVENT_WORK_0x4117, 1
-    WorkSetConst EVENT_WORK_0x4118, 1
-    FlagSet EVENT_FLAG_0x0394
-    FlagSet EVENT_FLAG_0x0395
+    WorkSetConst EVENT_WORK_CAVE_OF_BEING_LAKE_TRIO_STATE, 4
+    WorkSetConst EVENT_WORK_NACRENE_CITY_UXIE_APPEARS_STATE, 1
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_MESPRIT_APPEARS_STATE, 1
+    WorkSetConst EVENT_WORK_ROUTE_23_AZELF_APPEARS_STATE, 1
+    FlagSet EVENT_FLAG_CAVE_OF_BEING_HIDE_LAKE_TRIO
+    FlagSet EVENT_FLAG_CAVE_OF_BEING_HIDE_JUNIPER
     HollowRivalSetValue 0, 0
     FinishAllEvents
     ActorsUnpauseAll

@@ -16,7 +16,7 @@
     ScriptEntriesEnd
 
 PokestarStudios5_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x413c
+    VMStackPush EVENT_WORK_POKESTAR_STUDIOS_SPECIAL_DAY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0051
@@ -35,7 +35,7 @@ PokestarStudios5_Event_FirstClassDressingRoom:
     ActorCommandExec 0, PokestarStudios5_Movement_FirstClassDressingRoom_Npc0
     ActorCommandWait
     ActorSetGPosition 0, 12, 0, 30, 2
-    WorkSetConst EVENT_WORK_0x413c, 2
+    WorkSetConst EVENT_WORK_POKESTAR_STUDIOS_SPECIAL_DAY_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

@@ -18,16 +18,16 @@
     ScriptEntriesEnd
 
 NimbasaCityGym_Init_GymSetup:
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_005D
-    WorkSetConst EVENT_WORK_0x409b, 0
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE, 0
     GimmickSetNimbasaGym 0
     VMJump L_00F2
 
 L_005D:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007A
@@ -35,7 +35,7 @@ L_005D:
     VMJump L_00F2
 
 L_007A:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0097
@@ -43,7 +43,7 @@ L_007A:
     VMJump L_00F2
 
 L_0097:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B4
@@ -51,7 +51,7 @@ L_0097:
     VMJump L_00F2
 
 L_00B4:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D1
@@ -59,7 +59,7 @@ L_00B4:
     VMJump L_00F2
 
 L_00D1:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00EE
@@ -73,14 +73,14 @@ L_00F2:
     VMHalt
 
 NimbasaCityGym_Init_PlaceNpcs:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_010D
     VMJump L_01F5
 
 L_010D:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0132
@@ -88,7 +88,7 @@ L_010D:
     VMJump L_01F5
 
 L_0132:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0163
@@ -97,7 +97,7 @@ L_0132:
     VMJump L_01F5
 
 L_0163:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01AC
@@ -108,7 +108,7 @@ L_0163:
     VMJump L_01F5
 
 L_01AC:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F5
@@ -130,11 +130,11 @@ NimbasaCityGym_Init_ReapplyProgress:
     GymElecReapplyProgress
 
 L_0210:
-    VMStackPush EVENT_WORK_0x409b
+    VMStackPush EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_023A
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_023A
@@ -171,7 +171,7 @@ L_0269:
     VMJump L_02D8
 
 L_02A3:
-    VMStackPushFlag EVENT_FLAG_0x02f8
+    VMStackPushFlag EVENT_FLAG_ROUTE_5_HIDE_TRAINERS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02CA
@@ -288,12 +288,12 @@ L_03DF:
     EvCameraRebind
     EvCameraEnd
     GymElecSetStage 0
-    FlagSet EVENT_FLAG_0x0971
-    FlagSet EVENT_FLAG_0x0108
-    WorkSetConst EVENT_WORK_0x409c, 1
-    WorkSetConst EVENT_WORK_0x40c0, 1
-    FlagReset EVENT_FLAG_0x02f9
-    FlagReset EVENT_FLAG_0x02fa
+    FlagSet EVENT_FLAG_BEAT_ELESA_NIMBASA_GYM
+    FlagSet EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_WALK_TO_STAGE_STATE, 1
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_PLASMA_ENCOUNTER_STATE, 1
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_RIVAL_COVER
+    FlagReset EVENT_FLAG_NIMBASA_CITY_HIDE_PLASMA_GRUNTS
     HollowRivalSetValue 1, 6
     VMReturn
 
@@ -301,7 +301,7 @@ NimbasaCityGym_Trigger_BeautyNikolaBattle:
     ActorsPauseAll
     GymElecSetFollower 1, 2, 0
     VMSleep 16
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_055F
@@ -372,7 +372,7 @@ L_0569:
     GymElecSetStage 1
     GymElecSetProgress 1
     GymElecSetStage 0
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0609
@@ -418,7 +418,7 @@ L_0609:
 
 L_0613:
     ActorSetGPosition 2, 9, 6, 2, 3
-    WorkSetConst EVENT_WORK_0x409b, 1
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE, 1
     WorkSetConst 0x8023, 0
     WorkSetConst 0x8022, 0
     FinishAllEvents
@@ -429,7 +429,7 @@ NimbasaCityGym_Trigger_BeautyFlemingBattle:
     ActorsPauseAll
     GymElecSetFollower 1, 3, 0
     VMSleep 16
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0728
@@ -500,7 +500,7 @@ L_0732:
     GymElecSetStage 1
     GymElecSetProgress 2
     GymElecSetStage 0
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_07D2
@@ -546,7 +546,7 @@ L_07D2:
 
 L_07DC:
     ActorSetGPosition 3, 9, 6, 3, 3
-    WorkSetConst EVENT_WORK_0x409b, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE, 2
     WorkSetConst 0x8025, 0
     WorkSetConst 0x8024, 0
     FinishAllEvents
@@ -557,7 +557,7 @@ NimbasaCityGym_Trigger_BeautyAmpReBattle:
     ActorsPauseAll
     GymElecSetFollower 1, 0, 0
     VMSleep 16
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0964
@@ -662,8 +662,8 @@ L_096E:
     ActorSetGPosition 0, 21, 6, 2, 2
     VMCall L_0E38
     BGMAmbienceResume
-    WorkSetConst EVENT_WORK_0x409b, 3
-    FlagSet EVENT_FLAG_0x097d
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_BEAUTY_BATTLE_STATE, 3
+    FlagSet EVENT_FLAG_BEAT_BEAUTY_AMP_REBATTLE_NIMBASA_GYM
     WorkSetConst 0x8027, 0
     WorkSetConst 0x8026, 0
     FinishAllEvents
@@ -1025,7 +1025,7 @@ L_0E38:
     GymElecSetFollower 0, 4, 3
     GymElecSetFollower 0, 4, 1
     GymElecSetFollower 0, 4, 2
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0EF3
@@ -1193,7 +1193,7 @@ L_11A5:
     LastKeyWait
     ActorMessageClose
     GymElecSetStage 0
-    WorkSetConst EVENT_WORK_0x409c, 2
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_WALK_TO_STAGE_STATE, 2
     WorkSetConst EVENT_WORK_0x4001, 1
     WorkSetConst 0x8029, 0
     WorkSetConst 0x8028, 0
@@ -1277,7 +1277,7 @@ NimbasaCityGym_Movement_WalkToStage_Npc4_4:
 
 NimbasaCityGym_Npc_GymFan:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12B3
@@ -1304,7 +1304,7 @@ L_12C7:
 
 NimbasaCityGym_Npc_GymFan_2:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_12FC
@@ -1331,7 +1331,7 @@ L_1310:
 
 NimbasaCityGym_Npc_GymFan_3:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x0108
+    VMStackPushFlag EVENT_FLAG_BEAT_ELESA_NIMBASA_CITY_GYM
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1345
@@ -1365,7 +1365,7 @@ NimbasaCityGym_Npc_Guide:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_13EB
-    VMStackPushFlag EVENT_FLAG_0x006e
+    VMStackPushFlag EVENT_FLAG_NIMBASA_CITY_GYM_TALKED_TO_GUIDE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_13D7
@@ -1383,7 +1383,7 @@ NimbasaCityGym_Npc_Guide:
     ParentActorMessage MSGFILE_SCRIPT, NimbasaCityGym_Text_PokemonGymWellHave, 0, 0
     LastKeyWait
     ActorMessageClose
-    FlagSet EVENT_FLAG_0x006e
+    FlagSet EVENT_FLAG_NIMBASA_CITY_GYM_TALKED_TO_GUIDE
     VMJump L_13E5
 
 L_13D7:
@@ -1435,8 +1435,8 @@ NimbasaCityGym_Trigger_GuideGift:
     ActorCommandWait
     ActorCommandExec 1, NimbasaCityGym_Movement_GuideGift_Npc1_2
     ActorCommandWait
-    FlagSet EVENT_FLAG_0x006e
-    WorkSetConst EVENT_WORK_0x4142, 1
+    FlagSet EVENT_FLAG_NIMBASA_CITY_GYM_TALKED_TO_GUIDE
+    WorkSetConst EVENT_WORK_NIMBASA_CITY_GYM_GUIDE_GIFT_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

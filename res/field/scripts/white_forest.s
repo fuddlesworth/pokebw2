@@ -53,11 +53,11 @@ WhiteForest_Init_Residents:
     VMStackCmp CMP_LE
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00FE
-    VMStackPushFlag EVENT_FLAG_0x03cc
+    VMStackPushFlag EVENT_FLAG_WHITE_FOREST_HIDE_RYDER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F8
-    FlagReset EVENT_FLAG_0x03cc
+    FlagReset EVENT_FLAG_WHITE_FOREST_HIDE_RYDER
     ActorAdd 10
 
 L_00F8:
@@ -68,19 +68,19 @@ L_00FE:
     VMStackPushConst 10
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0147
-    VMStackPushFlag EVENT_FLAG_0x03cc
+    VMStackPushFlag EVENT_FLAG_WHITE_FOREST_HIDE_RYDER
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012C
-    FlagReset EVENT_FLAG_0x03cc
+    FlagReset EVENT_FLAG_WHITE_FOREST_HIDE_RYDER
     ActorAdd 10
 
 L_012C:
-    VMStackPushFlag EVENT_FLAG_0x03cd
+    VMStackPushFlag EVENT_FLAG_WHITE_FOREST_HIDE_GRACE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0147
-    FlagReset EVENT_FLAG_0x03cd
+    FlagReset EVENT_FLAG_WHITE_FOREST_HIDE_GRACE
     ActorAdd 6
 
 L_0147:

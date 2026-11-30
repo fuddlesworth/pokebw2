@@ -12,7 +12,7 @@
     WorkSetConst 0x8022, 0
 
 CasteliaCity4_Init_RushLoad:
-    WorkSetConst EVENT_WORK_0x411a, 0
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_28_FRISK_UPSTAIRS_STATE, 0
     CasteliaRushInit
     VMHalt
 

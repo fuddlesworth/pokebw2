@@ -22,13 +22,13 @@ PokemonCenter_Global_InitMemoryLink:
     VMStackPush EVENT_WORK_0x400f
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x404c
+    VMStackPush EVENT_WORK_POKEMON_CENTER_BATTLE_POINTS_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0063
     DebugPrint 99
-    FlagReset EVENT_FLAG_0x03dd
+    FlagReset EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
 
 L_0063:
     VMStackPush EVENT_WORK_0x400f
@@ -36,7 +36,7 @@ L_0063:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_007E
     DebugPrint 40
-    FlagSet EVENT_FLAG_0x03dd
+    FlagSet EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
 
 L_007E:
     WorkSetConst EVENT_WORK_0x400f, 0
@@ -53,7 +53,7 @@ PokemonCenter_Global_InitMemoryLinkActor:
     VMJumpIf CMP_STACK, L_0310
     DebugPrint 30
     RTGetZoneID EVENT_WORK_0x400c
-    VMStackPushFlag EVENT_FLAG_0x03dd
+    VMStackPushFlag EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0300
@@ -237,7 +237,7 @@ L_02F6:
     VMJump L_0300
 
 L_0300:
-    FlagSet EVENT_FLAG_0x03dd
+    FlagSet EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
     WorkSetConst EVENT_WORK_0x400f, 0
     WorkSetConst EVENT_WORK_0x400c, 0
 
@@ -279,12 +279,12 @@ L_0389:
     VMJump L_03D8
 
 L_03A8:
-    VMStackPushFlag EVENT_FLAG_0x0064
+    VMStackPushFlag EVENT_FLAG_POKEMON_CENTER_NURSE_GREETED_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03CB
     VMCall L_05B8
-    FlagSet EVENT_FLAG_0x0064
+    FlagSet EVENT_FLAG_POKEMON_CENTER_NURSE_GREETED_A
     VMJump L_03D8
 
 L_03CB:
@@ -299,11 +299,11 @@ L_03D8:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04A7
-    VMStackPush EVENT_WORK_0x4078
+    VMStackPush EVENT_WORK_POKEMON_CENTER_NURSE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_040A
-    WorkSetConst EVENT_WORK_0x4078, 2
+    WorkSetConst EVENT_WORK_POKEMON_CENTER_NURSE_STATE, 2
 
 L_040A:
     PlayerSetSpecialSequence 64
@@ -326,12 +326,12 @@ L_040A:
     VMStackPush 0x8020
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0065
+    VMStackPushFlag EVENT_FLAG_POKEMON_CENTER_NURSE_GREETED_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_0491
-    FlagSet EVENT_FLAG_0x0065
+    FlagSet EVENT_FLAG_POKEMON_CENTER_NURSE_GREETED_B
     // "Oh... It looks like your Pokémon may be\ninfected with the Pokérus.[f000]븁\u0000\nLittle is known about the Pokérus,\nexcept that it is a microscopic life-form[f000]븀\u0000\nthat attaches to Pokémon.[f000]븁\u0000\nWhile infected, Pokémon are said to\ngrow exceptionally well."
     ParentActorMessage MSGFILE_SCRIPT, Global2100_Text_OhLooksLikePokemon, 0, 0
     LastKeyWait
@@ -496,7 +496,7 @@ PokemonCenter_Global_WirelessClubClerk:
     WorkSetConst 0x802c, 0
     WorkSetConst 0x802d, 0
     WorkSetConst 0x802e, 0
-    FlagGet EVENT_FLAG_0x006a, 0x802a
+    FlagGet EVENT_FLAG_RECEIVED_RUNNING_SHOES, 0x802a
     WorkSetConst 0x802b, 0
     WorkSetConst 0x802c, 0
     PokemonPartyGetCount 0x802d, 4
@@ -926,7 +926,7 @@ PokemonCenter_Movement_LeaveAnimation_Player_3:
 PokemonCenter_Global_Geonet:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
-    VMStackPushFlag EVENT_FLAG_0x006a
+    VMStackPushFlag EVENT_FLAG_RECEIVED_RUNNING_SHOES
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C99
@@ -946,7 +946,7 @@ L_0CA2:
 
 PokemonCenter_Global_Breeder:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x404c
+    VMStackPush EVENT_WORK_POKEMON_CENTER_BATTLE_POINTS_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0CED
@@ -1181,9 +1181,9 @@ L_0FDF:
 L_0FF1:
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x404c, 1
+    WorkSetConst EVENT_WORK_POKEMON_CENTER_BATTLE_POINTS_STATE, 1
     WorkSetConst EVENT_WORK_0x4192, 0
-    FlagSet EVENT_FLAG_0x03dd
+    FlagSet EVENT_FLAG_POKEMON_CENTER_HIDE_BREEDER
     FlagSet EVENT_FLAG_0x098a
     FinishAllEvents
     ActorsUnpauseAll

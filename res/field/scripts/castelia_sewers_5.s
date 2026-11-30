@@ -6,7 +6,7 @@
 
 CasteliaSewers5_Npc_ScientistExperiment:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ade
+    VMStackPushFlag EVENT_FLAG_DAILY_CASTELIA_SEWERS_5_SCIENTIST_EXPERIMENT
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0035
@@ -94,7 +94,7 @@ L_0143:
     ParentActorMessage MSGFILE_SCRIPT, CasteliaSewers5_Text_IllKeepExperimentingEvery, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ade
+    FlagSet EVENT_FLAG_DAILY_CASTELIA_SEWERS_5_SCIENTIST_EXPERIMENT
     VMReturn
     .balign 4, 0
 

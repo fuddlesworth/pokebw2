@@ -234,18 +234,18 @@ AccumulaTown_Npc_YoungsterShowTiny:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ace
+    VMStackPushFlag EVENT_FLAG_DAILY_ACCUMULA_TOWN_YOUNGSTER_SHOW_TINY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0320
-    VMStackPushFlag EVENT_FLAG_0x014d
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_SHOWN_TINY_POKEMON_TO_YOUNGSTER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0308
     // "Sorry to bother you, but I like low\nplaces like this and little tiny things.[f000]븁\u0000\nTiny Pokémon are the most interesting![f000]븁\u0000\nI particularly like Pokémon that have a\nheight of eight inches or less.[f000]븁\u0000\nBy the way...\nDo you have any tiny Pokémon?[f000]븁\u0000\nIf you do, could you show me?"
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown_Text_SorryBotherButLike, 0, 0
     MessageWaitAdvance
-    FlagSet EVENT_FLAG_0x014d
+    FlagSet EVENT_FLAG_ACCUMULA_TOWN_SHOWN_TINY_POKEMON_TO_YOUNGSTER
     VMJump L_0314
 
 L_0308:
@@ -452,7 +452,7 @@ L_05BD:
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown_Text_ThanksShowingTinyPokemon, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ace
+    FlagSet EVENT_FLAG_DAILY_ACCUMULA_TOWN_YOUNGSTER_SHOW_TINY
     VMJump L_0624
 
 L_0616:
@@ -468,18 +468,18 @@ AccumulaTown_Npc_LassShowBig:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0acf
+    VMStackPushFlag EVENT_FLAG_DAILY_ACCUMULA_TOWN_LASS_SHOW_BIG
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0682
-    VMStackPushFlag EVENT_FLAG_0x014e
+    VMStackPushFlag EVENT_FLAG_ACCUMULA_TOWN_SHOWN_BIG_POKEMON_TO_LASS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_066A
     // "You know what?![f000]븁\u0000\nI love high places like this,\nand really big things![f000]븁\u0000\nMy favorite Pokémon\nare big ones, too![f000]븁\u0000\nWhat I mean by big, you know,\nis being more than 17 feet tall![f000]븁\u0000\nC'mon! If you have a big\nPokémon, show it to me!"
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown_Text_KnowWhatLoveHigh, 0, 0
     MessageWaitAdvance
-    FlagSet EVENT_FLAG_0x014e
+    FlagSet EVENT_FLAG_ACCUMULA_TOWN_SHOWN_BIG_POKEMON_TO_LASS
     VMJump L_0676
 
 L_066A:
@@ -656,7 +656,7 @@ L_08B0:
     ParentActorMessage MSGFILE_SCRIPT, AccumulaTown_Text_BigThanksShowingBig, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0acf
+    FlagSet EVENT_FLAG_DAILY_ACCUMULA_TOWN_LASS_SHOW_BIG
     VMJump L_0917
 
 L_0909:

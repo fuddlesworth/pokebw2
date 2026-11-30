@@ -13,7 +13,7 @@
     ScriptEntriesEnd
 
 PokemonLeague6_Init_Empty:
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0037
@@ -23,7 +23,7 @@ L_0037:
     VMHalt
 
 PokemonLeague6_Init_PlayAnimation:
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0054
@@ -41,7 +41,7 @@ PokemonLeague6_Init_SetCamera:
     SetCamera 2
 
 L_0071:
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_008C
@@ -58,14 +58,14 @@ PokemonLeague6_Npc_GrimsleyBattle:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0204
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0199
     // "What will be determined here is\nwhich of us can absorb the opponent's[f000]븀\u0000\nlight and shine...[f000]븁\u0000\nBut who will decide that?[f000]븁\u0000\nIt shall be I, Grimsley of the Elite Four,\nand I will fulfill my duty to be[f000]븀\u0000\nyour opponent.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague6_Text_WhatWillDeterminedHere, 0, 1, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0968
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8020, 0
     GameGetDifficulty 0x8020
@@ -93,16 +93,16 @@ L_012C:
     CallTrainerLose
 
 L_012E:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -123,16 +123,16 @@ L_018F:
     VMJump L_01FE
 
 L_0199:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -155,14 +155,14 @@ L_01FE:
     VMJump L_0359
 
 L_0204:
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02F4
     // "Life is a serious battle, and you have\nto use the tools you're given.[f000]븁\u0000\nIt's more important to master the cards\nyou're holding than to complain about[f000]븀\u0000\nthe ones your opponents were dealt.[f000]븁\u0000\nLet us begin.\nAnd may the best Trainer win![f000]븁\u0000\nContests like this are proof\nthat you are really living...[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague6_Text_LifeSeriousBattleHave, 0, 1, 0
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x0968
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     WorkSetConst EVENT_WORK_0x400a, 555
     WorkSetConst 0x8021, 0
     GameGetDifficulty 0x8021
@@ -190,16 +190,16 @@ L_0287:
     CallTrainerLose
 
 L_0289:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -220,16 +220,16 @@ L_02EA:
     VMJump L_0359
 
 L_02F4:
-    VMStackPushFlag EVENT_FLAG_0x0967
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0968
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0969
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x096a
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

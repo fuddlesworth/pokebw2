@@ -68,7 +68,7 @@ L_00F6:
     ActorMessage MSGFILE_SCRIPT, CasteliaCity17_Text_ThinkingWhenWinIts, 2, 5, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40fd, 1
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_17_SCHOOL_KID_NEIL_BATTLE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

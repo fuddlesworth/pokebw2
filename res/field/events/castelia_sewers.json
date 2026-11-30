@@ -218,7 +218,7 @@
             "model": "OBJ_CODE_291",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f3",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -237,7 +237,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f7",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -256,7 +256,7 @@
             "model": "OBJ_CODE_TEAM_PLASMA_GRUNT_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f7",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
             "script": 2000,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -579,7 +579,7 @@
             "model": "OBJ_CODE_250",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f7",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -598,7 +598,7 @@
             "model": "OBJ_CODE_225",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x02f7",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
             "script": 2000,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -617,7 +617,7 @@
             "model": "OBJ_CODE_19",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03ed",
+            "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_PERSON_DROPPED_SOMETHING",
             "script": 6,
             "direction": "DIR_RIGHT",
             "params": [ 0, 0, 0 ],
@@ -768,7 +768,7 @@
     "triggers": [
         {
             "script": 3,
-            "var": "EVENT_WORK_0x40b3",
+            "var": "EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -782,7 +782,7 @@
         },
         {
             "script": 4,
-            "var": "EVENT_WORK_0x40b3",
+            "var": "EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {
@@ -796,7 +796,7 @@
         },
         {
             "script": 5,
-            "var": "EVENT_WORK_0x40b3",
+            "var": "EVENT_WORK_CASTELIA_SEWERS_TEAM_PLASMA_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {

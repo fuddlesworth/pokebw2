@@ -7,7 +7,7 @@
             "model": "OBJ_CODE_223",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03e8",
+            "flag": "EVENT_FLAG_ASPERTIA_CITY_GYM_HIDE_CHEREN",
             "script": 4,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
@@ -109,7 +109,7 @@
             "type": 1,
             "conditions": [
                 {
-                    "var": "EVENT_WORK_0x40a9",
+                    "var": "EVENT_WORK_ASPERTIA_CITY_GYM_GUIDE_INTRO_STATE",
                     "value": 0,
                     "script": 3
                 }

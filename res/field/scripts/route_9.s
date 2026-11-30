@@ -36,7 +36,7 @@ Route9_Sign_TrainerTips:
     // "Trainer Tips!\n[f000]븁\u0000\nOne kind of Pokémon\ncan have different Abilities.[f000]븁\u0000\nTry to catch Pokémon you've\nalready caught before!"
     MessagePlaceSign Route9_Text_TrainerTipsOneKind, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a70
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_9
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

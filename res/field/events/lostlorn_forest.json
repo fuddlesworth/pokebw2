@@ -381,7 +381,7 @@
             "model": "OBJ_CODE_BACKPACKER_M",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x03c7",
+            "flag": "EVENT_FLAG_LOSTLORN_FOREST_HIDE_ZOROARK_BACKPACKER",
             "script": 1,
             "direction": "DIR_UP",
             "params": [ 0, 0, 0 ],

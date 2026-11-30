@@ -12,13 +12,13 @@ AnvilleTown4_Npc_DepotAgentLostItem:
     VMStackPushConst 0
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_008D
-    VMStackPushFlag EVENT_FLAG_0x00ef
+    VMStackPushFlag EVENT_FLAG_ANVILLE_TOWN_4_DEPOT_AGENT_LOST_ITEM_RETURNED
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0054
     // "Oh ho! With a face like that,\nI'll bet you're a Pokémon Trainer![f000]븁\u0000\nI work as a Depot Agent on the\nBattle Subway![f000]븁\u0000\nHave you tried challenging the\nBattle Subway yet?[f000]븁\u0000\nIt's a hot spot for those who want\nsome serious battling action![f000]븁\u0000\nBut some people get too wrapped up\nin their battles, and there's no end[f000]븀\u0000\nto the lost-and-found items.[f000]븁\u0000\nThat's right. Nobody ever came to\npick this up, so I'll give it to you![f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, AnvilleTown4_Text_OhHoFaceLike, 0, 0
-    FlagSet EVENT_FLAG_0x00ef
+    FlagSet EVENT_FLAG_ANVILLE_TOWN_4_DEPOT_AGENT_LOST_ITEM_RETURNED
     WorkSetConst EVENT_WORK_0x4164, 50
     VMCall L_00A1
     VMJump L_0087

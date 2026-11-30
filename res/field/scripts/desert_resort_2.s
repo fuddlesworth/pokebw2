@@ -38,7 +38,7 @@ DesertResort2_Npc_BlackBelt:
 
 DesertResort2_Npc_SandHoldingTips:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x00d8
+    VMStackPushFlag EVENT_FLAG_DESERT_RESORT_2_SEEN_SAND_HOLDING_TIPS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00D5
@@ -94,7 +94,7 @@ L_0116:
 
 DesertResort2_Npc_RangerFunfestMission:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_0x098f
+    VMStackPushFlag EVENT_FLAG_FUNFEST_MISSION_RANGER_DESERT_RESORT
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_019C
@@ -126,7 +126,7 @@ L_0174:
     ParentActorMessage MSGFILE_SCRIPT, DesertResort2_Text_SpendingEachDayLiving, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_0x098f
+    FlagSet EVENT_FLAG_FUNFEST_MISSION_RANGER_DESERT_RESORT
     VMJump L_01B0
 
 L_019C:

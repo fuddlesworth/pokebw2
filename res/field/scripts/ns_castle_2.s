@@ -17,7 +17,7 @@ NsCastle2_Init_Setup:
     VMHalt
 
 NsCastle2_Init_PlaceNpcs:
-    VMStackPush EVENT_WORK_0x4113
+    VMStackPush EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0055
@@ -118,14 +118,14 @@ L_0176:
     VMStackPop 0x8001
     VMStackPop 0x8000
     WorkSetConst EVENT_WORK_0x400f, 0
-    WorkSetConst EVENT_WORK_0x411d, 1
-    WorkSetConst EVENT_WORK_0x4114, 1
-    FlagSet EVENT_FLAG_0x038f
-    VMStackPushFlag EVENT_FLAG_0x019f
+    WorkSetConst EVENT_WORK_NS_CASTLE_4_ENTER_CASTLE_STATE, 1
+    WorkSetConst EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE, 1
+    FlagSet EVENT_FLAG_NS_CASTLE_2_HIDE_N_INTRODUCTION
+    VMStackPushFlag EVENT_FLAG_NS_CASTLE_SEEN_N_STORY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01F9
-    WorkSetConst EVENT_WORK_0x4113, 1
+    WorkSetConst EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE, 1
 
 L_01F9:
     VMJump L_021D
@@ -198,10 +198,10 @@ L_02B1:
     ActorCommandExec 254, NsCastle2_Movement_NIntroduction_Npc0_1
     ActorCommandExec 255, NsCastle2_Movement_NIntroduction_Player_2
     ActorCommandWait
-    FlagReset EVENT_FLAG_0x038f
+    FlagReset EVENT_FLAG_NS_CASTLE_2_HIDE_N_INTRODUCTION
     ActorAdd 0
     ActorDelete 254
-    WorkSetConst EVENT_WORK_0x4114, 0
+    WorkSetConst EVENT_WORK_NS_CASTLE_5_N_DRAGON_SCENE_STATE, 0
     VMJump L_035C
 
 L_033E:
@@ -289,8 +289,8 @@ NsCastle2_Init_FollowN:
     ActorCommandExec 255, NsCastle2_Movement_NothingMore_Player
     ActorCommandWait
     ActorPairSetMoveEnable 0
-    WorkSetConst EVENT_WORK_0x4113, 3
-    FlagSet EVENT_FLAG_0x038f
+    WorkSetConst EVENT_WORK_NS_CASTLE_FOLLOW_N_STATE, 3
+    FlagSet EVENT_FLAG_NS_CASTLE_2_HIDE_N_INTRODUCTION
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

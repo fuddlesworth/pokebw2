@@ -86,7 +86,7 @@
     "triggers": [
         {
             "script": 3,
-            "var": "EVENT_WORK_0x40aa",
+            "var": "EVENT_WORK_VIRBANK_CITY_GYM_ENTRANCE_STATE",
             "value": 0,
             "type": 0,
             "grid": {

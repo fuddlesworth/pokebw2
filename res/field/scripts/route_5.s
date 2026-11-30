@@ -49,7 +49,7 @@ Route5_Init_Cheren:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C9
-    FlagReset EVENT_FLAG_0x03d2
+    FlagReset EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE
 
 L_00C9:
     WorkSetConst 0x8025, 0
@@ -62,7 +62,7 @@ L_00D7:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00F4
-    FlagSet EVENT_FLAG_0x03d2
+    FlagSet EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE
 
 L_00F4:
     VMReturn
@@ -73,14 +73,14 @@ L_00F6:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012A
-    VMStackPushFlag EVENT_FLAG_0x03d2
+    VMStackPushFlag EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0126
     ActorDelete 21
 
 L_0126:
-    FlagSet EVENT_FLAG_0x03d2
+    FlagSet EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE
 
 L_012A:
     VMReturn
@@ -114,7 +114,7 @@ Route5_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nThere are different Cases\nfor each type of item.[f000]븁\u0000\nItems are placed automatically in\nthe correct Case by their type.[f000]븁\u0000\nThe name of the Case tells you\nwhat type of items will be kept there.[f000]븁\u0000\nAlso, you can place anything in\nFree Space, no matter what it is.[f000]븁\u0000\nSo you can keep items you often use\nin one place."
     MessagePlaceSign Route5_Text_TrainerTipsThereDifferent, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a6c
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_5
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -262,7 +262,7 @@ L_03EA:
     SEPlay SEQ_SE_KAIDAN
     HiddenHollowCallWarpIn 1
     BGMChangeMap
-    WorkSetConst EVENT_WORK_0x4139, 1
+    WorkSetConst EVENT_WORK_ROUTE_5_BIANCA_HIDDEN_GROTTO_STATE, 1
     MedalDiscover 57
     MedalDiscover 85
     FinishAllEvents
@@ -328,14 +328,14 @@ Route5_Movement_BiancaHiddenGrotto_Player_3:
 
 Route5_Npc_BerrySeller:
     ActorsPauseAll
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abe
+    VMStackPushFlag EVENT_FLAG_DAILY_ROUTE_5_BERRY_SELLER_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_04E3
-    Random EVENT_WORK_0x4175, 5
+    Random EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 5
 
 L_04E3:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abf
+    VMStackPushFlag EVENT_FLAG_DAILY_ROUTE_5_BERRY_SELLER_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0508
@@ -363,7 +363,7 @@ L_0522:
     WorkSetConst 0x8028, 0
     WorkSetConst 0x8026, 200
     MoneyWindowDisplay 31, 1
-    WorkCmpConst EVENT_WORK_0x4175, 0
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 0
     VMJumpIf CMP_EQ, L_0553
     VMJump L_0561
 
@@ -372,7 +372,7 @@ L_0553:
     VMJump L_0606
 
 L_0561:
-    WorkCmpConst EVENT_WORK_0x4175, 1
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 1
     VMJumpIf CMP_EQ, L_0574
     VMJump L_0582
 
@@ -381,7 +381,7 @@ L_0574:
     VMJump L_0606
 
 L_0582:
-    WorkCmpConst EVENT_WORK_0x4175, 2
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 2
     VMJumpIf CMP_EQ, L_0595
     VMJump L_05A3
 
@@ -390,7 +390,7 @@ L_0595:
     VMJump L_0606
 
 L_05A3:
-    WorkCmpConst EVENT_WORK_0x4175, 3
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 3
     VMJumpIf CMP_EQ, L_05B6
     VMJump L_05C4
 
@@ -399,7 +399,7 @@ L_05B6:
     VMJump L_0606
 
 L_05C4:
-    WorkCmpConst EVENT_WORK_0x4175, 4
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 4
     VMJumpIf CMP_EQ, L_05D7
     VMJump L_05E5
 
@@ -408,7 +408,7 @@ L_05D7:
     VMJump L_0606
 
 L_05E5:
-    WorkCmpConst EVENT_WORK_0x4175, 5
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 5
     VMJumpIf CMP_EQ, L_05F8
     VMJump L_0606
 
@@ -417,7 +417,7 @@ L_05F8:
     VMJump L_0606
 
 L_0606:
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abe
+    VMStackPushFlag EVENT_FLAG_DAILY_ROUTE_5_BERRY_SELLER_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_062B
@@ -435,7 +435,7 @@ L_0637:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08FE
-    WorkCmpConst EVENT_WORK_0x4175, 0
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 0
     VMJumpIf CMP_EQ, L_0661
     VMJump L_066F
 
@@ -444,7 +444,7 @@ L_0661:
     VMJump L_0714
 
 L_066F:
-    WorkCmpConst EVENT_WORK_0x4175, 1
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 1
     VMJumpIf CMP_EQ, L_0682
     VMJump L_0690
 
@@ -453,7 +453,7 @@ L_0682:
     VMJump L_0714
 
 L_0690:
-    WorkCmpConst EVENT_WORK_0x4175, 2
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 2
     VMJumpIf CMP_EQ, L_06A3
     VMJump L_06B1
 
@@ -462,7 +462,7 @@ L_06A3:
     VMJump L_0714
 
 L_06B1:
-    WorkCmpConst EVENT_WORK_0x4175, 3
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 3
     VMJumpIf CMP_EQ, L_06C4
     VMJump L_06D2
 
@@ -471,7 +471,7 @@ L_06C4:
     VMJump L_0714
 
 L_06D2:
-    WorkCmpConst EVENT_WORK_0x4175, 4
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 4
     VMJumpIf CMP_EQ, L_06E5
     VMJump L_06F3
 
@@ -480,7 +480,7 @@ L_06E5:
     VMJump L_0714
 
 L_06F3:
-    WorkCmpConst EVENT_WORK_0x4175, 5
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 5
     VMJumpIf CMP_EQ, L_0706
     VMJump L_0714
 
@@ -522,7 +522,7 @@ L_0770:
     ActorMessage MSGFILE_SCRIPT, Route5_Text_Five200YoureSmart, 0, 2, 0
     MessageWindowCloseAll
     MoneyWindowClose
-    WorkCmpConst EVENT_WORK_0x4175, 0
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 0
     VMJumpIf CMP_EQ, L_079F
     VMJump L_07C5
 
@@ -537,7 +537,7 @@ L_079F:
     VMJump L_08E2
 
 L_07C5:
-    WorkCmpConst EVENT_WORK_0x4175, 1
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 1
     VMJumpIf CMP_EQ, L_07D8
     VMJump L_07FE
 
@@ -552,7 +552,7 @@ L_07D8:
     VMJump L_08E2
 
 L_07FE:
-    WorkCmpConst EVENT_WORK_0x4175, 2
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 2
     VMJumpIf CMP_EQ, L_0811
     VMJump L_0837
 
@@ -567,7 +567,7 @@ L_0811:
     VMJump L_08E2
 
 L_0837:
-    WorkCmpConst EVENT_WORK_0x4175, 3
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 3
     VMJumpIf CMP_EQ, L_084A
     VMJump L_0870
 
@@ -582,7 +582,7 @@ L_084A:
     VMJump L_08E2
 
 L_0870:
-    WorkCmpConst EVENT_WORK_0x4175, 4
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 4
     VMJumpIf CMP_EQ, L_0883
     VMJump L_08A9
 
@@ -597,7 +597,7 @@ L_0883:
     VMJump L_08E2
 
 L_08A9:
-    WorkCmpConst EVENT_WORK_0x4175, 5
+    WorkCmpConst EVENT_WORK_ROUTE_5_BERRY_SELLER_STATE, 5
     VMJumpIf CMP_EQ, L_08BC
     VMJump L_08E2
 
@@ -617,7 +617,7 @@ L_08E2:
     LastKeyWait
     MessageWindowCloseAll
     MoneyWindowClose
-    FlagSet EVENT_FLAG_DAILY_0x0abf
+    FlagSet EVENT_FLAG_DAILY_ROUTE_5_BERRY_SELLER_B
 
 L_08F8:
     VMJump L_0910
@@ -630,7 +630,7 @@ L_08FE:
     MessageWindowCloseAll
 
 L_0910:
-    FlagSet EVENT_FLAG_DAILY_0x0abe
+    FlagSet EVENT_FLAG_DAILY_ROUTE_5_BERRY_SELLER_A
     VMReturn
 
 Route5_Npc_BikerCharles:
@@ -654,7 +654,7 @@ Route5_Npc_BikerCharles:
 L_0959:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0119
+    VMStackPushFlag EVENT_FLAG_ROUTE_5_TALKED_TO_BIKER_CHARLES
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09CD
@@ -666,7 +666,7 @@ L_0959:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_09B5
-    FlagSet EVENT_FLAG_0x0119
+    FlagSet EVENT_FLAG_ROUTE_5_TALKED_TO_BIKER_CHARLES
     // "In Triple Battles, you send out three\nPokémon at a time and battle![f000]븁\u0000\nThe rules are simple: just make all of\nyour opponent's Pokémon faint.[f000]븁\u0000\nAnd that's a rough explanation\nof Triple Battles.[f000]븁\u0000"
     // "In Rotation Battles, you send out three\nPokémon at a time and battle![f000]븁\u0000\nOne Pokémon takes the lead position,\nand the other two stand on each side.[f000]븁\u0000\nThe trick is, each turn you can change\ntheir positions...[f000]븁\u0000\nAnd that's a rough explanation\nof Rotation Battles.[f000]븁\u0000"
     ActorMessageVersioned 1024, Route5_Text_TripleBattlesSendOut, Route5_Text_RotationBattlesSendOut, 8, 0, 0
@@ -814,7 +814,7 @@ L_0AD0:
     ActorDelete 15
     ActorDelete 16
     ActorDelete 17
-    FlagSet EVENT_FLAG_0x02f8
+    FlagSet EVENT_FLAG_ROUTE_5_HIDE_TRAINERS
     VMSleep 30
     FadeEx 3, 16, 0, 4
     FadeExWait
@@ -1170,13 +1170,13 @@ Route5_Npc_CherenBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x01b3
+    VMStackPushFlag EVENT_FLAG_ROUTE_5_CHEREN_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1090
     // "Cheren: I heard that you met\na Pokémon Trainer called N.[f000]븁\u0000\nThat's not really why I'm here, though.\nWill you battle me?"
     ParentActorMessage MSGFILE_SCRIPT, Route5_Text_CherenHeardMetPokemon, 0, 0
-    FlagSet EVENT_FLAG_0x01b3
+    FlagSet EVENT_FLAG_ROUTE_5_CHEREN_BATTLE_DONE
     VMJump L_109A
 
 L_1090:
@@ -1260,7 +1260,7 @@ L_11BA:
     ActorCommandExec 255, Route5_Movement_BiancaHiddenGrotto_Player_2
     ActorCommandWait
     ActorDelete 21
-    FlagSet EVENT_FLAG_0x03d2
+    FlagSet EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE
     FlagSet EVENT_FLAG_0x01b6
     VMJump L_11E8
 

@@ -10,7 +10,7 @@
     ScriptEntriesEnd
 
 Route7_Init_Reset:
-    FlagReset EVENT_FLAG_0x0198
+    FlagReset EVENT_FLAG_CELESTIAL_TOWER_BELL_RUNG
     VMHalt
 
 Route7_Sign_Route7:
@@ -42,7 +42,7 @@ Route7_Sign_TrainerTips:
     // "Trainer Tips![f000]븁\u0000\n\nThe number of Exp. Points you get\nafter a battle is based on levels.[f000]븁\u0000\nWhen your Pokémon is weaker than\nits opponent, it will get more.[f000]븁\u0000\nBut if your Pokémon is stronger,\nit won't get as many."
     MessagePlaceSign Route7_Text_TrainerTipsNumberExp, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a6e
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_7
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -74,7 +74,7 @@ Route7_Trigger_Xtransceiver:
     CallXTransceiver 4, 0
     FadeInBlackQ
     FadeWait
-    WorkSetConst EVENT_WORK_0x4099, 1
+    WorkSetConst EVENT_WORK_ROUTE_7_XTRANSCEIVER_SCENE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

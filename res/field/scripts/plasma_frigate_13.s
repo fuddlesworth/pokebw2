@@ -54,20 +54,20 @@
     WorkSetConst 0x8026, 0
 
 PlasmaFrigate13_Init_SetFlag:
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E7
-    FlagSet EVENT_FLAG_0x034d
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_13_HIDE_GRUNT_TROUBLES
 
 L_00E7:
     VMHalt
 
 PlasmaFrigate13_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40f4
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_6_SHADOW_TRIAD_SCENE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_LT
-    VMStackPush EVENT_WORK_0x4105
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_13_ZINZOLIN_BATTLE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -83,7 +83,7 @@ PlasmaFrigate13_Init_SetLights:
     VMHalt
 
 L_0128:
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0147
@@ -94,7 +94,7 @@ L_0147:
     SetLightsState 0, 1
 
 L_014D:
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_016C
@@ -105,7 +105,7 @@ L_016C:
     SetLightsState 1, 1
 
 L_0172:
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0191
@@ -116,7 +116,7 @@ L_0191:
     SetLightsState 2, 1
 
 L_0197:
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B6
@@ -149,7 +149,7 @@ PlasmaFrigate13_Init_GruntSpying:
     // "Oh! I nearly forgot to tell you!\nThis floor is a maze of pipes.[f000]븁\u0000\nYou've got to step on switches\nto connect or disconnect the pipes.[f000]븁\u0000\nIt's a good thing you can walk\non the pipes.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate13_Text_OhNearlyForgotTell, 9, 0, 0
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4103, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_13_GRUNT_SPYING_STATE, 2
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -180,7 +180,7 @@ PlasmaFrigate13_Npc_Zinzolin:
 
 PlasmaFrigate13_Trigger_ZinzolinBattle:
     ActorsPauseAll
-    FlagReset EVENT_FLAG_0x034b
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_13_HIDE_ZINZOLIN
     EvCameraInit
     EvCameraUnbind
     EvCameraMoveTo 9688, 0, 0xed000, 0xf8000, 0, 0xaf000, 28
@@ -212,7 +212,7 @@ PlasmaFrigate13_Trigger_ZinzolinBattle:
     VMJump L_02FA
 
 L_02F4:
-    FlagSet EVENT_FLAG_0x034b
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_13_HIDE_ZINZOLIN
     CallTrainerLose
 
 L_02FA:
@@ -222,8 +222,8 @@ L_02FA:
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate13_Text_ZinzolinBeatenAgainNo, 10, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4105, 1
-    WorkSetConst EVENT_WORK_0x40f3, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_13_ZINZOLIN_BATTLE_STATE, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_4_COLRESS_BATTLE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -338,7 +338,7 @@ PlasmaFrigate13_Trigger_BeatColress:
 
 PlasmaFrigate13_Npc_GruntBlocker:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x4125
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_COLRESS_CONTINUE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0493
@@ -381,8 +381,8 @@ L_04F0:
     ActorCommandExec 255, PlasmaFrigate13_Movement_GruntSpying_Player
     ActorCommandWait
     ActorDelete 11
-    FlagSet EVENT_FLAG_0x0349
-    WorkSetConst EVENT_WORK_0x4125, 2
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_13_HIDE_GRUNT_BLOCKER
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_COLRESS_CONTINUE_STATE, 2
     VMReturn
     .balign 4, 0
 
@@ -454,20 +454,20 @@ PlasmaFrigate13_Trigger_WarpPad6:
 
 PlasmaFrigate13_Trigger_BarrierA:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f5, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "A barrier was deactivated!"
     InfoMessage PlasmaFrigate13_Text_BarrierDeactivated, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -485,16 +485,16 @@ L_0614:
     SEWait
     PlayGroupBSecond 0
     PlayGroupASecond 0
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -513,20 +513,20 @@ L_066C:
 
 PlasmaFrigate13_Trigger_BarrierB:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f6, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "A barrier was deactivated!"
     InfoMessage PlasmaFrigate13_Text_BarrierDeactivated, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -544,16 +544,16 @@ L_06D0:
     SEWait
     PlayGroupBSecond 1
     PlayGroupASecond 1
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -572,20 +572,20 @@ L_0728:
 
 PlasmaFrigate13_Trigger_BarrierC:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f7, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "A barrier was deactivated!"
     InfoMessage PlasmaFrigate13_Text_BarrierDeactivated, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -603,16 +603,16 @@ L_078C:
     SEWait
     PlayGroupBSecond 2
     PlayGroupASecond 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -631,20 +631,20 @@ L_07E4:
 
 PlasmaFrigate13_Trigger_BarrierD:
     ActorsPauseAll
-    WorkSetConst EVENT_WORK_0x40f8, 1
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE, 1
     SEPlay SEQ_SE_SW_PLAZMASHIP_04
     // "A barrier was deactivated!"
     InfoMessage PlasmaFrigate13_Text_BarrierDeactivated, 2
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -662,16 +662,16 @@ L_0848:
     SEWait
     PlayGroupBSecond 3
     PlayGroupASecond 3
-    VMStackPush EVENT_WORK_0x40f5
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_A_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f6
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_B_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f7
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_C_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f8
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_BARRIER_D_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

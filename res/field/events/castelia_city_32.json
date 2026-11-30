@@ -258,7 +258,7 @@
     "triggers": [
         {
             "script": 4,
-            "var": "EVENT_WORK_0x4147",
+            "var": "EVENT_WORK_CASTELIA_CITY_32_ROUGHNECK_RICKY_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {

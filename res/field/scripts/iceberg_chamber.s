@@ -123,7 +123,7 @@ L_0130:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0172
-    FlagSet EVENT_FLAG_0x0399
+    FlagSet EVENT_FLAG_ICEBERG_CHAMBER_HIDE_REGICE
     ActorDelete 0x8011
     CallWildBattleEnd
     VMJump L_0174
@@ -152,7 +152,7 @@ L_01A8:
     VMJump L_01C5
 
 L_01BB:
-    FlagSet EVENT_FLAG_0x018f
+    FlagSet EVENT_FLAG_ICEBERG_CHAMBER_REGICE_ENCOUNTERED
     VMJump L_01C5
 
 L_01C5:

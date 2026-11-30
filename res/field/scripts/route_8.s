@@ -40,7 +40,7 @@ Route8_Sign_TrainerTips:
     // "Trainer Tips!\n[f000]븁\u0000\nPress SELECT to change the location\nof items in the Bag![f000]븁\u0000\nPoink!"
     MessagePlaceSign Route8_Text_TrainerTipsPressSelect, 0
     MessagePlaceSignClose
-    FlagSet EVENT_FLAG_0x0a6f
+    FlagSet EVENT_FLAG_READ_TRAINER_TIPS_ROUTE_8
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -50,7 +50,7 @@ Route8_Npc_WeatherRockGiver:
     RTCGetDayPart 0x8010
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0abd
+    VMStackPushFlag EVENT_FLAG_DAILY_ROUTE_8_WEATHER_ROCK_GIVER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01B6
@@ -123,7 +123,7 @@ L_019E:
     ParentActorMessage MSGFILE_SCRIPT, Route8_Text_YeahYeahIfLike, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0abd
+    FlagSet EVENT_FLAG_DAILY_ROUTE_8_WEATHER_ROCK_GIVER
     VMJump L_01C4
 
 L_01B6:
@@ -163,8 +163,8 @@ L_0228:
 L_0236:
     ActorCommandWait
     ActorDelete 1
-    FlagSet EVENT_FLAG_0x0317
-    FlagReset EVENT_FLAG_0x0318
+    FlagSet EVENT_FLAG_ROUTE_8_HIDE_SUPER_ROD_FISHERMAN
+    FlagReset EVENT_FLAG_VILLAGE_BRIDGE_4_HIDE_FISHERMAN
     VMJump L_025E
 
 L_024A:

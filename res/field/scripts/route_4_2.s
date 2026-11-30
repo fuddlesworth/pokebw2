@@ -18,11 +18,11 @@ Route4_2_Npc_SpeedStatAdvice:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad4
+    VMStackPushFlag EVENT_FLAG_DAILY_ROUTE_4_STAT_ADVICE_B
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E0
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ad3
+    VMStackPushFlag EVENT_FLAG_DAILY_ROUTE_4_STAT_ADVICE_A
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00B0
@@ -37,20 +37,20 @@ L_006E:
     VMStackPushConst 50
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_00A6
-    WorkGet EVENT_WORK_0x4187, 0x8020
+    WorkGet EVENT_WORK_ROUTE_4_STAT_ADVICE_STATE, 0x8020
     WorkSetConst 0x8021, 1
 
 L_00A6:
     VMJump L_006E
 
 L_00AC:
-    FlagSet EVENT_FLAG_DAILY_0x0ad3
+    FlagSet EVENT_FLAG_DAILY_ROUTE_4_STAT_ADVICE_A
 
 L_00B0:
     // "I'm very particular about\nthe Speed of Pokémon!"
     ParentActorMessage MSGFILE_SCRIPT, Route42_Text_ImVeryParticularAbout, 0, 0
     MessageWaitAdvance
-    WordSetNumber 1, EVENT_WORK_0x4187, 3
+    WordSetNumber 1, EVENT_WORK_ROUTE_4_STAT_ADVICE_STATE, 3
     // "That's why I'm wondering if you\nhave any Pokémon with a Speed[f000]븀\u0000\nof [f000]Ȃ\u0001\u0001 or greater with you!"
     ParentActorMessage MSGFILE_SCRIPT, Route42_Text_ThatsWhyImWondering, 0, 0
     MessageWaitAdvance
@@ -69,7 +69,7 @@ L_00D5:
     PokemonPartyIsEgg 0x8027, 0x8023
     PokemonPartyGetParam 0x8028, 0x8023, 160
     VMStackPush 0x8024
-    VMStackPush EVENT_WORK_0x4187
+    VMStackPush EVENT_WORK_ROUTE_4_STAT_ADVICE_STATE
     VMStackCmp CMP_EQ
     VMStackPush 0x8027
     VMStackPushConst 0
@@ -107,7 +107,7 @@ L_0174:
     PokemonPartyIsEgg 0x8027, 0x8023
     PokemonPartyGetParam 0x8028, 0x8023, 160
     VMStackPush 0x8024
-    VMStackPush EVENT_WORK_0x4187
+    VMStackPush EVENT_WORK_ROUTE_4_STAT_ADVICE_STATE
     VMStackCmp CMP_GE
     VMStackPush 0x8027
     VMStackPushConst 0
@@ -147,7 +147,7 @@ L_01FA:
     ParentActorMessage MSGFILE_SCRIPT, Route42_Text_ThereManyDifferentPokemon, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad4
+    FlagSet EVENT_FLAG_DAILY_ROUTE_4_STAT_ADVICE_B
     VMJump L_02DA
 
 L_025D:
@@ -172,7 +172,7 @@ L_025D:
     ParentActorMessage MSGFILE_SCRIPT, Route42_Text_ThereManyDifferentPokemon, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ad4
+    FlagSet EVENT_FLAG_DAILY_ROUTE_4_STAT_ADVICE_B
     VMJump L_02DA
 
 L_02C0:

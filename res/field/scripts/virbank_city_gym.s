@@ -10,7 +10,7 @@
     ScriptEntriesEnd
 
 VirbankCityGym_Init_Setup:
-    VMStackPushFlag EVENT_FLAG_0x02fb
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_2_HIDE_ROXIE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004B
@@ -34,7 +34,7 @@ VirbankCityGym_Init_Position:
 
 VirbankCityGym_Trigger_GymEntrance:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40aa
+    VMStackPush EVENT_WORK_VIRBANK_CITY_GYM_ENTRANCE_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E2
@@ -77,7 +77,7 @@ L_00F7:
 L_0101:
     ActorCommandExec 255, VirbankCityGym_Movement_GymEntrance_Player
     ActorCommandWait
-    VMStackPushFlag EVENT_FLAG_0x0074
+    VMStackPushFlag EVENT_FLAG_VIRBANK_CITY_GYM_SEEN_ENTRANCE_SCENE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0150
@@ -91,7 +91,7 @@ L_0101:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0074
+    FlagSet EVENT_FLAG_VIRBANK_CITY_GYM_SEEN_ENTRANCE_SCENE
 
 L_0150:
     WorkCmpConst 0x8020, 8
@@ -134,7 +134,7 @@ L_01CC:
     VMJump L_01DC
 
 L_01DC:
-    WorkSetConst EVENT_WORK_0x40aa, 1
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_GYM_ENTRANCE_STATE, 1
 
 L_01E2:
     WorkSetConst 0x8021, 0
@@ -217,7 +217,7 @@ VirbankCityGym_Bg_GymSign:
     VMJump L_02DC
 
 L_02B9:
-    VMStackPush EVENT_WORK_0x40ac
+    VMStackPush EVENT_WORK_VIRBANK_CITY_STORY_STATE
     VMStackPushConst 4
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_02D7

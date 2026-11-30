@@ -7,7 +7,7 @@ ReversalMountain8_Event_Unused:
     ActorsPauseAll
     ActorCommandExec 255, ReversalMountain8_Movement_Unused_Player
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x4120, 1
+    WorkSetConst EVENT_WORK_REVERSAL_MOUNTAIN_BIANCA_LEAVE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

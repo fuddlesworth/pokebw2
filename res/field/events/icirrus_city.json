@@ -418,7 +418,7 @@
             "model": "OBJ_CODE_182",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x039d",
+            "flag": "EVENT_FLAG_ICIRRUS_CITY_HIDE_SHADOW_TRIAD_A",
             "script": 2000,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -437,7 +437,7 @@
             "model": "OBJ_CODE_182",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x039e",
+            "flag": "EVENT_FLAG_ICIRRUS_CITY_HIDE_SHADOW_TRIAD_B",
             "script": 2000,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -456,7 +456,7 @@
             "model": "OBJ_CODE_182",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x039f",
+            "flag": "EVENT_FLAG_ICIRRUS_CITY_HIDE_SHADOW_TRIAD_C",
             "script": 2000,
             "direction": "DIR_LEFT",
             "params": [ 0, 0, 0 ],
@@ -631,7 +631,7 @@
     "triggers": [
         {
             "script": 13,
-            "var": "EVENT_WORK_0x418c",
+            "var": "EVENT_WORK_ICIRRUS_CITY_GHETSIS_BATTLE_STATE",
             "value": 0,
             "type": 0,
             "grid": {

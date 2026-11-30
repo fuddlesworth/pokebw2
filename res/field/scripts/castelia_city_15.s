@@ -64,7 +64,7 @@ CasteliaCity15_Npc_AceTrainerStarter:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_0x0169
+    VMStackPushFlag EVENT_FLAG_CASTELIA_CITY_15_RECEIVED_STARTER_FROM_ACE_TRAINER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02E9
@@ -104,7 +104,7 @@ L_00C7:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0169
+    FlagSet EVENT_FLAG_CASTELIA_CITY_15_RECEIVED_STARTER_FROM_ACE_TRAINER
     // "A lot of items have effects when Pokémon\nhold them, so be on the lookout for[f000]븀\u0000\nthese items![f000]븁\u0000\nWell, work hard to fill up your Pokédex!\nGood luck!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity15_Text_LotItemsHaveEffects, 2, 2, 0
     LastKeyWait
@@ -141,7 +141,7 @@ L_019B:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0169
+    FlagSet EVENT_FLAG_CASTELIA_CITY_15_RECEIVED_STARTER_FROM_ACE_TRAINER
     // "A lot of items have effects when Pokémon\nhold them, so be on the lookout for[f000]븀\u0000\nthese items![f000]븁\u0000\nWell, work hard to fill up your Pokédex!\nGood luck!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity15_Text_LotItemsHaveEffects, 2, 2, 0
     LastKeyWait
@@ -178,7 +178,7 @@ L_0231:
     RTCallGlobal 2805
     VMStackPop 0x8001
     VMStackPop 0x8000
-    FlagSet EVENT_FLAG_0x0169
+    FlagSet EVENT_FLAG_CASTELIA_CITY_15_RECEIVED_STARTER_FROM_ACE_TRAINER
     // "A lot of items have effects when Pokémon\nhold them, so be on the lookout for[f000]븀\u0000\nthese items![f000]븁\u0000\nWell, work hard to fill up your Pokédex!\nGood luck!"
     ActorMessage MSGFILE_SCRIPT, CasteliaCity15_Text_LotItemsHaveEffects, 2, 2, 0
     LastKeyWait
@@ -287,8 +287,8 @@ L_03EC:
     EvCameraWait
     EvCameraRebind
     EvCameraEnd
-    FlagSet EVENT_FLAG_0x0354
-    WorkSetConst EVENT_WORK_0x40fc, 1
+    FlagSet EVENT_FLAG_CASTELIA_CITY_15_HIDE_JANITOR_BUILDING
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_15_JANITOR_EXP_SHARE_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -323,10 +323,10 @@ CasteliaCity15_Npc_HarlequinCompany:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 6
     VMStackCmp CMP_NE
-    VMStackPushFlag EVENT_FLAG_0x013a
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_15_COMPANY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -334,8 +334,8 @@ CasteliaCity15_Npc_HarlequinCompany:
     SEPlay SEQ_SE_FLD_41
     // "I'm from the Castelia Harlequin Hunt![f000]븁\u0000\nYou found the Battle Company\nHarlequin! All riiight!"
     ParentActorMessage MSGFILE_SCRIPT, CasteliaCity15_Text_ImFromCasteliaHarlequin, 0, 0
-    FlagSet EVENT_FLAG_0x013a
-    WorkAdd EVENT_WORK_0x40e2, 1
+    FlagSet EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_15_COMPANY
+    WorkAdd EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 1
     SEWait
     LastKeyWait
     MessageWindowCloseAll

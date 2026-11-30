@@ -78,7 +78,7 @@ L_00F6:
     ActorMessage MSGFILE_SCRIPT, VirbankGate_Text_KnowWhatTheySay, 0, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x4151, 1
+    WorkSetConst EVENT_WORK_VIRBANK_GATE_AUDINO_CHECK_STATE, 1
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt

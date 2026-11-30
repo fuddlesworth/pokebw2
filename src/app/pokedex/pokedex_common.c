@@ -24,8 +24,8 @@
 // The file of an area that the table does not name
 #define FILE_NONE 0x18
 // The flags that make an area's conditions true
-#define FLAG_CONDITION_1 EVENT_FLAG_0x0987
-#define FLAG_CONDITION_2 EVENT_FLAG_0x0985
+#define FLAG_CONDITION_1 EVENT_FLAG_TALKED_TO_CHEREN_ROUTE_6_2
+#define FLAG_CONDITION_2 EVENT_FLAG_RECEIVED_SUPER_ROD
 
 static BOOL PokedexCommon_IsInHabitat(PokemonDexSave *pokedex, const PokedexHabitatFileEntry *entry, u8 type, u8 season,
                                       u32 bySeason);

@@ -11,10 +11,10 @@
     WorkSetConst 0x8022, 0
 
 CelestialTower3_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
-    VMStackPushFlag EVENT_FLAG_0x0338
+    VMStackPushFlag EVENT_FLAG_CELESTIAL_TOWER_3_HIDE_NURSERY_AIDE_ILSE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -28,7 +28,7 @@ CelestialTower3_Npc_NurseryAideIlse:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0107
@@ -41,7 +41,7 @@ CelestialTower3_Npc_NurseryAideIlse:
     ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_WhyHowComeAll, 0, 0
     MessageWaitAdvance
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40ee, 3
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE, 3
     PlayerGetGPosition 0x8021, 0x8022
     VMStackPush 0x8021
     VMStackPushConst 14
@@ -67,7 +67,7 @@ L_0101:
     VMJump L_0128
 
 L_0107:
-    VMStackPush EVENT_WORK_0x40ee
+    VMStackPush EVENT_WORK_CELESTIAL_TOWER_BELL_NPC_ORDER_STATE
     VMStackPushConst 3
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_0128
@@ -96,10 +96,10 @@ CelestialTower3_Npc_SchoolKidAlberta:
     ActorMessageClose
     CallTrainerBattle TRAINER_SCHOOL_KID_ALBERTA, 0, 0
     VMCall L_01AB
-    WorkSetConst EVENT_WORK_0x40ef, 1
-    FlagSet EVENT_FLAG_0x0155
-    FlagSet EVENT_FLAG_0x033b
-    FlagReset EVENT_FLAG_0x033c
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_3_SCHOOL_KID_ALBERTA_STATE, 1
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_3_TALKED_TO_SCHOOL_KID_ALBERTA
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_3_HIDE_SCHOOL_KID_ALBERTA
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_POKEMON_CENTER_HIDE_SCHOOL_KID
     TrainerFlagSet TRAINER_SCHOOL_KID_ALBERTA
     // "Losing a battle is so draining.\nI feel really burned out somehow."
     ParentActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 0, 0
@@ -149,10 +149,10 @@ CelestialTower3_Trigger_SchoolKidAlberta:
     ActorMessageClose
     CallTrainerBattle TRAINER_SCHOOL_KID_ALBERTA, 0, 0
     VMCall L_01AB
-    WorkSetConst EVENT_WORK_0x40ef, 1
-    FlagSet EVENT_FLAG_0x0155
-    FlagSet EVENT_FLAG_0x033b
-    FlagReset EVENT_FLAG_0x033c
+    WorkSetConst EVENT_WORK_CELESTIAL_TOWER_3_SCHOOL_KID_ALBERTA_STATE, 1
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_3_TALKED_TO_SCHOOL_KID_ALBERTA
+    FlagSet EVENT_FLAG_CELESTIAL_TOWER_3_HIDE_SCHOOL_KID_ALBERTA
+    FlagReset EVENT_FLAG_MISTRALTON_CITY_POKEMON_CENTER_HIDE_SCHOOL_KID
     TrainerFlagSet TRAINER_SCHOOL_KID_ALBERTA
     // "Losing a battle is so draining.\nI feel really burned out somehow."
     ActorMessage MSGFILE_SCRIPT, CelestialTower3_Text_LosingBattleDrainingFeel, 3, 0, 0

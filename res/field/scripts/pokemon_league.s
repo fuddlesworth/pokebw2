@@ -11,11 +11,11 @@
     ScriptEntriesEnd
 
 PokemonLeague_Init_ResetFlags:
-    FlagReset EVENT_FLAG_0x0967
-    FlagReset EVENT_FLAG_0x0968
-    FlagReset EVENT_FLAG_0x0969
-    FlagReset EVENT_FLAG_0x096a
-    VMStackPush EVENT_WORK_0x4109
+    FlagReset EVENT_FLAG_POKEMON_LEAGUE_BEAT_SHAUNTAL
+    FlagReset EVENT_FLAG_POKEMON_LEAGUE_BEAT_GRIMSLEY
+    FlagReset EVENT_FLAG_POKEMON_LEAGUE_BEAT_MARSHAL
+    FlagReset EVENT_FLAG_POKEMON_LEAGUE_BEAT_CAITLIN
+    VMStackPush EVENT_WORK_POKEMON_LEAGUE_CHALLENGE_WARNING_STATE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_004D
@@ -82,13 +82,13 @@ PokemonLeague_Trigger_ChallengeWarning:
     ActorCommandWait
 
 L_00F9:
-    VMStackPushFlag EVENT_FLAG_0x016e
+    VMStackPushFlag EVENT_FLAG_POKEMON_LEAGUE_SEEN_CHALLENGE_WARNING
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0128
     // "The Pokémon League is a place where you\nboth pursue strength and express it.[f000]븁\u0000\nThe way to express it is simple...[f000]븁\u0000\nYou just have to beat the Elite Four and\nthe Champion![f000]븁\u0000\nYou can start your challenge by battling\nany of the Elite Four, and if you defeat[f000]븀\u0000\nthem all, you can challenge the Champion![f000]븁\u0000\nHowever! I warn you, once you start\nyour challenge, there's no turning back.[f000]븁\u0000\nYou must keep battling until you defeat\nthem all...or are defeated yourself.[f000]븁\u0000\nDo you want to go in?"
     ActorMessage MSGFILE_SCRIPT, PokemonLeague_Text_PokemonLeaguePlaceWhere, 1, 5, 0
-    FlagSet EVENT_FLAG_0x016e
+    FlagSet EVENT_FLAG_POKEMON_LEAGUE_SEEN_CHALLENGE_WARNING
     HollowRivalSetValue 1, 39
     VMJump L_0134
 
@@ -126,7 +126,7 @@ L_01A1:
 
 L_01A9:
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x4109, 1
+    WorkSetConst EVENT_WORK_POKEMON_LEAGUE_CHALLENGE_WARNING_STATE, 1
     VMJump L_01CF
 
 L_01B7:

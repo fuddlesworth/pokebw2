@@ -140,13 +140,13 @@ BridgeGateGate_Npc_HarlequinHunt:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 6
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_032C
     // "Free-for-all! It's the Castelia\nHarlequin Hunt! You haven't visited...[f000]븁\u0000"
     ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate_Text_FreeAllItsCastelia, 0, 0
-    VMStackPush EVENT_WORK_0x40e2
+    VMStackPush EVENT_WORK_CASTELIA_CITY_WELCOME_STATE
     VMStackPushConst 5
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_023B
@@ -164,7 +164,7 @@ BridgeGateGate_Npc_HarlequinHunt:
     ParentActorMessage MSGFILE_SCRIPT, BridgeGateGate_Text_CasteliaHarlequinHuntWay, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40e2, 6
+    WorkSetConst EVENT_WORK_CASTELIA_CITY_WELCOME_STATE, 6
     VMJump L_0326
 
 L_023B:
@@ -179,7 +179,7 @@ L_0247:
     VMStackPush 0x8024
     VMStackPushConst 0
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0138
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_MEDAL_OFFICE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -193,7 +193,7 @@ L_0295:
     VMStackPush 0x8024
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x0139
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_13_STATISTICS
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
@@ -207,7 +207,7 @@ L_02D0:
     VMStackPush 0x8024
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_0x013a
+    VMStackPushFlag EVENT_FLAG_FOUND_HARLEQUIN_CASTELIA_CITY_15_COMPANY
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND

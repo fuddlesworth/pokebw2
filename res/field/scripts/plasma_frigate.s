@@ -45,26 +45,26 @@ PlasmaFrigate_Init_ResetFlags:
     WorkSetConst EVENT_WORK_PLASMA_FRIGATE_LOCATION, 3
 
 L_00AD:
-    VMStackPushFlag EVENT_FLAG_0x01ad
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_4_COLRESS_REMATCH_DONE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ae9
+    VMStackPushFlag EVENT_FLAG_DAILY_PLASMA_FRIGATE_COLRESS_BATTLE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMStackCmp CMP_AND
     VMJumpIf CMP_STACK, L_00D8
-    FlagReset EVENT_FLAG_0x0405
-    FlagSet EVENT_FLAG_0x034e
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_COLRESS_BATTLE
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_4_HIDE_COLRESS_REMATCH
 
 L_00D8:
     VMHalt
 
 PlasmaFrigate_Init_SetPosition:
     GameGetVersion 0x8020
-    VMStackPush EVENT_WORK_0x40f1
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f2
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -74,17 +74,17 @@ PlasmaFrigate_Init_SetPosition:
     ActorSetGPosition 255, 8, 0, 30, 3
 
 L_011D:
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_013C
     ActorSetGPosition 255, 9, 0, 30, 3
 
 L_013C:
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -106,7 +106,7 @@ L_013C:
     ActorSetGPosition 13, 14, 0, 27, 2
 
 L_020B:
-    VMStackPush EVENT_WORK_0x40f1
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0248
@@ -116,7 +116,7 @@ L_020B:
     VMJump L_0267
 
 L_0248:
-    VMStackPush EVENT_WORK_0x40f2
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0267
@@ -150,7 +150,7 @@ L_02AE:
     ObjInitWarpGPosition 0, 0, 0, 0
 
 L_02D5:
-    VMStackPush EVENT_WORK_0x40c6
+    VMStackPush EVENT_WORK_PWT_CLAY_BUILDING_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0302
@@ -159,7 +159,7 @@ L_02D5:
     VMJump L_0343
 
 L_0302:
-    VMStackPush EVENT_WORK_0x4106
+    VMStackPush EVENT_WORK_ROUTE_21_GANGPLANK_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_032F
@@ -291,7 +291,7 @@ PlasmaFrigate_Init_CherenDisguise:
     MessageWindowCloseAll
     ActorCommandExec 4, PlasmaFrigate_Movement_CherenDisguise_TeamPlasmaGruntM_6
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40f0, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE, 2
     HollowRivalSetValue 0, 0
     HollowRivalSetValue 1, 16
     HollowRivalSetValue 2, 4
@@ -355,7 +355,7 @@ PlasmaFrigate_Npc_CherenMultiBattle:
     ActorsPauseAll
     WordSetLoadRivalName 1
     WordSetPlayerName 0
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0701
@@ -367,7 +367,7 @@ PlasmaFrigate_Npc_CherenMultiBattle:
     VMJump L_08AF
 
 L_0701:
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0852
@@ -429,26 +429,26 @@ L_07F8:
     WordSetLoadRivalName 1
     WordSetPlayerName 0
     VMCall L_0A60
-    WorkSetConst EVENT_WORK_0x40f0, 4
-    WorkSetConst EVENT_WORK_0x40c6, 4
-    FlagSet EVENT_FLAG_0x033e
-    FlagSet EVENT_FLAG_0x033f
-    FlagSet EVENT_FLAG_0x033d
-    FlagSet EVENT_FLAG_0x0341
-    FlagSet EVENT_FLAG_0x0342
-    FlagReset EVENT_FLAG_0x02c7
-    FlagReset EVENT_FLAG_0x02c8
-    FlagSet EVENT_FLAG_0x02c6
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE, 4
+    WorkSetConst EVENT_WORK_PWT_CLAY_BUILDING_STATE, 4
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_CHEREN_MULTI_BATTLE
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CHEREN
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CUTSCENE
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_SHADOW_TRIAD_CUTSCENE
+    FlagReset EVENT_FLAG_PWT_HIDE_RIVAL_PASSERBY
+    FlagReset EVENT_FLAG_PWT_HIDE_CHEREN_PASSERBY
+    FlagSet EVENT_FLAG_PWT_HIDE_COLRESS
     MapReplaceSetEvent 4, 0, 0
     RTReserveScript 3
     MapChangeWarp ZONE_PWT, 197, 491, 0
     VMJump L_08AF
 
 L_0852:
-    VMStackPush EVENT_WORK_0x40f1
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
-    VMStackPush EVENT_WORK_0x40f1
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMStackCmp CMP_OR
@@ -494,7 +494,7 @@ PlasmaFrigate_Npc_ZinzolinCheren:
     ActorsPauseAll
     WordSetPlayerName 0
     WordSetLoadRivalName 1
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A28
@@ -567,7 +567,7 @@ L_09CF:
     // "Cheren: Thanks!\nYou've really become much stronger![f000]븁\u0000\nHelp out [f000]Ā\u0001\u0001\nnext, OK?[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenThanksYouveReally, 1, 0, 0
     MessageWindowCloseAll
-    WorkSetConst EVENT_WORK_0x40f0, 3
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE, 3
     VMJump L_0A3C
 
 L_0A28:
@@ -619,8 +619,8 @@ L_0A60:
     // "Cheren: Good idea...[f000]븁\u0000\nThere are a lot of things I want\nto ask about as well.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_CherenGoodIdeaThere, 1, 5, 0
     MessageWindowCloseAll
-    FlagReset EVENT_FLAG_0x0341
-    FlagReset EVENT_FLAG_0x0342
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CUTSCENE
+    FlagReset EVENT_FLAG_PLASMA_FRIGATE_HIDE_SHADOW_TRIAD_CUTSCENE
     SEPlay SEQ_SE_KAIDAN
     ActorAdd 16
     SEWait
@@ -743,7 +743,7 @@ PlasmaFrigate_Npc_GruntWhatsTrainer:
 
 PlasmaFrigate_Npc_GruntGymLeader:
     ActorsPauseAll
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0CCB
@@ -949,7 +949,7 @@ PlasmaFrigate_Init_GruntBattle:
     ActorWalkRoute 14, 13, 20, 1, 4, 0
     ActorWalkRoute 15, 13, 20, 1, 4, 0
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40f2, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_2_STATE, 2
     ActorDelete 14
     ActorDelete 15
     ActorDelete 23
@@ -960,7 +960,7 @@ L_0F04:
     ActorWalkRoute 14, 13, 38, 1, 4, 0
     ActorWalkRoute 15, 14, 38, 1, 4, 0
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x40f1, 2
+    WorkSetConst EVENT_WORK_PLASMA_FRIGATE_EXIT_TO_FRIGATE_12_STATE, 2
     ActorSetGPosition 14, 18, 0, 45, 0
     ActorSetGPosition 15, 19, 0, 46, 0
 
@@ -980,7 +980,7 @@ L_0F40:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0F99
-    FlagSet EVENT_FLAG_0x0340
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_ALERT_GRUNTS
 
 L_0F99:
     HollowRivalSetValue 0, 6
@@ -1110,17 +1110,17 @@ PlasmaFrigate_Npc_ColressBattle:
     ActorsPauseAll
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
-    VMStackPushFlag EVENT_FLAG_DAILY_0x0ae9
+    VMStackPushFlag EVENT_FLAG_DAILY_PLASMA_FRIGATE_COLRESS_BATTLE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_121C
-    VMStackPushFlag EVENT_FLAG_0x01ed
+    VMStackPushFlag EVENT_FLAG_PLASMA_FRIGATE_COLRESS_BATTLE_DONE
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_119A
     // "Even the same Pokémon\ncan exhibit different strengths[f000]븀\u0000\ndepending on the Trainer![f000]븁\u0000\nIt's so interesting!\nVery, very interesting![f000]븁\u0000\nWell, now!\nGive me but a moment of your time!"
     ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_EvenSamePokemonCan, 0, 0
-    FlagSet EVENT_FLAG_0x01ed
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_COLRESS_BATTLE_DONE
     VMJump L_11A4
 
 L_119A:
@@ -1153,7 +1153,7 @@ L_11F0:
     ParentActorMessage MSGFILE_SCRIPT, PlasmaFrigate_Text_ThingsPokemonHaveSeen, 0, 0
     LastKeyWait
     MessageWindowCloseAll
-    FlagSet EVENT_FLAG_DAILY_0x0ae9
+    FlagSet EVENT_FLAG_DAILY_PLASMA_FRIGATE_COLRESS_BATTLE
     VMJump L_1216
 
 L_1208:
@@ -1206,14 +1206,14 @@ L_1268:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1371
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1298
     VMCall L_1375
 
 L_1298:
-    VMStackPush EVENT_WORK_0x40f0
+    VMStackPush EVENT_WORK_PLASMA_FRIGATE_CHEREN_DISGUISE_STATE
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1369
@@ -1233,7 +1233,7 @@ L_1298:
     ActorSetGPosition 0, 12, 0, 32, 0
     ActorSetGPosition 1, 14, 0, 32, 0
     ActorSetGPosition 255, 13, 0, 33, 0
-    FlagSet EVENT_FLAG_0x033f
+    FlagSet EVENT_FLAG_PLASMA_FRIGATE_HIDE_CORRIDOR_GRUNTS
 
 L_1369:
     CallTrainerBattleEnd

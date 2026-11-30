@@ -47,12 +47,12 @@
     WorkSetConst 0x8022, 0
 
 PokestarStudios_Init_ResetFlag:
-    VMStackPush EVENT_WORK_0x413c
+    VMStackPush EVENT_WORK_POKESTAR_STUDIOS_SPECIAL_DAY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00C7
-    FlagReset EVENT_FLAG_0x03e3
-    FlagReset EVENT_FLAG_0x03e2
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_SPECIAL_DAY_VISITORS
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_BRONZE_STATUE
 
 L_00C7:
     PokestarGetLevel EVENT_WORK_0x400f
@@ -60,7 +60,7 @@ L_00C7:
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_00E8
-    FlagReset EVENT_FLAG_0x02b3
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_GUARD_CAPTAIN_NURSERY_AIDE_ACTOR
     VMJump L_0151
 
 L_00E8:
@@ -68,8 +68,8 @@ L_00E8:
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0109
-    FlagReset EVENT_FLAG_0x02b3
-    FlagReset EVENT_FLAG_0x02b4
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_GUARD_CAPTAIN_NURSERY_AIDE_ACTOR
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_PRESCHOOLER_MANAGER_ACTOR
     VMJump L_0151
 
 L_0109:
@@ -77,9 +77,9 @@ L_0109:
     VMStackPushConst 3
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_012E
-    FlagReset EVENT_FLAG_0x02b3
-    FlagReset EVENT_FLAG_0x02b4
-    FlagReset EVENT_FLAG_0x02b5
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_GUARD_CAPTAIN_NURSERY_AIDE_ACTOR
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_PRESCHOOLER_MANAGER_ACTOR
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_FAN_GIRL
     VMJump L_0151
 
 L_012E:
@@ -87,16 +87,16 @@ L_012E:
     VMStackPushConst 4
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0151
-    FlagReset EVENT_FLAG_0x02b3
-    FlagReset EVENT_FLAG_0x02b4
-    FlagReset EVENT_FLAG_0x02b5
-    FlagReset EVENT_FLAG_0x02b6
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_GUARD_CAPTAIN_NURSERY_AIDE_ACTOR
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_PRESCHOOLER_MANAGER_ACTOR
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_FAN_GIRL
+    FlagReset EVENT_FLAG_POKESTAR_STUDIOS_HIDE_MANAGER_ASK_AND_ACE_TRAINER
 
 L_0151:
     VMHalt
 
 PokestarStudios_Init_SetPosition:
-    VMStackPush EVENT_WORK_0x410a
+    VMStackPush EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0184
@@ -105,28 +105,28 @@ PokestarStudios_Init_SetPosition:
     VMJump L_01A3
 
 L_0184:
-    VMStackPush EVENT_WORK_0x410a
+    VMStackPush EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE
     VMStackPushConst 2
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01A3
     ActorSetGPosition 0, 45, 0, 19, 1
 
 L_01A3:
-    VMStackPush EVENT_WORK_0x413c
+    VMStackPush EVENT_WORK_POKESTAR_STUDIOS_SPECIAL_DAY_STATE
     VMStackPushConst 1
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0200
     ActorSetGPosition 0, 45, 2, 21, 0
     ActorSetGPosition 26, 31, 2, 9, 0
     ActorDelete 17
-    VMStackPushFlag EVENT_FLAG_0x02b5
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_HIDE_FAN_GIRL
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_01E9
     ActorDelete 35
 
 L_01E9:
-    VMStackPushFlag EVENT_FLAG_0x02b6
+    VMStackPushFlag EVENT_FLAG_POKESTAR_STUDIOS_HIDE_MANAGER_ASK_AND_ACE_TRAINER
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0200
@@ -235,7 +235,7 @@ PokestarStudios_Init_WelcomeScene:
     VMSleep 4
     ActorCommandExec 255, PokestarStudios_Movement_WelcomeScene_Player_2
     ActorCommandWait
-    WorkSetConst EVENT_WORK_0x410a, 2
+    WorkSetConst EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE, 2
     MapChangeWarp ZONE_POKESTAR_STUDIOS_4, 15, 31, 0
     RTReserveScript 10867
     FinishAllEvents
@@ -274,9 +274,9 @@ PokestarStudios_Init_FilmingStudio:
     FlagSet EVENT_FLAG_0x0988
     RTReserveScript 10819
     MapChangeWarp ZONE_POKESTAR_STUDIOS_3, 14, 21, 0
-    WorkSetConst EVENT_WORK_0x410a, 3
-    WorkSetConst EVENT_WORK_0x40ac, 4
-    FlagReset EVENT_FLAG_0x02d4
+    WorkSetConst EVENT_WORK_POKESTAR_STUDIOS_WELCOME_STATE, 3
+    WorkSetConst EVENT_WORK_VIRBANK_CITY_STORY_STATE, 4
+    FlagReset EVENT_FLAG_VIRBANK_CITY_HIDE_ROXIE_HELP_SCENE_NPCS
     FinishAllEvents
     ActorsUnpauseAll
     VMHalt
@@ -494,8 +494,8 @@ PokestarStudios_Init_SpecialDayScene:
     MessageWindowCloseAll
     RTReserveScript 2
     MapChangeWarp ZONE_POKESTAR_STUDIOS_5, 11, 16, 3
-    FlagSet EVENT_FLAG_0x01ca
-    FlagSet EVENT_FLAG_0x03e3
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_SEEN_SPECIAL_DAY_SCENE
+    FlagSet EVENT_FLAG_POKESTAR_STUDIOS_HIDE_SPECIAL_DAY_VISITORS
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8023, 0
     FinishAllEvents

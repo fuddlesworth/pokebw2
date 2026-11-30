@@ -95,7 +95,7 @@
             "model": "OBJ_CODE_356",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
-            "flag": "EVENT_FLAG_0x039c",
+            "flag": "EVENT_FLAG_TWIST_MOUNTAIN_8_HIDE_REGIGIGAS_STATUE",
             "script": 1,
             "direction": "DIR_DOWN",
             "params": [ 0, 0, 0 ],
