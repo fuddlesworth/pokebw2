@@ -22,7 +22,7 @@ typedef struct {
 // The menus that were open, kept while another screen runs
 typedef struct {
     BattleRecorderButtonStack stack[BATTLE_RECORDER_BUTTON_SYSTEM_STACK_MAX];
-    u32 stack_number;
+    u32 stackNumber;
 } BattleRecorderButtonRecovery;
 
 // What BattleRecorderButtonSystem_GetInput returns once a button has been pressed
@@ -49,12 +49,12 @@ BattleRecorderButtonSystem *BattleRecorderButtonSystem_Init(int menuID, CellActo
                                                             BattleRecorderRecordInfo *recordInfo,
                                                             BattleRecorderButtonRecovery *recovery,
                                                             BattleRecorderBallEffect *ballEffect, HeapID heapId);
-void BattleRecorderButtonSystem_Exit(BattleRecorderButtonSystem *p_work);
-void BattleRecorderButtonSystem_Main(BattleRecorderButtonSystem *p_work);
+void BattleRecorderButtonSystem_Exit(BattleRecorderButtonSystem *work);
+void BattleRecorderButtonSystem_Main(BattleRecorderButtonSystem *work);
 // BR_BTN_INPUT_*, with the pressed button's BATTLE_RECORDER_BUTTON_DATA_PARAM_DATA1 and DATA2
-u32 BattleRecorderButtonSystem_GetInput(const BattleRecorderButtonSystem *cp_work, u32 *p_data1, u32 *p_data2);
-BOOL BattleRecorderButtonSystem_IsBusy(const BattleRecorderButtonSystem *cp_work);
-u32 BattleRecorderButtonSystem_GetExitResult(const BattleRecorderButtonSystem *cp_work);
+u32 BattleRecorderButtonSystem_GetInput(const BattleRecorderButtonSystem *work, u32 *data1, u32 *data2);
+BOOL BattleRecorderButtonSystem_IsBusy(const BattleRecorderButtonSystem *work);
+u32 BattleRecorderButtonSystem_GetExitResult(const BattleRecorderButtonSystem *work);
 
 // A button labelled with the message messageID of msg
 BattleRecorderButton *BattleRecorderButton_InitEx(const CellActorSetup *setup, u16 messageID, u16 width, u32 display,
@@ -64,9 +64,9 @@ BattleRecorderButton *BattleRecorderButton_InitEx(const CellActorSetup *setup, u
 BattleRecorderButton *BattleRecorderButton_Init(const CellActorSetup *setup, const StringBuf *str, u16 width,
                                                 u32 display, CellActorUnit *unit, BmpOamSystem *bmpoam, Font *font,
                                                 const BattleRecorderResourceObjData *obj, HeapID heapId);
-void BattleRecorderButton_Exit(BattleRecorderButton *p_work);
+void BattleRecorderButton_Exit(BattleRecorderButton *work);
 // Whether the touch is on the button, playing the press sound if it is
-BOOL BattleRecorderButton_GetTrg(const BattleRecorderButton *cp_work, u32 x, u32 y);
-BOOL BattleRecorderButton_GetHit(const BattleRecorderButton *cp_work, u32 x, u32 y);
+BOOL BattleRecorderButton_GetTrg(const BattleRecorderButton *work, u32 x, u32 y);
+BOOL BattleRecorderButton_GetHit(const BattleRecorderButton *work, u32 x, u32 y);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_BUTTON_H

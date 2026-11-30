@@ -42,15 +42,15 @@ typedef struct {
 
 typedef struct {
     UnionEffectSlot slot[FOCUS_SLOT_MAX];
-    G3DResource *resource_nsbmd;
-    G3DResource *resource_nsbca;
+    G3DResource *resourceNsbmd;
+    G3DResource *resourceNsbca;
     u16 serial;
 } FocusMan;
 
 typedef struct {
     UnionEffectSlot slot[MARK_SLOT_MAX];
-    G3DResource *resource_nsbmd_friend;
-    G3DResource *resource_nsbmd_played;
+    G3DResource *resourceNsbmdFriend;
+    G3DResource *resourceNsbmdPlayed;
     u16 serial;
 } MarkMan;
 
@@ -59,29 +59,29 @@ struct UnionEffect {
     MarkMan mark;
 };
 
-static void UnionEffect_LoadFocus(FocusMan *focus_man, HeapID heapId);
-static void UnionEffect_UnloadFocus(FocusMan *focus_man);
-static void UnionEffect_StartFocus(FocusMan *focus_man, FieldActor *actor);
-static void UnionEffect_InitFocusSlot(FocusMan *focus_man, UnionEffectSlot *slot, FieldActor *actor, u16 serial);
+static void UnionEffect_LoadFocus(FocusMan *focusMan, HeapID heapId);
+static void UnionEffect_UnloadFocus(FocusMan *focusMan);
+static void UnionEffect_StartFocus(FocusMan *focusMan, FieldActor *actor);
+static void UnionEffect_InitFocusSlot(FocusMan *focusMan, UnionEffectSlot *slot, FieldActor *actor, u16 serial);
 static void UnionEffect_FreeFocusSlot(UnionEffectSlot *slot);
 static void UnionEffect_StepFocusSlot(UnionEffectSlot *slot);
 static void UnionEffect_DrawFocusSlot(UnionEffectSlot *slot, SRTMatrix *mtx);
-static void UnionEffect_ExitFocus(FocusMan *focus_man);
-static void UnionEffect_UpdateFocus(FocusMan *focus_man);
-static void UnionEffect_DrawFocus(FocusMan *focus_man);
-static UnionEffectSlot *UnionEffect_GetFreeFocusSlot(FocusMan *focus_man);
-static void UnionEffect_LoadMarks(MarkMan *mark_man, HeapID heapId);
-static void UnionEffect_UnloadMarks(MarkMan *mark_man);
-static void UnionEffect_StartMark(MarkMan *mark_man, FieldActor *actor, BOOL played);
-static void UnionEffect_InitMarkSlot(MarkMan *mark_man, UnionEffectSlot *slot, FieldActor *actor, u16 serial,
+static void UnionEffect_ExitFocus(FocusMan *focusMan);
+static void UnionEffect_UpdateFocus(FocusMan *focusMan);
+static void UnionEffect_DrawFocus(FocusMan *focusMan);
+static UnionEffectSlot *UnionEffect_GetFreeFocusSlot(FocusMan *focusMan);
+static void UnionEffect_LoadMarks(MarkMan *markMan, HeapID heapId);
+static void UnionEffect_UnloadMarks(MarkMan *markMan);
+static void UnionEffect_StartMark(MarkMan *markMan, FieldActor *actor, BOOL played);
+static void UnionEffect_InitMarkSlot(MarkMan *markMan, UnionEffectSlot *slot, FieldActor *actor, u16 serial,
                                      BOOL played);
-static UnionEffectSlot *UnionEffect_GetFreeMarkSlot(MarkMan *mark_man);
+static UnionEffectSlot *UnionEffect_GetFreeMarkSlot(MarkMan *markMan);
 static void UnionEffect_FreeMarkSlot(UnionEffectSlot *slot);
 static void UnionEffect_StepMarkSlot(UnionEffectSlot *slot);
 static void UnionEffect_DrawMarkSlot(UnionEffectSlot *slot, SRTMatrix *mtx);
-static void UnionEffect_ExitMarks(MarkMan *mark_man);
-static void UnionEffect_UpdateMarks(MarkMan *mark_man);
-static void UnionEffect_DrawMarks(MarkMan *mark_man);
+static void UnionEffect_ExitMarks(MarkMan *markMan);
+static void UnionEffect_UpdateMarks(MarkMan *markMan);
+static void UnionEffect_DrawMarks(MarkMan *markMan);
 
 BOOL UnionEffect_IsPlayerOnSpot(Field *field) {
     static const s16 spots[1][2] = { { 11, 15 } };
@@ -175,54 +175,54 @@ void UnionEffect_AddMark(UnionEffect *effect, FieldActor *actor, BOOL played) {
 }
 
 void UnionEffect_RemoveMark(UnionEffect *effect, FieldActor *actor) {
-    MarkMan *mark_man = &effect->mark;
+    MarkMan *markMan = &effect->mark;
     int i;
 
     for (i = 0; i < MARK_SLOT_MAX; i++) {
-        if (mark_man->slot[i].actor == actor) {
-            UnionEffect_FreeMarkSlot(&mark_man->slot[i]);
+        if (markMan->slot[i].actor == actor) {
+            UnionEffect_FreeMarkSlot(&markMan->slot[i]);
             return;
         }
     }
 }
 
-static void UnionEffect_LoadFocus(FocusMan *focus_man, HeapID heapId) {
+static void UnionEffect_LoadFocus(FocusMan *focusMan, HeapID heapId) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(UNION_EFFECT_ARC_ID, heapId);
     BOOL ret;
 
-    focus_man->resource_nsbmd = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBMD);
-    focus_man->resource_nsbca = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBCA);
-    ret = GFL_G3DResourceUploadTexData(focus_man->resource_nsbmd);
+    focusMan->resourceNsbmd = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBMD);
+    focusMan->resourceNsbca = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_FOCUS_NSBCA);
+    ret = GFL_G3DResourceUploadTexData(focusMan->resourceNsbmd);
     GFL_ASSERT(ret);
     GFL_ArcToolFree(arc);
 }
 
-static void UnionEffect_UnloadFocus(FocusMan *focus_man) {
-    GFL_G3DResourceFreeTexData(focus_man->resource_nsbmd);
-    GFL_G3DResourceFree(focus_man->resource_nsbca);
-    focus_man->resource_nsbca = NULL;
-    GFL_G3DResourceFree(focus_man->resource_nsbmd);
-    focus_man->resource_nsbmd = NULL;
+static void UnionEffect_UnloadFocus(FocusMan *focusMan) {
+    GFL_G3DResourceFreeTexData(focusMan->resourceNsbmd);
+    GFL_G3DResourceFree(focusMan->resourceNsbca);
+    focusMan->resourceNsbca = NULL;
+    GFL_G3DResourceFree(focusMan->resourceNsbmd);
+    focusMan->resourceNsbmd = NULL;
 }
 
-static void UnionEffect_StartFocus(FocusMan *focus_man, FieldActor *actor) {
+static void UnionEffect_StartFocus(FocusMan *focusMan, FieldActor *actor) {
     UnionEffectSlot *slot;
 
     // GFL_ASSERT written out: the game prints the names this code had before, for resource_nsbmd (res_nsbmd)
-    if (!(focus_man->resource_nsbmd != NULL)) {
+    if (!(focusMan->resourceNsbmd != NULL)) {
         GFL_DebugAssertFail("", 0, "focus_man->res_nsbmd != NULL");
     }
-    slot = UnionEffect_GetFreeFocusSlot(focus_man);
-    UnionEffect_InitFocusSlot(focus_man, slot, actor, focus_man->serial);
-    focus_man->serial++;
+    slot = UnionEffect_GetFreeFocusSlot(focusMan);
+    UnionEffect_InitFocusSlot(focusMan, slot, actor, focusMan->serial);
+    focusMan->serial++;
 }
 
-static void UnionEffect_InitFocusSlot(FocusMan *focus_man, UnionEffectSlot *slot, FieldActor *actor, u16 serial) {
+static void UnionEffect_InitFocusSlot(FocusMan *focusMan, UnionEffectSlot *slot, FieldActor *actor, u16 serial) {
     MI_CpuFill8(slot, 0, sizeof(UnionEffectSlot));
     slot->actor = actor;
     slot->serial = serial;
-    slot->model = GFL_G3DMdlCreate(focus_man->resource_nsbmd, 0, focus_man->resource_nsbmd);
-    slot->anm = GFL_G3DAnimCreate(slot->model, focus_man->resource_nsbca, 0);
+    slot->model = GFL_G3DMdlCreate(focusMan->resourceNsbmd, 0, focusMan->resourceNsbmd);
+    slot->anm = GFL_G3DAnimCreate(slot->model, focusMan->resourceNsbca, 0);
     slot->g3dActor = GFL_G3DActorCreate(slot->model, &slot->anm, 1);
     GFL_G3DActorBindAnim(slot->g3dActor, 0);
 }
@@ -248,14 +248,14 @@ static void UnionEffect_DrawFocusSlot(UnionEffectSlot *slot, SRTMatrix *mtx) {
     GFL_G3DSystemDrawObjBBoxCull(slot->g3dActor, mtx);
 }
 
-static void UnionEffect_ExitFocus(FocusMan *focus_man) {
-    if (focus_man->slot[0].g3dActor != NULL) {
-        UnionEffect_FreeFocusSlot(&focus_man->slot[0]);
+static void UnionEffect_ExitFocus(FocusMan *focusMan) {
+    if (focusMan->slot[0].g3dActor != NULL) {
+        UnionEffect_FreeFocusSlot(&focusMan->slot[0]);
     }
 }
 
-static void UnionEffect_UpdateFocus(FocusMan *focus_man) {
-    UnionEffectSlot *slot = &focus_man->slot[0];
+static void UnionEffect_UpdateFocus(FocusMan *focusMan) {
+    UnionEffectSlot *slot = &focusMan->slot[0];
 
     if (slot->g3dActor != NULL) {
         if (FieldActor_IsInUse(slot->actor) == TRUE) {
@@ -266,78 +266,78 @@ static void UnionEffect_UpdateFocus(FocusMan *focus_man) {
     }
 }
 
-static void UnionEffect_DrawFocus(FocusMan *focus_man) {
+static void UnionEffect_DrawFocus(FocusMan *focusMan) {
     SRTMatrix mtx = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE }, { 0 } };
 
     MTX_Identity33_(&mtx.rotation);
-    if (focus_man->slot[0].g3dActor != NULL && FieldActor_IsInUse(focus_man->slot[0].actor) == TRUE) {
-        UnionEffect_DrawFocusSlot(&focus_man->slot[0], &mtx);
+    if (focusMan->slot[0].g3dActor != NULL && FieldActor_IsInUse(focusMan->slot[0].actor) == TRUE) {
+        UnionEffect_DrawFocusSlot(&focusMan->slot[0], &mtx);
     }
 }
 
-static UnionEffectSlot *UnionEffect_GetFreeFocusSlot(FocusMan *focus_man) {
+static UnionEffectSlot *UnionEffect_GetFreeFocusSlot(FocusMan *focusMan) {
     int i;
     int oldest = 0;
 
     for (i = 0; i < FOCUS_SLOT_MAX; i++) {
-        if (focus_man->slot[i].g3dActor == NULL) {
-            return &focus_man->slot[i];
+        if (focusMan->slot[i].g3dActor == NULL) {
+            return &focusMan->slot[i];
         }
-        if (focus_man->slot[i].serial < focus_man->slot[oldest].serial) {
+        if (focusMan->slot[i].serial < focusMan->slot[oldest].serial) {
             oldest = i;
         }
     }
-    UnionEffect_FreeFocusSlot(&focus_man->slot[oldest]);
-    return &focus_man->slot[oldest];
+    UnionEffect_FreeFocusSlot(&focusMan->slot[oldest]);
+    return &focusMan->slot[oldest];
 }
 
-static void UnionEffect_LoadMarks(MarkMan *mark_man, HeapID heapId) {
+static void UnionEffect_LoadMarks(MarkMan *markMan, HeapID heapId) {
     ArcTool *arc = GFL_ArcSystemCreateFileHandle(UNION_EFFECT_ARC_ID, heapId);
     BOOL ret;
 
-    mark_man->resource_nsbmd_friend = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_MARK_FRIEND_NSBMD);
-    mark_man->resource_nsbmd_played = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_MARK_PLAYED_NSBMD);
-    ret = GFL_G3DResourceUploadTexData(mark_man->resource_nsbmd_friend);
+    markMan->resourceNsbmdFriend = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_MARK_FRIEND_NSBMD);
+    markMan->resourceNsbmdPlayed = GFL_G3DSystemReadArcToolResource(arc, UNION_EFFECT_MARK_PLAYED_NSBMD);
+    ret = GFL_G3DResourceUploadTexData(markMan->resourceNsbmdFriend);
     GFL_ASSERT(ret);
-    ret = GFL_G3DResourceUploadTexData(mark_man->resource_nsbmd_played);
+    ret = GFL_G3DResourceUploadTexData(markMan->resourceNsbmdPlayed);
     GFL_ASSERT(ret);
     GFL_ArcToolFree(arc);
 }
 
-static void UnionEffect_UnloadMarks(MarkMan *mark_man) {
-    GFL_G3DResourceFreeTexData(mark_man->resource_nsbmd_friend);
-    GFL_G3DResourceFreeTexData(mark_man->resource_nsbmd_played);
-    GFL_G3DResourceFree(mark_man->resource_nsbmd_friend);
-    GFL_G3DResourceFree(mark_man->resource_nsbmd_played);
-    mark_man->resource_nsbmd_friend = NULL;
-    mark_man->resource_nsbmd_played = NULL;
+static void UnionEffect_UnloadMarks(MarkMan *markMan) {
+    GFL_G3DResourceFreeTexData(markMan->resourceNsbmdFriend);
+    GFL_G3DResourceFreeTexData(markMan->resourceNsbmdPlayed);
+    GFL_G3DResourceFree(markMan->resourceNsbmdFriend);
+    GFL_G3DResourceFree(markMan->resourceNsbmdPlayed);
+    markMan->resourceNsbmdFriend = NULL;
+    markMan->resourceNsbmdPlayed = NULL;
 }
 
-static void UnionEffect_StartMark(MarkMan *mark_man, FieldActor *actor, BOOL played) {
+static void UnionEffect_StartMark(MarkMan *markMan, FieldActor *actor, BOOL played) {
     UnionEffectSlot *slot;
 
     // GFL_ASSERT written out: the game prints Game Freak's name for res_nsbmd_friend, res_nsbmd_friend
-    if (!(mark_man->resource_nsbmd_friend != NULL)) {
+    if (!(markMan->resourceNsbmdFriend != NULL)) {
         GFL_DebugAssertFail("", 0, "mark_man->res_nsbmd_tomo != NULL");
     }
     // GFL_ASSERT written out: the game prints Game Freak's name for res_nsbmd_played, res_nsbmd_asonda
-    if (!(mark_man->resource_nsbmd_played != NULL)) {
+    if (!(markMan->resourceNsbmdPlayed != NULL)) {
         GFL_DebugAssertFail("", 0, "mark_man->res_nsbmd_asonda != NULL");
     }
-    slot = UnionEffect_GetFreeMarkSlot(mark_man);
-    UnionEffect_InitMarkSlot(mark_man, slot, actor, mark_man->serial, played);
-    mark_man->serial++;
+    slot = UnionEffect_GetFreeMarkSlot(markMan);
+    UnionEffect_InitMarkSlot(markMan, slot, actor, markMan->serial, played);
+    markMan->serial++;
 }
 
-static void UnionEffect_InitMarkSlot(MarkMan *mark_man, UnionEffectSlot *slot, FieldActor *actor, u16 serial,
+static void UnionEffect_InitMarkSlot(MarkMan *markMan, UnionEffectSlot *slot, FieldActor *actor, u16 serial,
                                      BOOL played) {
     MI_CpuFill8(slot, 0, sizeof(UnionEffectSlot));
     slot->actor = actor;
     slot->serial = serial;
     if (played == FALSE) {
-        slot->model = GFL_G3DMdlCreate(mark_man->resource_nsbmd_friend, 0, mark_man->resource_nsbmd_friend);
+        slot->model = GFL_G3DMdlCreate(markMan->resourceNsbmdFriend, 0, markMan->resourceNsbmdFriend);
     } else {
-        slot->model = GFL_G3DMdlCreate(mark_man->resource_nsbmd_played, 0, mark_man->resource_nsbmd_played);
+        slot->model = GFL_G3DMdlCreate(markMan->resourceNsbmdPlayed, 0, markMan->resourceNsbmdPlayed);
     }
     slot->g3dActor = GFL_G3DActorCreate(slot->model, NULL, 0);
 }
@@ -357,21 +357,21 @@ static void UnionEffect_DrawMarkSlot(UnionEffectSlot *slot, SRTMatrix *mtx) {
     GFL_G3DSystemDrawObjBBoxCull(slot->g3dActor, mtx);
 }
 
-static void UnionEffect_ExitMarks(MarkMan *mark_man) {
+static void UnionEffect_ExitMarks(MarkMan *markMan) {
     int i;
 
     for (i = 0; i < MARK_SLOT_MAX; i++) {
-        if (mark_man->slot[i].g3dActor != NULL) {
-            UnionEffect_FreeMarkSlot(&mark_man->slot[i]);
+        if (markMan->slot[i].g3dActor != NULL) {
+            UnionEffect_FreeMarkSlot(&markMan->slot[i]);
         }
     }
 }
 
-static void UnionEffect_UpdateMarks(MarkMan *mark_man) {
+static void UnionEffect_UpdateMarks(MarkMan *markMan) {
     int i;
 
     for (i = 0; i < MARK_SLOT_MAX; i++) {
-        UnionEffectSlot *slot = &mark_man->slot[i];
+        UnionEffectSlot *slot = &markMan->slot[i];
 
         if (slot->g3dActor != NULL) {
             if (FieldActor_IsInUse(slot->actor) == TRUE) {
@@ -383,13 +383,13 @@ static void UnionEffect_UpdateMarks(MarkMan *mark_man) {
     }
 }
 
-static void UnionEffect_DrawMarks(MarkMan *mark_man) {
+static void UnionEffect_DrawMarks(MarkMan *markMan) {
     SRTMatrix mtx = { { 0, 0, 0 }, { FX32_ONE, FX32_ONE, FX32_ONE }, { 0 } };
     int i;
 
     MTX_Identity33_(&mtx.rotation);
     for (i = 0; i < MARK_SLOT_MAX; i++) {
-        UnionEffectSlot *slot = &mark_man->slot[i];
+        UnionEffectSlot *slot = &markMan->slot[i];
 
         if (slot->g3dActor != NULL && FieldActor_IsInUse(slot->actor) == TRUE) {
             UnionEffect_DrawMarkSlot(slot, &mtx);
@@ -397,18 +397,18 @@ static void UnionEffect_DrawMarks(MarkMan *mark_man) {
     }
 }
 
-static UnionEffectSlot *UnionEffect_GetFreeMarkSlot(MarkMan *mark_man) {
+static UnionEffectSlot *UnionEffect_GetFreeMarkSlot(MarkMan *markMan) {
     int i;
     int oldest = 0;
 
     for (i = 0; i < MARK_SLOT_MAX; i++) {
-        if (mark_man->slot[i].g3dActor == NULL) {
-            return &mark_man->slot[i];
+        if (markMan->slot[i].g3dActor == NULL) {
+            return &markMan->slot[i];
         }
-        if (mark_man->slot[i].serial < mark_man->slot[oldest].serial) {
+        if (markMan->slot[i].serial < markMan->slot[oldest].serial) {
             oldest = i;
         }
     }
-    UnionEffect_FreeMarkSlot(&mark_man->slot[oldest]);
-    return &mark_man->slot[oldest];
+    UnionEffect_FreeMarkSlot(&markMan->slot[oldest]);
+    return &markMan->slot[oldest];
 }

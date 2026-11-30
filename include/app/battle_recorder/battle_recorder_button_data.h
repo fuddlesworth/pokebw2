@@ -82,19 +82,18 @@ typedef struct {
     BattleRecorderRecordInfo *recordInfo;
 } BattleRecorderButtonDataSetup;
 
-BattleRecorderButtonDataSystem *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *cp_setup,
+BattleRecorderButtonDataSystem *BattleRecorderButtonData_Init(const BattleRecorderButtonDataSetup *setup,
                                                               HeapID heapId);
-void BattleRecorderButtonData_Exit(BattleRecorderButtonDataSystem *p_work);
-const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BattleRecorderButtonDataSystem *cp_work,
-                                                                 int menuID, u16 buttonID);
+void BattleRecorderButtonData_Exit(BattleRecorderButtonDataSystem *work);
+const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BattleRecorderButtonDataSystem *work, int menuID,
+                                                                 u16 buttonID);
 // The number of buttons of a menu, and the most any menu has
-u16 BattleRecorderButtonData_GetNumber(const BattleRecorderButtonDataSystem *cp_work, int menuID);
-u32 BattleRecorderButtonData_GetMaxNumber(const BattleRecorderButtonDataSystem *cp_work);
-u16 BattleRecorderButtonData_GetParam(const BattleRecorderButtonData *cp_data, int paramID);
+u16 BattleRecorderButtonData_GetNumber(const BattleRecorderButtonDataSystem *work, int menuID);
+u32 BattleRecorderButtonData_GetMaxNumber(const BattleRecorderButtonDataSystem *work);
+u16 BattleRecorderButtonData_GetParam(const BattleRecorderButtonData *data, int paramID);
 // The button's label, with the player's name for a saved video
-StringBuf *BattleRecorderButtonData_CreateString(const BattleRecorderButtonDataSystem *cp_work,
-                                                 const BattleRecorderButtonData *cp_data, MessageData *msg,
-                                                 HeapID heapId);
+StringBuf *BattleRecorderButtonData_CreateString(const BattleRecorderButtonDataSystem *work,
+                                                 const BattleRecorderButtonData *data, MessageData *msg, HeapID heapId);
 
 enum {
     BATTLE_RECORDER_BUTTON_INVALID_TYPE_NONE = 0,

@@ -41,7 +41,7 @@ enum {
 #define NATURE_COUNT 25
 // The stats a nature changes
 #define NATURE_STAT_COUNT 5
-// The flavors a nature likes and dislikes, the columns of stat_nature_adjust
+// The flavors a nature likes and dislikes, the columns of sStatNatureAdjust
 #define FLAVOR_COUNT 5
 #define IV_BITS 5
 #define IV_MASK 0x1f
@@ -91,7 +91,7 @@ static const u8 hpTypes[16] = {
 
 // Whether each nature likes (1) or dislikes (-1) a flavor: spicy, dry, sweet, bitter and sour, which go with attack,
 // special attack, speed, special defense and defense
-static const s8 stat_nature_adjust[][FLAVOR_COUNT] = {
+static const s8 sStatNatureAdjust[][FLAVOR_COUNT] = {
     { 0, 0, 0, 0, 0 },  // NATURE_HARDY
     { 1, 0, 0, 0, -1 }, // NATURE_LONELY
     { 1, 0, -1, 0, 0 }, // NATURE_BRAVE
@@ -1302,7 +1302,7 @@ static s8 isStatAdjustedByPokemonNature(BoxPkm *pkm, u32 flavor) {
 }
 
 static s8 isStatAdjustedForNature(u8 nature, u32 flavor) {
-    return stat_nature_adjust[nature][flavor];
+    return sStatNatureAdjust[nature][flavor];
 }
 
 void PokemonParty_SetHiddenAbil(PartyPkm *pkm, u32 species, u32 form) {

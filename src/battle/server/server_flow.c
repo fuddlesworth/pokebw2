@@ -740,7 +740,7 @@ u16 ServerEvent_CalculateSpeed(BattleServerFlow *flow, BattleMon *mon, BOOL flag
     BattleEventVar_SetValue(BATTLE_EVAR_TRICK_ROOM_FLAG, 0);
     BattleEventVar_SetMulValue(BATTLE_EVAR_RATIO, 0x1000, 0x19a, 0x20000);
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_CALCULATION_SPEED);
-    speed = fixed_round(BattleEventVar_GetValue(BATTLE_EVAR_SPEED), BattleEventVar_GetValue(BATTLE_EVAR_RATIO));
+    speed = FixedRound(BattleEventVar_GetValue(BATTLE_EVAR_SPEED), BattleEventVar_GetValue(BATTLE_EVAR_RATIO));
     if (GetBattleMonStatus(mon) == CONDITION_PARALYSIS && BattleEventVar_GetValue(BATTLE_EVAR_FLAG)) {
         speed = speed * 25 / 100;
     }
@@ -2550,7 +2550,7 @@ BOOL ServerEvent_CheckHit(BattleServerFlow *flow, BattleMon *mon, BattleMon *tar
     if (stage > 12) {
         stage = 12;
     }
-    chance = fixed_round(BattleCalculation_ApplyAccuracyStage((u8)base, (u8)(s8)stage), ratio);
+    chance = FixedRound(BattleCalculation_ApplyAccuracyStage((u8)base, (u8)(s8)stage), ratio);
     if (chance > 100) {
         chance = 100;
     }
@@ -3747,11 +3747,11 @@ BOOL ServerEvent_CalculationDamage(BattleServerFlow *flow, BattleMon *attacker, 
         level = (u8)GetBattleMonStat(attacker, BATTLEMON_LEVEL);
         value = CalculationBaseDamage(power, attack, level, defense);
         if (ratio != FX32_ONE) {
-            value = fixed_round(value, ratio);
+            value = FixedRound(value, ratio);
         }
         mod = WeatherPowerMod(ServerEvent_GetWeather(flow), param->type);
         if (mod != FX32_ONE) {
-            value = fixed_round(value, mod);
+            value = FixedRound(value, mod);
         }
         if (critical) {
             value *= 2;
@@ -3766,7 +3766,7 @@ BOOL ServerEvent_CalculationDamage(BattleServerFlow *flow, BattleMon *attacker, 
             value = value * roll / 100;
         }
         if (param->type != TYPE_NULL) {
-            value = fixed_round(value, ServerEvent_SameTypeAttackBonus(flow, attacker, param->type));
+            value = FixedRound(value, ServerEvent_SameTypeAttackBonus(flow, attacker, param->type));
         }
         value = TypeEffectivenessPowerMod(value, effectiveness);
         if (category == MOVE_CATEGORY_PHYSICAL && GetBattleMonStatus(attacker) == CONDITION_BURN &&
@@ -3780,7 +3780,7 @@ BOOL ServerEvent_CalculationDamage(BattleServerFlow *flow, BattleMon *attacker, 
         BattleEventVar_SetValue(BATTLE_EVAR_DAMAGE, value);
         BattleEvent_CallHandlers(flow, BATTLE_EVENT_CALCULATION_DAMAGE);
         mod = BattleEventVar_GetValue(BATTLE_EVAR_RATIO);
-        result = fixed_round(BattleEventVar_GetValue(BATTLE_EVAR_DAMAGE), mod);
+        result = FixedRound(BattleEventVar_GetValue(BATTLE_EVAR_DAMAGE), mod);
     }
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_CALCULATION_DAMAGE_END);
     BattleEventVar_Pop(0x1c9d);
@@ -6578,7 +6578,7 @@ u32 ServerEvent_GetMoveAccuracy(BattleServerFlow *flow, BattleMon *mon, BattleMo
     accuracy = BattleEventVar_GetValue(BATTLE_EVAR_ACCURACY);
     ratio = BattleEventVar_GetValue(BATTLE_EVAR_RATIO);
     BattleEventVar_Pop(0x2e58);
-    return fixed_round(accuracy, ratio);
+    return FixedRound(accuracy, ratio);
 }
 
 // Whether a one-hit KO move hits: never a mon of a higher level, and more likely for each level the attacker has
@@ -6984,7 +6984,7 @@ u16 ServerEvent_GetMovePower(BattleServerFlow *flow, BattleMon *attacker, Battle
     power = BattleEventVar_GetValue(BATTLE_EVAR_POWER);
     ratio = BattleEventVar_GetValue(BATTLE_EVAR_POWER_RATIO);
     BattleEventVar_Pop(0x30f3);
-    return fixed_round(power, ratio);
+    return FixedRound(power, ratio);
 }
 
 BOOL ServerEvent_CheckSimpleDamageEnabled(BattleServerFlow *flow, BattleMon *mon, u32 damage) {
@@ -7031,7 +7031,7 @@ u16 ServerEvent_GetAttackPower(BattleServerFlow *flow, BattleMon *attacker, Batt
     BattleEventVar_SetMulValue(BATTLE_EVAR_RATIO, 0x1000, 0x19a, 0x20000);
     BattleEvent_CallHandlers(flow, BATTLE_EVENT_ATTACK_POWER);
     power = BattleEventVar_GetValue(BATTLE_EVAR_ATTACK_POWER);
-    power = fixed_round(power, BattleEventVar_GetValue(BATTLE_EVAR_RATIO));
+    power = FixedRound(power, BattleEventVar_GetValue(BATTLE_EVAR_RATIO));
     BattleEventVar_Pop(0x3144);
     return power;
 }
@@ -7078,7 +7078,7 @@ u16 ServerEvent_GetTargetDefenses(BattleServerFlow *flow, BattleMon *attacker, B
     // A sandstorm raises the Special Defense of Rock types by half
     if (ServerEvent_GetWeather(flow) == BTL_WEATHER_SANDSTORM && DoesMonHaveType(defender, TYPE_ROCK) &&
         stat == BATTLEMON_SP_DEFENSE) {
-        defense = fixed_round(defense, 0x1800);
+        defense = FixedRound(defense, 0x1800);
     }
     BattleEventVar_Push(0x3178);
     BattleEventVar_SetConstValue(BATTLE_EVAR_ATTACKER, GetMonID(attacker));
@@ -7092,7 +7092,7 @@ u16 ServerEvent_GetTargetDefenses(BattleServerFlow *flow, BattleMon *attacker, B
     defense = BattleEventVar_GetValue(BATTLE_EVAR_DEFENSE);
     ratio = BattleEventVar_GetValue(BATTLE_EVAR_RATIO);
     BattleEventVar_Pop(0x3183);
-    return fixed_round(defense, ratio);
+    return FixedRound(defense, ratio);
 }
 
 fx32 ServerEvent_SameTypeAttackBonus(BattleServerFlow *flow, BattleMon *attacker, u8 type) {
@@ -7277,7 +7277,7 @@ u32 ServerEvent_CalculationMoveHealAmount(BattleServerFlow *flow, u16 move, Batt
     BattleEventVar_Pop(0x32c2);
     maxHP = GetBattleMonStat(mon, BATTLEMON_MAX_HP);
     if (multiplier != 0) {
-        amount = fixed_round(maxHP, multiplier);
+        amount = FixedRound(maxHP, multiplier);
     } else {
         amount = MultiplyValueByRatio(maxHP, ratio);
     }
@@ -7799,7 +7799,7 @@ s32 BattleServerFlow_GetMonWeight(BattleServerFlow *flow, u8 monId) {
 
     mon = GetPokemonParam(flow->pokemonCon, monId);
     ratio = ServerEvent_GetWeightRatio(flow, mon);
-    weight = fixed_round(GetBattleMonWeight(mon), ratio);
+    weight = FixedRound(GetBattleMonWeight(mon), ratio);
     if (weight < 1) {
         weight = 1;
     }

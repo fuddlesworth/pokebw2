@@ -894,7 +894,7 @@ static BOOL JoinAvenueShop_UpdateShop(GameSystem *gsys, JoinAvenueShopWork *work
         JoinAvenuePersonData *data = JoinAvenuePerson_GetData(work->person);
         u32 prize =
             JoinAvenueBinary_Get(work->table, row,
-                                 join_ave_raffle_shop(work->table, row,
+                                 JoinAvenueRaffleShop(work->table, row,
                                                       JoinAvenueData_Roll(data, work->selected->id + 5,
                                                                           JoinAvenueBinary_Get(work->table, row, 0))) *
                                          2 +

@@ -196,12 +196,12 @@ static const SaveBlockDef sExtraBlock20[] = {
     { 0, ExtraBlock20_GetSize, ExtraBlock20_Clear },
 };
 
-const SaveDataParams save_block_data = {
+const SaveDataParams gSaveBlockData = {
     SAVEDATA_INIT, SAVE_BLOCK_MAX, SAVE_MAIN_ADDR, SAVE_BACKUP_ADDR, SAVE_SIZE, SAVE_MAGIC,
 };
 
 // The extra saves follow the main save's two copies. Only the Hall of Fame has a backup copy
-const SaveDataParams sv_extra_blk_data[SAVE_EXTRA_ID_MAX] = {
+const SaveDataParams gSaveExtraBlockData[SAVE_EXTRA_ID_MAX] = {
     { sExtraBattleRecord0, 1, 0x4c000, 0x4c000, 0x1a00, SAVE_MAGIC },
     { sExtraBattleRecord1, 1, 0x4da00, 0x4da00, 0x1a00, SAVE_MAGIC },
     { sExtraBattleRecord2, 1, 0x4f400, 0x4f400, 0x1a00, SAVE_MAGIC },

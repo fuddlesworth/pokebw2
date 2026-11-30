@@ -157,7 +157,7 @@ struct KeySystemParticle {
     void *work;
 };
 
-static void KeySystemMessageWindow_Print(KeySystemMessageWindow *p_work, u32 mode);
+static void KeySystemMessageWindow_Print(KeySystemMessageWindow *work, u32 mode);
 static void KeySystemMessageWindow_SetPaletteNumber(KeySystemMessageWindow *win, u8 palette);
 static void KeySystem_CalculationTextPosition(u32 align, const KeySystemPosition *pos, GFLBitmap *bitmap,
                                               const StringBuf *str, Font *font, KeySystemPosition *out);
@@ -298,76 +298,74 @@ void KeySystemMessageWindow_SetPosition(KeySystemMessageWindow *win, s32 x, s32 
     win->align = align;
 }
 
-static void KeySystemMessageWindow_Print(KeySystemMessageWindow *p_work, u32 mode) {
+static void KeySystemMessageWindow_Print(KeySystemMessageWindow *work, u32 mode) {
     KeySystemPosition pos;
     s32 wait;
 
-    PrintQueue_Clear(p_work->printQueue);
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->window), COLOR_BACKGROUND(p_work->color));
-    if (p_work->stream != NULL) {
-        PrintStream_Delete(p_work->stream);
-        p_work->stream = NULL;
+    PrintQueue_Clear(work->printQueue);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), COLOR_BACKGROUND(work->color));
+    if (work->stream != NULL) {
+        PrintStream_Delete(work->stream);
+        work->stream = NULL;
     }
-    if (p_work->p_keyCursor != NULL) {
-        KeyCursor_Free(p_work->p_keyCursor);
-        p_work->p_keyCursor = NULL;
+    if (work->p_keyCursor != NULL) {
+        KeyCursor_Free(work->p_keyCursor);
+        work->p_keyCursor = NULL;
     }
-    KeySystemMessageWindow_StopWaitIcon(p_work);
-    KeySystem_CalculationTextPosition(p_work->align, &p_work->pos, BmpWindow_GetBitmap(p_work->window), p_work->str,
-                                      p_work->font, &pos);
+    KeySystemMessageWindow_StopWaitIcon(work);
+    KeySystem_CalculationTextPosition(work->align, &work->pos, BmpWindow_GetBitmap(work->window), work->str, work->font,
+                                      &pos);
     switch (mode) {
     case KEY_SYSTEM_MESSAGE_PRINT_WAIT_ICON:
-        p_work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), p_work->window, COLOR_BACKGROUND(p_work->color),
-                                           16, p_work->heapId);
-        PrintWindow_Print(&p_work->printWindow, p_work->printQueue, pos.x, pos.y, p_work->str, p_work->font,
-                          p_work->color);
-        p_work->mode = KEY_SYSTEM_MESSAGE_PRINT;
+        work->waitIcon =
+            WaitIcon_Create(GFL_VBlankGetTCBManager(), work->window, COLOR_BACKGROUND(work->color), 16, work->heapId);
+        PrintWindow_Print(&work->printWindow, work->printQueue, pos.x, pos.y, work->str, work->font, work->color);
+        work->mode = KEY_SYSTEM_MESSAGE_PRINT;
         break;
     case KEY_SYSTEM_MESSAGE_PRINT:
-        PrintWindow_Print(&p_work->printWindow, p_work->printQueue, pos.x, pos.y, p_work->str, p_work->font,
-                          p_work->color);
-        p_work->mode = KEY_SYSTEM_MESSAGE_PRINT;
+        PrintWindow_Print(&work->printWindow, work->printQueue, pos.x, pos.y, work->str, work->font, work->color);
+        work->mode = KEY_SYSTEM_MESSAGE_PRINT;
         break;
     case KEY_SYSTEM_MESSAGE_STREAM_FAST:
         // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
         // (p_wk)
-        if (!(p_work->p_keyCursor == NULL)) {
+        if (!(work->p_keyCursor == NULL)) {
             GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
         }
-        AppPrintSystemCommon_Init(&p_work->printCommon, 0x402);
-        p_work->p_keyCursor = KeyCursor_Create(COLOR_BACKGROUND(p_work->color), 1, 0, p_work->heapId);
+        AppPrintSystemCommon_Init(&work->printCommon, 0x402);
+        work->p_keyCursor = KeyCursor_Create(COLOR_BACKGROUND(work->color), 1, 0, work->heapId);
         wait = TextSpeed_GetWait(1);
-        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->str, p_work->font, wait,
-                                            p_work->tcbManager, 0, p_work->heapId, COLOR_BACKGROUND(p_work->color));
-        p_work->mode = KEY_SYSTEM_MESSAGE_STREAM;
+        work->stream = PrintStream_Create(work->window, pos.x, pos.y, work->str, work->font, wait, work->tcbManager, 0,
+                                          work->heapId, COLOR_BACKGROUND(work->color));
+        work->mode = KEY_SYSTEM_MESSAGE_STREAM;
         break;
     case KEY_SYSTEM_MESSAGE_STREAM:
         // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
         // (p_wk)
-        if (!(p_work->p_keyCursor == NULL)) {
+        if (!(work->p_keyCursor == NULL)) {
             GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
         }
-        AppPrintSystemCommon_Init(&p_work->printCommon, 2);
-        p_work->p_keyCursor = KeyCursor_Create(COLOR_BACKGROUND(p_work->color), 1, 0, p_work->heapId);
+        AppPrintSystemCommon_Init(&work->printCommon, 2);
+        work->p_keyCursor = KeyCursor_Create(COLOR_BACKGROUND(work->color), 1, 0, work->heapId);
         wait = TextSpeed_GetCurrentWait();
-        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->str, p_work->font, wait,
-                                            p_work->tcbManager, 0, p_work->heapId, COLOR_BACKGROUND(p_work->color));
-        p_work->mode = KEY_SYSTEM_MESSAGE_STREAM;
+        work->stream = PrintStream_Create(work->window, pos.x, pos.y, work->str, work->font, wait, work->tcbManager, 0,
+                                          work->heapId, COLOR_BACKGROUND(work->color));
+        work->mode = KEY_SYSTEM_MESSAGE_STREAM;
         break;
     case KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR:
         // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
         // (p_wk)
-        if (!(p_work->p_keyCursor == NULL)) {
+        if (!(work->p_keyCursor == NULL)) {
             GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
         }
-        AppPrintSystemCommon_Init(&p_work->printCommon, 2);
+        AppPrintSystemCommon_Init(&work->printCommon, 2);
         wait = TextSpeed_GetCurrentWait();
-        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->str, p_work->font, wait,
-                                            p_work->tcbManager, 0, p_work->heapId, COLOR_BACKGROUND(p_work->color));
-        p_work->mode = KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR;
+        work->stream = PrintStream_Create(work->window, pos.x, pos.y, work->str, work->font, wait, work->tcbManager, 0,
+                                          work->heapId, COLOR_BACKGROUND(work->color));
+        work->mode = KEY_SYSTEM_MESSAGE_STREAM_NO_CURSOR;
         break;
     }
-    p_work->done = FALSE;
+    work->done = FALSE;
 }
 
 BOOL KeySystemMessageWindow_IsDone(KeySystemMessageWindow *win) {

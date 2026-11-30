@@ -292,12 +292,12 @@ void UnionComm_Main(u32 *seq, void *param, void *work) {
         UnionComm_UpdateEntries(unisys);
         UnionComm_UpdateGroup(unisys);
         if (GFL_NetErrorCheck() && GFL_NetIsParent() == TRUE) {
-            UnionColosseum *colosseum = unisys->colosseum_system;
+            UnionColosseum *colosseum = unisys->colosseumSystem;
 
             if (colosseum != NULL && colosseum->started == 1 && unisys->situ.step == UNION_STEP_COLOSSEUM_IDLE &&
                 !colosseum->relinkRequested) {
                 UnionComm_RequestLink1(unisys);
-                unisys->colosseum_system->relinkRequested = TRUE;
+                unisys->colosseumSystem->relinkRequested = TRUE;
             }
         }
     }
@@ -362,28 +362,28 @@ static void UnionComm_UpdateEntries(UnionSystem *unisys) {
 }
 
 static void UnionComm_UpdateColosseum(UnionSystem *unisys) {
-    if (unisys->colosseum_system == NULL || !unisys->colosseum_system->started) {
+    if (unisys->colosseumSystem == NULL || !unisys->colosseumSystem->started) {
         return;
     }
     if (UnionMain_IsFieldReady(unisys) == TRUE) {
         if (!UnionCommand_IsActive(unisys)) {
-            CommPlayer_Update(unisys->param->gsys, unisys->colosseum_system->commPlayer);
-            if (unisys->colosseum_system->statusChanged == 0) {
-                if (CommPlayer_GetMyStatus(unisys->colosseum_system->commPlayer, &unisys->colosseum_system->myStatus) ==
+            CommPlayer_Update(unisys->param->gsys, unisys->colosseumSystem->commPlayer);
+            if (unisys->colosseumSystem->statusChanged == 0) {
+                if (CommPlayer_GetMyStatus(unisys->colosseumSystem->commPlayer, &unisys->colosseumSystem->myStatus) ==
                     TRUE) {
-                    unisys->colosseum_system->statusChanged = 1;
+                    unisys->colosseumSystem->statusChanged = 1;
                 }
             }
-            if (unisys->colosseum_system->statusChanged == 1) {
-                if (Colosseum_SendChoice((ColosseumChoice *)&unisys->colosseum_system->myStatus) == TRUE) {
-                    unisys->colosseum_system->statusChanged = 0;
+            if (unisys->colosseumSystem->statusChanged == 1) {
+                if (Colosseum_SendChoice((ColosseumChoice *)&unisys->colosseumSystem->myStatus) == TRUE) {
+                    unisys->colosseumSystem->statusChanged = 0;
                 }
             }
         }
-        UnionEffect_UpdateColosseumCommPlayers(unisys->colosseum_system);
+        UnionEffect_UpdateColosseumCommPlayers(unisys->colosseumSystem);
     }
-    Colosseum_SendVoteReplies(unisys->colosseum_system);
-    Colosseum_UpdateReadySync(unisys->colosseum_system);
+    Colosseum_SendVoteReplies(unisys->colosseumSystem);
+    Colosseum_UpdateReadySync(unisys->colosseumSystem);
 }
 
 static void UnionComm_ReceiveBeacons(UnionSystem *unisys) {
@@ -565,9 +565,9 @@ void UnionComm_FreeResources(UnionSystem *unisys) {
         UnionApp_Free(unisys->alloc.uniapp);
         unisys->alloc.uniapp = NULL;
     }
-    if (unisys->colosseum_system != NULL) {
-        Colosseum_Free(unisys->colosseum_system, unisys->param->gsys);
-        unisys->colosseum_system = NULL;
+    if (unisys->colosseumSystem != NULL) {
+        Colosseum_Free(unisys->colosseumSystem, unisys->param->gsys);
+        unisys->colosseumSystem = NULL;
     }
 }
 

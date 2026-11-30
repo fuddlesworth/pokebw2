@@ -186,10 +186,10 @@ static void PML_PkmSyncOriginGame(BoxPkm *pkm) {
 }
 
 BOOL PokemonParty_IsSpecialTransfer(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
-    return special_transfers(PokemonParty_GetBoxPkm(pkm), kind, playerInfo);
+    return SpecialTransfers(PokemonParty_GetBoxPkm(pkm), kind, playerInfo);
 }
 
-BOOL special_transfers(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
+BOOL SpecialTransfers(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
     BOOL wasEncrypted = PML_PkmDecrypt(pkm);
     BOOL hatched = FALSE;
     u32 species = PML_PkmGetParam(pkm, PKM_PARAM_SPECIES, NULL);
@@ -274,7 +274,7 @@ void PokemonParty_SetSpecialTransferUsed(PartyPkm *pkm, u32 kind, PlayerInfo *pl
 static void PML_PkmSetSpecialTransferUsed(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo) {
     BOOL wasEncrypted = PML_PkmDecrypt(pkm);
 
-    if (special_transfers(pkm, kind, playerInfo) == TRUE) {
+    if (SpecialTransfers(pkm, kind, playerInfo) == TRUE) {
         switch (kind) {
         case SPECIAL_TRANSFER_CELEBI:
             PML_PkmSetParam(pkm, PKM_PARAM_MET_LOCATION, LOCATION_EVENT_CELEBI_USED);

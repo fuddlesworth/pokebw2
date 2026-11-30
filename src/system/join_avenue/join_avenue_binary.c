@@ -7,7 +7,7 @@
 #include "system/join_avenue/join_avenue_data.h"
 
 // The Join Avenue's tables of u16 rows. Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0):
-// join_ave_raffle_shop. The rest are ours
+// JoinAvenueRaffleShop. The rest are ours
 
 static const u16 *JoinAvenueBinary_GetRow(JoinAvenueBinary *table, u32 row);
 static u32 JoinAvenueShopData_GetShopCount(JoinAvenueShopData *data);
@@ -143,7 +143,7 @@ u16 JoinAvenueShopData_GetGoodsParam(const u16 *goods, u32 column) {
     return goods[column];
 }
 
-u16 join_ave_raffle_shop(JoinAvenueBinary *table, u32 row, u32 value) {
+u16 JoinAvenueRaffleShop(JoinAvenueBinary *table, u32 row, u32 value) {
     u32 sum = 0;
     int i;
 

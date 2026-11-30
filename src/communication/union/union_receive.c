@@ -183,7 +183,7 @@ BOOL UnionMain_SendCardHead(UnionSystem *unisys) {
 
 void UnionNet_RecvColosseumMember(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
     GameData *gameData = GSYS_GetGameData(unisys->param->gsys);
     u8 mac[8];
 
@@ -198,7 +198,7 @@ void UnionNet_RecvColosseumMember(int netId, int size, const void *data, void *w
 
 void UnionNet_RecvColosseumEntryResult(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
     const u32 *value = data;
 
     if (colosseum == NULL) {
@@ -210,7 +210,7 @@ void UnionNet_RecvColosseumEntryResult(int netId, int size, const void *data, vo
 
 void UnionNet_RecvColosseumEntryCancel(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum == NULL) {
         GFL_ASSERT(0);

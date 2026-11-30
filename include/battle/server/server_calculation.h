@@ -34,7 +34,7 @@ u8 GetTypeWeaknesses(u8 attackType, u8 *defenseTypes);
 u32 BattleCalculation_GetEffectivenessCategory(s32 value);
 BOOL RollEffectChance(u32 chance);
 s32 BattleCalculation_AtLeast(s32 value, s32 minimum);
-u32 fixed_round(u32 value, u32 ratio);
+u32 FixedRound(u32 value, u32 ratio);
 u32 GetRatioOverZero(u32 value, u32 ratio);
 u32 MultiplyValueByRatio(u32 value, u32 ratio);
 u32 DivideMaxHp(BattleMon *mon, u32 divisor);

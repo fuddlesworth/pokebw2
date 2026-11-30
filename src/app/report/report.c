@@ -67,10 +67,10 @@ struct ReportScreen {
     CellActor *actors[REPORT_ACTOR_MAX];
     // The party's icons' characters, then the bar's at REPORT_BAR_FIRST
     u32 chars[REPORT_BAR_FIRST + 1];
-    u8 unused_b0[0x20]; // Never read or written
+    u8 unusedB0[0x20]; // Never read or written
     // The party's icons' palettes and the bar's
     u32 palettes[2];
-    u8 unused_d8[0x2c]; // Never read or written
+    u8 unusedD8[0x2c]; // Never read or written
     u32 cellAnims[2];
     TCB *vblankTcb;
     // Whether the bar fills

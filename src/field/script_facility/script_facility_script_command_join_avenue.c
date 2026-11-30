@@ -541,7 +541,7 @@ BOOL ScriptCommand_JoinAvenue_RaffleShopItem(VM *vm, FieldScriptEnv *env) {
         shops, JoinAvenueShopData_GetPersonShop(shops, JoinAvenuePerson_GetJoinAvenuePerson(person)), 0);
     id = JoinAvenueShopData_GetGoodsParam(row, 6);
     JoinAvenueShopData_GetGoodsParam(row, 5);
-    prize = join_ave_raffle_shop(table, id, JoinAvenueData_Roll(data, index + 5, JoinAvenueBinary_Get(table, id, 0)));
+    prize = JoinAvenueRaffleShop(table, id, JoinAvenueData_Roll(data, index + 5, JoinAvenueBinary_Get(table, id, 0)));
     *prizeNumberOut = prize + 1;
     if (prize != JOIN_AVENUE_RAFFLE_PRIZE_COUNT) {
         *prizeValueOut = JoinAvenueBinary_Get(table, id, prize * 2 + 3);
@@ -690,7 +690,7 @@ BOOL ScriptCommand_JoinAvenue_ShortenEggSteps(VM *vm, FieldScriptEnv *env) {
         shops, JoinAvenueShopData_GetPersonShop(shops, JoinAvenuePerson_GetJoinAvenuePerson(person)), index);
     id = JoinAvenueShopData_GetGoodsParam(row, 6);
     JoinAvenueShopData_GetGoodsParam(row, 5);
-    prize = join_ave_raffle_shop(table, id, JoinAvenueData_Roll(data, index + 5, JoinAvenueBinary_Get(table, id, 0)));
+    prize = JoinAvenueRaffleShop(table, id, JoinAvenueData_Roll(data, index + 5, JoinAvenueBinary_Get(table, id, 0)));
     if (prize != JOIN_AVENUE_RAFFLE_PRIZE_COUNT) {
         rate = JoinAvenueBinary_Get(table, id, prize * 2 + 3);
     }

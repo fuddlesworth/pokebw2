@@ -65,7 +65,7 @@ const GameProcFunctions GAMESYSTEM_PROC_FUNCTIONS = {
     GameSystem_End,
 };
 
-void get_mt(TCB *tcb, void *data) {
+void GetMt(TCB *tcb, void *data) {
     GFL_RandomMT();
     GFL_RandomMT();
 }
@@ -74,7 +74,7 @@ void get_mt(TCB *tcb, void *data) {
 static void *GameSystem_DSProtTamper1(void *arg0, void *arg1) {
     u32 *seed = arg0;
 
-    GFL_VBlankTCBAdd(get_mt, NULL, 0x7f);
+    GFL_VBlankTCBAdd(GetMt, NULL, 0x7f);
     g_AntiPiracyTaskCount++;
     *seed += 0x47;
     return seed;

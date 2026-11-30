@@ -7,7 +7,7 @@
 
 // The Join Avenue's tables (resort_binary.c): files of archive ARCID_RESORT_BINARY holding rows of u16 columns, and
 // the pair of them that describes the shops and what they sell.
-// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0): join_ave_raffle_shop. The rest are ours
+// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0): JoinAvenueRaffleShop. The rest are ours
 
 // The prizes of a raffle row: pairs of {weight, prize} from column 2
 #define JOIN_AVENUE_RAFFLE_PRIZE_COUNT 10
@@ -54,6 +54,6 @@ const u16 *JoinAvenueShopData_GetGoods(JoinAvenueShopData *data, const u16 *shop
 u32 JoinAvenueShopData_GetGoodsCount(JoinAvenueShopData *data, const u16 *shop);
 u16 JoinAvenueShopData_GetGoodsParam(const u16 *goods, u32 column);
 // The prize a raffle draw of value wins: the first whose weights summed pass it, or JOIN_AVENUE_RAFFLE_PRIZE_COUNT
-u16 join_ave_raffle_shop(JoinAvenueBinary *table, u32 row, u32 value);
+u16 JoinAvenueRaffleShop(JoinAvenueBinary *table, u32 row, u32 value);
 
 #endif // POKEBW2_SYSTEM_JOIN_AVENUE_JOIN_AVENUE_BINARY_H

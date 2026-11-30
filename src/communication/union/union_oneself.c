@@ -1680,7 +1680,7 @@ static u32 UnionOneself_GetCardVersion(UnionSystem *unisys, BOOL remote) {
         PlayerInfo *info;
 
         if (remote) {
-            info = &unisys->colosseum_system->members[i].info;
+            info = &unisys->colosseumSystem->members[i].info;
         } else {
             info = GameData_GetPlayerInfoByNetID(gameData, i);
         }
@@ -2172,11 +2172,11 @@ static BOOL UnionOneself_StepColosseumChildRun(UnionSystem *unisys, UnionSelf *s
     switch (*seq) {
     case UNION_ONESELF_COLOSSEUM_CHILD_SEQUENCE_CREATE:
         // GFL_ASSERT written out: the game prints the names this code had before, for colosseum_system (colosseum_sys)
-        if (!(unisys->colosseum_system == NULL)) {
+        if (!(unisys->colosseumSystem == NULL)) {
             GFL_DebugAssertFail("", 0, "unisys->colosseum_sys == NULL");
         }
-        unisys->colosseum_system = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
-                                                    unisys->param->playerInfo, situ->mycomm.joinedRecruit);
+        unisys->colosseumSystem = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
+                                                   unisys->param->playerInfo, situ->mycomm.joinedRecruit);
         UnionMessage_CreateAndPrint(unisys, field,
                                     UnionMessage_GetBattleStartMessage(situ->mycomm.target->beacon.gender));
         (*seq)++;
@@ -2264,11 +2264,11 @@ static BOOL UnionOneself_StepColosseumParentRun(UnionSystem *unisys, UnionSelf *
         if (!UnionCommand_IsActive(unisys)) {
             // GFL_ASSERT written out: the game prints the names this code had before, for colosseum_system
             // (colosseum_sys)
-            if (!(unisys->colosseum_system == NULL)) {
+            if (!(unisys->colosseumSystem == NULL)) {
                 GFL_DebugAssertFail("", 0, "unisys->colosseum_sys == NULL");
             }
-            unisys->colosseum_system = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
-                                                        unisys->param->playerInfo, situ->mycomm.joinedRecruit);
+            unisys->colosseumSystem = Colosseum_Create(unisys->param->gameData, unisys->param->gsys,
+                                                       unisys->param->playerInfo, situ->mycomm.joinedRecruit);
             UnionOneself_SetUpdateDisabled(unisys, field, TRUE);
             UnionOneself_SetNextStep(unisys, UNION_STEP_COLOSSEUM);
             return TRUE;
@@ -2293,7 +2293,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepColosseumRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     PlayerInfo *info;
 
     GFL_NetGetHandleNetId(NetHandle_GetOwn());
@@ -2443,7 +2443,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepColosseumSendRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     u8 netId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
     GFL_ASSERT(clsys != NULL);
@@ -2544,7 +2544,7 @@ static BOOL UnionOneself_StepIdleColosseumBegin(UnionSystem *unisys, UnionSelf *
 }
 
 static BOOL UnionOneself_StepIdleColosseumRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     FieldPlayer *player = Field_GetPlayer(field);
     s16 z, y, x;
     u32 dir = 0;
@@ -2599,7 +2599,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepColosseumSeatRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     FieldActor *actor;
     u32 pos;
 
@@ -2659,7 +2659,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepColosseumLeaveRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     FieldActor *actor = FieldPlayer_GetActor(Field_GetPlayer(field));
     u32 pos;
 
@@ -2717,7 +2717,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepPartySelectRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     u32 partyResult;
     u32 boxResult;
     u32 ineligible;
@@ -2835,7 +2835,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepPartyWaitRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
         UnionMessage_FreeAll(unisys);
@@ -2893,7 +2893,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepPartySendRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     u8 netId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
     if (UnionOneself_CheckNetErrorEnd(unisys) == TRUE) {
@@ -2978,7 +2978,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepBattleListRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     UnionColosseumParam *param;
     int netId = GFL_NetGetHandleNetId(NetHandle_GetOwn());
 
@@ -3163,7 +3163,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
     int i;
 
     if (*seq < 7 && GFL_NetErrorCheck() && UnionMessage_IsPrintDone(unisys) == TRUE) {
@@ -3254,9 +3254,9 @@ static BOOL UnionOneself_StepColosseumEndRun(UnionSystem *unisys, UnionSelf *sit
         break;
     case UNION_ONESELF_COLOSSEUM_END_SEQUENCE_FREE_COLOSSEUM:
         if (!UnionCommand_IsActive(unisys)) {
-            if (unisys->colosseum_system != NULL) {
-                Colosseum_Free(unisys->colosseum_system, unisys->param->gsys);
-                unisys->colosseum_system = NULL;
+            if (unisys->colosseumSystem != NULL) {
+                Colosseum_Free(unisys->colosseumSystem, unisys->param->gsys);
+                unisys->colosseumSystem = NULL;
             }
             UnionComm_RequestLink2(unisys);
             (*seq)++;
@@ -3280,7 +3280,7 @@ enum {
 };
 
 static BOOL UnionOneself_StepColosseumCardRun(UnionSystem *unisys, UnionSelf *situ, Field *field, u8 *seq) {
-    UnionColosseum *clsys = unisys->colosseum_system;
+    UnionColosseum *clsys = unisys->colosseumSystem;
 
     switch (*seq) {
     case UNION_ONESELF_COLOSSEUM_CARD_SEQUENCE_PRINT_CARD: {

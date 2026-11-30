@@ -513,7 +513,7 @@ void HandlerHustlePower(BattleEventItem *item, BattleServerFlow *flow, u8 monId,
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId) {
         if (PML_MoveGetCategory(BattleEventVar_GetValue(BATTLE_EVAR_MOVE)) == 1) {
             value = BattleEventVar_GetValue(BATTLE_EVAR_ATTACK_POWER);
-            value = fixed_round(value, (3 << 11));
+            value = FixedRound(value, (3 << 11));
             BattleEventVar_RewriteValue(BATTLE_EVAR_ATTACK_POWER, value);
         }
     }

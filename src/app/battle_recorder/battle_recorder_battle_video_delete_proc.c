@@ -40,7 +40,7 @@ typedef struct {
     // For the main and the sub screen
     BattleRecorderBallEffect *ballEffect[2];
     u16 heapId;
-    BattleRecorderBattleVideoDeleteProcParam *p_param;
+    BattleRecorderBattleVideoDeleteProcParam *param;
     u32 cnt;
 } BattleRecorderBattleVideoDeleteWork;
 
@@ -56,20 +56,20 @@ typedef struct {
 static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoDelete_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                           void *p_work_adrs);
-static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                            void *p_work_adrs);
-static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                         void *p_work_adrs);
-static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVideoDeleteWork *p_work,
-                                                          BattleRecorderBattleVideoDeleteProcParam *p_param);
-static void BattleRecorderBattleVideoDelete_DeleteText(BattleRecorderBattleVideoDeleteWork *p_work,
-                                                       BattleRecorderBattleVideoDeleteProcParam *p_param);
-static void BattleRecorderBattleVideoDelete_DeleteConfirm(BattleRecorderBattleVideoDeleteWork *p_work,
-                                                          BattleRecorderBattleVideoDeleteProcParam *p_param);
-static BOOL BattleRecorderBattleVideoDelete_GetTrgYes(BattleRecorderBattleVideoDeleteWork *p_work, u32 x, u32 y);
-static BOOL BattleRecorderBattleVideoDelete_GetTrgNumber(BattleRecorderBattleVideoDeleteWork *p_work, u32 x, u32 y);
+static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                           void *workAddress);
+static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                            void *workAddress);
+static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                         void *workAddress);
+static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVideoDeleteWork *work,
+                                                          BattleRecorderBattleVideoDeleteProcParam *param);
+static void BattleRecorderBattleVideoDelete_DeleteText(BattleRecorderBattleVideoDeleteWork *work,
+                                                       BattleRecorderBattleVideoDeleteProcParam *param);
+static void BattleRecorderBattleVideoDelete_DeleteConfirm(BattleRecorderBattleVideoDeleteWork *work,
+                                                          BattleRecorderBattleVideoDeleteProcParam *param);
+static BOOL BattleRecorderBattleVideoDelete_GetTrgYes(BattleRecorderBattleVideoDeleteWork *work, u32 x, u32 y);
+static BOOL BattleRecorderBattleVideoDelete_GetTrgNumber(BattleRecorderBattleVideoDeleteWork *work, u32 x, u32 y);
 
 const GameProcFunctions BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PROC_FUNCTIONS = {
     BattleRecorderBattleVideoDelete_ProcInit,
@@ -85,7 +85,7 @@ static const BattleRecorderBattleVideoDeleteMessageWindowData
 
 static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoDeleteProcParam *p_param = param;
-    BattleRecorderBattleVideoDeleteWork *p_work;
+    BattleRecorderBattleVideoDeleteWork *work;
     int i;
 
     // GFL_ASSERT written out: the game prints the names this code had before, for
@@ -94,121 +94,121 @@ static BOOL BattleRecorderBattleVideoDelete_ProcInit(GameProc *proc, u32 *state,
         GFL_DebugAssertFail("", 0, "p_param->mode < BR_BVDELETE_MODE_MAX");
     }
 
-    p_work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderBattleVideoDeleteWork),
-                                   BattleRecorderProcSystem_GetHeapID(p_param->procSystem));
-    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderBattleVideoDeleteWork));
-    p_work->p_param = p_param;
-    p_work->heapId = BattleRecorderProcSystem_GetHeapID(p_param->procSystem);
+    work = GFL_ProcInitSubsystem(proc, sizeof(BattleRecorderBattleVideoDeleteWork),
+                                 BattleRecorderProcSystem_GetHeapID(p_param->procSystem));
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderBattleVideoDeleteWork));
+    work->param = p_param;
+    work->heapId = BattleRecorderProcSystem_GetHeapID(p_param->procSystem);
 
-    p_work->seq = BattleRecorderSequence_Init(p_work, BattleRecorderBattleVideoDelete_SequenceFadeIn, p_work->heapId);
-    p_work->que = PrintQueue_CreateDefault(p_work->heapId);
-    BattleRecorderBattleVideoDelete_CreateConfirm(p_work, p_param);
+    work->seq = BattleRecorderSequence_Init(work, BattleRecorderBattleVideoDelete_SequenceFadeIn, work->heapId);
+    work->que = PrintQueue_CreateDefault(work->heapId);
+    BattleRecorderBattleVideoDelete_CreateConfirm(work, p_param);
     for (i = 0; i < 2; i++) {
-        p_work->ballEffect[i] = BattleRecorderBallEffect_Init(p_param->unit, p_param->res, i, p_work->heapId);
+        work->ballEffect[i] = BattleRecorderBallEffect_Init(p_param->unit, p_param->res, i, work->heapId);
     }
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoDelete_ProcExit(GameProc *proc, u32 *state, void *param, void *data) {
     BattleRecorderBattleVideoDeleteProcParam *p_param = param;
-    BattleRecorderBattleVideoDeleteWork *p_work = data;
+    BattleRecorderBattleVideoDeleteWork *work = data;
     int i;
 
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Exit(p_work->ballEffect[i]);
+        BattleRecorderBallEffect_Exit(work->ballEffect[i]);
     }
-    if (p_work->p_param->isDelete) {
-        BattleRecorderBattleVideoDelete_DeleteText(p_work, p_param);
+    if (work->param->isDelete) {
+        BattleRecorderBattleVideoDelete_DeleteText(work, p_param);
     } else {
-        BattleRecorderBattleVideoDelete_DeleteText(p_work, p_param);
-        BattleRecorderBattleVideoDelete_DeleteConfirm(p_work, p_param);
+        BattleRecorderBattleVideoDelete_DeleteText(work, p_param);
+        BattleRecorderBattleVideoDelete_DeleteConfirm(work, p_param);
     }
-    PrintQueue_Free(p_work->que);
-    BattleRecorderSequence_Exit(p_work->seq);
+    PrintQueue_Free(work->que);
+    BattleRecorderSequence_Exit(work->seq);
     GFL_ProcReleaseSubsystem(proc);
     return TRUE;
 }
 
 static BOOL BattleRecorderBattleVideoDelete_ProcMain(GameProc *proc, u32 *state, void *param, void *data) {
-    BattleRecorderBattleVideoDeleteWork *p_work = data;
+    BattleRecorderBattleVideoDeleteWork *work = data;
     int i;
 
-    BattleRecorderSequence_Main(p_work->seq);
-    if (BattleRecorderSequence_IsEnd(p_work->seq)) {
+    BattleRecorderSequence_Main(work->seq);
+    if (BattleRecorderSequence_IsEnd(work->seq)) {
         return TRUE;
     }
 
     for (i = 0; i < 2; i++) {
-        BattleRecorderBallEffect_Main(p_work->ballEffect[i]);
+        BattleRecorderBallEffect_Main(work->ballEffect[i]);
     }
-    PrintQueue_Main(p_work->que);
-    if (p_work->text != NULL) {
-        BattleRecorderText_Main(p_work->text);
+    PrintQueue_Main(work->que);
+    if (work->text != NULL) {
+        BattleRecorderText_Main(work->text);
     }
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_work->messageWindow[i] != NULL) {
-            BattleRecorderMessageWindow_Main(p_work->messageWindow[i]);
+        if (work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
     }
     return FALSE;
 }
 
-static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                           void *p_work_adrs) {
+static void BattleRecorderBattleVideoDelete_SequenceFadeIn(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                           void *workAddress) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderBattleVideoDeleteWork *p_work = p_work_adrs;
+    BattleRecorderBattleVideoDeleteWork *work = workAddress;
 
-    switch (*p_sequence) {
+    switch (*sequence) {
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
-        *p_sequence = SEQUENCE_FADEIN_WAIT;
+        *sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
-            *p_sequence = SEQUENCE_NEXT;
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
+            *sequence = SEQUENCE_NEXT;
         }
         break;
     case SEQUENCE_NEXT:
-        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoDelete_SequenceMain);
+        BattleRecorderSequence_SetNext(sequenceWork, BattleRecorderBattleVideoDelete_SequenceMain);
         break;
     }
 }
 
-static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                            void *p_work_adrs) {
+static void BattleRecorderBattleVideoDelete_SequenceFadeOut(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                            void *workAddress) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
         SEQUENCE_END,
     };
-    BattleRecorderBattleVideoDeleteWork *p_work = p_work_adrs;
+    BattleRecorderBattleVideoDeleteWork *work = workAddress;
 
-    switch (*p_sequence) {
+    switch (*sequence) {
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
-        *p_sequence = SEQUENCE_FADEOUT_WAIT;
+        *sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
-            *p_sequence = SEQUENCE_END;
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
+            *sequence = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
-        BattleRecorderProcSystem_Pop(p_work->p_param->procSystem);
-        BattleRecorderSequence_End(p_seqwk);
+        BattleRecorderProcSystem_Pop(work->param->procSystem);
+        BattleRecorderSequence_End(sequenceWork);
         break;
     }
 }
 
 // Asks twice, then deletes the video and shows the result until the screen is touched
-static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                         void *p_work_adrs) {
+static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                         void *workAddress) {
     enum {
         SEQUENCE_INPUT,
         SEQUENCE_INPUT_AGAIN,
@@ -222,19 +222,19 @@ static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence 
         SEQUENCE_MESSAGE_WAIT,
         SEQUENCE_END,
     };
-    BattleRecorderBattleVideoDeleteWork *p_work = p_work_adrs;
+    BattleRecorderBattleVideoDeleteWork *work = workAddress;
 
-    switch (*p_sequence) {
+    switch (*sequence) {
     case SEQUENCE_INPUT: {
         u32 x;
         u32 y;
 
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-            if (BattleRecorderBattleVideoDelete_GetTrgYes(p_work, x, y)) {
-                BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x142);
-                *p_sequence = SEQUENCE_INPUT_AGAIN;
-            } else if (BattleRecorderBattleVideoDelete_GetTrgNumber(p_work, x, y)) {
-                *p_sequence = SEQUENCE_END;
+            if (BattleRecorderBattleVideoDelete_GetTrgYes(work, x, y)) {
+                BattleRecorderText_Print(work->text, work->param->res, 0x142);
+                *sequence = SEQUENCE_INPUT_AGAIN;
+            } else if (BattleRecorderBattleVideoDelete_GetTrgNumber(work, x, y)) {
+                *sequence = SEQUENCE_END;
             }
         }
         break;
@@ -244,65 +244,65 @@ static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence 
         u32 y;
 
         if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-            if (BattleRecorderBattleVideoDelete_GetTrgYes(p_work, x, y)) {
-                *p_sequence = SEQUENCE_FADEOUT_START;
-            } else if (BattleRecorderBattleVideoDelete_GetTrgNumber(p_work, x, y)) {
-                *p_sequence = SEQUENCE_END;
+            if (BattleRecorderBattleVideoDelete_GetTrgYes(work, x, y)) {
+                *sequence = SEQUENCE_FADEOUT_START;
+            } else if (BattleRecorderBattleVideoDelete_GetTrgNumber(work, x, y)) {
+                *sequence = SEQUENCE_END;
             }
         }
         break;
     }
     case SEQUENCE_FADEOUT_START:
-        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_SUB, BATTLE_RECORDER_FADE_DIRECTION_OUT);
-        (*p_sequence)++;
+        (*sequence)++;
         break;
     case SEQUENCE_FADEOUT_WAIT:
-        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
             BattleRecorderPoint pos;
 
-            BattleRecorderBattleVideoDelete_DeleteConfirm(p_work, p_work->p_param);
-            BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x143);
+            BattleRecorderBattleVideoDelete_DeleteConfirm(work, work->param);
+            BattleRecorderText_Print(work->text, work->param->res, 0x143);
             pos.x = 0x80;
             pos.y = 0x60;
-            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT,
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT,
                                            &pos);
-            p_work->cnt = 0;
-            (*p_sequence)++;
+            work->cnt = 0;
+            (*sequence)++;
         }
         break;
     case SEQUENCE_FADEIN_START:
-        BattleRecorderFade_StartFade(p_work->p_param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
+        BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_SUB, BATTLE_RECORDER_FADE_DIRECTION_IN);
-        (*p_sequence)++;
+        (*sequence)++;
         break;
     case SEQUENCE_FADEIN_WAIT:
-        if (BattleRecorderFade_IsEnd(p_work->p_param->fade)) {
-            (*p_sequence)++;
+        if (BattleRecorderFade_IsEnd(work->param->fade)) {
+            (*sequence)++;
         }
         break;
     case SEQUENCE_DELETE_START:
-        BattleRecordOv_StartDeleteVideo(p_work->p_param->gameData, p_work->heapId, p_work->p_param->mode);
-        p_work->cnt++;
-        (*p_sequence)++;
+        BattleRecordOv_StartDeleteVideo(work->param->gameData, work->heapId, work->param->mode);
+        work->cnt++;
+        (*sequence)++;
         break;
     case SEQUENCE_DELETE_MAIN: {
-        u32 ret = BattleRecordOv_DeleteVideoMain(p_work->p_param->gameData, p_work->p_param->mode);
+        u32 ret = BattleRecordOv_DeleteVideoMain(work->param->gameData, work->param->mode);
 
-        p_work->cnt++;
+        work->cnt++;
         if (ret == SAVE_RESULT_OK || ret == SAVE_RESULT_NG) {
-            p_work->p_param->isDelete = TRUE;
-            *p_sequence = SEQUENCE_DELETE_WAIT;
+            work->param->isDelete = TRUE;
+            *sequence = SEQUENCE_DELETE_WAIT;
         }
         break;
     }
     case SEQUENCE_DELETE_WAIT:
         // The balls turn for at least 96 frames
-        if (p_work->cnt++ > 96) {
-            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_MAIN],
-                                           BATTLE_RECORDER_BALL_EFFECT_NONE, NULL);
-            BattleRecorderText_Print(p_work->text, p_work->p_param->res, 0x144);
-            *p_sequence = SEQUENCE_MESSAGE_WAIT;
+        if (work->cnt++ > 96) {
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
+                                           NULL);
+            BattleRecorderText_Print(work->text, work->param->res, 0x144);
+            *sequence = SEQUENCE_MESSAGE_WAIT;
         }
         break;
     case SEQUENCE_MESSAGE_WAIT:
@@ -314,21 +314,21 @@ static void BattleRecorderBattleVideoDelete_SequenceMain(BattleRecorderSequence 
             GFL_HIDGetTouchPressedPoint(&x, &y);
             pos.x = x;
             pos.y = y;
-            BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB],
-                                           BATTLE_RECORDER_BALL_EFFECT_SPREAD, &pos);
+            BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+                                           &pos);
             GFL_SoundSEPlay(SEQ_SE_BREC_06);
-            *p_sequence = SEQUENCE_END;
+            *sequence = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
-        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderBattleVideoDelete_SequenceFadeOut);
+        BattleRecorderSequence_SetNext(sequenceWork, BattleRecorderBattleVideoDelete_SequenceFadeOut);
         break;
     }
 }
 
 // Makes the question, which names the video's player, with its two answers
-static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVideoDeleteWork *p_work,
-                                                          BattleRecorderBattleVideoDeleteProcParam *p_param) {
+static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVideoDeleteWork *work,
+                                                          BattleRecorderBattleVideoDeleteProcParam *param) {
     WordSet *wordSet;
     StringBuf *src;
     StringBuf *str;
@@ -336,56 +336,56 @@ static void BattleRecorderBattleVideoDelete_CreateConfirm(BattleRecorderBattleVi
     MessageData *msg;
     int i;
 
-    if (p_work->text == NULL) {
-        p_work->text = BattleRecorderText_Init(p_param->res, p_work->que, p_work->heapId);
+    if (work->text == NULL) {
+        work->text = BattleRecorderText_Init(param->res, work->que, work->heapId);
     }
-    wordSet = BattleRecorderResource_GetWordSet(p_param->res);
-    src = GFL_MessageDataLoadStringBufferNew(BattleRecorderResource_GetMessageData(p_param->res), 0x141);
-    str = GFL_StringBufCreate(0x80, p_work->heapId);
-    GFL_WordSetSetStringBuffer(wordSet, 0, p_param->recordInfo->name[p_param->mode],
-                               p_param->recordInfo->sex[p_param->mode], 1, 2);
+    wordSet = BattleRecorderResource_GetWordSet(param->res);
+    src = GFL_MessageDataLoadStringBufferNew(BattleRecorderResource_GetMessageData(param->res), 0x141);
+    str = GFL_StringBufCreate(0x80, work->heapId);
+    GFL_WordSetSetStringBuffer(wordSet, 0, param->recordInfo->name[param->mode], param->recordInfo->sex[param->mode], 1,
+                               2);
     GFL_WordSetFormatStringBuffer(wordSet, str, src);
-    BattleRecorderText_PrintBuf(p_work->text, p_param->res, str);
+    BattleRecorderText_PrintBuf(work->text, param->res, str);
     GFL_StringBufFree(str);
     GFL_StringBufFree(src);
 
-    BattleRecorderResource_LoadBG(p_param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM, p_work->heapId);
-    font = BattleRecorderResource_GetFont(p_param->res);
-    msg = BattleRecorderResource_GetMessageData(p_param->res);
+    BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM, work->heapId);
+    font = BattleRecorderResource_GetFont(param->res);
+    msg = BattleRecorderResource_GetMessageData(param->res);
     for (i = 0; i < MSGWIN_MAX; i++) {
         const BattleRecorderBattleVideoDeleteMessageWindowData *data = &sBattleRecorderBattleVideoDeleteConfirmWins[i];
 
-        p_work->messageWindow[i] =
-            BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, p_work->que, p_work->heapId);
-        BattleRecorderMessageWindow_Print(p_work->messageWindow[i], msg, data->messageID, font,
+        work->messageWindow[i] =
+            BattleRecorderMessageWindow_Init(4, data->x, data->y, data->w, data->h, 14, work->que, work->heapId);
+        BattleRecorderMessageWindow_Print(work->messageWindow[i], msg, data->messageID, font,
                                           BATTLE_RECORDER_BATTLE_VIDEO_DELETE_PRINT_COLOR);
     }
 }
 
-static void BattleRecorderBattleVideoDelete_DeleteText(BattleRecorderBattleVideoDeleteWork *p_work,
-                                                       BattleRecorderBattleVideoDeleteProcParam *p_param) {
-    if (p_work->text != NULL) {
-        BattleRecorderText_Exit(p_work->text, p_param->res);
-        p_work->text = NULL;
+static void BattleRecorderBattleVideoDelete_DeleteText(BattleRecorderBattleVideoDeleteWork *work,
+                                                       BattleRecorderBattleVideoDeleteProcParam *param) {
+    if (work->text != NULL) {
+        BattleRecorderText_Exit(work->text, param->res);
+        work->text = NULL;
     }
 }
 
-static void BattleRecorderBattleVideoDelete_DeleteConfirm(BattleRecorderBattleVideoDeleteWork *p_work,
-                                                          BattleRecorderBattleVideoDeleteProcParam *p_param) {
+static void BattleRecorderBattleVideoDelete_DeleteConfirm(BattleRecorderBattleVideoDeleteWork *work,
+                                                          BattleRecorderBattleVideoDeleteProcParam *param) {
     int i;
 
     for (i = 0; i < MSGWIN_MAX; i++) {
-        if (p_work->messageWindow[i] != NULL) {
-            BattleRecorderMessageWindow_Exit(p_work->messageWindow[i]);
-            p_work->messageWindow[i] = NULL;
+        if (work->messageWindow[i] != NULL) {
+            BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
+            work->messageWindow[i] = NULL;
         }
     }
     GFL_BGSystemLoadScript(4);
-    BattleRecorderResource_UnloadBG(p_param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM);
+    BattleRecorderResource_UnloadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM);
 }
 
 // The answers of the question
-static BOOL BattleRecorderBattleVideoDelete_GetTrgYes(BattleRecorderBattleVideoDeleteWork *p_work, u32 x, u32 y) {
+static BOOL BattleRecorderBattleVideoDelete_GetTrgYes(BattleRecorderBattleVideoDeleteWork *work, u32 x, u32 y) {
     BOOL ret = ((u32)(x - 32) <= (u32)(104 - 32)) & ((u32)(y - 48) <= (u32)(64 - 48));
 
     if (ret) {
@@ -393,14 +393,14 @@ static BOOL BattleRecorderBattleVideoDelete_GetTrgYes(BattleRecorderBattleVideoD
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+        BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                        &pos);
         GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }
     return ret;
 }
 
-static BOOL BattleRecorderBattleVideoDelete_GetTrgNumber(BattleRecorderBattleVideoDeleteWork *p_work, u32 x, u32 y) {
+static BOOL BattleRecorderBattleVideoDelete_GetTrgNumber(BattleRecorderBattleVideoDeleteWork *work, u32 x, u32 y) {
     BOOL ret = ((u32)(x - 144) <= (u32)(216 - 144)) & ((u32)(y - 48) <= (u32)(64 - 48));
 
     if (ret) {
@@ -408,7 +408,7 @@ static BOOL BattleRecorderBattleVideoDelete_GetTrgNumber(BattleRecorderBattleVid
 
         pos.x = x;
         pos.y = y;
-        BattleRecorderBallEffect_Start(p_work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
+        BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                        &pos);
         GFL_SoundSEPlay(SEQ_SE_BREC_06);
     }

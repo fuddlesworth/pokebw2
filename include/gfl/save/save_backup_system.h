@@ -43,7 +43,7 @@ void mainBackupSystemInit(u32 heapId, BackupReadErrorCallback readErrorCallback,
                           BackupWriteErrorCallback writeErrorCallback);
 SaveData *SaveData_InitMain(const SaveDataParams *params, u32 heapId);
 // A save in the caller's memory, of svwk_size bytes. init tells whether to initialize the blocks
-SaveData *SaveData_InitWithBuffer(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwk_size, BOOL init);
+SaveData *SaveData_InitWithBuffer(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwkSize, BOOL init);
 void freeSaveBlocks(SaveData *sv);
 // The save's data and its size
 void *SaveData_GetData(SaveData *sv, u32 *size);

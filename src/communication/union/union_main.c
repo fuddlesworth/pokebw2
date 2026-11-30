@@ -42,21 +42,21 @@
 #include "wifi/net/net_sync.h"
 
 void UnionMain_Boot(GameSystem *gsys) {
-    GameCommSystem *game_comm = GSYS_GetGameCommSystem(gsys);
+    GameCommSystem *gameComm = GSYS_GetGameCommSystem(gsys);
     GameData *gameData = GSYS_GetGameData(gsys);
     UnionBootParam *param;
 
     // GFL_ASSERT written out: the game prints the names this code had before, for GameCommSystem_BootCheck
     // (GameCommSys_BootCheck)
-    if (!(GameCommSystem_BootCheck(game_comm) == GAME_COMM_NO_NULL)) {
+    if (!(GameCommSystem_BootCheck(gameComm) == GAME_COMM_NO_NULL)) {
         GFL_DebugAssertFail("", 0, "GameCommSys_BootCheck(game_comm) == GAME_COMM_NO_NULL");
     }
     param = GFL_HeapAllocate(HEAPID_GAME_SYSTEM_SMALL, sizeof(UnionBootParam), TRUE, "union_main.c", 55);
     param->playerInfo = GetGameDataPlayerInfo(gameData);
-    param->comm = game_comm;
+    param->comm = gameComm;
     param->gameData = gameData;
     param->gsys = gsys;
-    GameCommSystem_Boot(game_comm, GAME_COMM_NO_UNION, param);
+    GameCommSystem_Boot(gameComm, GAME_COMM_NO_UNION, param);
 }
 
 void UnionMain_Update(GameCommSystem *comm, Field *field) {
@@ -106,7 +106,7 @@ BOOL UnionMain_IsFieldReady(UnionSystem *unisys) {
 
 void UnionMain_OnFieldIn(void *param, void *work, Field *field) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     unisys->fieldActive = TRUE;
     if (unisys->updateDisabled == TRUE) {
@@ -122,12 +122,12 @@ void UnionMain_OnFieldIn(void *param, void *work, Field *field) {
 
 void UnionMain_OnFieldOut(void *param, void *work, Field *field) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         if (colosseum->exiting == 1) {
             Colosseum_Free(colosseum, unisys->param->gsys);
-            unisys->colosseum_system = NULL;
+            unisys->colosseumSystem = NULL;
         } else if (colosseum->started == TRUE) {
             CommPlayer_HideActors(colosseum->commPlayer);
         }

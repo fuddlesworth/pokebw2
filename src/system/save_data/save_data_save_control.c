@@ -49,7 +49,7 @@ SaveControl *SaveControl_Create(HeapID heapId) {
     ctrl->newGame = TRUE;
     ctrl->loadNotClean = TRUE;
     ctrl->dataExists = FALSE;
-    ctrl->sv = SaveData_InitMain(&save_block_data, heapId);
+    ctrl->sv = SaveData_InitMain(&gSaveBlockData, heapId);
     ctrl->memoryLink = GFL_HeapAllocate(heapId, sizeof(MemoryLinkSave), TRUE, "save_control.c", 87);
     zero476Bytes(ctrl->memoryLink);
 
@@ -308,7 +308,7 @@ void SaveControl_SetKeysBroken(SaveControl *save, u32 value) {
 }
 
 u32 SaveControl_OpenExtraBlock(SaveControl *save, u32 block, HeapID heapId) {
-    save->sv_extra[block] = SaveData_InitMain(&sv_extra_blk_data[block], heapId);
+    save->sv_extra[block] = SaveData_InitMain(&gSaveExtraBlockData[block], heapId);
     if (TrainerDataSave_IsMarkerSet(save, block) == FALSE) {
         return SAVE_LOAD_RESULT_NONE;
     }
@@ -322,7 +322,7 @@ void freeIntermediateSaveExtraBlksAfterLoad(SaveControl *ctrl, u32 extra_id) {
 }
 
 u32 SaveControl_LoadExtraBlock(SaveControl *save, u32 block, HeapID heapId, void *buffer, u32 size) {
-    save->sv_extra[block] = SaveData_InitWithBuffer(&sv_extra_blk_data[block], heapId, buffer, size, TRUE);
+    save->sv_extra[block] = SaveData_InitWithBuffer(&gSaveExtraBlockData[block], heapId, buffer, size, TRUE);
     if (TrainerDataSave_IsMarkerSet(save, block) == FALSE) {
         return SAVE_LOAD_RESULT_NONE;
     }
@@ -330,7 +330,7 @@ u32 SaveControl_LoadExtraBlock(SaveControl *save, u32 block, HeapID heapId, void
 }
 
 void SaveControl_InitExtraBlock(SaveControl *save, u32 block, u32 heapId, void *buffer, u32 size) {
-    save->sv_extra[block] = SaveData_InitWithBuffer(&sv_extra_blk_data[block], heapId, buffer, size, FALSE);
+    save->sv_extra[block] = SaveData_InitWithBuffer(&gSaveExtraBlockData[block], heapId, buffer, size, FALSE);
 }
 
 void freeIntermediateSaveExtraBlksAfterLoad2(SaveControl *ctrl, u32 extra_id) {

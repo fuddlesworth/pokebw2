@@ -58,7 +58,7 @@ enum {
 
 // Whether the Pokémon came by one of the kinds of special event for the player
 BOOL PokemonParty_IsSpecialTransfer(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo);
-BOOL special_transfers(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo);
+BOOL SpecialTransfers(BoxPkm *pkm, u32 kind, PlayerInfo *playerInfo);
 // Marks the event of an event Celebi or beast as run
 void PokemonParty_SetSpecialTransferUsed(PartyPkm *pkm, u32 kind, PlayerInfo *playerInfo);
 // The message file of a location's name, PLACE_FILE_*, and the name's index in it

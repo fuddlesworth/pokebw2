@@ -57,7 +57,7 @@ typedef struct {
 typedef struct {
     GameProcManager *procManager;
     u32 seq;
-    void *p_proc_param;
+    void *procParam;
     u32 unk0c;
     u16 heapId;
     void *work;
@@ -78,9 +78,9 @@ static BOOL BattleRecorderMain_ProcExit(GameProc *proc, u32 *state, void *param,
 static BOOL BattleRecorderMain_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static void BattleRecorderMainProcSystem_Init(BattleRecorderMainProcSystem *p_work,
                                               const BattleRecorderMainProcData *tbl, void *work, HeapID heapId);
-static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *p_work);
-static void BattleRecorderMainProcSystem_Exit(BattleRecorderMainProcSystem *p_work);
-static void BattleRecorderMainProcSystem_SetNext(BattleRecorderMainProcSystem *p_work, u32 procID);
+static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *work);
+static void BattleRecorderMainProcSystem_Exit(BattleRecorderMainProcSystem *work);
+static void BattleRecorderMainProcSystem_SetNext(BattleRecorderMainProcSystem *work, u32 procID);
 static void *BattleRecorderMain_CoreCreateParam(HeapID heapId, void *work, u32 preID);
 static void BattleRecorderMain_CoreFreeParam(void *param, void *work);
 static void *BattleRecorderMain_BattleCreateParam(HeapID heapId, void *work, u32 preID);
@@ -150,47 +150,46 @@ static BOOL BattleRecorderMain_ProcMain(GameProc *proc, u32 *state, void *param,
     return FALSE;
 }
 
-static void BattleRecorderMainProcSystem_Init(BattleRecorderMainProcSystem *p_work,
-                                              const BattleRecorderMainProcData *tbl, void *data, HeapID heapId) {
-    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderMainProcSystem));
-    p_work->procManager = CreateGameProcManager(heapId);
-    p_work->work = data;
-    p_work->tbl = tbl;
-    p_work->heapId = heapId;
+static void BattleRecorderMainProcSystem_Init(BattleRecorderMainProcSystem *work, const BattleRecorderMainProcData *tbl,
+                                              void *data, HeapID heapId) {
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderMainProcSystem));
+    work->procManager = CreateGameProcManager(heapId);
+    work->work = data;
+    work->tbl = tbl;
+    work->heapId = heapId;
 }
 
-static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *p_work) {
-    switch (p_work->seq) {
+static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *work) {
+    switch (work->seq) {
     case BATTLE_RECORDER_MAIN_SEQUENCE_SWITCH:
-        p_work->preProcID = p_work->procID;
-        p_work->procID = p_work->nextProcID;
-        p_work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_START;
+        work->preProcID = work->procID;
+        work->procID = work->nextProcID;
+        work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_START;
         break;
     case BATTLE_RECORDER_MAIN_SEQUENCE_START:
-        if (p_work->tbl[p_work->procID].createParam != NULL) {
-            p_work->p_proc_param =
-                p_work->tbl[p_work->procID].createParam(p_work->heapId, p_work->work, p_work->preProcID);
+        if (work->tbl[work->procID].createParam != NULL) {
+            work->procParam = work->tbl[work->procID].createParam(work->heapId, work->work, work->preProcID);
         } else {
-            p_work->p_proc_param = NULL;
+            work->procParam = NULL;
         }
-        QueueGameProc(p_work->procManager, p_work->tbl[p_work->procID].overlayId, p_work->tbl[p_work->procID].procFuncs,
-                      p_work->p_proc_param);
-        p_work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_WAIT;
+        QueueGameProc(work->procManager, work->tbl[work->procID].overlayId, work->tbl[work->procID].procFuncs,
+                      work->procParam);
+        work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_WAIT;
         break;
     case BATTLE_RECORDER_MAIN_SEQUENCE_WAIT:
-        if (!GFL_ProcManagerUpdate(p_work->procManager)) {
-            p_work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_FREE;
+        if (!GFL_ProcManagerUpdate(work->procManager)) {
+            work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_FREE;
         }
         break;
     case BATTLE_RECORDER_MAIN_SEQUENCE_FREE:
-        if (p_work->tbl[p_work->procID].freeParam != NULL) {
-            p_work->tbl[p_work->procID].freeParam(p_work->p_proc_param, p_work->work);
-            p_work->p_proc_param = NULL;
+        if (work->tbl[work->procID].freeParam != NULL) {
+            work->tbl[work->procID].freeParam(work->procParam, work->work);
+            work->procParam = NULL;
         }
-        if (p_work->procID != p_work->nextProcID) {
-            p_work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_SWITCH;
+        if (work->procID != work->nextProcID) {
+            work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_SWITCH;
         } else {
-            p_work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_END;
+            work->seq = BATTLE_RECORDER_MAIN_SEQUENCE_END;
         }
         break;
     case BATTLE_RECORDER_MAIN_SEQUENCE_END:
@@ -199,17 +198,17 @@ static BOOL BattleRecorderMainProcSystem_Main(BattleRecorderMainProcSystem *p_wo
     return FALSE;
 }
 
-static void BattleRecorderMainProcSystem_Exit(BattleRecorderMainProcSystem *p_work) {
+static void BattleRecorderMainProcSystem_Exit(BattleRecorderMainProcSystem *work) {
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
-    if (!(p_work->p_proc_param == NULL)) {
+    if (!(work->procParam == NULL)) {
         GFL_DebugAssertFail("", 0, "p_wk->p_proc_param == NULL");
     }
-    FreeGameProcManager(p_work->procManager);
-    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderMainProcSystem));
+    FreeGameProcManager(work->procManager);
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderMainProcSystem));
 }
 
-static void BattleRecorderMainProcSystem_SetNext(BattleRecorderMainProcSystem *p_work, u32 procID) {
-    p_work->nextProcID = procID;
+static void BattleRecorderMainProcSystem_SetNext(BattleRecorderMainProcSystem *work, u32 procID) {
+    work->nextProcID = procID;
 }
 
 static void *BattleRecorderMain_CoreCreateParam(HeapID heapId, void *data, u32 preID) {

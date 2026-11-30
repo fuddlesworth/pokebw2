@@ -565,7 +565,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
         return GAMEEVENT_DONE;
     }
     if (seed % 0x1933 != 0) {
-        GFL_VBlankTCBAdd(get_mt, NULL, 0x7f);
+        GFL_VBlankTCBAdd(GetMt, NULL, 0x7f);
         g_AntiPiracyTaskCount++;
     }
     return GAMEEVENT_CONTINUE;

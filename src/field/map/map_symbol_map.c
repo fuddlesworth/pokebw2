@@ -399,7 +399,7 @@ SymbolMapList *SymbolMap_CreatePokemonList(HeapID heapId, GameSystem *gsys, u32 
     list->count = found;
     list->deepestArea = SymbolSaveField_GetDeepestArea(npcData);
     list->group = SymbolSaveField_GetGroup(npcData);
-    list->unk50_14 = 4;
+    list->unk5014 = 4;
     list->area = area;
     return list;
 }

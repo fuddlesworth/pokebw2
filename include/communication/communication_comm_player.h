@@ -42,7 +42,7 @@ typedef struct {
 
 struct CommPlayerSystem {
     GameSystem *gsys;
-    FieldCommActorSystem *actor_control;
+    FieldCommActorSystem *actorControl;
     CommPlayer players[COMM_PLAYER_MAX];
     CommPlayerSent last;
     u32 pad88;

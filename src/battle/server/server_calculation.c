@@ -239,7 +239,7 @@ s32 BattleCalculation_AtLeast(s32 value, s32 minimum) {
 }
 
 // Function names from swan.
-u32 fixed_round(u32 value, u32 ratio) {
+u32 FixedRound(u32 value, u32 ratio) {
     u32 fraction;
 
     value *= ratio;
@@ -255,7 +255,7 @@ u32 fixed_round(u32 value, u32 ratio) {
 u32 GetRatioOverZero(u32 value, u32 ratio) {
     u32 result;
 
-    result = fixed_round(value, ratio);
+    result = FixedRound(value, ratio);
     if (result == 0) {
         result = 1;
     }

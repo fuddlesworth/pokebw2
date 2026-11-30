@@ -3,7 +3,7 @@
 
 // The countries a player can say they live in, and the regions of the 18 countries that are divided into regions: the
 // message file with their names, and the order a choice lists them in. The file's name is a guess: the ROM has no
-// string for it. russia_districts_list, poland_provinces_list, sweden_county_list and state_number_list are swan's
+// string for it. sRussiaDistrictsList, sPolandProvincesList, sSwedenCountyList and sStateNumberList are swan's
 // names, and the other lists are named after them.
 
 typedef struct {
@@ -18,78 +18,78 @@ typedef struct {
     u8 regionMax;
 } SubdividedCountry;
 
-static const u8 argentina_provinces_list[] = {
+static const u8 sArgentinaProvincesList[] = {
     1, 3, 4, 5, 2, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
 };
 
-static const u8 australia_states_list[] = {
+static const u8 sAustraliaStatesList[] = {
     1, 2, 3, 4, 5, 6, 7, 8,
 };
 
-static const u8 brazil_states_list[] = {
+static const u8 sBrazilStatesList[] = {
     1, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 21, 2, 23, 24, 25, 26, 27,
 };
 
-static const u8 canada_provinces_list[] = {
+static const u8 sCanadaProvincesList[] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
 };
 
-static const u8 china_provinces_list[] = {
+static const u8 sChinaProvincesList[] = {
     1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 11, 12, 32, 13, 14, 19, 15,
     16, 17, 18, 33, 20, 21, 22, 23, 24, 25, 26, 27, 29, 28, 30, 31,
 };
 
-static const u8 germany_states_list[] = {
+static const u8 sGermanyStatesList[] = {
     1, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12, 13, 14, 15, 16,
 };
 
-static const u8 spain_communities_list[] = {
+static const u8 sSpainCommunitiesList[] = {
     1, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12, 16, 13, 14, 15, 17,
 };
 
-static const u8 finland_provinces_list[] = {
+static const u8 sFinlandProvincesList[] = {
     1, 3, 2, 5, 4, 6,
 };
 
-static const u8 france_regions_list[] = {
+static const u8 sFranceRegionsList[] = {
     2, 1, 4, 13, 12, 22, 6, 5, 11, 3, 18, 19, 21, 8, 17, 7, 15, 10, 16, 14, 20, 9,
 };
 
-static const u8 uk_regions_list[] = {
+static const u8 sUKRegionsList[] = {
     2, 1, 3, 4, 6, 5, 7, 8, 9, 10, 11, 12,
 };
 
-static const u8 india_states_list[] = {
+static const u8 sIndiaStatesList[] = {
     1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18,
     19, 20, 21, 24, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 34, 33, 35,
 };
 
-static const u8 italy_regions_list[] = {
+static const u8 sItalyRegionsList[] = {
     1, 13, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 16, 18, 19, 20,
 };
 
-static const u8 japan_prefectures_list[] = {
+static const u8 sJapanPrefecturesList[] = {
     26, 8, 5,  15, 41, 21, 43, 10, 24, 13, 37, 2,  4,  1,  3,  31, 11, 20, 6,  40, 49, 17, 42, 46, 29,
     27, 7, 48, 23, 45, 32, 18, 47, 36, 50, 30, 44, 14, 28, 35, 25, 12, 39, 16, 34, 19, 33, 9,  38, 22,
 };
 
-static const u8 norway_counties_list[] = {
+static const u8 sNorwayCountiesList[] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 22, 14, 15, 16, 17, 18, 19, 20, 21,
 };
 
-static const u8 poland_provinces_list[] = {
+static const u8 sPolandProvincesList[] = {
     15, 13, 2, 6, 5, 1, 3, 4, 7, 8, 10, 11, 12, 9, 14, 16,
 };
 
-static const u8 russia_districts_list[] = {
+static const u8 sRussiaDistrictsList[] = {
     1, 2, 8, 3, 5, 6, 7, 4,
 };
 
-static const u8 sweden_county_list[] = {
+static const u8 sSwedenCountyList[] = {
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
 };
 
-static const u8 state_number_list[] = {
+static const u8 sStateNumberList[] = {
     1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
     27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51,
 };
@@ -97,24 +97,24 @@ static const u8 state_number_list[] = {
 // The first entry stands for a country that isn't divided
 static const SubdividedCountry sSubdividedCountries[] = {
     { COUNTRY_NONE, 18, 0x1b6, NULL, 0, 0 },
-    { 9, 0, 0x1a3, argentina_provinces_list, NELEMS(argentina_provinces_list), 24 },
-    { 12, 1, 0x1a4, australia_states_list, NELEMS(australia_states_list), 8 },
-    { 28, 2, 0x1a5, brazil_states_list, NELEMS(brazil_states_list), 27 },
-    { 36, 3, 0x1a6, canada_provinces_list, NELEMS(canada_provinces_list), 13 },
-    { 43, 4, 0x1a7, china_provinces_list, NELEMS(china_provinces_list), 33 },
-    { 79, 5, 0x1a8, germany_states_list, NELEMS(germany_states_list), 16 },
-    { 195, 6, 0x1a9, spain_communities_list, NELEMS(spain_communities_list), 17 },
-    { 72, 7, 0x1aa, finland_provinces_list, NELEMS(finland_provinces_list), 6 },
-    { 73, 8, 0x1ab, france_regions_list, NELEMS(france_regions_list), 22 },
-    { 218, 9, 0x1ac, uk_regions_list, NELEMS(uk_regions_list), 12 },
-    { 95, 10, 0x1ad, india_states_list, NELEMS(india_states_list), 35 },
-    { 102, 11, 0x1ae, italy_regions_list, NELEMS(italy_regions_list), 20 },
-    { COUNTRY_JAPAN, 12, 0x1af, japan_prefectures_list, NELEMS(japan_prefectures_list), 50 },
-    { 155, 13, 0x1b0, norway_counties_list, NELEMS(norway_counties_list), 22 },
-    { 166, 14, 0x1b1, poland_provinces_list, NELEMS(poland_provinces_list), 16 },
-    { 174, 15, 0x1b2, russia_districts_list, NELEMS(russia_districts_list), 8 },
-    { 200, 16, 0x1b3, sweden_county_list, NELEMS(sweden_county_list), 22 },
-    { 220, 17, 0x1b5, state_number_list, NELEMS(state_number_list), 51 },
+    { 9, 0, 0x1a3, sArgentinaProvincesList, NELEMS(sArgentinaProvincesList), 24 },
+    { 12, 1, 0x1a4, sAustraliaStatesList, NELEMS(sAustraliaStatesList), 8 },
+    { 28, 2, 0x1a5, sBrazilStatesList, NELEMS(sBrazilStatesList), 27 },
+    { 36, 3, 0x1a6, sCanadaProvincesList, NELEMS(sCanadaProvincesList), 13 },
+    { 43, 4, 0x1a7, sChinaProvincesList, NELEMS(sChinaProvincesList), 33 },
+    { 79, 5, 0x1a8, sGermanyStatesList, NELEMS(sGermanyStatesList), 16 },
+    { 195, 6, 0x1a9, sSpainCommunitiesList, NELEMS(sSpainCommunitiesList), 17 },
+    { 72, 7, 0x1aa, sFinlandProvincesList, NELEMS(sFinlandProvincesList), 6 },
+    { 73, 8, 0x1ab, sFranceRegionsList, NELEMS(sFranceRegionsList), 22 },
+    { 218, 9, 0x1ac, sUKRegionsList, NELEMS(sUKRegionsList), 12 },
+    { 95, 10, 0x1ad, sIndiaStatesList, NELEMS(sIndiaStatesList), 35 },
+    { 102, 11, 0x1ae, sItalyRegionsList, NELEMS(sItalyRegionsList), 20 },
+    { COUNTRY_JAPAN, 12, 0x1af, sJapanPrefecturesList, NELEMS(sJapanPrefecturesList), 50 },
+    { 155, 13, 0x1b0, sNorwayCountiesList, NELEMS(sNorwayCountiesList), 22 },
+    { 166, 14, 0x1b1, sPolandProvincesList, NELEMS(sPolandProvincesList), 16 },
+    { 174, 15, 0x1b2, sRussiaDistrictsList, NELEMS(sRussiaDistrictsList), 8 },
+    { 200, 16, 0x1b3, sSwedenCountyList, NELEMS(sSwedenCountyList), 22 },
+    { 220, 17, 0x1b5, sStateNumberList, NELEMS(sStateNumberList), 51 },
 };
 
 const u8 gSelectableCountries[130] = {

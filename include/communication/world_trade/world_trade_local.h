@@ -373,7 +373,7 @@ struct WorldTradeWork {
     int wait;
     // The deposit and search screens' work
     WorldTradeDepositWork *dw;
-    void *task_resource;
+    void *taskResource;
     void *task_work;
     // worldtrade_upload.c's steps after the two halves of a save, and after the name check
     u16 saveNextSequence1st;

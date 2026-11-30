@@ -71,7 +71,7 @@ struct LiveBattleMatchIrc {
     BOOL partyArrived;
     BOOL unusedArrived;
     BOOL readyArrived;
-    DeliveryIrcWork *p_delivery; // the ROM's name, from its assert
+    DeliveryIrcWork *delivery; // the ROM's name, from its assert
     int deliveryResult;
 };
 
@@ -160,9 +160,9 @@ void LiveBattleMatchIrc_Main(LiveBattleMatchIrc *irc) {
 
 BOOL LiveBattleMatchIrc_CheckError(LiveBattleMatchIrc *irc) {
     if (GFL_NetErrorCheck()) {
-        if (irc->p_delivery != NULL) {
-            DeliveryIrc_End(irc->p_delivery);
-            irc->p_delivery = NULL;
+        if (irc->delivery != NULL) {
+            DeliveryIrc_End(irc->delivery);
+            irc->delivery = NULL;
         }
         GFL_NetErrorShutdown();
         GFL_NetErrorShowScreen();
@@ -323,7 +323,7 @@ BOOL LiveBattleMatchIrc_TakeReady(LiveBattleMatchIrc *irc, u32 *flag) {
     return arrived;
 }
 
-void LiveBattleMatchIrc_StartDelivery(LiveBattleMatchIrc *p_work, TournamentEntry *buffer) {
+void LiveBattleMatchIrc_StartDelivery(LiveBattleMatchIrc *work, TournamentEntry *buffer) {
     DeliveryIrcInit init;
 
     MI_CpuFill8(&init, 0, sizeof(DeliveryIrcInit));
@@ -331,36 +331,36 @@ void LiveBattleMatchIrc_StartDelivery(LiveBattleMatchIrc *p_work, TournamentEntr
     init.data[0].datasize = LIVEBATTLEMATCH_IRC_DELIVERY_SIZE;
     init.data[0].pData = (u8 *)buffer;
     init.unk04 = 0;
-    init.heapId = p_work->heapId;
+    init.heapId = work->heapId;
     init.data[0].region = region;
     init.data[0].mask = LIVEBATTLEMATCH_VERSION_MASK;
     init.dataNumber = 1;
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
-    if (!(p_work->p_delivery == NULL)) {
+    if (!(work->delivery == NULL)) {
         GFL_DebugAssertFail("", 0, "p_wk->p_delivery == NULL");
     }
-    p_work->p_delivery = DeliveryIrc_Init(&init);
-    p_work->state = LIVE_IR_DELIVERY_START;
+    work->delivery = DeliveryIrc_Init(&init);
+    work->state = LIVE_IR_DELIVERY_START;
 }
 
 int LiveBattleMatchIrc_StepDelivery(LiveBattleMatchIrc *irc) {
-    if (irc->p_delivery != NULL) {
-        DeliveryIrc_Main(irc->p_delivery);
+    if (irc->delivery != NULL) {
+        DeliveryIrc_Main(irc->delivery);
     }
     switch (irc->state) {
     case LIVE_IR_DELIVERY_START:
-        DeliveryIrc_RecvStart(irc->p_delivery);
+        DeliveryIrc_RecvStart(irc->delivery);
         irc->state++;
         break;
     case LIVE_IR_DELIVERY_WAIT_RESULT:
-        irc->deliveryResult = DeliveryIrc_GetResult(irc->p_delivery);
+        irc->deliveryResult = DeliveryIrc_GetResult(irc->delivery);
         if (irc->deliveryResult != DELIVERY_IRC_RESULT_RUNNING) {
             irc->state++;
         }
         break;
     case LIVE_IR_DELIVERY_END:
-        DeliveryIrc_End(irc->p_delivery);
-        irc->p_delivery = NULL;
+        DeliveryIrc_End(irc->delivery);
+        irc->delivery = NULL;
         irc->state++;
         break;
     case LIVE_IR_DELIVERY_WAIT_END:
@@ -385,14 +385,14 @@ void LiveBattleMatchIrc_ResetDeliveryEnd(LiveBattleMatchIrc *irc) {
 }
 
 BOOL LiveBattleMatchIrc_StepDeliveryEnd(LiveBattleMatchIrc *irc) {
-    if (irc->p_delivery != NULL) {
-        DeliveryIrc_Main(irc->p_delivery);
+    if (irc->delivery != NULL) {
+        DeliveryIrc_Main(irc->delivery);
     }
     switch (irc->state) {
     case LIVE_IR_DELIVERY_END_START:
-        if (irc->p_delivery != NULL) {
-            DeliveryIrc_End(irc->p_delivery);
-            irc->p_delivery = NULL;
+        if (irc->delivery != NULL) {
+            DeliveryIrc_End(irc->delivery);
+            irc->delivery = NULL;
         }
         irc->state++;
         break;

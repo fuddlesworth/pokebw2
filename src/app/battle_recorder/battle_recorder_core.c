@@ -357,10 +357,10 @@ static void BattleRecorderCore_MenuBefore(void *param, void *data, const void *p
 static void BattleRecorderCore_MenuAfter(void *param, void *data) {
     BattleRecorderMenuProcParam *p = param;
     BattleRecorderButtonRecovery *recovery = p->buttonRecovery;
-    u16 last = recovery->stack_number - 1;
+    u16 last = recovery->stackNumber - 1;
 
     if (recovery->stack[last].menuID == BATTLE_RECORDER_MENUID_GBV_UPLOAD_CONFIRM) {
-        recovery->stack_number = recovery->stack_number - 1;
+        recovery->stackNumber = recovery->stackNumber - 1;
     }
 }
 
@@ -477,7 +477,7 @@ static void BattleRecorderCore_BattleVideoRankBefore(void *param, void *data, co
     BattleRecorderBattleVideoRankProcParam *p = param;
     BattleRecorderCoreWork *work = data;
 
-    p->p_outline = &work->param->data->outline;
+    p->outline = &work->param->data->outline;
     p->listPosition = &work->param->data->battleVideoRankListPosition;
     if (preID == BATTLE_RECORDER_PROCID_MENU) {
         const BattleRecorderMenuProcParam *menuParam = preParam;

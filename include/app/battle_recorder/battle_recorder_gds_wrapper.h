@@ -115,7 +115,7 @@ struct GdsWrapperWork {
     // The request to send, and the one whose answer is waited for; POKE_NET_GDS_REQCODE_LAST for none. The second
     // name and p_nhttp are the original ones, which the assertions' strings give
     int sendRequest;
-    int recv_wait_request;
+    int recvWaitRequest;
     // The kind of the search, POKE_NET_GDS_BATTLEDATA_SEARCHTYPE_*
     u32 searchType;
     MessageData *messageData;

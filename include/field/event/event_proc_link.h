@@ -146,7 +146,7 @@ u32 FieldAppCall_GetWifiNoteResult(FieldAppCallWork *work, void *param);
 void *FieldAppCall_CreateMailParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam);
 u32 FieldAppCall_GetMailResult(FieldAppCallWork *work, void *param);
 void FieldAppCall_FreeMailParam(void *param);
-void *script_evo(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam);
+void *ScriptEvolution(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam);
 u32 FieldAppCall_GetEvolutionDemoResult(FieldAppCallWork *work, void *param);
 void *FieldAppCall_CreateBattleRecorderParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
                                              const void *previousParam);

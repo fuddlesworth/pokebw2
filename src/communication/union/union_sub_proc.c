@@ -532,7 +532,7 @@ enum {
 static BOOL UnionCommand_Colosseum(GameSystem *gsys, UnionSystem *unisys, Field *field, void *arg, GameEvent *event,
                                    GameEvent **next, u8 *step) {
     UnionColosseumParam *param = arg;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
     UnionSelf *self = &unisys->situ;
     PokemonStatusParam *status = &param->status;
     ColosseumBattleParam *battle = param->battle;

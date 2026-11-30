@@ -84,7 +84,7 @@ typedef struct {
     u32 showMusicals : 1;
     u32 showPalettePark : 1;
     u32 showBattleTest : 1;
-    u32 padding68_5 : 27;
+    u32 padding685 : 27;
     // The phrase the player greets with, which is also the C-Gear's
     EasyChatData greeting;
     // The signature, as TimeSigSave_GetSignature keeps it
@@ -109,7 +109,7 @@ typedef struct {
     u32 showMovieShoots : 1;
     u32 showPwtWins : 1;
     u32 showAvenue : 1;
-    u32 padding690_4 : 28;
+    u32 padding6904 : 28;
     u8 padding694[2];
     // Join Avenue's name
     u16 avenueName[23];

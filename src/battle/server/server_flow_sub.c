@@ -568,13 +568,13 @@ void AddExpAndEVs(BattleServerFlow *flow, BattleParty *party, BattleMon *defeate
             entry->exp = ScaleExpGainedByLevel(mon, entry->exp, level, defeatedLevel);
             // A traded mon gets half again as much, or 1.7 times from a game in another language
             if (!IsTrainerOT(pkm, player)) {
-                entry->exp = fixed_round(
+                entry->exp = FixedRound(
                     entry->exp,
                     PokemonParty_GetParam(pkm, 0xc, NULL) != TrainerInfo_GetRegion(player) ? 0x1b33 : 0x1800);
                 entry->boosted = TRUE;
             }
             if (GetBattleMonHeldItem(mon) == ITEM_LUCKY_EGG) {
-                entry->exp = fixed_round(entry->exp, 0x1800);
+                entry->exp = FixedRound(entry->exp, 0x1800);
                 entry->boosted = TRUE;
             }
             entry->exp = PassPower_ApplyEXP(entry->exp);

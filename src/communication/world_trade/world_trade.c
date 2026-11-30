@@ -343,12 +343,12 @@ void WorldTrade_TouchWindowYesNoMake(WorldTradeWork *work, int y, int cgx, int p
 
 void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int palette, int frame, u8 passive) {
     // GFL_ASSERT written out: the game prints the names this code had before, for task_resource (task_res)
-    if (!(wk->task_resource == NULL)) {
+    if (!(wk->taskResource == NULL)) {
         GFL_DebugAssertFail("", 0, "wk->task_res == NULL");
     }
     GFL_ASSERT(wk->task_work == NULL);
 
-    wk->task_resource =
+    wk->taskResource =
         AppTaskMenuResource_Create((u8)frame, (u8)palette, wk->print.font, wk->print.printQueue, HEAPID_WORLD_TRADE);
     {
         AppTaskMenuItem items[2] = {
@@ -368,7 +368,7 @@ void WorldTrade_TouchWindowYesNoMakeEx(WorldTradeWork *wk, int y, int cgx, int p
         init.y = y;
         init.width = 8;
         init.height = 3;
-        wk->task_work = AppTaskMenu_Create(&init, wk->task_resource);
+        wk->task_work = AppTaskMenu_Create(&init, wk->taskResource);
         GFL_StringBufFree(items[0].str);
         GFL_StringBufFree(items[1].str);
     }
@@ -388,9 +388,9 @@ void WorldTrade_TouchWindowYesNoDel(WorldTradeWork *work) {
         AppTaskMenu_Free(work->task_work);
         work->task_work = NULL;
     }
-    if (work->task_resource != NULL) {
-        AppTaskMenuResource_Free(work->task_resource);
-        work->task_resource = NULL;
+    if (work->taskResource != NULL) {
+        AppTaskMenuResource_Free(work->taskResource);
+        work->taskResource = NULL;
     }
 }
 
@@ -416,12 +416,12 @@ void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y) {
     int i;
 
     // GFL_ASSERT written out: the game prints the names this code had before, for task_resource (task_res)
-    if (!(wk->task_resource == NULL)) {
+    if (!(wk->taskResource == NULL)) {
         GFL_DebugAssertFail("", 0, "wk->task_res == NULL");
     }
     GFL_ASSERT(wk->task_work == NULL);
 
-    wk->task_resource = AppTaskMenuResource_Create(frame, 10, wk->print.font, wk->print.printQueue, HEAPID_WORLD_TRADE);
+    wk->taskResource = AppTaskMenuResource_Create(frame, 10, wk->print.font, wk->print.printQueue, HEAPID_WORLD_TRADE);
     {
         AppTaskMenuItem itemWork[3] = {
             { NULL, 0x39e3, 0 },
@@ -446,7 +446,7 @@ void WorldTrade_SelectBoxInit(WorldTradeWork *wk, u8 frame, int count, int y) {
         init.y = y;
         init.width = 13;
         init.height = 3;
-        wk->task_work = AppTaskMenu_Create(&init, wk->task_resource);
+        wk->task_work = AppTaskMenu_Create(&init, wk->taskResource);
     }
     WorldTrade_SetPassive(TRUE);
 }
@@ -469,9 +469,9 @@ void WorldTrade_SelectBoxEnd(WorldTradeWork *work) {
         AppTaskMenu_Free(work->task_work);
         work->task_work = NULL;
     }
-    if (work->task_resource != NULL) {
-        AppTaskMenuResource_Free(work->task_resource);
-        work->task_resource = NULL;
+    if (work->taskResource != NULL) {
+        AppTaskMenuResource_Free(work->taskResource);
+        work->taskResource = NULL;
     }
     WorldTrade_ClearPassive();
 }

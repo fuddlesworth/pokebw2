@@ -9,7 +9,7 @@
 // A save block of several small things: the IDs of the trainers the player met last, a set of flags, the rival's
 // name and what the Hidden Hollows hold. The ROM has no string for the file, so the name is a guess. Block 0x42.
 
-static const u32 slot_type[] = {
+static const u32 sSlotType[] = {
     1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3,
 };
 
@@ -86,7 +86,7 @@ u32 getTypeOfFilledSlot(RivalDataSave *data, u32 hollow) {
     if (data->hollows[hollow].filled == FALSE) {
         return 0;
     }
-    return slot_type[data->hollows[hollow].slot];
+    return sSlotType[data->hollows[hollow].slot];
 }
 
 void setSlot(RivalDataSave *data, u32 hollow, u16 slot) {

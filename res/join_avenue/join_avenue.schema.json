@@ -575,7 +575,7 @@
                         "type": "array",
                         "minItems": 10,
                         "maxItems": 10,
-                        "description": "Ten prizes, the first whose weights summed pass the roll (join_ave_raffle_shop)",
+                        "description": "Ten prizes, the first whose weights summed pass the roll (JoinAvenueRaffleShop)",
                         "items": {
                             "type": "object",
                             "additionalProperties": false,

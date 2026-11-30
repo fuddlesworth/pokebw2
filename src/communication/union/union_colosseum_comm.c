@@ -87,7 +87,7 @@ static void Colosseum_RecvNone(int netId, int size, const void *data, void *work
 
 static void Colosseum_RecvMember(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (netId != GFL_NetGetHandleNetId(NetHandle_GetOwn()) && colosseum != NULL && colosseum->commPlayer != NULL) {
         MI_CpuCopy8(data, &colosseum->members[netId], size);
@@ -106,7 +106,7 @@ BOOL Colosseum_SendMember(const ColosseumMember *member, BOOL toParent) {
 
 static void Colosseum_RecvCard(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (netId != GFL_NetGetHandleNetId(NetHandle_GetOwn()) && colosseum != NULL && colosseum->commPlayer != NULL &&
         colosseum->cardCheck[netId] != NULL) {
@@ -127,7 +127,7 @@ BOOL Colosseum_SendCardHead(const TrainerCardData *card) {
 
 static void Colosseum_RecvChoice(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (netId != GFL_NetGetHandleNetId(NetHandle_GetOwn()) && colosseum != NULL && colosseum->commPlayer != NULL) {
         Colosseum_StoreChoice(colosseum, netId, data);
@@ -141,7 +141,7 @@ BOOL Colosseum_SendChoice(const ColosseumChoice *choice) {
 
 static void Colosseum_RecvVote(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL && colosseum->commPlayer != NULL && GFL_NetIsParent()) {
         Colosseum_Vote(colosseum, netId, *(const u8 *)data);
@@ -156,7 +156,7 @@ BOOL Colosseum_SendVote(UnionColosseum *colosseum) {
 
 static void Colosseum_RecvVoteReply(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL && colosseum->commPlayer != NULL) {
         Colosseum_SetMyVoteReply(colosseum, *(const u32 *)data);
@@ -171,7 +171,7 @@ BOOL Colosseum_SendVoteReply(UnionColosseum *colosseum, u32 netId, u32 value) {
 
 static void Colosseum_RecvParty(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL && colosseum->party[netId] != NULL) {
         MI_CpuCopy8(data, colosseum->party[netId], size);
@@ -188,7 +188,7 @@ BOOL Colosseum_SendParty(const PokemonParty *party) {
 
 static void Colosseum_RecvPositions(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         MI_CpuCopy8(data, colosseum->positions, size);
@@ -202,7 +202,7 @@ BOOL Colosseum_SendPositions(const void *result) {
 
 static void Colosseum_RecvReady(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         colosseum->readyReceived[netId] = TRUE;
@@ -215,7 +215,7 @@ BOOL Colosseum_SendReady(void) {
 
 static void Colosseum_RecvReadyCancel(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         colosseum->cancelReceived[netId] = TRUE;
@@ -230,7 +230,7 @@ BOOL Colosseum_SendReadyCancel(void) {
 
 static void Colosseum_RecvCancelAck(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         colosseum->readySent = FALSE;
@@ -244,7 +244,7 @@ BOOL Colosseum_SendCancelAck(u32 netId) {
 
 static void Colosseum_RecvAllReady(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         colosseum->allReady = TRUE;
@@ -258,7 +258,7 @@ BOOL Colosseum_SendAllReady(void) {
 
 static void Colosseum_RecvConfirm(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         colosseum->confirmCount++;
@@ -267,7 +267,7 @@ static void Colosseum_RecvConfirm(int netId, int size, const void *data, void *w
 
 static void Colosseum_RecvLeave(int netId, int size, const void *data, void *work, NetHandle *handle) {
     UnionSystem *unisys = work;
-    UnionColosseum *colosseum = unisys->colosseum_system;
+    UnionColosseum *colosseum = unisys->colosseumSystem;
 
     if (colosseum != NULL) {
         colosseum->leaving[netId] = TRUE;

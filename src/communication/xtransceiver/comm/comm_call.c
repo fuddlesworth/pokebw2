@@ -106,7 +106,7 @@ enum {
 // are from their use here
 typedef struct {
     u8 unk00[2];
-    u8 unk02_0 : 1;
+    u8 unk020 : 1;
     // The list shows the game only when this is 2
     u8 kind : 5;
     u8 cameraBlocked : 1;

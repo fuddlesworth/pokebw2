@@ -101,7 +101,7 @@ u32 loadOBJCharToVram(ArcTool *arc, u32 fileId, u32 engine, u32 offset, u32 size
     return unpackAndLoadOBJChar(file, engine, offset, size);
 }
 
-static const VramLoadFunction obj_char_lut[] = {
+static const VramLoadFunction sOBJCharLookupTable[] = {
     GX_LoadOBJ,
     GXS_LoadOBJ,
 };
@@ -114,7 +114,7 @@ static u32 unpackAndLoadOBJChar(void *file, u32 engine, u32 offset, u32 size) {
             size = character->szByte;
         }
         DC_FlushRange(character->pRawData, size);
-        obj_char_lut[engine](character->pRawData, offset, size);
+        sOBJCharLookupTable[engine](character->pRawData, offset, size);
     }
     GFL_HeapFree(file);
     return size;
@@ -214,7 +214,7 @@ void GFL_G2DIOLoadArcNCLR(ArcTool *arc, u32 fileId, u32 type, u32 srcOffset, u32
     GFL_BGSystemLoadNCLR(file, type, srcOffset, offset, size);
 }
 
-static const VramLoadFunction pltt_type_lut[] = {
+static const VramLoadFunction sPaletteTypeLookupTable[] = {
     GX_LoadBGPltt,  GX_LoadOBJPltt,  GX_LoadBGExtPltt,  GX_LoadOBJExtPltt,
     GXS_LoadBGPltt, GXS_LoadOBJPltt, GXS_LoadBGExtPltt, GXS_LoadOBJExtPltt,
 };
@@ -243,26 +243,26 @@ static void GFL_BGSystemLoadNCLR(void *file, u32 type, u32 srcOffset, u32 offset
         switch (type) {
         case PALTYPE_MAIN_BG_EX:
             GX_BeginLoadBGExtPltt();
-            pltt_type_lut[type](palette->pRawData, offset, size);
+            sPaletteTypeLookupTable[type](palette->pRawData, offset, size);
             GX_EndLoadBGExtPltt();
             break;
         case PALTYPE_SUB_BG_EX:
             GXS_BeginLoadBGExtPltt();
-            pltt_type_lut[type](palette->pRawData, offset, size);
+            sPaletteTypeLookupTable[type](palette->pRawData, offset, size);
             GXS_EndLoadBGExtPltt();
             break;
         case PALTYPE_MAIN_OBJ_EX:
             GX_BeginLoadOBJExtPltt();
-            pltt_type_lut[type](palette->pRawData, offset, size);
+            sPaletteTypeLookupTable[type](palette->pRawData, offset, size);
             GX_EndLoadOBJExtPltt();
             break;
         case PALTYPE_SUB_OBJ_EX:
             GXS_BeginLoadOBJExtPltt();
-            pltt_type_lut[type](palette->pRawData, offset, size);
+            sPaletteTypeLookupTable[type](palette->pRawData, offset, size);
             GXS_EndLoadOBJExtPltt();
             break;
         default:
-            pltt_type_lut[type](palette->pRawData, offset, size);
+            sPaletteTypeLookupTable[type](palette->pRawData, offset, size);
             break;
         }
     }

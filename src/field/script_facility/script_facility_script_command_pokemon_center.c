@@ -111,7 +111,7 @@ typedef struct {
 
 typedef BOOL (*MedalCheck)(MedalCheckContext *ctx, GameData *gameData, u32 threshold, HeapID heapId);
 
-static void PokemonCenter_CheckMedals(GameData *gameData, SaveControl *p_sv, HeapID heapId);
+static void PokemonCenter_CheckMedals(GameData *gameData, SaveControl *save, HeapID heapId);
 static void PokemonCenter_AcknowledgeMedal(FieldScriptEnv *env);
 static void PokemonCenter_DiscoverInitialMedals(FieldScriptEnv *env);
 static void PokemonCenter_CheckSpecialMedal(u16 medal, unsigned int check, u32 threshold, GameData *gameData,

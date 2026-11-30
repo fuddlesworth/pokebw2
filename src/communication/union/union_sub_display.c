@@ -631,7 +631,7 @@ static void UnionSubDisplay_DrawLine(UnionSubDisplay *work, UnionVisitor *chat, 
 
 // Draws the three newest lines, the newest at the bottom
 static void UnionSubDisplay_DrawAllLines(UnionSubDisplay *work, UnionVisitorList *list) {
-    int view_number;
+    int viewNumber;
     int write_pos;
     int oldest;
     UnionVisitor *chat;
@@ -641,8 +641,8 @@ static void UnionSubDisplay_DrawAllLines(UnionSubDisplay *work, UnionVisitorList
         oldest = -1;
     }
     write_pos = list->viewEnd - oldest - 1;
-    for (view_number = list->viewEnd; view_number > oldest; view_number--) {
-        chat = UnionChat_GetLine(list, view_number);
+    for (viewNumber = list->viewEnd; viewNumber > oldest; viewNumber--) {
+        chat = UnionChat_GetLine(list, viewNumber);
         GFL_ASSERT(chat != NULL);
         GFL_ASSERT(write_pos > -1);
         UnionSubDisplay_DrawLine(work, chat, write_pos);

@@ -35,7 +35,7 @@ struct PokemonDexSave {
     u32 mode : 2;
     // The species that the Pokédex's list was last on
     u32 lastSpecies : 10;
-    u32 unused4_22 : 10;
+    u32 unused422 : 10;
     u8 caught[POKEDEX_SPECIES_BYTES];
     // A list of POKEDEX_SPECIES_BYTES for each kind
     u8 seen[POKEDEX_KIND_COUNT * POKEDEX_SPECIES_BYTES];

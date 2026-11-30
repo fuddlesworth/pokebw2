@@ -103,7 +103,7 @@ typedef struct {
 
 struct WifiBattleMatchChain {
     GameProcManager *procManager;
-    void *p_proc_param;
+    void *procParam;
     HeapID heapId;
     WifiBattleMatchSystem *sys;
     const WifiBattleMatchStep *steps;
@@ -185,7 +185,7 @@ static void WifiBattleMatchSystem_CountAlive(const BattleSetup *setup, u8 *own, 
 static void WifiBattleMatchSystem_GetHpPercents(const BattleSetup *setup, u8 *own, u8 *other);
 static WifiBattleMatchChain *WifiBattleMatchSystem_ChainCreate(const WifiBattleMatchStep *steps, u32 stepCount,
                                                                WifiBattleMatchSystem *sys, HeapID heapId);
-static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_work);
+static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *work);
 static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain);
 static u32 WifiBattleMatchSystem_ChainGetResult(WifiBattleMatchChain *chain);
 static u8 WifiBattleMatchSystem_ChainGetPrevious(WifiBattleMatchChain *chain);
@@ -1164,13 +1164,13 @@ static WifiBattleMatchChain *WifiBattleMatchSystem_ChainCreate(const WifiBattleM
     return chain;
 }
 
-static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *p_work) {
+static void WifiBattleMatchSystem_ChainFree(WifiBattleMatchChain *work) {
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
-    if (!(p_work->p_proc_param == NULL)) {
+    if (!(work->procParam == NULL)) {
         GFL_DebugAssertFail("", 0, "p_wk->p_proc_param == NULL");
     }
-    FreeGameProcManager(p_work->procManager);
-    GFL_HeapFree(p_work);
+    FreeGameProcManager(work->procManager);
+    GFL_HeapFree(work);
 }
 
 static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain) {
@@ -1185,12 +1185,12 @@ static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain) {
     case CHAIN_CREATE_PROC:
         step = &chain->steps[chain->current];
         if (step->create != NULL) {
-            chain->p_proc_param = step->create(chain, chain->heapId, chain->sys);
+            chain->procParam = step->create(chain, chain->heapId, chain->sys);
         } else {
-            chain->p_proc_param = NULL;
+            chain->procParam = NULL;
         }
         QueueGameProc(chain->procManager, chain->steps[chain->current].overlayId,
-                      chain->steps[chain->current].functions, chain->p_proc_param);
+                      chain->steps[chain->current].functions, chain->procParam);
         chain->state = CHAIN_RUN_PROC;
         break;
     case CHAIN_RUN_PROC:
@@ -1202,10 +1202,10 @@ static BOOL WifiBattleMatchSystem_ChainUpdate(WifiBattleMatchChain *chain) {
     case CHAIN_FINISH_PROC:
         step = &chain->steps[chain->current];
         if (step->finish != NULL) {
-            if (!step->finish(chain, chain->p_proc_param, chain->sys)) {
+            if (!step->finish(chain, chain->procParam, chain->sys)) {
                 break;
             }
-            chain->p_proc_param = NULL;
+            chain->procParam = NULL;
             chain->state = CHAIN_SELECT_NEXT;
         } else {
             chain->state = CHAIN_SELECT_NEXT;

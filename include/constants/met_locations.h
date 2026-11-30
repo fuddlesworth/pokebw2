@@ -17,7 +17,7 @@
 #define LOCATION_SINNOH 30007
 #define LOCATION_FARAWAY 30008
 #define LOCATION_UNKNOWN 30009
-// The event Celebi and legendary beasts, before and after the event they start (special_transfers kinds 0 to 3)
+// The event Celebi and legendary beasts, before and after the event they start (SpecialTransfers kinds 0 to 3)
 #define LOCATION_EVENT_CELEBI 30010
 #define LOCATION_EVENT_CELEBI_USED 30011
 #define LOCATION_EVENT_BEASTS 30012

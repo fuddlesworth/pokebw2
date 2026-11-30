@@ -50,7 +50,7 @@ typedef struct {
     u16 targetKind : 3;
     // Which of FunfestMission_ExtraSeconds a gain of time counts
     u16 extraSecondsIndex : 2;
-    u16 padding10_11 : 5;
+    u16 padding1011 : 5;
     u8 messageId;
     u8 resultMessageId;
 } FunfestMissionInfo;

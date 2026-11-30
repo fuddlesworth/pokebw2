@@ -60,7 +60,7 @@ GameSystemProcData *GameSystem_CreateProcData(GameEntryPoint entryPoint, u16 zon
 Field *GSYS_GetField(GameSystem *gsys);
 // A VBlank task that draws from the random generator, which the anti-piracy checks add when they fail, and how many
 // they added
-void get_mt(TCB *tcb, void *data);
+void GetMt(TCB *tcb, void *data);
 extern u32 g_AntiPiracyTaskCount;
 // Whether the field map is up, which Game Freak's asserts call GAMESYSTEM_CheckFieldMapWork
 BOOL GSYS_CheckField(GameSystem *gsys);

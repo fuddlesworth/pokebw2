@@ -196,15 +196,15 @@ static u32 WorldTournamentDownloadNetNet_SelectFile(DWCNdFileInfo *files, u32 co
 static WorldTournamentDownloadNetMessage *WorldTournamentDownloadNetMessage_Create(u16 bg, u16 x, u16 y, u16 width,
                                                                                    u16 height, u16 palette, Font *font,
                                                                                    HeapID heapId);
-static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *p_work);
-static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *p_work);
-static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work,
+static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *work);
+static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *work);
+static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *work,
                                                            MessageData *messageData, u32 messageId, u32 mode);
-static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *p_work, u16 color);
-static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *p_work, u32 mode);
-static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *p_work);
-static void WorldTournamentDownloadNetMessage_StopWaitIcon(WorldTournamentDownloadNetMessage *p_work);
-static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadNetMessage *p_work, u16 frameChar,
+static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *work, u16 color);
+static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *work, u32 mode);
+static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *work);
+static void WorldTournamentDownloadNetMessage_StopWaitIcon(WorldTournamentDownloadNetMessage *work);
+static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadNetMessage *work, u16 frameChar,
                                                         u8 palette);
 static void WorldTournamentDownloadNetMessage_Align(u32 align, const WorldTournamentDownloadNetMessagePosition *origin,
                                                     GFLBitmap *bitmap, const StringBuf *stringBuffer, Font *font,
@@ -231,8 +231,8 @@ static void WorldTournamentDownloadNetNetBG_Unload(WorldTournamentDownloadNetBG 
 static u32 WorldTournamentDownloadNetNetBG_GetFrameChars(WorldTournamentDownloadNetBG *bg, u32 which);
 
 // The background color of the message's color
-static inline u8 WorldTournamentDownloadNetMessage_GetBgColor(const WorldTournamentDownloadNetMessage *p_work) {
-    return p_work->color & 0x1f;
+static inline u8 WorldTournamentDownloadNetMessage_GetBgColor(const WorldTournamentDownloadNetMessage *work) {
+    return work->color & 0x1f;
 }
 
 const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_NET_NET_PROC_FUNCTIONS = {
@@ -244,163 +244,161 @@ const GameProcFunctions WORLD_TOURNAMENT_DOWNLOAD_NET_NET_PROC_FUNCTIONS = {
 static WorldTournamentDownloadNetMessage *WorldTournamentDownloadNetMessage_Create(u16 bg, u16 x, u16 y, u16 width,
                                                                                    u16 height, u16 palette, Font *font,
                                                                                    HeapID heapId) {
-    WorldTournamentDownloadNetMessage *p_work =
+    WorldTournamentDownloadNetMessage *work =
         GFL_HeapAllocate(heapId, sizeof(WorldTournamentDownloadNetMessage), FALSE, "wbt_download_net_util.c", 94);
 
-    MI_CpuFill8(p_work, 0, sizeof(WorldTournamentDownloadNetMessage));
-    p_work->font = font;
-    p_work->queue = PrintQueue_CreateDefault(heapId);
-    p_work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_IDLE;
-    p_work->heapId = heapId;
-    p_work->stringBuffer = GFL_StringBufCreate(0x300, heapId);
-    p_work->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
-    PrintWindow_Init(&p_work->printWindow, p_work->window);
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->window), WorldTournamentDownloadNetMessage_GetBgColor(p_work));
-    BmpWindow_FlushChar(p_work->window);
-    BmpWindow_FlushMap(p_work->window);
-    p_work->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 0x20);
-    return p_work;
+    MI_CpuFill8(work, 0, sizeof(WorldTournamentDownloadNetMessage));
+    work->font = font;
+    work->queue = PrintQueue_CreateDefault(heapId);
+    work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_IDLE;
+    work->heapId = heapId;
+    work->stringBuffer = GFL_StringBufCreate(0x300, heapId);
+    work->window = BmpWindow_CreateDynamic(bg, x, y, width, height, palette, TRUE);
+    PrintWindow_Init(&work->printWindow, work->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), WorldTournamentDownloadNetMessage_GetBgColor(work));
+    BmpWindow_FlushChar(work->window);
+    BmpWindow_FlushMap(work->window);
+    work->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 0x20);
+    return work;
 }
 
-static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *p_work) {
-    if (p_work->stream != NULL) {
-        PrintStream_Delete(p_work->stream);
-        p_work->stream = NULL;
+static void WorldTournamentDownloadNetMessage_Free(WorldTournamentDownloadNetMessage *work) {
+    if (work->stream != NULL) {
+        PrintStream_Delete(work->stream);
+        work->stream = NULL;
     }
-    if (p_work->waitIcon != NULL) {
-        WaitIcon_Free(p_work->waitIcon);
-        p_work->waitIcon = NULL;
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
     }
-    if (p_work->p_keyCursor != NULL) {
-        KeyCursor_Free(p_work->p_keyCursor);
+    if (work->p_keyCursor != NULL) {
+        KeyCursor_Free(work->p_keyCursor);
     }
-    GFL_TCBExManagerFree(p_work->tcbManager);
-    BmpWindow_ClearFrame(p_work->window, 2);
-    BmpWindow_Free(p_work->window);
-    GFL_StringBufFree(p_work->stringBuffer);
-    PrintQueue_Free(p_work->queue);
-    GFL_HeapFree(p_work);
+    GFL_TCBExManagerFree(work->tcbManager);
+    BmpWindow_ClearFrame(work->window, 2);
+    BmpWindow_Free(work->window);
+    GFL_StringBufFree(work->stringBuffer);
+    PrintQueue_Free(work->queue);
+    GFL_HeapFree(work);
 }
 
-static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *p_work) {
-    PrintQueue_Main(p_work->queue);
-    switch (p_work->state) {
+static void WorldTournamentDownloadNetMessage_Update(WorldTournamentDownloadNetMessage *work) {
+    PrintQueue_Main(work->queue);
+    switch (work->state) {
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_2:
-        PrintWindow_Flush(&p_work->printWindow, p_work->queue);
+        PrintWindow_Flush(&work->printWindow, work->queue);
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE:
-        PrintWindow_Flush(&p_work->printWindow, p_work->queue);
-        p_work->done = PrintWindow_IsPrinted(&p_work->printWindow);
+        PrintWindow_Flush(&work->printWindow, work->queue);
+        work->done = PrintWindow_IsPrinted(&work->printWindow);
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM:
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_3:
-        if (p_work->stream != NULL) {
-            if (p_work->p_keyCursor != NULL) {
-                KeyCursor_Update(p_work->p_keyCursor, p_work->stream, p_work->window);
+        if (work->stream != NULL) {
+            if (work->p_keyCursor != NULL) {
+                KeyCursor_Update(work->p_keyCursor, work->stream, work->window);
             }
-            if (AppPrintSystemCommon_Update(&p_work->printSystem, p_work->stream)) {
-                p_work->done = TRUE;
+            if (AppPrintSystemCommon_Update(&work->printSystem, work->stream)) {
+                work->done = TRUE;
             }
         }
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_IDLE:
         break;
     }
-    GFL_TCBExManagerUpdate(p_work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
 }
 
-static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *p_work,
+static void WorldTournamentDownloadNetMessage_PrintMessage(WorldTournamentDownloadNetMessage *work,
                                                            MessageData *messageData, u32 messageId, u32 mode) {
-    GFL_MessageDataLoadStringBuffer(messageData, messageId, p_work->stringBuffer);
-    WorldTournamentDownloadNetMessage_Print(p_work, mode);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, work->stringBuffer);
+    WorldTournamentDownloadNetMessage_Print(work, mode);
 }
 
-static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *p_work, u16 color) {
-    p_work->color = color;
+static void WorldTournamentDownloadNetMessage_SetColor(WorldTournamentDownloadNetMessage *work, u16 color) {
+    work->color = color;
 }
 
-static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *p_work, u32 mode) {
+static void WorldTournamentDownloadNetMessage_Print(WorldTournamentDownloadNetMessage *work, u32 mode) {
     WorldTournamentDownloadNetMessagePosition pos;
     int wait;
 
-    PrintQueue_Clear(p_work->queue);
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->window), WorldTournamentDownloadNetMessage_GetBgColor(p_work));
-    if (p_work->stream != NULL) {
-        PrintStream_Delete(p_work->stream);
-        p_work->stream = NULL;
+    PrintQueue_Clear(work->queue);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), WorldTournamentDownloadNetMessage_GetBgColor(work));
+    if (work->stream != NULL) {
+        PrintStream_Delete(work->stream);
+        work->stream = NULL;
     }
-    if (p_work->p_keyCursor != NULL) {
-        KeyCursor_Free(p_work->p_keyCursor);
-        p_work->p_keyCursor = NULL;
+    if (work->p_keyCursor != NULL) {
+        KeyCursor_Free(work->p_keyCursor);
+        work->p_keyCursor = NULL;
     }
-    WorldTournamentDownloadNetMessage_StopWaitIcon(p_work);
-    WorldTournamentDownloadNetMessage_Align(p_work->align, &p_work->origin, BmpWindow_GetBitmap(p_work->window),
-                                            p_work->stringBuffer, p_work->font, &pos);
+    WorldTournamentDownloadNetMessage_StopWaitIcon(work);
+    WorldTournamentDownloadNetMessage_Align(work->align, &work->origin, BmpWindow_GetBitmap(work->window),
+                                            work->stringBuffer, work->font, &pos);
     switch (mode) {
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT_WAIT:
-        p_work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), p_work->window,
-                                           WorldTournamentDownloadNetMessage_GetBgColor(p_work), 16, p_work->heapId);
-        PrintWindow_Print(&p_work->printWindow, p_work->queue, pos.x, pos.y, p_work->stringBuffer, p_work->font,
-                          p_work->color);
-        p_work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE;
+        work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), work->window,
+                                         WorldTournamentDownloadNetMessage_GetBgColor(work), 16, work->heapId);
+        PrintWindow_Print(&work->printWindow, work->queue, pos.x, pos.y, work->stringBuffer, work->font, work->color);
+        work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE;
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_PRINT:
-        PrintWindow_Print(&p_work->printWindow, p_work->queue, pos.x, pos.y, p_work->stringBuffer, p_work->font,
-                          p_work->color);
-        p_work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE;
+        PrintWindow_Print(&work->printWindow, work->queue, pos.x, pos.y, work->stringBuffer, work->font, work->color);
+        work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_QUEUE;
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM_NO_SKIP:
         // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
         // (p_wk)
-        if (!(p_work->p_keyCursor == NULL)) {
+        if (!(work->p_keyCursor == NULL)) {
             GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
         }
-        AppPrintSystemCommon_Init(&p_work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_NO_SKIP);
-        p_work->p_keyCursor =
-            KeyCursor_Create(WorldTournamentDownloadNetMessage_GetBgColor(p_work), TRUE, FALSE, p_work->heapId);
+        AppPrintSystemCommon_Init(&work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS | APP_PRINT_SYSTEM_COMMON_NO_SKIP);
+        work->p_keyCursor =
+            KeyCursor_Create(WorldTournamentDownloadNetMessage_GetBgColor(work), TRUE, FALSE, work->heapId);
         wait = TextSpeed_GetWait(1);
-        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->stringBuffer, p_work->font, wait,
-                                            p_work->tcbManager, 0, p_work->heapId,
-                                            WorldTournamentDownloadNetMessage_GetBgColor(p_work));
-        p_work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM;
+        work->stream =
+            PrintStream_Create(work->window, pos.x, pos.y, work->stringBuffer, work->font, wait, work->tcbManager, 0,
+                               work->heapId, WorldTournamentDownloadNetMessage_GetBgColor(work));
+        work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM;
         break;
     case WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STREAM:
         // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
         // (p_wk)
-        if (!(p_work->p_keyCursor == NULL)) {
+        if (!(work->p_keyCursor == NULL)) {
             GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
         }
-        AppPrintSystemCommon_Init(&p_work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS);
-        p_work->p_keyCursor =
-            KeyCursor_Create(WorldTournamentDownloadNetMessage_GetBgColor(p_work), TRUE, FALSE, p_work->heapId);
+        AppPrintSystemCommon_Init(&work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS);
+        work->p_keyCursor =
+            KeyCursor_Create(WorldTournamentDownloadNetMessage_GetBgColor(work), TRUE, FALSE, work->heapId);
         wait = TextSpeed_GetCurrentWait();
-        p_work->stream = PrintStream_Create(p_work->window, pos.x, pos.y, p_work->stringBuffer, p_work->font, wait,
-                                            p_work->tcbManager, 0, p_work->heapId,
-                                            WorldTournamentDownloadNetMessage_GetBgColor(p_work));
-        p_work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM;
+        work->stream =
+            PrintStream_Create(work->window, pos.x, pos.y, work->stringBuffer, work->font, wait, work->tcbManager, 0,
+                               work->heapId, WorldTournamentDownloadNetMessage_GetBgColor(work));
+        work->state = WORLD_TOURNAMENT_DOWNLOAD_NET_MESSAGE_STATE_STREAM;
         break;
     }
-    p_work->done = FALSE;
+    work->done = FALSE;
 }
 
-static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *p_work) {
-    return p_work->done;
+static u16 WorldTournamentDownloadNetMessage_IsDone(WorldTournamentDownloadNetMessage *work) {
+    return work->done;
 }
 
-static void WorldTournamentDownloadNetMessage_StopWaitIcon(WorldTournamentDownloadNetMessage *p_work) {
-    p_work->done = TRUE;
-    if (p_work->waitIcon != NULL) {
-        WaitIcon_Free(p_work->waitIcon);
-        p_work->waitIcon = NULL;
-        BmpWindow_FlushMap(p_work->window);
-        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(p_work->window));
+static void WorldTournamentDownloadNetMessage_StopWaitIcon(WorldTournamentDownloadNetMessage *work) {
+    work->done = TRUE;
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
+        BmpWindow_FlushMap(work->window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->window));
     }
 }
 
-static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadNetMessage *p_work, u16 frameChar,
+static void WorldTournamentDownloadNetMessage_DrawFrame(WorldTournamentDownloadNetMessage *work, u16 frameChar,
                                                         u8 palette) {
-    BmpWindow_DrawFrame(p_work->window, 2, frameChar, palette);
-    p_work->frameDrawn = TRUE;
+    BmpWindow_DrawFrame(work->window, 2, frameChar, palette);
+    work->frameDrawn = TRUE;
 }
 
 static void WorldTournamentDownloadNetMessage_Align(u32 align, const WorldTournamentDownloadNetMessagePosition *origin,

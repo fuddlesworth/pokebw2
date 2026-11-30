@@ -73,7 +73,7 @@ const FieldProcLink FIELD_PROC_LINK_LIST[FIELD_APP_MAX] = {
     { OVERLAY_ID(144), &TOWNMAP_PROC_FUNCTIONS, FieldAppCall_CreateTownMapParam, FieldAppCall_GetTownMapResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(204), &WIFI_NOTE_PROC_FUNCTIONS, FieldAppCall_CreateWifiNoteParam, FieldAppCall_GetWifiNoteResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_NONE, &MAIL_SYSTEM_PROC_FUNCTIONS, FieldAppCall_CreateMailParam, FieldAppCall_GetMailResult, NULL, FieldAppCall_FreeMailParam },
-    { OVERLAY_ID(284), &EVOLUTION_DEMO_PROC_FUNCTIONS, script_evo, FieldAppCall_GetEvolutionDemoResult, NULL, FieldProcLink_FreeParam },
+    { OVERLAY_ID(284), &EVOLUTION_DEMO_PROC_FUNCTIONS, ScriptEvolution, FieldAppCall_GetEvolutionDemoResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(272), &BATTLE_RECORDER_MAIN_PROC_FUNCTIONS, FieldAppCall_CreateBattleRecorderParam, FieldAppCall_GetBattleRecorderResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(259), &XTRANSCEIVER_PROC_FUNCTIONS, FieldAppCall_CreateXtransceiverParam, FieldAppCall_GetXtransceiverResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(145), &MEDALBOX_PROC_FUNCTIONS, FieldAppCall_CreateMedalBoxParam, FieldAppCall_GetMedalBoxResult, NULL, FieldProcLink_FreeParam },
@@ -944,7 +944,7 @@ void FieldAppCall_FreeMailParam(void *param) {
 }
 
 // The evolution demo, for an item used from the bag or the party screen
-void *script_evo(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam) {
+void *ScriptEvolution(FieldAppCallWork *work, s32 appParam, s32 previousAppId, const void *previousParam) {
     GameData *gameData = GSYS_GetGameData(work->input->gameSystem);
     EvolutionDemoParam *param = NULL;
     const PokemonListParam *partyParam = previousParam;

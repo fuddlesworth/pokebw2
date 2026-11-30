@@ -125,7 +125,7 @@ struct UnionGroup {
     u8 sameActivityOnly : 1;
     u8 joinedRecruit : 1;
     u8 connectReply : 2; // the asking machine's answer to the one that connected: 1 accepted, 2 refused
-    u8 unk46_4 : 4;
+    u8 unk464 : 4;
     u8 infoReceivedMask; // the machines whose PlayerInfo arrived, a bit per net ID
     u8 talkCount;        // the parent greets the child the first time only
     u8 recvFlag;
@@ -279,9 +279,9 @@ struct UnionSystem {
     // The names of these six are the ROM's, from overlay 34's asserts
     WordSet *wordset;
     MessageData *msgdata;
-    InfoMessageWindow *field_msgwin_stream;
-    ListMenuUI *fldmenu_function;
-    ListMenuUI *fldmenu_yesno_function;
+    InfoMessageWindow *fieldMsgwinStream;
+    ListMenuUI *fldmenuFunction;
+    ListMenuUI *fldmenuYesnoFunction;
     InfoMessageWindow *fldmsgwin;
     u32 unk281C;
     StringBuf *msgbuf; // the message, and with its words set
@@ -315,7 +315,7 @@ struct UnionSystem {
     JoinAvenuePerson joinPerson;
     UnionSubproc subproc;
     void *commandArg; // what overlay 34 allocates for the command it starts
-    UnionColosseum *colosseum_system;
+    UnionColosseum *colosseumSystem;
     u8 commState;
     u8 linkState; // 0 when idle, then the steps of UnionComm_UpdateLink's restart of the communication
     u8 linkMode;

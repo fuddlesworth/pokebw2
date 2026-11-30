@@ -19,12 +19,12 @@ enum {
 extern const BGSystemLCDConfig BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D;
 
 BattleRecorderGraphic *BattleRecorderGraphic_Init(u32 type, u32 displayLayout, HeapID heapId);
-void BattleRecorderGraphic_Exit(BattleRecorderGraphic *p_work);
-void BattleRecorderGraphic_Main(BattleRecorderGraphic *p_work);
-CellActorUnit *BattleRecorderGraphic_GetClunit(const BattleRecorderGraphic *p_work);
+void BattleRecorderGraphic_Exit(BattleRecorderGraphic *work);
+void BattleRecorderGraphic_Main(BattleRecorderGraphic *work);
+CellActorUnit *BattleRecorderGraphic_GetClunit(const BattleRecorderGraphic *work);
 // Releases the main screen's BGs to draw BG0 in 3D, and sets them up again
-void BattleRecorderGraphic_StartMain3D(BattleRecorderGraphic *p_work, HeapID heapId);
-void BattleRecorderGraphic_EndMain3D(BattleRecorderGraphic *p_work, HeapID heapId);
+void BattleRecorderGraphic_StartMain3D(BattleRecorderGraphic *work, HeapID heapId);
+void BattleRecorderGraphic_EndMain3D(BattleRecorderGraphic *work, HeapID heapId);
 
 // Reconstructed, not known from the ROM. MWCC puts BATTLE_RECORDER_GRAPHIC_LCD_CONFIG_3D in the section of
 // br_graphic.c's other data, as the ROM has it, only when some code reads it before its definition. Nothing calls this

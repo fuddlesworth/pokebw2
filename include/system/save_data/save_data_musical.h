@@ -45,7 +45,7 @@ typedef struct {
     // The player's Pokémon
     u32 player : 2;
     // MusicalEvent_TakeShot clears these three bits; no code reads them
-    u32 unk0_29 : 3;
+    u32 unk029 : 3;
     MusicalShotPokemon pokes[4];
     u16 title[0x25];
     // MusicalEvent_TakeShot writes 23 and 1; no code reads them

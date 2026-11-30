@@ -66,8 +66,8 @@ struct WifiBattleMatchMenu {
     s32 cancelValue;
 };
 
-static void WifiBattleMatchUtil_MessageBoxStart(WifiBattleMatchMessageBox *p_work, u32 mode);
-static void WifiBattleMatchUtil_MessageBoxStopWait(WifiBattleMatchMessageBox *p_work);
+static void WifiBattleMatchUtil_MessageBoxStart(WifiBattleMatchMessageBox *work, u32 mode);
+static void WifiBattleMatchUtil_MessageBoxStopWait(WifiBattleMatchMessageBox *work);
 
 static const BmpMenuListHeader sMenuListHeader = {
     NULL, NULL, NULL, 0, 0, 0, 13, 0, 3, 1, 15, 2, 0, 1, 0, 0, 0, NULL, 12, 13, NULL, NULL, NULL, NULL, 20,
@@ -75,176 +75,173 @@ static const BmpMenuListHeader sMenuListHeader = {
 
 WifiBattleMatchMessageBox *WifiBattleMatchMessageBox_Create(u32 bg, u32 palette, u16 framePalette, u16 frameChar,
                                                             PrintQueue *printQueue, Font *font, HeapID heapId) {
-    WifiBattleMatchMessageBox *p_work =
+    WifiBattleMatchMessageBox *work =
         GFL_HeapAllocate(heapId, sizeof(WifiBattleMatchMessageBox), FALSE, "wifibattlematch_util.c", 95);
     BmpWindow *window;
 
-    MI_CpuFill8(p_work, 0, sizeof(WifiBattleMatchMessageBox));
-    p_work->bgColor = MSGBOX_BG_COLOR;
-    p_work->font = font;
-    p_work->queue = PrintQueue_CreateDefault(heapId);
-    p_work->mode = WIFIBATTLEMATCH_MESSAGE_IDLE;
-    p_work->heapId = heapId;
-    p_work->stringBuf = GFL_StringBufCreate(0x300, heapId);
-    p_work->window = BmpWindow_CreateDynamic(bg, 1, 19, 30, 4, palette, TRUE);
-    PrintWindow_Init(&p_work->printWindow, p_work->window);
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->window), p_work->bgColor);
-    window = p_work->window;
+    MI_CpuFill8(work, 0, sizeof(WifiBattleMatchMessageBox));
+    work->bgColor = MSGBOX_BG_COLOR;
+    work->font = font;
+    work->queue = PrintQueue_CreateDefault(heapId);
+    work->mode = WIFIBATTLEMATCH_MESSAGE_IDLE;
+    work->heapId = heapId;
+    work->stringBuf = GFL_StringBufCreate(0x300, heapId);
+    work->window = BmpWindow_CreateDynamic(bg, 1, 19, 30, 4, palette, TRUE);
+    PrintWindow_Init(&work->printWindow, work->window);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), work->bgColor);
+    window = work->window;
     BmpWindow_FlushChar(window);
     BmpWindow_FlushMap(window);
     GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(window));
-    p_work->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 32);
-    BmpWindow_DrawFrame(p_work->window, WINDOW_FRAME_TRANSFER_NOW, frameChar, framePalette);
-    return p_work;
+    work->tcbManager = GFL_TCBExManagerCreate(heapId, heapId, 1, 32);
+    BmpWindow_DrawFrame(work->window, WINDOW_FRAME_TRANSFER_NOW, frameChar, framePalette);
+    return work;
 }
 
-void WifiBattleMatchMessageBox_Free(WifiBattleMatchMessageBox *p_work) {
-    if (p_work->stream != NULL) {
-        PrintStream_Delete(p_work->stream);
-        p_work->stream = NULL;
+void WifiBattleMatchMessageBox_Free(WifiBattleMatchMessageBox *work) {
+    if (work->stream != NULL) {
+        PrintStream_Delete(work->stream);
+        work->stream = NULL;
     }
-    if (p_work->waitIcon != NULL) {
-        WaitIcon_Free(p_work->waitIcon);
-        p_work->waitIcon = NULL;
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
     }
-    if (p_work->p_keyCursor != NULL) {
-        KeyCursor_Free(p_work->p_keyCursor);
+    if (work->p_keyCursor != NULL) {
+        KeyCursor_Free(work->p_keyCursor);
     }
-    GFL_TCBExManagerFree(p_work->tcbManager);
-    BmpWindow_ClearFrame(p_work->window, WINDOW_FRAME_TRANSFER_NOW);
-    BmpWindow_Free(p_work->window);
-    GFL_StringBufFree(p_work->stringBuf);
-    PrintQueue_Free(p_work->queue);
-    GFL_HeapFree(p_work);
+    GFL_TCBExManagerFree(work->tcbManager);
+    BmpWindow_ClearFrame(work->window, WINDOW_FRAME_TRANSFER_NOW);
+    BmpWindow_Free(work->window);
+    GFL_StringBufFree(work->stringBuf);
+    PrintQueue_Free(work->queue);
+    GFL_HeapFree(work);
 }
 
-void WifiBattleMatchMessageBox_Update(WifiBattleMatchMessageBox *p_work) {
-    PrintQueue_Main(p_work->queue);
-    switch (p_work->mode) {
+void WifiBattleMatchMessageBox_Update(WifiBattleMatchMessageBox *work) {
+    PrintQueue_Main(work->queue);
+    switch (work->mode) {
     case WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON:
-        PrintWindow_Flush(&p_work->printWindow, p_work->queue);
+        PrintWindow_Flush(&work->printWindow, work->queue);
         break;
     case WIFIBATTLEMATCH_MESSAGE_QUEUE:
-        PrintWindow_Flush(&p_work->printWindow, p_work->queue);
-        p_work->done = PrintWindow_IsPrinted(&p_work->printWindow);
+        PrintWindow_Flush(&work->printWindow, work->queue);
+        work->done = PrintWindow_IsPrinted(&work->printWindow);
         break;
     case WIFIBATTLEMATCH_MESSAGE_STREAM_KEY:
-        if (p_work->stream != NULL) {
-            if (p_work->p_keyCursor != NULL) {
-                KeyCursor_Update(p_work->p_keyCursor, p_work->stream, p_work->window);
+        if (work->stream != NULL) {
+            if (work->p_keyCursor != NULL) {
+                KeyCursor_Update(work->p_keyCursor, work->stream, work->window);
             }
-            if (AppPrintSystemCommon_Update(&p_work->printSystem, p_work->stream)) {
-                p_work->done = TRUE;
+            if (AppPrintSystemCommon_Update(&work->printSystem, work->stream)) {
+                work->done = TRUE;
             }
         }
         break;
     case WIFIBATTLEMATCH_MESSAGE_STREAM:
-        if (p_work->stream != NULL) {
+        if (work->stream != NULL) {
             BOOL done = FALSE;
 
-            if (p_work->p_keyCursor != NULL) {
-                KeyCursor_Update(p_work->p_keyCursor, p_work->stream, p_work->window);
-                done = AppPrintSystemCommon_Update(&p_work->printSystem, p_work->stream);
+            if (work->p_keyCursor != NULL) {
+                KeyCursor_Update(work->p_keyCursor, work->stream, work->window);
+                done = AppPrintSystemCommon_Update(&work->printSystem, work->stream);
             }
             if (done) {
-                p_work->done = TRUE;
+                work->done = TRUE;
             }
         }
         break;
     case WIFIBATTLEMATCH_MESSAGE_IDLE:
         break;
     }
-    GFL_TCBExManagerUpdate(p_work->tcbManager);
+    GFL_TCBExManagerUpdate(work->tcbManager);
 }
 
-void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *p_work, MessageData *messageData, u32 messageId,
+void WifiBattleMatchMessageBox_Print(WifiBattleMatchMessageBox *work, MessageData *messageData, u32 messageId,
                                      u32 mode) {
-    GFL_MessageDataLoadStringBuffer(messageData, messageId, p_work->stringBuf);
-    WifiBattleMatchUtil_MessageBoxStart(p_work, mode);
+    GFL_MessageDataLoadStringBuffer(messageData, messageId, work->stringBuf);
+    WifiBattleMatchUtil_MessageBoxStart(work, mode);
 }
 
-void WifiBattleMatchMessageBox_PrintString(WifiBattleMatchMessageBox *p_work, StringBuf *text, u32 mode) {
-    GFL_StringBufCopy(p_work->stringBuf, text);
-    WifiBattleMatchUtil_MessageBoxStart(p_work, mode);
+void WifiBattleMatchMessageBox_PrintString(WifiBattleMatchMessageBox *work, StringBuf *text, u32 mode) {
+    GFL_StringBufCopy(work->stringBuf, text);
+    WifiBattleMatchUtil_MessageBoxStart(work, mode);
 }
 
-void WifiBattleMatchMessageBox_EnableKeyCursor(WifiBattleMatchMessageBox *p_work) {
-    if (p_work->p_keyCursor == NULL) {
-        p_work->p_keyCursor = KeyCursor_Create(p_work->bgColor, TRUE, FALSE, p_work->heapId);
+void WifiBattleMatchMessageBox_EnableKeyCursor(WifiBattleMatchMessageBox *work) {
+    if (work->p_keyCursor == NULL) {
+        work->p_keyCursor = KeyCursor_Create(work->bgColor, TRUE, FALSE, work->heapId);
     }
 }
 
 // Prints the string that p_work->stringBuf holds, in a WIFIBATTLEMATCH_MSG_* way
-static void WifiBattleMatchUtil_MessageBoxStart(WifiBattleMatchMessageBox *p_work, u32 mode) {
-    PrintQueue_Clear(p_work->queue);
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->window), p_work->bgColor);
-    if (p_work->stream != NULL) {
-        PrintStream_Delete(p_work->stream);
-        p_work->stream = NULL;
+static void WifiBattleMatchUtil_MessageBoxStart(WifiBattleMatchMessageBox *work, u32 mode) {
+    PrintQueue_Clear(work->queue);
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), work->bgColor);
+    if (work->stream != NULL) {
+        PrintStream_Delete(work->stream);
+        work->stream = NULL;
     }
-    if (p_work->p_keyCursor != NULL) {
-        KeyCursor_Free(p_work->p_keyCursor);
-        p_work->p_keyCursor = NULL;
+    if (work->p_keyCursor != NULL) {
+        KeyCursor_Free(work->p_keyCursor);
+        work->p_keyCursor = NULL;
     }
-    WifiBattleMatchUtil_MessageBoxStopWait(p_work);
+    WifiBattleMatchUtil_MessageBoxStopWait(work);
     switch (mode) {
     case WIFIBATTLEMATCH_MESSAGE_QUEUE_WAIT_ICON:
-        p_work->waitIcon =
-            WaitIcon_Create(GFL_VBlankGetTCBManager(), p_work->window, p_work->bgColor, 16, p_work->heapId);
-        PrintWindow_PrintNoColor(&p_work->printWindow, p_work->queue, 0, 0, p_work->stringBuf, p_work->font);
-        p_work->mode = WIFIBATTLEMATCH_MESSAGE_QUEUE;
+        work->waitIcon = WaitIcon_Create(GFL_VBlankGetTCBManager(), work->window, work->bgColor, 16, work->heapId);
+        PrintWindow_PrintNoColor(&work->printWindow, work->queue, 0, 0, work->stringBuf, work->font);
+        work->mode = WIFIBATTLEMATCH_MESSAGE_QUEUE;
         break;
     case WIFIBATTLEMATCH_MESSAGE_QUEUE:
-        PrintWindow_PrintNoColor(&p_work->printWindow, p_work->queue, 0, 0, p_work->stringBuf, p_work->font);
-        p_work->mode = WIFIBATTLEMATCH_MESSAGE_QUEUE;
+        PrintWindow_PrintNoColor(&work->printWindow, work->queue, 0, 0, work->stringBuf, work->font);
+        work->mode = WIFIBATTLEMATCH_MESSAGE_QUEUE;
         break;
     case WIFIBATTLEMATCH_MESSAGE_STREAM_KEY:
         // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
         // (p_wk)
-        if (!(p_work->p_keyCursor == NULL)) {
+        if (!(work->p_keyCursor == NULL)) {
             GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
         }
-        AppPrintSystemCommon_Init(&p_work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS);
-        p_work->p_keyCursor = KeyCursor_Create(p_work->bgColor, TRUE, FALSE, p_work->heapId);
-        p_work->stream =
-            PrintStream_Create(p_work->window, 0, 0, p_work->stringBuf, p_work->font, TextSpeed_GetCurrentWait(),
-                               p_work->tcbManager, 0, p_work->heapId, p_work->bgColor);
-        p_work->mode = WIFIBATTLEMATCH_MESSAGE_STREAM_KEY;
+        AppPrintSystemCommon_Init(&work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS);
+        work->p_keyCursor = KeyCursor_Create(work->bgColor, TRUE, FALSE, work->heapId);
+        work->stream = PrintStream_Create(work->window, 0, 0, work->stringBuf, work->font, TextSpeed_GetCurrentWait(),
+                                          work->tcbManager, 0, work->heapId, work->bgColor);
+        work->mode = WIFIBATTLEMATCH_MESSAGE_STREAM_KEY;
         break;
     case WIFIBATTLEMATCH_MESSAGE_STREAM:
         // GFL_ASSERT written out: the game prints the names this code had before, for p_keyCursor (p_keycursor), p_work
         // (p_wk)
-        if (!(p_work->p_keyCursor == NULL)) {
+        if (!(work->p_keyCursor == NULL)) {
             GFL_DebugAssertFail("", 0, "p_wk->p_keycursor == NULL");
         }
-        AppPrintSystemCommon_Init(&p_work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS);
-        p_work->stream =
-            PrintStream_Create(p_work->window, 0, 0, p_work->stringBuf, p_work->font, TextSpeed_GetCurrentWait(),
-                               p_work->tcbManager, 0, p_work->heapId, p_work->bgColor);
-        p_work->mode = WIFIBATTLEMATCH_MESSAGE_STREAM;
+        AppPrintSystemCommon_Init(&work->printSystem, APP_PRINT_SYSTEM_COMMON_KEYS);
+        work->stream = PrintStream_Create(work->window, 0, 0, work->stringBuf, work->font, TextSpeed_GetCurrentWait(),
+                                          work->tcbManager, 0, work->heapId, work->bgColor);
+        work->mode = WIFIBATTLEMATCH_MESSAGE_STREAM;
         break;
     }
-    p_work->done = FALSE;
+    work->done = FALSE;
 }
 
-BOOL WifiBattleMatchMessageBox_IsDone(WifiBattleMatchMessageBox *p_work) {
-    return p_work->done;
+BOOL WifiBattleMatchMessageBox_IsDone(WifiBattleMatchMessageBox *work) {
+    return work->done;
 }
 
 // Ends the wait of a message: it counts as done, and its wait icon goes
-static void WifiBattleMatchUtil_MessageBoxStopWait(WifiBattleMatchMessageBox *p_work) {
-    p_work->done = TRUE;
-    if (p_work->waitIcon != NULL) {
-        WaitIcon_Free(p_work->waitIcon);
-        p_work->waitIcon = NULL;
-        BmpWindow_FlushMap(p_work->window);
-        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(p_work->window));
+static void WifiBattleMatchUtil_MessageBoxStopWait(WifiBattleMatchMessageBox *work) {
+    work->done = TRUE;
+    if (work->waitIcon != NULL) {
+        WaitIcon_Free(work->waitIcon);
+        work->waitIcon = NULL;
+        BmpWindow_FlushMap(work->window);
+        GFL_BGSystemLoadScript(BmpWindow_GetBGIndex(work->window));
     }
 }
 
-void WifiBattleMatchMessageBox_Clear(WifiBattleMatchMessageBox *p_work) {
-    GFL_BitmapFill(BmpWindow_GetBitmap(p_work->window), p_work->bgColor);
-    BmpWindow_FlushChar(p_work->window);
+void WifiBattleMatchMessageBox_Clear(WifiBattleMatchMessageBox *work) {
+    GFL_BitmapFill(BmpWindow_GetBitmap(work->window), work->bgColor);
+    BmpWindow_FlushChar(work->window);
 }
 
 WifiBattleMatchMenu *WifiBattleMatchMenu_CreateBottomRight(const WifiBattleMatchMenuParam *param, HeapID heapId) {

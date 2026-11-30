@@ -1542,7 +1542,7 @@ Same instructions, scheduled in another order.
   once the callback typedefs took `const CameraArea *`, and a `const` local pointer to the member did nothing. The
   same change fixed the register allocation of the loop in `field/camera/camera_scene_area.c` that calls them. A `void *` parameter
   copied to a typed local needs the `const` on the `void *` itself: `field/event/event_proc_link.c`'s `FieldAppCall_CreateMailParam`
-  and `script_evo` matched once `FieldProcLink`'s `createParam` and every callback in its table took
+  and `ScriptEvolution` matched once `FieldProcLink`'s `createParam` and every callback in its table took
   `const void *previousParam`, while `const PokemonListParam *partyParam = previousParam;` alone did nothing. Through a wrapper
   whose whole body is a `static inline`, only the wrapper's own parameter counts: `CreateMysteryGiftPokemon` matched with
   `const MysteryGift *gift`, though `Mystery_CreateGiftPokemon`, which it returns, already took one. Since `const`

@@ -102,7 +102,7 @@ struct JoinAvenueSystem {
     // The avenue's ranks: the popularity they need and the shops they bring
     JoinAvenueBinary *ranks;
     JoinAvenueBinary *positionOffsets;
-    // The shops' raffles, which join_ave_raffle_shop draws from
+    // The shops' raffles, which JoinAvenueRaffleShop draws from
     JoinAvenueBinary *raffles;
     // The texts of a trainer type, by column
     JoinAvenueBinary *texts;

@@ -1072,7 +1072,7 @@ static void GymHumilau_PlaySplash(HumilauGymRideEvent *ev, int kind) {
 
         VEC_Subtract(&FieldExpObj_GetActorMatrixPtr(expObj, 0, ev->hitPlatform)->translation, &platform->translation,
                      &half);
-        vecfx_div(&half, FX32_CONST(2), &half);
+        VecFxDivide(&half, FX32_CONST(2), &half);
         VEC_Add(&platform->translation, &half, &splash->translation);
         splash->translation.y = PLATFORM_Y;
         break;

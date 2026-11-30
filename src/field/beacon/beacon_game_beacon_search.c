@@ -27,9 +27,9 @@ typedef struct {
     u8 parentalControl : 1;
     u8 isDSi : 1;
     u8 inResearchOrMission : 1;
-    u8 unk3_1 : 1;
+    u8 unk31 : 1;
     u8 lidOpen : 1;
-    u8 unk3_3 : 5;
+    u8 unk33 : 5;
     u32 trainerId;
     GameBeacon data;
 } BeaconSearchBeacon;
@@ -319,7 +319,7 @@ static void GameBeaconSearch_SetupBeacon(BeaconSearchBeacon *beacon, GameData *g
     beacon->trainerId = getIDAsUInt(GetGameDataPlayerInfo(gameData));
     beacon->isDSi = OS_IsRunOnTwl();
     beacon->parentalControl = FALSE;
-    beacon->unk3_1 = TRUE;
+    beacon->unk31 = TRUE;
     if (PAD_DetectFold() == FALSE) {
         lidOpen = TRUE;
     }

@@ -99,7 +99,7 @@ struct BattleMoveEffectState {
     u8 enabled : 1;
     // Set once ServerControl_PutMoveAnimation has queued the animation
     u8 animShown : 1;
-    u8 unk05_2 : 6;
+    u8 unk052 : 6;
 };
 
 // How many times a move hits, and how its hits are checked
@@ -407,7 +407,7 @@ struct BattleHandlerSetStatusParam {
     u8 setSpecialAttack : 1;
     u8 setSpecialDefense : 1;
     u8 setSpeed : 1;
-    u8 unk0f_5 : 3;
+    u8 unk0f5 : 3;
     BattleHandlerString string;
 };
 

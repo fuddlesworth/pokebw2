@@ -218,7 +218,7 @@ u16 JoinAvenueData_RaffleShopItem(JoinAvenuePersonData *data, JoinAvenueBinary *
     u32 row = JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, 0));
     if (value < JoinAvenueBinary_Get(ranks, row, 8)) {
         u16 shopRow = JoinAvenueBinary_Get(ranks, row, 7);
-        u32 prize = join_ave_raffle_shop(raffles, shopRow,
+        u32 prize = JoinAvenueRaffleShop(raffles, shopRow,
                                          JoinAvenueData_Roll(data, 1, JoinAvenueBinary_Get(raffles, shopRow, 0)));
         if (prize != JOIN_AVENUE_RAFFLE_NO_PRIZE) {
             return JoinAvenueBinary_Get(raffles, shopRow, prize * 2 + 3);

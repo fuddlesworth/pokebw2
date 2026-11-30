@@ -24,13 +24,13 @@ BattleRecorderPokemonSearch *BattleRecorderPokemonSearch_Init(PokemonDexSave *po
                                                               BattleRecorderFade *fade,
                                                               BattleRecorderBallEffect *ballMain,
                                                               BattleRecorderBallEffect *ballSub, HeapID heapId);
-void BattleRecorderPokemonSearch_Exit(BattleRecorderPokemonSearch *p_work);
-void BattleRecorderPokemonSearch_Main(BattleRecorderPokemonSearch *p_work);
+void BattleRecorderPokemonSearch_Exit(BattleRecorderPokemonSearch *work);
+void BattleRecorderPokemonSearch_Main(BattleRecorderPokemonSearch *work);
 // TRUE once its text is printed
-BOOL BattleRecorderPokemonSearch_PrintMain(BattleRecorderPokemonSearch *p_work);
-void BattleRecorderPokemonSearch_StartUp(BattleRecorderPokemonSearch *p_work);
-void BattleRecorderPokemonSearch_CleanUp(BattleRecorderPokemonSearch *p_work);
+BOOL BattleRecorderPokemonSearch_PrintMain(BattleRecorderPokemonSearch *work);
+void BattleRecorderPokemonSearch_StartUp(BattleRecorderPokemonSearch *work);
+void BattleRecorderPokemonSearch_CleanUp(BattleRecorderPokemonSearch *work);
 // A BR_POKESEARCH_SELECT_*, with the species in species once one is decided
-u32 BattleRecorderPokemonSearch_GetSelect(const BattleRecorderPokemonSearch *cp_work, u16 *species);
+u32 BattleRecorderPokemonSearch_GetSelect(const BattleRecorderPokemonSearch *work, u16 *species);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_POKEMON_SEARCH_H

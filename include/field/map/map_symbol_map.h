@@ -16,10 +16,10 @@ typedef struct {
     // How far the forest has grown and its trees' group, which pick its map
     u32 deepestArea : 4;
     u32 group : 4;
-    u32 unk50_14 : 4;
+    u32 unk5014 : 4;
     // The area of the forest the player is in, whose Pokémon these are
     u32 area : 6;
-    u32 unk50_24 : 8;
+    u32 unk5024 : 8;
 } SymbolMapList;
 
 BOOL SymbolMap_ToggleKeepPokemon(AreaNPCSave *npcData, u32 index);

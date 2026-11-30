@@ -40,7 +40,7 @@ typedef struct {
     union {
         u8 unk34[0xc];
         struct {
-            u8 unk34_0[8];
+            u8 unk340[8];
             void (*callback)(int code, int param, void *work);
         } wifiError;
     } wifiHooks;

@@ -16,7 +16,7 @@ struct SaveDataTable {
     u32 table_max;
     u32 footerSize;
     // Every block, with its footer and alignment, and the save's footer and extra data
-    u32 total_size;
+    u32 totalSize;
     u32 savearea_size;
     SaveBlockInfo *blocks;
     u32 extraSize;
@@ -85,10 +85,10 @@ static void SaveData_BuildTable(SaveDataTable *svdt, u32 blockFooterSize) {
         size = blockFooterSize + block->size;
         offset += size + ((u8)size != 0 ? 0x100 - (u8)size : 0);
     }
-    svdt->total_size = svdt->footerSize + (offset + svdt->extraSize);
+    svdt->totalSize = svdt->footerSize + (offset + svdt->extraSize);
     // clang-format off
-    GFL_ASSERT_MESSAGE(svdt->total_size <= svdt->savearea_size, "SaveDataSize=0x%08xbytes, SaveAreaSize=0x%08xbytes",
-        svdt->total_size, svdt->savearea_size);
+    GFL_ASSERT_MESSAGE(svdt->totalSize <= svdt->savearea_size, "SaveDataSize=0x%08xbytes, SaveAreaSize=0x%08xbytes",
+        svdt->totalSize, svdt->savearea_size);
     // clang-format on
 }
 
@@ -107,5 +107,5 @@ u32 getSaveSize(SaveDataTable *svdt) {
 }
 
 u32 GetSaveDataSize(SaveDataTable *svdt) {
-    return svdt->total_size;
+    return svdt->totalSize;
 }

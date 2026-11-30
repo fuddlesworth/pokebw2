@@ -32,22 +32,22 @@ enum {
 };
 
 BattleRecorderFade *BattleRecorderFade_Init(HeapID heapId);
-void BattleRecorderFade_Exit(BattleRecorderFade *p_work);
-void BattleRecorderFade_Main(BattleRecorderFade *p_work);
-void BattleRecorderFade_StartFade(BattleRecorderFade *p_work, u32 type, u32 display, u32 dir);
+void BattleRecorderFade_Exit(BattleRecorderFade *work);
+void BattleRecorderFade_Main(BattleRecorderFade *work);
+void BattleRecorderFade_StartFade(BattleRecorderFade *work, u32 type, u32 display, u32 dir);
 // sync is the master brightness's frames per step, or the steps of the alpha and palette fades, 16 / the fade
 // update frequency if 0
-void BattleRecorderFade_StartFadeEx(BattleRecorderFade *p_work, u32 type, u32 display, u32 dir, u32 sync);
-BOOL BattleRecorderFade_IsEnd(const BattleRecorderFade *cp_work);
+void BattleRecorderFade_StartFadeEx(BattleRecorderFade *work, u32 type, u32 display, u32 dir, u32 sync);
+BOOL BattleRecorderFade_IsEnd(const BattleRecorderFade *work);
 // Copies the palettes in VRAM to the fade's buffers
-void BattleRecorderFade_LoadPltt(BattleRecorderFade *p_work);
-void BattleRecorderFade_SetColor(BattleRecorderFade *p_work, u16 color);
+void BattleRecorderFade_LoadPltt(BattleRecorderFade *work);
+void BattleRecorderFade_SetColor(BattleRecorderFade *work, u16 color);
 // Sets the screens' palettes to the color
-void BattleRecorderFade_FillColor(BattleRecorderFade *p_work, u32 display);
+void BattleRecorderFade_FillColor(BattleRecorderFade *work, u32 display);
 // Sets the alpha of the screens' BGs, hiding them at 0
-void BattleRecorderFade_SetAlpha(BattleRecorderFade *p_work, u32 display, u32 ev);
+void BattleRecorderFade_SetAlpha(BattleRecorderFade *work, u32 display, u32 ev);
 // Loads a palette into one of the fade's PaletteFade buffers
-void BattleRecorderFade_LoadPlttArc(BattleRecorderFade *p_work, ArcTool *handle, u32 fileId, u32 buffer, u32 offset,
+void BattleRecorderFade_LoadPlttArc(BattleRecorderFade *work, ArcTool *handle, u32 fileId, u32 buffer, u32 offset,
                                     u32 size, HeapID heapId);
 
 // PLTT-only override: sub BG palettes 12 and 13 fade to white.

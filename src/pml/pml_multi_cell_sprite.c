@@ -133,7 +133,7 @@ struct MultiCellSprite {
     u32 ortho : 1;
     // Draws the cells from the last, and the second quads after the first
     u32 reverse : 1;
-    u32 unk140_31 : 1;
+    u32 unk14031 : 1;
     // Set as the animation ends, to restart it at the next update
     u32 restart : 1;
     // Its slot in the system
@@ -493,7 +493,7 @@ static void MultiCellSprite_DrawQuad(MultiCellSpriteSystem *system, MultiCellSpr
 
     shadowAlpha = multiCellSprite->shadowAlpha == MULTI_CELL_SPRITE_SHADOW_ALPHA_HALF ? multiCellSprite->alpha / 2
                                                                                       : multiCellSprite->shadowAlpha;
-    if (multiCellSprite->alpha == MULTI_CELL_SPRITE_ALPHA_MAX || multiCellSprite->unk140_31) {
+    if (multiCellSprite->alpha == MULTI_CELL_SPRITE_ALPHA_MAX || multiCellSprite->unk14031) {
         polygonId = 0;
     } else {
         polygonId = node;

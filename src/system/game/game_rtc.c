@@ -19,7 +19,7 @@ static const u8 LIGHT_CHANGE_HOURS[SEASON_COUNT][DAY_PERIOD_COUNT] = {
 
 // The period of each hour, by season
 // clang-format off
-static const u8 day_part[SEASON_COUNT][24] = {
+static const u8 sDayPart[SEASON_COUNT][24] = {
     {
         DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MIDNIGHT,
         DAY_PERIOD_MIDNIGHT, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING, DAY_PERIOD_MORNING,
@@ -64,7 +64,7 @@ u16 GetRealTimeDayPeriod(int season) {
 }
 
 u16 GetDayPeriod(int season, u32 hour) {
-    return day_part[season][hour];
+    return sDayPart[season][hour];
 }
 
 u8 GetLightChangeHoursForSeasons(u32 season, u32 period) {

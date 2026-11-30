@@ -1,6 +1,6 @@
 // The ROM names this file scrcmd_pokemon.c.
-// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0). swan gives wifi_location, stats_list and
-// iv_set one byte after each table, and calls iv_set's second column iv_val
+// Names from swan (https://github.com/ds-pokemon-hacking/swan, GPL-3.0). swan gives sWifiLocation, sStatsList and
+// sIVSet one byte after each table, and calls sIVSet's second column iv_val
 #include "types.h"
 #include "constants/places.h"
 #include "constants/pokemon.h"
@@ -717,14 +717,14 @@ BOOL ScriptCommand_Pokemon_MoveReminderCheckPkm(VM *vm, FieldScriptEnv *env) {
 
 // The place ScriptCommand_Pokemon_PokemonPartyIsFromWhiteForest checks the egg location against, by the index the
 // script gives
-static const u16 wifi_location[1] = { PLACE_WHITE_FOREST };
+static const u16 sWifiLocation[1] = { PLACE_WHITE_FOREST };
 
 BOOL ScriptCommand_Pokemon_PokemonPartyIsFromWhiteForest(VM *vm, FieldScriptEnv *env) {
     u16 *result = ScriptReadVar(vm, env);
     u16 index = ScriptReadAny(vm, env);
     u16 city = ScriptReadAny(vm, env);
     u16 eggLocation = GetScriptPokemonStat(env, index, PKM_PARAM_EGG_LOCATION);
-    if (eggLocation == wifi_location[city]) {
+    if (eggLocation == sWifiLocation[city]) {
         *result = TRUE;
     } else {
         *result = FALSE;
@@ -757,7 +757,7 @@ typedef struct {
     u16 max;
 } ScriptPokemonIVLimit;
 
-static const ScriptPokemonIVLimit iv_set[6] = {
+static const ScriptPokemonIVLimit sIVSet[6] = {
     { PKM_PARAM_IV_HP, 31 },    { PKM_PARAM_IV_ATTACK, 31 },    { PKM_PARAM_IV_DEFENSE, 31 },
     { PKM_PARAM_IV_SPEED, 31 }, { PKM_PARAM_IV_SP_ATTACK, 31 }, { PKM_PARAM_IV_SP_DEFENSE, 31 },
 };
@@ -769,8 +769,8 @@ BOOL ScriptCommand_Pokemon_PokemonPartySetIV(VM *vm, FieldScriptEnv *env) {
     u32 i;
 
     for (i = 0; i < 6; i++) {
-        if (param == iv_set[i].param) {
-            if (value <= iv_set[i].max) {
+        if (param == sIVSet[i].param) {
+            if (value <= sIVSet[i].max) {
                 PartyPkm *pkm;
                 if (CheckGetPartyPokemon(env, index, &pkm) == TRUE) {
                     PokemonParty_SetParam(pkm, param, value);
@@ -784,7 +784,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartySetIV(VM *vm, FieldScriptEnv *env) {
 }
 
 // The parameters ScriptCommand_Pokemon_PokemonPartyGetParam may read
-static const u8 stats_list[20] = {
+static const u8 sStatsList[20] = {
     PKM_PARAM_SPECIES,   PKM_PARAM_ITEM,      PKM_PARAM_ABILITY,    PKM_PARAM_REGION,       PKM_PARAM_FATEFUL_ENCOUNTER,
     PKM_PARAM_SEX,       PKM_PARAM_FORM,      PKM_PARAM_NATURE,     PKM_PARAM_IS_NICKNAMED, PKM_PARAM_ORIGIN_GAME,
     PKM_PARAM_MET_LEVEL, PKM_PARAM_OT_GENDER, PKM_PARAM_LEVEL,      PKM_PARAM_ATTACK,       PKM_PARAM_DEFENSE,
@@ -798,7 +798,7 @@ BOOL ScriptCommand_Pokemon_PokemonPartyGetParam(VM *vm, FieldScriptEnv *env) {
     u32 i;
 
     for (i = 0; i < 20; i++) {
-        if (param == stats_list[i]) {
+        if (param == sStatsList[i]) {
             *result = GetScriptPokemonStat(env, index, param);
             return FALSE;
         }

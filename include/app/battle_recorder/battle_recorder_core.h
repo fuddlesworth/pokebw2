@@ -197,7 +197,7 @@ typedef struct {
     BattleRecorderResource *res;
     BattleRecorderProcSystem *procSystem;
     BattleRecorderNet *net;
-    BattleRecorderOutlineData *p_outline;
+    BattleRecorderOutlineData *outline;
     // What BATTLE_RECORDER_BATTLE_VIDEO_RANK_MODE_SEARCH searches for
     BattleRecorderNetVideoSearchData search;
     // Where the list was scrolled to, kept while a video of it is shown

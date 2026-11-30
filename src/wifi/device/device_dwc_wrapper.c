@@ -84,7 +84,7 @@ typedef struct {
     void *connectWork;
     DWCRapRequestFunc requestFunction;
     void (*kickFunction)(int code);
-    char randommatch_query[_MATCHSTRINGNUM];
+    char randommatchQuery[_MATCHSTRINGNUM];
     // What the library says of each friend, and the data they share about where they are
     u8 friendStatus[DWCRAP_FRIEND_MAX];
     char friendStatusData[DWCRAP_FRIEND_MAX][MYDWC_STATUS_DATA_SIZE_MAX];
@@ -335,21 +335,21 @@ BOOL DWCRap_StartMatch(const char *key, int numEntry, BOOL useQuery, int unused)
     DWCRap_FreeRecvBuffers();
     ret = DWC_AddMatchKeyString(0, "a", key);
     GFL_ASSERT(ret!=0);
-    MI_CpuFill8(_dWork->randommatch_query, 0, _MATCHSTRINGNUM);
-    sprintf(_dWork->randommatch_query, sQueryFormat, "a", key);
+    MI_CpuFill8(_dWork->randommatchQuery, 0, _MATCHSTRINGNUM);
+    sprintf(_dWork->randommatchQuery, sQueryFormat, "a", key);
     // GFL_ASSERT written out: the game prints the names this code had before, for GFL_STD_StringLen (GFL_STD_StrLen)
-    if (!(GFL_STD_StringLen((const char*)_dWork->randommatch_query) < _MATCHSTRINGNUM)) {
+    if (!(GFL_STD_StringLen((const char*)_dWork->randommatchQuery) < _MATCHSTRINGNUM)) {
         GFL_DebugAssertFail("", 0, "GFL_STD_StrLen((const char*)_dWork->randommatch_query) < _MATCHSTRINGNUM");
     }
     if (useQuery) {
-        DWC_AddMatchKeyString(1, _dWork->randommatch_query, _dWork->randommatch_query);
+        DWC_AddMatchKeyString(1, _dWork->randommatchQuery, _dWork->randommatchQuery);
     }
     for (i = 0; i < numEntry; i++) {
         DWCRap_AllocRecvBuffer(i);
     }
     DWCRap_SetState(DWCRAP_STATE_MATCHING);
     _dWork->maxPlayers = numEntry;
-    if (!DWC_ConnectToAnybodyAsync(2, numEntry, _dWork->randommatch_query, DWCRap_MatchedCallback, GFL_NetGetWork(),
+    if (!DWC_ConnectToAnybodyAsync(2, numEntry, _dWork->randommatchQuery, DWCRap_MatchedCallback, GFL_NetGetWork(),
                              DWCRap_NewClientCallback, GFL_NetGetWork(), DWCRap_EvalCallback, GFL_NetGetWork(),
                              DWCRap_AttemptCallback, &_dWork->connectResult, GFL_NetGetWork())) {
         return FALSE;

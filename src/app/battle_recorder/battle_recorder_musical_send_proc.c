@@ -53,13 +53,14 @@ typedef struct {
 static BOOL BattleRecorderMusicalSend_ProcInit(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderMusicalSend_ProcMain(GameProc *proc, u32 *state, void *param, void *work);
 static BOOL BattleRecorderMusicalSend_ProcExit(GameProc *proc, u32 *state, void *param, void *work);
-static void BattleRecorderMusicalSend_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                     void *p_work_adrs);
-static void BattleRecorderMusicalSend_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                     void *p_work_adrs);
-static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                    void *p_work_adrs);
-static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+static void BattleRecorderMusicalSend_SequenceFadeIn(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                     void *workAddress);
+static void BattleRecorderMusicalSend_SequenceReturn(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                     void *workAddress);
+static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                    void *workAddress);
+static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                   void *workAddress);
 static void BattleRecorderMusicalSend_CreatePhoto(BattleRecorderMusicalSendWork *work,
                                                   BattleRecorderMusicalSendProcParam *param);
 static void BattleRecorderMusicalSend_DeletePhoto(BattleRecorderMusicalSendWork *work,
@@ -157,51 +158,51 @@ static BOOL BattleRecorderMusicalSend_ProcMain(GameProc *proc, u32 *state, void 
 }
 
 // Fades in, then waits for a button
-static void BattleRecorderMusicalSend_SequenceFadeIn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                     void *p_work_adrs) {
+static void BattleRecorderMusicalSend_SequenceFadeIn(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                     void *workAddress) {
     enum {
         SEQUENCE_FADEIN_START,
         SEQUENCE_FADEIN_WAIT,
         SEQUENCE_NEXT,
     };
-    BattleRecorderMusicalSendWork *work = p_work_adrs;
+    BattleRecorderMusicalSendWork *work = workAddress;
 
-    switch (*p_sequence) {
+    switch (*sequence) {
     case SEQUENCE_FADEIN_START:
         BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
-        *p_sequence = SEQUENCE_FADEIN_WAIT;
+        *sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
         if (BattleRecorderFade_IsEnd(work->param->fade)) {
-            *p_sequence = SEQUENCE_NEXT;
+            *sequence = SEQUENCE_NEXT;
         }
         break;
     case SEQUENCE_NEXT:
-        BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalSend_SequenceTouch);
+        BattleRecorderSequence_SetNext(sequenceWork, BattleRecorderMusicalSend_SequenceTouch);
         break;
     }
 }
 
 // Fades out and goes back to the menu
-static void BattleRecorderMusicalSend_SequenceReturn(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                     void *p_work_adrs) {
+static void BattleRecorderMusicalSend_SequenceReturn(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                     void *workAddress) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
         SEQUENCE_END,
     };
-    BattleRecorderMusicalSendWork *work = p_work_adrs;
+    BattleRecorderMusicalSendWork *work = workAddress;
 
-    switch (*p_sequence) {
+    switch (*sequence) {
     case SEQUENCE_FADEOUT_START:
         BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
-        *p_sequence = SEQUENCE_FADEOUT_WAIT;
+        *sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
         if (BattleRecorderFade_IsEnd(work->param->fade)) {
-            *p_sequence = SEQUENCE_END;
+            *sequence = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
@@ -212,9 +213,9 @@ static void BattleRecorderMusicalSend_SequenceReturn(BattleRecorderSequence *p_s
 }
 
 // Waits for the player to touch a button
-static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                    void *p_work_adrs) {
-    BattleRecorderMusicalSendWork *work = p_work_adrs;
+static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                    void *workAddress) {
+    BattleRecorderMusicalSendWork *work = workAddress;
     u32 x;
     u32 y;
 
@@ -227,7 +228,7 @@ static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *p_se
             BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
             work->param->isSend = FALSE;
-            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalSend_SequenceReturn);
+            BattleRecorderSequence_SetNext(sequenceWork, BattleRecorderMusicalSend_SequenceReturn);
         }
         if (BattleRecorderButton_GetTrg(work->button[BUTTON_SEND], x, y)) {
             BattleRecorderPoint pos;
@@ -237,14 +238,14 @@ static void BattleRecorderMusicalSend_SequenceTouch(BattleRecorderSequence *p_se
             BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
             work->param->isSend = TRUE;
-            BattleRecorderSequence_SetNext(p_seqwk, BattleRecorderMusicalSend_SequenceSend);
+            BattleRecorderSequence_SetNext(sequenceWork, BattleRecorderMusicalSend_SequenceSend);
         }
     }
 }
 
 // Sends the photo, shows the result and goes back to the menu
-static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seqwk, u32 *p_sequence,
-                                                   void *p_work_adrs) {
+static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *sequenceWork, u32 *sequence,
+                                                   void *workAddress) {
     enum {
         SEQUENCE_FADEOUT_START,
         SEQUENCE_FADEOUT_WAIT,
@@ -259,17 +260,17 @@ static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seq
         SEQUENCE_END_FADEOUT_WAIT,
         SEQUENCE_END,
     };
-    BattleRecorderMusicalSendWork *work = p_work_adrs;
+    BattleRecorderMusicalSendWork *work = workAddress;
 
-    switch (*p_sequence) {
+    switch (*sequence) {
     case SEQUENCE_FADEOUT_START:
         BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
-        *p_sequence = SEQUENCE_FADEOUT_WAIT;
+        *sequence = SEQUENCE_FADEOUT_WAIT;
         break;
     case SEQUENCE_FADEOUT_WAIT:
         if (BattleRecorderFade_IsEnd(work->param->fade)) {
-            *p_sequence = SEQUENCE_CHANGE_SCREEN;
+            *sequence = SEQUENCE_CHANGE_SCREEN;
         }
         break;
     case SEQUENCE_CHANGE_SCREEN: {
@@ -283,17 +284,17 @@ static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seq
         pos.y = 0x60;
         BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_ROT,
                                        &pos);
-        *p_sequence = SEQUENCE_FADEIN_START;
+        *sequence = SEQUENCE_FADEIN_START;
         break;
     }
     case SEQUENCE_FADEIN_START:
         BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_MASTER_BRIGHT_AND_ALPHA,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_IN);
-        *p_sequence = SEQUENCE_FADEIN_WAIT;
+        *sequence = SEQUENCE_FADEIN_WAIT;
         break;
     case SEQUENCE_FADEIN_WAIT:
         if (BattleRecorderFade_IsEnd(work->param->fade)) {
-            *p_sequence = SEQUENCE_SEND_START;
+            *sequence = SEQUENCE_SEND_START;
         }
         break;
     case SEQUENCE_SEND_START: {
@@ -303,7 +304,7 @@ static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seq
         req.data = work->shot;
         BattleRecorderNet_StartRequest(work->param->net, BATTLE_RECORDER_NET_REQUEST_UPLOAD_MUSICAL_SHOT, &req);
         work->cnt = 0;
-        *p_sequence = SEQUENCE_SEND_WAIT;
+        *sequence = SEQUENCE_SEND_WAIT;
         break;
     }
     case SEQUENCE_SEND_WAIT:
@@ -312,17 +313,17 @@ static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seq
         if (BattleRecorderNet_IsRequestEnd(work->param->net) && work->cnt > 96) {
             BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_MAIN], BATTLE_RECORDER_BALL_EFFECT_NONE,
                                            NULL);
-            *p_sequence = SEQUENCE_RESULT;
+            *sequence = SEQUENCE_RESULT;
         }
         break;
     case SEQUENCE_RESULT: {
         u32 messageID;
 
         if (!BattleRecorderNet_GetResultMessage(work->param->net, &messageID)) {
-            *p_sequence = SEQUENCE_END_FADEOUT_START;
+            *sequence = SEQUENCE_END_FADEOUT_START;
         } else {
             BattleRecorderText_Print(work->text, work->param->res, messageID);
-            *p_sequence = SEQUENCE_TOUCH_WAIT;
+            *sequence = SEQUENCE_TOUCH_WAIT;
         }
         break;
     }
@@ -338,21 +339,21 @@ static void BattleRecorderMusicalSend_SequenceSend(BattleRecorderSequence *p_seq
             BattleRecorderBallEffect_Start(work->ballEffect[CELL_ACTOR_SURFACE_SUB], BATTLE_RECORDER_BALL_EFFECT_SPREAD,
                                            &pos);
             GFL_SoundSEPlay(SEQ_SE_BREC_06);
-            *p_sequence = SEQUENCE_END_FADEOUT_START;
+            *sequence = SEQUENCE_END_FADEOUT_START;
         }
         break;
     case SEQUENCE_END_FADEOUT_START:
         BattleRecorderFade_StartFade(work->param->fade, BATTLE_RECORDER_FADE_TYPE_ALPHA_BG012,
                                      BATTLE_RECORDER_FADE_DISPLAY_BOTH, BATTLE_RECORDER_FADE_DIRECTION_OUT);
-        *p_sequence = SEQUENCE_END_FADEOUT_WAIT;
+        *sequence = SEQUENCE_END_FADEOUT_WAIT;
         break;
     case SEQUENCE_END_FADEOUT_WAIT:
         if (BattleRecorderFade_IsEnd(work->param->fade)) {
-            *p_sequence = SEQUENCE_END;
+            *sequence = SEQUENCE_END;
         }
         break;
     case SEQUENCE_END:
-        BattleRecorderSequence_End(p_seqwk);
+        BattleRecorderSequence_End(sequenceWork);
         BattleRecorderProcSystem_Pop(work->param->procSystem);
         break;
     }

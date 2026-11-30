@@ -532,7 +532,7 @@ static void MusicalEvent_TakeShot(MusicalEventWork *work) {
     str = MusicalEvent_GetProgramTitle(work, HEAPID_GAME_EVENT);
     GFL_StringBufStoreString(str, shot->title, 0x25);
     GFL_StringBufFree(str);
-    shot->unk0_29 = 0;
+    shot->unk029 = 0;
     shot->unk1AE = 23;
     shot->unk1AF = 1;
     shot->player = work->playerPosition;

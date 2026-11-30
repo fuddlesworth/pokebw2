@@ -94,7 +94,7 @@ BOOL GdsWrapper_Init(GdsWrapperWork *gdsrap, const GdsWrapperInit *init) {
     gdsrap->callbacks = init->callbacks;
     gdsrap->lastStatus = -1;
     gdsrap->sendRequest = POKE_NET_GDS_REQCODE_LAST;
-    gdsrap->recv_wait_request = POKE_NET_GDS_REQCODE_LAST;
+    gdsrap->recvWaitRequest = POKE_NET_GDS_REQCODE_LAST;
 
     gdsrap->response = GFL_HeapAllocate(init->heapId, POKE_NET_GDS_GetResponseMaxSize(POKE_NET_GDS_REQCODE_ADMIN),
                                         FALSE, "gds_rap.c", 132);
@@ -180,21 +180,20 @@ BOOL GdsWrapper_SendBattleVideoUpload(GdsWrapperWork *gdsrap, GdsProfile *profil
     return TRUE;
 }
 
-BOOL GdsWrapper_SendBattleVideoSearch(GdsWrapperWork *gdsrap, u16 species, u32 search_mode_number, u8 country,
-                                      u8 area) {
+BOOL GdsWrapper_SendBattleVideoSearch(GdsWrapperWork *gdsrap, u16 species, u32 searchModeNumber, u8 country, u8 area) {
     if (GdsWrapper_IsIdle(gdsrap) == FALSE) {
         return FALSE;
     }
     // GFL_ASSERT written out: the game prints the names this code had before, for BattleModeBitTable
     // (BattleModeBitTbl), search_mode_number (search_mode_no)
-    if (!(search_mode_number < NELEMS(BattleModeBitTable))) {
+    if (!(searchModeNumber < NELEMS(BattleModeBitTable))) {
         GFL_DebugAssertFail("", 0, "search_mode_no < NELEMS(BattleModeBitTbl)");
     }
 
     MI_CpuFill8(&gdsrap->send.condition, 0, sizeof(POKE_NET_GDS_BATTLEDATA_SEARCHCONDITION));
     gdsrap->send.condition.MonsNo = species;
-    gdsrap->send.condition.BattleMode = BattleModeBitTable[search_mode_number].mode;
-    gdsrap->send.condition.BattleModeMask = BattleModeBitTable[search_mode_number].mask;
+    gdsrap->send.condition.BattleMode = BattleModeBitTable[searchModeNumber].mode;
+    gdsrap->send.condition.BattleModeMask = BattleModeBitTable[searchModeNumber].mask;
     gdsrap->send.condition.Country = country;
     gdsrap->send.condition.Area = area;
     gdsrap->send.condition.ServerVersion = BATTLE_RECORD_VERSION;
@@ -291,7 +290,7 @@ BOOL GdsWrapper_Main(GdsWrapperWork *gdsrap) {
                     gdsrap->sub.callback = NULL;
                 }
                 MI_CpuFill8(&gdsrap->sub, 0, sizeof(GdsWrapperSubProc));
-                gdsrap->recv_wait_request = POKE_NET_GDS_REQCODE_LAST;
+                gdsrap->recvWaitRequest = POKE_NET_GDS_REQCODE_LAST;
             }
         }
     }
@@ -467,14 +466,14 @@ static BOOL GdsWrapper_MainSend(GdsWrapperWork *gdsrap, BOOL *checkError) {
     }
 
     if (result == TRUE) {
-        gdsrap->recv_wait_request = gdsrap->sendRequest;
+        gdsrap->recvWaitRequest = gdsrap->sendRequest;
     }
     return result;
 }
 
 // Watches the library's status while an answer is waited for: the answer, an abort or an error ends the request
 static BOOL GdsWrapper_MainRecv(GdsWrapperWork *gdsrap) {
-    if (gdsrap->recv_wait_request == POKE_NET_GDS_REQCODE_LAST) {
+    if (gdsrap->recvWaitRequest == POKE_NET_GDS_REQCODE_LAST) {
         return TRUE;
     }
 
@@ -602,7 +601,7 @@ static BOOL GdsWrapper_RecvResponse(GdsWrapperWork *gdsrap) {
 
     POKE_NET_GDS_GetResponseSize();
     // GFL_ASSERT written out: the game prints the names this code had before, for recv_wait_request (recv_wait_req)
-    if (!(gdsrap->recv_wait_request == res->ReqCode)) {
+    if (!(gdsrap->recvWaitRequest == res->ReqCode)) {
         GFL_DebugAssertFail("", 0, "gdsrap->recv_wait_req == res->ReqCode");
     }
 
@@ -660,7 +659,7 @@ void GdsWrapper_ClearResult(GdsWrapperWork *gdsrap) {
 }
 
 BOOL GdsWrapper_IsIdle(GdsWrapperWork *gdsrap) {
-    if (gdsrap->sendRequest == POKE_NET_GDS_REQCODE_LAST && gdsrap->recv_wait_request == POKE_NET_GDS_REQCODE_LAST) {
+    if (gdsrap->sendRequest == POKE_NET_GDS_REQCODE_LAST && gdsrap->recvWaitRequest == POKE_NET_GDS_REQCODE_LAST) {
         return TRUE;
     }
     return FALSE;

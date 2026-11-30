@@ -148,9 +148,9 @@ typedef struct {
     u8 id[4];
     EasyChatData message;
     // The server's flags byte, whose bit 1 is the gender; the rest stays unnamed
-    u8 unk20_0 : 1;
+    u8 unk200 : 1;
     u8 female : 1;
-    u8 unk20_2 : 6;
+    u8 unk202 : 6;
     u8 padding;
 } BSubwayWifiLeader;
 

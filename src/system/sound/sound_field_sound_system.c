@@ -152,7 +152,7 @@ static const u8 FIELD_SOUND_COMMAND_ALLOWS_SUCCESSOR[FIELD_SOUND_COMMAND_MAX][FI
 };
 
 // The sequences that may play while the sound thread loads, when their data is in memory
-static const u16 song_list[] = {
+static const u16 sSongList[] = {
     SEQ_SE_MESSAGE,  SEQ_SE_SELECT1, SEQ_SE_SELECT2, SEQ_SE_SELECT4, SEQ_SE_DECIDE1, SEQ_SE_DECIDE2, SEQ_SE_DECIDE3,
     SEQ_SE_CANCEL1,  SEQ_SE_CANCEL2, SEQ_SE_CANCEL3, SEQ_SE_OPEN1,   SEQ_SE_CLOSE1,  SEQ_SE_BEEP,    SEQ_SE_DANSA,
     SEQ_SE_WALL_HIT, SEQ_SE_BICYCLE, SEQ_SE_FLD_07,  SEQ_SE_FLD_08,  SEQ_SE_FLD_09,  SEQ_SE_FLD_10,  SEQ_SE_FLD_11,
@@ -455,8 +455,8 @@ void FieldSound_ResumeAmbience(FieldSound *fieldSound, u32 flags) {
 static BOOL FieldSound_IsSongListed(u32 seq) {
     u32 i;
 
-    for (i = 0; i < NELEMS(song_list); i++) {
-        if (seq == song_list[i]) {
+    for (i = 0; i < NELEMS(sSongList); i++) {
+        if (seq == sSongList[i]) {
             return TRUE;
         }
     }

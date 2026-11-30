@@ -90,7 +90,7 @@ struct SaveData {
     u32 comparePosition;
 };
 
-static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwk_size, BOOL init);
+static SaveData *SaveData_Init(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwkSize, BOOL init);
 static u16 SaveData_CalculationBlockCrcsCrc(SaveData *sv, u8 *data);
 static u32 SaveData_GetCopyOffset(SaveData *sv, u32 copy);
 static u16 *SaveData_GetBlockCrcs(SaveData *sv);
@@ -106,7 +106,7 @@ static u16 SaveData_WriteFooterLastByte(SaveData *sv, u32 copy);
 static void SaveData_BeginSave(SaveData *sv, BOOL blockSleep);
 static void SaveData_CompareWithCard(SaveData *sv, u32 *changed, u32 *total);
 static u32 SaveData_CompareBlock(SaveData *sv, u32 gmdataid, u32 copy, u32 *remaining, u32 *frameSize, u32 *pos,
-                                 BOOL *next_frame);
+                                 BOOL *nextFrame);
 static u16 SaveData_WriteBlock(SaveData *sv, u32 gmdataid, u32 copy, u32 pass);
 static u16 SaveData_WriteBlockCrcs(SaveData *sv, u32 copy);
 static u32 SaveData_SaveStepSingle(SaveData *sv, BOOL *passEnded);
@@ -181,8 +181,8 @@ SaveData *SaveData_InitMain(const SaveDataParams *params, u32 heapId) {
     return SaveData_Init(params, heapId, NULL, 0, TRUE);
 }
 
-SaveData *SaveData_InitWithBuffer(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwk_size, BOOL init) {
-    return SaveData_Init(params, heapId, buffer, svwk_size, init);
+SaveData *SaveData_InitWithBuffer(const SaveDataParams *params, u32 heapId, void *buffer, u32 svwkSize, BOOL init) {
+    return SaveData_Init(params, heapId, buffer, svwkSize, init);
 }
 
 void freeSaveBlocks(SaveData *sv) {
@@ -715,7 +715,7 @@ static void SaveData_CompareWithCard(SaveData *sv, u32 *changed, u32 *total) {
     u32 remaining;
     u32 frameSize;
     u32 pos;
-    BOOL next_frame;
+    BOOL nextFrame;
 
     GCTX_HIDBlockSleep(1);
     *changed = 0;
@@ -728,7 +728,7 @@ static void SaveData_CompareWithCard(SaveData *sv, u32 *changed, u32 *total) {
         *total += size;
         if (SaveData_GetBlockStatus(sv, i) == BLOCK_STATUS_OK) {
             do {
-                result = SaveData_CompareBlock(sv, i, SAVE_COPY_MAIN, &remaining, &frameSize, &pos, &next_frame);
+                result = SaveData_CompareBlock(sv, i, SAVE_COPY_MAIN, &remaining, &frameSize, &pos, &nextFrame);
                 if (result == 2) {
                     size = 0;
                 }
@@ -743,7 +743,7 @@ static void SaveData_CompareWithCard(SaveData *sv, u32 *changed, u32 *total) {
 // Compares a block with the card, a frame's worth at a time. Returns 0 to continue next frame, 1 if the block differs
 // and 2 if it is the same
 static u32 SaveData_CompareBlock(SaveData *sv, u32 gmdataid, u32 copy, u32 *remaining, u32 *frameSize, u32 *pos,
-                                 BOOL *next_frame) {
+                                 BOOL *nextFrame) {
     u32 offset = SaveData_GetCopyOffset(sv, copy) + getStartOffsetOfSaveBlockDataInSave(sv->table, gmdataid);
     u32 size = *remaining;
     u32 blockPos;
@@ -761,7 +761,7 @@ static u32 SaveData_CompareBlock(SaveData *sv, u32 gmdataid, u32 copy, u32 *rema
     block = SaveData_GetBlockPtr(sv, gmdataid);
     *remaining = 0;
     *pos = 0;
-    *next_frame = FALSE;
+    *nextFrame = FALSE;
     buffer = sv->compareBuffer;
     do {
         if (size > COMPARE_CHUNK_SIZE) {
@@ -773,7 +773,7 @@ static u32 SaveData_CompareBlock(SaveData *sv, u32 gmdataid, u32 copy, u32 *rema
         }
         *frameSize += chunk;
         if (*frameSize > COMPARE_SIZE_PER_FRAME) {
-            *next_frame = TRUE;
+            *nextFrame = TRUE;
             *frameSize = 0;
         }
         if (!readFlashWaitSuccess(offset, buffer, chunk, svsys->readErrorCallback)) {
@@ -784,7 +784,7 @@ static u32 SaveData_CompareBlock(SaveData *sv, u32 gmdataid, u32 copy, u32 *rema
         }
         blockPos += chunk;
         offset += chunk;
-        if (*next_frame == TRUE) {
+        if (*nextFrame == TRUE) {
             if (size == 0) {
                 return 2;
             }

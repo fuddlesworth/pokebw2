@@ -21,7 +21,7 @@ enum {
 typedef struct {
     BOOL is_use;
     void *param;
-    const BattleRecorderProcData *cp_data;
+    const BattleRecorderProcData *data;
     u32 procID;
 } BattleRecorderProcStack;
 
@@ -37,177 +37,177 @@ struct BattleRecorderProcSystem {
     BattleRecorderProcStack now;
     BattleRecorderProcStack next;
     u32 stack[BATTLE_RECORDER_PROC_SYSTEM_STACK_MAX];
-    u32 stack_number;
+    u32 stackNumber;
     BattleRecorderProcSystemRecovery *recovery;
     // Set until the first screen of a restored stack starts
     BOOL isRecovery;
 };
 
-static void BattleRecorderProcSystem_SetStack(BattleRecorderProcStack *p_stack, u32 procID,
-                                              const BattleRecorderProcData *cp_data);
-static void BattleRecorderProcSystem_ClearStack(BattleRecorderProcStack *p_stack);
+static void BattleRecorderProcSystem_SetStack(BattleRecorderProcStack *stack, u32 procID,
+                                              const BattleRecorderProcData *data);
+static void BattleRecorderProcSystem_ClearStack(BattleRecorderProcStack *stack);
 
-BattleRecorderProcSystem *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 table_max,
+BattleRecorderProcSystem *BattleRecorderProcSystem_Init(u16 procID, const BattleRecorderProcData *tbl, u16 tableMax,
                                                         void *data, BattleRecorderProcSystemRecovery *recovery,
                                                         HeapID heapId) {
-    BattleRecorderProcSystem *p_work;
+    BattleRecorderProcSystem *work;
     u32 i = 0;
 
-    p_work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderProcSystem), FALSE, "br_proc_sys.c", 119);
-    MI_CpuFill8(p_work, 0, sizeof(BattleRecorderProcSystem));
-    p_work->heapId = heapId;
-    p_work->table_max = table_max;
-    p_work->work = data;
-    p_work->tbl = tbl;
-    p_work->recovery = recovery;
-    p_work->procManager = CreateGameProcManager(heapId);
-    BattleRecorderProcSystem_ClearStack(&p_work->now);
-    BattleRecorderProcSystem_ClearStack(&p_work->next);
-    BattleRecorderProcSystem_ClearStack(&p_work->prev);
+    work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderProcSystem), FALSE, "br_proc_sys.c", 119);
+    MI_CpuFill8(work, 0, sizeof(BattleRecorderProcSystem));
+    work->heapId = heapId;
+    work->table_max = tableMax;
+    work->work = data;
+    work->tbl = tbl;
+    work->recovery = recovery;
+    work->procManager = CreateGameProcManager(heapId);
+    BattleRecorderProcSystem_ClearStack(&work->now);
+    BattleRecorderProcSystem_ClearStack(&work->next);
+    BattleRecorderProcSystem_ClearStack(&work->prev);
 
-    if (p_work->recovery->stack_number != 0) {
-        for (i = 0; i < p_work->recovery->stack_number; i++) {
-            BattleRecorderProcSystem_Push(p_work, p_work->recovery->stack[i]);
+    if (work->recovery->stackNumber != 0) {
+        for (i = 0; i < work->recovery->stackNumber; i++) {
+            BattleRecorderProcSystem_Push(work, work->recovery->stack[i]);
         }
-        MI_CpuFill8(p_work->recovery, 0, sizeof(BattleRecorderProcSystemRecovery));
-        p_work->isRecovery = TRUE;
+        MI_CpuFill8(work->recovery, 0, sizeof(BattleRecorderProcSystemRecovery));
+        work->isRecovery = TRUE;
     } else {
-        BattleRecorderProcSystem_Push(p_work, procID);
+        BattleRecorderProcSystem_Push(work, procID);
     }
-    return p_work;
+    return work;
 }
 
-void BattleRecorderProcSystem_Exit(BattleRecorderProcSystem *p_work) {
-    FreeGameProcManager(p_work->procManager);
-    GFL_HeapFree(p_work);
+void BattleRecorderProcSystem_Exit(BattleRecorderProcSystem *work) {
+    FreeGameProcManager(work->procManager);
+    GFL_HeapFree(work);
 }
 
-void BattleRecorderProcSystem_Main(BattleRecorderProcSystem *p_work) {
-    BattleRecorderProcStack *p_now = &p_work->now;
-    BattleRecorderProcStack *p_previous = &p_work->prev;
-    BattleRecorderProcStack *p_next = &p_work->next;
+void BattleRecorderProcSystem_Main(BattleRecorderProcSystem *work) {
+    BattleRecorderProcStack *p_now = &work->now;
+    BattleRecorderProcStack *previous = &work->prev;
+    BattleRecorderProcStack *next = &work->next;
 
-    switch (p_work->seq) {
+    switch (work->seq) {
     case BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_CHANGE:
-        *p_previous = *p_now;
-        *p_now = *p_next;
-        p_work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_START;
+        *previous = *p_now;
+        *p_now = *next;
+        work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_START;
         break;
     case BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_START: {
         u32 preID;
 
         GFL_ASSERT(p_now->is_use);
         // GFL_ASSERT written out: the game prints the names this code had before, for before_function (before_func)
-        if (!(p_now->cp_data->before_function)) {
+        if (!(p_now->data->beforeFunction)) {
             GFL_DebugAssertFail("", 0, "p_now->cp_data->before_func");
         }
-        p_now->param = GFL_HeapAllocate(p_work->heapId, p_now->cp_data->paramSize, FALSE, "br_proc_sys.c", 210);
-        MI_CpuFill8(p_now->param, 0, p_now->cp_data->paramSize);
+        p_now->param = GFL_HeapAllocate(work->heapId, p_now->data->paramSize, FALSE, "br_proc_sys.c", 210);
+        MI_CpuFill8(p_now->param, 0, p_now->data->paramSize);
         preID = BATTLE_RECORDER_PROCID_RECOVERY;
-        if (!p_work->isRecovery) {
-            preID = p_previous->procID;
+        if (!work->isRecovery) {
+            preID = previous->procID;
         }
-        p_now->cp_data->before_function(p_now->param, p_work->work, p_previous->param, preID);
-        p_work->isRecovery = FALSE;
-        if (p_previous->param != NULL) {
-            GFL_HeapFree(p_previous->param);
+        p_now->data->beforeFunction(p_now->param, work->work, previous->param, preID);
+        work->isRecovery = FALSE;
+        if (previous->param != NULL) {
+            GFL_HeapFree(previous->param);
         }
-        QueueGameProc(p_work->procManager, p_now->cp_data->overlayId, p_now->cp_data->procFuncs, p_now->param);
-        p_work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_MAIN;
+        QueueGameProc(work->procManager, p_now->data->overlayId, p_now->data->procFuncs, p_now->param);
+        work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_MAIN;
         break;
     }
     case BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_MAIN:
-        if (!GFL_ProcManagerUpdate(p_work->procManager)) {
-            p_work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_END;
+        if (!GFL_ProcManagerUpdate(work->procManager)) {
+            work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_END;
         }
         break;
     case BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_END:
         GFL_ASSERT(p_now->is_use);
-        if (p_now->cp_data->after_function != NULL) {
-            p_now->cp_data->after_function(p_now->param, p_work->work);
+        if (p_now->data->afterFunction != NULL) {
+            p_now->data->afterFunction(p_now->param, work->work);
         }
-        if (p_work->stack_number != 0) {
-            p_work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_CHANGE;
+        if (work->stackNumber != 0) {
+            work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_CHANGE;
         } else {
             if (p_now->param != NULL) {
                 GFL_HeapFree(p_now->param);
             }
-            p_work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_EXIT;
+            work->seq = BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_EXIT;
         }
         break;
     case BATTLE_RECORDER_PROC_SYSTEM_SEQUENCE_EXIT:
-        p_work->isEnd = TRUE;
+        work->isEnd = TRUE;
         break;
     }
 }
 
-BOOL BattleRecorderProcSystem_IsEnd(BattleRecorderProcSystem *p_work) {
-    return p_work->isEnd;
+BOOL BattleRecorderProcSystem_IsEnd(BattleRecorderProcSystem *work) {
+    return work->isEnd;
 }
 
-HeapID BattleRecorderProcSystem_GetHeapID(BattleRecorderProcSystem *p_work) {
-    return p_work->heapId;
+HeapID BattleRecorderProcSystem_GetHeapID(BattleRecorderProcSystem *work) {
+    return work->heapId;
 }
 
-void BattleRecorderProcSystem_Pop(BattleRecorderProcSystem *p_work) {
+void BattleRecorderProcSystem_Pop(BattleRecorderProcSystem *work) {
     BattleRecorderProcStack stack;
 
-    if (p_work->stack_number != 0) {
-        p_work->stack_number--;
-        if (p_work->stack_number != 0) {
-            u16 procID = *(p_work->stack + p_work->stack_number - 1);
+    if (work->stackNumber != 0) {
+        work->stackNumber--;
+        if (work->stackNumber != 0) {
+            u16 procID = *(work->stack + work->stackNumber - 1);
 
-            BattleRecorderProcSystem_SetStack(&stack, procID, &p_work->tbl[procID]);
-            p_work->next = stack;
+            BattleRecorderProcSystem_SetStack(&stack, procID, &work->tbl[procID]);
+            work->next = stack;
         } else {
-            BattleRecorderProcSystem_ClearStack(&p_work->next);
+            BattleRecorderProcSystem_ClearStack(&work->next);
         }
     } else {
-        BattleRecorderProcSystem_ClearStack(&p_work->next);
+        BattleRecorderProcSystem_ClearStack(&work->next);
     }
 }
 
-void BattleRecorderProcSystem_Push(BattleRecorderProcSystem *p_work, u16 procID) {
+void BattleRecorderProcSystem_Push(BattleRecorderProcSystem *work, u16 procID) {
     BattleRecorderProcStack stack;
-    const BattleRecorderProcData *cp_data = &p_work->tbl[procID];
+    const BattleRecorderProcData *data = &work->tbl[procID];
 
     // GFL_ASSERT written out: the game prints the names this code had before, for p_work (p_wk)
-    if (!(procID < p_work->table_max)) {
+    if (!(procID < work->table_max)) {
         GFL_DebugAssertFail("", 0, "procID < p_wk->tbl_max");
     }
-    BattleRecorderProcSystem_SetStack(&stack, procID, cp_data);
+    BattleRecorderProcSystem_SetStack(&stack, procID, data);
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_PROC_SYSTEM_STACK_MAX
     // (BR_PROC_SYS_STACK_MAX), stack_number (stack_num)
-    if (!(p_work->stack_number < BATTLE_RECORDER_PROC_SYSTEM_STACK_MAX)) {
+    if (!(work->stackNumber < BATTLE_RECORDER_PROC_SYSTEM_STACK_MAX)) {
         GFL_DebugAssertFail("", 0, "p_wk->stack_num < BR_PROC_SYS_STACK_MAX");
     }
-    p_work->stack[p_work->stack_number] = procID;
-    p_work->stack_number++;
-    p_work->next = stack;
+    work->stack[work->stackNumber] = procID;
+    work->stackNumber++;
+    work->next = stack;
 }
 
-void BattleRecorderProcSystem_Interrupt(BattleRecorderProcSystem *p_work) {
-    MI_CpuCopy8(p_work->stack, p_work->recovery->stack, sizeof(p_work->stack));
-    p_work->recovery->stack_number = p_work->stack_number;
-    BattleRecorderProcSystem_Abort(p_work);
+void BattleRecorderProcSystem_Interrupt(BattleRecorderProcSystem *work) {
+    MI_CpuCopy8(work->stack, work->recovery->stack, sizeof(work->stack));
+    work->recovery->stackNumber = work->stackNumber;
+    BattleRecorderProcSystem_Abort(work);
 }
 
-void BattleRecorderProcSystem_Abort(BattleRecorderProcSystem *p_work) {
-    while (p_work->stack_number != 0) {
-        BattleRecorderProcSystem_Pop(p_work);
+void BattleRecorderProcSystem_Abort(BattleRecorderProcSystem *work) {
+    while (work->stackNumber != 0) {
+        BattleRecorderProcSystem_Pop(work);
     }
 }
 
-static void BattleRecorderProcSystem_SetStack(BattleRecorderProcStack *p_stack, u32 procID,
-                                              const BattleRecorderProcData *cp_data) {
-    MI_CpuFill8(p_stack, 0, sizeof(BattleRecorderProcStack));
-    p_stack->is_use = TRUE;
-    p_stack->param = NULL;
-    p_stack->procID = procID;
-    p_stack->cp_data = cp_data;
+static void BattleRecorderProcSystem_SetStack(BattleRecorderProcStack *stack, u32 procID,
+                                              const BattleRecorderProcData *data) {
+    MI_CpuFill8(stack, 0, sizeof(BattleRecorderProcStack));
+    stack->is_use = TRUE;
+    stack->param = NULL;
+    stack->procID = procID;
+    stack->data = data;
 }
 
-static void BattleRecorderProcSystem_ClearStack(BattleRecorderProcStack *p_stack) {
-    MI_CpuFill8(p_stack, 0, sizeof(BattleRecorderProcStack));
-    p_stack->procID = BATTLE_RECORDER_PROCID_NONE;
+static void BattleRecorderProcSystem_ClearStack(BattleRecorderProcStack *stack) {
+    MI_CpuFill8(stack, 0, sizeof(BattleRecorderProcStack));
+    stack->procID = BATTLE_RECORDER_PROCID_NONE;
 }

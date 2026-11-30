@@ -52,14 +52,14 @@ struct BattleViewEffectVM {
     u32 cryDelayed : 1;            // bit 11
     u32 sePlayed : 1;              // bit 12  the end stops the sounds
     u32 multiCellSpriteScaled : 1; // bit 13
-    u32 padding0_14 : 1;           // bit 14  never used
+    u32 padding014 : 1;            // bit 14  never used
     u32 cameraLocked : 1;          // bit 15  the camera commands do nothing
     u32 particleLoading : 1;       // bit 16  a particle resource uploads in the V-blank
     u32 substituteRestore : 1;     // bit 17
     u32 skipReverseRestore : 1;    // bit 18  set for effect 0x27e, cleared for 0x291; suppresses the automatic
                                    // SetPokemonReverse(TRUE) at script end
     u32 paletteAnim : 1;           // bit 19
-    u32 padding0_20 : 12;          // bits 20-31  never used
+    u32 padding020 : 12;           // bits 20-31  never used
     s32 value;                     // 0x004  the scripts' value register, variable 16
     TCBManager *tcbManager;        // 0x008
     ParticleSystem *particles[EFFECT_VM_PARTICLE_CAPACITY]; // 0x00c

@@ -26,14 +26,14 @@ enum {
 
 BattleRecorderMessageWindow *BattleRecorderMessageWindow_Init(u16 frame, u8 x, u8 y, u8 w, u8 h, u8 plt,
                                                               PrintQueue *que, HeapID heapId);
-void BattleRecorderMessageWindow_Exit(BattleRecorderMessageWindow *p_work);
-void BattleRecorderMessageWindow_Print(BattleRecorderMessageWindow *p_work, MessageData *msg, u32 stringID, Font *font,
+void BattleRecorderMessageWindow_Exit(BattleRecorderMessageWindow *work);
+void BattleRecorderMessageWindow_Print(BattleRecorderMessageWindow *work, MessageData *msg, u32 stringID, Font *font,
                                        u16 color);
-void BattleRecorderMessageWindow_PrintBuf(BattleRecorderMessageWindow *p_work, const StringBuf *str, Font *font,
+void BattleRecorderMessageWindow_PrintBuf(BattleRecorderMessageWindow *work, const StringBuf *str, Font *font,
                                           u16 color);
 // TRUE once the text is printed
-BOOL BattleRecorderMessageWindow_Main(BattleRecorderMessageWindow *p_work);
-void BattleRecorderMessageWindow_SetPosition(BattleRecorderMessageWindow *p_work, s32 x, s32 y, u32 type);
+BOOL BattleRecorderMessageWindow_Main(BattleRecorderMessageWindow *work);
+void BattleRecorderMessageWindow_SetPosition(BattleRecorderMessageWindow *work, s32 x, s32 y, u32 type);
 
 // A list of strings in a window, scrolled by touch or with a cursor
 enum {
@@ -56,8 +56,8 @@ typedef struct {
 } BattleRecorderListPosition;
 
 typedef struct {
-    const BattleRecorderListItem *cp_list;
-    u32 list_max;
+    const BattleRecorderListItem *list;
+    u32 listMax;
     u8 x;
     u8 y;
     u8 w;
@@ -65,7 +65,7 @@ typedef struct {
     u8 plt;
     u8 frame;
     // The height of an item, in characters
-    u8 string_line;
+    u8 stringLine;
     u32 type;
     BattleRecorderResource *res;
     CellActorUnit *unit;
@@ -82,24 +82,23 @@ enum {
     BATTLE_RECORDER_LIST_PARAM_LISTMAX,
 };
 
-BattleRecorderList *BattleRecorderList_Init(const BattleRecorderListParam *cp_param, HeapID heapId);
-void BattleRecorderList_Exit(BattleRecorderList *p_work);
-void BattleRecorderList_Main(BattleRecorderList *p_work);
-BOOL BattleRecorderList_IsMove(BattleRecorderList *p_work);
+BattleRecorderList *BattleRecorderList_Init(const BattleRecorderListParam *param, HeapID heapId);
+void BattleRecorderList_Exit(BattleRecorderList *work);
+void BattleRecorderList_Main(BattleRecorderList *work);
+BOOL BattleRecorderList_IsMove(BattleRecorderList *work);
 // The selected item's param, or BATTLE_RECORDER_LIST_SELECT_NONE
-u32 BattleRecorderList_GetSelect(const BattleRecorderList *cp_work);
-void BattleRecorderList_SetBmp(BattleRecorderList *p_work, u32 idx, GFLBitmap *bmp);
-GFLBitmap *BattleRecorderList_GetBmp(const BattleRecorderList *cp_work, u32 idx);
-u32 BattleRecorderList_GetParam(const BattleRecorderList *cp_work, u32 paramID);
-void BattleRecorderList_Write(BattleRecorderList *p_work);
+u32 BattleRecorderList_GetSelect(const BattleRecorderList *work);
+void BattleRecorderList_SetBmp(BattleRecorderList *work, u32 idx, GFLBitmap *bmp);
+GFLBitmap *BattleRecorderList_GetBmp(const BattleRecorderList *work, u32 idx);
+u32 BattleRecorderList_GetParam(const BattleRecorderList *work, u32 paramID);
+void BattleRecorderList_Write(BattleRecorderList *work);
 
 // The message window of the main screen's info text
 BattleRecorderMessageWindow *BattleRecorderText_Init(BattleRecorderResource *res, PrintQueue *que, HeapID heapId);
-void BattleRecorderText_Exit(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res);
-void BattleRecorderText_Print(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res, u32 messageID);
-void BattleRecorderText_PrintBuf(BattleRecorderMessageWindow *p_work, BattleRecorderResource *res,
-                                 const StringBuf *str);
-BOOL BattleRecorderText_Main(BattleRecorderMessageWindow *p_work);
+void BattleRecorderText_Exit(BattleRecorderMessageWindow *work, BattleRecorderResource *res);
+void BattleRecorderText_Print(BattleRecorderMessageWindow *work, BattleRecorderResource *res, u32 messageID);
+void BattleRecorderText_PrintBuf(BattleRecorderMessageWindow *work, BattleRecorderResource *res, const StringBuf *str);
+BOOL BattleRecorderText_Main(BattleRecorderMessageWindow *work);
 
 // The profile of a video's player: the name, birthday, home, introduction, Pokémon and trainer
 enum {
@@ -107,24 +106,23 @@ enum {
     BATTLE_RECORDER_PROFILE_TYPE_UNION,
 };
 
-BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *cp_profile, BattleRecorderResource *res,
-                                                  CellActorUnit *unit, PrintQueue *que, u32 type, HeapID heapId);
-void BattleRecorderProfile_Exit(BattleRecorderProfile *p_work);
+BattleRecorderProfile *BattleRecorderProfile_Init(GdsProfile *profile, BattleRecorderResource *res, CellActorUnit *unit,
+                                                  PrintQueue *que, u32 type, HeapID heapId);
+void BattleRecorderProfile_Exit(BattleRecorderProfile *work);
 // TRUE once everything is printed
-BOOL BattleRecorderProfile_Main(BattleRecorderProfile *p_work);
+BOOL BattleRecorderProfile_Main(BattleRecorderProfile *work);
 
 // A step of a sequence, which runs every frame until it sets the next one
-typedef void (*BattleRecorderSequenceFunction)(BattleRecorderSequence *p_seqwk, u32 *p_sequence, void *p_work_adrs);
+typedef void (*BattleRecorderSequenceFunction)(BattleRecorderSequence *sequenceWork, u32 *sequence, void *workAddress);
 
-BattleRecorderSequence *BattleRecorderSequence_Init(void *p_work_adrs, BattleRecorderSequenceFunction sequence_function,
+BattleRecorderSequence *BattleRecorderSequence_Init(void *workAddress, BattleRecorderSequenceFunction sequenceFunction,
                                                     HeapID heapId);
-void BattleRecorderSequence_Exit(BattleRecorderSequence *p_work);
-void BattleRecorderSequence_Main(BattleRecorderSequence *p_work);
-BOOL BattleRecorderSequence_IsEnd(const BattleRecorderSequence *cp_work);
-void BattleRecorderSequence_SetNext(BattleRecorderSequence *p_work, BattleRecorderSequenceFunction sequence_function);
-void BattleRecorderSequence_End(BattleRecorderSequence *p_work);
-BOOL BattleRecorderSequence_IsComp(const BattleRecorderSequence *cp_work,
-                                   BattleRecorderSequenceFunction sequence_function);
+void BattleRecorderSequence_Exit(BattleRecorderSequence *work);
+void BattleRecorderSequence_Main(BattleRecorderSequence *work);
+BOOL BattleRecorderSequence_IsEnd(const BattleRecorderSequence *work);
+void BattleRecorderSequence_SetNext(BattleRecorderSequence *work, BattleRecorderSequenceFunction sequenceFunction);
+void BattleRecorderSequence_End(BattleRecorderSequence *work);
+BOOL BattleRecorderSequence_IsComp(const BattleRecorderSequence *work, BattleRecorderSequenceFunction sequenceFunction);
 
 // The balls that circle a touch or a cursor
 enum {
@@ -141,12 +139,12 @@ enum {
 
 BattleRecorderBallEffect *BattleRecorderBallEffect_Init(CellActorUnit *unit, BattleRecorderResource *res, u32 display,
                                                         HeapID heapId);
-void BattleRecorderBallEffect_Exit(BattleRecorderBallEffect *p_work);
-void BattleRecorderBallEffect_Main(BattleRecorderBallEffect *p_work);
+void BattleRecorderBallEffect_Exit(BattleRecorderBallEffect *work);
+void BattleRecorderBallEffect_Main(BattleRecorderBallEffect *work);
 // Starts an effect at pos, which the balls follow if the effect moves back to it
-void BattleRecorderBallEffect_Start(BattleRecorderBallEffect *p_work, u32 type, const BattleRecorderPoint *pos);
-BOOL BattleRecorderBallEffect_IsEnd(const BattleRecorderBallEffect *cp_work);
-void BattleRecorderBallEffect_SetAnimSequence(BattleRecorderBallEffect *p_work, u32 seq);
+void BattleRecorderBallEffect_Start(BattleRecorderBallEffect *work, u32 type, const BattleRecorderPoint *pos);
+BOOL BattleRecorderBallEffect_IsEnd(const BattleRecorderBallEffect *work);
+void BattleRecorderBallEffect_SetAnimSequence(BattleRecorderBallEffect *work, u32 seq);
 
 // A rectangle of the screen, in pixels
 typedef struct {

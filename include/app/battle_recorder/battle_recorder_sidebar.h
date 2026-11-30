@@ -13,15 +13,15 @@
 
 BattleRecorderSidebar *BattleRecorderSidebar_Init(CellActorUnit *unit, BattleRecorderFade *fade,
                                                   BattleRecorderResource *res, HeapID heapId);
-void BattleRecorderSidebar_Exit(BattleRecorderSidebar *p_work, BattleRecorderResource *res);
-void BattleRecorderSidebar_Main(BattleRecorderSidebar *p_work);
+void BattleRecorderSidebar_Exit(BattleRecorderSidebar *work, BattleRecorderResource *res);
+void BattleRecorderSidebar_Main(BattleRecorderSidebar *work);
 // Slide the sidebars in and sway them, or slide them back out
-void BattleRecorderSidebar_StartOpen(BattleRecorderSidebar *p_work);
-void BattleRecorderSidebar_StartBound(BattleRecorderSidebar *p_work);
-void BattleRecorderSidebar_StartClose(BattleRecorderSidebar *p_work);
+void BattleRecorderSidebar_StartOpen(BattleRecorderSidebar *work);
+void BattleRecorderSidebar_StartBound(BattleRecorderSidebar *work);
+void BattleRecorderSidebar_StartClose(BattleRecorderSidebar *work);
 // Puts the sidebars where the slide in ends
-void BattleRecorderSidebar_SetEndPosition(BattleRecorderSidebar *p_work);
+void BattleRecorderSidebar_SetEndPosition(BattleRecorderSidebar *work);
 // Shows or hides the sidebars of a screen (CELL_ACTOR_SURFACE_MAIN or CELL_ACTOR_SURFACE_SUB)
-void BattleRecorderSidebar_SetVisible(BattleRecorderSidebar *p_work, u32 display, BOOL isVisible);
+void BattleRecorderSidebar_SetVisible(BattleRecorderSidebar *work, u32 display, BOOL isVisible);
 
 #endif // POKEBW2_APP_BATTLE_RECORDER_BATTLE_RECORDER_SIDEBAR_H

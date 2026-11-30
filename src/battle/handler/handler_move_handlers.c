@@ -2439,7 +2439,7 @@ static void CommonCounterCalculationDamage(BattleServerFlow *flow, u8 monId, s32
 
     if (BattleEventVar_GetValue(BATTLE_EVAR_ATTACKER) == monId &&
         CommonCounterCheckDamageRecieved(GetBattleMon(flow, monId), category, &record)) {
-        BattleEventVar_RewriteValue(BATTLE_EVAR_FIXED_DAMAGE, fixed_round(record.damage, ratio));
+        BattleEventVar_RewriteValue(BATTLE_EVAR_FIXED_DAMAGE, FixedRound(record.damage, ratio));
     }
 }
 

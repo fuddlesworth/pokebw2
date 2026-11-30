@@ -348,10 +348,10 @@ static void PokemonStatusInfo_PrintMemo(PokemonStatusWork *work, PokemonStatusIn
     u32 eggLocation = PML_PkmGetParam(pkm, PKM_PARAM_EGG_LOCATION, NULL);
     u32 metLocation = PML_PkmGetParam(pkm, PKM_PARAM_MET_LOCATION, NULL);
     PlayerInfo *playerInfo = GetGameDataPlayerInfo(work->param->gameData);
-    BOOL transfer0 = special_transfers(pkm, 0, playerInfo);
-    BOOL transfer1 = special_transfers(pkm, 1, playerInfo);
-    BOOL transfer2 = special_transfers(pkm, 2, playerInfo);
-    BOOL transfer3 = special_transfers(pkm, 3, playerInfo);
+    BOOL transfer0 = SpecialTransfers(pkm, 0, playerInfo);
+    BOOL transfer1 = SpecialTransfers(pkm, 1, playerInfo);
+    BOOL transfer2 = SpecialTransfers(pkm, 2, playerInfo);
+    BOOL transfer3 = SpecialTransfers(pkm, 3, playerInfo);
     BOOL transferred = transfer0 | transfer1 | transfer2 | transfer3;
     StringBuf *str;
     StringBuf *buf;

@@ -206,7 +206,7 @@ void Colosseum_BuildBattlePlayers(UnionColosseum *colosseum, GameSystem *gsys, C
     int member_max = 0;
     int i;
     int self;
-    int trainer_number;
+    int trainerNumber;
     int selfTeam;
     int slot;
 
@@ -232,12 +232,12 @@ void Colosseum_BuildBattlePlayers(UnionColosseum *colosseum, GameSystem *gsys, C
         } else {
             slot = 2;
         }
-        trainer_number = slot + (team >> 1);
+        trainerNumber = slot + (team >> 1);
         // GFL_ASSERT written out: the game prints the names this code had before, for trainer_number (tr_no)
-        if (!(trainer_number < member_max)) {
+        if (!(trainerNumber < member_max)) {
             GFL_DebugAssertFail("", 0, "tr_no < member_max");
         }
-        Colosseum_SetPlayer(colosseum, &players->battle.players[trainer_number], i, unused);
+        Colosseum_SetPlayer(colosseum, &players->battle.players[trainerNumber], i, unused);
     }
     players->records = GameData_GetRecords(GSYS_GetGameData(gsys));
 }

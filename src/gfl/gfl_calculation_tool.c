@@ -70,7 +70,7 @@ void vecfx_mul(const VecFx32 *v, fx32 scale, VecFx32 *dest) {
     dest->z = FX_MulFunc(v->z, scale);
 }
 
-void vecfx_div(const VecFx32 *v, fx32 divisor, VecFx32 *dest) {
+void VecFxDivide(const VecFx32 *v, fx32 divisor, VecFx32 *dest) {
     dest->x = FX_Div(v->x, divisor);
     dest->y = FX_Div(v->y, divisor);
     dest->z = FX_Div(v->z, divisor);

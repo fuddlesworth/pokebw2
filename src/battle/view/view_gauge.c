@@ -84,7 +84,7 @@ typedef struct {
     u32 expSe : 1;           // bit 28: the EXP sound plays
     u32 visible : 1;         // bit 29
     u32 statusHidden : 1;    // bit 30
-    u32 padding30_31 : 1;    // bit 31  never used
+    u32 padding3031 : 1;     // bit 31  never used
     u32 hpSpeed;             // 0x34  0 to change at once
     s32 hpDots;              // 0x38  the HP bar's pixels
     u32 status;              // 0x3c  the status icon's sequence, BTLV_GAUGE_STATUS_*, in a movie's playback
@@ -127,7 +127,7 @@ struct BattleViewGauge {
     u32 statusPaletteDark;           // 0x03c  for the rotation's back mons
     BattleViewGaugeEntry entries[8]; // 0x040  by view position
     // 0x460
-    u32 padding460_0 : 1;  // bit 0  never used
+    u32 padding4600 : 1;   // bit 0  never used
     u32 bgmFading : 1;     // bit 1
     u32 pinch : 1;         // bit 2: the pinch music plays
     u32 bgmReplayed : 1;   // bit 3
@@ -137,7 +137,7 @@ struct BattleViewGauge {
     u32 toggleRequest : 1; // bit 22
     u32 loaded : 1;        // bit 23
     u32 studioMode : 2;    // bits 24-25: BTL_STUDIO_MODE_*
-    u32 padding460_26 : 6; // bits 26-31  never used
+    u32 padding46026 : 6;  // bits 26-31  never used
     u32 bgm;               // 0x464  the battle's music
     HeapID heapId;         // 0x468
 }; // 0x46c

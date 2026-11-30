@@ -676,7 +676,7 @@ FieldAppCall_GetWifiNoteResult kind:function(thumb,size=0x28) addr:0x0215c178
 FieldAppCall_CreateMailParam kind:function(thumb,size=0xb8) addr:0x0215c1a0
 FieldAppCall_GetMailResult kind:function(thumb,size=0xb0) addr:0x0215c258
 FieldAppCall_FreeMailParam kind:function(thumb,size=0x20) addr:0x0215c308
-script_evo kind:function(thumb,size=0xbc) addr:0x0215c328
+ScriptEvolution kind:function(thumb,size=0xbc) addr:0x0215c328
 FieldAppCall_GetEvolutionDemoResult kind:function(thumb,size=0x2a) addr:0x0215c3e4
 FieldAppCall_CreateBattleRecorderParam kind:function(thumb,size=0x2c) addr:0x0215c410
 FieldAppCall_GetBattleRecorderResult kind:function(thumb,size=0x3c) addr:0x0215c43c
@@ -1712,9 +1712,9 @@ sListMenuRequest kind:data(any) addr:0x0216ca00
 sSystemUIFlags kind:data(any) addr:0x0216ca20
 sSeasonTrainerObjCodes kind:data(any) addr:0x0216ca24
 sSeasonTrainers kind:data(any) addr:0x0216ca34
-wifi_location kind:data(any) addr:0x0216ca44
-stats_list kind:data(any) addr:0x0216ca46
-iv_set kind:data(any) addr:0x0216ca5a
+sWifiLocation kind:data(any) addr:0x0216ca44
+sStatsList kind:data(any) addr:0x0216ca46
+sIVSet kind:data(any) addr:0x0216ca5a
 sRoamingZoneGroups kind:data(any) addr:0x0216ca74
 ROAMING_POKEMON_ZONES kind:data(any) addr:0x0216ca92
 HM_EVENT_UNUSED kind:data(any) addr:0x0216cab4
