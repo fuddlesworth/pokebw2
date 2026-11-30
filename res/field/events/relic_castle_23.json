@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_124",
+            "model": "OBJ_CODE_VOLCARONA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_RELIC_CASTLE_23_HIDE_VOLCARONA",

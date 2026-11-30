@@ -65,7 +65,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_95",
+            "model": "OBJ_CODE_MARSHAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_TWIST_MOUNTAIN_HIDE_MARSHAL",

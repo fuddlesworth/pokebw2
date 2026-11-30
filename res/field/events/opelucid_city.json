@@ -245,7 +245,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_229",
+            "model": "OBJ_CODE_DRAYDEN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_DRAYDEN_GYM_ENTRY",
@@ -264,7 +264,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_302",
+            "model": "OBJ_CODE_ZINZOLIN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_OPELUCID_CITY_HIDE_ZINZOLIN",

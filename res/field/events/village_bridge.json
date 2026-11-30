@@ -470,7 +470,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_HEART_SCALE",
@@ -489,7 +489,7 @@
         },
         {
             "id": 14,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_BIG_PEARL",
@@ -508,7 +508,7 @@
         },
         {
             "id": 15,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_CARBOS",
@@ -527,7 +527,7 @@
         },
         {
             "id": 16,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_RARE_CANDY",
@@ -546,7 +546,7 @@
         },
         {
             "id": 17,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VILLAGE_BRIDGE_BLUE_SHARD",

@@ -293,7 +293,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_STRIATON_CITY_YELLOW_SHARD",
@@ -312,7 +312,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_STRIATON_CITY_TIMER_BALL",
@@ -673,7 +673,7 @@
         },
         {
             "id": 22,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_STRIATON_CITY_MAX_ELIXIR",
@@ -692,7 +692,7 @@
         },
         {
             "id": 23,
-            "model": "OBJ_CODE_187",
+            "model": "OBJ_CODE_GYM_GUIDE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_STRIATON_CITY_HIDE_RESTAURANT_GUIDE",

@@ -42,7 +42,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_FLAME_PLATE",
@@ -61,7 +61,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_ZAP_PLATE",
@@ -80,7 +80,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_MEADOW_PLATE",
@@ -99,7 +99,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER",
@@ -118,7 +118,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD",
@@ -137,7 +137,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER",
@@ -156,7 +156,7 @@
         },
         {
             "id": 8,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_INSECT_PLATE",
@@ -175,7 +175,7 @@
         },
         {
             "id": 9,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_DREAD_PLATE",
@@ -194,7 +194,7 @@
         },
         {
             "id": 10,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER_2",
@@ -213,7 +213,7 @@
         },
         {
             "id": 11,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_IRON_PLATE",
@@ -232,7 +232,7 @@
         },
         {
             "id": 12,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_MIND_PLATE",
@@ -251,7 +251,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_SILVER_3",
@@ -270,7 +270,7 @@
         },
         {
             "id": 14,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_SKY_PLATE",
@@ -289,7 +289,7 @@
         },
         {
             "id": 15,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_3",
@@ -308,7 +308,7 @@
         },
         {
             "id": 16,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_STATUE",
@@ -327,7 +327,7 @@
         },
         {
             "id": 17,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_VASE",
@@ -346,7 +346,7 @@
         },
         {
             "id": 18,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD_2",
@@ -365,7 +365,7 @@
         },
         {
             "id": 19,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_2",
@@ -384,7 +384,7 @@
         },
         {
             "id": 20,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_FIST_PLATE",
@@ -403,7 +403,7 @@
         },
         {
             "id": 21,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_GOLD_3",
@@ -422,7 +422,7 @@
         },
         {
             "id": 22,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_ICICLE_PLATE",
@@ -441,7 +441,7 @@
         },
         {
             "id": 23,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_SPOOKY_PLATE",
@@ -460,7 +460,7 @@
         },
         {
             "id": 24,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_RELIC_COPPER_4",
@@ -479,7 +479,7 @@
         },
         {
             "id": 25,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_TOXIC_PLATE",
@@ -498,7 +498,7 @@
         },
         {
             "id": 26,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_EARTH_PLATE",
@@ -517,7 +517,7 @@
         },
         {
             "id": 27,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ABYSSAL_RUINS_5_STONE_PLATE",

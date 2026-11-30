@@ -467,7 +467,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_PARLYZ_HEAL",
@@ -486,7 +486,7 @@
         },
         {
             "id": 14,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_POKE_BALL",
@@ -524,7 +524,7 @@
         },
         {
             "id": 16,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_DIRE_HIT",
@@ -543,7 +543,7 @@
         },
         {
             "id": 17,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_RARE_CANDY",
@@ -562,7 +562,7 @@
         },
         {
             "id": 18,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_MAX_REVIVE",
@@ -600,7 +600,7 @@
         },
         {
             "id": 20,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_20_STICKY_BARB",
@@ -619,7 +619,7 @@
         },
         {
             "id": 21,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_WALK_RANDOM_LEFT_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_CHEREN",
@@ -657,7 +657,7 @@
         },
         {
             "id": 23,
-            "model": "OBJ_CODE_223",
+            "model": "OBJ_CODE_CHEREN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_20_HIDE_CHEREN_PASSERBY",

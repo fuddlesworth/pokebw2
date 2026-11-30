@@ -135,7 +135,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_250",
+            "model": "OBJ_CODE_COLRESS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_CITY_2_HIDE_COLRESS_PASSERBY",

@@ -110,7 +110,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_CHEREN_FRIEND",
@@ -262,7 +262,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_227",
+            "model": "OBJ_CODE_CLAY",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_CLAY_READY",
@@ -281,7 +281,7 @@
         },
         {
             "id": 14,
-            "model": "OBJ_CODE_223",
+            "model": "OBJ_CODE_CHEREN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_CHEREN",
@@ -338,7 +338,7 @@
         },
         {
             "id": 17,
-            "model": "OBJ_CODE_250",
+            "model": "OBJ_CODE_COLRESS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PWT_2_HIDE_COLRESS",

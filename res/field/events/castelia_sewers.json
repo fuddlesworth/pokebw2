@@ -215,7 +215,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_RIVAL_PASSERBY",
@@ -272,7 +272,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_LEFTOVERS",
@@ -291,7 +291,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_TWISTED_SPOON",
@@ -310,7 +310,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_RARE_BONE",
@@ -329,7 +329,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_X_SPECIAL",
@@ -348,7 +348,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_X_SP_DEF",
@@ -367,7 +367,7 @@
         },
         {
             "id": 8,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_PEARL",
@@ -386,7 +386,7 @@
         },
         {
             "id": 9,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_HEART_SCALE",
@@ -405,7 +405,7 @@
         },
         {
             "id": 10,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_BLACK_SLUDGE",
@@ -424,7 +424,7 @@
         },
         {
             "id": 11,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CASTELIA_SEWERS_TM41",
@@ -590,7 +590,7 @@
         },
         {
             "id": 19,
-            "model": "OBJ_CODE_250",
+            "model": "OBJ_CODE_COLRESS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",
@@ -609,7 +609,7 @@
         },
         {
             "id": 20,
-            "model": "OBJ_CODE_225",
+            "model": "OBJ_CODE_BURGH",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_SEWERS_HIDE_TEAM_PLASMA_PASSERBYS",

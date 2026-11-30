@@ -35,7 +35,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_360",
+            "model": "OBJ_CODE_MR_MEDAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MEDAL_BOX_HIDE_MR_MEDAL",
@@ -54,7 +54,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_70",
+            "model": "OBJ_CODE_DELIVERY_MAN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HIDE_MYSTERY_GIFT_DELIVERY_NPC",
@@ -111,7 +111,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_78",
+            "model": "OBJ_CODE_POKEMON_CENTER_NURSE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -149,7 +149,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_82",
+            "model": "OBJ_CODE_WIFI_CLUB_RECEPTIONIST",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -168,7 +168,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_81",
+            "model": "OBJ_CODE_GLOBAL_TERMINAL_RECEPTIONIST",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

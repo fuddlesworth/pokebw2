@@ -195,7 +195,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_DUCKLET_TREASURE_NPC",
@@ -252,7 +252,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_228",
+            "model": "OBJ_CODE_SKYLA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_SKYLA_GO_TO_UNDELLA",
@@ -271,7 +271,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_105",
+            "model": "OBJ_CODE_JUNIPER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MISTRALTON_CITY_HIDE_JUNIPER_PASSERBY",
@@ -290,7 +290,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_MISTRALTON_CITY_TM58",
@@ -309,7 +309,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_MISTRALTON_CITY_MAX_REPEL",

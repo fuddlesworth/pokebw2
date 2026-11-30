@@ -540,7 +540,7 @@
         },
         {
             "id": 18,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_5_SUPER_REPEL",
@@ -559,7 +559,7 @@
         },
         {
             "id": 19,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_5_HYPER_POTION",
@@ -597,7 +597,7 @@
         },
         {
             "id": 21,
-            "model": "OBJ_CODE_223",
+            "model": "OBJ_CODE_CHEREN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_5_HIDE_CHEREN_BATTLE",

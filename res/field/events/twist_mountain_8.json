@@ -92,7 +92,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_356",
+            "model": "OBJ_CODE_REGIGIGAS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_TWIST_MOUNTAIN_8_HIDE_REGIGIGAS_STATUE",

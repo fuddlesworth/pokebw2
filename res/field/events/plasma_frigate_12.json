@@ -15,7 +15,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_12_HIDE_MULTI_BATTLE_ACTORS",

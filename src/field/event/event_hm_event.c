@@ -66,7 +66,7 @@ void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilitie
         if (IsNPCStrengthRock(objCode) && !IsSavedStrengthRockAtPosition(actorSystem, &position)) {
             action->flags |= 1 << HM_EVENT_STRENGTH;
         }
-        if (objCode == OBJ_CODE_108) {
+        if (objCode == OBJ_CODE_CUT_TREE) {
             action->flags |= 1 << HM_EVENT_CUT;
         }
     }

@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_94",
+            "model": "OBJ_CODE_GRIMSLEY",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS",
@@ -23,7 +23,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_93",
+            "model": "OBJ_CODE_SHAUNTAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS",
@@ -42,7 +42,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_96",
+            "model": "OBJ_CODE_CAITLIN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS",
@@ -61,7 +61,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_95",
+            "model": "OBJ_CODE_MARSHAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS",
@@ -80,7 +80,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_298",
+            "model": "OBJ_CODE_IRIS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS",

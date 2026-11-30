@@ -205,7 +205,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_187",
+            "model": "OBJ_CODE_GYM_GUIDE",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

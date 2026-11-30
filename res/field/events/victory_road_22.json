@@ -351,7 +351,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_22_DRAGON_FANG",
@@ -370,7 +370,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_22_MAX_ELIXIR",
@@ -389,7 +389,7 @@
         },
         {
             "id": 8,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_22_MAX_REVIVE",

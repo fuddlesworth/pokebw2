@@ -44,7 +44,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_187",
+            "model": "OBJ_CODE_GYM_GUIDE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -101,7 +101,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_226",
+            "model": "OBJ_CODE_ELESA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

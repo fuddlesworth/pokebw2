@@ -225,7 +225,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_DNA_SPLICERS",
@@ -244,7 +244,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_230",
+            "model": "OBJ_CODE_MARLON",
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_HIDE_MARLON_CUTSCENE",
@@ -301,7 +301,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_HUMILAU_CITY_SHELL_BELL",
@@ -358,7 +358,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_HUMILAU_CITY_PROTEIN",
@@ -377,7 +377,7 @@
         },
         {
             "id": 8,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_TRAINER",
             "flag": "EVENT_FLAG_ITEM_BALL_HUMILAU_CITY_HEART_SCALE",

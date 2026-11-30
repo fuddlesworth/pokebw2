@@ -161,7 +161,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_360",
+            "model": "OBJ_CODE_MR_MEDAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MEDAL_OFFICE_HIDE_MEDAL_LEGEND",

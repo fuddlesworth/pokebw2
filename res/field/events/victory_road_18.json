@@ -115,7 +115,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -134,7 +134,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -195,7 +195,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_18_FULL_RESTORE",
@@ -214,7 +214,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_VICTORY_ROAD_18_ULTRA_BALL",

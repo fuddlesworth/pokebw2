@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -23,7 +23,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -42,7 +42,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -61,7 +61,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_103",
+            "model": "OBJ_CODE_N",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NS_CASTLE_HIDE_N_ENTER_CASTLE",

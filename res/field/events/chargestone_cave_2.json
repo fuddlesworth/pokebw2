@@ -235,7 +235,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_HYPER_POTION",
@@ -254,7 +254,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_MAX_REPEL",
@@ -273,7 +273,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_FULL_HEAL",
@@ -397,7 +397,7 @@
         },
         {
             "id": 8,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_CARBOS",
@@ -416,7 +416,7 @@
         },
         {
             "id": 9,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_2_MAGNET",
@@ -456,7 +456,7 @@
         },
         {
             "id": 11,
-            "model": "OBJ_CODE_103",
+            "model": "OBJ_CODE_N",
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_PASSERBY",
@@ -494,7 +494,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_2_HIDE_BIANCA",

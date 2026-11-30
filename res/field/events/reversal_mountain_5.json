@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_349",
+            "model": "OBJ_CODE_HEATRAN",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_REVERSAL_MOUNTAIN_HIDE_HEATRAN",

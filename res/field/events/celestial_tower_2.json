@@ -75,7 +75,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_105",
+            "model": "OBJ_CODE_JUNIPER",
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CELESTIAL_TOWER_2_HIDE_JUNIPER",

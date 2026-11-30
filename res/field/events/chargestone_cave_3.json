@@ -175,7 +175,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CHARGESTONE_CAVE_3_HIDE_BIANCA",
@@ -232,7 +232,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_3_REVIVE",
@@ -251,7 +251,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_CHARGESTONE_CAVE_3_IRON",

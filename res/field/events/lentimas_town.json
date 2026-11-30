@@ -213,7 +213,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_105",
+            "model": "OBJ_CODE_JUNIPER",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LENTIMAS_TOWN_HIDE_DRAYDEN_FAN",
@@ -270,7 +270,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_FACE_LEFT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LENTIMAS_TOWN_HIDE_BIANCA_PASSERBY",
@@ -289,7 +289,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_LENTIMAS_TOWN_FIRE_STONE",

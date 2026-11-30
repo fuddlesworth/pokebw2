@@ -75,7 +75,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_223",
+            "model": "OBJ_CODE_CHEREN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_6_2_HIDE_CHEREN",
@@ -113,7 +113,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_219",
+            "model": "OBJ_CODE_DEERLING_AUTUMN",
             "movement": "MOVE_CODE_LOOP_LEFT_UP_RIGHT_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -170,7 +170,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_217",
+            "model": "OBJ_CODE_DEERLING_SPRING",
             "movement": "MOVE_CODE_LOOP_RIGHT_DOWN_LEFT_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -189,7 +189,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_220",
+            "model": "OBJ_CODE_DEERLING_WINTER",
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -208,7 +208,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_218",
+            "model": "OBJ_CODE_DEERLING_SUMMER",
             "movement": "MOVE_CODE_WALK_RANDOM",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

@@ -333,7 +333,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -352,7 +352,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -371,7 +371,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_108",
+            "model": "OBJ_CODE_CUT_TREE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -598,7 +598,7 @@
         },
         {
             "id": 15,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_MAX_REPEL",
@@ -617,7 +617,7 @@
         },
         {
             "id": 16,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_RED_SHARD",
@@ -636,7 +636,7 @@
         },
         {
             "id": 17,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_STAR_PIECE",
@@ -674,7 +674,7 @@
         },
         {
             "id": 19,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_HYPER_POTION",
@@ -693,7 +693,7 @@
         },
         {
             "id": 20,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_TM29",
@@ -712,7 +712,7 @@
         },
         {
             "id": 21,
-            "model": "OBJ_CODE_115",
+            "model": "OBJ_CODE_COBALION",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ROUTE_13_HIDE_COBALION",
@@ -731,7 +731,7 @@
         },
         {
             "id": 22,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ROUTE_13_ULTRA_BALL",

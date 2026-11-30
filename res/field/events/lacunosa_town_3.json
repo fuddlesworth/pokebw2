@@ -23,7 +23,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_105",
+            "model": "OBJ_CODE_JUNIPER",
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_JUNIPER_PASSERBY",
@@ -42,7 +42,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_3_HIDE_BIANCA_PASSERBY",

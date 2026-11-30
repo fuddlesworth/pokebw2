@@ -55,7 +55,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_104",
+            "model": "OBJ_CODE_CEDRIC_JUNIPER",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,
@@ -74,7 +74,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_105",
+            "model": "OBJ_CODE_JUNIPER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

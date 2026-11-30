@@ -227,7 +227,7 @@
         },
         {
             "id": 10,
-            "model": "OBJ_CODE_302",
+            "model": "OBJ_CODE_ZINZOLIN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_10_HIDE_ZINZOLIN",
@@ -265,7 +265,7 @@
         },
         {
             "id": 12,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_10_ZINC",
@@ -284,7 +284,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_10_MAX_ELIXIR",
@@ -303,7 +303,7 @@
         },
         {
             "id": 14,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_10_MAX_REVIVE",
@@ -322,7 +322,7 @@
         },
         {
             "id": 15,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_10_POWER_BAND",

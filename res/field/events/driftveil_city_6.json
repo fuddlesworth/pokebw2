@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_191",
+            "model": "OBJ_CODE_ROOD",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_ROOD_SCENE_NPCS",
@@ -232,7 +232,7 @@
         },
         {
             "id": 12,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRIFTVEIL_CITY_6_HIDE_RIVAL_BATTLE",

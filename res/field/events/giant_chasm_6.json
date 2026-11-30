@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_301",
+            "model": "OBJ_CODE_GHETSIS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_GHETSIS",
@@ -80,7 +80,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_103",
+            "model": "OBJ_CODE_N",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_N",
@@ -137,7 +137,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_HIDDEN_ITEM",
@@ -175,7 +175,7 @@
         },
         {
             "id": 9,
-            "model": "OBJ_CODE_223",
+            "model": "OBJ_CODE_CHEREN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_CHEREN_BIANCA_ENDING",
@@ -194,7 +194,7 @@
         },
         {
             "id": 10,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_CHEREN_BIANCA_ENDING",
@@ -213,7 +213,7 @@
         },
         {
             "id": 11,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_GIANT_CHASM_6_HIDE_RIVAL",

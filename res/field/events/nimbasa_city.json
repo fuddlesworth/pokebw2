@@ -302,7 +302,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_RIVAL_COVER",
@@ -359,7 +359,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_207",
+            "model": "OBJ_CODE_INGO",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_SUBWAY_BOSSES_AND_WORKER",
@@ -378,7 +378,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_107",
+            "model": "OBJ_CODE_EMMET",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_HIDE_SUBWAY_BOSSES_AND_WORKER",

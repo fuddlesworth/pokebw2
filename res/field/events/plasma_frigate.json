@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_CHEREN_MULTI_BATTLE",
@@ -23,7 +23,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_223",
+            "model": "OBJ_CODE_CHEREN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CHEREN",
@@ -308,7 +308,7 @@
         },
         {
             "id": 16,
-            "model": "OBJ_CODE_302",
+            "model": "OBJ_CODE_ZINZOLIN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_ZINZOLIN_CUTSCENE",
@@ -479,7 +479,7 @@
         },
         {
             "id": 25,
-            "model": "OBJ_CODE_250",
+            "model": "OBJ_CODE_COLRESS",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_PLASMA_FRIGATE_HIDE_COLRESS_BATTLE",
@@ -498,7 +498,7 @@
         },
         {
             "id": 26,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_REVIVE",
@@ -517,7 +517,7 @@
         },
         {
             "id": 27,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_PLASMA_FRIGATE_TM67",

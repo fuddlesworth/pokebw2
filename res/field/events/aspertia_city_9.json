@@ -210,7 +210,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_187",
+            "model": "OBJ_CODE_GYM_GUIDE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_9_HIDE_GYM_GUIDE",

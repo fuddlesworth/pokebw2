@@ -215,7 +215,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_WAITING",
@@ -234,7 +234,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_251",
+            "model": "OBJ_CODE_MOM",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_MOM_BON_VOYAGE",
@@ -253,7 +253,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_BIANCA_CGEAR",
@@ -348,7 +348,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_223",
+            "model": "OBJ_CODE_CHEREN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CHEREN_AND_BIANCA",
@@ -367,7 +367,7 @@
         },
         {
             "id": 8,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_ASPERTIA_CITY_TM53",
@@ -462,7 +462,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_251",
+            "model": "OBJ_CODE_MOM",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_HIDE_CUTSCENE_LEAGUE_MEMBERS",

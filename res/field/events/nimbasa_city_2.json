@@ -155,7 +155,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_NIMBASA_CITY_2_PARLYZ_HEAL",
@@ -364,7 +364,7 @@
         },
         {
             "id": 11,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_2_HIDE_X_TRANSCEIVER_NPC",
@@ -383,7 +383,7 @@
         },
         {
             "id": 12,
-            "model": "OBJ_CODE_187",
+            "model": "OBJ_CODE_GYM_GUIDE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_NIMBASA_CITY_2_HIDE_CHALLENGER",

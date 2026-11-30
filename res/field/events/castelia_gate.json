@@ -53,7 +53,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_FACE_UP",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_CASTELIA_GATE_HIDE_BIANCA_DOWSING_SCENE",

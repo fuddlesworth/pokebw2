@@ -269,7 +269,7 @@
         },
         {
             "id": 6,
-            "model": "OBJ_CODE_105",
+            "model": "OBJ_CODE_JUNIPER",
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_HIDE_JUNIPER_PASSERBY",
@@ -326,7 +326,7 @@
         },
         {
             "id": 9,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_HIDE_BIANCA_PASSERBY",
@@ -345,7 +345,7 @@
         },
         {
             "id": 10,
-            "model": "OBJ_CODE_302",
+            "model": "OBJ_CODE_ZINZOLIN",
             "movement": "MOVE_CODE_FACE_RIGHT",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_HIDE_PLASMA_PASSERBYS",
@@ -383,7 +383,7 @@
         },
         {
             "id": 12,
-            "model": "OBJ_CODE_291",
+            "model": "OBJ_CODE_RIVAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_LACUNOSA_TOWN_HIDE_RIVAL",
@@ -402,7 +402,7 @@
         },
         {
             "id": 13,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_LACUNOSA_TOWN_FULL_HEAL",
@@ -421,7 +421,7 @@
         },
         {
             "id": 14,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_LACUNOSA_TOWN_TIMER_BALL",

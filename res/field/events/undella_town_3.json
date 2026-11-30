@@ -4,7 +4,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_93",
+            "model": "OBJ_CODE_SHAUNTAL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_2",
@@ -23,7 +23,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_215",
+            "model": "OBJ_CODE_CYNTHIA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_3_HIDE_CYNTHIA",
@@ -42,7 +42,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_96",
+            "model": "OBJ_CODE_CAITLIN",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_1",
@@ -80,7 +80,7 @@
         },
         {
             "id": 4,
-            "model": "OBJ_CODE_228",
+            "model": "OBJ_CODE_SKYLA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_3",
@@ -99,7 +99,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_226",
+            "model": "OBJ_CODE_ELESA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_UNDELLA_TOWN_3_HIDE_VILLA_STAFF_4",

@@ -215,7 +215,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_SEASIDE_CAVE_DIVE_BALL",
@@ -234,7 +234,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_SEASIDE_CAVE_FULL_RESTORE",
@@ -253,7 +253,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_SEASIDE_CAVE_HEART_SCALE",
@@ -272,7 +272,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_SEASIDE_CAVE_TM06",
@@ -394,7 +394,7 @@
         },
         {
             "id": 9,
-            "model": "OBJ_CODE_326",
+            "model": "OBJ_CODE_BOULDER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_SEASIDE_CAVE_HIDE_COLRESS_MACHINE_BOULDER",

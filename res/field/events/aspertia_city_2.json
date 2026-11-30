@@ -95,7 +95,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_251",
+            "model": "OBJ_CODE_MOM",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_MOM_WELCOME",
@@ -114,7 +114,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_249",
+            "model": "OBJ_CODE_BIANCA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ASPERTIA_CITY_2_HIDE_BIANCA_VISIT",

@@ -88,7 +88,7 @@
         },
         {
             "id": 3,
-            "model": "OBJ_CODE_228",
+            "model": "OBJ_CODE_SKYLA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MISTRALTON_CITY_GYM_HIDE_SKYLA",
@@ -128,7 +128,7 @@
         },
         {
             "id": 5,
-            "model": "OBJ_CODE_187",
+            "model": "OBJ_CODE_GYM_GUIDE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

@@ -25,7 +25,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_352",
+            "model": "OBJ_CODE_REGISTEEL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_IRON_CHAMBER_HIDE_REGISTEEL",

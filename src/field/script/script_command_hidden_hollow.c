@@ -347,7 +347,8 @@ static void CreateHiddenHollowPokemonActor(MMSystem *actors, u16 species, u16 se
         FreeWalkingPokemonData(data);
         actor = CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, objCode, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
     } else {
-        actor = CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, OBJ_CODE_110, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
+        actor =
+            CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, OBJ_CODE_ITEM_BALL, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
     }
     SetActorSCRID(actor, 1);
     if (moves == TRUE) {
@@ -364,7 +365,7 @@ static BOOL isFoongusAmoongus(u16 species) {
 
 static void CreateHiddenHollowItemActor(MMSystem *actors) {
     FieldActor *actor =
-        CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, OBJ_CODE_110, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
+        CreateNewActorByParam(actors, 0xf, 0xc, 1, 0xe0, OBJ_CODE_ITEM_BALL, MOVE_CODE_NONE, ZONE_HIDDEN_GROTTO);
 
     SetActorSCRID(actor, 2);
 }

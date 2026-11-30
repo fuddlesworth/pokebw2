@@ -25,7 +25,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_351",
+            "model": "OBJ_CODE_REGICE",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ICEBERG_CHAMBER_HIDE_REGICE",

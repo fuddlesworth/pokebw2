@@ -25,7 +25,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_230",
+            "model": "OBJ_CODE_MARLON",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_HUMILAU_CITY_GYM_HIDE_MARLON",
@@ -170,7 +170,7 @@
         },
         {
             "id": 7,
-            "model": "OBJ_CODE_187",
+            "model": "OBJ_CODE_GYM_GUIDE",
             "movement": "MOVE_CODE_FACE_DOWN",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": 0,

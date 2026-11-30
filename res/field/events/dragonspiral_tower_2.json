@@ -55,7 +55,7 @@
     "npcs": [
         {
             "id": 0,
-            "model": "OBJ_CODE_110",
+            "model": "OBJ_CODE_ITEM_BALL",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_ITEM_BALL_DRAGONSPIRAL_TOWER_2_CARBOS",
@@ -74,7 +74,7 @@
         },
         {
             "id": 1,
-            "model": "OBJ_CODE_104",
+            "model": "OBJ_CODE_CEDRIC_JUNIPER",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_DRAGONSPIRAL_TOWER_2_HIDE_CEDRIC_JUNIPER",

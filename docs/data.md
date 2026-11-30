@@ -1391,7 +1391,8 @@ graphics go in the graphics archive (`a/0/4/8`):
 People and objects are named after the trainer class that most of the trainers the zones' events give them have
 (`OBJ_CODE_BIKER`, `OBJ_CODE_ROUGHNECK` and `OBJ_CODE_HARLEQUIN_233` also show other classes'), or where the code
 shows what they are (`OBJ_CODE_HERO`, `OBJ_CODE_STRENGTH_ROCK`, `OBJ_CODE_WORK_00` and on, which stand for the
-code in a work value); 3D models are named after the model's own name in its `model.nsbmd` (`OBJ_CODE_MODEL_DRAGON_BONE`
+code in a work value), or after the one character, Pokémon or thing that the scripts of the NPCs with them show
+(`OBJ_CODE_CHEREN`, `OBJ_CODE_COBALION`, `OBJ_CODE_ITEM_BALL`, which the Hidden Grotto's code creates too); 3D models are named after the model's own name in its `model.nsbmd` (`OBJ_CODE_MODEL_DRAGON_BONE`
 for `dragon_bone`); and are numbered otherwise, as `OBJ_CODE_80`: name them with `rename_constant.py` as they are
 identified, which moves their directories. Walking Pokémon are named after the species, sex and form that the walking
 Pokémon's table (`a/2/0/8`) gives them. The table has the codes in the list's order; the graphics archive has the 3D

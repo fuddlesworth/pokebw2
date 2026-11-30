@@ -133,7 +133,7 @@
         },
         {
             "id": 2,
-            "model": "OBJ_CODE_347",
+            "model": "OBJ_CODE_CRESSELIA",
             "movement": "MOVE_CODE_NONE",
             "type": "ACTOR_EVENT_TYPE_NONE",
             "flag": "EVENT_FLAG_MARVELOUS_BRIDGE_HIDE_CRESSELIA",
