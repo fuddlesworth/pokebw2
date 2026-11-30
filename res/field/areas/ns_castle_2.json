@@ -5,7 +5,7 @@
     "srt_animation": 14,
     "pattern_animation": 1,
     "exterior": false,
-    "lights": 28,
+    "lights": "FIELD_LIGHTS_NS_CASTLE_2",
     "edge_color_table": 1,
     "actor_material_color": 1
 }

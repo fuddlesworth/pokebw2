@@ -2,103 +2,103 @@
     "$schema": "headers.schema.json",
     "headers": [
         {
-            "rail": 0,
+            "rail": "RAIL_FILE_BLACK_CITY",
             "camera_areas": null
         },
         {
-            "rail": 11,
+            "rail": "RAIL_FILE_CASTELIA_CITY",
             "camera_areas": 0
         },
         {
-            "rail": 12,
+            "rail": "RAIL_FILE_CASTELIA_CITY_2",
             "camera_areas": null
         },
         {
-            "rail": 1,
+            "rail": "RAIL_FILE_CASTELIA_CITY_8",
             "camera_areas": null
         },
         {
-            "rail": 2,
+            "rail": "RAIL_FILE_GEAR_STATION",
             "camera_areas": null
         },
         {
-            "rail": 3,
+            "rail": "RAIL_FILE_ICIRRUS_CITY_2",
             "camera_areas": null
         },
         {
-            "rail": 4,
+            "rail": "RAIL_FILE_OPELUCID_CITY_GYM",
             "camera_areas": null
         },
         {
-            "rail": 5,
+            "rail": "RAIL_FILE_POKEMON_LEAGUE_2",
             "camera_areas": null
         },
         {
-            "rail": 6,
+            "rail": "RAIL_FILE_POKEMON_LEAGUE_5",
             "camera_areas": null
         },
         {
-            "rail": 7,
+            "rail": "RAIL_FILE_POKEMON_LEAGUE_6",
             "camera_areas": null
         },
         {
-            "rail": 8,
+            "rail": "RAIL_FILE_POKEMON_LEAGUE_7",
             "camera_areas": null
         },
         {
-            "rail": 9,
+            "rail": "RAIL_FILE_POKEMON_LEAGUE_8",
             "camera_areas": null
         },
         {
-            "rail": 10,
+            "rail": "RAIL_FILE_POKEMON_LEAGUE_9",
             "camera_areas": null
         },
         {
-            "rail": 13,
+            "rail": "RAIL_FILE_DRAGONSPIRAL_TOWER_5",
             "camera_areas": null
         },
         {
-            "rail": 14,
+            "rail": "RAIL_FILE_DRAGONSPIRAL_TOWER_7",
             "camera_areas": null
         },
         {
-            "rail": 15,
+            "rail": "RAIL_FILE_VICTORY_ROAD_2",
             "camera_areas": null
         },
         {
-            "rail": 16,
+            "rail": "RAIL_FILE_ABYSSAL_RUINS",
             "camera_areas": null
         },
         {
-            "rail": 17,
+            "rail": "RAIL_FILE_SKYARROW_BRIDGE",
             "camera_areas": null
         },
         {
-            "rail": 18,
+            "rail": "RAIL_FILE_VILLAGE_BRIDGE",
             "camera_areas": null
         },
         {
-            "rail": 19,
+            "rail": "RAIL_FILE_MARINE_TUBE",
             "camera_areas": null
         },
         {
-            "rail": 20,
+            "rail": "RAIL_FILE_CELESTIAL_TOWER_2",
             "camera_areas": null
         },
         {
-            "rail": 21,
+            "rail": "RAIL_FILE_CELESTIAL_TOWER_3",
             "camera_areas": null
         },
         {
-            "rail": 22,
+            "rail": "RAIL_FILE_CELESTIAL_TOWER_4",
             "camera_areas": null
         },
         {
-            "rail": 23,
+            "rail": "RAIL_FILE_CELESTIAL_TOWER_5",
             "camera_areas": null
         },
         {
-            "rail": 24,
+            "rail": "RAIL_FILE_WHITE_FOREST",
             "camera_areas": null
         }
     ]

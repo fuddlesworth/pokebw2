@@ -5,7 +5,7 @@
     "srt_animation": null,
     "pattern_animation": null,
     "exterior": false,
-    "lights": 136,
+    "lights": "FIELD_LIGHTS_STRIATON_CITY_10",
     "edge_color_table": 7,
     "actor_material_color": 1
 }

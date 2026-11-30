@@ -5,7 +5,7 @@
     "srt_animation": 8,
     "pattern_animation": null,
     "exterior": false,
-    "lights": 20,
+    "lights": "FIELD_LIGHTS_CASTELIA_SEWERS",
     "edge_color_table": 1,
     "actor_material_color": 1
 }

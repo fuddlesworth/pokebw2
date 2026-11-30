@@ -46,6 +46,7 @@ def dump(files: Path, output: Path):
         area["exterior"] = bool(area["exterior"])
         area["prop_bundle"] = name(props_prefix(area["exterior"]), area["prop_bundle"])
         area["texture_set"] = name("MAP_TEXTURE_SET_", area["texture_set"])
+        area["lights"] = name("FIELD_LIGHTS_", area["lights"])
         write(path, {"$schema": "area.schema.json", **area})
     print(f"wrote {len(data) // RECORD.size} areas to {output}")
 
@@ -61,7 +62,7 @@ def pack(root: Path, output: Path):
         if isinstance(area["prop_bundle"], str) and not area["prop_bundle"].startswith(props_prefix(area["exterior"])):
             raise DataError(f"{label(path)}: an {'exterior' if area['exterior'] else 'interior'} area's props are "
                             f"{props_prefix(area['exterior'])}*")
-        for key in ("prop_bundle", "texture_set"):
+        for key in ("prop_bundle", "texture_set", "lights"):
             values[key] = value(area[key], label(path))
         data += RECORD.pack(*(int(values[key]) for key in FIELDS))
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,11 @@
+# The camera areas of the maps without rails (a/1/5/6), which zone_data.c's ZONE_CAMERA_ASSIGNMENTS gives some zones
+# (GetCameraIDForZone): by the first zone it gives each. Each is res/field/cameras/areas/<areas>.json
+# (camera_area_data.py)
+CAMERA_AREAS_POKEMON_LEAGUE_3 = 0
+CAMERA_AREAS_ASPERTIA_CITY
+CAMERA_AREAS_POKESTAR_STUDIOS
+CAMERA_AREAS_VILLAGE_BRIDGE
+CAMERA_AREAS_ROUTE_4
+CAMERA_AREAS_ROUTE_4_16
+CAMERA_AREAS_ANVILLE_TOWN
+CAMERA_AREAS_PLASMA_FRIGATE_10

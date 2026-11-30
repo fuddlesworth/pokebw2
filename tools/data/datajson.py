@@ -113,6 +113,17 @@ class DataError(Exception):
     pass
 
 
+def listed_files(name: str, prefix: str, directory: Path, suffix: str = ".json") -> list[Path]:
+    """Returns the files named after a list's constants in generated/, in its order, the order of the archive they
+    make, which must be all the directory's files of their kind."""
+    from tools.data.gen_constants import ordered_files
+
+    paths = ordered_files(name, prefix, directory, suffix)
+    if {p for p in directory.glob(f"*{suffix}") if not p.name.endswith(".schema.json")} != set(paths):
+        raise DataError(f"{label(directory)}: the files are not those of generated/{name}.txt")
+    return paths
+
+
 def load_schema(path: Path) -> dict:
     return json.loads(path.read_text())
 

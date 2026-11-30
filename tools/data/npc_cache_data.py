@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.data import field_actor_data  # noqa: E402
-from tools.data.datajson import DataError, label, load, load_schema, name, write  # noqa: E402
+from tools.data.datajson import DataError, label, listed_files, load, load_schema, name, write  # noqa: E402
 from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
@@ -72,9 +72,7 @@ def dump(files: Path, output: Path):
 def pack(root: Path, output: Path):
     schema = load_schema(root.parent / "npc_cache.schema.json")
     records = field_actor_data.table(root.parent)[0]
-    paths = ordered_files("npc_caches", "NPC_CACHE_", root, ".json")
-    if set(root.glob("*.json")) != set(paths):
-        raise DataError(f"{label(root)}: the caches are not those of generated/npc_caches.txt")
+    paths = listed_files("npc_caches", "NPC_CACHE_", root)
     members = [cache_bytes(load(path, schema), records, label(path)) for path in paths]
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(write_narc(members))

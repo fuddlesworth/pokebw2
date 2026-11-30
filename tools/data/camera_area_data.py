@@ -9,8 +9,8 @@ A file is the camera areas of a zone (CameraArea, fld_scenearea_loader.c): recta
 the camera blends between two settings, and rings around a point that the camera turns around. FieldCameraArea_Update
 calls an area's functions as the player enters it, stays in it and leaves it.
 - rail_areas/<n>.json is ARCID_FIELD_SCENE_AREA's file n, which a rail map's header names (res/field/rails/).
-- areas/<n>.json is ARCID_FIELD_CAMERA_MAP_PARAM's file n, which GetCameraIDForZone gives a zone
-  (ZONE_CAMERA_ASSIGNMENTS in zonedata.c).
+- areas/<areas>.json is a file of ARCID_FIELD_CAMERA_MAP_PARAM, named after its constant in generated/camera_areas.txt,
+  which GetCameraIDForZone gives a zone (ZONE_CAMERA_ASSIGNMENTS in zonedata.c).
 
 Both versions have the same files. area.schema.json describes the fields.
 """
@@ -20,7 +20,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, write  # noqa: E402
+from tools.data.datajson import DataError, label, listed_files, load, load_schema, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVES = {"rail_areas": "a/0/7/9", "areas": "a/1/5/6"}
@@ -107,7 +108,9 @@ def dump(files: Path, output: Path):
         for i, data in enumerate(members):
             check(len(data) % AREA_SIZE == 0, "a camera area file isn't whole areas")
             areas = [area_json(data[o:o + AREA_SIZE]) for o in range(0, len(data), AREA_SIZE)]
-            write(output / kind / f"{i:03d}.json", {"$schema": "../area.schema.json", "areas": areas})
+            path = (ordered_files("camera_areas", "CAMERA_AREAS_", output / kind, ".json")[i] if kind == "areas"
+                    else output / kind / f"{i:03d}.json")
+            write(path, {"$schema": "../area.schema.json", "areas": areas})
         print(f"wrote {len(members)} files of camera areas to {output / kind}")
 
 
@@ -122,7 +125,8 @@ def pack(root: Path, outputs: list[Path]):
     schema = load_schema(root / "area.schema.json")
     for kind, output in zip(ARCHIVES, outputs):
         members = []
-        for path in numbered(root / kind):
+        paths = listed_files("camera_areas", "CAMERA_AREAS_", root / kind) if kind == "areas" else numbered(root / kind)
+        for path in paths:
             areas = load(path, schema)["areas"]
             members.append(b"".join(area_bytes(area, f"{label(path)}: area {i}") for i, area in enumerate(areas)))
         output.parent.mkdir(parents=True, exist_ok=True)

@@ -15,7 +15,7 @@
                 "additionalProperties": false,
                 "required": [ "rail", "camera_areas" ],
                 "properties": {
-                    "rail": { "type": [ "integer", "null" ], "minimum": 0, "maximum": 65534, "description": "The rail file, res/field/rails/<n>.json, or null for none (NO_GRID_RAIL_NONE)" },
+                    "rail": { "type": [ "string", "integer", "null" ], "x-constant": "RAIL_FILE_", "minimum": 0, "maximum": 65534, "description": "The rail file, a RAIL_FILE_* constant (generated/rail_files.txt), res/field/rails/<file>.json, or null for none (NO_GRID_RAIL_NONE)" },
                     "camera_areas": { "type": [ "integer", "null" ], "minimum": 0, "maximum": 65534, "description": "The camera areas, res/field/cameras/rail_areas/<n>.json, a file of ARCID_FIELD_SCENE_AREA (LoadCameraDataToSceneAreaLoader), or null for none (NO_GRID_CAMERA_NONE)" }
                 }
             }

@@ -5,7 +5,7 @@
     "srt_animation": 36,
     "pattern_animation": null,
     "exterior": true,
-    "lights": 149,
+    "lights": "FIELD_LIGHTS_SKYARROW_BRIDGE_SUMMER",
     "edge_color_table": 255,
     "actor_material_color": 0
 }

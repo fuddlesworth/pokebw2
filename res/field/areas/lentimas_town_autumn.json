@@ -5,7 +5,7 @@
     "srt_animation": 0,
     "pattern_animation": 0,
     "exterior": true,
-    "lights": 170,
+    "lights": "FIELD_LIGHTS_LENTIMAS_TOWN_AUTUMN",
     "edge_color_table": 0,
     "actor_material_color": 1
 }

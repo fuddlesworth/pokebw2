@@ -7,8 +7,8 @@ field and battle lighting archives (a/0/6/0 and a/0/6/1) from them, which the bu
 
 A set is a file of 0x34-byte periods, which FieldLight_FlushCore applies: when it ends, four lights (whether each is on,
 its color and its direction), then the materials' diffuse, ambient, specular and emission colors, the fog's and the
-clear color. The field's sets are res/lighting/field/<n>.json, which areas name by their lights, and the battle's
-res/lighting/battle/<n>.json, numbered in archive order. lights.schema.json describes the fields.
+clear color. The field's sets are res/lighting/field/<set>.json, which areas name by their lights, named after their
+constants in generated/field_lights.txt, and the battle's res/lighting/battle/<n>.json, numbered in archive order. lights.schema.json describes the fields.
 """
 import argparse
 import struct
@@ -16,7 +16,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, write  # noqa: E402
+from tools.data.datajson import DataError, label, listed_files, load, load_schema, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 PERIOD = struct.Struct("<Hh4B4H12h6H")
@@ -54,8 +55,10 @@ def set_json(data: bytes) -> dict:
 def dump(files: Path, output: Path):
     for kind, archive in ARCHIVES.items():
         sets = read_narc((files / archive).read_bytes())
-        for i, data in enumerate(sets):
-            write(output / kind / f"{i:03d}.json", set_json(data), flat_objects=True)
+        paths = (ordered_files("field_lights", "FIELD_LIGHTS_", output / kind, ".json") if kind == "field"
+                 else [output / kind / f"{i:03d}.json" for i in range(len(sets))])
+        for path, data in zip(paths, sets):
+            write(path, set_json(data), flat_objects=True)
         print(f"wrote {len(sets)} {kind} lighting sets to {output / kind}")
 
 
@@ -73,9 +76,12 @@ def set_bytes(data: dict) -> bytes:
 def pack(root: Path, outputs: list[Path]):
     schema = load_schema(root / "lights.schema.json")
     for kind, output in zip(ARCHIVES, outputs):
-        paths = sorted((root / kind).glob("*.json"), key=lambda p: int(p.stem))
-        if [int(p.stem) for p in paths] != list(range(len(paths))):
-            raise DataError(f"{label(root / kind)}: the sets are numbered from 000 without gaps")
+        if kind == "field":
+            paths = listed_files("field_lights", "FIELD_LIGHTS_", root / kind)
+        else:
+            paths = sorted((root / kind).glob("*.json"), key=lambda p: int(p.stem))
+            if [int(p.stem) for p in paths] != list(range(len(paths))):
+                raise DataError(f"{label(root / kind)}: the sets are numbered from 000 without gaps")
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(write_narc([set_bytes(load(path, schema)) for path in paths]))
 

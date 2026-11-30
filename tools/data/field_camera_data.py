@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, write  # noqa: E402
+from tools.data.datajson import DataError, label, listed_files, load, load_schema, write  # noqa: E402
 from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
@@ -150,20 +150,11 @@ def numbered(directory: Path, first: int = 0) -> list[Path]:
     return paths
 
 
-def listed(name: str, prefix: str, directory: Path) -> list[Path]:
-    """The files named after a list's constants, in its order, which must be all the directory's."""
-    paths = ordered_files(name, prefix, directory, ".json")
-    others = set(directory.glob("*.json")) - set(paths)
-    if others or not all(path.exists() for path in paths):
-        raise DataError(f"{label(directory)}: the files are not those of generated/{name}.txt")
-    return paths
-
-
 def pack(root: Path, outputs: list[Path]):
     schemas = {kind: load_schema(root / f"{kind}.schema.json") for kind in ("setup", "boundary", "entrance")}
-    setups = b"".join(SETUP.pack(*setup_values(load(path, schemas["setup"]))) for path in listed("camera_setups", "CAMERA_SETUP_", root / "setups"))
+    setups = b"".join(SETUP.pack(*setup_values(load(path, schemas["setup"]))) for path in listed_files("camera_setups", "CAMERA_SETUP_", root / "setups"))
     boundaries = [boundary_bytes(load(path, schemas["boundary"]), label(path))
-                  for path in listed("camera_boundaries", "CAMERA_BOUNDARY_", root / "boundaries")]
+                  for path in listed_files("camera_boundaries", "CAMERA_BOUNDARY_", root / "boundaries")]
     entrances = [entrance_bytes(int(path.stem), load(path, schemas["entrance"]))
                  for path in numbered(root / "entrances", FIRST_ENTRANCE)]
     for output, members in zip(outputs, ([setups], boundaries, entrances)):

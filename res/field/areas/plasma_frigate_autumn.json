@@ -5,7 +5,7 @@
     "srt_animation": 55,
     "pattern_animation": 0,
     "exterior": true,
-    "lights": 182,
+    "lights": "FIELD_LIGHTS_PLASMA_FRIGATE_AUTUMN",
     "edge_color_table": 0,
     "actor_material_color": 1
 }

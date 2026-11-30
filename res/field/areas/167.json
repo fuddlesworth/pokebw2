@@ -5,7 +5,7 @@
     "srt_animation": 2,
     "pattern_animation": 6,
     "exterior": true,
-    "lights": 1,
+    "lights": "FIELD_LIGHTS_VICTORY_ROAD_SUMMER",
     "edge_color_table": 0,
     "actor_material_color": 1
 }

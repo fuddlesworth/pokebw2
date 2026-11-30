@@ -5,7 +5,7 @@
     "srt_animation": 33,
     "pattern_animation": null,
     "exterior": false,
-    "lights": 40,
+    "lights": "FIELD_LIGHTS_ABYSSAL_RUINS",
     "edge_color_table": 1,
     "actor_material_color": 1
 }

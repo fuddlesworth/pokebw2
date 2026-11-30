@@ -5,7 +5,7 @@
     "srt_animation": 29,
     "pattern_animation": null,
     "exterior": false,
-    "lights": 96,
+    "lights": "FIELD_LIGHTS_REVERSAL_MOUNTAIN_8",
     "edge_color_table": 1,
     "actor_material_color": 1
 }

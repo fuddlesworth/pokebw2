@@ -1183,7 +1183,8 @@ from `_2`. An area is named after the first zone whose header names it, and the 
 their number; `make_constants.py --areas` bootstrapped the list. `res/field/areas/area.schema.json` describes one record
 and `tools/data/area_data.py` packs them. Both versions have the same matrices and areas.
 
-An area's lights are a lighting set, `res/lighting/field/<n>.json` (`a/0/6/0`, `ARCID_LIGHTS_FIELD`), by its number;
+An area's lights are a lighting set, `res/lighting/field/<set>.json` (`a/0/6/0`, `ARCID_LIGHTS_FIELD`), by its
+`FIELD_LIGHTS_*` constant of `generated/field_lights.txt`, named after the first area that names each;
 the battles' are `res/lighting/battle/<n>.json` (`a/0/6/1`). A set is the periods of the day, which
 `FieldLight_FlushCore` applies in turn: when each ends (an hour of the season's table and minutes after it), the four
 lights (on or off, color and direction in 4096ths), the materials' diffuse, ambient, specular and emission colors, the
@@ -1235,8 +1236,9 @@ except the setups' clipping planes and target and the circles, which are in 4096
 `setup.schema.json`, `boundary.schema.json` and `entrance.schema.json` describe the fields.
 
 A few zones have camera areas, where the camera changes as the player moves (`field/camera/camera_scene_area_loader.c`), which
-`tools/data/camera_area_data.py` packs, the same in both versions: `areas/<n>.json` (`a/1/5/6`) are the files that
-`GetCameraIDForZone` gives a zone from `ZONE_CAMERA_ASSIGNMENTS` in `system/zone/zone_data.c`, and `rail_areas/<n>.json`
+`tools/data/camera_area_data.py` packs, the same in both versions: `areas/<areas>.json` (`a/1/5/6`) are the files that
+`GetCameraIDForZone` gives a zone from `ZONE_CAMERA_ASSIGNMENTS`, by their `CAMERA_AREAS_*` constants of
+`generated/camera_areas.txt`, in `system/zone/zone_data.c`, and `rail_areas/<n>.json`
 (`a/0/7/9`) the files that a rail map's header names (see below). Each lists its areas (`CameraArea`): a rectangle of
 tiles, across which the camera blends its pitch, yaw and distance, and with some functions the target's offset and the
 field of view, from the setting at its start to the one at its end, or a ring around a point, where the camera looks
@@ -1244,10 +1246,11 @@ at the point from behind the player or from a fixed eye; and the functions of `C
 enters the area, stays in it and leaves it. `area.schema.json` describes the fields.
 
 The maps without a grid, where the player walks on rails, have their data in `res/field/rails/`, which
-`tools/data/rail_data.py` packs, the same in both versions. `GetRailIDForZone` gives such a zone a rail ID from
-`ZONE_RAIL_ASSIGNMENTS` in `system/zone/zone_data.c`, and `headers.json` (`a/1/1/0`) gives each rail ID its rail file and its
-camera areas, of `res/field/cameras/rail_areas/` (`NoGridMapperHeader`), null for none. A rail file, `<n>.json`
-(`a/0/7/8`'s file n), is the width of a tile, the points, where up to four lines meet, the lines between them, the
+`tools/data/rail_data.py` packs, the same in both versions. `GetRailIDForZone` gives such a zone a rail map from
+`ZONE_RAIL_ASSIGNMENTS` in `system/zone/zone_data.c`, a `RAIL_MAP_*` of `generated/rail_maps.txt`, and `headers.json`
+(`a/1/1/0`) gives each rail map, in that list's order, its rail file (`RAIL_FILE_*` of `generated/rail_files.txt`) and its
+camera areas, of `res/field/cameras/rail_areas/` (`NoGridMapperHeader`), null for none. A rail file, `<file>.json`
+(`a/0/7/8`'s files in the order of `rail_files.txt`), is the width of a tile, the points, where up to four lines meet, the lines between them, the
 cameras, which name their function of `RAIL_CAMERA_CURVE_FUNCTION_SET` and its eight parameters, and the curves that bend
 the lines (`field/rail/rail_field_rail.h`); points, lines, cameras and curves name each other by their place in their lists. Each line
 also has its tiles, which the archive keeps after all the rail files, in its file n plus their count (`field/rail/rail_attribute.c`):

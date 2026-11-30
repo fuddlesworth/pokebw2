@@ -5,7 +5,7 @@
     "srt_animation": 12,
     "pattern_animation": null,
     "exterior": false,
-    "lights": 116,
+    "lights": "FIELD_LIGHTS_DRIFTVEIL_CITY_GYM",
     "edge_color_table": 1,
     "actor_material_color": 1
 }

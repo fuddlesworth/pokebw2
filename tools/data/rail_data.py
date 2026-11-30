@@ -6,9 +6,11 @@ does.
     rail_data.py dump extract/b2_us/files res/field/rails
     rail_data.py pack res/field/rails RAILS HEADERS
 
-- headers.json is ARCID_RAIL_DATA's files, by the rail ID that GetRailIDForZone gives a zone (ZONE_RAIL_ASSIGNMENTS
-  in zonedata.c): each names its rail file and its camera areas (NoGridMapperHeader, FieldNoGridMapper_Load).
-- <n>.json is rail file n: ARCID_RAIL_HEADERS's file n, its points, lines, cameras and curves (field_rail_loader.c),
+- headers.json is ARCID_RAIL_DATA's files, by the rail map that GetRailIDForZone gives a zone (ZONE_RAIL_ASSIGNMENTS
+  in zonedata.c, generated/rail_maps.txt): each names its rail file and its camera areas (NoGridMapperHeader,
+  FieldNoGridMapper_Load).
+- <file>.json is a rail file, named after its constant in generated/rail_files.txt: ARCID_RAIL_HEADERS's file in
+  that list's order, its points, lines, cameras and curves (field_rail_loader.c),
   and file n plus the count of rail files, the tiles of each of its lines (rail_attr.c), here in the line.
 
 Both versions have the same files. rail.schema.json and headers.schema.json describe the fields.
@@ -20,7 +22,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, write  # noqa: E402
+from tools.data.datajson import DataError, label, load, load_schema, name, value, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 ARCHIVES = {"rails": "a/0/7/8", "headers": "a/1/1/0"}
@@ -170,21 +173,22 @@ def dump(files: Path, output: Path):
     rails = read_narc((files / ARCHIVES["rails"]).read_bytes())
     count = len(rails) // 2
     check(len(rails) == 2 * count, "the rail files aren't paired with their tilemaps")
-    for i in range(count):
-        write(output / f"{i:03d}.json", rail_json(rails[i], rails[count + i]), width=1 << 20)
+    for i, path in enumerate(ordered_files("rail_files", "RAIL_FILE_", output, ".json")):
+        write(path, rail_json(rails[i], rails[count + i]), width=1 << 20)
     headers = []
     for data in read_narc((files / ARCHIVES["headers"]).read_bytes()):
         rail, camera = HEADER.unpack(data)
         check(rail == NONE or rail < count, "a header's rail file isn't one of the files")
-        headers.append({"rail": None if rail == NONE else rail, "camera_areas": None if camera == NONE else camera})
+        headers.append({"rail": None if rail == NONE else name("RAIL_FILE_", rail),
+                        "camera_areas": None if camera == NONE else camera})
     write(output / "headers.json", {"$schema": "headers.schema.json", "headers": headers})
     print(f"wrote {count} rail files and {len(headers)} headers to {output}")
 
 
 def rail_paths(root: Path) -> list[Path]:
-    paths = sorted((p for p in root.glob("*.json") if p.stem.isdigit()), key=lambda p: int(p.stem))
-    if [int(p.stem) for p in paths] != list(range(len(paths))):
-        raise DataError(f"{label(root)}: the rail files are numbered from 000 without gaps")
+    paths = ordered_files("rail_files", "RAIL_FILE_", root, ".json")
+    if {p for p in root.glob("*.json") if not p.name.endswith(".schema.json")} - {root / "headers.json"} != set(paths):
+        raise DataError(f"{label(root)}: the rail files are not those of generated/rail_files.txt")
     return paths
 
 
@@ -194,10 +198,11 @@ def pack(root: Path, outputs: list[Path]):
     path = root / "headers.json"
     headers = load(path, load_schema(root / "headers.schema.json"))["headers"]
     for i, header in enumerate(headers):
-        if header["rail"] is not None and header["rail"] >= len(packed):
+        if header["rail"] is not None and value(header["rail"], label(path)) >= len(packed):
             raise DataError(f"{label(path)}: header {i} names rail file {header['rail']}, which doesn't exist")
     members = ([p[0] for p in packed] + [p[1] for p in packed],
-               [HEADER.pack(number(h["rail"]), number(h["camera_areas"])) for h in headers])
+               [HEADER.pack(number(None if h["rail"] is None else value(h["rail"], label(path))),
+                            number(h["camera_areas"])) for h in headers])
     for output, files in zip(outputs, members):
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(write_narc(files))

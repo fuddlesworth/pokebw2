@@ -5,7 +5,7 @@
     "srt_animation": null,
     "pattern_animation": null,
     "exterior": false,
-    "lights": 132,
+    "lights": "FIELD_LIGHTS_AREA_1",
     "edge_color_table": 2,
     "actor_material_color": 1
 }

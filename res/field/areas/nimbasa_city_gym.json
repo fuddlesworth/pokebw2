@@ -5,7 +5,7 @@
     "srt_animation": null,
     "pattern_animation": null,
     "exterior": false,
-    "lights": 112,
+    "lights": "FIELD_LIGHTS_NIMBASA_CITY_GYM",
     "edge_color_table": 2,
     "actor_material_color": 1
 }

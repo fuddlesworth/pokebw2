@@ -62,7 +62,8 @@
             "description": "Whether the area is outdoors, which picks the props' archive"
         },
         "lights": {
-            "$ref": "#/$defs/u8"
+            "type": [ "string", "integer" ], "x-constant": "FIELD_LIGHTS_", "minimum": 0, "maximum": 255,
+            "description": "The lighting set, a FIELD_LIGHTS_* constant (generated/field_lights.txt), res/lighting/field/<set>.json"
         },
         "edge_color_table": {
             "$ref": "#/$defs/u8"
