@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10380.h"
+#include "text/script/global_pokedex_rating.h"
 
     ScriptEntry PokedexRating_Global_ProfessorEvaluation
     ScriptEntry PokedexRating_Global_CaughtGift
@@ -16,7 +16,7 @@
 PokedexRating_Global_ProfessorEvaluation:
     WordSetPlayerName 0
     // "How is your Pokédex coming along?\nCan I see it?"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_HowPokedexComingAlong, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_HowPokedexComingAlong, 0, 0
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -29,7 +29,7 @@ PokedexRating_Global_ProfessorEvaluation:
     VMJumpIf CMP_STACK, L_00A1
     VMCall L_0142
     // "Let me see...[f000]븁\u0000\nOh, you've caught [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_LetSeeOhYouve_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_LetSeeOhYouve_2, 0, 0
     MEPlay 0x8022
     MEWait
     MessageWaitAdvance
@@ -39,7 +39,7 @@ PokedexRating_Global_ProfessorEvaluation:
 L_00A1:
     VMCall L_0112
     // "Let me see...[f000]븁\u0000\nOh, you've seen [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_LetSeeOhYouve, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_LetSeeOhYouve, 0, 0
     MEPlay 0x8022
     MEWait
     MessageWaitAdvance
@@ -52,20 +52,20 @@ L_00C3:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00EE
     // "It seems like you are meeting Pokémon at\na good clip![f000]븁\u0000\nHere! This is a gift to thank you for all\nyour hard work![f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_SeemsLikeMeetingPokemon_2, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_SeemsLikeMeetingPokemon_2, 0, 0
     ActorMessageClose
     VMCall L_03FA
 
 L_00EE:
     // "Keep up the good work!"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_KeepUpGoodWork, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_KeepUpGoodWork, 0, 0
     LastKeyWait
     ActorMessageClose
     VMJump L_0110
 
 L_0102:
     // "This Pokédex is full of memories from your\njourney. It's a treasure you can cherish[f000]븀\u0000\nfor your entire life."
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_PokedexFullMemoriesFrom, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_PokedexFullMemoriesFrom, 0, 0
     LastKeyWait
     ActorMessageClose
 
@@ -301,7 +301,7 @@ L_0434:
     WorkSetConst 0x8001, 1
     RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     // "If you have a Permit,\nyou can go to the Nature Preserve[f000]븀\u0000\nfrom Mistralton City by plane![f000]븁\u0000\nGo check it out to see\nwhat kind of place it is![f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHavePermitCan, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_IfHavePermitCan, 0, 0
     FlagSet EVENT_FLAG_AWARDED_UNOVA_POKEDEX_SEEN
 
 L_0452:
@@ -323,7 +323,7 @@ L_048C:
     WorkSetConst 0x8001, 1
     RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     // "If you have an Oval Charm,\nwe don't know why,[f000]븀\u0000\nbut you'll have a better chance to[f000]븀\u0000\nfind Eggs at the Pokémon Day Care![f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHaveOvalCharm, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_IfHaveOvalCharm, 0, 0
     FlagSet EVENT_FLAG_AWARDED_UNOVA_POKEDEX_COMPLETE
 
 L_04AA:
@@ -345,7 +345,7 @@ L_04E4:
     WorkSetConst 0x8001, 1
     RTCallGlobal SCRIPT_ID(ItemGet_Global_CheckSpace)
     // "If you have a Shiny Charm,\nwe don't know why, but you'll have a[f000]븀\u0000\nbetter chance to find Shiny Pokémon![f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_IfHaveShinyCharm, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_IfHaveShinyCharm, 0, 0
     FlagSet EVENT_FLAG_AWARDED_NATIONAL_POKEDEX_COMPLETE
 
 L_0502:
@@ -354,7 +354,7 @@ L_0502:
 PokedexRating_Global_CaughtGift:
     WordSetPlayerName 0
     // "You're here to show me how your\nPokédex is coming along, right?"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_YoureHereShowHow, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_YoureHereShowHow, 0, 0
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -363,7 +363,7 @@ PokedexRating_Global_CaughtGift:
     PokemonDexGetEvaluationParams 1, 0x8020, 0x8021, 0x8022
     WordSetNumber 0, 0x8021, 3
     // "I see![f000]븁\u0000\nYou've caught [f000]Ȃ\u0001\u0000 Pokémon, then..."
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_SeeYouveCaughtPokemon, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_SeeYouveCaughtPokemon, 0, 0
     MEPlay 0x8022
     MEWait
     MessageWaitAdvance
@@ -375,7 +375,7 @@ PokedexRating_Global_CaughtGift:
     VMJumpIf CMP_STACK, L_057A
     MessageWaitAdvance
     // "Oh! We have a gift for you.\nMy daughter has it.[f000]븀\u0000\nGo speak to her and get it!"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_OhWeHaveGift, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_OhWeHaveGift, 0, 0
 
 L_057A:
     LastKeyWait
@@ -384,7 +384,7 @@ L_057A:
 
 L_0584:
     // "Oh, really...[f000]븁\u0000\nIf you want me to have a look at\nyour Pokédex, come here again!"
-    ParentActorMessage MSGFILE_SCRIPT, Global10380_Text_OhReallyIfWant, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPokedexRating_Text_OhReallyIfWant, 0, 0
     LastKeyWait
     ActorMessageClose
 
@@ -400,7 +400,7 @@ PokedexRating_Global_NationalEvaluation:
     PokemonDexGetEvaluationParams 1, 0x8020, 0x8021, 0x8022
     WordSetNumber 0, 0x8021, 3
     // "I see![f000]븁\u0000\nYou've caught [f000]Ȃ\u0001\u0000 Pokémon, then..."
-    SystemMessage Global10380_Text_SeeYouveCaughtPokemon, 2
+    SystemMessage GlobalPokedexRating_Text_SeeYouveCaughtPokemon, 2
     MEPlay 0x8022
     MEWait
     MessageWaitAdvance
@@ -412,7 +412,7 @@ PokedexRating_Global_NationalEvaluation:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_05F3
     // "Oh! We have a gift for you.\nMy daughter has it.[f000]븀\u0000\nGo speak to her and get it!"
-    SystemMessage Global10380_Text_OhWeHaveGift, 2
+    SystemMessage GlobalPokedexRating_Text_OhWeHaveGift, 2
     MessageWaitAdvance
 
 L_05F3:
@@ -425,7 +425,7 @@ L_05F9:
     VMJumpIf CMP_STACK, L_062C
     VMCall L_0142
     // "Let me see...[f000]븁\u0000\nOh, you've caught [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    SystemMessage Global10380_Text_LetSeeOhYouve_2, 2
+    SystemMessage GlobalPokedexRating_Text_LetSeeOhYouve_2, 2
     MEPlay 0x8022
     MEWait
     MessageWaitAdvance
@@ -435,7 +435,7 @@ L_05F9:
 L_062C:
     VMCall L_0112
     // "Let me see...[f000]븁\u0000\nOh, you've seen [f000]Ȃ\u0001\u0000 Pokémon in the\nUnova region!"
-    SystemMessage Global10380_Text_LetSeeOhYouve, 2
+    SystemMessage GlobalPokedexRating_Text_LetSeeOhYouve, 2
     MEPlay 0x8022
     MEWait
     MessageWaitAdvance
@@ -448,7 +448,7 @@ L_0646:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_0667
     // "It seems like you are meeting Pokémon at\na good clip![f000]븁\u0000\nI have something I want to give you!\nPlease come to the lab when you can."
-    SystemMessage Global10380_Text_SeemsLikeMeetingPokemon, 2
+    SystemMessage GlobalPokedexRating_Text_SeemsLikeMeetingPokemon, 2
     MessageWaitAdvance
 
 L_0667:

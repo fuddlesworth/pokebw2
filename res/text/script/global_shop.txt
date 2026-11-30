@@ -1,0 +1,11 @@
+GlobalShop_Text_WelcomeMayHelp = Welcome!\nMay I help you?
+GlobalShop_Text_WelcomeTechnicalMachineDepartment = Welcome to the Technical Machine\ndepartment! May I help you?
+GlobalShop_Text_ThereAnythingElseMay = Is there anything else I may do\nfor you?
+GlobalShop_Text_PleaseComeAgain = Please come again!
+GlobalShop_Text_Hello = Hello!{be01}
+GlobalShop_Text_Buy = Buy
+GlobalShop_Text_Sell = Sell
+GlobalShop_Text_NoThanks = No thanks!
+GlobalShop_Text_WelcomeExchangeServiceCorner = Welcome to the\nExchange Service Corner!{be01}\nWould you like to trade in your BP\nfor some fabulous prizes?
+GlobalShop_Text_PleaseSaveSomeBp = Please save some BP\nand come see us again.
+\pad{84}

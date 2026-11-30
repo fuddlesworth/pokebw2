@@ -5,7 +5,7 @@
 #include "struct_decls.h"
 
 // The messages of global script 2006, which tells the player that an item can't be used, in the order of
-// Global10520_Text_JunipersWordsEchoedTheres and the three after it
+// GlobalCommon_Text_JunipersWordsEchoedTheres and the three after it
 enum {
     ITEM_USE_BLOCK_MESSAGE_CANT_USE,
     ITEM_USE_BLOCK_MESSAGE_CANT_DISMOUNT,

@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10470.h"
+#include "text/script/global_abyssal_ruins.h"
 
     ScriptEntry AbyssalRuins_Global_Empty
     ScriptEntry AbyssalRuins_Global_ClickSound
@@ -19,7 +19,7 @@ AbyssalRuins_Global_ClickSound:
     SEPlay SEQ_SE_FLD_68
     SEWait
     // "Click![f000]븁\u0000\nThe sound reverberates."
-    InfoMessage Global10470_Text_ClickSoundReverberates, 2
+    InfoMessage GlobalAbyssalRuins_Text_ClickSoundReverberates, 2
     LastKeyWait
     InfoMessageClose
     FlagReset EVENT_FLAG_ABYSSAL_RUINS_WALL_A_MOVED
@@ -38,7 +38,7 @@ AbyssalRuins_Global_DullSoundFar:
     SEPlay SEQ_SE_FLD_153
     SEWait
     // "A dull sound came from far away."
-    InfoMessage Global10470_Text_DullSoundCameFrom, 2
+    InfoMessage GlobalAbyssalRuins_Text_DullSoundCameFrom, 2
     LastKeyWait
     InfoMessageClose
     FinishAllEvents
@@ -51,7 +51,7 @@ AbyssalRuins_Global_DullSoundEcho:
     EvCameraShake 5, 0, 3, 8, 1, 0, 1, 5
     SEWait
     // "A dull sound echoed."
-    InfoMessage Global10470_Text_DullSoundEchoed, 2
+    InfoMessage GlobalAbyssalRuins_Text_DullSoundEchoed, 2
     LastKeyWait
     InfoMessageClose
     FinishAllEvents
@@ -64,7 +64,7 @@ AbyssalRuins_Global_DullSoundClose:
     EvCameraShake 8, 0, 3, 15, 1, 0, 1, 5
     SEWait
     // "The dull sound is close!"
-    InfoMessage Global10470_Text_DullSoundClose, 2
+    InfoMessage GlobalAbyssalRuins_Text_DullSoundClose, 2
     LastKeyWait
     InfoMessageClose
     FinishAllEvents
@@ -74,7 +74,7 @@ AbyssalRuins_Global_DullSoundClose:
 AbyssalRuins_Global_TorrentWater:
     ActorsPauseAll
     // "It's a torrent of water!"
-    InfoMessage Global10470_Text_ItsTorrentWater, 2
+    InfoMessage GlobalAbyssalRuins_Text_ItsTorrentWater, 2
     LastKeyWait
     InfoMessageClose
     SEPlay SEQ_SE_FLD_156
@@ -103,7 +103,7 @@ AbyssalRuins_Global_WallMovedA:
     ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
-    InfoMessage Global10470_Text_WallMovedCanProceed, 2
+    InfoMessage GlobalAbyssalRuins_Text_WallMovedCanProceed, 2
     LastKeyWait
     InfoMessageClose
     FlagSet EVENT_FLAG_ABYSSAL_RUINS_WALL_A_MOVED
@@ -127,7 +127,7 @@ AbyssalRuins_Global_WallMovedB:
     ActorCommandWait
     SEWait
     // "The wall moved, and you can proceed now!"
-    InfoMessage Global10470_Text_WallMovedCanProceed, 2
+    InfoMessage GlobalAbyssalRuins_Text_WallMovedCanProceed, 2
     LastKeyWait
     InfoMessageClose
     FlagSet EVENT_FLAG_ABYSSAL_RUINS_WALL_B_MOVED

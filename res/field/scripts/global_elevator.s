@@ -1,6 +1,6 @@
 #include "asm/field_script.inc"
 #include "text/script/black_city_4.h"
-#include "text/script/global_10405.h"
+#include "text/script/global_elevator.h"
 
     ScriptEntry Elevator_Global_CasteliaTable1
     ScriptEntry Elevator_Global_CasteliaTable2
@@ -524,7 +524,7 @@ L_03E6:
     SEPlay SEQ_SE_MESSAGE
     VMCall L_045C
     // "Which floor would you like to go to?"
-    SystemMessage Global10405_Text_WhichFloorWouldLike, 2
+    SystemMessage GlobalElevator_Text_WhichFloorWouldLike, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32784
     ElevatorBuildListMenu
     ListMenuAdd 0, 65535, 255

@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10270.h"
+#include "text/script/global_deoxys_meteorite.h"
 
     ScriptEntry DeoxysMeteorite_Global_ChangeForme
     ScriptEntriesEnd
@@ -21,7 +21,7 @@ DeoxysMeteorite_Global_ChangeForme:
 
 L_0049:
     // "Deoxys is reacting to the meteor...[f000]븁\u0000\nWould you like to bring the Deoxys\nin your party closer to the meteor?"
-    SystemMessage Global10270_Text_DeoxysReactingMeteorWould, 2
+    SystemMessage GlobalDeoxysMeteorite_Text_DeoxysReactingMeteorWould, 2
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -44,7 +44,7 @@ L_00A0:
 
 L_00A6:
     // "Which Deoxys would you like to\nbring closer to the meteor?[f000]븁\u0000"
-    SystemMessage Global10270_Text_WhichDeoxysWouldLike, 2
+    SystemMessage GlobalDeoxysMeteorite_Text_WhichDeoxysWouldLike, 2
     SystemMessageClose
     CallPokemonSelect 0, 0x8010, 0x8020, 0
     VMStackPush 0x8010

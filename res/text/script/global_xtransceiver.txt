@@ -1,0 +1,3 @@
+GlobalXtransceiver_Text_XtransceiverRinging = The Xtransceiver is ringing!
+GlobalXtransceiver_Text_PickedUpXtransceiver = {0100:0} picked up\nthe Xtransceiver.{be01}
+\pad{4e}

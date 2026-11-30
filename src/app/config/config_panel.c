@@ -45,7 +45,7 @@
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_text_speed.h"
-#include "text/script/global_10520.h"
+#include "text/script/global_common.h"
 #include "text/system/config_panel.h"
 
 // The options screen of the menu: five options in rows that scroll, each with two or three values to pick with the
@@ -1735,7 +1735,7 @@ static void ConfigPanelConfirm_PrintScriptMessage(ConfigPanelConfirm *confirm, u
         REG_BLDCNT_ADDR,
         GX_BLEND_PLANEMASK_BG0 | GX_BLEND_PLANEMASK_BG1 | GX_BLEND_PLANEMASK_BG2 | GX_BLEND_PLANEMASK_OBJ, 8);
     GFL_BGSystemSetBGEnabled(BG_CONFIRM, TRUE);
-    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520,
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON,
                                             HEAPID_CONFIG_PANEL | HEAPID_TAIL_BIT);
     ConfigPanelMessage_PrintFrom(&confirm->msg, messageData, messageId, wait, TRUE);
     GFL_MessageDataFree(messageData);
@@ -1983,7 +1983,7 @@ static void ConfigPanelSequence_Input(ConfigPanelSequence *seq, u32 *state, void
         ConfigPanelOptions options;
 
         ConfigPanelScroll_GetOptions(&work->scroll, &options);
-        ConfigPanelConfirm_PrintScriptMessage(&work->confirm, Global10520_Text_WirelessCommunicationsTurnedOff,
+        ConfigPanelConfirm_PrintScriptMessage(&work->confirm, GlobalCommon_Text_WirelessCommunicationsTurnedOff,
                                               ConfigPanelOptions_GetTextWait(&options));
         ConfigPanelScroll_Redraw(&work->scroll, FALSE);
         *state = INPUT_STEP_WAIT_MESSAGE;
@@ -1993,7 +1993,7 @@ static void ConfigPanelSequence_Input(ConfigPanelSequence *seq, u32 *state, void
         ConfigPanelOptions options;
 
         ConfigPanelScroll_GetOptions(&work->scroll, &options);
-        ConfigPanelConfirm_PrintScriptMessage(&work->confirm, Global10520_Text_WirelessCommunicationsTurnedOff,
+        ConfigPanelConfirm_PrintScriptMessage(&work->confirm, GlobalCommon_Text_WirelessCommunicationsTurnedOff,
                                               ConfigPanelOptions_GetTextWait(&options));
         ConfigPanelScroll_Redraw(&work->scroll, FALSE);
         *state = INPUT_STEP_WAIT_MESSAGE;

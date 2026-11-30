@@ -28,8 +28,8 @@ enum {
     JOIN_AVENUE_ARRIVAL_FUNFEST = 9,
 };
 
-// The kinds of shop a person runs, in the ROM's shop-name order: SCRIPT_TEXT_GLOBAL_10685's messages 280 to 287,
-// which overlay 137 loads as the kind's name (shopName + 280)
+// The kinds of shop a person runs, in the ROM's shop-name order: SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP's messages 280 to
+// 287, which overlay 137 loads as the kind's name (shopName + 280)
 enum {
     JOIN_AVENUE_SHOP_KIND_RAFFLE,
     JOIN_AVENUE_SHOP_KIND_BEAUTY_SALON,

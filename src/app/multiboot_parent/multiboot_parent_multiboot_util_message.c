@@ -22,7 +22,7 @@
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_time_icon.h"
 #include "system/ui/ui_word_set.h"
-#include "text/script/global_10520.h"
+#include "text/script/global_common.h"
 
 // The messages, windows and menus of the DS Download Play parent (mb_util_msg.c): one message window that prints
 // through a stream or a print queue, the yes/no menus, and the frame of the field's talk window when overlay 36 is
@@ -416,7 +416,7 @@ int MBUtilMsg_UpdateConfirm(MBUtilMsg *msg) {
 
 void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
     MessageData *messageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, msg->heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON, msg->heapId);
 
     if (msg->stream != NULL) {
         PrintStream_Delete(msg->stream);
@@ -430,7 +430,7 @@ void MBUtilMsg_PrintNoWireless(MBUtilMsg *msg, s32 wait) {
     }
     GFL_BitmapFill(BmpWindow_GetBitmap(msg->window), 15);
     msg->stringBuffer =
-        GFL_MessageDataLoadStringBufferNew(messageData, Global10520_Text_WirelessCommunicationsTurnedOff);
+        GFL_MessageDataLoadStringBufferNew(messageData, GlobalCommon_Text_WirelessCommunicationsTurnedOff);
     msg->stream =
         PrintStream_Create(msg->window, 0, 0, msg->stringBuffer, msg->font, wait, msg->tcbManager, 2, msg->heapId, 15);
     BmpWindow_DrawFrame(msg->window, TRUE, 1, 13);

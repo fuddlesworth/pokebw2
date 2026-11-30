@@ -1,0 +1,15 @@
+GlobalElevator_Text_Cancel = Cancel
+GlobalElevator_Text_1f = 1F
+GlobalElevator_Text_2f = 2F
+GlobalElevator_Text_3f = 3F
+GlobalElevator_Text_7f = 7F
+GlobalElevator_Text_11f = 11F
+GlobalElevator_Text_14f = 14F
+GlobalElevator_Text_19f = 19F
+GlobalElevator_Text_22f = 22F
+GlobalElevator_Text_23f = 23F
+GlobalElevator_Text_25f = 25F
+GlobalElevator_Text_28f = 28F
+GlobalElevator_Text_47f = 47F
+GlobalElevator_Text_55f = 55F
+GlobalElevator_Text_WhichFloorWouldLike = Which floor would you like to go to?

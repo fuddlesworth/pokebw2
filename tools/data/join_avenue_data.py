@@ -8,7 +8,7 @@ from the ROM once, and pack builds the archive from them, which the build does.
 Each of the archive's 13 files is a table of rows of u16 columns, which JoinAvenueBinary_Load reads with its number of
 columns (system/join_avenue/join_avenue_binary.h), and each JSON file is a list of a table's rows, in order, each column by its name.
 A column that the code doesn't read is column_<n>; a group of columns read as a list is a list of objects or numbers.
-65535 is none where the code says so. Messages are numbers of SCRIPT_TEXT_GLOBAL_10685, an item of the goods is its
+65535 is none where the code says so. Messages are numbers of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, an item of the goods is its
 ITEM_* constant when the goods are an item, and an NPC's model and movement are their OBJ_CODE_* and MOVE_CODE_*
 constants.
 

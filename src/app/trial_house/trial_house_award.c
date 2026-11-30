@@ -30,7 +30,7 @@
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
-#include "text/script/global_10440.h"
+#include "text/script/global_trial_house.h"
 
 // The Trial House's results screen: the rank that the points of a challenge earn, the points, the kind of battle and
 // the team's Pokémon, with a jingle for the rank. A, B or a touch closes it. Named after the ROM's "th_award_graphic.c"
@@ -172,13 +172,13 @@ const GameProcFunctions TRIAL_HOUSE_AWARD_PROC_FUNCTIONS = { TrialHouseAward_Ini
 
 // From the best rank down, the text, the number of icons, the points' rank and the jingle
 static const TrialHouseAwardRankInfo sTrialHouseAwardRankInfos[RANK_COUNT] = {
-    { Global10440_Text_MasterRank, 7, 0, 6, SEQ_ME_HYOUKA6 },
-    { Global10440_Text_EliteRank, 6, 0, 5, SEQ_ME_HYOUKA5 },
-    { Global10440_Text_HyperRank, 5, 0, 4, SEQ_ME_HYOUKA4 },
-    { Global10440_Text_SuperRank, 4, 0, 3, SEQ_ME_HYOUKA3 },
-    { Global10440_Text_NormalRank, 3, 0, 2, SEQ_ME_HYOUKA2 },
-    { Global10440_Text_NoviceRank, 2, 0, 1, SEQ_ME_HYOUKA1 },
-    { Global10440_Text_BeginnerRank, 1, 0, 0, SEQ_ME_HYOUKA1 },
+    { GlobalTrialHouse_Text_MasterRank, 7, 0, 6, SEQ_ME_HYOUKA6 },
+    { GlobalTrialHouse_Text_EliteRank, 6, 0, 5, SEQ_ME_HYOUKA5 },
+    { GlobalTrialHouse_Text_HyperRank, 5, 0, 4, SEQ_ME_HYOUKA4 },
+    { GlobalTrialHouse_Text_SuperRank, 4, 0, 3, SEQ_ME_HYOUKA3 },
+    { GlobalTrialHouse_Text_NormalRank, 3, 0, 2, SEQ_ME_HYOUKA2 },
+    { GlobalTrialHouse_Text_NoviceRank, 2, 0, 1, SEQ_ME_HYOUKA1 },
+    { GlobalTrialHouse_Text_BeginnerRank, 1, 0, 0, SEQ_ME_HYOUKA1 },
 };
 
 static BOOL TrialHouseAward_Init(GameProc *proc, u32 *state, void *param, void *data) {
@@ -500,7 +500,8 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
         return;
     }
     GFL_G2DIOLoadNCLR(ARCID_FONT, 5, PALTYPE_MAIN_BG, 0, 0x40, 0x20, work->heapId);
-    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, work->heapId);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_TRIAL_HOUSE, work->heapId);
     for (i = 0; i < WINDOW_COUNT; i++) {
         work->windows[i] = BmpWindow_CreateDynamic(
             sTrialHouseAwardWindowSetups[i].bg, sTrialHouseAwardWindowSetups[i].x, sTrialHouseAwardWindowSetups[i].y,
@@ -515,14 +516,14 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
         kind = GFL_StringBufCreate(17, work->heapId);
         GFL_StringBufLoadFixedString(kind, name, 17);
     } else {
-        u32 messageId = Global10440_Text_SingleBattle;
+        u32 messageId = GlobalTrialHouse_Text_SingleBattle;
 
         if (record->isDouble != 0) {
-            messageId = Global10440_Text_DoubleBattle;
+            messageId = GlobalTrialHouse_Text_DoubleBattle;
         }
         kind = GFL_MessageDataLoadStringBufferNew(work->messageData, messageId);
     }
-    label = GFL_MessageDataLoadStringBufferNew(work->messageData, Global10440_Text_TestResult);
+    label = GFL_MessageDataLoadStringBufferNew(work->messageData, GlobalTrialHouse_Text_TestResult);
     x = 0;
     kindWidth = GFL_FontGetBlockWidth(kind, work->font, 0);
     labelWidth = GFL_FontGetBlockWidth(label, work->font, 0);
@@ -545,12 +546,12 @@ static void TrialHouseAward_InitText(TrialHouseAwardWork *work) {
         points = 9999;
     }
     wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-    format = GFL_MessageDataLoadStringBufferNew(work->messageData, Global10440_Text_Empty);
+    format = GFL_MessageDataLoadStringBufferNew(work->messageData, GlobalTrialHouse_Text_Empty);
     pointsText = GFL_StringBufCreate(5, work->heapId);
     x = 0;
     WordSetNumber(wordSet, 0, (u16)points, 4, 0, 1);
     GFL_WordSetFormatStringBuffer(wordSet, pointsText, format);
-    pointsLabel = GFL_MessageDataLoadStringBufferNew(work->messageData, Global10440_Text_Points);
+    pointsLabel = GFL_MessageDataLoadStringBufferNew(work->messageData, GlobalTrialHouse_Text_Points);
     pointsWidth = GFL_FontGetBlockWidth(pointsText, work->font, 0);
     labelWidth = GFL_FontGetBlockWidth(pointsLabel, work->font, 0);
     totalWidth = pointsWidth + 8 + labelWidth;

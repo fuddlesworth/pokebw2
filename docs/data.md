@@ -250,7 +250,9 @@ The game encrypts each message with a key that depends on its ID, which `text_da
 are named after their constants, which give their order in the archive: a system message file after its `TEXT_BANK_*` in
 `generated/text_banks.txt` (`species_names.txt` for `TEXT_BANK_SPECIES_NAMES`), and a script message file after its
 `SCRIPT_TEXT_*` in `script_text_banks.txt`, which names a zone's after the zone (`black_city.txt`) and a global script
-file's after its first script ID (`global_10885.txt`), which may hold the messages of several global script files. A system message file is named after what it holds, which the
+file's after the global script files that use it, which `script_system.c`'s table of script ranges gives: one
+file's subject (`global_plasma_frigate.txt`), `global_item.txt` for the item balls' and item gets', and
+`global_common.txt` for the system, trainer, hidden item and new game scripts', which screens load too. A system message file is named after what it holds, which the
 word set function that loads it or its contents show (`move_names.txt`, `natures.txt`), or else after the screen whose
 code loads it, in English with Game Freak's abbreviations spelled out (`delete_save.txt`, `battle_bag.txt` for
 `battle/select/select_bag_main.c`), with the index the code picks it by where it loads one of a run (`pokewood_briefing_movie_00.txt` for
@@ -1301,7 +1303,7 @@ rows of u16 columns that `JoinAvenueBinary_Load` reads (`system/join_avenue/join
 by name: the people's scripts, the shops (whose `patch_odd` and `patch_even` name the land patches above) and their
 goods, the occupants' places, the people's types, the avenue's NPCs and their texts, its ranks, the raffles, the
 visitors, the points of a visit by trainer type and by shop kind and day, and the groups of visits. Columns the code
-doesn't read are `column_<n>`, messages are numbers of `SCRIPT_TEXT_GLOBAL_10685`, and an item of the goods, an NPC's
+doesn't read are `column_<n>`, messages are numbers of `SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP`, and an item of the goods, an NPC's
 model and its movement are their constants. `tools/data/join_avenue_data.py` packs them, the same in both versions,
 and `join_avenue.schema.json` describes every table and column, some from the code's use more than its names.
 

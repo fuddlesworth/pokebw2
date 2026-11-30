@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10860.h"
+#include "text/script/global_xtransceiver.h"
 
     ScriptEntry XTransceiver_Global_Ringing
     ScriptEntriesEnd
@@ -10,11 +10,11 @@ XTransceiver_Global_Ringing:
     ActorsPauseAll
     MEPlay SEQ_ME_CALL
     // "The Xtransceiver is ringing!"
-    SystemMessage Global10860_Text_XtransceiverRinging, 2
+    SystemMessage GlobalXtransceiver_Text_XtransceiverRinging, 2
     MEWait
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 picked up\nthe Xtransceiver.[f000]븁\u0000"
-    SystemMessage Global10860_Text_PickedUpXtransceiver, 2
+    SystemMessage GlobalXtransceiver_Text_PickedUpXtransceiver, 2
     MessageWindowCloseAll
     FadeOutBlackQ
     FadeWait

@@ -26,7 +26,7 @@
 #include "system/sound/sound_system.h"
 #include "system/ui/ui_string_tool.h"
 #include "system/ui/ui_word_set.h"
-#include "text/script/global_10435.h"
+#include "text/script/global_pass_power.h"
 
 // The pass power whose script gets 16 in place of its effect
 #define PASS_POWER_027 0x27
@@ -149,7 +149,8 @@ static void PassPowerList_Init(PassPowerListWork *work, GameSystem *gsys, Field 
     work->messageBGSystem = Field_GetMessageBGSystem(work->field);
     work->actorSystem = Field_GetActorSystem(work->field);
     work->passPowerData = PassPowerData_Create(work->heapId);
-    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10435, work->heapId);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_PASS_POWER, work->heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
     work->stringBuffer = GFL_StringBufCreate(129, work->heapId);
     work->formatted = GFL_StringBufCreate(129, work->heapId);
@@ -264,9 +265,9 @@ static void PassPowerList_Print(PassPowerListWork *work) {
 
     // The High Link save is fetched and not used
     getHighLinkBlockAddress(GameData_GetSaveControl(work->gameData));
-    GFL_MessageDataLoadStringBuffer(work->messageData, Global10435_Text_ActivePassPower, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, GlobalPassPower_Text_ActivePassPower, work->stringBuffer);
     MessageBGPrinter_InfoMessageWindowPrintString(work->listWindow, 0, 0, work->stringBuffer);
-    GFL_MessageDataLoadStringBuffer(work->messageData, Global10435_Text_Empty_3, work->stringBuffer);
+    GFL_MessageDataLoadStringBuffer(work->messageData, GlobalPassPower_Text_Empty_3, work->stringBuffer);
 
     for (effect = 0, count = 0; effect < PASS_POWER_EFFECT_COUNT; effect++) {
         order[effect] = effect;

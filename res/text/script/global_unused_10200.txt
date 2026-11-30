@@ -1,0 +1,1 @@
+GlobalUnused10200_Text_Empty =         \x{ffff}

@@ -29,7 +29,7 @@
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
 #include "system/zone/zone_data.h"
-#include "text/script/global_10520.h"
+#include "text/script/global_common.h"
 #include "text/system/key_system.h"
 
 // Phases of KeySystem_SequenceFadeIn.
@@ -382,8 +382,8 @@ void KeySystem_SequenceWirelessOff(KeySystemSequence *seq, int *state, void *dat
     case UNOVA_WIRELESS_OFF_STEP_PRINT:
         KeySystem_CreateMessageWindow(work, HEAPID_KEY_SYSTEM);
         messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_KEY_SYSTEM);
-        str = GFL_MessageDataLoadStringBufferNew(messageData, Global10520_Text_WirelessCommunicationsTurnedOff);
+            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON, HEAPID_KEY_SYSTEM);
+        str = GFL_MessageDataLoadStringBufferNew(messageData, GlobalCommon_Text_WirelessCommunicationsTurnedOff);
         KeySystemMessageWindow_PrintString(work->messageWindow, str, KEY_SYSTEM_MESSAGE_STREAM);
         GFL_StringBufFree(str);
         GFL_MessageDataFree(messageData);

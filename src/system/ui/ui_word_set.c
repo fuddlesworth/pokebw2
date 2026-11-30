@@ -350,7 +350,7 @@ void loadJobAnswerToStringBuffer(WordSet *wordSet, u32 index, u8 job) {
 
 void loadBattleInstituteMessageForDisplay(WordSet *wordSet, u32 index, u32 rank) {
     MessageData *messageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10440, wordSet->heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_TRIAL_HOUSE, wordSet->heapId);
 
     GFL_WordSetClearBuf(wordSet, index);
     // BUG: the message data is not freed when the rank is out of range

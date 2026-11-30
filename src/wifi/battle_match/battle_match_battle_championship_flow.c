@@ -25,7 +25,7 @@
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_print_system.h"
 #include "system/ui/ui_word_set.h"
-#include "text/script/global_10520.h"
+#include "text/script/global_common.h"
 #include "text/system/battle_championship_flow.h"
 #include "wifi/battle_match/battle_match_battle_championship_flow.h"
 #include "wifi/battle_match/battle_match_digital_card_check.h"
@@ -574,7 +574,7 @@ static BattleChampionshipMenu *BattleChampionshipFlow_MenuCreate(const BattleCha
     menu->heapId = heapId;
     menu->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     menu->stringBuf = GFL_StringBufCreate(128, heapId);
-    menu->scriptMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, heapId);
+    menu->scriptMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON, heapId);
     menu->task = WifiBattleMatchTask_Create(menu, BattleChampionshipFlow_MenuTaskStart, heapId);
     return menu;
 }
@@ -865,7 +865,7 @@ static void BattleChampionshipFlow_MenuTaskNoWireless(WifiBattleMatchTask *task,
 
     switch (*seq) {
     case CHAMP_NO_WIRELESS_SHOW:
-        BattleChampionshipFlow_MenuPrintScript(menu, Global10520_Text_WirelessCommunicationsTurnedOff);
+        BattleChampionshipFlow_MenuPrintScript(menu, GlobalCommon_Text_WirelessCommunicationsTurnedOff);
         *seq = CHAMP_NO_WIRELESS_WAIT;
         break;
     case CHAMP_NO_WIRELESS_WAIT:

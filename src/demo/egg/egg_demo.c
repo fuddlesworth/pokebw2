@@ -620,7 +620,8 @@ static void EggDemo_InitMessage(EggDemoParam *param, EggDemoWork *work) {
     GFL_BitmapFill(BmpWindow_GetBitmap(work->window), 15);
     BmpWindow_FlushChar(work->window);
     work->frameChars = LoadCursorImageEndOfHeap(1, 2, 0, work->heapId);
-    work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_2250, work->heapId);
+    work->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_EGG_HATCH, work->heapId);
     work->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 0);
     GFL_TextRndUpdateColorIndexLUT(1, 2, 15);
     GFL_BGSystemQueueScriptLoad(1);

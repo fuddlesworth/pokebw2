@@ -72,7 +72,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 255,
-                        "description": "The balloons show messages msg_base to msg_base + msg_count - 1 of SCRIPT_TEXT_GLOBAL_10350"
+                        "description": "The balloons show messages msg_base to msg_base + msg_count - 1 of SCRIPT_TEXT_GLOBAL_CITY_CHATTER"
                     },
                     "msg_count": {
                         "type": "integer",

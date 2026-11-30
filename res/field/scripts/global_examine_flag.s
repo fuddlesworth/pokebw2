@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10795.h"
+#include "text/script/global_examine_flag.h"
 
     ScriptEntry ExamineFlag_Global_FloccesyRanch
     ScriptEntry ExamineFlag_Global_Route5
@@ -27,7 +27,7 @@
 L_0058:
     SEPlay SEQ_SE_MESSAGE
     // "Look!\nYou've found a narrow path![f000]븁\u0000\nWill you follow it?"
-    SystemMessage Global10795_Text_LookYouveFoundNarrow, 2
+    SystemMessage GlobalExamineFlag_Text_LookYouveFoundNarrow, 2
     YesNoWindow 0x8010
     SystemMessageClose
     SEWait

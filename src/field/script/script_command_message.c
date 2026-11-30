@@ -37,7 +37,7 @@
 #include "system/ui/ui_gf_font.h"
 #include "system/ui/ui_time_icon.h"
 #include "system/ui/ui_word_set.h"
-#include "text/script/global_10520.h"
+#include "text/script/global_common.h"
 
 // The rows of the system and info windows at the top and the bottom of the screen
 #define MESSAGE_WINDOW_ROW_TOP 1
@@ -210,7 +210,8 @@ BOOL ScriptCommand_Message_MoneyWindowDisplay(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StringBuf *text = ScriptWork_GetAltStringBuf(work);
     HeapID heapId = Field_GetHeapID(field);
-    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, heapId);
+    MessageData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON, heapId);
     StringBuf *stringBuffer = GFL_StringBufCreate(0x80, heapId);
     u32 cash = getCash(getTrainerCardDataBlkAddress(gameData));
 
@@ -220,7 +221,7 @@ BOOL ScriptCommand_Message_MoneyWindowDisplay(VM *vm, FieldScriptEnv *env) {
     moneyWindow = FieldMessageBG_CreateMoneyWindow(messageBGSystem, messageData, x - 9, y, 9, 2);
     Field_SetMoneyWindow(field, moneyWindow);
     WordSetNumber(wordSet, 2, cash, 7, 1, TRUE);
-    GFL_MessageDataLoadStringBuffer(messageData, Global10520_Text_Empty_2, text);
+    GFL_MessageDataLoadStringBuffer(messageData, GlobalCommon_Text_Empty_2, text);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, text);
     MessageBGPrinter_MessageWindowPrintString(moneyWindow, 0, 0, stringBuffer);
     GFL_StringBufFree(stringBuffer);
@@ -238,11 +239,12 @@ BOOL ScriptCommand_Message_MoneyWindowUpdate(VM *vm, FieldScriptEnv *env) {
     WordSet *wordSet = ScriptWork_GetWordSet(work);
     StringBuf *text = ScriptWork_GetAltStringBuf(work);
     HeapID heapId = Field_GetHeapID(field);
-    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, heapId);
+    MessageData *messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON, heapId);
     StringBuf *stringBuffer = GFL_StringBufCreate(0x80, heapId);
 
     WordSetNumber(wordSet, 2, getCash(getTrainerCardDataBlkAddress(gameData)), 7, 1, TRUE);
-    GFL_MessageDataLoadStringBuffer(messageData, Global10520_Text_Empty_2, text);
+    GFL_MessageDataLoadStringBuffer(messageData, GlobalCommon_Text_Empty_2, text);
     GFL_WordSetFormatStringBuffer(wordSet, stringBuffer, text);
     MessageBGPrinter_ClearMessageWindow(moneyWindow);
     MessageBGPrinter_MessageWindowPrintString(moneyWindow, 0, 0, stringBuffer);

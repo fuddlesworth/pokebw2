@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10440.h"
+#include "text/script/global_trial_house.h"
 
     ScriptEntry TrialHouse_Global_Scientist
     ScriptEntry TrialHouse_Global_ViewResults
@@ -29,7 +29,7 @@ TrialHouse_Global_Scientist:
     VMStackCmp CMP_OR
     VMJumpIf CMP_STACK, L_0087
     // "See you again."
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_SeeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_SeeAgain, 0x8011, 2, 0
     LastKeyWait
     ActorMessageClose
     VMJump L_008D
@@ -100,12 +100,12 @@ L_0145:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0193
     // "The master returns! Would you like to\nchallenge a Battle Test?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_MasterReturnsWouldLike, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_MasterReturnsWouldLike, 0x8011, 2, 0
     VMJump L_019F
 
 L_0193:
     // "I will judge your battles in a\nBattle Test![f000]븁\u0000\nWhat would you like to do?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_WillJudgeBattlesBattle, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_WillJudgeBattlesBattle, 0x8011, 2, 0
 
 L_019F:
     VMStackPush 0x8020
@@ -142,7 +142,7 @@ L_0215:
 
 L_023A:
     // "I am sorry...[f000]븁\u0000\nIt may be too early for you to challenge\na Battle Test.[f000]븁\u0000\nPlease come back after you finish\nyour journey and build your strength."
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_AmSorryMayToo, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_AmSorryMayToo, 0x8011, 2, 0
     LastKeyWait
     ActorMessageClose
 
@@ -186,7 +186,7 @@ L_02B9:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_02DC
     // "See you again."
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_SeeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_SeeAgain, 0x8011, 2, 0
     LastKeyWait
     ActorMessageClose
 
@@ -196,7 +196,7 @@ L_02DC:
 
 L_02E0:
     // "You will take a Battle Test using\nthree Pokémon for Single Battles[f000]븀\u0000\nand four Pokémon for Double Battles.[f000]븁\u0000\nYou may not use duplicate Pokémon or\nduplicate held items.[f000]븁\u0000\nFor these battles, all Pokémon will be\nset to Lv. 50.[f000]븁\u0000\nYou will battle against five Trainers in a\nrow, and I will be your judge.[f000]븁\u0000\nWhat would you like to do?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_WillTakeBattleTest, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_WillTakeBattleTest, 0x8011, 2, 0
     VMReturn
 
 L_02EE:
@@ -211,7 +211,7 @@ L_02EE:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03E4
     // "Which challenge would you like,\nSingle or Double?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_WhichChallengeWouldLike, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_WhichChallengeWouldLike, 0x8011, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32809
     ListMenuAdd 33, 65535, 0
     ListMenuAdd 34, 65535, 1
@@ -288,7 +288,7 @@ L_0444:
 L_044A:
     TrialHousePrepareParty 0x802c
     // "Then, let's begin.[f000]븁\u0000\nPlease bear in mind that once you start\nthe challenge, you will face five battles[f000]븀\u0000\nwithout a break.[f000]븁\u0000\nNow, please choose the Pokémon you would\nlike to battle with.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_ThenLetsBeginPlease, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_ThenLetsBeginPlease, 0x8011, 2, 0
     ActorMessageClose
     CheckPartyRegulation 0x802b, 0x802a
     VMStackPush 0x802a
@@ -333,7 +333,7 @@ L_04E8:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0507
     // "Saving...\nDon't turn off the power."
-    SystemMessageAsync Global10440_Text_SavingDontTurnOff, 2
+    SystemMessageAsync GlobalTrialHouse_Text_SavingDontTurnOff, 2
     TrialHouseSaveData 1
     SystemMessageClose
 
@@ -342,7 +342,7 @@ L_0507:
     JoinAvenueRecordActivity 4
     FunfestBGMReturn
     // "Now, the Battle Test begins!\nPlease go inside![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_NowBattleTestBegins, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_NowBattleTestBegins, 0x8011, 2, 0
     ActorMessageClose
     ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_1
     ActorCommandWait
@@ -367,7 +367,7 @@ L_0507:
     WorkSetConst 0x8032, 0
     TrialHouseGetBattleTestRank 0x8030
     // "All right.[f000]븁\u0000\nI will tell you the result of your\nBattle Test.[f000]븁\u0000\nThe test result is...[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_AllRightWillTell, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_AllRightWillTell, 0x8011, 2, 0
     ActorMessageClose
     BroadcastGameBeacon 3, 0, 0
     TrialHouseCalculationPointsStars 0x802f, 0x8031
@@ -506,7 +506,7 @@ L_0762:
     WorkAdd 0x8034, 1
     WordSetNumber 0, 0x8034, 1
     // "You will be facing opponent No. [f000]Ȁ\u0001\u0000.\nGood luck![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_WillFacingOpponentNo, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_WillFacingOpponentNo, 0x8011, 2, 0
     ActorMessageClose
     ActorCommandExec 255, TrialHouse_Movement_Scientist_Player_4
     ActorCommandExec 0, TrialHouse_Movement_Scientist_Npc0_6
@@ -526,7 +526,7 @@ L_07B5:
 
 L_07DE:
     // "Would you like to download\na special Battle Test?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_WouldLikeDownloadSpecial, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_WouldLikeDownloadSpecial, 0x8011, 2, 0
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -543,7 +543,7 @@ L_07DE:
 
 L_0824:
     // "Communicating... Don't turn off the\npower. Press the B Button to cancel."
-    SystemMessageAsync Global10440_Text_CommunicatingDontTurnOff, 2
+    SystemMessageAsync GlobalTrialHouse_Text_CommunicatingDontTurnOff, 2
     VMSleep 1
     MessageSetLoadingSpinner 0
     TrialHouseDownloadExamination 0x8010
@@ -553,7 +553,7 @@ L_0824:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0865
     // "Hmm... I don't see anything\nto download...[f000]븁\u0000\nWhat would you like to do?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_HmmDontSeeAnything, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_HmmDontSeeAnything, 0x8011, 2, 0
     WorkSetConst 0x8020, 1
     VMReturn
     VMJump L_08B9
@@ -564,7 +564,7 @@ L_0865:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0892
     // "You seem to have taken all of the\ncurrent Battle Tests already.[f000]븁\u0000\nWhat would you like to do?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_SeemHaveTakenAll, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_SeemHaveTakenAll, 0x8011, 2, 0
     WorkSetConst 0x8020, 1
     VMReturn
     VMJump L_08B9
@@ -575,7 +575,7 @@ L_0892:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_08B9
     // "The download was canceled."
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_DownloadCanceled, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_DownloadCanceled, 0x8011, 2, 0
     WorkSetConst 0x8020, 1
     VMReturn
 
@@ -598,7 +598,7 @@ L_08EE:
     WorkSetConst 0x8036, 0
     WorkSetConst 0x8035, 0
     // "Would you like to challenge right away?"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_WouldLikeChallengeRight, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_WouldLikeChallengeRight, 0x8011, 2, 0
     YesNoWindow 0x8010
     ActorMessageClose
     VMStackPush 0x8010
@@ -611,7 +611,7 @@ L_08EE:
 
 L_093D:
     // "OK. See you later.\nI've been waiting for you!"
-    ActorMessage MSGFILE_SCRIPT, Global10440_Text_OkSeeLaterIve, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalTrialHouse_Text_OkSeeLaterIve, 0x8011, 2, 0
     LastKeyWait
     ActorMessageClose
 
@@ -732,7 +732,7 @@ TrialHouse_Global_ViewResults:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0AB1
     // "There is no test result to display now."
-    SystemMessageAsync Global10440_Text_ThereNoTestResult, 2
+    SystemMessageAsync GlobalTrialHouse_Text_ThereNoTestResult, 2
     LastKeyWait
     SystemMessageClose
     VMJump L_0B70
@@ -757,7 +757,7 @@ L_0AD6:
 
 L_0AFB:
     // "Which test result would you like to see?"
-    SystemMessageAsync Global10440_Text_WhichTestResultWould, 2
+    SystemMessageAsync GlobalTrialHouse_Text_WhichTestResultWould, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32784
     ListMenuAdd 36, 65535, 0
     ListMenuAdd 37, 65535, 1

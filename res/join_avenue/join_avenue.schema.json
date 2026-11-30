@@ -91,7 +91,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The shop's text with its owner's name, a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "The shop's text with its owner's name, a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "script_value": {
                         "type": "integer",
@@ -165,13 +165,13 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The goods' name, a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "The goods' name, a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "description_message": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "Their description, a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "Their description, a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "price": {
                         "type": "integer",
@@ -258,13 +258,13 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The type's name for a man, a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "The type's name for a man, a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "name_female": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "For a woman, a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "For a woman, a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "unlock": {
                         "type": "integer",
@@ -322,13 +322,13 @@
                                     "type": "integer",
                                     "minimum": 0,
                                     "maximum": 65535,
-                                    "description": "a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                                    "description": "a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                                 },
                                 "message_female": {
                                     "type": "integer",
                                     "minimum": 0,
                                     "maximum": 65535,
-                                    "description": "a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                                    "description": "a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                                 },
                                 "unk5": {
                                     "type": "integer",
@@ -441,7 +441,7 @@
                         "type": "array",
                         "minItems": 19,
                         "maxItems": 19,
-                        "description": "Columns 0 to 18: messages of SCRIPT_TEXT_GLOBAL_10685 and values that the scripts ask for, 0 for none",
+                        "description": "Columns 0 to 18: messages of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP and values that the scripts ask for, 0 for none",
                         "items": {
                             "type": "integer",
                             "minimum": 0,
@@ -510,7 +510,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The rank's title, a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "The rank's title, a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "raffle": {
                         "type": "integer",
@@ -629,7 +629,7 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "The visitor's name, a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "The visitor's name, a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "trainer_type": {
                         "type": "integer",
@@ -665,19 +665,19 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "message_1": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "message_2": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 65535,
-                        "description": "a message of SCRIPT_TEXT_GLOBAL_10685 by number"
+                        "description": "a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP by number"
                     },
                     "queries": {
                         "type": "array",

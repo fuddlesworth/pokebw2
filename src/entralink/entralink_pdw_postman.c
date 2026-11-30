@@ -36,7 +36,7 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/sound/sound_system.h"
 #include "system/ui/ui_word_set.h"
-#include "text/script/global_10390.h"
+#include "text/script/global_dream_world_items.h"
 
 #define MYSTERY_GIFT_DELIVERY_MAN_OBJ_CODE 0x46
 
@@ -79,7 +79,8 @@ PdwPostmanItemWindow *PdwPostman_CreateListWindow(Field *field, PdwPostmanItem *
     work->field = field;
     work->items = items;
     work->count = count;
-    work->messages = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10390, heapId);
+    work->messages =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_DREAM_WORLD_ITEMS, heapId);
     work->wordSet = GFL_WordSetSystemCreateDefault(heapId);
     work->first = GFL_StringBufCreate(0x80, heapId);
     work->second = GFL_StringBufCreate(0x80, heapId);
@@ -108,7 +109,7 @@ void PdwPostman_PrintListWindow(PdwPostmanItemWindow *work) {
     for (i = 0; i < work->count; i++) {
         GFL_MessageDataLoadStringBuffer(messages, work->items[i].item, work->first);
         MessageBGPrinter_MessageWindowPrintString(work->window, 0, 14 * i, work->first);
-        GFL_MessageDataLoadStringBuffer(work->messages, Global10390_Text_X, work->first);
+        GFL_MessageDataLoadStringBuffer(work->messages, GlobalDreamWorldItems_Text_X, work->first);
         WordSetNumber(work->wordSet, 0, work->items[i].quantity, 2, 1, 1);
         GFL_WordSetFormatStringBuffer(work->wordSet, work->second, work->first);
         MessageBGPrinter_MessageWindowPrintString(work->window, 0x6c, 14 * i, work->second);

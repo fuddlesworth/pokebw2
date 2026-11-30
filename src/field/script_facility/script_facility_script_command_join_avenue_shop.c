@@ -1112,7 +1112,8 @@ static void JoinAvenueShop_MakeItemEntries(JoinAvenueShopWork *work, u8 mode, u8
     int n = 0;
 
     itemNames = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_NAMES, work->heapId);
-    scriptMessageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, work->heapId);
+    scriptMessageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, work->heapId);
     itemDescriptions =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_ITEM_DESCRIPTIONS, work->heapId);
     count = JoinAvenueShopData_GetGoodsCount(work->shops, work->row);
@@ -1805,8 +1806,8 @@ static StringBuf *JoinAvenueShop_MakePersonDescription(JoinAvenueShopWork *work,
     void *flags = JoinAvenuePerson_GetShop(person);
     StringBuf *stringBuffer = GFL_StringBufCreate(128, work->heapId);
     u16 shop = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(work->shops, person), 0);
-    MessageData *messageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(work->heapId));
+    MessageData *messageData = GFL_MessageSystemLoadData(
+        FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(work->heapId));
     StringBuf *format = GFL_MessageDataLoadStringBufferNew(work->messageData, shop + 42);
     u16 year = joinAveTextHandler(person, JOIN_AVENUE_PARAM_YEAR, NULL);
     u16 month = joinAveTextHandler(person, JOIN_AVENUE_PARAM_MONTH, NULL);

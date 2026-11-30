@@ -10,7 +10,7 @@
 #include "system/save_data/save_data_save_control.h"
 #include "system/save_data/save_data_world_tournament.h"
 #include "system/zone/zone_data.h"
-#include "text/script/global_10655.h"
+#include "text/script/global_world_tournament.h"
 #include "tournament/world_tournament/world_tournament.h"
 #include "tournament/world_tournament/world_tournament_event_world_tournament.h"
 #include "tournament/world_tournament/world_tournament_event_world_tournament_wifi.h"
@@ -116,19 +116,23 @@ BOOL ScriptCommand_WorldTournamentEntrance_CallEntryPartySelect(VM *vm, FieldScr
 BOOL ScriptCommand_WorldTournamentEntrance_GetCantEnterMessage(VM *vm, FieldScriptEnv *env) {
     // Pairs of a regulation and its message
     static const u16 sRegulationMessages[] = {
-        29, Global10655_Text_DontMeetConditionsCant,     30, Global10655_Text_DontMeetConditionsCant_2,
-        31, Global10655_Text_DontMeetConditionsCant_3,   32, Global10655_Text_DontMeetConditionsCannot,
-        33, Global10655_Text_DontMeetConditionsCant_4,   34, Global10655_Text_DontMeetConditionsCant_5,
-        35, Global10655_Text_DontMeetConditionsCannot_2, 36, Global10655_Text_DontMeetConditionsCant_6,
-        37, Global10655_Text_DontMeetConditionsCant,
+        29, GlobalWorldTournament_Text_DontMeetConditionsCant,
+        30, GlobalWorldTournament_Text_DontMeetConditionsCant_2,
+        31, GlobalWorldTournament_Text_DontMeetConditionsCant_3,
+        32, GlobalWorldTournament_Text_DontMeetConditionsCannot,
+        33, GlobalWorldTournament_Text_DontMeetConditionsCant_4,
+        34, GlobalWorldTournament_Text_DontMeetConditionsCant_5,
+        35, GlobalWorldTournament_Text_DontMeetConditionsCannot_2,
+        36, GlobalWorldTournament_Text_DontMeetConditionsCant_6,
+        37, GlobalWorldTournament_Text_DontMeetConditionsCant,
     };
     u16 *var = ScriptReadVar(vm, env);
     WorldTournamentSystem *sys = WorldTournamentCommand_GetSystem(env);
-    u32 message = Global10655_Text_DontMeetConditionsCant;
+    u32 message = GlobalWorldTournament_Text_DontMeetConditionsCant;
     unsigned int i;
 
     if (WorldTournamentSystem_GetTournament(sys) == WORLD_TOURNAMENT_TOURNAMENT_DOWNLOADED) {
-        message = Global10655_Text_DontMeetConditionsCant_11;
+        message = GlobalWorldTournament_Text_DontMeetConditionsCant_11;
     } else {
         u8 regulation = WorldTournamentSystem_GetRegulationId(sys);
 

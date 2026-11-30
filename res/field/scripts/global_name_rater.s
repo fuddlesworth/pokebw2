@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_2225.h"
+#include "text/script/global_name_rater.h"
 
     ScriptEntry NameRater_Global_NameRater
     ScriptEntriesEnd
@@ -11,7 +11,7 @@ NameRater_Global_NameRater:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Hello, hello!\nI am the official Name Rater![f000]븁\u0000\nWant me to rate the nicknames\nof your Pokémon?"
-    ParentActorMessage MSGFILE_SCRIPT, Global2225_Text_HelloHelloAmOfficial, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalNameRater_Text_HelloHelloAmOfficial, 0, 0
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -30,7 +30,7 @@ L_004D:
 
 L_0053:
     // "Which Pokémon's nickname\nshould I critique?[f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global2225_Text_WhichPokemonsNicknameShould, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalNameRater_Text_WhichPokemonsNicknameShould, 0, 0
     ActorMessageClose
     CallPokemonSelect 0, 0x8010, 0x8020, 0
     VMStackPush 0x8010
@@ -69,7 +69,7 @@ L_00BB:
 
 L_00EB:
     // "Hmmm. [f000]Ă\u0001\u0000, is it?[f000]븁\u0000\nThat sounds good! It's a very “you\"\nsort of name.[f000]븁\u0000\nBut if you'd like to change it, I can help\nyou do that. How about it?"
-    ParentActorMessage MSGFILE_SCRIPT, Global2225_Text_HmmmSoundsGoodIts, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalNameRater_Text_HmmmSoundsGoodIts, 0, 0
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 1
@@ -80,7 +80,7 @@ L_00EB:
 
 L_0118:
     // "Excellent! What would you like\nthe new nickname to be?[f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global2225_Text_ExcellentWhatWouldLike, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalNameRater_Text_ExcellentWhatWouldLike, 0, 0
     ActorMessageClose
     VMCall L_012C
 

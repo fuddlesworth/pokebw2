@@ -35,7 +35,7 @@
 #include "system/ui/ui_text_speed.h"
 #include "system/ui/ui_time_icon.h"
 #include "system/ui/ui_word_set.h"
-#include "text/script/global_10520.h"
+#include "text/script/global_common.h"
 #include "text/system/report.h"
 
 // The report's states: it asks whether to save, saves alongside the player's animation and the subscreen's bar, says
@@ -122,7 +122,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             FieldSubscreen_Report_IsReady(Field_GetSubscreen(work->field)) == TRUE) {
             work->report = GFL_HeapAllocate(work->heapId, sizeof(ReportWork), FALSE, "report_event.c", 159);
             work->report->messageData =
-                GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, work->heapId);
+                GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON, work->heapId);
             work->report->stringBuffer = GFL_StringBufCreate(0x200, work->heapId);
             work->report->tcbManager = GFL_TCBExManagerCreate(work->heapId, work->heapId, 1, 4);
             work->report->cursor = KeyCursor_Create(0xf, 1, 1, work->heapId);
@@ -134,7 +134,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         }
         break;
     case REPORT_STATE_ASK:
-        Report_PrintMessage(work, Global10520_Text_WouldLikeSaveGame);
+        Report_PrintMessage(work, GlobalCommon_Text_WouldLikeSaveGame);
         *state = REPORT_STATE_WAIT_ASK;
         break;
     case REPORT_STATE_WAIT_ASK:
@@ -147,7 +147,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         switch (Report_UpdateYesNoMenu(work)) {
         case 0:
             if (SaveControl_IsNewGameOverSave(work->save) == TRUE) {
-                Report_PrintMessage(work, Global10520_Text_ThereAlreadySavedGame);
+                Report_PrintMessage(work, GlobalCommon_Text_ThereAlreadySavedGame);
                 *state = REPORT_STATE_WAIT_MESSAGE;
             } else {
                 BmpWindow_ClearFrame(work->report->window.window, WINDOW_FRAME_TRANSFER_VBLANK);
@@ -163,9 +163,9 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
         RecordAddOne(GameData_GetRecords(GSYS_GetGameData(work->gameSystem)), 1);
         FieldSubscreen_Report_InitSave(Field_GetSubscreen(work->field));
         if (FieldSubscreen_Report_IsLargeSave(Field_GetSubscreen(work->field)) == TRUE) {
-            Report_PrintMessageInstant(work, Global10520_Text_SavingLotDataDont);
+            Report_PrintMessageInstant(work, GlobalCommon_Text_SavingLotDataDont);
         } else {
-            Report_PrintMessageInstant(work, Global10520_Text_SavingDontTurnOff);
+            Report_PrintMessageInstant(work, GlobalCommon_Text_SavingDontTurnOff);
         }
         *state = REPORT_STATE_WAIT_PRINT;
         break;
@@ -202,7 +202,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             FieldSubscreen_Report_StopBar(Field_GetSubscreen(work->field));
             Report_EndSaveIcon(work);
             Report_EndPlayerSaveSequence(work);
-            Report_PrintMessage(work, Global10520_Text_SaveError);
+            Report_PrintMessage(work, GlobalCommon_Text_SaveError);
             WaitIcon_Free(work->report->waitIcon);
             *state = REPORT_STATE_SAVE_FAILED;
             break;
@@ -214,7 +214,7 @@ u32 EventSave_Update(EventSaveWork *work, u32 *state) {
             Report_EndSaveIcon(work);
             Report_EndPlayerSaveSequence(work);
             wordSet = GFL_WordSetSystemCreateDefault(work->heapId);
-            str = GFL_MessageDataLoadStringBufferNew(work->report->messageData, Global10520_Text_SavedGame);
+            str = GFL_MessageDataLoadStringBufferNew(work->report->messageData, GlobalCommon_Text_SavedGame);
             copyVarForText(wordSet, 0, GetGameDataPlayerInfo(GSYS_GetGameData(work->gameSystem)));
             GFL_WordSetFormatStringBuffer(wordSet, work->report->stringBuffer, str);
             GFL_StringBufFree(str);

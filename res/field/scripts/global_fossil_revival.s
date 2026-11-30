@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10280.h"
+#include "text/script/global_fossil_revival.h"
 
     ScriptEntry FossilRevival_Global_Scientist
     ScriptEntriesEnd
@@ -13,7 +13,7 @@ FossilRevival_Global_Scientist:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "I am researching Pokémon Fossils here.[f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_AmResearchingPokemonFossils, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalFossilRevival_Text_AmResearchingPokemonFossils, 0, 0
     VMStackPush EVENT_WORK_FOSSIL_REVIVAL_SCIENTIST_STATE
     VMStackPushConst 0
     VMStackCmp CMP_NE
@@ -28,7 +28,7 @@ L_004F:
     VMStackCmp CMP_NE
     VMJumpIf CMP_STACK, L_00A7
     // "You have a Fossil, don't you?\nShall I turn it back into a Pokémon?"
-    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_HaveFossilDontShall, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalFossilRevival_Text_HaveFossilDontShall, 0, 0
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -89,7 +89,7 @@ L_011B:
     WorkSetConst 0x8024, 0
     WorkSetConst 0x8025, 0
     // "Which Fossil should I turn back\ninto a Pokémon?"
-    ActorMessage MSGFILE_SCRIPT, Global10280_Text_WhichFossilShouldTurn, 6, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalFossilRevival_Text_WhichFossilShouldTurn, 6, 2, 0
     WorkSetConst 0x8022, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32804
     WorkSetConst 0x8025, 99
@@ -206,7 +206,7 @@ L_031D:
 L_031F:
     WordSetItemName 0, 0x8022
     // "OK, then![f000]븁\u0000\nI'll turn that [f000]ĉ\u0001\u0000\nback into a Pokémon for you![f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_OkThenIllTurn, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalFossilRevival_Text_OkThenIllTurn, 0, 0
     ActorMessageClose
     ItemSub 0x8022, 1, 0x8010
     RecordAdd 89, 1
@@ -225,7 +225,7 @@ L_0368:
     WorkSetConst 0x8027, 0
     WordSetPokemonSpecies 0, 0x8023
     // "The Fossil you gave me turned back into\na Pokémon![f000]븁\u0000\nThis is [f000]ā\u0001\u0000!\nPlease take good care of it.[f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10280_Text_FossilGaveTurnedBack, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalFossilRevival_Text_FossilGaveTurnedBack, 0, 0
     PokemonPartyGetCount 0x8027, 0
     VMStackPush 0x8027
     VMStackPushConst 6
@@ -242,14 +242,14 @@ L_03B4:
     WordSetPokemonSpecies 1, 0x8023
     MEPlay SEQ_ME_POKEGET
     // "[f000]Ā\u0001\u0000 received\n[f000]ā\u0001\u0001!"
-    SystemMessage Global10280_Text_Received, 2
+    SystemMessage GlobalFossilRevival_Text_Received, 2
     MEWait
     MessageWaitAdvance
     SystemMessageClose
     PokemonPartyAdd 0x8010, 0x8023, 0, 25
     WordSetPokemonSpecies 0, 0x8023
     // "Would you like to give a nickname to the\nnewly received [f000]ā\u0001\u0000?"
-    SystemMessage Global10280_Text_WouldLikeGiveNickname, 2
+    SystemMessage GlobalFossilRevival_Text_WouldLikeGiveNickname, 2
     YesNoWindow 0x8010
     SystemMessageClose
     VMStackPush 0x8010

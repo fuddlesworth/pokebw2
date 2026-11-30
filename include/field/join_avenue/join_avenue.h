@@ -417,7 +417,7 @@ JoinAvenuePersonList *JoinAvenueSystem_GetList2(JoinAvenueSystem *sys);
 JoinAvenueEntryList *JoinAvenueSystem_GetEntries(JoinAvenueSystem *sys);
 JoinAvenueInfo *JoinAvenueSystem_GetInfo(JoinAvenueSystem *sys);
 JoinAvenueWork *JoinAvenueSystem_GetWork(JoinAvenueSystem *sys);
-// The answer to a question of the scripts: a message of SCRIPT_TEXT_GLOBAL_10685 for the person, or a number
+// The answer to a question of the scripts: a message of SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP for the person, or a number
 u16 JoinAvenueSystem_GetScriptValue(u32 query, JoinAvenueSystem *sys, JoinAvenuePersonData *data, GameData *gameData,
                                     WordSet *wordSet, HeapID heapId);
 BOOL JoinAvenueSystem_GetPersonVisit(JoinAvenuePersonData *data, JoinAvenuePerson *person, JoinAvenueSystem *sys,

@@ -84,14 +84,15 @@ enum {
 };
 
 // The Join Avenue's system (resort_sys.c, from its assert string): the avenue's people and their data, its tables and
-// the questions the scripts ask about them. The scripts get a message of the avenue's texts, SCRIPT_TEXT_GLOBAL_10685,
-// by the number of the question, a man's or a woman's version by the person's gender
+// the questions the scripts ask about them. The scripts get a message of the avenue's texts,
+// SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, by the number of the question, a man's or a woman's version by the person's
+// gender
 
 // The kinds of shop that the avenue's ranks unlock, and the people of the avenue
 #define JOIN_AVENUE_SHOP_KIND_COUNT 8
 #define JOIN_AVENUE_PERSON_COUNT 8
 
-// The base of the messages of the page of a ranking in SCRIPT_TEXT_GLOBAL_10685
+// The base of the messages of the page of a ranking in SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP
 #define JOIN_AVENUE_MESSAGE_RANK_PAGE 2173
 
 struct JoinAvenueSystem {
@@ -1184,8 +1185,8 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
     case JOIN_AVENUE_WORD_SHOP_KIND_DESCRIPTION: {
         u16 shopId = JoinAvenueShop_GetField(JoinAvenuePerson_GetShop(joinPerson), 0);
         u32 shopName = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetShop(shopData, shopId), 0);
-        MessageData *messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE,
+                                                             SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(heapId));
         StringBuf *buf = GFL_MessageDataLoadStringBufferNew(messageData, shopName + 280);
 
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
@@ -1202,8 +1203,8 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
             JoinAvenueShopData_GetShop(
                 shopData, JoinAvenue_ChooseShop(shopId, trainerId, version, keepShopLevel, info, shopData)),
             0);
-        MessageData *messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE,
+                                                             SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(heapId));
         StringBuf *buf = GFL_MessageDataLoadStringBufferNew(messageData, shopName + 280);
 
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
@@ -1217,8 +1218,8 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
             JoinAvenueShopData_GetShop(shopData,
                                        (u16)JoinAvenuePerson_GetShopId(occupant, GetGameDataPlayerInfo(gameData))),
             0);
-        MessageData *messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE,
+                                                             SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(heapId));
         StringBuf *buf = GFL_MessageDataLoadStringBufferNew(messageData, shopName + 280);
 
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
@@ -1266,8 +1267,8 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
     case JOIN_AVENUE_WORD_AVENUE_RANK_TITLE: {
         u32 message = JoinAvenueBinary_Get(
             ranks, JoinAvenueBinary_FindRange(ranks, JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_RANK, NULL)), 6);
-        MessageData *messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE,
+                                                             SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(heapId));
         StringBuf *buf = GFL_MessageDataLoadStringBufferNew(messageData, message);
 
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
@@ -1288,8 +1289,8 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
     }
     case JOIN_AVENUE_WORD_SHOP_KIND: {
         u32 shopName = JoinAvenueShopData_GetShopParam(JoinAvenueShopData_GetPersonShop(shopData, joinPerson), 0);
-        MessageData *messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE,
+                                                             SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(heapId));
         StringBuf *buf = GFL_MessageDataLoadStringBufferNew(messageData, shopName + 320);
 
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
@@ -1299,8 +1300,8 @@ void JoinAvenueSystem_SetScriptWord(u32 type, u32 who, u16 index, u32 wordIndex,
     }
     case JOIN_AVENUE_WORD_ARRIVAL_METHOD: {
         u32 arrivalMethod = JoinAvenueData_GetParam(data, JOIN_AVENUE_PARAM_ARRIVAL_METHOD, NULL);
-        MessageData *messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE,
+                                                             SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(heapId));
         StringBuf *buf = GFL_MessageDataLoadStringBufferNew(messageData, arrivalMethod + 1488);
 
         GFL_WordSetSetStringBuffer(wordSet, wordIndex, buf, 2, 1, 2);
@@ -1538,7 +1539,8 @@ void JoinAvenueRecords_PrintPage(MoneyWindow *window, JoinAvenueOccupants *occup
     nameBuf = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
     templateBuf = GFL_StringBufCreate(128, HEAPID_TAIL(heapId));
     lineBuf = GFL_StringBufCreate(128, HEAPID_TAIL(heapId));
-    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP,
+                                            HEAPID_TAIL(heapId));
     font = MessageBGPrinter_GetFont(messageBGSystem);
     MessageBGPrinter_ClearMessageWindow(window);
     GFL_MessageDataLoadStringBuffer(messageData, JOIN_AVENUE_MESSAGE_RANK_PAGE + page, lineBuf);
@@ -1969,8 +1971,8 @@ StringBuf *JoinAvenueSystem_FormatShopText(JoinAvenueShopData *shops, JoinAvenue
                                            HeapID heapId) {
     const u16 *shop = JoinAvenueShopData_GetShop(shops, shopId);
     WordSet *wordSet = GFL_WordSetSystemCreateDefault(HEAPID_TAIL(heapId));
-    MessageData *messageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    MessageData *messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE,
+                                                         SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP, HEAPID_TAIL(heapId));
     StringBuf *src = GFL_MessageDataLoadStringBufferNew(messageData, JoinAvenueShopData_GetShopParam(shop, 4));
     StringBuf *nameBuf = GFL_StringBufCreate(8, HEAPID_TAIL(heapId));
     StringBuf *dest = GFL_StringBufCreate(64, heapId);
@@ -2015,7 +2017,8 @@ static void JoinAvenueEntry_Fill(JoinAvenueEntry *entry, u16 shopKind, JoinAvenu
     shopId = JoinAvenueBinary_Get(table, row, 5);
     visitType = JoinAvenueBinary_Get(table, row, 6);
 
-    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP,
+                                            HEAPID_TAIL(heapId));
     buf = GFL_MessageDataLoadStringBufferNew(messageData, nameMessage);
     JoinAvenueEntry_SetParam(entry, JOIN_AVENUE_PARAM_NAME, (u32)GFL_StringBufGetStringPtr(buf));
     GFL_StringBufFree(buf);

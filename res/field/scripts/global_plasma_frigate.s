@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10885.h"
+#include "text/script/global_plasma_frigate.h"
 
     ScriptEntry PlasmaFrigate_Global_GruntFlagA
     ScriptEntry PlasmaFrigate_Global_GruntFlagB
@@ -1902,7 +1902,7 @@ PlasmaFrigate_Global_GruntTrainer:
     SEPlay SEQ_SE_MESSAGE
     ActorSetEyeToEye
     // "Tee hee hee... A Trainer who battles\nlooking for the password.[f000]븁\u0000\nEven if you win a battle,\nyou won't necessarily get the answer.[f000]븁\u0000\nYou might get something else, though."
-    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_TeeHeeHeeTrainer, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPlasmaFrigate_Text_TeeHeeHeeTrainer, 0, 0
     LastKeyWait
     MessageWindowCloseAll
     FinishAllEvents
@@ -2104,7 +2104,7 @@ L_0AAA:
 
 L_0AB8:
     // "Team Plasma: I have what you want![f000]븁\u0000\nBut if you want it...\nYou know, don't you? Battle me![f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_TeamPlasmaHaveWhat, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPlasmaFrigate_Text_TeamPlasmaHaveWhat, 0, 0
     MessageWindowCloseAll
     VMStackPush 0x8020
     VMStackPushConst 23
@@ -2119,7 +2119,7 @@ L_0AE5:
 L_0AED:
     VMCall L_0B4F
     // "Phew!\nYou're good![f000]븁\u0000\nI'll give you this, then![f000]븁\u0000"
-    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_PhewYoureGoodIll, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPlasmaFrigate_Text_PhewYoureGoodIll, 0, 0
     MessageWindowCloseAll
     VMStackPush 0x8000
     VMStackPush 0x8001
@@ -2130,7 +2130,7 @@ L_0AED:
     VMStackPop 0x8000
     FlagSet EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_DEFEATED
     // "With the Plasma Card,\nyou can enter the password![f000]븁\u0000\nDo the rest by yourself."
-    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_PlasmaCardCanEnter, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPlasmaFrigate_Text_PlasmaCardCanEnter, 0, 0
     LastKeyWait
     MessageWindowCloseAll
     FlagSet EVENT_FLAG_PLASMA_FRIGATE_FEMALE_GRUNT_BATTLE_STARTED
@@ -2138,7 +2138,7 @@ L_0AED:
 
 L_0B3B:
     // "With the Plasma Card,\nyou can enter the password![f000]븁\u0000\nDo the rest by yourself."
-    ParentActorMessage MSGFILE_SCRIPT, Global10885_Text_PlasmaCardCanEnter, 0, 0
+    ParentActorMessage MSGFILE_SCRIPT, GlobalPlasmaFrigate_Text_PlasmaCardCanEnter, 0, 0
     LastKeyWait
     MessageWindowCloseAll
 

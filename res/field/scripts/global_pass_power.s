@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10435.h"
+#include "text/script/global_pass_power.h"
 
     ScriptEntry PassPower_Global_UsePower
     ScriptEntry PassPower_Global_PopDepleted
@@ -15,7 +15,7 @@ PassPower_Global_UsePower:
     WordSetPlayerName 0
     WordSetPassPowerName 2, 0x8020
     // "[f000]Ā\u0001\u0000 used the Pass Power\n“[f000]Ĝ\u0001\u0002!\"[f000]븁\u0000"
-    SystemMessage Global10435_Text_UsedPassPower, 2
+    SystemMessage GlobalPassPower_Text_UsedPassPower, 2
     SystemMessageClose
     CallPassPowerFlash
     WorkAdd 0x8021, 8

@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10510.h"
+#include "text/script/global_dropped_item.h"
 
     ScriptEntry DroppedItem_Global_ReturnLostItem
     ScriptEntriesEnd
@@ -346,7 +346,7 @@ L_0517:
     WordSetPartyPokemonSpecies 2, 0x802d
     WordSetPokemonSpecies 1, 0x802c
     // "Trade [f000]ā\u0001\u0002 for [f000]ā\u0001\u0001?[f000]븁\u0000"
-    SystemMessage Global10510_Text_Trade, 2
+    SystemMessage GlobalDroppedItem_Text_Trade, 2
     YesNoWindow 0x8010
     SystemMessageClose
     VMStackPush 0x8010
@@ -360,7 +360,7 @@ L_0597:
 
 L_059D:
     // "That Pokémon can't be traded.[f000]븁\u0000"
-    SystemMessage Global10510_Text_PokemonCantTraded, 2
+    SystemMessage GlobalDroppedItem_Text_PokemonCantTraded, 2
     SystemMessageClose
 
 L_05A5:
@@ -712,7 +712,7 @@ L_0B62:
     ActorCommandWait
     // "No! I'm not who you think![f000]븁\u0000\n...What?\nYou're [f000]Ā\u0001\u0000?[f000]븁\u0000\nI'm so sorry![f000]븁\u0000\nI thought you were someone else.[f000]븁\u0000\nWell, uh...\nIt's nice to meet you.[f000]븁\u0000\nI'm Yancy![f000]븁\u0000\nYou were different than I imagined,\nso I was a little surprised...[f000]븁\u0000\nAh ha ha...[f000]븁\u0000\n...[f000]븁\u0000\nI suppose so!\nWe can just talk normally![f000]븁\u0000\nHee hee![f000]븁\u0000"
     // "No! I'm not who you think![f000]븁\u0000\n...What?\nYou're [f000]Ā\u0001\u0000?[f000]븁\u0000\nI'm so sorry![f000]븁\u0000\nI thought you were someone else.[f000]븁\u0000\nWell, uh...\nI guess, um, nice to meet you![f000]븁\u0000\nI'm Curtis![f000]븁\u0000\nYou were different than I imagined,\nso I was a little surprised...[f000]븁\u0000\nAh ha ha...[f000]븁\u0000\n...[f000]븁\u0000\nI suppose so!\nWe can just talk normally![f000]븁\u0000"
-    ActorMessageGendered 1024, Global10510_Text_NoImNotWho, Global10510_Text_NoImNotWho_2, 0x8011, 0, 0
+    ActorMessageGendered 1024, GlobalDroppedItem_Text_NoImNotWho, GlobalDroppedItem_Text_NoImNotWho_2, 0x8011, 0, 0
     MessageWindowCloseAll
     TrainerCardGetSex 0x803d
     SEPlay SEQ_SE_ARDEMO_01
@@ -722,7 +722,7 @@ L_0B62:
 
 L_0BA6:
     // "[f000]Ā\u0001\u0000 handed over\nYancy's Dropped Item![f000]븁\u0000"
-    SystemMessage Global10510_Text_HandedOverYancysDropped, 2
+    SystemMessage GlobalDroppedItem_Text_HandedOverYancysDropped, 2
     VMJump L_0BD1
 
 L_0BB2:
@@ -732,7 +732,7 @@ L_0BB2:
 
 L_0BC5:
     // "[f000]Ā\u0001\u0000 handed over\nCurtis's Dropped Item![f000]븁\u0000"
-    SystemMessage Global10510_Text_HandedOverCurtissDropped, 2
+    SystemMessage GlobalDroppedItem_Text_HandedOverCurtissDropped, 2
     VMJump L_0BD1
 
 L_0BD1:
@@ -758,7 +758,7 @@ L_0C09:
 L_0C17:
     // "Thank you, [f000]Ā\u0001\u0000.[f000]븁\u0000\nI'm sorry I couldn't find\nthe time to pick it up earlier.[f000]븁\u0000\nBut I really enjoyed talking with you,\nso maybe I was a little lucky![f000]븁\u0000\nAh ha ha...[f000]븁\u0000\nUm... If you don't mind\ncan I still call you sometime?[f000]븁\u0000\n...[f000]븁\u0000\nPhew.\nI was really scared you might say no.[f000]븁\u0000"
     // "Thank you, [f000]Ā\u0001\u0000.[f000]븁\u0000\nI'm sorry I couldn't find\nthe time to pick it up earlier.[f000]븁\u0000\nBut I really enjoyed talking with you,\nso maybe I was a little lucky![f000]븁\u0000\nAh ha ha...[f000]븁\u0000\nUm... If you don't mind,\ncan I still call you sometime?[f000]븁\u0000\n...[f000]븁\u0000\nPhew.\nI was really scared you might say no![f000]븁\u0000"
-    ActorMessageGendered 1024, Global10510_Text_ThankImSorryCouldnt, Global10510_Text_ThankImSorryCouldnt_2, 0x8011, 0, 0
+    ActorMessageGendered 1024, GlobalDroppedItem_Text_ThankImSorryCouldnt, GlobalDroppedItem_Text_ThankImSorryCouldnt_2, 0x8011, 0, 0
     MessageWindowCloseAll
     WorkCmpConst 0x803d, 0
     VMJumpIf CMP_EQ, L_0C3A
@@ -766,7 +766,7 @@ L_0C17:
 
 L_0C3A:
     // "Reregistered Yancy\nin the Xtransceiver![f000]븁\u0000"
-    SystemMessage Global10510_Text_ReregisteredYancyXtransceiver, 2
+    SystemMessage GlobalDroppedItem_Text_ReregisteredYancyXtransceiver, 2
     VMJump L_0C65
 
 L_0C46:
@@ -776,7 +776,7 @@ L_0C46:
 
 L_0C59:
     // "Reregistered Curtis\nin the Xtransceiver![f000]븁\u0000"
-    SystemMessage Global10510_Text_ReregisteredCurtisXtransceiver, 2
+    SystemMessage GlobalDroppedItem_Text_ReregisteredCurtisXtransceiver, 2
     VMJump L_0C65
 
 L_0C65:
@@ -785,7 +785,7 @@ L_0C65:
     SystemMessageClose
     // "Can I ask you one more thing?[f000]븁\u0000\nI called you on the Xtransceiver\ntoo often, and Ma...[f000]븀\u0000\nI mean one of my coworkers...[f000]븀\u0000\ngot really mad at me...[f000]븁\u0000\nSo, [f000]Ā\u0001\u0000,\ncould you call me?[f000]븁\u0000\n...[f000]븁\u0000\nWhat? Really? Thanks...[f000]븁\u0000\n[f000]Ā\u0001\u0000, you're really nice.[f000]븁\u0000\nHee hee...[f000]븁\u0000\nI'm usually at work, and sometimes\nI have trouble picking up a signal...[f000]븁\u0000\nBut I'd like it if you check your\nXtransceiver often and give me a call...[f000]븁\u0000\nAh ha ha![f000]븁\u0000\nWell, I'll be heading home!\nGood-bye, [f000]Ā\u0001\u0000![f000]븁\u0000"
     // "Can I ask you one more thing?[f000]븁\u0000\nI called you on the Xtransceiver\ntoo often, and Ma...[f000]븀\u0000\nI mean one of my coworkers...[f000]븀\u0000\ngot really mad at me...[f000]븁\u0000\nSo, [f000]Ā\u0001\u0000,\ncould you call me?[f000]븁\u0000\n...[f000]븁\u0000\nWhat? Really? Thanks...[f000]븁\u0000\n[f000]Ā\u0001\u0000, you're really nice.[f000]븁\u0000\nI'm usually at work, and sometimes\nI have trouble picking up a signal...[f000]븁\u0000\nBut I'd like it if you check your\nXtransceiver often, and give me a call...[f000]븁\u0000\nAh ha ha![f000]븁\u0000\nWell, I'll be heading home!\nGood-bye, [f000]Ā\u0001\u0000![f000]븁\u0000"
-    ActorMessageGendered 1024, Global10510_Text_CanAskOneMore, Global10510_Text_CanAskOneMore_2, 0x8011, 0, 0
+    ActorMessageGendered 1024, GlobalDroppedItem_Text_CanAskOneMore, GlobalDroppedItem_Text_CanAskOneMore_2, 0x8011, 0, 0
     MessageWindowCloseAll
     PlayerGetDirection 0x8010
     WorkCmpConst 0x8010, 3

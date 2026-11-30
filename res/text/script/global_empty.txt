@@ -1,0 +1,17 @@
+GlobalEmpty_Text_Empty =                                                                                                                                                                                                                                                                                                                                             \x{ffff}
+GlobalEmpty_Text_Empty_2 =                                                                                                                                                                                                                                                   \x{ffff}
+GlobalEmpty_Text_Empty_3 =                                                                                                                                                                                                  \x{ffff}
+GlobalEmpty_Text_Empty_4 =                                                                                                                                                                                       \x{ffff}
+GlobalEmpty_Text_Empty_5 =                                                                            \x{ffff}
+GlobalEmpty_Text_Empty_6 =                                                                                    \x{ffff}
+GlobalEmpty_Text_Empty_7 =                                                                                      \x{ffff}
+GlobalEmpty_Text_Empty_8 =                                                                                        \x{ffff}
+GlobalEmpty_Text_Empty_9 =                                                                                     \x{ffff}
+GlobalEmpty_Text_Empty_10 =                                                                                     \x{ffff}
+GlobalEmpty_Text_Empty_11 =                                                                                 \x{ffff}
+GlobalEmpty_Text_Empty_12 =                                                                                     \x{ffff}
+GlobalEmpty_Text_Empty_13 =                                                                      \x{ffff}
+GlobalEmpty_Text_Empty_14 =                                                                                      \x{ffff}
+GlobalEmpty_Text_Empty_15 =                                                                             \x{ffff}
+GlobalEmpty_Text_Empty_16 =                                                                                      \x{ffff}
+GlobalEmpty_Text_Empty_17 =                                                                                         \x{ffff}

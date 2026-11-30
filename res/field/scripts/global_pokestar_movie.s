@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10865.h"
+#include "text/script/global_pokestar_movie.h"
 
 // Script plugin 10, from the zones that start its scripts
 
@@ -33,7 +33,7 @@ L_0041:
 PokestarMovie_Global_ReceptionTour:
     ActorsPauseAll
     // "Here we are!\nThis is the reception area.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_HereWeReceptionArea, 25, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_HereWeReceptionArea, 25, 2, 0
     MessageWindowCloseAll
     ActorWalkRoute 255, 15, 24, 1, 8, 1
     VMSleep 4
@@ -47,36 +47,36 @@ PokestarMovie_Global_ReceptionTour:
     ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Player_1
     ActorCommandWait
     // "Oh, if it isn't the scout himself!\nThanks to you, I've made my movie debut![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_OhIfIsntScout, 26, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_OhIfIsntScout, 26, 2, 0
     MessageWindowCloseAll
     // "Wow!\nI'm glad to hear that![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WowImGladHear, 25, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WowImGladHear, 25, 1, 0
     MessageWindowCloseAll
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_3
     ActorCommandWait
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_4
     ActorCommandWait
     // "And who would that be?[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhoWould, 26, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WhoWould, 26, 2, 0
     MessageWindowCloseAll
     WordSetPlayerName 0
     // "This is [f000]Ā\u0001\u0000![f000]븁\u0000\nI witnessed this Trainer challenging your\ndaughter. It struck me--here's someone[f000]븀\u0000\nwith real potential![f000]븁\u0000\nA fresh discovery for Pokéstar Studios![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WitnessedTrainerChallengingDaughter, 25, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WitnessedTrainerChallengingDaughter, 25, 1, 0
     MessageWindowCloseAll
     // "You beat Roxie, I see.\nYou must be a pretty good Trainer.[f000]븁\u0000\nOh, you know what?\nThey're releasing my movie now![f000]븁\u0000\nAre you thinking about making a\nPokéstar Studios debut, too?[f000]븁\u0000\nThen, I do insist you watch my movie\nin order to gain acting tips from a[f000]븀\u0000\nprofessional such as myself.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_BeatRoxieSeeMust, 26, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_BeatRoxieSeeMust, 26, 2, 0
     MessageWindowCloseAll
     ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Npc26_1
     ActorCommandWait
     // "That's a good idea![f000]븁\u0000\n[f000]Ā\u0001\u0000, it should be a good\nintroduction to filmmaking for you![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_ThatsGoodIdeaShould, 25, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_ThatsGoodIdeaShould, 25, 1, 0
     MessageWindowCloseAll
     // "Awesome! Let's go![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_AwesomeLetsGo, 26, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_AwesomeLetsGo, 26, 2, 0
     MessageWindowCloseAll
     VMCall L_02CC
     // "...[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_Empty, 26, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_Empty, 26, 1, 0
     MessageWindowCloseAll
     ActorSetGPosition 25, 15, 0, 17, 0
     ActorWalkRoute 25, 15, 13, 0, 8, 1
@@ -84,13 +84,13 @@ PokestarMovie_Global_ReceptionTour:
     ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_2
     ActorCommandWait
     // "I hope you had a good time!\nHow did you enjoy the movie?[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_HopeHadGoodTime, 25, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_HopeHadGoodTime, 25, 2, 0
     MessageWindowCloseAll
     // "...[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_Empty_2, 26, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_Empty_2, 26, 1, 0
     MessageWindowCloseAll
     // "What's the matter?"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhatsMatter, 25, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WhatsMatter, 25, 2, 0
     MessageWaitAdvance
     MessageWindowCloseAll
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_5
@@ -99,24 +99,24 @@ PokestarMovie_Global_ReceptionTour:
     ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Player_1
     ActorCommandWait
     // "Ha ha ha. I've always dreamed of making\nmy debut on the silver screen...[f000]븁\u0000\nNow I've fulfilled that dream...[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_HaHaHaIve, 26, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_HaHaHaIve, 26, 1, 0
     MessageWindowCloseAll
     // "What are you saying?[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhatSaying, 25, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WhatSaying, 25, 2, 0
     MessageWindowCloseAll
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_6
     ActorCommandWait
     // "Different people have different talents.\nI knew it all along.[f000]븁\u0000\nBut I see my daughter striving to\nbalance the responsibility of being a[f000]븀\u0000\nGym Leader while pursuing her own[f000]븀\u0000\ndream of being in a band.[f000]븁\u0000\nAlthough I'm a father, I really wanted\nto pursue my own long-held dream...[f000]븁\u0000\nIf you stop pursuing your dreams,\nyour life might as well be over, right?[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_DifferentPeopleHaveDifferent, 26, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_DifferentPeopleHaveDifferent, 26, 1, 0
     MessageWindowCloseAll
     // "...[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_Empty_3, 25, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_Empty_3, 25, 2, 0
     MessageWindowCloseAll
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_4
     ActorCommandWait
     WordSetPlayerName 0
     // "I'm going back to my duties as a ship\ncaptain for now.[f000]븁\u0000\nSomeday, I'll return to the screen![f000]븁\u0000\nUntil that day comes, I'll leave\nall the starring roles to you![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_ImGoingBackDuties, 26, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_ImGoingBackDuties, 26, 1, 0
     MessageWindowCloseAll
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_7
     VMSleep 10
@@ -127,7 +127,7 @@ PokestarMovie_Global_ReceptionTour:
     ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Npc25
     ActorCommandWait
     // "We had better get going.\nMr. Deeoh should be ready by now.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WeHadBetterGet, 25, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WeHadBetterGet, 25, 2, 0
     MessageWindowCloseAll
     FadeOutBlack
     ActorWalkRoute 25, 15, 18, 1, 8, 1
@@ -162,14 +162,14 @@ L_02CC:
     ActorCommandExec 25, PokestarMovie_Movement_ReceptionTour_Npc25
     ActorCommandWait
     // "Welcome to the Pokéstar Studios theater.\nThis is the reception counter.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WelcomePokestarStudiosTheater, 0, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WelcomePokestarStudiosTheater, 0, 1, 0
     MessageWindowCloseAll
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Player_1
     VMSleep 8
     ActorCommandExec 255, PokestarMovie_Movement_ReceptionTour_Npc26_4
     ActorCommandWait
     // "This is where you choose\nthe movie you want to watch.[f000]븁\u0000\nThere are eight screens in the theater\nhere in Pokéstar Studios![f000]븀\u0000\nPretty impressive, huh?[f000]븁\u0000\nNow...\nHuh?[f000]븁\u0000\nIt seems my movie will be\nshown on a special screen.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhereChooseMovieWant, 26, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WhereChooseMovieWant, 26, 1, 0
     MessageWindowCloseAll
     ActorCommandExec 26, PokestarMovie_Movement_ReceptionTour_Npc26_10
     VMSleep 8
@@ -263,7 +263,7 @@ L_043C:
 
 L_0462:
     // "Please come again!"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_PleaseComeAgain, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_PleaseComeAgain, 0x8011, 2, 0
     LastKeyWait
     MessageWindowCloseAll
     WorkSetConst 0x8020, 0
@@ -328,7 +328,7 @@ L_051E:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05F1
     // "Welcome to Pokéstar Studios.\nHow may I help you?"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WelcomePokestarStudiosHow, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WelcomePokestarStudiosHow, 0x8011, 2, 0
     ListMenuAnchorTopRight 31, 1, 0, 1, 32801
     ListMenuAdd 0, 65535, 0
     ListMenuAdd 1, 65535, 1
@@ -345,7 +345,7 @@ L_0573:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_05A8
     // "I apologize.\nWe have no movies available to show.[f000]븁\u0000\nI wonder if anyone would be interested\nin helping to create new movies, hmm...[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_ApologizeWeHaveNo, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_ApologizeWeHaveNo, 0x8011, 2, 0
     WorkSetConst 0x8022, 0
     WorkSetConst 0x8020, 1
     VMJump L_05B4
@@ -364,7 +364,7 @@ L_05BA:
 
 L_05CD:
     // "This is where the movies developed\nat the film studio are released.[f000]븁\u0000\nYou'll find a monitor in the movie theater\nto check the records of these movies.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WhereMoviesDevelopedFilm, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WhereMoviesDevelopedFilm, 0x8011, 2, 0
     VMJump L_05EB
 
 L_05DF:
@@ -379,7 +379,7 @@ L_05F1:
 
 L_05F3:
     // "Please select the movie\nyou'd like to watch.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_PleaseSelectMovieYoud, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_PleaseSelectMovieYoud, 0x8011, 2, 0
     MessageWindowCloseAll
     OpenMenu 0, 0x8023
     DebugPrint 0x8023
@@ -399,7 +399,7 @@ L_0630:
 L_0632:
     FunfestBGMReturn
     // "The movie is about to begin.\nPlease enjoy.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_MovieAboutBeginPlease, 0x8011, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_MovieAboutBeginPlease, 0x8011, 2, 0
     MessageWindowCloseAll
     ActorCommandExec 255, PokestarMovie_Movement_Receptionist_Player_1
     ActorCommandWait
@@ -605,7 +605,7 @@ L_0922:
     ActorCommandWait
     WordSetPlayerName 0
     // "Well, well!\nIf it isn't [f000]Ā\u0001\u0000, dahling![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_WellWellIfIsnt, 251, 1, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_WellWellIfIsnt, 251, 1, 0
     MessageWindowCloseAll
     PlayerGetGPosition 0x8027, 0x8028
     WorkCmpConst 0x8027, 14
@@ -650,7 +650,7 @@ L_09D4:
 
 L_09F0:
     // "[f000]Ā\u0001\u0000--this particular effort\nturned out to be...[f000]븁\u0000\n...a spec-tac-ulah hit, dahling![f000]븁\u0000\nKeep it up, and you'll be loved by\nmovie buffs everywhere--and our staff.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_ParticularEffortTurnedOut_2, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_ParticularEffortTurnedOut_2, 251, 2, 0
     VMJump L_0A4C
 
 L_0A02:
@@ -660,7 +660,7 @@ L_0A02:
 
 L_0A15:
     // "[f000]Ā\u0001\u0000--this particular effort\nturned out to be...[f000]븁\u0000\n...a complete flop, dahling.\nBut I thought it was quite a unique[f000]븀\u0000\nlittle film in its own way. I liked it![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_ParticularEffortTurnedOut, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_ParticularEffortTurnedOut, 251, 2, 0
     VMJump L_0A4C
 
 L_0A27:
@@ -670,7 +670,7 @@ L_0A27:
 
 L_0A3A:
     // "[f000]Ā\u0001\u0000, this time your movie\nturned out to...[f000]븁\u0000\n...exceed everyone's expectations!\nEverybody's talking about it, dahling.[f000]븁\u0000\nWith an amazing film like this, movie\nbuffs--and our staff--will definitely[f000]븀\u0000\nnotice you, [f000]Ā\u0001\u0000![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_TimeMovieTurnedOut, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_TimeMovieTurnedOut, 251, 2, 0
     VMJump L_0A4C
 
 L_0A4C:
@@ -680,11 +680,11 @@ L_0A4C:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0A71
     // "Dahling, [f000]Ā\u0001\u0000, I must tell you...\nYour Pokémon that performed[f000]븀\u0000\nin this movie may be showing more[f000]븀\u0000\nacting chops than before.[f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_DahlingMustTellPokemon, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_DahlingMustTellPokemon, 251, 2, 0
 
 L_0A71:
     // "Bye for now, [f000]Ā\u0001\u0000! I'm so looking\nforward to your next picture, dahling![f000]븁\u0000"
-    ActorMessage MSGFILE_SCRIPT, Global10865_Text_ByeNowImLooking, 251, 2, 0
+    ActorMessage MSGFILE_SCRIPT, GlobalPokestarMovie_Text_ByeNowImLooking, 251, 2, 0
     MessageWindowCloseAll
     WorkCmpConst 0x8027, 14
     VMJumpIf CMP_EQ, L_0A9F
@@ -760,7 +760,7 @@ PokestarMovie_Global_Monitor:
 
 L_0B53:
     // "This monitor is currently being tested."
-    SystemMessage Global10865_Text_MonitorCurrentlyBeingTested, 2
+    SystemMessage GlobalPokestarMovie_Text_MonitorCurrentlyBeingTested, 2
     LastKeyWait
     SystemMessageClose
 

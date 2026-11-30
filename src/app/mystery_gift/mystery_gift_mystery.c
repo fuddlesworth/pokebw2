@@ -486,7 +486,7 @@ static BOOL MysteryProc_Init(GameProc *proc, u32 *state, void *param, void *data
     work->queue = PrintQueue_CreateDefault(HEAPID_MYSTERY);
     work->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_MYSTERY_GIFT, HEAPID_MYSTERY);
     work->scriptMessageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10520, HEAPID_MYSTERY);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_COMMON, HEAPID_MYSTERY);
     work->wordSet = GFL_WordSetSystemCreateDefault(HEAPID_MYSTERY);
     work->seq = MysterySequence_Create(work, MysterySequence_Start, HEAPID_MYSTERY);
     work->messageWindow = MysteryMessageWindow_Create(1, 15, work->queue, work->font, HEAPID_MYSTERY);

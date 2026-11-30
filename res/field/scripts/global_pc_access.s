@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10090.h"
+#include "text/script/global_pc_access.h"
 
     ScriptEntry PcAccess_Global_UsePc
     ScriptEntriesEnd
@@ -22,7 +22,7 @@ PcAccess_Global_UsePc:
     PokecenPCOpen
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 booted up the PC.[f000]븁\u0000"
-    SystemMessage Global10090_Text_BootedUpPc, 2
+    SystemMessage GlobalPcAccess_Text_BootedUpPc, 2
 
 L_005F:
     VMStackPush 0x8020
@@ -30,7 +30,7 @@ L_005F:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0226
     // "Which PC should be accessed?"
-    SystemMessage Global10090_Text_WhichPcShouldAccessed, 2
+    SystemMessage GlobalPcAccess_Text_WhichPcShouldAccessed, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32804
     VMStackPush 0x8025
     VMStackPushConst 0
@@ -167,7 +167,7 @@ L_0242:
     FlagGet EVENT_FLAG_0x00f9, 0x802b
     SEPlay SEQ_SE_PC_LOGIN
     // "The Pokémon Storage System\nwas accessed.[f000]븁\u0000"
-    SystemMessage Global10090_Text_PokemonStorageSystemAccessed, 2
+    SystemMessage GlobalPcAccess_Text_PokemonStorageSystemAccessed, 2
     VMStackPush 0x802a
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -180,7 +180,7 @@ L_0242:
     MEPlay SEQ_ME_ACCE
     MEWait
     // "Congratulations![f000]븁\u0000\nWallpapers were added to commemorate\nyour victory against the Champion.[f000]븁\u0000"
-    SystemMessage Global10090_Text_CongratulationsWallpapersWereAdded, 2
+    SystemMessage GlobalPcAccess_Text_CongratulationsWallpapersWereAdded, 2
     FlagSet EVENT_FLAG_PC_ACCESS_USED_PC_A
 
 L_02B2:
@@ -196,7 +196,7 @@ L_02B2:
     MEPlay SEQ_ME_ACCE
     MEWait
     // "Congratulations![f000]븁\u0000\nWallpapers were added to commemorate\nyour catching Kyurem.[f000]븁\u0000"
-    SystemMessage Global10090_Text_CongratulationsWallpapersWereAdded_2, 2
+    SystemMessage GlobalPcAccess_Text_CongratulationsWallpapersWereAdded_2, 2
     FlagSet EVENT_FLAG_PC_ACCESS_USED_PC_B
 
 L_02EE:
@@ -208,7 +208,7 @@ L_02F4:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0481
     // ""
-    SystemMessage Global10090_Text_Empty_9, 2
+    SystemMessage GlobalPcAccess_Text_Empty_9, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32808
     ListMenuAdd 15, 21, 15
     ListMenuAdd 16, 22, 16
@@ -327,7 +327,7 @@ L_04A1:
     SEPlay SEQ_SE_PC_LOGIN
     WordSetPlayerName 0
     // "Accessed [f000]Ā\u0001\u0000's PC.[f000]븁\u0000"
-    SystemMessage Global10090_Text_AccessedSPc, 2
+    SystemMessage GlobalPcAccess_Text_AccessedSPc, 2
     SystemMessageClose
     WorkSetConst 0x802c, 0
 
@@ -337,7 +337,7 @@ L_04C8:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_059E
     // ""
-    SystemMessage Global10090_Text_Empty_9, 2
+    SystemMessage GlobalPcAccess_Text_Empty_9, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32813
     ListMenuAdd 28, 30, 28
     ListMenuAdd 29, 31, 29
@@ -402,7 +402,7 @@ L_059E:
 L_05B2:
     SEPlay SEQ_SE_PC_LOGIN
     // "Accessed Professor Juniper's PC.[f000]븁\u0000"
-    SystemMessage Global10090_Text_AccessedProfessorJunipersPc, 2
+    SystemMessage GlobalPcAccess_Text_AccessedProfessorJunipersPc, 2
     RTCallGlobal SCRIPT_ID(PokedexRating_Global_NationalEvaluation)
     VMReturn
 
@@ -411,7 +411,7 @@ L_05C2:
     WorkSetConst 0x8030, 0
     SEPlay SEQ_SE_PC_LOGIN
     // "Accessed the Record System![f000]븁\u0000"
-    SystemMessage Global10090_Text_AccessedRecordSystem, 2
+    SystemMessage GlobalPcAccess_Text_AccessedRecordSystem, 2
     SystemMessageClose
     VMStackPush 0x8023
     VMStackPushConst 1
@@ -430,7 +430,7 @@ L_0612:
 
 L_0618:
     // "Your Hall of Fame data is corrupted.[f000]븁\u0000\nIt will be fixed if you enter the\nHall of Fame again.[f000]븁\u0000"
-    SystemMessage Global10090_Text_HallFameDataCorrupted, 2
+    SystemMessage GlobalPcAccess_Text_HallFameDataCorrupted, 2
     SystemMessageClose
 
 L_0620:
@@ -441,7 +441,7 @@ L_0620:
 L_062E:
     SEPlay SEQ_SE_PC_LOGIN
     // "Accessed the Help System.[f000]븁\u0000"
-    SystemMessage Global10090_Text_AccessedHelpSystem, 2
+    SystemMessage GlobalPcAccess_Text_AccessedHelpSystem, 2
     SystemMessageClose
     CallGameManual 0x8010
     VMStackPush 0x8010

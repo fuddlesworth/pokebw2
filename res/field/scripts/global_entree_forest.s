@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10490.h"
+#include "text/script/global_entree_forest.h"
 
     ScriptEntry EntreeForest_Global_PokemonTalk
     ScriptEntry EntreeForest_Global_EmptyA
@@ -38,7 +38,7 @@ L_003E:
     VMJumpIf CMP_STACK, L_0069
     WordSetLoadEntreeForestPkmName 0x8011, 0
     // "[f000]ā\u0001\u0000 is\nmoving around energetically!"
-    SystemMessage Global10490_Text_MovingAroundEnergetically, 0
+    SystemMessage GlobalEntreeForest_Text_MovingAroundEnergetically, 0
     LastKeyWait
     SystemMessageClose
     VMReturn
@@ -57,7 +57,7 @@ L_0069:
     WordSetLoadEntreeForestPkmName 0x8011, 0
     WordSetPlayerName 1
     // "[f000]ā\u0001\u0000 looks happy\nto meet [f000]Ā\u0001\u0001![f000]븁\u0000"
-    SystemMessage Global10490_Text_LooksHappyMeet, 0
+    SystemMessage GlobalEntreeForest_Text_LooksHappyMeet, 0
     VMCall L_011F
     VMReturn
 
@@ -65,9 +65,9 @@ L_00B2:
     WordSetLoadEntreeForestPkmName 0x8011, 0
     WordSetPlayerName 1
     // "[f000]ā\u0001\u0000 seems to want\nto join [f000]Ā\u0001\u0001's party...[f000]븁\u0000"
-    SystemMessage Global10490_Text_SeemsWantJoinS, 2
+    SystemMessage GlobalEntreeForest_Text_SeemsWantJoinS, 2
     // "Would you like to add\nthe Pokémon to your party?"
-    SystemMessage Global10490_Text_WouldLikeAddPokemon, 2
+    SystemMessage GlobalEntreeForest_Text_WouldLikeAddPokemon, 2
     YesNoWindow 0x8010
     SystemMessageClose
     VMStackPush 0x8010
@@ -104,7 +104,7 @@ L_011F:
     VMJumpIf CMP_STACK, L_01A8
     WordSetLoadEntreeForestPkmName 0x8011, 0
     // "Would you like [f000]ā\u0001\u0000\nto move to the Forest Clearing?"
-    SystemMessage Global10490_Text_WouldLikeMoveForest, 2
+    SystemMessage GlobalEntreeForest_Text_WouldLikeMoveForest, 2
     YesNoWindow 0x8010
     SystemMessageClose
     VMStackPush 0x8010
@@ -118,7 +118,7 @@ L_011F:
     VMJumpIf CMP_STACK, L_018E
     WordSetLoadEntreeForestPkmName 0x8011, 0
     // "There's no more room in the Forest\nClearing, so [f000]ā\u0001\u0000 could not move!"
-    SystemMessage Global10490_Text_TheresNoMoreRoom_2, 2
+    SystemMessage GlobalEntreeForest_Text_TheresNoMoreRoom_2, 2
     LastKeyWait
     SystemMessageClose
     VMReturn
@@ -127,7 +127,7 @@ L_011F:
 L_018E:
     VMCall L_0214
     // "[f000]ā\u0001\u0000 moved to\nthe Forest Clearing![f000]븁\u0000"
-    SystemMessage Global10490_Text_MovedForestClearing, 0
+    SystemMessage GlobalEntreeForest_Text_MovedForestClearing, 0
     SystemMessageClose
     MapChangeEntreeForest 9
     VMReturn
@@ -138,7 +138,7 @@ L_01A2:
 L_01A8:
     WordSetLoadEntreeForestPkmName 0x8011, 0
     // "Would you like [f000]ā\u0001\u0000\nto move to the Deepest Clearing?"
-    SystemMessage Global10490_Text_WouldLikeMoveDeepest, 2
+    SystemMessage GlobalEntreeForest_Text_WouldLikeMoveDeepest, 2
     YesNoWindow 0x8010
     SystemMessageClose
     VMStackPush 0x8010
@@ -152,7 +152,7 @@ L_01A8:
     VMJumpIf CMP_STACK, L_01FE
     WordSetLoadEntreeForestPkmName 0x8011, 0
     // "There's no more room in the Deepest\nClearing, so [f000]ā\u0001\u0000 could not move!"
-    SystemMessage Global10490_Text_TheresNoMoreRoom, 2
+    SystemMessage GlobalEntreeForest_Text_TheresNoMoreRoom, 2
     LastKeyWait
     SystemMessageClose
     VMReturn
@@ -161,7 +161,7 @@ L_01A8:
 L_01FE:
     VMCall L_0214
     // "[f000]ā\u0001\u0000 moved to\nthe Deepest Clearing![f000]븁\u0000"
-    SystemMessage Global10490_Text_MovedDeepestClearing, 0
+    SystemMessage GlobalEntreeForest_Text_MovedDeepestClearing, 0
     SystemMessageClose
     MapChangeEntreeForest 9
     VMReturn

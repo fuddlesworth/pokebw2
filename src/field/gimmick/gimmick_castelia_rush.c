@@ -698,7 +698,8 @@ static void CasteliaRushBalloons_Init(CasteliaRushBalloons *balloons, FieldMessa
 
     balloons->timer = 0;
     balloons->interval = rand % config->intervals[dayPeriod] + BALLOON_FRAMES;
-    balloons->messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10350, heapId);
+    balloons->messageData =
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_CITY_CHATTER, heapId);
     balloons->messageBGSystem = messageBGSystem;
     balloons->next = rand % BALLOON_COUNT;
     for (i = 0; i < BALLOON_COUNT; i++) {

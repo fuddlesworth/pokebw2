@@ -1,0 +1,17 @@
+GlobalFieldNotice_Text_RepelsEffectWoreOff = Repel's effect wore off!
+GlobalFieldNotice_Text_RepelsEffectWoreOff_2 = Repel's effect wore off!\nUse another?
+GlobalFieldNotice_Text_Used = {0100:0} used the\n{0109:1}!
+GlobalFieldNotice_Text_ThereAppearsNothingHere = There appears to be nothing here...
+GlobalFieldNotice_Text_SweetScentFadedSome = The sweet scent faded for\nsome reason...
+GlobalFieldNotice_Text_LandedPokemon = Landed a Pokémon!{be01}
+GlobalFieldNotice_Text_NotEvenNibble = Not even a nibble...{be01}
+GlobalFieldNotice_Text_ReeledTooQuickly = Reeled it in too quickly!{be01}
+GlobalFieldNotice_Text_ReeledTooLate = Reeled it in too late!{be01}
+GlobalFieldNotice_Text_WarpedEntralink = {0100:0} warped to the Entralink!{be01}
+GlobalFieldNotice_Text_CantWarpEntralinkHere = You can't warp to the Entralink here!
+GlobalFieldNotice_Text_CantWarpBecauseThere = You can't warp because there is a\nmission going on at the Entralink.
+GlobalFieldNotice_Text_CantWarpEntralinkBecause = You can't warp to the Entralink because\nyou are connecting with someone.
+GlobalFieldNotice_Text_ParticipatingOngoingMissionEntralink = Participating in an ongoing mission\nat the Entralink!{be01}\nYou'll return here after the mission.{be01}\nYou will warp to another person's\nEntralink to participate in the mission!{be01}
+GlobalFieldNotice_Text_ConnectionHasBeenLost = The connection has been lost.
+GlobalFieldNotice_Text_CantWarpEntralinkIf = You can't warp to the Entralink\nif you have someone with you.
+\pad{d2}

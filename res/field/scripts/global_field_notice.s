@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10130.h"
+#include "text/script/global_field_notice.h"
 
     ScriptEntry FieldNotice_Global_RepelWornOff
     ScriptEntry FieldNotice_Global_NothingHere
@@ -23,7 +23,7 @@
 FieldNotice_Global_RepelWornOff:
     ActorsPauseAll
     // "Repel's effect wore off!"
-    SystemMessage Global10130_Text_RepelsEffectWoreOff, 2
+    SystemMessage GlobalFieldNotice_Text_RepelsEffectWoreOff, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents
@@ -34,7 +34,7 @@ FieldNotice_Global_RepelAnother:
     ActorsPauseAll
     WorkSetConst 0x8021, 0
     // "Repel's effect wore off!\nUse another?"
-    SystemMessage Global10130_Text_RepelsEffectWoreOff_2, 2
+    SystemMessage GlobalFieldNotice_Text_RepelsEffectWoreOff_2, 2
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -44,7 +44,7 @@ FieldNotice_Global_RepelAnother:
     WordSetPlayerName 0
     WordSetItemName 1, 0x8021
     // "[f000]Ā\u0001\u0000 used the\n[f000]ĉ\u0001\u0001!"
-    SystemMessage Global10130_Text_Used, 2
+    SystemMessage GlobalFieldNotice_Text_Used, 2
     LastKeyWait
 
 L_0093:
@@ -57,7 +57,7 @@ L_0093:
 FieldNotice_Global_NothingHere:
     ActorsPauseAll
     // "There appears to be nothing here..."
-    SystemMessage Global10130_Text_ThereAppearsNothingHere, 2
+    SystemMessage GlobalFieldNotice_Text_ThereAppearsNothingHere, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents
@@ -67,7 +67,7 @@ FieldNotice_Global_NothingHere:
 FieldNotice_Global_SweetScentFaded:
     ActorsPauseAll
     // "The sweet scent faded for\nsome reason..."
-    SystemMessage Global10130_Text_SweetScentFadedSome, 2
+    SystemMessage GlobalFieldNotice_Text_SweetScentFadedSome, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents
@@ -93,7 +93,7 @@ FieldNotice_Global_PhenomenonItem:
 FieldNotice_Global_FishLanded:
     ActorsPauseAll
     // "Landed a Pokémon![f000]븁\u0000"
-    SystemMessage Global10130_Text_LandedPokemon, 2
+    SystemMessage GlobalFieldNotice_Text_LandedPokemon, 2
     SystemMessageClose
     FinishAllEvents
     ActorsUnpauseAll
@@ -102,7 +102,7 @@ FieldNotice_Global_FishLanded:
 FieldNotice_Global_FishNoBite:
     ActorsPauseAll
     // "Not even a nibble...[f000]븁\u0000"
-    SystemMessage Global10130_Text_NotEvenNibble, 2
+    SystemMessage GlobalFieldNotice_Text_NotEvenNibble, 2
     SystemMessageClose
     FinishAllEvents
     ActorsUnpauseAll
@@ -111,7 +111,7 @@ FieldNotice_Global_FishNoBite:
 FieldNotice_Global_ReeledTooEarly:
     ActorsPauseAll
     // "Reeled it in too quickly![f000]븁\u0000"
-    SystemMessage Global10130_Text_ReeledTooQuickly, 2
+    SystemMessage GlobalFieldNotice_Text_ReeledTooQuickly, 2
     SystemMessageClose
     FinishAllEvents
     ActorsUnpauseAll
@@ -120,7 +120,7 @@ FieldNotice_Global_ReeledTooEarly:
 FieldNotice_Global_ReeledTooLate:
     ActorsPauseAll
     // "Reeled it in too late![f000]븁\u0000"
-    SystemMessage Global10130_Text_ReeledTooLate, 2
+    SystemMessage GlobalFieldNotice_Text_ReeledTooLate, 2
     SystemMessageClose
     FinishAllEvents
     ActorsUnpauseAll
@@ -130,7 +130,7 @@ FieldNotice_Global_WarpedEntralink:
     ActorsPauseAll
     WordSetPlayerName 0
     // "[f000]Ā\u0001\u0000 warped to the Entralink![f000]븁\u0000"
-    SystemMessage Global10130_Text_WarpedEntralink, 2
+    SystemMessage GlobalFieldNotice_Text_WarpedEntralink, 2
     SystemMessageClose
     PlayerGetExState 0x8010
     VMStackPush 0x8010
@@ -148,7 +148,7 @@ FieldNotice_Global_EntralinkMissionOngoing:
     ActorsPauseAll
     WordSetPlayerName 0
     // "Participating in an ongoing mission\nat the Entralink![f000]븁\u0000\nYou'll return here after the mission.[f000]븁\u0000\nYou will warp to another person's\nEntralink to participate in the mission![f000]븁\u0000"
-    SystemMessage Global10130_Text_ParticipatingOngoingMissionEntralink, 2
+    SystemMessage GlobalFieldNotice_Text_ParticipatingOngoingMissionEntralink, 2
     SystemMessageClose
     PlayerGetExState 0x8010
     VMStackPush 0x8010
@@ -165,7 +165,7 @@ L_0193:
 FieldNotice_Global_CantWarpEntralinkHere:
     ActorsPauseAll
     // "You can't warp to the Entralink here!"
-    SystemMessage Global10130_Text_CantWarpEntralinkHere, 2
+    SystemMessage GlobalFieldNotice_Text_CantWarpEntralinkHere, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents
@@ -175,7 +175,7 @@ FieldNotice_Global_CantWarpEntralinkHere:
 FieldNotice_Global_CantWarpThere:
     ActorsPauseAll
     // "You can't warp because there is a\nmission going on at the Entralink."
-    SystemMessage Global10130_Text_CantWarpBecauseThere, 2
+    SystemMessage GlobalFieldNotice_Text_CantWarpBecauseThere, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents
@@ -185,7 +185,7 @@ FieldNotice_Global_CantWarpThere:
 FieldNotice_Global_CantWarpEntralinkBecause:
     ActorsPauseAll
     // "You can't warp to the Entralink because\nyou are connecting with someone."
-    SystemMessage Global10130_Text_CantWarpEntralinkBecause, 2
+    SystemMessage GlobalFieldNotice_Text_CantWarpEntralinkBecause, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents
@@ -195,7 +195,7 @@ FieldNotice_Global_CantWarpEntralinkBecause:
 FieldNotice_Global_ConnectionLost:
     ActorsPauseAll
     // "The connection has been lost."
-    SystemMessage Global10130_Text_ConnectionHasBeenLost, 2
+    SystemMessage GlobalFieldNotice_Text_ConnectionHasBeenLost, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents
@@ -205,7 +205,7 @@ FieldNotice_Global_ConnectionLost:
 FieldNotice_Global_CantWarpEntralinkIf:
     ActorsPauseAll
     // "You can't warp to the Entralink\nif you have someone with you."
-    SystemMessage Global10130_Text_CantWarpEntralinkIf, 2
+    SystemMessage GlobalFieldNotice_Text_CantWarpEntralinkIf, 2
     LastKeyWait
     SystemMessageClose
     FinishAllEvents

@@ -1198,7 +1198,8 @@ BOOL ScriptCommand_JoinAvenue_SetNPCWord(VM *vm, FieldScriptEnv *env) {
     wordSet = ScriptWork_GetWordSet(data);
     heapId = Field_GetHeapID(field);
     npc = JoinAvenueCommand_GetNPC(field);
-    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+    messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP,
+                                            HEAPID_TAIL(heapId));
     stringBuffer = GFL_MessageDataLoadStringBufferNew(messageData, JoinAvenueNPC_GetTextEntry(npc, id, column + 7));
     GFL_WordSetSetStringBuffer(wordSet, index, stringBuffer, 2, 1, 2);
     GFL_StringBufFree(stringBuffer);
@@ -1413,8 +1414,8 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     case JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_6:
     case JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_7:
         mode -= JOIN_AVENUE_DESCRIBE_NTH_SHOP_COUNT_0;
-        messageData =
-            GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10685, HEAPID_TAIL(heapId));
+        messageData = GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_JOIN_AVENUE_SHOP,
+                                                HEAPID_TAIL(heapId));
         n = 0;
         for (i = 0; i < 8; i++) {
             u32 target = joinAveTextHandler(person, i + JOIN_AVENUE_PARAM_SHOP_COUNT, NULL);

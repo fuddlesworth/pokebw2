@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10530.h"
+#include "text/script/global_television.h"
 
     ScriptEntry Television_Global_ChooseChannel
     ScriptEntriesEnd
@@ -96,7 +96,7 @@ L_0143:
 L_0155:
     WorkSetConst 0x8025, 0
     // "Which channel will you watch?"
-    SystemMessage Global10530_Text_WhichChannelWillWatch, 2
+    SystemMessage GlobalTelevision_Text_WhichChannelWillWatch, 2
     ListMenuAnchorTopRight 31, 1, 0, 1, 32805
     ListMenuAdd 189, 65535, 1
     ListMenuAdd 190, 65535, 2
@@ -120,7 +120,7 @@ L_01B3:
 
 L_01BB:
     // "Keep watching?"
-    SystemMessage Global10530_Text_KeepWatching, 2
+    SystemMessage GlobalTelevision_Text_KeepWatching, 2
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0

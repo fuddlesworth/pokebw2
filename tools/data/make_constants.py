@@ -314,11 +314,14 @@ def file_names() -> dict[str, dict[int, str]]:
         script_text[text] = f"SCRIPT_TEXT_{zone.upper()}"
     from tools.data.gen_constants import load
 
-    # A global script file named after its subject keeps the name; the others are named after their first script ID
+    # A global script file or message file named after its subject keeps the name; the others are named after their
+    # first script ID
     named = {v: k for k, v in load("field_scripts").items() if k.startswith("SCRIPTS_GLOBAL_")}
+    named_text = {v: k for k, v in load("script_text_banks").items() if k.startswith("SCRIPT_TEXT_GLOBAL_")}
     for entry in json.loads((root / "tools/script/field_commands.json").read_text())["global_scripts"]:
         scripts[entry["file"]] = named.get(entry["file"], f"SCRIPTS_GLOBAL_{entry['first']}")
-        script_text.setdefault(entry["text_file"], f"SCRIPT_TEXT_GLOBAL_{entry['first']}")
+        script_text.setdefault(entry["text_file"],
+                               named_text.get(entry["text_file"], f"SCRIPT_TEXT_GLOBAL_{entry['first']}"))
     field_scripts = sorted(int(path.stem[:4]) for path in (root / "res/field/scripts").glob("*.s"))
     for number in field_scripts:
         scripts.setdefault(number, f"SCRIPTS_{number:04d}")

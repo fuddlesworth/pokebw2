@@ -1,5 +1,5 @@
 #include "asm/field_script.inc"
-#include "text/script/global_10665.h"
+#include "text/script/global_world_tournament_match.h"
 
 // Script plugin 7, from the only plugin whose commands it decodes with
 
@@ -174,7 +174,7 @@ L_0256:
     FadeWait
     WordSetPlayerName 1
     // "The Driftveil Tournament\nstarts now![f000]븁\u0000\nFirst-timer [f000]Ā\u0001\u0001 enters![f000]븁\u0000"
-    InfoMessage Global10665_Text_DriftveilTournamentStartsNow, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_DriftveilTournamentStartsNow, 1
     InfoMessageClose
     ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_1
     ActorCommandWait
@@ -240,7 +240,7 @@ L_0436:
     WordSetOpponentName 0
     WordSetPlayerName 1
     // "The first round!\n[f000]Ā\u0001\u0000 vs. [f000]Ā\u0001\u0001.[f000]븁\u0000"
-    InfoMessage Global10665_Text_FirstRoundVs, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_FirstRoundVs, 1
     InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_16
     ShowPortraits 0
@@ -271,7 +271,7 @@ L_0436:
     WordSetPlayerName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the first round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMessage Global10665_Text_WinnerFirstRound, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_WinnerFirstRound, 1
     VMStackPush 0x8029
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -297,7 +297,7 @@ L_0519:
     WordSetOpponentName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the first round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMessage Global10665_Text_WinnerFirstRound, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_WinnerFirstRound, 1
     InfoMessageClose
     ShowOpponentLine 6, 251
     ActorMessageClose
@@ -310,7 +310,7 @@ L_0539:
 
 L_053D:
     // "Let's check out\nthe other matches![f000]븁\u0000\nTurn your attention to\nthe giant screen![f000]븁\u0000"
-    InfoMessage Global10665_Text_LetsCheckOutOther, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_LetsCheckOutOther, 1
     InfoMessageClose
     FadeOutBlack
     SEPlay SEQ_SE_SW_WBT_20
@@ -379,7 +379,7 @@ L_06BB:
     WordSetPlayerName 1
     VMSleep 30
     // "The second round!\n[f000]Ā\u0001\u0000 vs. [f000]Ā\u0001\u0001.[f000]븁\u0000"
-    InfoMessage Global10665_Text_SecondRoundVs, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_SecondRoundVs, 1
     InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_16
     ShowPortraits 0
@@ -411,7 +411,7 @@ L_06BB:
     WordSetPlayerName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the second round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMessage Global10665_Text_WinnerSecondRound, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_WinnerSecondRound, 1
     VMStackPush 0x8029
     VMStackPushConst 1
     VMStackCmp CMP_EQ
@@ -440,7 +440,7 @@ L_07B2:
     WordSetOpponentName 0
     SEPlay SEQ_SE_SW_WBT_02
     // "The winner of the second round is...\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    ScreamMessage Global10665_Text_WinnerSecondRound, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_WinnerSecondRound, 1
     InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_17
     PlayCrowd 2
@@ -455,7 +455,7 @@ L_07DE:
 
 L_07E0:
     // "Let's check out the other match\non the giant screen![f000]븁\u0000"
-    InfoMessage Global10665_Text_LetsCheckOutOther_2, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_LetsCheckOutOther_2, 1
     InfoMessageClose
     FadeOutBlack
     SEPlay SEQ_SE_SW_WBT_20
@@ -508,7 +508,7 @@ L_08B6:
     GetTournament 0x8010
     SetTournamentNameWord 0, 0x8010
     // "[f000]Ļ\u0001\u0000!\nThe final round![f000]븀\u0000\nThe opponent is entering the arena![f000]븁\u0000"
-    InfoMessage Global10665_Text_FinalRoundOpponentEntering, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_FinalRoundOpponentEntering, 1
     InfoMessageClose
     EvCameraMoveTo 3544, 0, 0xed000, 0x33000, 0x2001f, 0x108000, 60
     FadeEx 3, 0, 16, 2
@@ -557,7 +557,7 @@ L_09DE:
     WordSetOpponentName 0
     WordSetPlayerName 1
     // "The final round!\n[f000]Ā\u0001\u0000 vs. [f000]Ā\u0001\u0001.[f000]븁\u0000"
-    InfoMessage Global10665_Text_FinalRoundVs, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_FinalRoundVs, 1
     InfoMessageClose
     SEPlay SEQ_SE_SW_WBT_16
     ShowPortraits 0
@@ -667,7 +667,7 @@ WorldTournamentMatch_Movement_Announcer_Player_4:
 
 L_0B14:
     // "The winner is...[f000]븁\u0000"
-    InfoMessage Global10665_Text_Winner, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_Winner, 1
     InfoMessageClose
     VMSleep 30
     VMStackPush 0x8027
@@ -698,7 +698,7 @@ L_0B63:
     SEPlay SEQ_SE_SW_WBT_07
     SEPlay SEQ_SE_SW_WBT_03
     // "[f000]Ā\u0001\u0000!"
-    ScreamMessage Global10665_Text_Empty, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_Empty, 1
     BGMPlay SEQ_BGM_WBT_FANFARE
     VMSleep 120
     MessageWaitAdvance
@@ -718,7 +718,7 @@ L_0BA7:
     GetTournament 0x8010
     SetTournamentNameWord 0, 0x8010
     // "This concludes the\n[f000]Ļ\u0001\u0000![f000]븀\u0000\nSee you in the next tournament![f000]븁\u0000"
-    InfoMessage Global10665_Text_ConcludesSeeNextTournament, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_ConcludesSeeNextTournament, 1
     InfoMessageClose
     VMSleep 60
     VMReturn
@@ -731,7 +731,7 @@ L_0BA7:
 L_0BDD:
     ResetPicks_1031
     // "How strong are your Pokémon\nwhen they face your own party?[f000]븁\u0000\nLet's mix them![f000]븁\u0000"
-    ScreamMessage Global10665_Text_HowStrongPokemonWhen, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_HowStrongPokemonWhen, 1
     SEPlay SEQ_SE_SW_WBT_01
     VMSleep 30
     MessageWindowCloseAll
@@ -744,7 +744,7 @@ L_0BDD:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0C38
     // "Let's swap another Pokémon![f000]븁\u0000"
-    ScreamMessage Global10665_Text_LetsSwapAnotherPokemon, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_LetsSwapAnotherPokemon, 1
     SEPlay SEQ_SE_SW_WBT_01
     VMSleep 30
     MessageWindowCloseAll
@@ -761,7 +761,7 @@ L_0C3C:
     WordSetOpponentName 0
     WordSetPickSpecies 1, 0x8030
     // "[f000]Ā\u0001\u0000 chose\n[f000]ā\u0001\u0001.[f000]븁\u0000"
-    SystemMessage Global10665_Text_Chose, 1
+    SystemMessage GlobalWorldTournamentMatch_Text_Chose, 1
     WorkSetConst 0x802d, 1
 
 L_0C54:
@@ -771,7 +771,7 @@ L_0C54:
     VMJumpIf CMP_STACK, L_0CE9
     ShowPartyList
     // "Select one Pokémon\nfrom the opponent's party."
-    SystemMessage Global10665_Text_SelectOnePokemonFrom, 1
+    SystemMessage GlobalWorldTournamentMatch_Text_SelectOnePokemonFrom, 1
     ListMenuAnchorTopRight 31, 7, 0, 0, 32815
     ListPartyPokemon
     ListMenuShow
@@ -786,7 +786,7 @@ L_0C54:
     SetPick 0x8031, 0x802f
     WordSetPickSpecies 0, 0x8031
     // "Are you OK with [f000]ā\u0001\u0000?"
-    SystemMessage Global10665_Text_Ok, 1
+    SystemMessage GlobalWorldTournamentMatch_Text_Ok, 1
     YesNoWindow 0x8010
     VMStackPush 0x8010
     VMStackPushConst 0
@@ -803,7 +803,7 @@ L_0CD7:
 
 L_0CDD:
     // "You've selected\nthat Pokémon already.[f000]븁\u0000"
-    SystemMessage Global10665_Text_YouveSelectedPokemonAlready, 1
+    SystemMessage GlobalWorldTournamentMatch_Text_YouveSelectedPokemonAlready, 1
 
 L_0CE3:
     VMJump L_0C54
@@ -811,7 +811,7 @@ L_0CE3:
 L_0CE9:
     SystemMessageClose
     // "Let's mix them![f000]븁\u0000"
-    ScreamMessage Global10665_Text_LetsMixThem, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_LetsMixThem, 1
     MessageWindowCloseAll
     ActorCommandExec 251, WorldTournamentMatch_Movement_Announcer_Npc251_8
     ActorCommandExec 255, WorldTournamentMatch_Movement_Announcer_Player_9
@@ -831,7 +831,7 @@ L_0CE9:
     WordSetOpponentName 2
     WordSetPickSpecies 3, 0x8031
     // "[f000]ā\u0001\u0001 from [f000]Ā\u0001\u0000's party\nand [f000]ā\u0001\u0003 from [f000]Ā\u0001\u0002's party[f000]븀\u0000\nhave been swapped.[f000]븁\u0000"
-    SystemMessage Global10665_Text_FromSPartyFrom, 1
+    SystemMessage GlobalWorldTournamentMatch_Text_FromSPartyFrom, 1
     SystemMessageClose
     VMReturn
     .byte 0x28
@@ -891,7 +891,7 @@ L_0DA8:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0DCA
     // "In this tough tournament, where\neverybody is expected to face a[f000]븀\u0000\ntough road, we just witnessed a[f000]븀\u0000\ntotal victory! Great![f000]븁\u0000"
-    ScreamMessage Global10665_Text_ToughTournamentWhereEverybody, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_ToughTournamentWhereEverybody, 1
     VMJump L_0DFB
 
 L_0DCA:
@@ -901,13 +901,13 @@ L_0DCA:
     VMJumpIf CMP_STACK, L_0DEF
     WordSetNumber 0, 0x8010, 1
     // "[f000]Ȁ\u0001\u0000 Pokémon left![f000]븁\u0000\nCan we still call this raw power?[f000]븁\u0000"
-    ScreamMessage Global10665_Text_PokemonLeftCanWe, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_PokemonLeftCanWe, 1
     VMJump L_0DFB
 
 L_0DEF:
     WordSetNumber 0, 0x8010, 1
     // "Is this what they call raw power?\nA great victory with [f000]Ȁ\u0001\u0000 Pokémon left![f000]븁\u0000"
-    ScreamMessage Global10665_Text_WhatTheyCallRaw, 1
+    ScreamMessage GlobalWorldTournamentMatch_Text_WhatTheyCallRaw, 1
 
 L_0DFB:
     VMReturn
@@ -1506,7 +1506,7 @@ L_16D1:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_16FA
     // "It comes down to this match!\n[f000]Ā\u0001\u0000 enters![f000]븀\u0000\nThis would be the first title win![f000]븁\u0000"
-    InfoMessage Global10665_Text_ComesDownMatchEnters, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_ComesDownMatchEnters, 1
     VMJump L_17EA
 
 L_16FA:
@@ -1515,7 +1515,7 @@ L_16FA:
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_1718
     // "There are two groups who participate\nin this tournament...[f000]븀\u0000\nThe ones who've won and those[f000]븀\u0000\nwho haven't.[f000]븁\u0000\nHere comes someone who has!\n[f000]Ā\u0001\u0000 enters![f000]븁\u0000"
-    InfoMessage Global10665_Text_ThereTwoGroupsWho, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_ThereTwoGroupsWho, 1
     VMJump L_17EA
 
 L_1718:
@@ -1524,7 +1524,7 @@ L_1718:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1736
     // "This Trainer has achieved over\n100 victories![f000]븁\u0000\nBut the pursuit for true strength\nbeyond mere numbers continues![f000]븁\u0000\nI present you [f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMessage Global10665_Text_TrainerHasAchievedOver, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_TrainerHasAchievedOver, 1
     VMJump L_17EA
 
 L_1736:
@@ -1533,7 +1533,7 @@ L_1736:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1754
     // "The one who tasted many victories\nand witnessed many lose their battles.[f000]븁\u0000\nWhat is going through the mind of\nthis amazing Trainer?[f000]븀\u0000\n[f000]Ā\u0001\u0000 enters![f000]븁\u0000"
-    InfoMessage Global10665_Text_OneWhoTastedMany, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_OneWhoTastedMany, 1
     VMJump L_17EA
 
 L_1754:
@@ -1542,7 +1542,7 @@ L_1754:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1772
     // "Call down a storm!\nGenerate a cyclone![f000]븁\u0000\nHere comes the highflyer of\nthis tournament![f000]븀\u0000\n[f000]Ā\u0001\u0000![f000]븀\u0000\nYou are the eye of the typhoon![f000]븁\u0000"
-    InfoMessage Global10665_Text_CallDownStormGenerate, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_CallDownStormGenerate, 1
     VMJump L_17EA
 
 L_1772:
@@ -1551,7 +1551,7 @@ L_1772:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_1790
     // "This Trainer makes the crowds go\nmad with excitement simply by[f000]븀\u0000\nparticipating in a tournament![f000]븁\u0000\n[f000]Ā\u0001\u0000 makes\na dramatic appearance![f000]븁\u0000"
-    InfoMessage Global10665_Text_TrainerMakesCrowdsGo, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_TrainerMakesCrowdsGo, 1
     VMJump L_17EA
 
 L_1790:
@@ -1560,7 +1560,7 @@ L_1790:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_17AE
     // "We need both hands to count\nhow many times this Trainer has won[f000]븀\u0000\nthe tournament![f000]븁\u0000\nStarting to have the presence of\na winner, I should say![f000]븀\u0000\nCome on down! [f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMessage Global10665_Text_WeNeedBothHands, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_WeNeedBothHands, 1
     VMJump L_17EA
 
 L_17AE:
@@ -1569,7 +1569,7 @@ L_17AE:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_17CC
     // "Recently winning a few times,\nthis Trainer is becoming popular[f000]븀\u0000\naround Driftveil City![f000]븀\u0000\nHere comes our [f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMessage Global10665_Text_RecentlyWinningFewTimes, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_RecentlyWinningFewTimes, 1
     VMJump L_17EA
 
 L_17CC:
@@ -1578,7 +1578,7 @@ L_17CC:
     VMStackCmp CMP_GE
     VMJumpIf CMP_STACK, L_17EA
     // "Go all out![f000]븁\u0000\nGet another win,\n[f000]Ā\u0001\u0000![f000]븁\u0000"
-    InfoMessage Global10665_Text_GoAllOutGet, 1
+    InfoMessage GlobalWorldTournamentMatch_Text_GoAllOutGet, 1
     VMJump L_17EA
 
 L_17EA:

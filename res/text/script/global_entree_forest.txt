@@ -1,0 +1,11 @@
+GlobalEntreeForest_Text_MovingAroundEnergetically = {0101:0} is\nmoving around energetically!
+GlobalEntreeForest_Text_LooksHappyMeet = {0101:0} looks happy\nto meet {0100:1}!{be01}
+GlobalEntreeForest_Text_SeemsWantJoinS = {0101:0} seems to want\nto join {0100:1}'s party...{be01}
+GlobalEntreeForest_Text_WouldLikeAddPokemon = Would you like to add\nthe Pokémon to your party?
+GlobalEntreeForest_Text_WouldLikeMoveDeepest = Would you like {0101:0}\nto move to the Deepest Clearing?
+GlobalEntreeForest_Text_TheresNoMoreRoom = There's no more room in the Deepest\nClearing, so {0101:0} could not move!
+GlobalEntreeForest_Text_WouldLikeMoveForest = Would you like {0101:0}\nto move to the Forest Clearing?
+GlobalEntreeForest_Text_TheresNoMoreRoom_2 = There's no more room in the Forest\nClearing, so {0101:0} could not move!
+GlobalEntreeForest_Text_MovedDeepestClearing = {0101:0} moved to\nthe Deepest Clearing!{be01}
+GlobalEntreeForest_Text_MovedForestClearing = {0101:0} moved to\nthe Forest Clearing!{be01}
+\pad{d6}

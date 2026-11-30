@@ -167,7 +167,7 @@ static LocalXtransceiverDoctor *LocalXtransceiverDoctor_Create(GameData *gameDat
     doctor->evolutionMessageData =
         GFL_MessageSystemLoadData(FALSE, ARCID_SYSTEM_MESSAGE, TEXT_BANK_XTRANSCEIVER_CALL_DOCTOR, heapId);
     doctor->pokedexMessageData =
-        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_10380, heapId);
+        GFL_MessageSystemLoadData(FALSE, ARCID_SCRIPT_MESSAGE, SCRIPT_TEXT_GLOBAL_POKEDEX_RATING, heapId);
     doctor->evolutionFile = loadEvolutionFile(heapId);
     return doctor;
 }
