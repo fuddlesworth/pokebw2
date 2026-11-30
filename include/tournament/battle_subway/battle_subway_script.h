@@ -265,6 +265,7 @@ typedef struct {
 } BSubwayTrainerRange;
 
 // Operations of BattleSubwayScript_UpdateStageRank.
+// 1 and 2 are unused
 enum {
     BATTLE_SUBWAY_RANK_GET = 0,
     BATTLE_SUBWAY_RANK_PROMOTE = 3,

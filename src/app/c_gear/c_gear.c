@@ -112,6 +112,7 @@ enum {
 };
 
 // What the player touched, which CGearSw_CheckEvent makes an event of
+// 2 to 4 and 8 to 10 are unused
 enum {
     ACTION_NONE,
     ACTION_IRC,
@@ -138,6 +139,7 @@ enum {
 };
 
 // The actors
+// 1 to 3 are ACTOR_CLOCK_DIGIT + 1 to 3
 enum {
     ACTOR_CLOCK_DIGIT,
     ACTOR_CLOCK = 4,

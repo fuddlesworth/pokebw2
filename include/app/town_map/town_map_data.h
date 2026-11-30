@@ -13,6 +13,7 @@
 #define TOWNMAP_PLACE_NONE 0xffff
 
 // A place's parameters, as TownMapData_GetParam reads them
+// 19 to 22 are TOWNMAP_PARAM_LANDMARK_FIRST + 1 to 4
 enum {
     TOWNMAP_PARAM_ZONE = 0,
     // How near the cursor must come to point at it, scaled by the zoom

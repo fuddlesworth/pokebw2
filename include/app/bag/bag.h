@@ -23,6 +23,7 @@ enum {
 };
 
 // What the player leaves the bag to do
+// The field also handles 4 and 13, which the bag never returns; 9 is unused
 enum {
     BAG_RESULT_CLOSE = 0,
     BAG_RESULT_BACK = 1,

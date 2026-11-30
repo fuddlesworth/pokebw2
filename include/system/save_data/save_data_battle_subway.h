@@ -51,6 +51,7 @@ enum {
 };
 
 // Known score-flag IDs, separate from the play modes and flag operations.
+// 2 and 3 are unused
 enum {
     BATTLE_SUBWAY_SCORE_FLAG_WIFI_RESULTS_PENDING = 1,
     BATTLE_SUBWAY_SCORE_FLAG_PARTNER_INTRO_SEEN = 10,

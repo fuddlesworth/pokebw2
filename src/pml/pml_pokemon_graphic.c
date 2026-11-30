@@ -19,6 +19,7 @@
 // MakeTrainerGraphicArcHandle, LoadSingleCellSpindaGraphicsByBoxData, the data and the constants
 
 // Each species' files in ARCID_POKEGRA: the front's, then the back's, then the normal and the shiny palette
+// The female files are + 1, the back's + 1 to 8 and the shiny palette + 1
 enum {
     POKEMON_GRAPHIC_FILE_SINGLE_CELL_CHARS,
     POKEMON_GRAPHIC_FILE_CHARS = 2,

@@ -61,6 +61,7 @@ enum {
 #define FUNFEST_MISSION_VIEW_SCROLL_OLDER_AVAILABLE (1 << 1)
 
 // Which way the list scrolls: to older entries, or to newer ones. The first is also how a new entry comes in
+// 2 is unused
 enum {
     SCROLL_OLDER,
     SCROLL_NEWER,

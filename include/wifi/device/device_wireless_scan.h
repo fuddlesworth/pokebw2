@@ -42,6 +42,7 @@ enum {
 
 // The helper's own errors, which it numbers after the manager's (WMErrCode): the wireless has no channel it may use,
 // and no channel is left to measure
+// 23, the SDK's WH_ERRCODE_LOST_PARENT, is never reported
 enum {
     WH_ERRCODE_NO_RADIO = 0x16,
     WH_ERRCODE_NOMORE_CHANNEL = 0x18,

@@ -109,6 +109,7 @@ enum {
 #define PARTY_LIST_PLATE_COUNT 6
 
 // What the party list is opened for
+// 2, 4, 13, 15, 17, 19 and 20 are unused
 enum {
     PARTY_LIST_MODE_FIELD = 0,
     PARTY_LIST_MODE_BATTLE_TEAM = 1,
@@ -194,6 +195,7 @@ enum {
 };
 
 // The menu entries and expanded move slots
+// 24 is unused
 enum {
     PARTY_LIST_MENU_SUMMARY = 0,
     PARTY_LIST_MENU_FIELD_MOVES = 1,
@@ -224,6 +226,7 @@ enum {
 };
 
 // What the party list returns to its caller
+// 2 is unused
 enum {
     PARTY_LIST_RESULT_DONE = 0,
     PARTY_LIST_RESULT_SUMMARY = 1,
@@ -383,6 +386,7 @@ enum {
 };
 
 // The message control-code events this screen handles
+// 4 is unused
 enum {
     PARTY_LIST_MESSAGE_EVENT_LEVEL_UP = 2,
     PARTY_LIST_MESSAGE_EVENT_SOUND = 3,

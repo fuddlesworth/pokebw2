@@ -101,6 +101,7 @@ enum {
 
 // The cell actors of a card, by index: the Pokémon, the player's badge and mark, the stars of the rank, and the held
 // items
+// 10 to 13 are CARD_ACTOR_STAR + 1 to 4; 14 is unused
 enum {
     CARD_ACTOR_BADGE = 7,
     CARD_ACTOR_MARK,

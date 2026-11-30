@@ -49,6 +49,7 @@ enum {
 };
 
 // Actor slots in KeySystemCellActor. Slots 11 and 21 have no producer case.
+// 11 and 21 are never created
 enum {
     KEY_SYSTEM_ACTOR_IR_SIGNAL_LOWER = 0,
     KEY_SYSTEM_ACTOR_IR_SIGNAL_UPPER = 1,

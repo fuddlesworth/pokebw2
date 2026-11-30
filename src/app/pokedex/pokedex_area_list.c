@@ -37,6 +37,7 @@
 
 #define KIND_NONE 3
 
+// 8 only fills the state tables' empty slots
 enum {
     STATE_INIT,
     STATE_FADE_IN,

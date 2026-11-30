@@ -116,6 +116,7 @@ enum {
     TOP_STATE_WAIT_MESSAGE = 19,
 };
 
+// 1 is unused
 enum {
     ABOUT_STATE_SHOW_MENU = 0,
     ABOUT_STATE_WAIT_MENU = 2,

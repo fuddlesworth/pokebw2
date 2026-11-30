@@ -287,6 +287,7 @@ static BOOL ScriptCommand_BlackTower_GetVersion(VM *vm, FieldScriptEnv *env) {
 }
 
 // What ScriptCommand_BlackTower_GetInfo is asked for
+// 7 and 8 are unused
 enum {
     BLACK_TOWER_INFO_AREA_FIRST_FLOOR,
     BLACK_TOWER_INFO_AREA_FLOOR_COUNT,

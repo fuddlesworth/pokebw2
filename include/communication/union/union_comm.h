@@ -240,6 +240,7 @@ typedef struct {
 #define UNION_BEACON_ENTRY_MAX 10
 
 // The game-command bases of Union Room activities
+// 21 is never sent
 enum {
     UNION_GAME_COMMAND_ROOM = 20,
     UNION_GAME_COMMAND_DRAW = 22,

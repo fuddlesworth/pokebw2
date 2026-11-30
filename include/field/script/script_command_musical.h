@@ -11,6 +11,7 @@
 // What ScriptCommand_Musical_MusicalGetInfo gets, the number the script passes: the shows played and won, the last
 // show's points and the kinds of prop its Pokémon wore, the program, the props saved to wear, the party's
 // eligibilities, and from 30 the running event's stage. The numbers are the scripts'.
+// 16 to 29 and 34 are unused
 enum {
     MUSICAL_INFO_SHOW_COUNT = 0,
     MUSICAL_INFO_WIN_COUNT = 1,

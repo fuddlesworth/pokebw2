@@ -39,6 +39,7 @@
 #define RIDE_OBJECT_0 8
 
 // The actors of the gym's scene: the two objects, the model around the player on a ride, and an effect
+// 1 is ACTOR_OBJECT_0 + 1
 enum {
     ACTOR_OBJECT_0,
     ACTOR_RIDE = 2,

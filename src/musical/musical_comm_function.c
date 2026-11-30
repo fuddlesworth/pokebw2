@@ -56,6 +56,7 @@ enum {
 };
 
 // The numbers the machines synchronize on
+// 0x45 is the dress-up's (dress_up_fitting.c); 0x43 and 0x44 are unused
 enum {
     MUSICAL_COMM_TIMING_DATA = 0x40,
     MUSICAL_COMM_TIMING_START,
@@ -344,6 +345,7 @@ void *MusicalComm_Init(u32 *seq, void *param) {
 }
 
 // The steps of leaving: tell the others, wait for them, and handle an error
+// 3 to 9 are unused
 enum {
     MUSICAL_COMM_EXIT_START,
     MUSICAL_COMM_EXIT_WAIT_TIMING,

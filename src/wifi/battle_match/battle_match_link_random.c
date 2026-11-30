@@ -65,6 +65,7 @@ enum {
     RANDOM_SELECT_MODE_WAIT_MESSAGE = 7,
 };
 
+// 7 and 8 are unused
 enum {
     RATING_START_CHECK_GAME_SYNC_ID = 0,
     RATING_START_SHOW_RATING_MODE = 1,
@@ -193,6 +194,7 @@ enum {
     FREE_START_WAIT_INVALID_TEAM_MESSAGE = 7,
 };
 
+// 4 and 5 are unused
 enum {
     FREE_SEARCH_UPDATE_PLAYER_RECORD = 0,
     FREE_SEARCH_SHOW_SEARCH_MESSAGE = 1,

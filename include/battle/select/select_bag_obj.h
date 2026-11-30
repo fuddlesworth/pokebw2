@@ -7,6 +7,7 @@
 // The battle bag's OBJ resources and cell actors (b_bag_obj.c, our name)
 
 // Character/palette resource slots, and cell/animation resource slots
+// 1 to 5 are BATTLE_BAG_RESOURCE_ITEM + 1 to 5
 enum {
     BATTLE_BAG_RESOURCE_ITEM = 0,
     BATTLE_BAG_RESOURCE_SHOWN_ITEM = 6,

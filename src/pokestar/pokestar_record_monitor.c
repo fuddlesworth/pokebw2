@@ -109,6 +109,7 @@ enum {
     LIST_ACTOR_COUNT = LIST_ACTOR_MARK + LIST_MARK_COUNT,
 };
 
+// 1 is MARK_BEST's second half; the cast's and the cover's other marks follow MARK_CAST and MARK_COVER
 enum {
     // The two halves of the mark of the highest grossing movie
     MARK_BEST,
@@ -197,6 +198,7 @@ enum {
 };
 
 // The record-list bar and marks in the Pokestar animation resource
+// 2 is unused
 enum {
     LIST_ANIM_BAR = 0,
     LIST_ANIM_NEW = 1,

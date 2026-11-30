@@ -128,6 +128,7 @@ enum {
 };
 
 // The sequences of the OBJ: the numbers 0 to 6 of the Pokémon left, the labels of the result and the Poké Balls
+// 1 to 6 are ANIM_COUNT_0 + 1 to 6
 enum {
     ANIM_COUNT_0,
     ANIM_WINDOW = 7,

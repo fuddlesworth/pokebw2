@@ -37,6 +37,7 @@ struct BattleViewStringParam {
 };
 
 // The display commands with a procedure of their own (BattleViewCore_StartCommand), and none running
+// 2 and 3 have no command
 enum {
     BATTLE_VIEW_COMMAND_BATTLE_START,
     BATTLE_VIEW_COMMAND_CAPTURE_DEMO,

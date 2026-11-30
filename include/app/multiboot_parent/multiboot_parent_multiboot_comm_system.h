@@ -10,6 +10,7 @@
 
 // The commands of the main packet, which carries a command and a value. Both sides send them; the names say what
 // the child means by those the parent receives
+// 6 to 9 are never sent or handled
 enum {
     MB_COMM_CMD_ACK,
     MB_COMM_CMD_SAVE_SYNC_1,
@@ -37,6 +38,7 @@ enum {
 // sent Pokémon; has the parent's ack and waits for the save; ended the game with none to store (a Pal Park result of
 // PALETTE_PARK_RESULT_NONE_TRANSFERRED); is done; failed, in one of three ways that the Memory Link tells apart; or was
 // quit while the program was sent (PALETTE_PARK_RESULT_CANCELED)
+// The parent never tests for 7
 enum {
     MB_COMM_STATE_REQUEST_PROGRAM = 2,
     MB_COMM_STATE_SELECT_POKEMON,

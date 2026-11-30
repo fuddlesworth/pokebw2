@@ -10,6 +10,7 @@
 #include "system/save_data/save_data_funfest.h"
 
 // The availability codes stored in FunfestMissionHeader.version; download codes name their receipt flag
+// 3, the availability of missions 45 to 50, has no case, so they are never offered
 enum {
     FUNFEST_MISSION_AVAILABILITY_BOTH = 0,
     FUNFEST_MISSION_AVAILABILITY_WHITE2 = 1,

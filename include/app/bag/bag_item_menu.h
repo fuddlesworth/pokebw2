@@ -93,6 +93,7 @@ enum {
 };
 
 // The sort button resource's animation sequences
+// 1 and 3 are unused
 enum {
     ITEM_MENU_SORT_ANIM_READY = 0,
     ITEM_MENU_SORT_ANIM_PRESS = 2,

@@ -88,6 +88,7 @@ typedef struct {
 
 // The step of this machine's own packet: built and ready for the device, handed to it and waiting for the
 // send-done callback, and idle, ready to build the next one
+// 1 and 3 are unused
 enum {
     NET_SYSTEM_PACKET_BUILT = 0,
     NET_SYSTEM_PACKET_SENT = 2,

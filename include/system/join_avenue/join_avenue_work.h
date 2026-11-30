@@ -12,6 +12,7 @@
 
 // The values that overlay 137's visits use: the group of the day's visits and their count, then a flag for each of the
 // eight people who has had a visit
+// 12 to 17 are JOIN_AVENUE_WORK_MET_FIRST + 1 to 6
 enum {
     JOIN_AVENUE_WORK_GROUP = 9,
     JOIN_AVENUE_WORK_VISITS,

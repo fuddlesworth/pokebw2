@@ -239,6 +239,7 @@ enum {
 #define BOX_CELL_RESOURCE_MAX 13
 
 // Text-object groups created by CreateFontOams.
+// 2 to 5 are BOX_FONT_OAM_BOX_COUNT_FIRST + 1 to 4
 enum {
     BOX_FONT_OAM_BOX_NAME = 0,
     BOX_FONT_OAM_BOX_COUNT_FIRST = 1,

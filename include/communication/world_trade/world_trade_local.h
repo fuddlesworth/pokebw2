@@ -97,6 +97,7 @@ enum {
 
 // The modes a screen is started with (WorldTrade_SubProcessChange's mode), one numbering that all the screens share:
 // what the screen is to do, or which screen it was reached from
+// 14 and 18 are unused
 enum {
     // The box, to pick the Pokémon to deposit or to offer for one found
     WT_MODE_DEPOSIT_SELECT = 5,

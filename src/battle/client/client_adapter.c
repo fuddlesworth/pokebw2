@@ -13,6 +13,7 @@ typedef struct {
 } BattleAdapterCommand;
 
 // Where an adapter's last command is in its exchange: idle, to be sent, sent and waiting for the reply, replied
+// 2 is unused
 enum {
     BATTLE_ADAPTER_STATE_IDLE,
     BATTLE_ADAPTER_STATE_SEND,

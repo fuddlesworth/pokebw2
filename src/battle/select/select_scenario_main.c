@@ -81,6 +81,7 @@ enum {
 };
 
 // The page functions, three a page
+// 1 and 2 are PAGE_SEQUENCE_SUMMARY + 1 and 2; 4 and 5 are PAGE_SEQUENCE_SCRIPT + 1 and 2
 enum {
     PAGE_SEQUENCE_SUMMARY = 0,
     PAGE_SEQUENCE_SCRIPT = 3,
@@ -207,6 +208,7 @@ static const s16 sBattleScenarioLabelMessages[9] = {
     0,
 };
 
+// 7 to 9 are CAST_MESSAGE_MOVES + 1 to 3
 enum {
     CAST_MESSAGE_SPECIES,
     CAST_MESSAGE_MALE,

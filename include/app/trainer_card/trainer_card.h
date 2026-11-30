@@ -39,6 +39,7 @@
 #define TRAINER_CARD_ROW_HEIGHT 16
 
 // The actors
+// 9 and 10 are TRAINER_CARD_ACTOR_SIDE + 1 and 2
 enum {
     TRAINER_CARD_ACTOR_RETURN,
     TRAINER_CARD_ACTOR_EXIT,

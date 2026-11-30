@@ -71,6 +71,7 @@ enum {
 };
 
 // The files of the audience in ARCID_BTLV
+// The archive's other files aren't loaded
 enum {
     FILE_AUDIENCE_BG_PALETTE = 560,
     FILE_AUDIENCE_BG_CHARS = 561,
@@ -96,6 +97,7 @@ enum {
 #define AUDIENCE_BG_PALETTE_SIZE 0xa0
 
 // The strings of the credits
+// 1 to 14 are CREDIT_MOVIE + 1 to 14
 enum {
     // The 15 messages of the movie
     CREDIT_MOVIE,

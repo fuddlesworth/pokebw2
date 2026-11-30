@@ -41,6 +41,7 @@ enum {
 
 // What ScriptCommand_Pokemon_BoxGetCount counts: all the boxed Pokémon, the ones that are not eggs, the eggs, and the
 // slots left. Its modes 1 and 2 count the same, and 4 has no case
+// 4 is unused
 enum {
     BOX_COUNT_ALL = 0,
     BOX_COUNT_NON_EGGS = 1,

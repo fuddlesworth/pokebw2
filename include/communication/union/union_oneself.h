@@ -74,6 +74,7 @@ enum {
 // UNION_ACTIVITY_SINGLE + 4 * the format (union_msg.c's menu: single, double, triple, rotation, multi) + 2 for a
 // flat battle + 1 without the Wonder Launcher. UNION_ACTIVITY_NONE is the main menu's battle row, which opens the
 // rules menu
+// union_effect.c maps 26 to UNION_WANT_3, but nothing produces it
 enum {
     UNION_ACTIVITY_TALKING = 1,
     UNION_ACTIVITY_CARD,

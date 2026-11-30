@@ -127,6 +127,7 @@ enum {
 };
 
 // The windows with a known role; slot 4 is created but unused.
+// Window 4 is made and freed but nothing is drawn in it
 enum {
     JOIN_AVENUE_SHOP_WINDOW_MONEY_LABEL = 0,
     JOIN_AVENUE_SHOP_WINDOW_MONEY = 1,

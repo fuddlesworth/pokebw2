@@ -42,6 +42,7 @@ typedef struct {
 } FunfestMissionWork;
 
 // Targets of a people mission, the ones that the gimmick and the people's parameters tell apart
+// 4 is the rock-paper-scissors mission's, which the gimmick doesn't tell apart
 enum {
     FUNFEST_MISSION_TARGET_ITEM_EXCHANGE = 2,
     FUNFEST_MISSION_TARGET_ITEM_SALE = 3,

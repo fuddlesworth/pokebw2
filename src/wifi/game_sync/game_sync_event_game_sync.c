@@ -19,6 +19,7 @@
 #include "wifi/login/login.h"
 
 // Game Sync's event phases, including its menu and child procs.
+// 4, 8 and 9 are never reached
 enum {
     GAME_SYNC_EVENT_FADE_OUT_FIELD = 0,
     GAME_SYNC_EVENT_CLOSE_FIELD = 1,

@@ -70,6 +70,7 @@ enum {
     WIFI_BATTLE_MATCH_GDB_ERROR_CANCELING = 23,
 };
 
+// 23 to 29 have cases, but the client never gives them
 enum {
     WIFI_BATTLE_MATCH_GDB_RESULT_PENDING = 0,
     WIFI_BATTLE_MATCH_GDB_RESULT_SUCCESS = 1,

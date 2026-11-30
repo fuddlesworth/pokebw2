@@ -108,6 +108,7 @@ enum {
 // The steps of Studio_PlayScene, which plays a scene of the movie's script: its staging and messages, then its
 // choice, picked by the player or the saved one, and the choice's messages; or, in its place, a cut-in between its
 // effects
+// The missing steps are unused
 enum {
     STUDIO_SCENE_SEQUENCE_INIT,
     STUDIO_SCENE_SEQUENCE_CHECK_STATE,
@@ -135,6 +136,7 @@ enum {
 
 // The steps of Studio_ShowResult: the result's effect, the two effects that start Studio_PlayTurnMessages, and the
 // result's two messages
+// 2 is unused
 enum {
     STUDIO_RESULT_SEQUENCE_INIT,
     STUDIO_RESULT_SEQUENCE_RESULT_EFFECT,
@@ -312,6 +314,7 @@ enum {
 };
 
 // What keeps a Pokémon from switching out or running: an opponent's ability, a condition, or nothing
+// 1 and 2 are never returned
 enum {
     TRAP_ABILITY = 0,
     TRAP_CONDITION = 3,

@@ -116,6 +116,7 @@ enum {
 };
 
 // The touch manager's buttons after the pocket tabs
+// 13 to 17 are ITEM_MENU_TOUCH_ROW + 1 to 5
 enum {
     ITEM_MENU_TOUCH_POCKET_LEFT = 6,
     ITEM_MENU_TOUCH_POCKET_RIGHT = 7,

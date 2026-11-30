@@ -61,6 +61,7 @@
 
 // The windows: the values, the options' names, the title, the explanation and the question
 #define LABEL_COUNT 16
+// 12 to 15 are WINDOW_OPTION + 1 to 4
 enum {
     WINDOW_OPTION = 11,
     WINDOW_TITLE = 16,

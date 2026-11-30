@@ -96,6 +96,7 @@ enum {
 
 // The steps of BattleMain_CommExchangeParties: exchange the players' parties, then the NPC partners', and make them the
 // parties the battle uses
+// 8 and 9 are never reached
 enum {
     BATTLE_COMM_PARTY_SEQUENCE_START_TIMING,
     BATTLE_COMM_PARTY_SEQUENCE_WAIT_TIMING,
@@ -111,6 +112,7 @@ enum {
 };
 
 // The steps of BattleMain_CommExchangeTrainers: exchange the players' info, then the NPC partners' trainers, and end
+// 9 is never reached
 enum {
     BATTLE_COMM_TRAINER_SEQUENCE_START_TIMING,
     BATTLE_COMM_TRAINER_SEQUENCE_WAIT_TIMING,

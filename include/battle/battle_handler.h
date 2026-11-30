@@ -774,6 +774,7 @@ void BattleHandler_AddSoundEffect(BattleHandlerString *string, u32 soundEffect);
 
 // The commands of the handlers' work (BattleHandler_PushWork), each run by the BattleHandler_* function of its name
 // (BattleHandler_Execute)
+// 13 has no handler
 enum {
     BATTLE_HANDLER_USE_HELD_ITEM,
     BATTLE_HANDLER_USE_ITEM_ANIM,

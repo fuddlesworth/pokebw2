@@ -21,6 +21,7 @@ enum {
 };
 
 // Mail editor windows. The three sentence windows start at FIRST_SENTENCE.
+// 2 and 3 are MAIL_SYSTEM_WINDOW_FIRST_SENTENCE + 1 and 2
 enum {
     MAIL_SYSTEM_WINDOW_FIRST_SENTENCE = 1,
     MAIL_SYSTEM_WINDOW_STAMP = 4,

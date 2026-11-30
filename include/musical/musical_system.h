@@ -48,6 +48,7 @@ typedef struct {
 } MusicalPokemonEquip;
 
 // Who frees a MusicalPokemon: the event, the communication or the stage, and none yet when it is made
+// 3 is unused
 enum {
     MUSICAL_POKEMON_OWNER_EVENT,
     MUSICAL_POKEMON_OWNER_COMM,

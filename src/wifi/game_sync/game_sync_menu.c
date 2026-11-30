@@ -65,6 +65,7 @@ enum {
 #define GAME_SYNC_MENU_SEQUENCE_WIFI_SETTINGS 13
 
 // Sequences selected by WirelessScanDwc_GetStatus's AP categories, not link strength.
+// 23 is never selected
 enum {
     GAME_SYNC_MENU_SEQUENCE_KNOWN_ACCESS_POINT = 24,
     GAME_SYNC_MENU_SEQUENCE_HOTSPOT = 22,

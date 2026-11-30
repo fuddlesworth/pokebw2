@@ -20,6 +20,7 @@ enum {
 };
 
 // What the screen is shown for
+// 4 and 5 are unused
 enum {
     PSTATUS_MODE_NORMAL,
     // Set by the Global Trade Station and the debug start; the summary screen treats it as PSTATUS_MODE_NORMAL

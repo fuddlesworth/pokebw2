@@ -326,6 +326,7 @@ typedef struct {
 
 // The script's sub events, which run beside it until it ends: FieldScriptSubEvent_Register's IDs, by which
 // FIELD_SCRIPT_SUB_EVENT_FINISH_FUNCS finishes them. 14 has no finish function
+// 14 has no finish function
 enum {
     SCRIPT_SUB_EVENT_EV_CAMERA,
     // The message windows: the system's, an actor's balloon, the message that the mouth moves with, a sign, the

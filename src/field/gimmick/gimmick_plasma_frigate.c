@@ -137,6 +137,7 @@ static BOOL GimmickPlasmaFrigate_GetSaved(PlasmaFrigateState *state);
 #define PANEL_NO_PAIR 0xff
 
 // The panels that are flipped together, which the pair table starts with
+// 5 to 10 are the panels without a pair
 enum {
     PANEL_PAIR_A_FIRST = 3,
     PANEL_PAIR_A_SECOND,

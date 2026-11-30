@@ -58,6 +58,7 @@
 #define NO_MOVE 0xfffffffe
 
 // The windows
+// Windows 8, 10 and 12 are made but nothing is drawn in them
 enum {
     WINDOW_POWER_LABEL = 2,
     WINDOW_ACCURACY_LABEL,
@@ -74,6 +75,7 @@ enum {
 };
 
 // The actors
+// 5 to 7 are ACTOR_LIST_TYPE + 1 to 3; 9 to 11 are ACTOR_KNOWN_TYPE + 1 to 3
 enum {
     ACTOR_ARROW_DOWN,
     ACTOR_ARROW_UP,

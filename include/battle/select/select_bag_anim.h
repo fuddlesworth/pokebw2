@@ -5,6 +5,7 @@
 #include "struct_decls.h"
 
 // The frames: four pockets, six item slots, and the page controls
+// 5 to 9 are BATTLE_BAG_BUTTON_ITEM + 1 to 5
 enum {
     BATTLE_BAG_BUTTON_POCKET_HP_PP = 0,
     BATTLE_BAG_BUTTON_POCKET_STATUS = 1,

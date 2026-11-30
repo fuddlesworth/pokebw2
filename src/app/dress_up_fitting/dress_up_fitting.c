@@ -55,6 +55,7 @@
 #define DRESS_UP_FITTING_RING_STEP 0x1249
 #define DRESS_UP_FITTING_RING_PROPS 14
 // The positions of the Pokémon that a prop is worn at, and the one of a prop that is not worn
+// 1 to 8 are DRESS_UP_FITTING_EQUIP_FIRST + 1 to 8
 typedef enum {
     DRESS_UP_FITTING_EQUIP_FIRST,
     DRESS_UP_FITTING_EQUIP_MAX = 9,

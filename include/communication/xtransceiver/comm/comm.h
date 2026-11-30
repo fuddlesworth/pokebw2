@@ -91,6 +91,7 @@ typedef struct {
 } XtransceiverCommGamePacket;
 
 // The types of XtransceiverCommGamePacket
+// 2 is never sent or handled
 enum {
     // The host launches a target
     XTRANSCEIVER_COMM_GAME_PACKET_SPAWN_TARGET,

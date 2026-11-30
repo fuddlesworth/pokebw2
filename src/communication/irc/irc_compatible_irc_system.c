@@ -29,6 +29,7 @@ enum {
     COMMAND_COUNT,
 };
 // And those of the profile exchange, after the base 0x1000
+// 0x1002 is received, and sets a flag nothing reads, but never sent
 enum {
     COMMAND_SELECTION = 0x1000,
     COMMAND_PING,

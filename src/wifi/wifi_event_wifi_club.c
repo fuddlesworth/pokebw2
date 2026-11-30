@@ -31,6 +31,7 @@
 #include "wifi/wifi_club.h"
 #include "wifi/wifi_event_wifi_club.h"
 
+// 3 is never set
 enum {
     STEP_SAVE_BGM = 0,
     STEP_CLOSE_FIELD = 1,

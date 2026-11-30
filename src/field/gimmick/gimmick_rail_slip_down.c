@@ -17,6 +17,7 @@
 #include "system/zone/zone_data.h"
 #include "tournament/battle_subway/battle_subway_script.h"
 
+// 2, 3, 6 and 7 are unused
 enum {
     SLIPDOWN_STATE_INIT = 0,
     SLIPDOWN_STATE_WAIT_CAMERA = 1,

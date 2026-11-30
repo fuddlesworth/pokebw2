@@ -134,6 +134,7 @@ typedef struct {
 } WifiBattleMatchNetCheck;
 
 // The fields of the arena's table, by the number that WifiBattleMatchNet_GetArenaFieldName gives their names for
+// 1, 2 and 5 to 8 are unused
 typedef enum {
     ARENA_FIELD_NONE = 0,
     ARENA_DISCONNECTS_COUNTER = 3,

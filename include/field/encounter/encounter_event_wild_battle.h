@@ -6,6 +6,7 @@
 
 // How a random encounter starts: by the player's steps, from an effect encounter's shaking grass or rippling water,
 // or by Sweet Scent. The last two skip the encounter rate
+// 3 is unused
 enum {
     ENCOUNTER_MODE_NORMAL,
     ENCOUNTER_MODE_EFFECT,

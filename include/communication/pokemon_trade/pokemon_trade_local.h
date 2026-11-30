@@ -77,6 +77,7 @@
 #define TRADE_NET_COMMAND_MON_ACK (TRADE_NET_COMMAND_BASE + 0x17)
 
 // The kinds of trade, by the proc that starts it. No proc starts types 5 and 9
+// 5 ends the trade without saving, but nothing starts one
 enum {
     TRADE_TYPE_IRC,
     TRADE_TYPE_UNION,

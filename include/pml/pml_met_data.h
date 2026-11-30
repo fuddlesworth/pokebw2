@@ -18,6 +18,7 @@
 #define PLACE_FILE_SPECIAL 0x70
 
 // The kind of met data PokemonParty_SetupMetData records. Kinds 3 and 4 change nothing
+// 3 and 4 are unused
 enum {
     // Caught or received, met at placeName with the player as its Trainer
     MET_DATA_CAUGHT,

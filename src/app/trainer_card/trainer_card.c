@@ -58,6 +58,7 @@ enum {
 };
 
 // What the input asks for
+// 1 and 2 are never returned
 enum {
     TRAINER_CARD_INPUT_NONE,
     TRAINER_CARD_INPUT_FLIP = 3,

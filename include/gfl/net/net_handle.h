@@ -10,6 +10,7 @@
 #define GFL_NET_HANDLE_MAX 9
 #define GFL_NET_NETID_SERVER 0xff
 
+// 3, 4 and 6 are never set
 enum {
     NET_HANDLE_STATE_NONE,
     NET_HANDLE_STATE_1,

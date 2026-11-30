@@ -186,6 +186,7 @@ typedef struct {
 } DrawingResource;
 
 // The buttons: the eight colors, the button that ends, and the three brushes
+// 1 to 7 are DRAWING_BUTTON_COLOR + 1 to 7, and 10 and 11 DRAWING_BUTTON_BRUSH + 1 and 2
 enum {
     DRAWING_BUTTON_COLOR,
     DRAWING_BUTTON_END = 8,

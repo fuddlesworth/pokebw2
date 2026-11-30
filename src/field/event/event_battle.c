@@ -573,6 +573,7 @@ static GameEventReturnCode EventBattleCall_Callback(GameEvent *event, u32 *state
 
 // The BGM groups of GetTrainerClassBGMGroupId that the beacon kinds tell apart: the gym leaders', the ordinary
 // trainers' (every class the special table lacks) and Team Plasma's, which sends the ordinary trainers' beacon
+// 1 to 14 are the other special trainers' music, which the beacon kinds don't tell apart
 enum {
     TRAINER_BGM_GROUP_GYM_LEADER = 0,
     TRAINER_BGM_GROUP_PLASMA = 7,

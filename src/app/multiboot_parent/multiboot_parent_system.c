@@ -107,6 +107,7 @@ enum {
 // The steps of the distribution, MBParent_UpdateDistribution's (the wireless, the measure of the channels, DS Download
 // Play's entry and the wireless's end), and then of the save that the Pokémon received are stored with, which
 // MBParent_UpdateTransfer runs in step with the child, in the work's distributionSequence
+// 14, 15 and 18 are unused
 enum {
     MULTIBOOT_PARENT_DISTANCE_SEQUENCE_START_WIRELESS,
     MULTIBOOT_PARENT_DISTANCE_SEQUENCE_MEASURE_CHANNEL,

@@ -94,6 +94,7 @@ enum {
     BUTTON_COUNT,
 };
 
+// Windows 1 and 2 are flushed but never made or drawn in
 enum {
     WINDOW_INFO,
     WINDOW_PLACE = 3,

@@ -42,6 +42,7 @@
 // The heap of the proc that runs the battle
 
 // The battle wrapper's steps; the unassigned no-op state 13 stays unexplained.
+// 13 has a case but is never set
 enum {
     BATTLE_START_INTRO = 0,
     BATTLE_WAIT_INTRO = 1,

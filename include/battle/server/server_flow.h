@@ -11,6 +11,7 @@
 // The stat that a move's stat change affects, as PML_MoveGetStatChangeStage returns it: one stat from 1, a
 // BATTLEMON_*_STAGE, or MOVE_STAT_CHANGE_ALL for the five from attack to speed at once. An enum, which MWCC loads again
 // where it is passed on after tests of it that share one load, as ServerControl_ApplyMoveStatChanges does
+// 1 to 7 are the stats' BATTLEMON_*_STAGE, which the move data gives; 9 is unused
 typedef enum {
     MOVE_STAT_CHANGE_NONE = 0,
     // Every stat, as the move data of Ancient Power, Ominous Wind and Silver Wind gives it and Clear Body guards
@@ -21,6 +22,7 @@ typedef enum {
 
 // What a disobedient Pokémon does instead of its move, from ServerControl_CheckObedience: one whose level is above
 // what the player's badges allow
+// 1 is never returned
 enum {
     OBEDIENCE_OBEYS = 0,
     // Falls asleep, unless something prevents sleep

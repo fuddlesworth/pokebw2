@@ -1220,6 +1220,7 @@ BOOL ScriptCommand_JoinAvenue_DescribeOccupant(VM *vm, FieldScriptEnv *env) {
     BOOL found;
     u16 number;
     // NTH_SHOP_COUNT_0 is the first nonzero shop count; zero-count kinds are skipped.
+    // 4 is unused
     enum {
         JOIN_AVENUE_DESCRIBE_START_DATE = 0,
         JOIN_AVENUE_DESCRIBE_HALL_OF_FAME_DATE = 1,

@@ -2427,6 +2427,7 @@ static void UnionOneself_RemoveColosseumMember(void *work, const PlayerInfo *inf
 
 // Sending the colosseum's members, cards and start, UnionSelf.seq: the timing pairs, the member and card packets,
 // then the start
+// 11 to 17 are unused
 enum {
     UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_SEND_START,
     UNION_ONESELF_COLOSSEUM_SEND_SEQUENCE_WAIT_START,

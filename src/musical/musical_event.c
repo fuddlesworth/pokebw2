@@ -88,6 +88,7 @@ static void MusicalEvent_SetReceivedProgram(MusicalEventWork *work);
 // The event's states, in work->state: online, the players' data and the program first, then the dressing room, the
 // stage and the photo, each with its script on the field, and after a network error the hall again. 1 and 25 only
 // go on to the next state
+// 15 and 21 are unused
 enum {
     MUSICAL_STATE_LEAVE_FOR_DRESS_UP,
     MUSICAL_STATE_BEFORE_DRESS_UP,

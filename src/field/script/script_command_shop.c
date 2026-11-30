@@ -59,6 +59,7 @@
 // The command's shop IDs past the Poké Marts', whose items are in file ID + 6 of ARCID_SHOP_ITEMS. The special marts'
 // stock grows with a level that KeyDataSave_GetProgress keeps in the key system's data, its value 0 for 0xf7 to 0xfa
 // and 1 for 0xef to 0xf2
+// 240, 241, 248 and 249 are the special marts' FIRST + 1 and + 2; 251 and 252 are unused
 enum {
     SHOP_ID_SPECIAL_MART_1_FIRST = 0xef,
     SHOP_ID_SPECIAL_MART_1_LAST = 0xf2,

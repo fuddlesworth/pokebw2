@@ -12,6 +12,7 @@
 
 // The game modes of a status (WIFI_STATUS_GetGameMode) that have a name. The eight battles follow
 // WIFI_P2P_MATCH_GAME_MODE_BATTLE, by battle mode and rule
+// 1 is never set
 enum {
     WIFI_P2P_MATCH_GAME_MODE_NONE = 0,
     WIFI_P2P_MATCH_GAME_MODE_WAIT = 2,

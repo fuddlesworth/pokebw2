@@ -11,6 +11,7 @@
 #include "tournament/world_tournament/world_tournament.h"
 #include "tournament/world_tournament/world_tournament_make_match.h"
 
+// Multipliers in quarters: the type chart holds only 0, 2, 4 and 8
 enum {
     WORLD_TOURNAMENT_TYPE_DAMAGE_IMMUNE = 0,
     WORLD_TOURNAMENT_TYPE_DAMAGE_RESISTED = 2,

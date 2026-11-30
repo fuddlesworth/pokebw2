@@ -18,6 +18,7 @@
 
 // Which part of the intro runs, as the number of the script it starts from: ov162 runs the intro, then the player's
 // name entry, the intro again, the rival's name entry, and the intro once more
+// The missing numbers are steps of the intro's script, which only its own jumps reach
 enum {
     INTRO_MODE_START = 1,
     INTRO_MODE_PLAYER_NAMED = 7,

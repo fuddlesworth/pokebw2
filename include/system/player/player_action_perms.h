@@ -10,6 +10,7 @@
 
 // The field actions, by the items and shortcuts that check them: the bag's (overlay 142) and the Y button's. No item
 // or shortcut checks actions 7 and 8
+// 7 and 8 have no check
 enum {
     PLAYER_ACTION_BICYCLE,
     PLAYER_ACTION_TOWN_MAP,

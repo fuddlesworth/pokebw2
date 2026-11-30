@@ -23,6 +23,7 @@ enum {
 
 // What PokedexSearchUI_ListMain and PokedexSearchUI_ShapeListMain return besides -1: the return button, a row from 1,
 // the cancel of a key and the reset of the criterion
+// 2 to 7 are POKEDEX_SEARCH_UI_LIST_ROW + 1 to 6
 enum {
     POKEDEX_SEARCH_UI_LIST_RETURN,
     POKEDEX_SEARCH_UI_LIST_ROW,

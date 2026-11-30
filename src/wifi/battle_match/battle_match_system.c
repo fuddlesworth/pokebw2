@@ -78,6 +78,7 @@ enum {
 };
 
 // First single-battle record mode of each group; the rule and launcher add the offset.
+// The random matchups' are the base + the battle type, as BATTLE_RECORD_MODE_RANDOM_MATCHUP_*
 enum {
     RECORD_MODE_FREE_SINGLE = 23,
     RECORD_MODE_RATING_SINGLE = 28,

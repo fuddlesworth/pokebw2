@@ -80,6 +80,7 @@ enum {
 
 // What ZoneBGEntity.condition is known to hold. The event check skips an entity from 3 up, so the festival's places
 // are only found by the missions that look for them
+// No BG event has 3
 enum {
     BG_ENTITY_CONDITION_HIDDEN_ITEM = 2,
     // A place for a mission's sparkle or person

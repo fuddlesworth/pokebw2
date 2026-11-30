@@ -46,6 +46,7 @@
 // windows. The ROM doesn't name this file; it is named after itemmenu.c for what it holds
 
 // The row marks, and the two values that hide the mark or the whole row
+// 2 is unused
 enum {
     ITEM_MENU_ROW_MARK_REGISTERED = 0,
     ITEM_MENU_ROW_MARK_REGISTRABLE = 1,

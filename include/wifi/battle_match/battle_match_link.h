@@ -57,6 +57,7 @@ enum {
 };
 
 // The modes of the random matchups (WifiBattleMatchLinkParam.mode); the 2 is overlay 290's own
+// 2 has a case but is never set
 enum {
     LINK_MODE_RATING,
     LINK_MODE_FREE,

@@ -122,6 +122,7 @@ enum {
 
 // The lines of an entry's text: its name alone in the middle of the window, or its name above its color. A type of
 // its own, so that MWCC keeps the color's line as a variable and narrows it at the call
+// The pixel rows of the entry's text lines
 typedef enum {
     ENTRY_LINE_TOP = 1,
     ENTRY_LINE_MIDDLE = 9,

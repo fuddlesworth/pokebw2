@@ -40,6 +40,7 @@
 // the sex, the held item and the markings that the box's Pokémon are filtered by. Names are ours
 
 // What the search's lists are of
+// 6 and 7 are unused
 enum {
     LIST_SPECIES,
     LIST_NATURE,
@@ -64,6 +65,7 @@ enum {
     CRITERION_ACTIVE,
 };
 
+// 6 to 8 and 18 to 20 have no sequence function
 enum {
     BOX_SEARCH_SEQUENCE_MAIN_MENU_START = 0,
     BOX_SEARCH_SEQUENCE_MAIN_MENU = 1,
@@ -174,6 +176,8 @@ enum {
 };
 
 // Actor groups in sSearchActorData; -1 selects the return touch bar.
+// 12 to 19 are BOX_SEARCH_ACTOR_LIST_MARKER_FIRST + 1 to 8; 23 to 26 are BOX_SEARCH_ACTOR_CRITERION_MARK_FIRST + 1 to
+// 4; 29 to 32 are BOX_SEARCH_ACTOR_LIST_MARK_FIRST + 1 to 4
 enum {
     BOX_SEARCH_ACTOR_SPECIES_BUTTON = 0,
     BOX_SEARCH_ACTOR_NATURE_BUTTON = 1,

@@ -99,6 +99,7 @@ enum {
 #define SIGN_PAGE_SCROLL_SPEED 4
 
 // The checker window's frame characters in their WINFRAME file, eight to a row
+// The sheet's other tiles are never loaded
 typedef enum {
     CHECKER_FRAME_TOP_LEFT,
     CHECKER_FRAME_TOP,
