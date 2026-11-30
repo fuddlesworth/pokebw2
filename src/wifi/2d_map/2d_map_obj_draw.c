@@ -17,9 +17,9 @@
 #define WIFI_2D_MAP_OBJ_DRAW_PRI_HERO 250
 #define WIFI_2D_MAP_OBJ_DRAW_PRI_OTHER 251
 
-struct WIFI_2D_MAP_OBJDRAWWK {
-    const WIFI_2D_MAP_OBJWK *objWork;
-    WIFI_2DCWK *drawWork;
+struct Wifi2DMapOBJDrawWork {
+    const Wifi2DMapOBJWork *objWork;
+    Wifi2DCharacterWork *drawWork;
     // What the object did when its animation was last set
     u16 status;
     u16 way;
@@ -31,49 +31,50 @@ struct WIFI_2D_MAP_OBJDRAWWK {
     u8 updata;
 };
 
-struct WIFI_2D_MAP_OBJDRAWSYS {
-    WIFI_2DCSYS *charSystem;
-    WIFI_2D_MAP_OBJDRAWWK *work;
+struct Wifi2DMapOBJDrawSystem {
+    Wifi2DCharacterSystem *charSystem;
+    Wifi2DMapOBJDrawWork *work;
     u16 num;
     u8 bgPriority;
     u8 vramType;
 };
 
 static s32 Wifi2DMap_OBJDrawWorkDrawPriCalculation(s16 y, u32 hero);
-static BOOL Wifi2DMap_OBJDrawWorkCleanCheck(const WIFI_2D_MAP_OBJDRAWWK *work);
-static WIFI_2D_MAP_OBJDRAWWK *Wifi2DMap_OBJDrawSystemCleanWorkGet(WIFI_2D_MAP_OBJDRAWSYS *sys);
-static u32 Wifi2DMap_OBJDrawWorkAnimTypeGet(const WIFI_2DCWK *drawWork, u32 status);
-static void Wifi2DMap_OBJDrawWorkFrameMatrixGet(const WIFI_2D_MAP_OBJDRAWWK *work, s16 *x, s16 *y);
-static void Wifi2DMap_OBJDrawWorkAnimSet(WIFI_2D_MAP_OBJDRAWWK *work, u32 animType, u32 way);
+static BOOL Wifi2DMap_OBJDrawWorkCleanCheck(const Wifi2DMapOBJDrawWork *work);
+static Wifi2DMapOBJDrawWork *Wifi2DMap_OBJDrawSystemCleanWorkGet(Wifi2DMapOBJDrawSystem *sys);
+static u32 Wifi2DMap_OBJDrawWorkAnimTypeGet(const Wifi2DCharacterWork *drawWork, u32 status);
+static void Wifi2DMap_OBJDrawWorkFrameMatrixGet(const Wifi2DMapOBJDrawWork *work, s16 *x, s16 *y);
+static void Wifi2DMap_OBJDrawWorkAnimSet(Wifi2DMapOBJDrawWork *work, u32 animType, u32 way);
 
 // Whether an animation goes on from the frame it was left at when it starts again
-static const u8 sWifi2DMap_OBJDrawAnimKeepFrame[WIFI_2DC_ANMNUM] = {
+static const u8 sWifi2DMap_OBJDrawAnimKeepFrame[WIFI_2D_CHARACTER_ANIM_COUNT] = {
     FALSE, FALSE, TRUE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE,
 };
 
 // The animation of each WF2DMAP_OBJST_*
 static const u8 sWifi2DMap_OBJDrawStAnim[WIFI_2D_MAP_OBJST_NUMBER] = {
-    WIFI_2DC_ANMWAY,       WIFI_2DC_ANMTURN,      WIFI_2DC_ANMWALK,     WIFI_2DC_ANMRUN,
-    WIFI_2DC_ANMWAY,       WIFI_2DC_ANMWALLWALK,  WIFI_2DC_ANMSLOWWALK, WIFI_2DC_ANMHIGHWALK4,
-    WIFI_2DC_ANMHIGHWALK2, WIFI_2DC_ANMHIGHWALK4, WIFI_2DC_ANMWALK,     WIFI_2DC_ANMSLOWWALK,
+    WIFI_2D_CHARACTER_ANIM_WAY,     WIFI_2D_CHARACTER_ANMTURN,      WIFI_2D_CHARACTER_ANMWALK,
+    WIFI_2D_CHARACTER_ANIM_RUN,     WIFI_2D_CHARACTER_ANIM_WAY,     WIFI_2D_CHARACTER_ANMWALLWALK,
+    WIFI_2D_CHARACTER_ANMSLOWWALK,  WIFI_2D_CHARACTER_ANMHIGHWALK4, WIFI_2D_CHARACTER_ANMHIGHWALK2,
+    WIFI_2D_CHARACTER_ANMHIGHWALK4, WIFI_2D_CHARACTER_ANMWALK,      WIFI_2D_CHARACTER_ANMSLOWWALK,
 };
 
-WIFI_2D_MAP_OBJDRAWSYS *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 characterId,
+Wifi2DMapOBJDrawSystem *Wifi2DMap_OBJDrawSystemInit(CellActorUnit *unit, void *unused, u32 objNumber, u32 characterId,
                                                     u32 moveType, u32 vramType, u32 heapId) {
-    WIFI_2D_MAP_OBJDRAWSYS *sys;
+    Wifi2DMapOBJDrawSystem *sys;
 
-    sys = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_OBJDRAWSYS), TRUE, "wf2dmap_objdraw.c", 161);
-    sys->charSystem = Wifi_2DC_SystemInit(unit, unused, objNumber, heapId);
+    sys = GFL_HeapAllocate(heapId, sizeof(Wifi2DMapOBJDrawSystem), TRUE, "wf2dmap_objdraw.c", 161);
+    sys->charSystem = Wifi2DCharacter_SystemInit(unit, unused, objNumber, heapId);
     sys->num = objNumber;
-    sys->work = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_OBJDRAWWK) * sys->num, TRUE, "wf2dmap_objdraw.c", 168);
+    sys->work = GFL_HeapAllocate(heapId, sizeof(Wifi2DMapOBJDrawWork) * sys->num, TRUE, "wf2dmap_objdraw.c", 168);
     sys->bgPriority = WIFI_2D_MAP_OBJ_DRAW_BG_PRI;
     sys->vramType = vramType;
-    Wifi_2DC_ResourceSet(sys->charSystem, characterId, sys->vramType, moveType, heapId);
-    Wifi_2DC_ShadowResourceSet(sys->charSystem, sys->vramType, WIFI_2D_MAP_OBJ_DRAW_SHADOW_PRI, heapId);
+    Wifi2DCharacter_ResourceSet(sys->charSystem, characterId, sys->vramType, moveType, heapId);
+    Wifi2DCharacter_ShadowResourceSet(sys->charSystem, sys->vramType, WIFI_2D_MAP_OBJ_DRAW_SHADOW_PRI, heapId);
     return sys;
 }
 
-void Wifi2DMap_OBJDrawSystemExit(WIFI_2D_MAP_OBJDRAWSYS *sys) {
+void Wifi2DMap_OBJDrawSystemExit(Wifi2DMapOBJDrawSystem *sys) {
     int i;
 
     for (i = 0; i < sys->num; i++) {
@@ -81,25 +82,25 @@ void Wifi2DMap_OBJDrawSystemExit(WIFI_2D_MAP_OBJDRAWSYS *sys) {
             Wifi2DMap_OBJDrawWorkDel(&sys->work[i]);
         }
     }
-    Wifi_2DC_ShadowResourceDel(sys->charSystem);
+    Wifi2DCharacter_ShadowResourceDelete(sys->charSystem);
     Wifi2DMap_OBJDrawSystemAllResourceDel(sys);
-    Wifi_2DC_SystemExit(sys->charSystem);
+    Wifi2DCharacter_SystemExit(sys->charSystem);
     GFL_HeapFree(sys->work);
     GFL_HeapFree(sys);
 }
 
-void Wifi2DMap_OBJDrawSystemAllResourceDel(WIFI_2D_MAP_OBJDRAWSYS *sys) {
-    Wifi_2DC_AllResourceDel(sys->charSystem);
+void Wifi2DMap_OBJDrawSystemAllResourceDel(Wifi2DMapOBJDrawSystem *sys) {
+    Wifi2DCharacter_AllResourceDelete(sys->charSystem);
 }
 
-void Wifi2DMap_OBJDrawSystemUnionResourceSet(WIFI_2D_MAP_OBJDRAWSYS *sys, u32 moveType, u32 heapId) {
-    Wifi_2DC_UnionResourceSet(sys->charSystem, sys->vramType, moveType, 0, heapId);
+void Wifi2DMap_OBJDrawSystemUnionResourceSet(Wifi2DMapOBJDrawSystem *sys, u32 moveType, u32 heapId) {
+    Wifi2DCharacter_UnionResourceSet(sys->charSystem, sys->vramType, moveType, 0, heapId);
 }
 
-WIFI_2D_MAP_OBJDRAWWK *Wifi2DMap_OBJDrawWorkNew(WIFI_2D_MAP_OBJDRAWSYS *sys, const WIFI_2D_MAP_OBJWK *objWork,
-                                                BOOL hero, u32 heapId) {
-    WIFI_2D_MAP_OBJDRAWWK *work;
-    WIFI_2DC_WKDATA data;
+Wifi2DMapOBJDrawWork *Wifi2DMap_OBJDrawWorkNew(Wifi2DMapOBJDrawSystem *sys, const Wifi2DMapOBJWork *objWork, BOOL hero,
+                                               u32 heapId) {
+    Wifi2DMapOBJDrawWork *work;
+    Wifi2DCharacterWorkData data;
 
     work = Wifi2DMap_OBJDrawSystemCleanWorkGet(sys);
     work->status = Wifi2DMap_OBJWorkDataGet(objWork, WIFI_2D_MAP_OBJPM_ST);
@@ -115,19 +116,19 @@ WIFI_2D_MAP_OBJDRAWWK *Wifi2DMap_OBJDrawWorkNew(WIFI_2D_MAP_OBJDRAWSYS *sys, con
     data.y = Wifi2DMap_OBJWorkDataGet(objWork, WIFI_2D_MAP_OBJPM_Y);
     data.priority = Wifi2DMap_OBJDrawWorkDrawPriCalculation(data.y, work->hero);
     data.bgPriority = sys->bgPriority;
-    work->drawWork = Wifi_2DC_WorkAdd(sys->charSystem, &data,
-                                      Wifi2DMap_OBJWorkDataGet(objWork, WIFI_2D_MAP_OBJPM_CHARACTER), heapId);
+    work->drawWork = Wifi2DCharacter_WorkAdd(sys->charSystem, &data,
+                                             Wifi2DMap_OBJWorkDataGet(objWork, WIFI_2D_MAP_OBJPM_CHARACTER), heapId);
 
     Wifi2DMap_OBJDrawWorkUpdata(work);
     return work;
 }
 
-void Wifi2DMap_OBJDrawWorkDel(WIFI_2D_MAP_OBJDRAWWK *work) {
-    Wifi_2DC_WorkDel(work->drawWork);
-    MI_CpuFill8(work, 0, sizeof(WIFI_2D_MAP_OBJDRAWWK));
+void Wifi2DMap_OBJDrawWorkDel(Wifi2DMapOBJDrawWork *work) {
+    Wifi2DCharacter_WorkDelete(work->drawWork);
+    MI_CpuFill8(work, 0, sizeof(Wifi2DMapOBJDrawWork));
 }
 
-void Wifi2DMap_OBJDrawSystemUpdata(WIFI_2D_MAP_OBJDRAWSYS *sys) {
+void Wifi2DMap_OBJDrawSystemUpdata(Wifi2DMapOBJDrawSystem *sys) {
     int i;
 
     for (i = 0; i < sys->num; i++) {
@@ -137,7 +138,7 @@ void Wifi2DMap_OBJDrawSystemUpdata(WIFI_2D_MAP_OBJDRAWSYS *sys) {
     }
 }
 
-void Wifi2DMap_OBJDrawWorkUpdata(WIFI_2D_MAP_OBJDRAWWK *work) {
+void Wifi2DMap_OBJDrawWorkUpdata(Wifi2DMapOBJDrawWork *work) {
     s32 status;
     s32 way;
     s16 frame;
@@ -157,53 +158,53 @@ void Wifi2DMap_OBJDrawWorkUpdata(WIFI_2D_MAP_OBJDRAWWK *work) {
         }
 
         Wifi2DMap_OBJDrawWorkFrameMatrixGet(work, &x, &y);
-        Wifi_2DC_WorkMatrixSet(work->drawWork, x, y);
+        Wifi2DCharacter_WorkMatrixSet(work->drawWork, x, y);
         priority = Wifi2DMap_OBJDrawWorkDrawPriCalculation(y, work->hero);
-        Wifi_2DC_WorkDrawPriSet(work->drawWork, priority);
-        Wifi_2DC_WorkPatAnimMain(work->drawWork);
+        Wifi2DCharacter_WorkDrawPriSet(work->drawWork, priority);
+        Wifi2DCharacter_WorkPatAnimMain(work->drawWork);
     }
 }
 
-void Wifi2DMap_OBJDrawWorkUpdataFlagSet(WIFI_2D_MAP_OBJDRAWWK *work, BOOL flag) {
+void Wifi2DMap_OBJDrawWorkUpdataFlagSet(Wifi2DMapOBJDrawWork *work, BOOL flag) {
     work->updata = flag;
 }
 
-void Wifi2DMap_OBJDrawWorkSpinAnimStart(WIFI_2D_MAP_OBJDRAWWK *work) {
-    Wifi2DMap_OBJDrawWorkAnimSet(work, WIFI_2DC_ANMROTA, work->way);
+void Wifi2DMap_OBJDrawWorkSpinAnimStart(Wifi2DMapOBJDrawWork *work) {
+    Wifi2DMap_OBJDrawWorkAnimSet(work, WIFI_2D_CHARACTER_ANMROTA, work->way);
 }
 
-void Wifi2DMap_OBJDrawWorkSpinAnimMain(WIFI_2D_MAP_OBJDRAWWK *work) {
-    Wifi_2DC_WorkPatAnimMain(work->drawWork);
+void Wifi2DMap_OBJDrawWorkSpinAnimMain(Wifi2DMapOBJDrawWork *work) {
+    Wifi2DCharacter_WorkPatAnimMain(work->drawWork);
 }
 
-void Wifi2DMap_OBJDrawWorkSpinAnimEnd(WIFI_2D_MAP_OBJDRAWWK *work) {
+void Wifi2DMap_OBJDrawWorkSpinAnimEnd(Wifi2DMapOBJDrawWork *work) {
     Wifi2DMap_OBJDrawWorkAnimSet(work, Wifi2DMap_OBJDrawWorkAnimTypeGet(work->drawWork, work->status), work->way);
     Wifi2DMap_OBJDrawWorkUpdata(work);
 }
 
-void Wifi2DMap_OBJDrawWorkMatrixSet(WIFI_2D_MAP_OBJDRAWWK *work, WIFI_2D_MAP_POSITION pos) {
-    Wifi_2DC_WorkMatrixSet(work->drawWork, pos.x, pos.y);
+void Wifi2DMap_OBJDrawWorkMatrixSet(Wifi2DMapOBJDrawWork *work, Wifi2DMapPosition pos) {
+    Wifi2DCharacter_WorkMatrixSet(work->drawWork, pos.x, pos.y);
 }
 
-BOOL Wifi2DMap_OBJDrawWorkDrawFlagGet(const WIFI_2D_MAP_OBJDRAWWK *work) {
-    return Wifi_2DC_WorkDrawFlagGet(work->drawWork);
+BOOL Wifi2DMap_OBJDrawWorkDrawFlagGet(const Wifi2DMapOBJDrawWork *work) {
+    return Wifi2DCharacter_WorkDrawFlagGet(work->drawWork);
 }
 
-void Wifi2DMap_OBJDrawWorkDrawFlagSet(WIFI_2D_MAP_OBJDRAWWK *work, BOOL flag) {
-    Wifi_2DC_WorkDrawFlagSet(work->drawWork, flag);
+void Wifi2DMap_OBJDrawWorkDrawFlagSet(Wifi2DMapOBJDrawWork *work, BOOL flag) {
+    Wifi2DCharacter_WorkDrawFlagSet(work->drawWork, flag);
 }
 
-void Wifi2DMap_OBJDrawWorkShadowDrawFlagSet(WIFI_2D_MAP_OBJDRAWWK *work, BOOL flag) {
-    Wifi_2DC_WorkShadowDrawFlagSet(work->drawWork, flag);
+void Wifi2DMap_OBJDrawWorkShadowDrawFlagSet(Wifi2DMapOBJDrawWork *work, BOOL flag) {
+    Wifi2DCharacter_WorkShadowDrawFlagSet(work->drawWork, flag);
 }
 
-u32 Wifi2DMap_OBJDrawWorkDrawPriGet(const WIFI_2D_MAP_OBJDRAWWK *work) {
-    return Wifi_2DC_WorkDrawPriGet(work->drawWork);
+u32 Wifi2DMap_OBJDrawWorkDrawPriGet(const Wifi2DMapOBJDrawWork *work) {
+    return Wifi2DCharacter_WorkDrawPriGet(work->drawWork);
 }
 
-void Wifi2DMap_OBJDrawWorkWaySet(WIFI_2D_MAP_OBJDRAWWK *work, u32 way) {
-    Wifi2DMap_OBJDrawWorkAnimSet(work, WIFI_2DC_ANMWAY, way);
-    Wifi_2DC_WorkPatAnimMain(work->drawWork);
+void Wifi2DMap_OBJDrawWorkWaySet(Wifi2DMapOBJDrawWork *work, u32 way) {
+    Wifi2DMap_OBJDrawWorkAnimSet(work, WIFI_2D_CHARACTER_ANIM_WAY, way);
+    Wifi2DCharacter_WorkPatAnimMain(work->drawWork);
 }
 
 // Objects lower on the map are in front
@@ -214,18 +215,18 @@ static s32 Wifi2DMap_OBJDrawWorkDrawPriCalculation(s16 y, u32 hero) {
     return WIFI_2D_MAP_OBJ_DRAW_PRI_OTHER - y / 4;
 }
 
-void Wifi2DMap_OBJDrawWorkShadowMatrixSet(WIFI_2D_MAP_OBJDRAWWK *work, WIFI_2D_MAP_POSITION pos) {
-    Wifi_2DC_WorkShadowMatrixSet(work->drawWork, pos.x, pos.y);
+void Wifi2DMap_OBJDrawWorkShadowMatrixSet(Wifi2DMapOBJDrawWork *work, Wifi2DMapPosition pos) {
+    Wifi2DCharacter_WorkShadowMatrixSet(work->drawWork, pos.x, pos.y);
 }
 
-static BOOL Wifi2DMap_OBJDrawWorkCleanCheck(const WIFI_2D_MAP_OBJDRAWWK *work) {
+static BOOL Wifi2DMap_OBJDrawWorkCleanCheck(const Wifi2DMapOBJDrawWork *work) {
     if (work->drawWork == NULL) {
         return TRUE;
     }
     return FALSE;
 }
 
-static WIFI_2D_MAP_OBJDRAWWK *Wifi2DMap_OBJDrawSystemCleanWorkGet(WIFI_2D_MAP_OBJDRAWSYS *sys) {
+static Wifi2DMapOBJDrawWork *Wifi2DMap_OBJDrawSystemCleanWorkGet(Wifi2DMapOBJDrawSystem *sys) {
     int i;
 
     for (i = 0; i < sys->num; i++) {
@@ -236,33 +237,33 @@ static WIFI_2D_MAP_OBJDRAWWK *Wifi2DMap_OBJDrawSystemCleanWorkGet(WIFI_2D_MAP_OB
     return NULL;
 }
 
-static u32 Wifi2DMap_OBJDrawWorkAnimTypeGet(const WIFI_2DCWK *drawWork, u32 status) {
-    if (Wifi_2DC_WorkMoveTypeGet(drawWork) == WIFI_2DC_MOVETURN) {
-        return WIFI_2DC_ANMWAY;
+static u32 Wifi2DMap_OBJDrawWorkAnimTypeGet(const Wifi2DCharacterWork *drawWork, u32 status) {
+    if (Wifi2DCharacter_WorkMoveTypeGet(drawWork) == WIFI_2D_CHARACTER_MOVETURN) {
+        return WIFI_2D_CHARACTER_ANIM_WAY;
     }
     return sWifi2DMap_OBJDrawStAnim[status];
 }
 
-static void Wifi2DMap_OBJDrawWorkFrameMatrixGet(const WIFI_2D_MAP_OBJDRAWWK *work, s16 *x, s16 *y) {
-    WIFI_2D_MAP_POSITION pos;
+static void Wifi2DMap_OBJDrawWorkFrameMatrixGet(const Wifi2DMapOBJDrawWork *work, s16 *x, s16 *y) {
+    Wifi2DMapPosition pos;
 
     pos = Wifi2DMap_OBJWorkFrameMatrixGet(work->objWork);
     *x = pos.x;
     *y = pos.y;
 }
 
-static void Wifi2DMap_OBJDrawWorkAnimSet(WIFI_2D_MAP_OBJDRAWWK *work, u32 animType, u32 way) {
+static void Wifi2DMap_OBJDrawWorkAnimSet(Wifi2DMapOBJDrawWork *work, u32 animType, u32 way) {
     u16 frame;
     u16 lastAnim;
 
-    frame = Wifi_2DC_WorkAnimFrameGet(work->drawWork);
-    lastAnim = Wifi_2DC_WorkAnimTypeGet(work->drawWork);
-    Wifi_2DC_WorkPatAnimStart(work->drawWork, animType, way);
+    frame = Wifi2DCharacter_WorkAnimFrameGet(work->drawWork);
+    lastAnim = Wifi2DCharacter_WorkAnimTypeGet(work->drawWork);
+    Wifi2DCharacter_WorkPatAnimStart(work->drawWork, animType, way);
 
     if (lastAnim != animType) {
         if (sWifi2DMap_OBJDrawAnimKeepFrame[animType] == TRUE) {
             if (work->lastAnim == animType) {
-                Wifi_2DC_WorkAnimFrameSet(work->drawWork, work->lastAnimFrame);
+                Wifi2DCharacter_WorkAnimFrameSet(work->drawWork, work->lastAnimFrame);
             }
         }
         if (sWifi2DMap_OBJDrawAnimKeepFrame[lastAnim] == TRUE) {

@@ -62,7 +62,7 @@ enum {
     VIEW_PLAYED,
 };
 
-// The before- and after-evolution MULTI_CELL_SPRITE sprites; played views create only the after sprite
+// The before- and after-evolution MultiCellSprite sprites; played views create only the after sprite
 enum {
     SPRITE_BEFORE = 0,
     SPRITE_AFTER = 1,
@@ -210,7 +210,7 @@ struct EvolutionDemoView {
     u8 current;
     MultiCellSpriteSystem *multiCellSpriteSystem;
     // The old and new forms
-    MULTI_CELL_SPRITE *multiCellSprite[2];
+    MultiCellSprite *multiCellSprite[2];
     PiecesManager *pieces;
     // FALSE while the pieces are drawn instead of the sprites
     BOOL multiCellSpriteVisible;

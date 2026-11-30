@@ -28,7 +28,7 @@ enum {
     PHASE_TALKING,
 };
 
-typedef struct DWCRapVChatWork {
+typedef struct DWCRapVoiceChatWork {
     // What the microphone samples into, a ring that the stream callback reads
     u8 microphoneRing[VCT_SAMPLE_BYTES];
     // Memory for the library's packets
@@ -56,7 +56,7 @@ typedef struct DWCRapVChatWork {
     u16 waitFrames;
     u8 microphoneState;
     u8 microphoneRunning;
-} DWCRapVChatWork;
+} DWCRapVoiceChatWork;
 
 static void InitHardware(void);
 static void MicrophoneCallback(MICResult result, void *arg);
@@ -69,7 +69,7 @@ static void SessionCallback(u8 aid, VCTEvent event, VCTSession *session, void *u
 static void DropSession(VCTSession *session);
 static void StartStream(void);
 
-static DWCRapVChatWork *sVChatWork;
+static DWCRapVoiceChatWork *sVoiceChatWork;
 
 static void InitHardware(void) {
     MIC_Init();
@@ -78,9 +78,9 @@ static void InitHardware(void) {
     PM_SetAmpGain(PM_AMPGAIN_160);
     VCT_EnableVAD(TRUE);
     NNS_SndInit();
-    NNS_SndStrmInit((NNSSndStrm *)sVChatWork->stream);
-    MIi_CpuClearFast(0, sVChatWork->silence, VCT_SAMPLE_BYTES);
-    sVChatWork->tickBudget = 0;
+    NNS_SndStrmInit((NNSSndStrm *)sVoiceChatWork->stream);
+    MIi_CpuClearFast(0, sVoiceChatWork->silence, VCT_SAMPLE_BYTES);
+    sVoiceChatWork->tickBudget = 0;
     VCT_EnableEchoCancel(TRUE);
 }
 
@@ -99,63 +99,63 @@ static void StreamCallback(NNSSndStrmCallbackStatus status, int numChannels, voi
         return;
     }
     if (!isRunningOnDSi()) {
-        if (sVChatWork->microphoneRunning) {
-            MIC_StartAutoSamplingAsync(&sVChatWork->microphoneParam, MicrophoneCallback, NULL);
-            sVChatWork->microphoneRunning = 0;
+        if (sVoiceChatWork->microphoneRunning) {
+            MIC_StartAutoSamplingAsync(&sVoiceChatWork->microphoneParam, MicrophoneCallback, NULL);
+            sVoiceChatWork->microphoneRunning = 0;
         }
     } else {
-        if (sVChatWork->microphoneRunning) {
-            MIC_StartLimitedSamplingAsync(&sVChatWork->microphoneParam, MicrophoneCallback, NULL);
-            sVChatWork->microphoneRunning = 0;
+        if (sVoiceChatWork->microphoneRunning) {
+            MIC_StartLimitedSamplingAsync(&sVoiceChatWork->microphoneParam, MicrophoneCallback, NULL);
+            sVoiceChatWork->microphoneRunning = 0;
         }
     }
     if ((u8 *)MIC_GetLastSamplingAddress() - samples < len) {
         samples += len;
     }
-    if (PAD_DetectFold() || sVChatWork->muted != 0) {
-        samples = sVChatWork->silence;
+    if (PAD_DetectFold() || sVoiceChatWork->muted != 0) {
+        samples = sVoiceChatWork->silence;
     }
     for (i = 0; i < numChannels; i++) {
         VCT_ReceiveAudio(buffer[i], len, NULL);
     }
-    if (sVChatWork->stalled == 0) {
+    if (sVoiceChatWork->stalled == 0) {
         VCT_SendAudio(samples, len);
     }
-    sVChatWork->microphoneState = 2;
+    sVoiceChatWork->microphoneState = 2;
 }
 
 static BOOL RequestVoice(u8 aid) {
     VCTSession *session;
     int ret;
 
-    if (sVChatWork->requestSession == NULL) {
+    if (sVoiceChatWork->requestSession == NULL) {
         session = VCT_CreateSession(aid);
         if (session == NULL) {
             return FALSE;
         }
         ret = VCT_Request(session, VCT_REQUEST_INVITE);
     } else {
-        session = sVChatWork->requestSession;
+        session = sVoiceChatWork->requestSession;
         ret = VCT_Request(session, VCT_REQUEST_INVITE);
     }
     if (ret) {
         VCT_DeleteSession(session);
-        sVChatWork->requestSession = NULL;
+        sVoiceChatWork->requestSession = NULL;
         return FALSE;
     }
-    sVChatWork->requestSession = session;
+    sVoiceChatWork->requestSession = session;
     return TRUE;
 }
 
 static BOOL AcceptVoice(u8 aid) {
     BOOL result;
 
-    if (sVChatWork->requestSession != NULL && sVChatWork->requestSession->state == VCT_STATE_INCOMING) {
+    if (sVoiceChatWork->requestSession != NULL && sVoiceChatWork->requestSession->state == VCT_STATE_INCOMING) {
         result = FALSE;
-        if (VCT_Response(sVChatWork->requestSession, VCT_RESPONSE_OK)) {
+        if (VCT_Response(sVoiceChatWork->requestSession, VCT_RESPONSE_OK)) {
             return result;
         }
-        if (VCT_StartStreaming(sVChatWork->requestSession)) {
+        if (VCT_StartStreaming(sVoiceChatWork->requestSession)) {
             result = TRUE;
         }
         return result;
@@ -180,11 +180,11 @@ static void ManualCallback(u8 aid, VCTEvent event, VCTSession *session, void *us
 static void SessionCallback(u8 aid, VCTEvent event, VCTSession *session, void *userData) {
     switch (event) {
     case VCT_EVENT_INCOMING:
-        if (sVChatWork->requestSession != NULL) {
+        if (sVoiceChatWork->requestSession != NULL) {
             VCT_Response(session, VCT_RESPONSE_BUSY_HERE);
             VCT_DeleteSession(session);
         } else {
-            sVChatWork->requestSession = session;
+            sVoiceChatWork->requestSession = session;
         }
         break;
     case VCT_EVENT_RESPONDBYE:
@@ -199,10 +199,10 @@ static void SessionCallback(u8 aid, VCTEvent event, VCTSession *session, void *u
         DropSession(session);
         break;
     case VCT_EVENT_CONNECTED:
-        if (session->mode != sVChatWork->mode) {
+        if (session->mode != sVoiceChatWork->mode) {
             DropSession(session);
         } else if (VCT_StartStreaming(session)) {
-            sVChatWork->phase = PHASE_TALKING;
+            sVoiceChatWork->phase = PHASE_TALKING;
         }
         break;
     case VCT_EVENT_REJECT:
@@ -219,51 +219,51 @@ static void SessionCallback(u8 aid, VCTEvent event, VCTSession *session, void *u
 static void DropSession(VCTSession *session) {
     VCT_StopStreaming(session);
     VCT_DeleteSession(session);
-    sVChatWork->requestSession = NULL;
+    sVoiceChatWork->requestSession = NULL;
     DWCRap_ResetVoiceChat();
 }
 
 // Runs the voice chat a frame: the library once for each part of its tick that the time since the last frame holds,
 // and, for the machine that asks, the request
-void DWCRapVChat_Update(BOOL stalled) {
+void DWCRapVoiceChat_Update(BOOL stalled) {
     u64 now;
     u32 elapsed;
 
-    sVChatWork->stalled = stalled;
+    sVoiceChatWork->stalled = stalled;
     now = OS_GetTick();
-    elapsed = (u32)now - (u32)sVChatWork->lastTick;
-    sVChatWork->tickBudget += elapsed * 0xfa00 / 0x82ea - 0x411a;
-    if (sVChatWork->tickBudget < -10000) {
-        sVChatWork->tickBudget = 0;
+    elapsed = (u32)now - (u32)sVoiceChatWork->lastTick;
+    sVoiceChatWork->tickBudget += elapsed * 0xfa00 / 0x82ea - 0x411a;
+    if (sVoiceChatWork->tickBudget < -10000) {
+        sVoiceChatWork->tickBudget = 0;
     }
-    sVChatWork->lastTick = now;
+    sVoiceChatWork->lastTick = now;
     VCT_Main();
-    if (sVChatWork->tickBudget >= 0x411a) {
+    if (sVoiceChatWork->tickBudget >= 0x411a) {
         do {
             VCT_Main();
-            sVChatWork->tickBudget -= 0x411a;
-        } while (sVChatWork->tickBudget >= 0x411a);
+            sVoiceChatWork->tickBudget -= 0x411a;
+        } while (sVoiceChatWork->tickBudget >= 0x411a);
     }
-    if (sVChatWork->mode == VCT_MODE_CONFERENCE) {
+    if (sVoiceChatWork->mode == VCT_MODE_CONFERENCE) {
         return;
     }
-    switch (sVChatWork->phase) {
+    switch (sVoiceChatWork->phase) {
     case PHASE_IDLE:
         if (DWC_GetMyAID() == 0) {
             if (RequestVoice(1)) {
-                sVChatWork->phase = PHASE_WAITING;
-                sVChatWork->waitFrames = 60;
+                sVoiceChatWork->phase = PHASE_WAITING;
+                sVoiceChatWork->waitFrames = 60;
             }
         } else if (DWC_GetMyAID() == 1) {
             if (AcceptVoice(0)) {
-                sVChatWork->phase = PHASE_TALKING;
+                sVoiceChatWork->phase = PHASE_TALKING;
             }
         }
         break;
     case PHASE_WAITING:
-        sVChatWork->waitFrames--;
-        if (sVChatWork->waitFrames == 0) {
-            sVChatWork->phase = PHASE_IDLE;
+        sVoiceChatWork->waitFrames--;
+        if (sVoiceChatWork->waitFrames == 0) {
+            sVoiceChatWork->phase = PHASE_IDLE;
         }
         break;
     case PHASE_TALKING:
@@ -271,8 +271,8 @@ void DWCRapVChat_Update(BOOL stalled) {
     }
 }
 
-BOOL DWCRapVChat_ReceivePacket(int aid, u8 *data, int size) {
-    if (sVChatWork == NULL) {
+BOOL DWCRapVoiceChat_ReceivePacket(int aid, u8 *data, int size) {
+    if (sVoiceChatWork == NULL) {
         return FALSE;
     }
     if (VCT_HandleData(aid, data, size)) {
@@ -282,100 +282,101 @@ BOOL DWCRapVChat_ReceivePacket(int aid, u8 *data, int size) {
 }
 
 // Starts the voice chat in heapId, with the library's codec and the number of machines to talk to
-void DWCRapVChat_Start(HeapID heapId, int codec, int count) {
+void DWCRapVoiceChat_Start(HeapID heapId, int codec, int count) {
     VCTConfig config;
     u8 channels[3] = { 0, 0, 0 };
     BOOL ret;
 
-    if (sVChatWork == NULL) {
-        sVChatWork = DWCRapCommon_Alloc(heapId, sizeof(DWCRapVChatWork), 32);
-        MI_CpuFill8(sVChatWork, 0, sizeof(DWCRapVChatWork));
-        sVChatWork->packetMemory = DWCRapCommon_Alloc(heapId, 0x23c0 * count + 32, 32);
-        sVChatWork->onEnd = NULL;
+    if (sVoiceChatWork == NULL) {
+        sVoiceChatWork = DWCRapCommon_Alloc(heapId, sizeof(DWCRapVoiceChatWork), 32);
+        MI_CpuFill8(sVoiceChatWork, 0, sizeof(DWCRapVoiceChatWork));
+        sVoiceChatWork->packetMemory = DWCRapCommon_Alloc(heapId, 0x23c0 * count + 32, 32);
+        sVoiceChatWork->onEnd = NULL;
         InitHardware();
     }
-    sVChatWork->microphoneParam.type = MIC_SAMPLING_TYPE_SIGNED_12BIT;
-    sVChatWork->microphoneParam.buffer = sVChatWork->microphoneRing;
-    sVChatWork->microphoneParam.size = VCT_SAMPLE_BYTES;
+    sVoiceChatWork->microphoneParam.type = MIC_SAMPLING_TYPE_SIGNED_12BIT;
+    sVoiceChatWork->microphoneParam.buffer = sVoiceChatWork->microphoneRing;
+    sVoiceChatWork->microphoneParam.size = VCT_SAMPLE_BYTES;
     if (!isRunningOnDSi()) {
-        sVChatWork->microphoneParam.rate = 0x1040;
+        sVoiceChatWork->microphoneParam.rate = 0x1040;
     } else {
-        sVChatWork->microphoneParam.rate = 0x1001;
+        sVoiceChatWork->microphoneParam.rate = 0x1001;
     }
-    sVChatWork->microphoneParam.loop_enable = TRUE;
-    sVChatWork->microphoneParam.full_callback = NULL;
-    sVChatWork->microphoneParam.full_arg = NULL;
-    sVChatWork->microphoneRunning = TRUE;
-    NNS_SndStrmAllocChannel((NNSSndStrm *)sVChatWork->stream, 1, channels);
-    NNS_SndStrmSetVolume((NNSSndStrm *)sVChatWork->stream, 0);
-    ret = NNS_SndStrmSetup((NNSSndStrm *)sVChatWork->stream, NNS_SND_STRM_FORMAT_PCM16, sVChatWork->streamBuffer,
-                           VCT_SAMPLE_BYTES, isRunningOnDSi() ? 0x40 : 0x41, 2, StreamCallback, sVChatWork);
+    sVoiceChatWork->microphoneParam.loop_enable = TRUE;
+    sVoiceChatWork->microphoneParam.full_callback = NULL;
+    sVoiceChatWork->microphoneParam.full_arg = NULL;
+    sVoiceChatWork->microphoneRunning = TRUE;
+    NNS_SndStrmAllocChannel((NNSSndStrm *)sVoiceChatWork->stream, 1, channels);
+    NNS_SndStrmSetVolume((NNSSndStrm *)sVoiceChatWork->stream, 0);
+    ret =
+        NNS_SndStrmSetup((NNSSndStrm *)sVoiceChatWork->stream, NNS_SND_STRM_FORMAT_PCM16, sVoiceChatWork->streamBuffer,
+                         VCT_SAMPLE_BYTES, isRunningOnDSi() ? 0x40 : 0x41, 2, StreamCallback, sVoiceChatWork);
     GFL_ASSERT(ret);
-    sVChatWork->phase = PHASE_IDLE;
-    sVChatWork->requestSession = NULL;
+    sVoiceChatWork->phase = PHASE_IDLE;
+    sVoiceChatWork->requestSession = NULL;
     config.mode = VCT_MODE_PHONE;
-    sVChatWork->mode = VCT_MODE_PHONE;
-    config.session = &sVChatWork->session;
+    sVoiceChatWork->mode = VCT_MODE_PHONE;
+    config.session = &sVoiceChatWork->session;
     config.numSession = count;
     config.aid = DWC_GetMyAID();
     GFL_ASSERT((config.aid != -1));
-    if (sVChatWork->mode == VCT_MODE_CONFERENCE) {
+    if (sVoiceChatWork->mode == VCT_MODE_CONFERENCE) {
         config.callback = ManualCallback;
     } else {
         config.callback = SessionCallback;
     }
     config.userData = NULL;
-    config.audioBuffer = sVChatWork->packetMemory;
+    config.audioBuffer = sVoiceChatWork->packetMemory;
     config.audioBufferSize = 0x23c0 * count + 32;
     VCT_Init(&config);
-    sVChatWork->stalled = 0;
+    sVoiceChatWork->stalled = 0;
     VCT_SetCodec(codec);
     StartStream();
     VCT_EnableEchoCancel(TRUE);
 }
 
 static void StartStream(void) {
-    NNS_SndStrmStart((NNSSndStrm *)sVChatWork->stream);
+    NNS_SndStrmStart((NNSSndStrm *)sVoiceChatWork->stream);
 }
 
 // Ends the voice chat of the machine that asked
-void DWCRapVChat_RequestEnd(void) {
-    if (sVChatWork->requestSession == NULL || sVChatWork->phase == PHASE_IDLE) {
+void DWCRapVoiceChat_RequestEnd(void) {
+    if (sVoiceChatWork->requestSession == NULL || sVoiceChatWork->phase == PHASE_IDLE) {
         DWCRap_ResetVoiceChat();
         return;
     }
-    if (sVChatWork->phase == PHASE_WAITING) {
-        if (VCT_Request(sVChatWork->requestSession, VCT_REQUEST_CANCEL)) {
+    if (sVoiceChatWork->phase == PHASE_WAITING) {
+        if (VCT_Request(sVoiceChatWork->requestSession, VCT_REQUEST_CANCEL)) {
             DWCRap_ResetVoiceChat();
             return;
         }
     }
-    if (VCT_Request(sVChatWork->requestSession, VCT_REQUEST_BYE)) {
+    if (VCT_Request(sVoiceChatWork->requestSession, VCT_REQUEST_BYE)) {
         DWCRap_ResetVoiceChat();
     }
 }
 
-void DWCRapVChat_SetEndCallback(void (*callback)(void)) {
-    sVChatWork->onEnd = callback;
+void DWCRapVoiceChat_SetEndCallback(void (*callback)(void)) {
+    sVoiceChatWork->onEnd = callback;
 }
 
-void DWCRapVChat_End(void) {
+void DWCRapVoiceChat_End(void) {
     void (*onEnd)(void);
 
-    if (sVChatWork != NULL) {
-        onEnd = sVChatWork->onEnd;
+    if (sVoiceChatWork != NULL) {
+        onEnd = sVoiceChatWork->onEnd;
         if (!isRunningOnDSi()) {
             MIC_StopAutoSampling();
         } else {
             MIC_StopLimitedSampling();
         }
-        NNS_SndStrmStop((NNSSndStrm *)sVChatWork->stream);
-        NNS_SndStrmFreeChannel((NNSSndStrm *)sVChatWork->stream);
+        NNS_SndStrmStop((NNSSndStrm *)sVoiceChatWork->stream);
+        NNS_SndStrmFreeChannel((NNSSndStrm *)sVoiceChatWork->stream);
         VCT_Cleanup();
         PM_SetAmp(PM_AMP_OFF);
-        DWCRapCommon_Free(DWC_ALLOCTYPE_AUTH, sVChatWork->packetMemory, 0);
-        DWCRapCommon_Free(DWC_ALLOCTYPE_AUTH, sVChatWork, 0);
-        sVChatWork = NULL;
+        DWCRapCommon_Free(DWC_ALLOCTYPE_AUTH, sVoiceChatWork->packetMemory, 0);
+        DWCRapCommon_Free(DWC_ALLOCTYPE_AUTH, sVoiceChatWork, 0);
+        sVoiceChatWork = NULL;
         if (onEnd != NULL) {
             onEnd();
         }
@@ -383,10 +384,10 @@ void DWCRapVChat_End(void) {
 }
 
 // The machine that is speaking, if the voice is loud enough
-BOOL DWCRapVChat_GetSpeaking(void) {
+BOOL DWCRapVoiceChat_GetSpeaking(void) {
     s32 levels[4];
 
-    if (sVChatWork != NULL) {
+    if (sVoiceChatWork != NULL) {
         VCT_GetVADInfo(levels);
         if (levels[1] > 2) {
             return levels[0];
@@ -395,48 +396,48 @@ BOOL DWCRapVChat_GetSpeaking(void) {
     return FALSE;
 }
 
-BOOL DWCRapVChat_AddHeard(u32 netIds, int myNetId) {
+BOOL DWCRapVoiceChat_AddHeard(u32 netIds, int myNetId) {
     int i;
 
-    if (sVChatWork == NULL || sVChatWork->mode != VCT_MODE_CONFERENCE) {
+    if (sVoiceChatWork == NULL || sVoiceChatWork->mode != VCT_MODE_CONFERENCE) {
         return FALSE;
     }
     for (i = 0; i < 2; i++) {
-        if (i != myNetId && (netIds & (1 << i)) && sVChatWork->heard[i] != 1) {
+        if (i != myNetId && (netIds & (1 << i)) && sVoiceChatWork->heard[i] != 1) {
             if (VCT_AddConferenceClient(i)) {
                 return FALSE;
             }
-            sVChatWork->heard[i] = 1;
+            sVoiceChatWork->heard[i] = 1;
         }
     }
     return TRUE;
 }
 
-BOOL DWCRapVChat_RemoveHeard(int myNetId) {
+BOOL DWCRapVoiceChat_RemoveHeard(int myNetId) {
     int i;
 
-    if (sVChatWork == NULL || sVChatWork->mode != VCT_MODE_CONFERENCE) {
+    if (sVoiceChatWork == NULL || sVoiceChatWork->mode != VCT_MODE_CONFERENCE) {
         return FALSE;
     }
     for (i = 0; i < 2; i++) {
-        if (i != myNetId && sVChatWork->heard[i] == 1) {
+        if (i != myNetId && sVoiceChatWork->heard[i] == 1) {
             if (VCT_RemoveConferenceClient(i)) {
                 return FALSE;
             }
-            sVChatWork->heard[i] = 0;
+            sVoiceChatWork->heard[i] = 0;
         }
     }
     return TRUE;
 }
 
-void DWCRapVChat_SetMuted(BOOL muted) {
-    if (sVChatWork != NULL) {
-        sVChatWork->muted = muted;
-        if (sVChatWork->requestSession != NULL) {
+void DWCRapVoiceChat_SetMuted(BOOL muted) {
+    if (sVoiceChatWork != NULL) {
+        sVoiceChatWork->muted = muted;
+        if (sVoiceChatWork->requestSession != NULL) {
             if (muted) {
-                VCT_StopStreaming(sVChatWork->requestSession);
+                VCT_StopStreaming(sVoiceChatWork->requestSession);
             } else {
-                VCT_StartStreaming(sVChatWork->requestSession);
+                VCT_StartStreaming(sVoiceChatWork->requestSession);
             }
         }
     }

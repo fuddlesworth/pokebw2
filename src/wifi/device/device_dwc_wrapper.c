@@ -650,7 +650,7 @@ static void DWCRap_RecvCallback(u8 aid, u8 *data, int size, void *param) {
             _dWork->sendReady = 1;
             return;
         } else {
-            if (DWCRapVChat_ReceivePacket(aid, data, size)) {
+            if (DWCRapVoiceChat_ReceivePacket(aid, data, size)) {
                 return;
             }
             return;
@@ -838,12 +838,12 @@ static u32 DWCRap_Update(void) {
     DWCRap_UpdateFriendStatus();
     if (_dWork->vctActive != 0) {
         if (_dWork->vctReady == 1 && _dWork->peerVctReady == 1 && _dWork->vctGateOpen == 1) {
-            DWCRapVChat_Update(FALSE);
+            DWCRapVoiceChat_Update(FALSE);
         } else {
-            DWCRapVChat_Update(TRUE);
+            DWCRapVoiceChat_Update(TRUE);
         }
         if (_dWork->lastConnectBits != DWC_GetAIDBitmap() && _dWork->microphoneOn == 0 && _dWork->vctEnabled != 0) {
-            if (DWCRapVChat_AddHeard(DWC_GetAIDBitmap(), DWC_GetMyAID())) {
+            if (DWCRapVoiceChat_AddHeard(DWC_GetAIDBitmap(), DWC_GetMyAID())) {
                 _dWork->lastConnectBits = DWC_GetAIDBitmap();
             }
         }
@@ -918,8 +918,8 @@ static void DWCRap_StartVct(HeapID heapId) {
             codec = VCT_CODEC_4BIT_ADPCM;
             break;
         }
-        DWCRapVChat_Start(heapId, codec, 1);
-        DWCRapVChat_SetEndCallback(DWCRap_VctEndCallback);
+        DWCRapVoiceChat_Start(heapId, codec, 1);
+        DWCRapVoiceChat_SetEndCallback(DWCRap_VctEndCallback);
         _dWork->vctActive = 1;
     }
 }
@@ -930,7 +930,7 @@ void DWCRap_StartVoiceChat(void) {
 
 void DWCRap_StopVoiceChat(void) {
     if (_dWork->vctActive != 0) {
-        DWCRapVChat_RequestEnd();
+        DWCRapVoiceChat_RequestEnd();
     }
 }
 
@@ -939,7 +939,7 @@ int DWCRap_IsVoiceChatActive(void) {
 }
 
 void DWCRap_ResetVoiceChat(void) {
-    DWCRapVChat_End();
+    DWCRapVoiceChat_End();
     if (_dWork != NULL) {
         _dWork->vctActive = 0;
         _dWork->lastConnectBits = 0;
@@ -949,12 +949,12 @@ void DWCRap_ResetVoiceChat(void) {
 
 void DWCRap_SetMic(BOOL on) {
     if (on) {
-        DWCRapVChat_RemoveHeard(DWC_GetMyAID());
+        DWCRapVoiceChat_RemoveHeard(DWC_GetMyAID());
         _dWork->microphoneOn = TRUE;
     } else {
         _dWork->microphoneOn = FALSE;
     }
-    DWCRapVChat_SetMuted(_dWork->microphoneOn);
+    DWCRapVoiceChat_SetMuted(_dWork->microphoneOn);
 }
 
 // clang-format off
@@ -1094,7 +1094,7 @@ BOOL DWCRap_RequestClose(BOOL checkOnly) {
         case DWCRAP_STATE_CONNECTED:
         case DWCRAP_STATE_CONNECTED_IDLE:
             if (_dWork->vctActive != 0) {
-                DWCRapVChat_RequestEnd();
+                DWCRapVoiceChat_RequestEnd();
             }
             DWCRap_SetState(DWCRAP_STATE_CLOSED);
             break;
@@ -1285,7 +1285,7 @@ static void DWCRap_ConnectedCallback(int index, void *param) {
 }
 
 BOOL DWCRap_GetVoiceChatSpeaking(void) {
-    return DWCRapVChat_GetSpeaking();
+    return DWCRapVoiceChat_GetSpeaking();
 }
 
 s16 DWCRap_IsVoiceChatEnabled(void) {

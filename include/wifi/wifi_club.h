@@ -38,7 +38,7 @@ enum {
 };
 
 typedef struct {
-    WIFI_STATUS *buffer;
+    WifiStatus *buffer;
     GameData *gameData;
     SaveControl *save;
     // What the player chose in the Wi-Fi Club

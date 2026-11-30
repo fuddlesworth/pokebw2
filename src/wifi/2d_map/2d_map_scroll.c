@@ -11,26 +11,26 @@
 #define WIFI_2D_MAP_SCRCONT_CENTER_X 112
 #define WIFI_2D_MAP_SCRCONT_CENTER_Y 96
 
-void Wifi2DMap_ScriptContSystemMain(WIFI_2D_MAP_SCROLL *scroll, const WIFI_2D_MAP_OBJWK *work) {
-    WIFI_2D_MAP_POSITION pos;
+void Wifi2DMap_ScriptContSystemMain(Wifi2DMapScroll *scroll, const Wifi2DMapOBJWork *work) {
+    Wifi2DMapPosition pos;
 
     pos = Wifi2DMap_OBJWorkFrameMatrixGet(work);
     Wifi2DMap_SCROLLSystemDataSet(scroll, pos.y - WIFI_2D_MAP_SCRCONT_CENTER_Y, pos.x - WIFI_2D_MAP_SCRCONT_CENTER_X);
 }
 
-void Wifi2DMap_SCROLLSystemDataInit(WIFI_2D_MAP_SCROLL *scroll) {
-    MI_CpuFill8(scroll, 0, sizeof(WIFI_2D_MAP_SCROLL));
+void Wifi2DMap_SCROLLSystemDataInit(Wifi2DMapScroll *scroll) {
+    MI_CpuFill8(scroll, 0, sizeof(Wifi2DMapScroll));
 }
 
-void Wifi2DMap_SCROLLSystemDataSet(WIFI_2D_MAP_SCROLL *scroll, s16 top, s16 left) {
+void Wifi2DMap_SCROLLSystemDataSet(Wifi2DMapScroll *scroll, s16 top, s16 left) {
     scroll->top = top;
     scroll->left = left;
 }
 
-s16 Wifi2DMap_SCROLLSystemTopGet(const WIFI_2D_MAP_SCROLL *scroll) {
+s16 Wifi2DMap_SCROLLSystemTopGet(const Wifi2DMapScroll *scroll) {
     return scroll->top;
 }
 
-s16 Wifi2DMap_SCROLLSystemLeftGet(const WIFI_2D_MAP_SCROLL *scroll) {
+s16 Wifi2DMap_SCROLLSystemLeftGet(const Wifi2DMapScroll *scroll) {
     return scroll->left;
 }

@@ -15,10 +15,10 @@
 typedef struct {
     s16 x;
     s16 y;
-} WIFI_2D_MAP_POSITION;
+} Wifi2DMapPosition;
 
-// What an object is doing. A command (WIFI_2D_MAP_REQCMD, WIFI_2D_MAP_ACTCMD) asks for one of them by the same number.
-// The number in a name is how many frames it lasts
+// What an object is doing. A command (Wifi2DMapRequestCommand, Wifi2DMapActionCommand) asks for one of them by the same
+// number. The number in a name is how many frames it lasts
 enum {
     WIFI_2D_MAP_OBJST_NONE,
     // Face another way, 2 frames
@@ -46,14 +46,14 @@ typedef struct {
     u16 cmd;
     u8 way;
     u8 playId;
-} WIFI_2D_MAP_REQCMD;
+} Wifi2DMapRequestCommand;
 
 // An action for an object, which starts from pos
 typedef struct {
-    WIFI_2D_MAP_POSITION pos;
+    Wifi2DMapPosition pos;
     u16 cmd;
     u8 way;
     u8 playId;
-} WIFI_2D_MAP_ACTCMD;
+} Wifi2DMapActionCommand;
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_COMMON_H

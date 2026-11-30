@@ -335,7 +335,7 @@ typedef struct {
     WifiNoteScreenArea area;
     PrintWindow *nameWindow;
     // The friends' trainers, or the empty frames of the friends not met and of the free places
-    WIFI_2DCWK *chars[FRIEND_LIST_PAGE_SIZE];
+    Wifi2DCharacterWork *chars[FRIEND_LIST_PAGE_SIZE];
     CellActor *frames[FRIEND_LIST_PAGE_SIZE];
 } WifiNoteListArea;
 
@@ -351,7 +351,7 @@ typedef struct {
     s16 scrollCount;
     // FRIEND_LIST_SCROLL_*
     u16 scrollDirection;
-    WIFI_2DCSYS *charSystem;
+    Wifi2DCharacterSystem *charSystem;
     PrintWindow messageWindow;
     StringBuf *messageString;
     u32 padding114;
@@ -596,14 +596,14 @@ static void WifiNoteListArea_Init(WifiNoteListArea *area, WifiNoteDraw *draw, co
 static void WifiNoteListArea_Exit(WifiNoteListArea *area, WifiNoteDraw *draw);
 static void WifiNoteListArea_DrawBG(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens);
 static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
-                                         WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends,
-                                         s32 page, HeapID heapId);
+                                         Wifi2DCharacterSystem *charSystem, WifiNoteScreens *screens,
+                                         WifiNoteFriends *friends, s32 page, HeapID heapId);
 static void WifiNoteListArea_Draw(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
-                                  WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends, s32 page,
-                                  HeapID heapId);
+                                  Wifi2DCharacterSystem *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends,
+                                  s32 page, HeapID heapId);
 static void WifiNoteListArea_Clear(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens);
 static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *draw);
-static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *charSystem, WifiNoteDraw *draw,
+static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, Wifi2DCharacterSystem *charSystem, WifiNoteDraw *draw,
                                         WifiNoteScreens *screens, s32 friendPosition, WifiList *wifiList, u32 index,
                                         HeapID heapId);
 static void WifiNoteListArea_DrawFrame(WifiNoteListArea *area, WifiNoteDraw *draw, WifiNoteScreens *screens, s32 pos,
@@ -2051,8 +2051,8 @@ static void WifiNoteFriendList_InitDraw(WifiNoteFriendList *list, WifiNoteData *
     list->areas[0].nameWindow = &list->nameWindows[0];
     list->areas[2].nameWindow = &list->nameWindows[1];
     list->areas[1].nameWindow = &list->nameWindows[1];
-    list->charSystem = Wifi_2DC_SystemInit(draw->scrollUnit, NULL, 16, heapId);
-    Wifi_2DC_UnionResourceSet(list->charSystem, CELL_ACTOR_VRAM_MAIN, 2, 0xe0, heapId);
+    list->charSystem = Wifi2DCharacter_SystemInit(draw->scrollUnit, NULL, 16, heapId);
+    Wifi2DCharacter_UnionResourceSet(list->charSystem, CELL_ACTOR_VRAM_MAIN, 2, 0xe0, heapId);
     for (i = 0; i < 4; i++) {
         list->menuItems[0][i].str =
             GFL_MessageDataLoadStringBufferNew(draw->messageData, sWifiNoteFriendListMenu[0][i].msg);
@@ -2105,8 +2105,8 @@ static void WifiNoteFriendList_ExitDraw(WifiNoteFriendList *list, WifiNoteData *
         GFL_StringBufFree(list->menuItems[0][i].str);
         GFL_StringBufFree(list->menuItems[1][i].str);
     }
-    Wifi_2DC_UnionResourceDel(list->charSystem);
-    Wifi_2DC_SystemExit(list->charSystem);
+    Wifi2DCharacter_UnionResourceDelete(list->charSystem);
+    Wifi2DCharacter_SystemExit(list->charSystem);
     for (i = 0; i < FRIEND_LIST_AREA_COUNT; i++) {
         WifiNoteListArea_Exit(&list->areas[i], draw);
     }
@@ -2625,8 +2625,8 @@ static void WifiNoteListArea_DrawBG(WifiNoteListArea *area, WifiNoteDraw *draw, 
 }
 
 static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
-                                         WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends,
-                                         s32 page, HeapID heapId) {
+                                         Wifi2DCharacterSystem *charSystem, WifiNoteScreens *screens,
+                                         WifiNoteFriends *friends, s32 page, HeapID heapId) {
     int first;
     WifiList *wifiList = GameData_GetWifiList(data->gameData);
     GFLBitmap *bitmap = BmpWindow_GetBitmap(area->nameWindow->window);
@@ -2651,8 +2651,8 @@ static void WifiNoteListArea_DrawFriends(WifiNoteListArea *area, WifiNoteData *d
 }
 
 static void WifiNoteListArea_Draw(WifiNoteListArea *area, WifiNoteData *data, WifiNoteDraw *draw,
-                                  WIFI_2DCSYS *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends, s32 page,
-                                  HeapID heapId) {
+                                  Wifi2DCharacterSystem *charSystem, WifiNoteScreens *screens, WifiNoteFriends *friends,
+                                  s32 page, HeapID heapId) {
     WifiNoteListArea_DrawFriends(area, data, draw, charSystem, screens, friends, page, heapId);
     WifiNote_ShowWindow(area->nameWindow->window);
 }
@@ -2673,7 +2673,7 @@ static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *
 
     for (i = 0; i < FRIEND_LIST_PAGE_SIZE; i++) {
         if (area->chars[i] != NULL) {
-            Wifi_2DC_WorkDel(area->chars[i]);
+            Wifi2DCharacter_WorkDelete(area->chars[i]);
             area->chars[i] = NULL;
         }
         if (area->frames[i] != NULL) {
@@ -2684,10 +2684,10 @@ static void WifiNoteListArea_DeleteActors(WifiNoteListArea *area, WifiNoteDraw *
 }
 
 // A friend's trainer, or an empty frame for a friend not met, and the name in the color of the gender
-static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *charSystem, WifiNoteDraw *draw,
+static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, Wifi2DCharacterSystem *charSystem, WifiNoteDraw *draw,
                                         WifiNoteScreens *screens, s32 friendPosition, WifiList *wifiList, u32 index,
                                         HeapID heapId) {
-    WIFI_2DC_WKDATA charData;
+    Wifi2DCharacterWorkData charData;
     u16 colors[3];
     u32 view;
     u32 gender;
@@ -2706,8 +2706,8 @@ static void WifiNoteListArea_DrawFriend(WifiNoteListArea *area, WIFI_2DCSYS *cha
         charData.y = (area->area.y + sWifiNoteFriendListPosition[pos].y) * 8 + 10;
         charData.priority = 8;
         charData.bgPriority = 1;
-        area->chars[pos] = Wifi_2DC_WorkAdd(charSystem, &charData, view, heapId);
-        Wifi_2DC_WorkPatAnimStart(area->chars[pos], 0, 1);
+        area->chars[pos] = Wifi2DCharacter_WorkAdd(charSystem, &charData, view, heapId);
+        Wifi2DCharacter_WorkPatAnimStart(area->chars[pos], 0, 1);
     }
     name = GFL_StringBufCreate(128, heapId);
     GFL_StringBufLoadString(name, WifiList_GetFriendName(wifiList, index));

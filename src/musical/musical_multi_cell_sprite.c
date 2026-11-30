@@ -20,7 +20,7 @@
 // The terminator of a cell's marker list, not a prop ID
 #define MUSICAL_MULTI_CELL_SPRITE_MARK_END 0xff
 
-// Overlay 209's musical_mcss.c: the musical's copy of MULTI_CELL_SPRITE. Each sprite is a multi-cell animation whose
+// Overlay 209's musical_mcss.c: the musical's copy of MultiCellSprite. Each sprite is a multi-cell animation whose
 // cells are drawn as textured quads of one image in texture VRAM, described by the sprite's bin file: for each cell,
 // one or two quads and the marker cells that it carries. A marker cell is not drawn but reported to the draw callback,
 // which places the props by them

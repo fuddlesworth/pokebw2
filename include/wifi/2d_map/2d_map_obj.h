@@ -33,38 +33,38 @@ typedef struct {
     u16 status;
     u16 way;
     u16 characterId;
-} WIFI_2D_MAP_OBJDATA;
+} Wifi2DMapOBJData;
 
-typedef struct WIFI_2D_MAP_OBJSYS WIFI_2D_MAP_OBJSYS;
-typedef struct WIFI_2D_MAP_OBJWK WIFI_2D_MAP_OBJWK;
+typedef struct Wifi2DMapOBJSystem Wifi2DMapOBJSystem;
+typedef struct Wifi2DMapOBJWork Wifi2DMapOBJWork;
 
-WIFI_2D_MAP_OBJSYS *Wifi2DMap_OBJSystemInit(u32 objNumber, u32 heapId);
-void Wifi2DMap_OBJSystemExit(WIFI_2D_MAP_OBJSYS *sys);
-void Wifi2DMap_OBJSystemCommandSet(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_ACTCMD *actor);
-void Wifi2DMap_OBJSystemMain(WIFI_2D_MAP_OBJSYS *sys);
-u32 Wifi2DMap_OBJSystemObjNumberGet(const WIFI_2D_MAP_OBJSYS *sys);
-WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkNew(WIFI_2D_MAP_OBJSYS *sys, const WIFI_2D_MAP_OBJDATA *data);
-void Wifi2DMap_OBJWorkDel(WIFI_2D_MAP_OBJWK *work);
+Wifi2DMapOBJSystem *Wifi2DMap_OBJSystemInit(u32 objNumber, u32 heapId);
+void Wifi2DMap_OBJSystemExit(Wifi2DMapOBJSystem *sys);
+void Wifi2DMap_OBJSystemCommandSet(Wifi2DMapOBJSystem *sys, const Wifi2DMapActionCommand *actor);
+void Wifi2DMap_OBJSystemMain(Wifi2DMapOBJSystem *sys);
+u32 Wifi2DMap_OBJSystemObjNumberGet(const Wifi2DMapOBJSystem *sys);
+Wifi2DMapOBJWork *Wifi2DMap_OBJWorkNew(Wifi2DMapOBJSystem *sys, const Wifi2DMapOBJData *data);
+void Wifi2DMap_OBJWorkDel(Wifi2DMapOBJWork *work);
 // The object of a player, or NULL
-WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkGet(WIFI_2D_MAP_OBJSYS *sys, u16 playId);
+Wifi2DMapOBJWork *Wifi2DMap_OBJWorkGet(Wifi2DMapOBJSystem *sys, u16 playId);
 // The object in a slot, or NULL when the slot is free
-WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkIdxGet(WIFI_2D_MAP_OBJSYS *sys, u16 index);
-const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkConstGet(const WIFI_2D_MAP_OBJSYS *sys, u16 playId);
-const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJWorkConstIdxGet(const WIFI_2D_MAP_OBJSYS *sys, u16 index);
-s32 Wifi2DMap_OBJWorkDataGet(const WIFI_2D_MAP_OBJWK *work, u32 id);
-void Wifi2DMap_OBJWorkDataSet(WIFI_2D_MAP_OBJWK *work, u32 id, s32 data);
+Wifi2DMapOBJWork *Wifi2DMap_OBJWorkIdxGet(Wifi2DMapOBJSystem *sys, u16 index);
+const Wifi2DMapOBJWork *Wifi2DMap_OBJWorkConstGet(const Wifi2DMapOBJSystem *sys, u16 playId);
+const Wifi2DMapOBJWork *Wifi2DMap_OBJWorkConstIdxGet(const Wifi2DMapOBJSystem *sys, u16 index);
+s32 Wifi2DMap_OBJWorkDataGet(const Wifi2DMapOBJWork *work, u32 id);
+void Wifi2DMap_OBJWorkDataSet(Wifi2DMapOBJWork *work, u32 id, s32 data);
 // The position one square from pos
-WIFI_2D_MAP_POSITION Wifi2DMap_OBJToolWayPositionGet(WIFI_2D_MAP_POSITION pos, u32 way);
+Wifi2DMapPosition Wifi2DMap_OBJToolWayPositionGet(Wifi2DMapPosition pos, u32 way);
 // The opposite way
 u32 Wifi2DMap_OBJToolRetWayGet(u32 way);
-WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkMatrixGet(const WIFI_2D_MAP_OBJWK *work);
-WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkLastMatrixGet(const WIFI_2D_MAP_OBJWK *work);
+Wifi2DMapPosition Wifi2DMap_OBJWorkMatrixGet(const Wifi2DMapOBJWork *work);
+Wifi2DMapPosition Wifi2DMap_OBJWorkLastMatrixGet(const Wifi2DMapOBJWork *work);
 // Where it is between its last position and its position at this frame of its move
-WIFI_2D_MAP_POSITION Wifi2DMap_OBJWorkFrameMatrixGet(const WIFI_2D_MAP_OBJWK *work);
-void Wifi2DMap_OBJWorkMatrixSet(WIFI_2D_MAP_OBJWK *work, WIFI_2D_MAP_POSITION pos);
-void Wifi2DMap_OBJWorkLastMatrixSet(WIFI_2D_MAP_OBJWK *work, WIFI_2D_MAP_POSITION pos);
+Wifi2DMapPosition Wifi2DMap_OBJWorkFrameMatrixGet(const Wifi2DMapOBJWork *work);
+void Wifi2DMap_OBJWorkMatrixSet(Wifi2DMapOBJWork *work, Wifi2DMapPosition pos);
+void Wifi2DMap_OBJWorkLastMatrixSet(Wifi2DMapOBJWork *work, Wifi2DMapPosition pos);
 // Another object on, or leaving, the square in front of wk, or NULL
-const WIFI_2D_MAP_OBJWK *Wifi2DMap_OBJSystemHitCheck(const WIFI_2D_MAP_OBJWK *work, const WIFI_2D_MAP_OBJSYS *sys,
-                                                     u32 way);
+const Wifi2DMapOBJWork *Wifi2DMap_OBJSystemHitCheck(const Wifi2DMapOBJWork *work, const Wifi2DMapOBJSystem *sys,
+                                                    u32 way);
 
 #endif // POKEBW2_WIFI_2D_MAP_2D_MAP_OBJ_H

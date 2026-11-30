@@ -72,7 +72,7 @@ typedef struct {
 } PokemonStatusSubGesture;
 
 struct PokemonStatusSubWork {
-    MULTI_CELL_SPRITE *multiCellSprite[2];
+    MultiCellSprite *multiCellSprite[2];
     u32 state;
     BOOL frontShown;
     BOOL noBounce;

@@ -11,21 +11,21 @@
 // Draws the Wi-Fi Club's 2D map on a BG, named after the ROM's "wf2dmap_scrdraw.c"
 
 // The part of the map that is written to the BG's screen, in characters: the display and one more row and column
-#define WIFI_2D_MAP_SCRDRAW_WIDTH 33
-#define WIFI_2D_MAP_SCRDRAW_HEIGHT 25
+#define WIFI_2D_MAP_SCREEN_DRAW_WIDTH 33
+#define WIFI_2D_MAP_SCREEN_DRAW_HEIGHT 25
 
 // A screen wider or taller than this is stored as blocks of this size
-#define WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE 32
+#define WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE 32
 
 // Which sides of the map's screen are larger than a block
 enum {
-    WIFI_2D_MAP_SCRDRAW_SCRN_SMALL,
-    WIFI_2D_MAP_SCRDRAW_SCRN_WIDE,
-    WIFI_2D_MAP_SCRDRAW_SCRN_TALL,
-    WIFI_2D_MAP_SCRDRAW_SCRN_LARGE,
+    WIFI_2D_MAP_SCREEN_DRAW_SCRN_SMALL,
+    WIFI_2D_MAP_SCREEN_DRAW_SCRN_WIDE,
+    WIFI_2D_MAP_SCREEN_DRAW_SCRN_TALL,
+    WIFI_2D_MAP_SCREEN_DRAW_SCRN_LARGE,
 };
 
-struct WIFI_2D_MAP_SCRDRAW {
+struct Wifi2DMapScreenDraw {
     CellActorRenderer *renderer;
     void *unused;
     void *scrnBuffer;
@@ -40,22 +40,22 @@ struct WIFI_2D_MAP_SCRDRAW {
 typedef struct {
     s16 width;
     s16 height;
-} WIFI_2D_MAP_SCRDRAWSIZE;
+} Wifi2DMapScreenDrawSize;
 
-static void Wifi2DMap_ScreenDrawSystemBGInit(void *unused, u32 bg, const WIFI_2D_MAP_SCRDRAWINIT *init);
-static void Wifi2DMap_ScreenDrawSystemBGScroll(WIFI_2D_MAP_SCRDRAW *sys, s16 x, s16 y);
+static void Wifi2DMap_ScreenDrawSystemBGInit(void *unused, u32 bg, const Wifi2DMapScreenDrawInit *init);
+static void Wifi2DMap_ScreenDrawSystemBGScroll(Wifi2DMapScreenDraw *sys, s16 x, s16 y);
 static void Wifi2DMap_ScreenDrawSystemScrnWrite(void *unused, u32 bg, const NNSG2dScreenData *scrn, s16 x, s16 y);
 static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u8 y, u8 width, u8 height,
                                                     const void *buff, u8 srcX, u8 srcY, u8 srcWidth, u8 srcHeight);
 static u32 Wifi2DMap_ScreenDrawSystemScrnTypeGet(u32 width, u32 height);
 static const void *Wifi2DMap_ScreenDrawSystemBlockBufferGet(const void *buff, u8 blockX, u8 blockY, u32 type, u8 width,
-                                                            u8 height, WIFI_2D_MAP_SCRDRAWSIZE *size);
+                                                            u8 height, Wifi2DMapScreenDrawSize *size);
 
-WIFI_2D_MAP_SCRDRAW *Wifi2DMap_ScreenDrawSystemInit(CellActorRenderer *renderer, void *unused,
-                                                    const WIFI_2D_MAP_SCRDRAWINIT *init, u32 heapId) {
-    WIFI_2D_MAP_SCRDRAW *sys;
+Wifi2DMapScreenDraw *Wifi2DMap_ScreenDrawSystemInit(CellActorRenderer *renderer, void *unused,
+                                                    const Wifi2DMapScreenDrawInit *init, u32 heapId) {
+    Wifi2DMapScreenDraw *sys;
 
-    sys = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_SCRDRAW), TRUE, "wf2dmap_scrdraw.c", 104);
+    sys = GFL_HeapAllocate(heapId, sizeof(Wifi2DMapScreenDraw), TRUE, "wf2dmap_scrdraw.c", 104);
     sys->renderer = renderer;
     sys->unused = unused;
     sys->surface = init->surface;
@@ -65,12 +65,12 @@ WIFI_2D_MAP_SCRDRAW *Wifi2DMap_ScreenDrawSystemInit(CellActorRenderer *renderer,
     return sys;
 }
 
-void Wifi2DMap_ScreenDrawSystemExit(WIFI_2D_MAP_SCRDRAW *sys) {
+void Wifi2DMap_ScreenDrawSystemExit(Wifi2DMapScreenDraw *sys) {
     GFL_HeapFree(sys->scrnBuffer);
     GFL_HeapFree(sys);
 }
 
-void Wifi2DMap_ScreenDrawSystemMain(WIFI_2D_MAP_SCRDRAW *sys, const WIFI_2D_MAP_SCROLL *scroll) {
+void Wifi2DMap_ScreenDrawSystemMain(Wifi2DMapScreenDraw *sys, const Wifi2DMapScroll *scroll) {
     s16 top;
     s16 left;
     CellActorPosition pos;
@@ -90,7 +90,7 @@ void Wifi2DMap_ScreenDrawSystemMain(WIFI_2D_MAP_SCRDRAW *sys, const WIFI_2D_MAP_
     Wifi2DMap_ScreenDrawSystemBGScroll(sys, left, top);
 }
 
-static void Wifi2DMap_ScreenDrawSystemBGInit(void *unused, u32 bg, const WIFI_2D_MAP_SCRDRAWINIT *init) {
+static void Wifi2DMap_ScreenDrawSystemBGInit(void *unused, u32 bg, const Wifi2DMapScreenDrawInit *init) {
     BGSetup setup = { 0, 0, 0x1000, 0, BGRES_512x256, 0, 0, 0, 0, 0, 0, 0, 0 };
 
     setup.colorMode = init->colorMode;
@@ -107,7 +107,7 @@ static void Wifi2DMap_ScreenDrawSystemBGInit(void *unused, u32 bg, const WIFI_2D
 }
 
 // Scrolls the BG within a character, and writes its screen again when the map moves by a character
-static void Wifi2DMap_ScreenDrawSystemBGScroll(WIFI_2D_MAP_SCRDRAW *sys, s16 x, s16 y) {
+static void Wifi2DMap_ScreenDrawSystemBGScroll(Wifi2DMapScreenDraw *sys, s16 x, s16 y) {
     s16 scrnX;
     s16 scrnY;
     s16 offsetX;
@@ -158,8 +158,8 @@ static void Wifi2DMap_ScreenDrawSystemScrnWrite(void *unused, u32 bg, const NNSG
         y = 0;
     }
 
-    width = WIFI_2D_MAP_SCRDRAW_WIDTH - x;
-    height = WIFI_2D_MAP_SCRDRAW_HEIGHT - y;
+    width = WIFI_2D_MAP_SCREEN_DRAW_WIDTH - x;
+    height = WIFI_2D_MAP_SCREEN_DRAW_HEIGHT - y;
     if (scrnWidth < srcX + width) {
         width -= (s16)(srcX + width - scrnWidth);
     }
@@ -167,7 +167,7 @@ static void Wifi2DMap_ScreenDrawSystemScrnWrite(void *unused, u32 bg, const NNSG
         height -= (s16)(srcY + height - scrnHeight);
     }
 
-    GFL_BGSystemFillScriptArea(bg, 0, 0, 0, WIFI_2D_MAP_SCRDRAW_WIDTH, WIFI_2D_MAP_SCRDRAW_HEIGHT, 17);
+    GFL_BGSystemFillScriptArea(bg, 0, 0, 0, WIFI_2D_MAP_SCREEN_DRAW_WIDTH, WIFI_2D_MAP_SCREEN_DRAW_HEIGHT, 17);
     Wifi2DMap_ScreenDrawSystemScrnAreaWrite(unused, bg, x, y, width, height, scrn->rawData, srcX, srcY, scrnWidth,
                                             scrnHeight);
 }
@@ -187,39 +187,39 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
     s32 offsetX;
     s32 offsetY;
     const void *blockBuffer;
-    WIFI_2D_MAP_SCRDRAWSIZE size;
+    Wifi2DMapScreenDrawSize size;
 
     type = Wifi2DMap_ScreenDrawSystemScrnTypeGet(srcWidth, srcHeight);
-    if (type == WIFI_2D_MAP_SCRDRAW_SCRN_SMALL) {
+    if (type == WIFI_2D_MAP_SCREEN_DRAW_SCRN_SMALL) {
         GFL_BGSystemLoadScriptArea(bg, x, y, width, height, buff, srcX, srcY, srcWidth, srcHeight);
         return;
     }
 
     restHeight = height;
     while (restHeight > 0) {
-        offsetY = srcY % WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
-        if (offsetY + restHeight <= WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
+        offsetY = srcY % WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
+        if (offsetY + restHeight <= WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE) {
             writeHeight = restHeight;
             restHeight = 0;
         } else {
-            writeHeight = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE - offsetY;
+            writeHeight = WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE - offsetY;
             restHeight -= writeHeight;
         }
-        blockY = srcY / WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+        blockY = srcY / WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
 
         restWidth = width;
         readX = srcX;
         writeX = x;
         while (restWidth > 0) {
-            offsetX = readX % WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
-            if (offsetX + restWidth <= WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
+            offsetX = readX % WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
+            if (offsetX + restWidth <= WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE) {
                 writeWidth = restWidth;
                 restWidth = 0;
             } else {
-                writeWidth = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE - offsetX;
+                writeWidth = WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE - offsetX;
                 restWidth -= writeWidth;
             }
-            blockX = readX / WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+            blockX = readX / WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
 
             blockBuffer =
                 Wifi2DMap_ScreenDrawSystemBlockBufferGet(buff, blockX, blockY, type, srcWidth, srcHeight, &size);
@@ -238,15 +238,15 @@ static void Wifi2DMap_ScreenDrawSystemScrnAreaWrite(void *unused, u8 bg, u8 x, u
 static u32 Wifi2DMap_ScreenDrawSystemScrnTypeGet(u32 width, u32 height) {
     u32 type;
 
-    if (width <= WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
-        type = WIFI_2D_MAP_SCRDRAW_SCRN_SMALL;
-        if (height > WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
-            type = WIFI_2D_MAP_SCRDRAW_SCRN_TALL;
+    if (width <= WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE) {
+        type = WIFI_2D_MAP_SCREEN_DRAW_SCRN_SMALL;
+        if (height > WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE) {
+            type = WIFI_2D_MAP_SCREEN_DRAW_SCRN_TALL;
         }
     } else {
-        type = WIFI_2D_MAP_SCRDRAW_SCRN_WIDE;
-        if (height > WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE) {
-            type = WIFI_2D_MAP_SCRDRAW_SCRN_LARGE;
+        type = WIFI_2D_MAP_SCREEN_DRAW_SCRN_WIDE;
+        if (height > WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE) {
+            type = WIFI_2D_MAP_SCREEN_DRAW_SCRN_LARGE;
         }
     }
     return type;
@@ -254,53 +254,53 @@ static u32 Wifi2DMap_ScreenDrawSystemScrnTypeGet(u32 width, u32 height) {
 
 // The screen of a block of the source, and the block's size in size
 static const void *Wifi2DMap_ScreenDrawSystemBlockBufferGet(const void *buff, u8 blockX, u8 blockY, u32 type, u8 width,
-                                                            u8 height, WIFI_2D_MAP_SCRDRAWSIZE *size) {
+                                                            u8 height, Wifi2DMapScreenDrawSize *size) {
     u16 offset;
 
     switch (type) {
-    case WIFI_2D_MAP_SCRDRAW_SCRN_SMALL:
+    case WIFI_2D_MAP_SCREEN_DRAW_SCRN_SMALL:
         size->width = width;
         size->height = height;
         return buff;
 
-    case WIFI_2D_MAP_SCRDRAW_SCRN_WIDE:
-        if ((blockX + 1) * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE <= width) {
-            size->width = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+    case WIFI_2D_MAP_SCREEN_DRAW_SCRN_WIDE:
+        if ((blockX + 1) * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE <= width) {
+            size->width = WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         } else {
-            size->width = width - blockX * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+            size->width = width - blockX * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         }
         size->height = height;
-        return (const u8 *)buff + (s16)(height * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE * 2) * blockX;
+        return (const u8 *)buff + (s16)(height * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE * 2) * blockX;
 
-    case WIFI_2D_MAP_SCRDRAW_SCRN_TALL:
+    case WIFI_2D_MAP_SCREEN_DRAW_SCRN_TALL:
         size->width = width;
-        if ((blockY + 1) * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE <= height) {
-            size->height = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+        if ((blockY + 1) * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE <= height) {
+            size->height = WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         } else {
-            size->height = height - blockY * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+            size->height = height - blockY * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         }
-        return (const u8 *)buff + (s16)(width * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE * 2) * blockY;
+        return (const u8 *)buff + (s16)(width * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE * 2) * blockY;
 
-    case WIFI_2D_MAP_SCRDRAW_SCRN_LARGE:
-        if ((blockX + 1) * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE <= width) {
-            size->width = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+    case WIFI_2D_MAP_SCREEN_DRAW_SCRN_LARGE:
+        if ((blockX + 1) * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE <= width) {
+            size->width = WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         } else {
-            size->width = width - blockX * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+            size->width = width - blockX * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         }
-        if ((blockY + 1) * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE <= height) {
-            size->height = WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+        if ((blockY + 1) * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE <= height) {
+            size->height = WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         } else {
-            size->height = height - blockY * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE;
+            size->height = height - blockY * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE;
         }
         if (blockY == 0) {
             offset = 0;
             if (blockX != 0) {
-                offset += WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE * 2;
+                offset += WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE * 2;
             }
         } else {
-            offset = width * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE * 2;
+            offset = width * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE * 2;
             if (blockX != 0) {
-                offset += height * WIFI_2D_MAP_SCRDRAW_BLOCK_SIZE * 2;
+                offset += height * WIFI_2D_MAP_SCREEN_DRAW_BLOCK_SIZE * 2;
             }
         }
         return (const u8 *)buff + offset;

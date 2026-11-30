@@ -92,7 +92,7 @@ void TradeMultiCellSpriteMove_Start(TradeMultiCellSpriteMove *move, int duration
     MI_CpuCopy8(&start, &move->start, sizeof(VecFx32));
 }
 
-TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_Create(MultiCellSprite *multiCellSprite, int duration,
                                                           const VecFx32 *end, HeapID heapId) {
     TradeMultiCellSpriteMove *move =
         GFL_HeapAllocate(heapId, sizeof(TradeMultiCellSpriteMove), TRUE, "pokemontrade_mcss.c", 210);
@@ -102,7 +102,7 @@ TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *mul
     return move;
 }
 
-TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_CreateWithPath(MultiCellSprite *multiCellSprite, int duration,
                                                                   const VecFx32 *end, const VecFx32 *path,
                                                                   HeapID heapId) {
     TradeMultiCellSpriteMove *move =

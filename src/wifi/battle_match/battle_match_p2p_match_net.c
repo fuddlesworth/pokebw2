@@ -14,7 +14,7 @@ static void WifiP2PMatchNet_RecvUnused1(int netId, int size, const void *data, v
 static void WifiP2PMatchNet_RecvUnused2(int netId, int size, const void *data, void *work, NetHandle *handle);
 
 // clang-format off
-static const NetCommand sWifiP2PMatchNetCommands[WIFIP2PMATCH_NET_COMMAND_NUMBER] = {
+static const NetCommand sWifiP2PMatchNetCommands[WIFI_P2P_MATCH_NET_COMMAND_NUMBER] = {
     { WifiP2PMatchNet_RecvUnused0, NULL },
     { WifiP2PMatchNet_RecvUnused1, NULL },
     { WifiP2PMatchNet_RecvUnused2, NULL },
@@ -33,18 +33,18 @@ static const NetCommand *WifiP2PMatchNet_CommandTableGet(void) {
 }
 
 static int WifiP2PMatchNet_CommandNumberGet(void) {
-    return WIFIP2PMATCH_NET_COMMAND_NUMBER;
+    return WIFI_P2P_MATCH_NET_COMMAND_NUMBER;
 }
 
 void WifiP2PMatchNet_CommandInit(void *work) {
     const NetCommand *commands = WifiP2PMatchNet_CommandTableGet();
     int num = WifiP2PMatchNet_CommandNumberGet();
 
-    NetCommand_AddTable(WIFIP2PMATCH_NET_COMMAND_BASE, commands, num, work);
+    NetCommand_AddTable(WIFI_P2P_MATCH_NET_COMMAND_BASE, commands, num, work);
 }
 
 void WifiP2PMatchNet_CommandExit(void *work) {
-    NetCommand_RemoveTable(WIFIP2PMATCH_NET_COMMAND_BASE);
+    NetCommand_RemoveTable(WIFI_P2P_MATCH_NET_COMMAND_BASE);
 }
 
 static void WifiP2PMatchNet_RecvUnused0(int netId, int size, const void *data, void *work, NetHandle *handle) {

@@ -7,31 +7,31 @@
 // A queue of the requests of the Wi-Fi Club's 2D map, named after the ROM's "wf2dmap_cmdq.c"
 
 // A ring buffer with one free slot, so num is one more than the queue holds
-struct WIFI_2D_MAP_REQCMDQ {
-    WIFI_2D_MAP_REQCMD *buff;
+struct Wifi2DMapRequestCommandQueue {
+    Wifi2DMapRequestCommand *buff;
     u32 num;
     u16 top;
     u16 tail;
 };
 
-WIFI_2D_MAP_REQCMDQ *Wifi2DMap_REQCMDQSystemInit(u32 num, u32 heapId) {
-    WIFI_2D_MAP_REQCMDQ *queue;
+Wifi2DMapRequestCommandQueue *Wifi2DMap_REQCMDQSystemInit(u32 num, u32 heapId) {
+    Wifi2DMapRequestCommandQueue *queue;
 
-    queue = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_REQCMDQ), TRUE, "wf2dmap_cmdq.c", 211);
+    queue = GFL_HeapAllocate(heapId, sizeof(Wifi2DMapRequestCommandQueue), TRUE, "wf2dmap_cmdq.c", 211);
     queue->num = num + 1;
-    queue->buff = GFL_HeapAllocate(heapId, sizeof(WIFI_2D_MAP_REQCMD) * queue->num, TRUE, "wf2dmap_cmdq.c", 216);
+    queue->buff = GFL_HeapAllocate(heapId, sizeof(Wifi2DMapRequestCommand) * queue->num, TRUE, "wf2dmap_cmdq.c", 216);
     queue->top = 0;
     queue->tail = 0;
     return queue;
 }
 
-void Wifi2DMap_REQCMDQSystemExit(WIFI_2D_MAP_REQCMDQ *queue) {
+void Wifi2DMap_REQCMDQSystemExit(Wifi2DMapRequestCommandQueue *queue) {
     GFL_HeapFree(queue->buff);
     GFL_HeapFree(queue);
 }
 
-void Wifi2DMap_REQCMDQSystemCommandPush(WIFI_2D_MAP_REQCMDQ *queue, const WIFI_2D_MAP_REQCMD *cmd) {
-    WIFI_2D_MAP_REQCMD dropped;
+void Wifi2DMap_REQCMDQSystemCommandPush(Wifi2DMapRequestCommandQueue *queue, const Wifi2DMapRequestCommand *cmd) {
+    Wifi2DMapRequestCommand dropped;
 
     if (queue->top == (queue->tail + 1) % queue->num) {
         Wifi2DMap_REQCMDQSystemCommandPop(queue, &dropped);
@@ -40,7 +40,7 @@ void Wifi2DMap_REQCMDQSystemCommandPush(WIFI_2D_MAP_REQCMDQ *queue, const WIFI_2
     queue->tail = (queue->tail + 1) % queue->num;
 }
 
-BOOL Wifi2DMap_REQCMDQSystemCommandPop(WIFI_2D_MAP_REQCMDQ *queue, WIFI_2D_MAP_REQCMD *cmd) {
+BOOL Wifi2DMap_REQCMDQSystemCommandPop(Wifi2DMapRequestCommandQueue *queue, Wifi2DMapRequestCommand *cmd) {
     if (queue->tail == queue->top) {
         return FALSE;
     }

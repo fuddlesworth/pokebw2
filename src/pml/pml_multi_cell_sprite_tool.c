@@ -5,7 +5,7 @@
 #include "pml/pml_pokemon_graphic.h"
 #include "pml/pml_pokemon_party.h"
 
-// The functions that fill in the files of a Pokémon's or a trainer's sprite for MULTI_CELL_SPRITE, and Spinda's spots.
+// The functions that fill in the files of a Pokémon's or a trainer's sprite for MultiCellSprite, and Spinda's spots.
 // They follow mcss.c and are taken as a file of their own, whose name is a guess: the `.data` has mcss.c's name before
 // this file's table of spots, where a file's literals come after its tables. SetupPokemonLoaderByBoxData,
 // SetupPokemonLoaderFSTool and GetTrainerSpriteResourceIDs are swan's names
@@ -109,8 +109,8 @@ void GetTrainerSpriteResourceIDs(u32 trainerType, MultiCellSpriteLoadInfo *info,
     info->unk20 = 1;
 }
 
-MULTI_CELL_SPRITE *MultiCellSpriteSystem_AddPartyPkm(MultiCellSpriteSystem *system, PartyPkm *pkm, u32 dir, fx32 x,
-                                                     fx32 y, fx32 z) {
+MultiCellSprite *MultiCellSpriteSystem_AddPartyPkm(MultiCellSpriteSystem *system, PartyPkm *pkm, u32 dir, fx32 x,
+                                                   fx32 y, fx32 z) {
     MultiCellSpriteLoadInfo info;
 
     MultiCellSpriteSystem_SetSpindaLoadCallback(system, PokemonParty_GetParam(pkm, PKM_PARAM_PID, NULL));
@@ -165,11 +165,11 @@ void MultiCellSprite_DrawSpindaSpots(void *chars, u32 personality) {
 }
 
 // Restarts the sprite's animation each time it ends
-void MultiCellSprite_SetLoopAnimation(MULTI_CELL_SPRITE *multiCellSprite) {
+void MultiCellSprite_SetLoopAnimation(MultiCellSprite *multiCellSprite) {
     MultiCellSprite_SetAnimationEndCallback(multiCellSprite, (u32)multiCellSprite,
                                             MultiCellSprite_RestartOnAnimationEnd, 1);
 }
 
 static void MultiCellSprite_RestartOnAnimationEnd(u32 param, fx32 frame) {
-    MultiCellSprite_RequestRestart((MULTI_CELL_SPRITE *)param);
+    MultiCellSprite_RequestRestart((MultiCellSprite *)param);
 }

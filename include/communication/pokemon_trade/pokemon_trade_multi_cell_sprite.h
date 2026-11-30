@@ -9,7 +9,7 @@
 
 // A Pokémon's sprite moving to a place over some frames, straight, bouncing or along a path of offsets
 struct TradeMultiCellSpriteMove {
-    MULTI_CELL_SPRITE *multiCellSprite;
+    MultiCellSprite *multiCellSprite;
     int duration;
     int frame;
     u32 unkC;
@@ -26,9 +26,9 @@ struct TradeMultiCellSpriteMove {
 void PokemonTradeNegotiation_PlaySeByKeyA(int frame);
 void PokemonTradeNegotiation_PlaySeByKeyB(int frame);
 void TradeMultiCellSpriteMove_Start(TradeMultiCellSpriteMove *move, int duration, const VecFx32 *end);
-TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_Create(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_Create(MultiCellSprite *multiCellSprite, int duration,
                                                           const VecFx32 *end, HeapID heapId);
-TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_CreateWithPath(MULTI_CELL_SPRITE *multiCellSprite, int duration,
+TradeMultiCellSpriteMove *TradeMultiCellSpriteMove_CreateWithPath(MultiCellSprite *multiCellSprite, int duration,
                                                                   const VecFx32 *end, const VecFx32 *path,
                                                                   HeapID heapId);
 void TradeMultiCellSpriteMove_Update(TradeMultiCellSpriteMove *move, PokemonTradeWork *work);

@@ -355,7 +355,7 @@ u8 GSYS_IsNetErrorPending(GameSystem *gsys) {
     return gsys->netErrorPending;
 }
 
-INTERACTIVE_SOUND *GameSystem_GetInteractiveSound(GameSystem *gsys) {
+InteractiveSound *GameSystem_GetInteractiveSound(GameSystem *gsys) {
     return gsys->interactiveSound;
 }
 

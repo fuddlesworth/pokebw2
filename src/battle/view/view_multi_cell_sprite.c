@@ -1,5 +1,5 @@
 // The ROM names this file btlv_mcss.c.
-// The battle view's Pokémon sprites, drawn by MULTI_CELL_SPRITE. The name is the ROM's string, from GFL_HeapAllocate's
+// The battle view's Pokémon sprites, drawn by MultiCellSprite. The name is the ROM's string, from GFL_HeapAllocate's
 // asserts. The names are ours; swan has none for this file
 
 #include "battle/view/view_multi_cell_sprite.h"
@@ -37,17 +37,17 @@ typedef struct {
 
 // A sprite, 0x5c bytes
 typedef struct {
-    MULTI_CELL_SPRITE *multiCellSprite; // 0x00
-    MultiCellSpriteLoadInfo info;       // 0x04
-    TCB *idleTask;                      // 0x28  BattleViewMultiCellSprite_IdleTask, the idle animation
-    BattleViewMultiCellSpriteMon mon;   // 0x2c
-    u32 ball;                           // 0x3c
-    u32 flags;                          // 0x40  BTLV_MCSS_FLAG_*
-    BOOL animSet;                       // 0x44  an animation was set and hasn't ended
-    s32 pos;                            // 0x48  0xff for none
-    u32 flipVLocked : 1;                // 0x4c  the flipV flag is locked
-    u32 statusAnim : 1;                 //       a status condition's animation runs
-    u32 flat : 1;                       //       BattleViewMultiCellSprite.flat when added
+    MultiCellSprite *multiCellSprite; // 0x00
+    MultiCellSpriteLoadInfo info;     // 0x04
+    TCB *idleTask;                    // 0x28  BattleViewMultiCellSprite_IdleTask, the idle animation
+    BattleViewMultiCellSpriteMon mon; // 0x2c
+    u32 ball;                         // 0x3c
+    u32 flags;                        // 0x40  BTLV_MCSS_FLAG_*
+    BOOL animSet;                     // 0x44  an animation was set and hasn't ended
+    s32 pos;                          // 0x48  0xff for none
+    u32 flipVLocked : 1;              // 0x4c  the flipV flag is locked
+    u32 statusAnim : 1;               //       a status condition's animation runs
+    u32 flat : 1;                     //       BattleViewMultiCellSprite.flat when added
     u32 idleCount : 2; //       the chance of an idle animation when the animation ends goes up as it counts down
     u32 hidden : 1;    //       hidden by BattleViewMultiCellSprite_SetVanish's mode 3, shown back by mode 4
     u32 moved : 1;     //       BattleViewMultiCellSprite_ResetPosition put the sprite back

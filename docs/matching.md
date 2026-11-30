@@ -1092,8 +1092,8 @@ Same code, other `sp` offsets or frame size.
   rebuilt at each use in a scratch register (`movs r1, #0x93; lsls r1, #2; adds r1, r5, r1`), and MWCC derives no
   later offset from it. The same address written as `&wk->member` at each use, or a pointer assigned just before its
   first use, is kept in a saved register and later stores are derived from it (`subs r6, #0x80`). Overlay 173's
-  `WifiP2PMatch_StateRecruitingFriendMenu` matches only with `WIFI_STATUS *targetStatus = &wk->targetStatus;` as its
-  first declaration, passed to `WifiP2PMatch_GetGameMode` and `WIFI_STATUS_GetVChatStatus`, as its siblings
+  `WifiP2PMatch_StateRecruitingFriendMenu` matches only with `WifiStatus *targetStatus = &wk->targetStatus;` as its
+  first declaration, passed to `WifiP2PMatch_GetGameMode` and `WifiStatus_GetVoiceChatStatus`, as its siblings
   `WifiP2PMatch_StateConnectFriendYesNumber` and `WifiP2PMatch_StateFriendSelect` declare it: its `wk->seq` stores of
   0xa2 and 0x76 are then built fresh and the second joins the common tail. No join is needed there. With the pointer
   used at one call only, only the store after that call is fixed. A pointer to a member of a struct local is rebuilt

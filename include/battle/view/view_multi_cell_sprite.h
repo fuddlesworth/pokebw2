@@ -1,7 +1,7 @@
 #ifndef POKEBW2_BATTLE_VIEW_VIEW_MULTI_CELL_SPRITE_H
 #define POKEBW2_BATTLE_VIEW_VIEW_MULTI_CELL_SPRITE_H
 
-// Overlay 168's btlv_mcss.c (named by its string), the battle view's Pokémon sprites: it wraps the MULTI_CELL_SPRITE
+// Overlay 168's btlv_mcss.c (named by its string), the battle view's Pokémon sprites: it wraps the MultiCellSprite
 // sprite system, loading, placing, scaling, animating and recoloring each battler's sprite, and moves them with tasks.
 // The names are ours; swan has none for this file
 
@@ -164,7 +164,7 @@ enum {
     BATTLE_VIEW_MULTI_CELL_SPRITE_PAUSE_UNFREEZE = 3,
 };
 
-// The private flipV-mode helper controls MULTI_CELL_SPRITE's flipV flag and its persistent lock.
+// The private flipV-mode helper controls MultiCellSprite's flipV flag and its persistent lock.
 enum {
     BATTLE_VIEW_MULTI_CELL_SPRITE_FLIP_V_CLEAR = 0,
     BATTLE_VIEW_MULTI_CELL_SPRITE_FLIP_V_SET = 1,

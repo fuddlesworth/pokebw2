@@ -11,17 +11,17 @@
 #define WIFI_STATUS_MAC_SIZE 6
 
 // The game modes of a status (WIFI_STATUS_GetGameMode) that have a name. The eight battles follow
-// WIFIP2PMATCH_GAMEMODE_BATTLE, by battle mode and rule
+// WIFI_P2P_MATCH_GAME_MODE_BATTLE, by battle mode and rule
 enum {
-    WIFIP2PMATCH_GAMEMODE_NONE = 0,
-    WIFIP2PMATCH_GAMEMODE_WAIT = 2,
-    WIFIP2PMATCH_GAMEMODE_CALL,
-    WIFIP2PMATCH_GAMEMODE_VOICE_CHAT = 4,
-    WIFIP2PMATCH_GAMEMODE_XTRANSCEIVER,
-    WIFIP2PMATCH_GAMEMODE_TRADE,
-    WIFIP2PMATCH_GAMEMODE_BATTLE,
+    WIFI_P2P_MATCH_GAME_MODE_NONE = 0,
+    WIFI_P2P_MATCH_GAME_MODE_WAIT = 2,
+    WIFI_P2P_MATCH_GAME_MODE_CALL,
+    WIFI_P2P_MATCH_GAME_MODE_VOICE_CHAT = 4,
+    WIFI_P2P_MATCH_GAME_MODE_XTRANSCEIVER,
+    WIFI_P2P_MATCH_GAME_MODE_TRADE,
+    WIFI_P2P_MATCH_GAME_MODE_BATTLE,
 };
-#define WIFIP2PMATCH_GAMEMODE_MAX 15
+#define WIFI_P2P_MATCH_GAME_MODE_MAX 15
 
 typedef struct {
     // The GameSpy profile ID
@@ -40,26 +40,26 @@ typedef struct {
     u8 unk1B_0 : 1;
     u8 voiceChatStatus : 1;
     u8 gender : 2;
-    u8 useVChat : 1;
+    u8 useVoiceChat : 1;
     u8 unk1B_5 : 3;
     // How many times the player has set a voice chat partner
     u8 callCounter;
     u8 padding1D[3];
-} WIFI_STATUS;
+} WifiStatus;
 
-u32 WIFI_STATUS_GetWifiStatus(const WIFI_STATUS *status);
-void WIFI_STATUS_SetWifiStatus(WIFI_STATUS *status, u8 wifiStatus);
-u32 WIFI_STATUS_GetGameMode(const WIFI_STATUS *status);
-void WIFI_STATUS_SetGameMode(WIFI_STATUS *status, u8 gameMode);
-u8 WIFI_STATUS_GetVChatStatus(const WIFI_STATUS *status);
-void WIFI_STATUS_SetVChatStatus(WIFI_STATUS *status, u8 voiceChatStatus);
+u32 WIFI_STATUS_GetWifiStatus(const WifiStatus *status);
+void WIFI_STATUS_SetWifiStatus(WifiStatus *status, u8 wifiStatus);
+u32 WIFI_STATUS_GetGameMode(const WifiStatus *status);
+void WIFI_STATUS_SetGameMode(WifiStatus *status, u8 gameMode);
+u8 WifiStatus_GetVoiceChatStatus(const WifiStatus *status);
+void WifiStatus_SetVoiceChatStatus(WifiStatus *status, u8 voiceChatStatus);
 // Whether the friend is in a voice chat with the player
-BOOL WIFI_STATUS_IsVChatMac(const WIFI_STATUS *my, const WIFI_STATUS *friendStatus);
-void WIFI_STATUS_SetVChatMac(WIFI_STATUS *my, const WIFI_STATUS *friendStatus);
-void WIFI_STATUS_ResetVChatMac(WIFI_STATUS *my);
-void WIFI_STATUS_SetMyMac(WIFI_STATUS *my);
-BOOL WIFI_STATUS_GetUseVChat(const WIFI_STATUS *status);
-void WIFI_STATUS_SetUseVChat(WIFI_STATUS *status, u8 useVChat);
-u32 WIFI_STATUS_GetCallCounter(const WIFI_STATUS *status);
+BOOL WifiStatus_IsVoiceChatMac(const WifiStatus *my, const WifiStatus *friendStatus);
+void WifiStatus_SetVoiceChatMac(WifiStatus *my, const WifiStatus *friendStatus);
+void WifiStatus_ResetVoiceChatMac(WifiStatus *my);
+void WIFI_STATUS_SetMyMac(WifiStatus *my);
+BOOL WifiStatus_GetUseVoiceChat(const WifiStatus *status);
+void WifiStatus_SetUseVoiceChat(WifiStatus *status, u8 useVoiceChat);
+u32 WIFI_STATUS_GetCallCounter(const WifiStatus *status);
 
 #endif // POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_STATUS_H

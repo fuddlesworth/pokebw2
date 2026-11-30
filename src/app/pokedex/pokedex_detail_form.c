@@ -226,7 +226,7 @@ typedef struct {
 } SpriteAnim;
 
 typedef struct {
-    MULTI_CELL_SPRITE *multiCellSprite;
+    MultiCellSprite *multiCellSprite;
     SpriteAnim *anim;
     PokedexDetailFormPosition pos[POSITION_COUNT];
 } Sprite;
@@ -370,11 +370,11 @@ static void PokedexDetailForm_CreateMultiCellSprite(PokedexDetailFormParam *para
                                                     PokedexDetailCommon *common);
 static void PokedexDetailForm_FreeMultiCellSprite(PokedexDetailFormParam *param, PokedexDetailFormWork *work,
                                                   PokedexDetailCommon *common);
-static MULTI_CELL_SPRITE *PokedexDetailForm_AddMultiCellSprite(MultiCellSpriteSystem *system, u32 species, u32 form,
-                                                               u32 sex, u32 rare, u32 egg, u32 back, u32 personality);
-static void PokedexDetailForm_RemoveMultiCellSprite(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *multiCellSprite);
-static void PokedexDetailForm_SetShadow(MULTI_CELL_SPRITE *multiCellSprite);
-static void PokedexDetailForm_GetBesidePosition(MULTI_CELL_SPRITE *multiCellSprite, VecFx32 *pos);
+static MultiCellSprite *PokedexDetailForm_AddMultiCellSprite(MultiCellSpriteSystem *system, u32 species, u32 form,
+                                                             u32 sex, u32 rare, u32 egg, u32 back, u32 personality);
+static void PokedexDetailForm_RemoveMultiCellSprite(MultiCellSpriteSystem *system, MultiCellSprite *multiCellSprite);
+static void PokedexDetailForm_SetShadow(MultiCellSprite *multiCellSprite);
+static void PokedexDetailForm_GetBesidePosition(MultiCellSprite *multiCellSprite, VecFx32 *pos);
 static void PokedexDetailForm_CreateSprite(Sprite *sprite, HeapID heapId, MultiCellSpriteSystem *system, u32 species,
                                            u32 form, u32 sex, u32 rare, u32 egg, u32 back, u32 personality);
 static void PokedexDetailForm_FreeSprite(Sprite *sprite, MultiCellSpriteSystem *system);
@@ -1524,11 +1524,11 @@ static void PokedexDetailForm_FreeMultiCellSprite(PokedexDetailFormParam *param,
     GFL_HeapFree(work->tcbBuffer);
 }
 
-static MULTI_CELL_SPRITE *PokedexDetailForm_AddMultiCellSprite(MultiCellSpriteSystem *system, u32 species, u32 form,
-                                                               u32 sex, u32 rare, u32 egg, u32 back, u32 personality) {
+static MultiCellSprite *PokedexDetailForm_AddMultiCellSprite(MultiCellSpriteSystem *system, u32 species, u32 form,
+                                                             u32 sex, u32 rare, u32 egg, u32 back, u32 personality) {
     VecFx32 scale = { FX32_ONE * 16, FX32_ONE * 16, FX32_ONE };
     MultiCellSpriteLoadInfo info;
-    MULTI_CELL_SPRITE *multiCellSprite;
+    MultiCellSprite *multiCellSprite;
 
     if (species == SPECIES_SPINDA) {
         MultiCellSpriteSystem_SetSpindaLoadCallback(system, personality);
@@ -1542,12 +1542,12 @@ static MULTI_CELL_SPRITE *PokedexDetailForm_AddMultiCellSprite(MultiCellSpriteSy
     return multiCellSprite;
 }
 
-static void PokedexDetailForm_RemoveMultiCellSprite(MultiCellSpriteSystem *system, MULTI_CELL_SPRITE *multiCellSprite) {
+static void PokedexDetailForm_RemoveMultiCellSprite(MultiCellSpriteSystem *system, MultiCellSprite *multiCellSprite) {
     MultiCellSprite_Hide(multiCellSprite);
     MultiCellSpriteSystem_Remove(system, multiCellSprite);
 }
 
-static void PokedexDetailForm_SetShadow(MULTI_CELL_SPRITE *multiCellSprite) {
+static void PokedexDetailForm_SetShadow(MultiCellSprite *multiCellSprite) {
     f32 x = -(f32)MultiCellSprite_GetOffsetX(multiCellSprite) * 0.25f;
     VecFx32 offset;
 
@@ -1557,7 +1557,7 @@ static void PokedexDetailForm_SetShadow(MULTI_CELL_SPRITE *multiCellSprite) {
     MultiCellSprite_SetPositionOffset(multiCellSprite, &offset);
 }
 
-static void PokedexDetailForm_GetBesidePosition(MULTI_CELL_SPRITE *multiCellSprite, VecFx32 *pos) {
+static void PokedexDetailForm_GetBesidePosition(MultiCellSprite *multiCellSprite, VecFx32 *pos) {
     VecFx32 cur;
 
     MultiCellSprite_GetPosition(multiCellSprite, &cur);
@@ -3310,7 +3310,7 @@ static void PokedexDetailForm_SwapCurNext(PokedexDetailFormParam *param, Pokedex
     work->cur = work->next;
     work->next = index;
     {
-        MULTI_CELL_SPRITE *multiCellSprite = work->sprites[SPRITE_CUR_FRONT].multiCellSprite;
+        MultiCellSprite *multiCellSprite = work->sprites[SPRITE_CUR_FRONT].multiCellSprite;
         SpriteAnim *anim = work->sprites[SPRITE_CUR_FRONT].anim;
 
         work->sprites[SPRITE_CUR_FRONT].multiCellSprite = work->sprites[SPRITE_NEXT_FRONT].multiCellSprite;
@@ -3325,7 +3325,7 @@ static void PokedexDetailForm_SwapCurNext(PokedexDetailFormParam *param, Pokedex
         }
     }
     {
-        MULTI_CELL_SPRITE *multiCellSprite = work->sprites[SPRITE_CUR_BACK].multiCellSprite;
+        MultiCellSprite *multiCellSprite = work->sprites[SPRITE_CUR_BACK].multiCellSprite;
         SpriteAnim *anim = work->sprites[SPRITE_CUR_BACK].anim;
 
         work->sprites[SPRITE_CUR_BACK].multiCellSprite = work->sprites[SPRITE_NEXT_BACK].multiCellSprite;

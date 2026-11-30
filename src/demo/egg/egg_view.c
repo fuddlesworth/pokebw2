@@ -76,7 +76,7 @@ struct EggDemoView {
     u32 manaphySEStep;
     TCB *vblankTask;
     MultiCellSpriteSystem *multiCellSpriteSystem;
-    MULTI_CELL_SPRITE *multiCellSprite;
+    MultiCellSprite *multiCellSprite;
     // Set when the sprite's animation stops at its last frame
     BOOL animationEnded;
     BOOL alphaFading;

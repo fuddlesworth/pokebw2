@@ -83,7 +83,7 @@ static void PokemonTrade3D_DeleteIcaStreams(PokemonTrade3DWork *work);
 static void PokemonTrade3D_AddUnit(PokemonTradeWork *work, int sceneId);
 static void PokemonTrade3D_RemoveUnit(PokemonTradeWork *work);
 static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *work);
-static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE *multiCellSprite, const VecFx32 *scale,
+static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MultiCellSprite *multiCellSprite, const VecFx32 *scale,
                                                               BOOL front, PartyPkm *pkm);
 static void PokemonTrade3D_EmitCubeVertex(int vertex);
 static void PokemonTrade3D_SetCubeNormal(int normal);
@@ -581,7 +581,7 @@ static void PokemonTrade3D_Draw3DScene(PokemonTradeWork *work) {
 }
 
 // Moves the sprite to where its species is drawn off centre, or else by a third of its width toward the middle
-static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MULTI_CELL_SPRITE *multiCellSprite, const VecFx32 *scale,
+static void PokemonTrade3D_SetMultiCellSpriteOffsetForSpecies(MultiCellSprite *multiCellSprite, const VecFx32 *scale,
                                                               BOOL front, PartyPkm *pkm) {
     VecFx32 offset;
     BOOL found;

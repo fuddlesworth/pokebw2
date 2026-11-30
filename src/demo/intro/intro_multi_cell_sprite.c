@@ -8,12 +8,12 @@
 #include "pml/pml_multi_cell_sprite.h"
 #include "pml/pml_pokemon_party.h"
 
-// The intro's sprites, drawn by MULTI_CELL_SPRITE
+// The intro's sprites, drawn by MultiCellSprite
 
 #define SPRITE_COUNT 8
 
 typedef struct {
-    MULTI_CELL_SPRITE *multiCellSprite;
+    MultiCellSprite *multiCellSprite;
     BOOL animationEnded;
     // Whether the animation goes back to its first frame when it ends
     BOOL restartAtEnd;

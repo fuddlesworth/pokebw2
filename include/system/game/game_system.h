@@ -40,7 +40,7 @@ struct GameSystem {
     Field *field;
     GameCommSystem *comm;
     u32 padding28;
-    INTERACTIVE_SOUND *interactiveSound;
+    InteractiveSound *interactiveSound;
     LinkFestival *festival;
     // Set when a communication error is found, so that the field shows it, and cleared with the error
     u8 netErrorPending;
@@ -82,7 +82,7 @@ u8 GSYS_IsGameCommPaused(GameSystem *gsys);
 u32 GSYS_IsCGearOn(GameSystem *gsys);
 void GSYS_SetCGearOn(GameSystem *gsys, u32 value);
 BOOL GSYS_IsLowBatteryCGearOff(GameSystem *gsys);
-INTERACTIVE_SOUND *GameSystem_GetInteractiveSound(GameSystem *gsys);
+InteractiveSound *GameSystem_GetInteractiveSound(GameSystem *gsys);
 u32 getStatusOfFunfestMission(LinkFestival *festival);
 
 void GSYS_SetEventProvider(GameSystem *gsys, GameEventProvider provider, void *data);

@@ -7,60 +7,60 @@
 // The status a player of the Wi-Fi Club shows the friends. The ROM has no name for this file: it is named after
 // Black and White's wifi_status.c, and the functions' names are ours
 
-u32 WIFI_STATUS_GetWifiStatus(const WIFI_STATUS *status) {
+u32 WIFI_STATUS_GetWifiStatus(const WifiStatus *status) {
     return status->wifiStatus;
 }
 
-void WIFI_STATUS_SetWifiStatus(WIFI_STATUS *status, u8 wifiStatus) {
+void WIFI_STATUS_SetWifiStatus(WifiStatus *status, u8 wifiStatus) {
     status->wifiStatus = wifiStatus;
 }
 
-u32 WIFI_STATUS_GetGameMode(const WIFI_STATUS *status) {
+u32 WIFI_STATUS_GetGameMode(const WifiStatus *status) {
     return status->gameMode;
 }
 
-void WIFI_STATUS_SetGameMode(WIFI_STATUS *status, u8 gameMode) {
+void WIFI_STATUS_SetGameMode(WifiStatus *status, u8 gameMode) {
     status->gameMode = gameMode;
 }
 
-u8 WIFI_STATUS_GetVChatStatus(const WIFI_STATUS *status) {
+u8 WifiStatus_GetVoiceChatStatus(const WifiStatus *status) {
     return status->voiceChatStatus;
 }
 
-void WIFI_STATUS_SetVChatStatus(WIFI_STATUS *status, u8 voiceChatStatus) {
+void WifiStatus_SetVoiceChatStatus(WifiStatus *status, u8 voiceChatStatus) {
     status->voiceChatStatus = voiceChatStatus;
 }
 
-BOOL WIFI_STATUS_IsVChatMac(const WIFI_STATUS *my, const WIFI_STATUS *friendStatus) {
+BOOL WifiStatus_IsVoiceChatMac(const WifiStatus *my, const WifiStatus *friendStatus) {
     if (GFL_STD_MemCmp(my->myMac, friendStatus->voiceChatMac, WIFI_STATUS_MAC_SIZE) == 0) {
         return TRUE;
     }
     return FALSE;
 }
 
-void WIFI_STATUS_SetVChatMac(WIFI_STATUS *my, const WIFI_STATUS *friendStatus) {
+void WifiStatus_SetVoiceChatMac(WifiStatus *my, const WifiStatus *friendStatus) {
     my->callCounter++;
     MI_CpuCopy8(friendStatus->myMac, my->voiceChatMac, WIFI_STATUS_MAC_SIZE);
 }
 
-void WIFI_STATUS_ResetVChatMac(WIFI_STATUS *my) {
+void WifiStatus_ResetVoiceChatMac(WifiStatus *my) {
     u8 mac[WIFI_STATUS_MAC_SIZE] = { 0, 0, 0, 0, 0, 0 };
 
     MI_CpuCopy8(mac, my->voiceChatMac, WIFI_STATUS_MAC_SIZE);
 }
 
-void WIFI_STATUS_SetMyMac(WIFI_STATUS *my) {
+void WIFI_STATUS_SetMyMac(WifiStatus *my) {
     OS_GetMacAddress(my->myMac);
 }
 
-BOOL WIFI_STATUS_GetUseVChat(const WIFI_STATUS *status) {
-    return status->useVChat;
+BOOL WifiStatus_GetUseVoiceChat(const WifiStatus *status) {
+    return status->useVoiceChat;
 }
 
-void WIFI_STATUS_SetUseVChat(WIFI_STATUS *status, u8 useVChat) {
-    status->useVChat = useVChat;
+void WifiStatus_SetUseVoiceChat(WifiStatus *status, u8 useVoiceChat) {
+    status->useVoiceChat = useVoiceChat;
 }
 
-u32 WIFI_STATUS_GetCallCounter(const WIFI_STATUS *status) {
+u32 WIFI_STATUS_GetCallCounter(const WifiStatus *status) {
     return status->callCounter;
 }

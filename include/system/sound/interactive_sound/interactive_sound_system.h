@@ -25,12 +25,12 @@ enum {
     INTERACTIVE_SOUND_SUBSYSTEM_COUNT,
 };
 
-INTERACTIVE_SOUND *InteractiveSound_Create(GameData *gameData, HeapID heapId);
-void InteractiveSound_Free(INTERACTIVE_SOUND *interactiveSound);
-void InteractiveSound_Update(INTERACTIVE_SOUND *interactiveSound);
-void InteractiveSound_ChangeZone(INTERACTIVE_SOUND *interactiveSound, u16 zoneId);
-InteractiveSoundSwitchSystem *InteractiveSound_GetSwitchSystem(INTERACTIVE_SOUND *interactiveSound);
-InteractiveSound3DSoundSystem *InteractiveSound_Get3DSoundSystem(INTERACTIVE_SOUND *interactiveSound);
-InteractiveSoundDungeonSystem *InteractiveSound_GetDungeonSystem(INTERACTIVE_SOUND *interactiveSound);
+InteractiveSound *InteractiveSound_Create(GameData *gameData, HeapID heapId);
+void InteractiveSound_Free(InteractiveSound *interactiveSound);
+void InteractiveSound_Update(InteractiveSound *interactiveSound);
+void InteractiveSound_ChangeZone(InteractiveSound *interactiveSound, u16 zoneId);
+InteractiveSoundSwitchSystem *InteractiveSound_GetSwitchSystem(InteractiveSound *interactiveSound);
+InteractiveSound3DSoundSystem *InteractiveSound_Get3DSoundSystem(InteractiveSound *interactiveSound);
+InteractiveSoundDungeonSystem *InteractiveSound_GetDungeonSystem(InteractiveSound *interactiveSound);
 
 #endif // POKEBW2_SYSTEM_SOUND_INTERACTIVE_SOUND_INTERACTIVE_SOUND_SYSTEM_H

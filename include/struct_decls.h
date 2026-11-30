@@ -461,7 +461,7 @@ typedef struct MusicalMultiCellSpriteSystem MusicalMultiCellSpriteSystem;
 typedef struct JoinAvenueMapCreateWork JoinAvenueMapCreateWork;
 typedef struct HighLinkSave HighLinkSave;
 typedef struct EventIRCWork EventIRCWork;
-typedef struct INTERACTIVE_SOUND INTERACTIVE_SOUND;
+typedef struct InteractiveSound InteractiveSound;
 typedef struct InteractiveSound3DSoundSystem InteractiveSound3DSoundSystem;
 typedef struct InteractiveSoundCitySystem InteractiveSoundCitySystem;
 typedef struct InteractiveSoundCityUnit InteractiveSoundCityUnit;

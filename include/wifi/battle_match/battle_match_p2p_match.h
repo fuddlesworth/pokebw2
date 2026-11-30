@@ -21,10 +21,10 @@ void WifiP2PMatch_RecvConnectData(int netId, int size, const void *data, void *w
 // A constant of wifi_p2pmatch.c that no code of the ROM reads. It lies among the file's data that code refers to,
 // which MWCC does for a const global only when some code reads it before its definition, even code it never emits:
 // this accessor is reconstructed for that
-extern const u16 WIFIP2PMATCH_UNK_100;
+extern const u16 WIFI_P2P_MATCH_UNK_100;
 
 static inline u16 WifiP2PMatch_GetUnk100(void) {
-    return WIFIP2PMATCH_UNK_100;
+    return WIFI_P2P_MATCH_UNK_100;
 }
 
 #endif // POKEBW2_WIFI_BATTLE_MATCH_BATTLE_MATCH_P2P_MATCH_H

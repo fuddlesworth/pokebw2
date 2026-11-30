@@ -254,6 +254,6 @@ static void MusicalPokemonDraw_GetLoadInfo(MusicalPokemon *musicalPokemon, Multi
     info->multiCellAnim =
         MusicalMultiCellSprite_GetMultiCellAnimDataNumber(info->arcId, species, form, sex, rare, dir, FALSE);
     info->bin = MusicalMultiCellSprite_GetBinFileDataNumber(info->arcId, species, form, sex, rare, dir, FALSE);
-    // This renderer uses the shared loader word as personality, unlike the standard MULTI_CELL_SPRITE heap selector.
+    // This renderer uses the shared loader word as personality, unlike the standard MultiCellSprite heap selector.
     info->unk20 = musicalPokemon->personality;
 }

@@ -131,7 +131,7 @@ static void PokemonTradeIrcDemo_Run(PokemonTradeWork *work) {
     }
     PokemonTradeIrcDemo_Frames(0xfc);
     if (work->timer == PokemonTradeIrcDemo_Frames(0x267)) {
-        MULTI_CELL_SPRITE *shown;
+        MultiCellSprite *shown;
 
         if (work->recvPkmReturns == 0) {
             shown = work->multiCellSprite[3];

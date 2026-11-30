@@ -418,7 +418,7 @@ static void PokemonTradeDemoMiddle_StartMove(PokemonTradeWork *work, int index) 
         }
     } else {
         u32 pair[4] = { 2, 3, 0, 1 };
-        MULTI_CELL_SPRITE *target = work->multiCellSprite[pair[index]];
+        MultiCellSprite *target = work->multiCellSprite[pair[index]];
 
         MultiCellSprite_GetPosition(work->multiCellSprite[index], &pos);
         TradeMultiCellSpriteMove_Free(work->multiCellSpriteMoves[3]);
@@ -492,7 +492,7 @@ static void PokemonTradeDemoMiddle_AttachPath1(SPLEmitter *emitter) {
 }
 
 void PokemonTradeDemoMiddle_Start(PokemonTradeWork *work) {
-    MULTI_CELL_SPRITE *tmp;
+    MultiCellSprite *tmp;
 
     PokemonTradeDemoMiddle_StartBgmTimer(work);
     work->demoAnimDone = TRUE;

@@ -127,7 +127,7 @@ typedef struct {
     G3DManager *g3dManager;
     u32 padding14;
     MultiCellSpriteSystem *multiCellSpriteSystem;
-    MULTI_CELL_SPRITE *multiCellSprite;
+    MultiCellSprite *multiCellSprite;
     G3DCamera *camera;
     // Set once the Pokémon's animation has played to its end
     BOOL multiCellSpriteAnimEnd;

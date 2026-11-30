@@ -70,7 +70,7 @@ typedef struct {
     u8 sScanPaused;
     // Whether the scan has been asked to end
     u8 sScanEnding;
-} WIRELESS_SCAN;
+} WirelessScan;
 
 static void WH_ChangeSystemState(int state);
 static void WH_ReportError(int errcode);
@@ -112,7 +112,7 @@ static BOOL WH_StateInInitialize(WHCallback callback, u32 extended);
 static void WH_StateOutSetLifeTime(void *arg);
 static void WH_StateOutInitialize(void *arg);
 
-static WIRELESS_SCAN *_pWmInfo;
+static WirelessScan *_pWmInfo;
 
 static void WH_ChangeSystemState(int state) {
     _pWmInfo->sSystemState = state;
@@ -960,8 +960,8 @@ BOOL WH_Initialize(HeapID heapId, WHCallback callback, u32 extended) {
     if (_pWmInfo != NULL) {
         return FALSE;
     }
-    _pWmInfo = allocConfigDSSoftwareFeature(heapId, sizeof(WIRELESS_SCAN) + 0x20, "wih.c", 3124);
-    MI_CpuFill8(_pWmInfo, 0, sizeof(WIRELESS_SCAN));
+    _pWmInfo = allocConfigDSSoftwareFeature(heapId, sizeof(WirelessScan) + 0x20, "wih.c", 3124);
+    MI_CpuFill8(_pWmInfo, 0, sizeof(WirelessScan));
     _pWmInfo->sScanTime = 1;
     _pWmInfo->sBitmap = 1;
     _pWmInfo->sLastError = 0;

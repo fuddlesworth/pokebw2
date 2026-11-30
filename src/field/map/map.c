@@ -1173,7 +1173,7 @@ void Field_HotswapSpawnActors(Field *field, GameData *gameData, MMSystem *actorS
 
 void Field_SwapZoneBGM(Field *field, u32 zoneId) {
     GameData *gameData = GSYS_GetGameData(field->gameSystem);
-    INTERACTIVE_SOUND *interactiveSound = GameSystem_GetInteractiveSound(field->gameSystem);
+    InteractiveSound *interactiveSound = GameSystem_GetInteractiveSound(field->gameSystem);
     FieldSound *fieldSound = GameData_GetFieldSoundSystem(gameData);
     u32 exState = FieldPlayerState_GetExState(GameData_GetPlayerState(gameData));
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NitroSystem's cell, cell animation, multi-cell and multi-cell animation files, and the battle sprites' MULTI_CELL_SPRITE files,
+"""NitroSystem's cell, cell animation, multi-cell and multi-cell animation files, and the battle sprites' MultiCellSprite files,
 as JSON that writes them back byte for byte.
 
     nitro_cells.py edit FILE...
@@ -30,10 +30,10 @@ written again as NitroSystem's converter laid it out:
 
 docs/cells-and-animations.md describes the JSON, with its units and the values it leaves out.
 
-A battle sprite's MULTI_CELL_SPRITE file (*_info.bin, the bin of MultiCellSpriteLoadInfo in src/pml/pml_multi_cell_sprite.c) is its image's size and offset,
-each cell's quads, which are what MULTI_CELL_SPRITE draws for the cells that the animations index (a position and size, and the
+A battle sprite's MultiCellSprite file (*_info.bin, the bin of MultiCellSpriteLoadInfo in src/pml/pml_multi_cell_sprite.c) is its image's size and offset,
+each cell's quads, which are what MultiCellSprite draws for the cells that the animations index (a position and size, and the
 texture coordinates of the sprite's image), and the cells that keep animating while its idle animation stops the others,
-a list ended by a 0 and padded to 4 bytes. The musical's MULTI_CELL_SPRITE files (musical/*_info.bin, MusicalMultiCellSpriteBin in
+a list ended by a 0 and padded to 4 bytes. The musical's MultiCellSprite files (musical/*_info.bin, MusicalMultiCellSpriteBin in
 src/ov209/musical_mcss.c) are each cell's quads and the marker cells it carries, which aren't drawn but place the props,
 then the markers.
 
@@ -402,7 +402,7 @@ def write_nitro(data: dict) -> bytes:
     return write_blocks(data["kind"], WRITERS[data["kind"]](body))
 
 
-# MULTI_CELL_SPRITE files
+# MultiCellSprite files
 
 QUAD = ("x", "y", "width", "height", "s", "t")
 
@@ -423,7 +423,7 @@ def read_mcss(blob: bytes) -> dict:
             "cells": cells, "idle_nodes": None if idle_count == 0xFF else idle_nodes, "unknown": unknown}
     rest = blob[tail + 2 + len(idle_nodes):]
     if rest != bytes(len(rest)) or len(rest) != 4 - (2 + len(idle_nodes)) % 4:
-        raise ValueError("an MULTI_CELL_SPRITE file with more after its idle cells than a 0 and padding")
+        raise ValueError("an MultiCellSprite file with more after its idle cells than a 0 and padding")
     return data
 
 
@@ -437,7 +437,7 @@ def write_mcss(data: dict) -> bytes:
     return pad4(blob + tail)
 
 
-# The musical's MULTI_CELL_SPRITE files (musical/*_info.bin, MusicalMultiCellSpriteBin in src/ov209/musical_mcss.c): each cell's quads and the
+# The musical's MultiCellSprite files (musical/*_info.bin, MusicalMultiCellSpriteBin in src/ov209/musical_mcss.c): each cell's quads and the
 # marker cells it carries, which aren't drawn but place the props, then the markers' table
 
 MARK = ("unknown", "kind", "x", "y", "rotation")
@@ -551,7 +551,7 @@ def json_files(root: Path):
 
 def edit(path: Path):
     if not path.is_file() or not is_cells_file(path):
-        raise SystemExit(f"{path}: not a cell, animation or MULTI_CELL_SPRITE file")
+        raise SystemExit(f"{path}: not a cell, animation or MultiCellSprite file")
     data = read_file(path)
     if write_file(data) != (decompress(path.read_bytes()) if path.name.endswith(".lz11") else path.read_bytes()):
         raise SystemExit(f"{path}: its JSON wouldn't pack back to it")
