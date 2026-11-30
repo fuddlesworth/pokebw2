@@ -993,7 +993,7 @@ L_10B2:
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_LookTheseDnaSplicers, 0, 1, 0
     MessageWindowCloseAll
     SEPlay SEQ_SE_W234_HIKARI
-    FieldEffect 628
+    FieldEffect ITEM_DNA_SPLICERS_FUSE
     SEWait
     // "This is what they were after![f000]븁\u0000\nWe're really fortunate Team Plasma\ndidn't get their hands on them![f000]븁\u0000\nI don't know what their goal is, but I'm\nsure they're planning something wicked.[f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, OpelucidCity_Text_WhatTheyWereAfter, 0, 1, 0

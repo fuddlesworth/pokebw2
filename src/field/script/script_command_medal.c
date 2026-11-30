@@ -1,5 +1,6 @@
 #include "types.h"
 #include "constants/arc.h"
+#include "constants/field_3d_cutins.h"
 #include "field/actor/actor.h"
 #include "field/field_internal.h"
 #include "field/map/map.h"
@@ -126,7 +127,7 @@ BOOL ScriptCommand_Medal_MedalGetFieldEffectID(VM *vm, FieldScriptEnv *env) {
     medal = ScriptReadAny(vm, env);
     result = ScriptReadVar(vm, env);
     GFL_ArcSystemRead(&data, ARCID_MEDAL_DEF, medal);
-    *result = data.type + 0x4e;
+    *result = data.type + FIELD_3D_CUTIN_MEDAL_ADVENTURE_1;
     return FALSE;
 }
 

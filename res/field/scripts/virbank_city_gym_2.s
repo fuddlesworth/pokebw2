@@ -217,11 +217,11 @@ L_02B4:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_030A
-    PlayFieldEffect 4
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_TOXIC_MALE
     VMJump L_030E
 
 L_030A:
-    PlayFieldEffect 56
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_TOXIC_FEMALE
 
 L_030E:
     MEWait

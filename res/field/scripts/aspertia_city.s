@@ -443,11 +443,11 @@ L_0658:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_069B
-    PlayFieldEffect 63
+    PlayFieldEffect FIELD_3D_CUTIN_POKEDEX_MALE
     VMJump L_069F
 
 L_069B:
-    PlayFieldEffect 64
+    PlayFieldEffect FIELD_3D_CUTIN_POKEDEX_FEMALE
 
 L_069F:
     WordSetPlayerName 0

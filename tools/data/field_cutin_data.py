@@ -6,7 +6,8 @@ from them, which the build does.
     field_cutin_data.py dump extract/b2_us/files res/field/cutins
     field_cutin_data.py pack res/field/cutins FILES BITMAPS
 
-<n>.json is effect n of fld3d_ci.c (FLD3DCI_* in field_event.h, such as FIELD_3D_CUTIN_POKEMON_SPRITE, 3): the field move's
+<effect>.json is an effect of fld3d_ci.c, named after its FIELD_3D_CUTIN_* constant in generated/field_3d_cutins.txt
+(such as FIELD_3D_CUTIN_POKEMON_SPRITE, 3), in whose order the archives hold them: the field move's
 Pokémon sprite, the battle cut-ins and Alder's flight. Its scene (Field3DCiFile, which Field3DCutin_LoadG3DSceneTemplate
 builds the scene from) names its models and animations by their files of ARCID_FLD3D_CI_RESOURCES (a/1/1/6), null for
 none; its bitmap (Field3DCiBitmapEntry) is the graphics that EventField3DCiBitmapConv_Callback puts into the model's
@@ -19,7 +20,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.data.datajson import DataError, label, load, load_schema, write  # noqa: E402
+from tools.data.datajson import DataError, label, listed_files, load, load_schema, write  # noqa: E402
+from tools.data.gen_constants import ordered_files  # noqa: E402
 from tools.data.narc import read_narc, write_narc  # noqa: E402
 
 FILES, BITMAPS = "a/1/1/8", "a/2/6/8"
@@ -92,16 +94,16 @@ def dump(files: Path, output: Path):
     scenes = read_narc((files / FILES).read_bytes())
     bitmaps = read_narc((files / BITMAPS).read_bytes())
     check(len(scenes) == len(bitmaps), "the effects' files and bitmaps have different counts")
-    for i, (scene, bitmap) in enumerate(zip(scenes, bitmaps)):
-        write(output / f"{i}.json", cutin_json(scene, bitmap))
+    paths = ordered_files("field_3d_cutins", "FIELD_3D_CUTIN_", output, ".json")
+    for path, scene, bitmap in zip(paths, scenes, bitmaps):
+        write(path, cutin_json(scene, bitmap))
     print(f"wrote {len(scenes)} effects to {output}")
 
 
 def pack(root: Path, outputs: list[Path]):
     schema = load_schema(root / "cutin.schema.json")
     scenes, bitmaps = [], []
-    while (root / f"{len(scenes)}.json").exists():
-        path = root / f"{len(scenes)}.json"
+    for path in listed_files("field_3d_cutins", "FIELD_3D_CUTIN_", root):
         scene, bitmap = cutin_bytes(load(path, schema), label(path))
         scenes.append(scene)
         bitmaps.append(bitmap)

@@ -921,8 +921,10 @@ The field's other tables are a JSON file per archive, each with a schema beside 
   `tools/data/lens_flare_data.py` packs: the zone transitions that show a lens flare in sunny weather, each with the
   effect set of each season and time of day, a row of `LENS_FLARE_IDS` (`field/effect/effect_go_out_effect.c` and
   `field/effect/effect_go_out_effect_data.c`).
-- `res/field/cutins/<n>.json` is the field's 3D cut-in effect n (`field/encounter/encounter_field_3d_cutin.c`, `FLD3DCI_*` in `field_event.h`): the
-  field move's Pokémon sprite, the battle cut-ins and Alder's flight. Each is its scene (`a/1/1/8`,
+- `res/field/cutins/<effect>.json` is a field 3D cut-in effect (`field/encounter/encounter_field_3d_cutin.c`), named
+  after its `FIELD_3D_CUTIN_*` constant in `generated/field_3d_cutins.txt`, in whose order the archives hold them, after
+  what plays it: the field move's Pokémon sprite, the battle cut-ins by trainer class, the key items, badges and medals
+  the player is shown, flying, and the scenes of the scripts. Each is its scene (`a/1/1/8`,
   `ARCID_FLD3D_CI_FILE`): its particle resource and the delays of its emitters, its two actors' models and animations,
   files of `ARCID_FLD3D_CI_RESOURCES` (`a/1/1/6`, null for none), and its sound and fade lists' slot; and its bitmaps
   (`a/2/6/8`, `ARCID_FLD3D_CI_BITMAP`), the graphics that it converts into the textures and palettes of its model,

@@ -79,7 +79,7 @@ L_008E:
     DebugPrint 5
     BGMWait
     BGMChangeMap
-    PlayFieldEffect 33
+    PlayFieldEffect FIELD_3D_CUTIN_MELOETTA_RELIC_SONG
     ActorCommandExec 251, CasteliaCity22_Movement_Meloetta_Npc251_4
     ActorCommandWait
     VMStackPush 0x8023

@@ -89,11 +89,11 @@ L_0102:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0144
-    PlayFieldEffect 10
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_WAVE_MALE
     VMJump L_0148
 
 L_0144:
-    PlayFieldEffect 62
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_WAVE_FEMALE
 
 L_0148:
     MEWait

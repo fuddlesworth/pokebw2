@@ -197,7 +197,7 @@ L_0283:
 
 L_0296:
     MEPlay SEQ_ME_KEYITEM
-    PlayFieldEffect 54
+    PlayFieldEffect FIELD_3D_CUTIN_MYSTERY_GIFT_KEY_ITEM
     SystemMessage 0x8025, 0
     MEWait
     VMJump L_02F6

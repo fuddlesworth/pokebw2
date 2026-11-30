@@ -98,7 +98,7 @@ L_0143:
     // "Kyurem, come![f000]븁\u0000"
     ActorMessage MSGFILE_SCRIPT, GiantChasm6_Text_KyuremCome, 0, 0, 0
     MessageWindowCloseAll
-    PlayFieldEffect 109
+    PlayFieldEffect FIELD_3D_CUTIN_KYUREM_BLIZZARD_ARRIVAL
     ActorSetGPosition 2, 14, 0, 16, 1
     ActorSetGPosition 0, 18, 0, 16, 1
     FadeEx 12, 16, 0, 1
@@ -156,11 +156,11 @@ L_0262:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_028F
-    PlayFieldEffect 107
+    PlayFieldEffect FIELD_3D_CUTIN_ZEKROM_FUSION_BOLT
     VMJump L_0293
 
 L_028F:
-    PlayFieldEffect 108
+    PlayFieldEffect FIELD_3D_CUTIN_RESHIRAM_FUSION_FLARE
 
 L_0293:
     PlayGC6Model 1
@@ -266,11 +266,11 @@ L_03B3:
     VMStackPushConst 23
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_046C
-    PlayFieldEffect 110
+    PlayFieldEffect FIELD_3D_CUTIN_KYUREM_FUSE_ZEKROM
     VMJump L_0470
 
 L_046C:
-    PlayFieldEffect 111
+    PlayFieldEffect FIELD_3D_CUTIN_KYUREM_FUSE_RESHIRAM
 
 L_0470:
     FadeOutBlackQ

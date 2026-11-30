@@ -1,6 +1,7 @@
 // Macros for the field scripts, written by tools/script/field_script.py inc
 
 #include "constants/abilities.h"
+#include "constants/field_3d_cutins.h"
 #include "constants/field_script.h"
 #include "constants/flags.h"
 #include "constants/items.h"

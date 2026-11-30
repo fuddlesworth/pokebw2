@@ -122,11 +122,11 @@ L_015C:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_019E
-    PlayFieldEffect 8
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_JET_MALE
     VMJump L_01A2
 
 L_019E:
-    PlayFieldEffect 60
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_JET_FEMALE
 
 L_01A2:
     MEWait

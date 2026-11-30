@@ -253,11 +253,11 @@ L_039A:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_03DB
-    PlayFieldEffect 6
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_BOLT_MALE
     VMJump L_03DF
 
 L_03DB:
-    PlayFieldEffect 58
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_BOLT_FEMALE
 
 L_03DF:
     MEWait

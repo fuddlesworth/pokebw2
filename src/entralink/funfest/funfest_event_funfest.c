@@ -401,7 +401,8 @@ static GameEventReturnCode EventFunfestMissionMenu_Callback(GameEvent *event, u3
 
     switch (*state) {
     case MENU_STEP_EFFECT:
-        GameEvent_ChainNext(event, EventFieldEffect_Create(work->gsys, Field_Get3DCi(work->field), 0x69));
+        GameEvent_ChainNext(
+            event, EventFieldEffect_Create(work->gsys, Field_Get3DCi(work->field), FIELD_3D_CUTIN_FUNFEST_MISSION));
         (*state)++;
         break;
     case MENU_STEP_MESSAGE:

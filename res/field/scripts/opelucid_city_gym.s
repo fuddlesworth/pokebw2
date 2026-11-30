@@ -498,11 +498,11 @@ L_0672:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_06B3
-    PlayFieldEffect 9
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_LEGEND_MALE
     VMJump L_06B7
 
 L_06B3:
-    PlayFieldEffect 61
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_LEGEND_FEMALE
 
 L_06B7:
     MEWait

@@ -2,6 +2,7 @@
 #define POKEBW2_SYSTEM_GAME_GAME_FIELD_EVENT_H
 
 #include "types.h"
+#include "constants/field_3d_cutins.h"
 #include "gfl/task/task_proc_system.h"
 #include "struct_decls.h"
 #include "system/game/game_event.h"
@@ -107,17 +108,7 @@ GameEvent *EventTeleportEffect_Create(GameEvent *event, GameSystem *gsys, Field 
 void PlaceName_OnZoneChange(PlaceName *placeName, s32 zoneId);
 void PlaceName_Cancel(PlaceName *placeName);
 void PlaceName_ShowForZone(PlaceName *placeName, u32 zoneId);
-// The field effect of an ID, such as flying off and landing, or NULL. An ID is the effect's file in archive 0x76; the
-// ones the code names are the Pokémon sprite of a field move, the player's flight off and landing, by the player's
-// sex, and Alder's flight
-enum {
-    FIELD_3D_CUTIN_POKEMON_SPRITE = 3,
-    FIELD_3D_CUTIN_FLY_OUT_MALE = 11,
-    FIELD_3D_CUTIN_FLY_IN_MALE = 12,
-    FIELD_3D_CUTIN_ALDER_FLY = 30,
-    FIELD_3D_CUTIN_FLY_OUT_FEMALE = 31,
-    FIELD_3D_CUTIN_FLY_IN_FEMALE = 32,
-};
+// The field effect of an ID (FIELD_3D_CUTIN_*), such as flying off and landing, or NULL
 GameEvent *EventFieldEffect_Create(GameSystem *gsys, Field3DCutin *ci, u8 effectId);
 // The fade out of the field before flying
 GameEvent *EventGameTransition_CreateFadeOutEvent(GameSystem *gsys, Field *field, u32 type, u32 skipWait);

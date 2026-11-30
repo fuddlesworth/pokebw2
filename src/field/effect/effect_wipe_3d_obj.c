@@ -3,6 +3,8 @@
 // play a field effect. The name is the ROM's string
 #include "types.h"
 #include "constants/arc.h"
+#include "constants/field_3d_cutins.h"
+#include "constants/items.h"
 #include "field/effect/effect_encounter_effect.h"
 #include "field/effect/effect_wipe_3d_obj.h"
 #include "field/map/map.h"
@@ -23,17 +25,17 @@ struct FieldFlashG3D {
 
 // The scripts' ID of a field effect and the field effect it starts
 typedef struct {
-    u16 scriptId;
+    u16 itemId;
     u16 effectId;
 } FieldEffectScriptEntry;
 
 static const FieldEffectScriptEntry FIELD_EFFECT_SCRIPT_ENTRIES[31] = {
-    { 0x268, 0x0 },  { 0x269, 0x27 }, { 0x26e, 0x28 }, { 0x1d2, 0x29 }, { 0x1b5, 0x1 },  { 0x1ba, 0x2a },
-    { 0x1bf, 0x2b }, { 0x1c2, 0x2c }, { 0x1d1, 0x2d }, { 0x1d7, 0x2e }, { 0x26d, 0x41 }, { 0x272, 0x30 },
-    { 0x242, 0x31 }, { 0x26f, 0x32 }, { 0x270, 0x33 }, { 0x271, 0x34 }, { 0x243, 0x35 }, { 0x273, 0x45 },
-    { 0x276, 0x46 }, { 0x277, 0x47 }, { 0x278, 0x48 }, { 0x279, 0x49 }, { 0x27a, 0x4a }, { 0x27b, 0x4b },
-    { 0x274, 0x4c }, { 0x275, 0x4d }, { 0x27c, 0x41 }, { 0x27d, 0x30 }, { 0x1c5, 0x70 }, { 0x1ca, 0x71 },
-    { 0x27e, 0x72 },
+    { ITEM_LIGHT_STONE, FIELD_3D_CUTIN_ITEM_LIGHT_STONE },  { ITEM_DARK_STONE, FIELD_3D_CUTIN_ITEM_DARK_STONE }, { ITEM_UNUSED_622, FIELD_3D_CUTIN_ITEM_UNUSED_622 }, { ITEM_GRACIDEA, FIELD_3D_CUTIN_ITEM_GRACIDEA }, { ITEM_PAL_PAD, FIELD_3D_CUTIN_ITEM_PAL_PAD },  { ITEM_TOWN_MAP, FIELD_3D_CUTIN_ITEM_TOWN_MAP },
+    { ITEM_SUPER_ROD, FIELD_3D_CUTIN_ITEM_SUPER_ROD }, { ITEM_BICYCLE, FIELD_3D_CUTIN_ITEM_BICYCLE }, { ITEM_VS_RECORDER, FIELD_3D_CUTIN_ITEM_VS_RECORDER }, { ITEM_DOWSING_MCHN, FIELD_3D_CUTIN_ITEM_DOWSING_MCHN }, { ITEM_XTRANSCEIVER_MALE, FIELD_3D_CUTIN_ITEM_XTRANSCEIVER_MALE }, { ITEM_XTRANSCEIVER_FEMALE, FIELD_3D_CUTIN_ITEM_XTRANSCEIVER_FEMALE },
+    { ITEM_PROP_CASE, FIELD_3D_CUTIN_ITEM_PROP_CASE }, { ITEM_GRAM_1, FIELD_3D_CUTIN_ITEM_GRAM_1 }, { ITEM_GRAM_2, FIELD_3D_CUTIN_ITEM_GRAM_2 }, { ITEM_GRAM_3, FIELD_3D_CUTIN_ITEM_GRAM_3 }, { ITEM_DRAGON_SKULL, FIELD_3D_CUTIN_ITEM_DRAGON_SKULL }, { ITEM_MEDAL_BOX, FIELD_3D_CUTIN_ITEM_MEDAL_BOX },
+    { ITEM_PERMIT, FIELD_3D_CUTIN_ITEM_PERMIT }, { ITEM_OVAL_CHARM, FIELD_3D_CUTIN_ITEM_OVAL_CHARM }, { ITEM_SHINY_CHARM, FIELD_3D_CUTIN_ITEM_SHINY_CHARM }, { ITEM_PLASMA_CARD, FIELD_3D_CUTIN_ITEM_PLASMA_CARD }, { ITEM_GRUBBY_HANKY, FIELD_3D_CUTIN_ITEM_GRUBBY_HANKY }, { ITEM_COLRESS_MCHN, FIELD_3D_CUTIN_ITEM_COLRESS_MCHN },
+    { ITEM_DNA_SPLICERS_FUSE, FIELD_3D_CUTIN_ITEM_DNA_SPLICERS_FUSE }, { ITEM_DNA_SPLICERS_SEPARATE, FIELD_3D_CUTIN_ITEM_DNA_SPLICERS_SEPARATE }, { ITEM_DROPPED_ITEM_MALE, FIELD_3D_CUTIN_ITEM_XTRANSCEIVER_MALE }, { ITEM_DROPPED_ITEM_FEMALE, FIELD_3D_CUTIN_ITEM_XTRANSCEIVER_FEMALE }, { ITEM_LUNAR_WING, FIELD_3D_CUTIN_ITEM_LUNAR_WING }, { ITEM_MAGMA_STONE, FIELD_3D_CUTIN_ITEM_MAGMA_STONE },
+    { ITEM_REVEAL_GLASS, FIELD_3D_CUTIN_ITEM_REVEAL_GLASS },
 };
 
 FieldFlashG3D *FieldFlashG3D_Create(HeapID heapId) {
@@ -120,13 +122,13 @@ BOOL ScriptCommand_FieldWipe3dobj_PlayAlderFlyEffect(VM *vm, FieldScriptEnv *env
 BOOL ScriptCommand_FieldWipe3dobj_FieldEffect(VM *vm, FieldScriptEnv *env) {
     GameSystem *gsys = FieldScriptEnv_GetGameSystem(env);
     void *g3dCutin = Field_Get3DCi(GSYS_GetField(gsys));
-    u16 scriptId = ScriptReadAny(vm, env);
+    u16 itemId = ScriptReadAny(vm, env);
     BOOL found = FALSE;
     u16 effectId;
     u32 i;
 
     for (i = 0; i < 31; i++) {
-        if (scriptId == FIELD_EFFECT_SCRIPT_ENTRIES[i].scriptId) {
+        if (itemId == FIELD_EFFECT_SCRIPT_ENTRIES[i].itemId) {
             found = TRUE;
             effectId = FIELD_EFFECT_SCRIPT_ENTRIES[i].effectId;
             break;

@@ -3239,6 +3239,9 @@
    "overlay": 36,
    "args": [
     "any"
+   ],
+   "meanings": [
+    "field_effect"
    ]
   },
   "412": {
@@ -4233,6 +4236,9 @@
    "overlay": 36,
    "args": [
     "any"
+   ],
+   "meanings": [
+    "item"
    ]
   },
   "558": {

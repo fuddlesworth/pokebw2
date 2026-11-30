@@ -262,11 +262,11 @@ L_03EE:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0430
-    PlayFieldEffect 2
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_BASIC_MALE
     VMJump L_0434
 
 L_0430:
-    PlayFieldEffect 55
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_BASIC_FEMALE
 
 L_0434:
     MEWait

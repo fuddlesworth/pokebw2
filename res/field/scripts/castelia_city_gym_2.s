@@ -165,11 +165,11 @@ L_01E2:
     VMStackPushConst 0
     VMStackCmp CMP_EQ
     VMJumpIf CMP_STACK, L_0224
-    PlayFieldEffect 5
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_INSECT_MALE
     VMJump L_0228
 
 L_0224:
-    PlayFieldEffect 57
+    PlayFieldEffect FIELD_3D_CUTIN_BADGE_INSECT_FEMALE
 
 L_0228:
     MEWait

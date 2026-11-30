@@ -150,7 +150,7 @@ L_0227:
     HideActor2
     ActorDelete 251
     ActorNew 15, 13, 1, 251, 373, 0
-    PlayFieldEffect 115
+    PlayFieldEffect FIELD_3D_CUTIN_KELDEO_RESOLUTE_FORM
     PVPlay 647, 1
     FadeEx 12, 16, 0, 4
     FadeExWait

@@ -46,6 +46,7 @@ CONSTANTS = {
     "trainer": ("constants/trainers.h", "TRAINER_"),
     "zone": ("constants/zones.h", "ZONE_"),
     "trade": ("constants/trades.h", "TRADE_"),
+    "field_effect": ("constants/field_3d_cutins.h", "FIELD_3D_CUTIN_"),
     # Not a command argument: the actions of movement data
     "movement": ("constants/movements.h", "MOVEMENT_"),
     "flag": ("constants/flags.h", "EVENT_FLAG_"),
