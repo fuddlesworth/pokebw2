@@ -393,11 +393,13 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, 
 
     switch (*state) {
     case WIFI_TIMING1_SEND:
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x10, 0x24);
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_START,
+                                 WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH);
         (*state)++;
         break;
     case WIFI_TIMING1_WAIT:
-        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x10, 0x24)) {
+        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_START,
+                                       WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH)) {
             (*state)++;
         }
         break;
@@ -409,11 +411,13 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, 
         (*state)++;
         break;
     case WIFI_TIMING2_SEND:
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x11, 0x24);
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_LINKED,
+                                 WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH);
         (*state)++;
         break;
     case WIFI_TIMING2_WAIT:
-        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x11, 0x24)) {
+        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_LINKED,
+                                       WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH)) {
             (*state)++;
         }
         break;
@@ -428,11 +432,13 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, 
         }
         break;
     case WIFI_TIMING3_SEND:
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x12, 0x24);
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_PARTIES_TAKEN,
+                                 WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH);
         (*state)++;
         break;
     case WIFI_TIMING3_WAIT:
-        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x12, 0x24)) {
+        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_PARTIES_TAKEN,
+                                       WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH)) {
             (*state)++;
         }
         break;
@@ -445,11 +451,13 @@ static BOOL WifiBattleMatchExchange_MainWifi(WifiBattleMatchExchangeWork *work, 
         (*state)++;
         break;
     case WIFI_TIMING4_SEND:
-        NetHandle_SendTimingPair(NetHandle_GetOwn(), 0x13, 0x24);
+        NetHandle_SendTimingPair(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_UNLINKED,
+                                 WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH);
         (*state)++;
         break;
     case WIFI_TIMING4_WAIT:
-        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), 0x13, 0x24)) {
+        if (NetHandle_IsTimingPairRecv(NetHandle_GetOwn(), WIFI_BATTLE_MATCH_SYNC_EXCHANGE_UNLINKED,
+                                       WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH)) {
             return TRUE;
         }
         break;

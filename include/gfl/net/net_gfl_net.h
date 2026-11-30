@@ -117,12 +117,17 @@ enum {
 
 // The statuses that NetState_WifiConnecting tells apart from a device's update: the match is connected, it has
 // ended, it has failed, and 1007 while the connection is ready and nothing has happened yet. Any other value of 10
-// or more, such as the Wi-Fi device's 1003, 1004, 1006 and 1008, is a failure too, and a negative value is an
-// error. The Wi-Fi device (dwc_rap.c, an overlay) keeps the same numbers in its errorCode
+// or more is a failure too, such as the Wi-Fi device's ended and ending connection and its fatal error, and a
+// negative value is an error. The Wi-Fi device (dwc_rap.c, an overlay) keeps the same numbers in its errorCode;
+// 1005 has no producer, and the 1008 and later that its errors are recorded with are still unnamed
 enum {
     GFL_NET_DEVICE_STATUS_CONNECTED = 1000,
     GFL_NET_DEVICE_STATUS_MATCH_ENDED = 1001,
     GFL_NET_DEVICE_STATUS_MATCH_FAILED = 1002,
+    GFL_NET_DEVICE_STATUS_ENDED = 1003,
+    GFL_NET_DEVICE_STATUS_ENDING = 1004,
+    // The Wi-Fi device's error is fatal
+    GFL_NET_DEVICE_STATUS_FATAL = 1006,
     GFL_NET_DEVICE_STATUS_READY = 1007,
 };
 

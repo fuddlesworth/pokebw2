@@ -8,6 +8,9 @@
 #include "struct_decls.h"
 #include "wifi/battle_match/battle_match_link.h"
 
+// The high number every sync of the Wi-Fi battles pairs with its own
+#define WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH 36
+
 enum {
     WIFI_BATTLE_MATCH_SYNC_REPORT_SESSION = 1,
     WIFI_BATTLE_MATCH_SYNC_REPORT_INTENTION = 2,
@@ -15,6 +18,11 @@ enum {
     WIFI_BATTLE_MATCH_SYNC_REPORT_START = 4,
     WIFI_BATTLE_MATCH_SYNC_REPORT_END = 5,
     WIFI_BATTLE_MATCH_SYNC_MATCH_NEGOTIATED = 15,
+    // The party exchange: before the link is made, once it is, once the parties are taken and once it is gone
+    WIFI_BATTLE_MATCH_SYNC_EXCHANGE_START = 16,
+    WIFI_BATTLE_MATCH_SYNC_EXCHANGE_LINKED = 17,
+    WIFI_BATTLE_MATCH_SYNC_EXCHANGE_PARTIES_TAKEN = 18,
+    WIFI_BATTLE_MATCH_SYNC_EXCHANGE_UNLINKED = 19,
     WIFI_BATTLE_MATCH_SYNC_CONNECTED_PLAYERS = 20,
     WIFI_BATTLE_MATCH_SYNC_VALIDATED_PLAYERS = 21,
     WIFI_BATTLE_MATCH_SYNC_MATCH_READY = 22,

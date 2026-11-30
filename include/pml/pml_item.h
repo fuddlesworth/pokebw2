@@ -105,6 +105,9 @@ struct ItemData {
 // ITEM_PARAM_KIND categories used by the bag
 enum {
     ITEM_KIND_HELD_EFFECT = 1,
+    // X items, Dire Hit, Guard Spec. and the Poke Doll. 0 and 2 (the evolution stones, fossils, flutes, repels and
+    // valuables) the bag doesn't tell apart
+    ITEM_KIND_BATTLE = 3,
     ITEM_KIND_BALL = 4,
     ITEM_KIND_MAIL = 5,
 };

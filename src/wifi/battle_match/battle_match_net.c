@@ -63,7 +63,11 @@ enum {
     WIFI_BATTLE_MATCH_GDB_ERROR_UNKNOWN_ERROR = 17,
     WIFI_BATTLE_MATCH_GDB_ERROR_ALREADY_INITIALIZED = 18,
     WIFI_BATTLE_MATCH_GDB_ERROR_NOT_INITIALIZED = 19,
+    // The client is in a request ("in async process") or cancelling one ("in cancel process"), Gdb's 0x14 and
+    // 0x17. 21 has no producer
+    WIFI_BATTLE_MATCH_GDB_ERROR_BUSY = 20,
     WIFI_BATTLE_MATCH_GDB_ERROR_DWC_ERROR = 22,
+    WIFI_BATTLE_MATCH_GDB_ERROR_CANCELING = 23,
 };
 
 enum {
@@ -101,8 +105,6 @@ enum {
 enum {
     WIFI_BATTLE_MATCH_NET_ERROR_END_CONNECTION = 2,
 };
-
-#define WIFI_BATTLE_MATCH_SYNC_TIMING_HIGH 36
 
 #define WIFI_BATTLE_MATCH_GAMESPY_GAME_ID 2911
 

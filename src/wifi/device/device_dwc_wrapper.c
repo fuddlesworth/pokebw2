@@ -288,7 +288,7 @@ static u32 DWCWrapper_UpdateLogin(void) {
             if (!DWC_UpdateServersAsync(NULL, DWCWrapper_UpdateServersCallback, _dWork->userData,
                                         DWCWrapper_FriendStatusCallback, &_dWork, DWCWrapper_DeleteFriendCallback,
                                         &_dWork)) {
-                NetState_RecordError(0, 0, 0, 0x3ee);
+                NetState_RecordError(0, 0, 0, GFL_NET_DEVICE_STATUS_FATAL);
             } else {
                 DWC_SetBuddyFriendCallback(DWCWrapper_BuddyCallback, NULL);
                 DWC_ProcessFriendsMatch();
@@ -304,8 +304,8 @@ static u32 DWCWrapper_UpdateLogin(void) {
         break;
     case DWC_WRAPPER_STATE_READY:
         DWC_ProcessFriendsMatch();
-        _dWork->errorCode = 0x3ef;
-        return 0x3ef;
+        _dWork->errorCode = GFL_NET_DEVICE_STATUS_READY;
+        return GFL_NET_DEVICE_STATUS_READY;
     }
     return DWCWrapper_HandleError();
 }
@@ -391,7 +391,7 @@ BOOL DWCWrapper_StartMatchQuery(const char *query, int numEntry, DWCEvalPlayerCa
     DWC_SetUserRecvTimeoutCallback(DWCWrapper_TimeoutCallback, 0);
     _dWork->sending = 0;
     _dWork->connectArmed = 1;
-    _dWork->errorCode = 0x3ef;
+    _dWork->errorCode = GFL_NET_DEVICE_STATUS_READY;
     return TRUE;
 }
 // clang-format on
@@ -438,21 +438,21 @@ int DWCWrapper_Process(int cancelMatch) {
         }
         _dWork->vctReady = 0;
         DWCWrapper_SetState(DWC_WRAPPER_STATE_CONNECTED_IDLE);
-        _dWork->errorCode = 1000;
-        return 1000;
+        _dWork->errorCode = GFL_NET_DEVICE_STATUS_CONNECTED;
+        return GFL_NET_DEVICE_STATUS_CONNECTED;
     }
     case DWC_WRAPPER_STATE_MATCH_ENDED:
         DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         _dWork->sending = 0;
         _dWork->lastNetId = -1;
-        _dWork->errorCode = 0x3e9;
-        return 0x3e9;
+        _dWork->errorCode = GFL_NET_DEVICE_STATUS_MATCH_ENDED;
+        return GFL_NET_DEVICE_STATUS_MATCH_ENDED;
     case DWC_WRAPPER_STATE_MATCH_FAILED_END:
         DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
         _dWork->sending = 0;
         _dWork->lastNetId = -1;
-        _dWork->errorCode = 0x3ea;
-        return 0x3ea;
+        _dWork->errorCode = GFL_NET_DEVICE_STATUS_MATCH_FAILED;
+        return GFL_NET_DEVICE_STATUS_MATCH_FAILED;
     case DWC_WRAPPER_STATE_ERROR:
         return DWCWrapper_HandleError();
     case DWC_WRAPPER_STATE_CLOSED:
@@ -465,8 +465,8 @@ int DWCWrapper_Process(int cancelMatch) {
     case DWC_WRAPPER_STATE_READY:
         result = DWCWrapper_Update();
         if (result == 0) {
-            _dWork->errorCode = 0x3ef;
-            return 0x3ef;
+            _dWork->errorCode = GFL_NET_DEVICE_STATUS_READY;
+            return GFL_NET_DEVICE_STATUS_READY;
         }
         return result;
     }
@@ -796,7 +796,7 @@ static u32 DWCWrapper_HandleError(void) {
         break;
     }
     if (_dWork->forceFatalError != 0) {
-        result = 0x3ee;
+        result = GFL_NET_DEVICE_STATUS_FATAL;
         NetState_RecordError(code, type, error, result);
     } else if (_dWork->state == DWC_WRAPPER_STATE_ENDED) {
         result = 0x3f0;
@@ -857,9 +857,9 @@ static u32 DWCWrapper_Update(void) {
         if (result != 0) {
             return result;
         }
-        return 0x3eb;
+        return GFL_NET_DEVICE_STATUS_ENDED;
     } else if (_dWork->state == DWC_WRAPPER_STATE_ENDING) {
-        return 0x3ec;
+        return GFL_NET_DEVICE_STATUS_ENDING;
     } else if (_dWork->state == DWC_WRAPPER_STATE_CONNECTED || _dWork->state == DWC_WRAPPER_STATE_CONNECTED_IDLE) {
         for (i = 0; i < _dWork->maxPlayers; i++) {
             if (_dWork->idleFrames[i]++ >= 240 && _dWork->sending == 0 && DWCWrapper_SendIdlePing(i)) {
@@ -1122,7 +1122,7 @@ BOOL DWCWrapper_ResetToReady(void) {
     if (_dWork->state == DWC_WRAPPER_STATE_ENDING || _dWork->state == DWC_WRAPPER_STATE_ENDED ||
         _dWork->state == DWC_WRAPPER_STATE_SERVER_ERROR || _dWork->state == DWC_WRAPPER_STATE_READY) {
         DWCWrapper_SetState(DWC_WRAPPER_STATE_READY);
-        _dWork->errorCode = 0x3ef;
+        _dWork->errorCode = GFL_NET_DEVICE_STATUS_READY;
         _dWork->lastNetId = -1;
         return TRUE;
     }

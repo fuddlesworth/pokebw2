@@ -79,7 +79,7 @@ void DWCWrapperCommon_EndSubHeap(void) {
 
     if (pDwcWrapperWork->subCount != 0) {
         // Blocks of the second heap are still allocated
-        NetState_RecordError(0, 0, 0, 0x3ee);
+        NetState_RecordError(0, 0, 0, GFL_NET_DEVICE_STATUS_FATAL);
         pDwcWrapperWork->destroySub = TRUE;
     } else {
         DWCWrapperCommon_DestroySubHeap();
@@ -121,7 +121,7 @@ void *DWCWrapperCommon_Alloc(DWCAllocType name, u32 size, int align) {
 
     if (ptr == NULL) {
         AssertFailErrorDisplay();
-        NetState_RecordError(0, 0, 0, 0x3ee);
+        NetState_RecordError(0, 0, 0, GFL_NET_DEVICE_STATUS_FATAL);
         return NULL;
     }
     return ptr;
@@ -138,7 +138,7 @@ void DWCWrapperCommon_Free(DWCAllocType name, void *ptr, u32 size) {
                 OS_RestoreInterrupts(mask);
                 pDwcWrapperWork->subCount--;
             } else {
-                NetState_RecordError(0, 0, 0, 0x3ee);
+                NetState_RecordError(0, 0, 0, GFL_NET_DEVICE_STATUS_FATAL);
             }
         } else {
             mask = OS_DisableInterrupts();
@@ -261,7 +261,7 @@ int DWCWrapperCommon_CheckError(u32 hasSession, u32 keepError) {
             GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
             return DWC_WRAPPER_RESULT_FAILED;
         }
-        if (type == 0x3ee || type == 0x3f7 || type == 0x3f5) {
+        if (type == GFL_NET_DEVICE_STATUS_FATAL || type == 0x3f7 || type == 0x3f5) {
             GFL_NetErrorMarkShown();
             GFL_NetErrorRecordWifi(WifiError_Text_CommunicationErrorHaveBeen_2);
             return DWC_WRAPPER_RESULT_FAILED;

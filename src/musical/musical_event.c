@@ -22,6 +22,7 @@
 #include "musical/musical_program.h"
 #include "musical/musical_stage_system.h"
 #include "nitro/rtc.h"
+#include "pml/pml_pokemon_friendship.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/game/game_data.h"
 #include "system/game/game_event.h"
@@ -639,7 +640,7 @@ static void MusicalEvent_RecordShow(MusicalEventWork *work) {
     }
     MusicalItemData_Free(items);
     zoneId = GameData_GetPlayerState(work->gameData)->zoneId;
-    FriendshipManagerCalculation(work->pkm, 6, zoneId, HEAPID_GAME_EVENT);
+    FriendshipManagerCalculation(work->pkm, FRIENDSHIP_REASON_MUSICAL, zoneId, HEAPID_GAME_EVENT);
     records = GameData_GetRecords(work->gameData);
     if (work->online == FALSE) {
         RecordAddOne(records, 0x72);

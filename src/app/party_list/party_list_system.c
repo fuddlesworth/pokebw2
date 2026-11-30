@@ -33,6 +33,7 @@
 #include "nitro/hw.h"
 #include "pml/pml_evolution.h"
 #include "pml/pml_item.h"
+#include "pml/pml_pokemon_friendship.h"
 #include "pml/pml_pokemon_icon.h"
 #include "pml/pml_pokemon_party.h"
 #include "pml/pml_pokemon_regulation.h"
@@ -3029,7 +3030,7 @@ static void PokemonList_SetMove(PokemonListWork *work, PartyPkm *pkm, u8 slot) {
 }
 
 static void PokemonList_RaiseFriendship(PokemonListWork *work, PartyPkm *pkm) {
-    FriendshipManagerCalculation(pkm, 7, work->param->zoneId, work->heapId);
+    FriendshipManagerCalculation(pkm, FRIENDSHIP_REASON_LEARN_MOVE, work->param->zoneId, work->heapId);
 }
 
 // Gives a Pokémon an item from the bag, putting the item it held back in the bag

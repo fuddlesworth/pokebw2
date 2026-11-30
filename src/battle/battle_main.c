@@ -36,6 +36,7 @@
 #include "gfl/text/text_string_buffer.h"
 #include "nitro/hw.h"
 #include "pml/pml_chatot_voice.h"
+#include "pml/pml_pokemon_friendship.h"
 #include "pml/pml_pokemon_party.h"
 #include "system/battle/battle_setup.h"
 #include "system/game/game_config.h"
@@ -2488,7 +2489,7 @@ void SkipExitBGMFadeOut(BattleMainModule *mainModule) {
 
 void ChangeFriendshipWhenFainted(BattleMainModule *mainModule, BattleMon *mon, BOOL reason) {
     if (mainModule->setup->battleType <= BTL_TYPE_TRAINER && mainModule->setup->fieldSituation.recordPlay == 0) {
-        ChangeFriendship(mainModule, mon, reason ? 5 : 4);
+        ChangeFriendship(mainModule, mon, reason ? FRIENDSHIP_REASON_FAINT_LEVEL_GAP : FRIENDSHIP_REASON_FAINT);
     }
 }
 
@@ -3408,7 +3409,7 @@ BOOL IsBagEnabled(BattleMainModule *mainModule) {
 }
 
 void NotifyMonLevelUp(BattleMainModule *mainModule, BattleMon *mon) {
-    ChangeFriendship(mainModule, mon, 0);
+    ChangeFriendship(mainModule, mon, FRIENDSHIP_REASON_LEVEL_UP);
     BattleServer_SendNicknameBeacon(mainModule->server, mon);
 }
 

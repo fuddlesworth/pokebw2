@@ -1518,7 +1518,7 @@ BOOL ScriptCommand_JoinAvenue_SetOwnValue(VM *vm, FieldScriptEnv *env) {
         JoinAvenueInfo_SetParam(info, value + JOIN_AVENUE_INFO_UNLOCK_PENDING_1 - 1, 0);
         JoinAvenueInfo_SetParam(info, value + JOIN_AVENUE_INFO_UNLOCKED_1 - 1, 1);
         break;
-    case 22:
+    case JOIN_AVENUE_OWN_UNK_DC_13:
         JoinAvenueInfo_SetParam(info, JOIN_AVENUE_INFO_UNK_DC_13, value);
         break;
     case JOIN_AVENUE_OWN_ENTER_EVENT_MODE:
@@ -1590,7 +1590,7 @@ BOOL ScriptCommand_JoinAvenue_GetOwnValue(VM *vm, FieldScriptEnv *env) {
     case JOIN_AVENUE_OWN_UNLOCK:
         *var = JoinAvenueSystem_GetUnlock(sys, gameData);
         break;
-    case 22:
+    case JOIN_AVENUE_OWN_UNK_DC_13:
         *var = JoinAvenue_GetParam(info, JOIN_AVENUE_INFO_UNK_DC_13, 0);
         break;
     case JOIN_AVENUE_OWN_SHOP_KIND_5_UNLOCKED:
