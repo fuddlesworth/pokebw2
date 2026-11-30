@@ -186,14 +186,14 @@ static const u8 FIELD_MENU_SLOT_COORDINATES[FIELD_MENU_SLOT_COUNT][2] = {
 };
 
 // The message of each item's name
-static const u16 FIELD_MENU_NAME_MESSAGES[FIELD_MENU_ITEM_MAX] = { FieldMenu_Text_Empty_3, FieldMenu_Text_Pokemon,
-                                                                   FieldMenu_Text_Pokedex, FieldMenu_Text_Bag,
-                                                                   FieldMenu_Text_Empty_2, FieldMenu_Text_Save,
-                                                                   FieldMenu_Text_Options, FieldMenu_Text_Empty_5,
-                                                                   FieldMenu_Text_Retire };
+static const u16 FIELD_MENU_NAME_MESSAGES[FIELD_MENU_ITEM_COUNT] = { FieldMenu_Text_Empty_3, FieldMenu_Text_Pokemon,
+                                                                     FieldMenu_Text_Pokedex, FieldMenu_Text_Bag,
+                                                                     FieldMenu_Text_Empty_2, FieldMenu_Text_Save,
+                                                                     FieldMenu_Text_Options, FieldMenu_Text_Empty_5,
+                                                                     FieldMenu_Text_Retire };
 
 // The screen of each kind of menu
-static const u32 FIELD_MENU_SCREEN_FILES[FIELD_MENU_TYPE_MAX] = { 0x12, 0x14, 0x14, 0x13, 0x14, 0x14, 0x12 };
+static const u32 FIELD_MENU_SCREEN_FILES[FIELD_MENU_TYPE_COUNT] = { 0x12, 0x14, 0x14, 0x13, 0x14, 0x14, 0x12 };
 
 // The cursor's colors 0 and 1, each pulsing between a start and an end endpoint
 static const FieldMenuCursorColor sCursorColorEndpoints[2][2] = {
@@ -231,7 +231,7 @@ static const u32 FIELD_MENU_ICON_FILES[11][3] = {
 
 // The items of each kind of menu, the last one at the bottom button
 // clang-format off
-static const u32 FIELD_MENU_ITEMS[FIELD_MENU_TYPE_MAX][FIELD_MENU_SLOT_COUNT] = {
+static const u32 FIELD_MENU_ITEMS[FIELD_MENU_TYPE_COUNT][FIELD_MENU_SLOT_COUNT] = {
     [FIELD_MENU_TYPE_NORMAL] = {
         FIELD_MENU_ITEM_POKEMON, FIELD_MENU_ITEM_POKEDEX, FIELD_MENU_ITEM_BAG, FIELD_MENU_ITEM_TRAINER_CARD,
         FIELD_MENU_ITEM_SAVE, FIELD_MENU_ITEM_OPTIONS, FIELD_MENU_ITEM_RETURN,

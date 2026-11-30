@@ -41,7 +41,7 @@ enum {
     BATTLE_RECORDER_PROCID_BATTLE_VIDEO_SAVE,
     BATTLE_RECORDER_PROCID_MUSICAL_LOOK,
     BATTLE_RECORDER_PROCID_MUSICAL_SEND,
-    BATTLE_RECORDER_PROCID_MAX,
+    BATTLE_RECORDER_PROCID_COUNT,
 };
 
 // The slots of saved battle videos: the player's own, then the downloaded ones

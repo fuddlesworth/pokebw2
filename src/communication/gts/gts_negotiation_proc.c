@@ -106,7 +106,7 @@ enum {
 // The items of a yes/no menu
 enum {
     MENU_YES,
-    MENU_NUMBER,
+    MENU_COUNT,
 };
 
 typedef struct GtsNegotiationWork GtsNegotiationWork;
@@ -1066,7 +1066,7 @@ static void GtsNegotiation_StateWaitFriendConfirm(GtsNegotiationWork *work) {
             work->param->result = GTS_NEGOTIATION_RESULT_RENDEZVOUS;
             GtsNegotiation_ChangeState(work, GtsNegotiation_StateStartSearch, 1666);
             break;
-        case MENU_NUMBER:
+        case MENU_COUNT:
             GtsNegotiationDisplay_SetDim(work->disp, FALSE, GTS_NEGOTIATION_DIM_ALL);
             GtsNegotiationMessage_Print(work->msg, GtsNegotiation_Text_PleaseSelectWhoWish);
             if (!GCTX_HIDIsUsingTouch()) {
@@ -1457,7 +1457,7 @@ static void GtsNegotiation_StateWaitExitConfirm(GtsNegotiationWork *work) {
             work->timer = 0;
             GtsNegotiation_ChangeState(work, GtsNegotiation_StateWaitThenFadeOut, 2339);
             break;
-        case MENU_NUMBER:
+        case MENU_COUNT:
             if (!work->notEnoughPokemon) {
                 GtsNegotiationMessage_Print(work->msg, GtsNegotiation_Text_PleaseSelectHowTrade);
             } else {

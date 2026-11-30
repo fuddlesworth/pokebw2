@@ -636,7 +636,7 @@ static int Title_SubSequenceYesNoSelect(WorldTradeWork *work) {
         CellActor_SetVisible(work->promptDsActor, FALSE);
         WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, WT_MODE_LOGOUT);
         work->subprocessSequence = TITLE_SEQUENCE_END_DEMO;
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         BmpWindow_ClearFrame(work->talkWindow, 2);
         Title_ClearWindow(work->talkWindow);

@@ -37,7 +37,7 @@ enum {
     CARD_ACTION_SWAP = 0,
     CARD_ACTION_TRASH = 1,
     CARD_ACTION_BACK = 2,
-    CARD_ACTION_MAX = 3,
+    CARD_ACTION_COUNT = 3,
 };
 
 enum {
@@ -1310,7 +1310,7 @@ static void MysteryCardView_SequenceMenu(MysterySequence *seq, u32 *state, void 
         setup.messageIds[CARD_ACTION_SWAP] = 0x26;
         setup.messageIds[CARD_ACTION_TRASH] = 0x27;
         setup.messageIds[CARD_ACTION_BACK] = 0x28;
-        setup.count = CARD_ACTION_MAX;
+        setup.count = CARD_ACTION_COUNT;
         setup.bg = 0;
         setup.palette = 15;
         setup.framePalette = 13;
@@ -1414,7 +1414,7 @@ static void MysteryCardView_SequenceThrowAway(MysterySequence *seq, u32 *state, 
             setup.queue = view->setup.queue;
             setup.messageIds[MYSTERY_CONFIRM_YES] = 0x2d;
             setup.messageIds[MYSTERY_CONFIRM_NUMBER] = 0x2e;
-            setup.count = MYSTERY_CONFIRM_MAX;
+            setup.count = MYSTERY_CONFIRM_COUNT;
             setup.bg = 0;
             setup.palette = 15;
             setup.framePalette = 13;
@@ -1647,7 +1647,7 @@ static void MysteryCardView_SequenceExit(MysterySequence *seq, u32 *state, void 
             setup.queue = view->setup.queue;
             setup.messageIds[MYSTERY_CONFIRM_YES] = 0x2d;
             setup.messageIds[MYSTERY_CONFIRM_NUMBER] = 0x2e;
-            setup.count = MYSTERY_CONFIRM_MAX;
+            setup.count = MYSTERY_CONFIRM_COUNT;
             setup.bg = 0;
             setup.palette = 15;
             setup.framePalette = 13;

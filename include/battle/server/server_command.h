@@ -113,7 +113,7 @@ typedef enum {
     SC_NONE,
     // The room SCQUE_RESERVE_Position keeps for a command, with its size, which BattleServerCommandQueue_Read skips
     SC_RESERVE,
-    SC_MAX,
+    SC_COUNT,
 } BattleServerCommand;
 
 // What ends a message command's arguments

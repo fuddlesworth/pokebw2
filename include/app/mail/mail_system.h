@@ -17,7 +17,7 @@
 // Yes/No menu item positions.
 enum {
     MAIL_ANSWER_YES = 0,
-    MAIL_ANSWER_NUMBER = 1,
+    MAIL_ANSWER_COUNT = 1,
 };
 
 // Mail editor windows. The three sentence windows start at FIRST_SENTENCE.

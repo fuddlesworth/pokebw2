@@ -46,7 +46,7 @@ enum {
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PAGE_MODE,
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PAGE_POKEMON,
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PAGE_AREA,
-    BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PAGE_MAX,
+    BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PAGE_COUNT,
 };
 
 // The next page when the screen ends instead
@@ -57,24 +57,24 @@ enum {
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MODE,
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_POKEMON,
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_AREA,
-    BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX,
+    BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT,
 };
 
 // The menu's buttons
 enum {
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_RETURN,
     BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_SEARCH,
-    BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX,
+    BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_COUNT,
 };
 
 // The main screen's windows: a caption and the choice for each thing to search by
-#define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX (BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX * 2)
+#define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MSGWIN_MAX (BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT * 2)
 
 #define BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PRINT_COLOR 0x3da0
 
 typedef struct {
-    BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX];
-    BattleRecorderButton *button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX];
+    BattleRecorderMessageWindow *menuWindow[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT];
+    BattleRecorderButton *button[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_COUNT];
     ListMenuOption *listData;
     BattleRecorderList *p_list;
     BattleRecorderPokemonSearch *search;
@@ -159,13 +159,13 @@ static const BattleRecorderBattleVideoSearchButtonData sBattleRecorderBattleVide
 };
 
 static const BattleRecorderBattleVideoSearchButtonData
-    sBattleRecorderBattleVideoSearchMenuBtns[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX] = {
+    sBattleRecorderBattleVideoSearchMenuBtns[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_COUNT] = {
         { 32, 168, 0, 4 },
         { 128, 168, 1, 0x67 },
     };
 
 static const BattleRecorderBattleVideoSearchMessageWindowData
-    sBattleRecorderBattleVideoSearchMenuWins[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX] = {
+    sBattleRecorderBattleVideoSearchMenuWins[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT] = {
         { 7, 3, 17, 2, 0x64 },
         { 7, 8, 17, 2, 0x65 },
         { 7, 13, 17, 2, 0x66 },
@@ -186,7 +186,7 @@ static const BattleRecorderBattleVideoSearchMessageWindowData
     };
 
 static const BattleRecorderBattleVideoSearchPageFuncs
-    sBattleRecorderBattleVideoSearchPageFuncs[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PAGE_MAX] = {
+    sBattleRecorderBattleVideoSearchPageFuncs[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_PAGE_COUNT] = {
         { BattleRecorderBattleVideoSearch_MenuInit, BattleRecorderBattleVideoSearch_MenuMain,
           BattleRecorderBattleVideoSearch_MenuExit },
         { BattleRecorderBattleVideoSearch_ModeInit, BattleRecorderBattleVideoSearch_ModeMain,
@@ -198,7 +198,7 @@ static const BattleRecorderBattleVideoSearchPageFuncs
     };
 
 static const BattleRecorderRect
-    sBattleRecorderBattleVideoSearchMenuRects[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX] = {
+    sBattleRecorderBattleVideoSearchMenuRects[BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT] = {
         { 24, 16, 232, 40 },
         { 24, 56, 232, 80 },
         { 24, 96, 232, 120 },
@@ -348,7 +348,7 @@ static BOOL BattleRecorderBattleVideoSearch_ProcMain(GameProc *proc, u32 *state,
         break;
     }
 
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT; i++) {
         if (p_work->menuWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(p_work->menuWindow[i]);
         }
@@ -383,7 +383,7 @@ static BOOL BattleRecorderBattleVideoSearch_MenuInit(BattleRecorderBattleVideoSe
 
     MI_CpuFill8(&setup, 0, sizeof(CellActorSetup));
     BattleRecorderResource_GetObjData(param->res, BATTLE_RECORDER_RESOURCE_OBJ_CONTROLS_S, &obj);
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_COUNT; i++) {
         setup.x = sBattleRecorderBattleVideoSearchMenuBtns[i].x;
         setup.y = sBattleRecorderBattleVideoSearchMenuBtns[i].y;
         setup.sequence = sBattleRecorderBattleVideoSearchMenuBtns[i].animSequence;
@@ -393,7 +393,7 @@ static BOOL BattleRecorderBattleVideoSearch_MenuInit(BattleRecorderBattleVideoSe
                                                       &obj, work->heapId);
     }
 
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT; i++) {
         const BattleRecorderBattleVideoSearchMessageWindowData *data = &sBattleRecorderBattleVideoSearchMenuWins[i];
 
         work->menuWindow[i] =
@@ -410,13 +410,13 @@ static BOOL BattleRecorderBattleVideoSearch_MenuExit(BattleRecorderBattleVideoSe
                                                      BattleRecorderBattleVideoSearchProcParam *param) {
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT; i++) {
         if (work->menuWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->menuWindow[i]);
             work->menuWindow[i] = NULL;
         }
     }
-    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_BUTTON_COUNT; i++) {
         if (work->button[i] != NULL) {
             BattleRecorderButton_Exit(work->button[i]);
             work->button[i] = NULL;
@@ -431,7 +431,7 @@ static BOOL BattleRecorderBattleVideoSearch_MenuMain(BattleRecorderBattleVideoSe
                                                      BattleRecorderBattleVideoSearchProcParam *param) {
     u32 menu = BattleRecorderBattleVideoSearch_GetTrgMenu();
 
-    if (menu != BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX) {
+    if (menu != BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT) {
         switch (menu) {
         case BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MODE: {
             u32 x;
@@ -901,14 +901,14 @@ static void BattleRecorderBattleVideoSearch_PrintMainDisplay(BattleRecorderBattl
     }
 }
 
-// The line of the menu that the touch is on, or BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX
+// The line of the menu that the touch is on, or BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT
 static u32 BattleRecorderBattleVideoSearch_GetTrgMenu(void) {
     u32 x;
     u32 y;
     int i;
 
     if (GFL_HIDGetTouchPressedPoint(&x, &y)) {
-        for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX; i++) {
+        for (i = 0; i < BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT; i++) {
             const BattleRecorderRect *rect = &sBattleRecorderBattleVideoSearchMenuRects[i];
 
             if ((u32)(x - rect->left) <= (u32)(rect->right - rect->left) &&
@@ -917,5 +917,5 @@ static u32 BattleRecorderBattleVideoSearch_GetTrgMenu(void) {
             }
         }
     }
-    return BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_MAX;
+    return BATTLE_RECORDER_BATTLE_VIDEO_SEARCH_MENU_COUNT;
 }

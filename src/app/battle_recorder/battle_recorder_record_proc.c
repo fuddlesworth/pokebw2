@@ -48,7 +48,7 @@ enum {
     MSGWIN_NUMBER,
     MSGWIN_COUNTER,
     MSGWIN_COUNTER_UNIT,
-    MSGWIN_MAX,
+    MSGWIN_COUNT,
 };
 
 // The windows on the sub screen: the title, or the two answers of the question before an unwatched video plays
@@ -67,7 +67,7 @@ typedef struct {
     BattleRecorderButton *button[BUTTON_MAX];
     u32 padding24;
     BattleRecorderMessageWindow *title[BATTLE_RECORDER_RECORD_TITLE_MAX];
-    BattleRecorderMessageWindow *messageWindow[MSGWIN_MAX];
+    BattleRecorderMessageWindow *messageWindow[MSGWIN_COUNT];
     BattleRecorderProfile *profileWindow;
     u32 iconPlt;
     u32 iconCell;
@@ -161,7 +161,7 @@ static const BattleRecorderRecordMessageWinData sBattleRecorderRecordConfirmWins
 };
 
 // clang-format off
-static const BattleRecorderRecordMessageWinData sBattleRecorderRecordInfoWins[MSGWIN_MAX] = {
+static const BattleRecorderRecordMessageWinData sBattleRecorderRecordInfoWins[MSGWIN_COUNT] = {
     [MSGWIN_NAME] = { 4, 4, 24, 2, 8 },
     [MSGWIN_MODE] = { 4, 6, 24, 4, 0xa4 },
     [MSGWIN_NUMBER] = { 2, 21, 28, 2, 0xc },
@@ -336,7 +336,7 @@ static BOOL BattleRecorderRecord_ProcMain(GameProc *proc, u32 *state, void *para
             BattleRecorderMessageWindow_Main(work->title[i]);
         }
     }
-    for (i = 0; i < MSGWIN_MAX; i++) {
+    for (i = 0; i < MSGWIN_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
@@ -1047,7 +1047,7 @@ static void BattleRecorderRecord_CreateInfo(BattleRecorderRecordWork *work, Batt
     msg = BattleRecorderResource_GetMessageData(param->res);
     wordSet = BattleRecorderResource_GetWordSet(param->res);
 
-    for (i = 0; i < MSGWIN_MAX; i++) {
+    for (i = 0; i < MSGWIN_COUNT; i++) {
         const BattleRecorderRecordMessageWinData *data = &sBattleRecorderRecordInfoWins[i];
 
         work->messageWindow[i] =
@@ -1278,7 +1278,7 @@ static void BattleRecorderRecord_DeleteInfo(BattleRecorderRecordWork *work, Batt
             CellActorSystem_FreeCellAnims(work->iconCell);
             work->iconCell = -1;
         }
-        for (i = 0; i < MSGWIN_MAX; i++) {
+        for (i = 0; i < MSGWIN_COUNT; i++) {
             if (work->messageWindow[i] != NULL) {
                 BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
                 work->messageWindow[i] = NULL;

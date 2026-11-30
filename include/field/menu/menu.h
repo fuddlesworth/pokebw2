@@ -43,7 +43,7 @@ enum {
     FIELD_MENU_ITEM_OPTIONS,
     FIELD_MENU_ITEM_NONE,
     FIELD_MENU_ITEM_RETIRE,
-    FIELD_MENU_ITEM_MAX,
+    FIELD_MENU_ITEM_COUNT,
 };
 
 // The kinds of menu, which FieldMenu_GetMenuType gives by the zone and the story: the full menu, the Union Room's,
@@ -57,7 +57,7 @@ enum {
     FIELD_MENU_TYPE_ROYAL_UNOVA,
     FIELD_MENU_TYPE_FORCE_SEASON_SYNC,
     FIELD_MENU_TYPE_INFINITY_DUNGEON,
-    FIELD_MENU_TYPE_MAX,
+    FIELD_MENU_TYPE_COUNT,
 };
 
 // What the menu leaves with FieldSubscreen_SaveReturnSubscreen once it has closed, for EventFieldMenu_Callback: an

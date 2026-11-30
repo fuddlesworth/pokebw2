@@ -81,7 +81,7 @@ enum {
     CURSOR_POSITION_VIEW,
     CURSOR_POSITION_SEARCH,
     CURSOR_POSITION_BACK,
-    CURSOR_POSITION_NUMBER,
+    CURSOR_POSITION_COUNT,
 };
 
 // The text color of the conditions and of the labels
@@ -153,7 +153,7 @@ static void Search_SlideScreenVFunction(WorldTradeWork *work);
 static void Search_BgBlendSet(int rate);
 
 // The cursor's position, its animation and its animation when chosen, at each place
-static u16 sSearchCursorPosition[CURSOR_POSITION_NUMBER][4] = {
+static u16 sSearchCursorPosition[CURSOR_POSITION_COUNT][4] = {
     { 0, 0, 2, 11 },    { 0, 40, 2, 11 },   { 0, 80, 2, 11 },    { 0, 120, 2, 11 },
     { 192, 32, 3, 12 }, { 192, 72, 3, 12 }, { 192, 112, 3, 12 },
 };
@@ -570,7 +570,7 @@ static const TouchRect sSearchTouchRects[] = {
 };
 
 // The column and row of the cursor that each touch rectangle puts it on
-static u8 sSearchCursorTable[CURSOR_POSITION_NUMBER][2] = {
+static u8 sSearchCursorTable[CURSOR_POSITION_COUNT][2] = {
     { 0, 0 }, { 0, 1 }, { 0, 2 }, { 0, 3 }, { 1, 0 }, { 1, 1 }, { 1, 2 },
 };
 
@@ -1182,7 +1182,7 @@ static int Search_SubSequenceYesNoSelect(WorldTradeWork *work) {
             WorldTrade_SubLcdMatchObjHide(work);
         }
         work->searchResult = 0;
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = SEARCH_SEQUENCE_START;
     }

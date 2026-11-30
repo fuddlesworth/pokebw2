@@ -40,7 +40,7 @@ enum {
     MYSTERY_GIFT_KIND_ITEM,
     MYSTERY_GIFT_KIND_PASS_POWER,
     MYSTERY_GIFT_KIND_ONE_SHOT,
-    MYSTERY_GIFT_KIND_MAX,
+    MYSTERY_GIFT_KIND_COUNT,
 };
 
 // The values of a gift that gives no item, Pass Power or one-shot power, as Mystery_GetGiftItem and the other getters

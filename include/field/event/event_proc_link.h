@@ -62,7 +62,7 @@ enum {
     FIELD_APP_BATTLE_RECORDER,
     FIELD_APP_XTRANSCEIVER,
     FIELD_APP_MEDALBOX,
-    FIELD_APP_MAX,
+    FIELD_APP_COUNT,
 };
 
 // The results of an app, which EventFieldAppCall_ConvAppResultToEventType gives the caller as its event types: back to
@@ -116,7 +116,7 @@ typedef struct {
     void (*freeParam)(void *param);
 } FieldProcLink;
 
-extern const FieldProcLink FIELD_PROC_LINK_LIST[FIELD_APP_MAX];
+extern const FieldProcLink FIELD_PROC_LINK_LIST[FIELD_APP_COUNT];
 
 void *FieldAppCall_CreatePokemonListParam(FieldAppCallWork *work, s32 appParam, s32 previousAppId,
                                           const void *previousParam);

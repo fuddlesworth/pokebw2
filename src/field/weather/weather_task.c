@@ -113,11 +113,11 @@ enum {
     WEATHER_TASK_FADE_OUT_END,
     WEATHER_TASK_EXIT,
     WEATHER_TASK_FREE,
-    WEATHER_TASK_STATE_MAX,
+    WEATHER_TASK_STATE_COUNT,
 };
 
 static const CellActorSetup WEATHER_OBJ_SETUP = { 0, 0, 0, 0x40, 3 };
-static const u8 WEATHER_STATE_KINDS[WEATHER_TASK_STATE_MAX] = { 0, 1, 1, 1, 1, 2, 2, 1, 3, 4, 4, 5, 5 };
+static const u8 WEATHER_STATE_KINDS[WEATHER_TASK_STATE_COUNT] = { 0, 1, 1, 1, 1, 2, 2, 1, 3, 4, 4, 5, 5 };
 
 static BOOL WeatherTask_HasFogChange(WeatherTask *task);
 static void WeatherTask_ApplyFogChange(WeatherTask *task);

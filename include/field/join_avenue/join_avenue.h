@@ -22,7 +22,7 @@ enum {
     JOIN_AVENUE_EXPERIENCE_NONE = 0,
     JOIN_AVENUE_EXPERIENCE_LEVEL = 1,
     JOIN_AVENUE_EXPERIENCE_LAYOUT = 2,
-    JOIN_AVENUE_EXPERIENCE_MAX = 3,
+    JOIN_AVENUE_EXPERIENCE_COUNT = 3,
 };
 
 // The results of adding avenue popularity
@@ -206,7 +206,7 @@ enum {
     JOIN_AVENUE_PERSON_ENTRY = 1,
     JOIN_AVENUE_PERSON_VISITOR = 2,
     JOIN_AVENUE_PERSON_RECORD = 3,
-    JOIN_AVENUE_PERSON_TYPE_MAX = 4,
+    JOIN_AVENUE_PERSON_TYPE_COUNT = 4,
 };
 
 // The five data ranges of JoinAvenueDatas_Create

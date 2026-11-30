@@ -442,7 +442,7 @@ static int Partner_SubSequenceYesNoSelect(WorldTradeWork *work) {
         Partner_PokemonLabelPrint(work->messageManager, &work->infoWindow[14], 0x53, &work->print, 0x440);
         Partner_PokemonLabelPrint(work->messageManager, &work->infoWindow[9], 0x57, &work->print, 0x3c40);
         Partner_ChangePage(work);
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         BmpWindow_ClearFrame(work->messageWindow, 0);
         work->subprocessSequence = PARTNER_SEQUENCE_MAIN;

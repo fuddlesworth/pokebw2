@@ -75,7 +75,7 @@ enum {
     BATTLE_RECORDER_RANDOM_MATCH_PAGE_RATING,
     BATTLE_RECORDER_RANDOM_MATCH_PAGE_RATE,
     BATTLE_RECORDER_RANDOM_MATCH_PAGE_FREE,
-    BATTLE_RECORDER_RANDOM_MATCH_PAGE_MAX,
+    BATTLE_RECORDER_RANDOM_MATCH_PAGE_COUNT,
 };
 
 #define BATTLE_RECORDER_RANDOM_MATCH_MENU_MAX 3
@@ -136,7 +136,7 @@ static const BattleRecorderRndMatchMessageWindowData
     };
 
 // The records of the menu on the sub screen. The first, of no record, is never hit
-static const BattleRecorderRndMatchRect sBattleRecorderRndMatchMenuRects[BATTLE_RECORDER_RANDOM_MATCH_PAGE_MAX] = {
+static const BattleRecorderRndMatchRect sBattleRecorderRndMatchMenuRects[BATTLE_RECORDER_RANDOM_MATCH_PAGE_COUNT] = {
     { 0, 0, 0, 0 },
     { 24, 16, 232, 40 },
     { 24, 56, 232, 80 },
@@ -575,7 +575,7 @@ static u32 BattleRecorderRndMatch_GetTrgMenu(BattleRecorderRndMatchWork *work, u
     u32 select = work->select;
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_PAGE_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_RANDOM_MATCH_PAGE_COUNT; i++) {
         if (i != select) {
             const BattleRecorderRndMatchRect *rect = &sBattleRecorderRndMatchMenuRects[i];
 

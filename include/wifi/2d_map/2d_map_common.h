@@ -38,7 +38,7 @@ enum {
     WIFI_2D_MAP_OBJST_STAYWALK4,
     WIFI_2D_MAP_OBJST_STAYWALK8,
     WIFI_2D_MAP_OBJST_STAYWALK16,
-    WIFI_2D_MAP_OBJST_NUMBER,
+    WIFI_2D_MAP_OBJST_COUNT,
 };
 
 // A player's request, which wf2dmap_judge.c turns into an action

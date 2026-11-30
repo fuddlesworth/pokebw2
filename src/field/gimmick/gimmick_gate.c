@@ -227,7 +227,7 @@ static const u32 sEntrySlots[3] = { GIMMICK_GATE_SLOT_NEWS_FIRST, GIMMICK_GATE_S
                                     GIMMICK_GATE_SLOT_NEWS_THIRD };
 
 // Messages for the weathers, as GimmickGateZoneList gives them
-static u32 sWeatherMessages[WEATHER_MAX] = {
+static u32 sWeatherMessages[WEATHER_COUNT] = {
     GateNewsBoard_Text_Sunny,
     GateNewsBoard_Text_Snowy,
     GateNewsBoard_Text_Rainy,

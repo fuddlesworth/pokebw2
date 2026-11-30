@@ -61,7 +61,7 @@ enum {
     BATTLE_CLIENT_TYPE_AI,
     // A recorded battle's playback
     BATTLE_CLIENT_TYPE_RECORD_PLAY,
-    BATTLE_CLIENT_TYPE_MAX,
+    BATTLE_CLIENT_TYPE_COUNT,
 };
 
 // The steps of BattleClient_MainProcNormal: wait for a command, run its handler, return the reply and wait for the
@@ -356,7 +356,7 @@ enum {
     STUDIO_SCORE_FAME,
     STUDIO_SCORE_SCENE,
     STUDIO_SCORE_CHOICE,
-    STUDIO_SCORE_MAX,
+    STUDIO_SCORE_COUNT,
 };
 
 // How the audience took the player's last choice in a scene, by its points, which picks the next turn's message
@@ -377,11 +377,11 @@ enum {
 
 // A Pokestar Studios movie's score
 typedef struct {
-    s16 points[STUDIO_SCORE_MAX];
+    s16 points[STUDIO_SCORE_COUNT];
     s16 multiplier;
     // The total is the sum of the points times multiplier times this
     s16 audienceCount;
-    u8 counts[STUDIO_SCORE_MAX];
+    u8 counts[STUDIO_SCORE_COUNT];
     // How the last choice scored, a STUDIO_CHOICE_RESULT_*
     u32 lastChoiceResult;
     // Clamped to +-9999
@@ -799,7 +799,7 @@ typedef struct {
     u8 cmd;
     // Whether a playback can't be quit while the command runs (RecordPlayer_TryLock)
     u8 locksRecordPlay;
-    BattleClientCommandProc procs[BATTLE_CLIENT_TYPE_MAX];
+    BattleClientCommandProc procs[BATTLE_CLIENT_TYPE_COUNT];
 } BattleClientCommandEntry;
 
 // The group of the studio's messages for each grade of the player's studio fame (BattleSetup.studioGrade)

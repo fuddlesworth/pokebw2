@@ -23,7 +23,7 @@ enum {
     WIFI_2D_MAP_OBJPM_ENDFRAME,
     // How many frames it has been in its state
     WIFI_2D_MAP_OBJPM_STFRAME,
-    WIFI_2D_MAP_OBJPM_NUMBER,
+    WIFI_2D_MAP_OBJPM_COUNT,
 };
 
 typedef struct {

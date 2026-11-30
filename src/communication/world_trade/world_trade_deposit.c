@@ -654,7 +654,7 @@ static int Deposit_SubSequenceDepositOkYesNoWait(WorldTradeWork *work) {
         work->subprocessSequence = DEPOSIT_SEQUENCE_END;
         work->subOutFlag = 1;
         Deposit_DepositPokemonDataMake(&work->uploadPokemonData, work);
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         WorldTrade_SubProcessChange(work, WORLD_TRADE_MYBOX, WT_MODE_DEPOSIT_SELECT);
         work->subprocessSequence = DEPOSIT_SEQUENCE_END;

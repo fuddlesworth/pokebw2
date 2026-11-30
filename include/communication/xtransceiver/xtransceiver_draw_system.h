@@ -15,7 +15,7 @@ enum {
     DRAW_PEN_FACE,
     DRAW_PEN_STAR,
     DRAW_PEN_DROP,
-    DRAW_PEN_MAX,
+    DRAW_PEN_COUNT,
 };
 
 // One stroke, from (x0, y0) to (x1, y1)

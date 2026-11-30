@@ -352,7 +352,7 @@ void MailBox_FreeMenuResources(MailBoxWork *work) {
         GFL_StringBufFree(work->view->menuItems[i].str);
     }
     GFL_StringBufFree(work->view->yesNoItems[MAIL_ANSWER_YES].str);
-    GFL_StringBufFree(work->view->yesNoItems[MAIL_ANSWER_NUMBER].str);
+    GFL_StringBufFree(work->view->yesNoItems[MAIL_ANSWER_COUNT].str);
     AppTaskMenuResource_Free(work->view->menuResource);
 }
 

@@ -431,7 +431,7 @@ static void ReadCommandArgs(BattleServerCommandQueue *que, s32 format, u32 *args
 }
 
 // Each command's format
-static const u8 sCommandFormats[SC_MAX] = {
+static const u8 sCommandFormats[SC_COUNT] = {
     [SC_NULL] = SC_ARGS_NONE,
     [SC_OP_SUBTRACT_HP] = SC_ARGS_U8_U16,
     [SC_OP_ADD_HP] = SC_ARGS_U8_U16,

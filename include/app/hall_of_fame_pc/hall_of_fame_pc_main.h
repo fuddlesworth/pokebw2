@@ -39,7 +39,7 @@ enum {
 enum {
     HALL_OF_FAME_PC_BMP_WINDOW_TITLE,
     HALL_OF_FAME_PC_BMP_WINDOW_INFO,
-    HALL_OF_FAME_PC_BMP_WIN_MAX,
+    HALL_OF_FAME_PC_BMP_WIN_COUNT,
 };
 
 // A team as the screen shows it
@@ -65,7 +65,7 @@ typedef struct {
     u8 fade[HALL_OF_FAME_TEAM_SIZE];
     u8 fadeNow[HALL_OF_FAME_TEAM_SIZE];
     u8 fadeNext[HALL_OF_FAME_TEAM_SIZE];
-    PrintWindow win[HALL_OF_FAME_PC_BMP_WIN_MAX];
+    PrintWindow win[HALL_OF_FAME_PC_BMP_WIN_COUNT];
     Font *font;
     Font *smallFont;
     MessageData *messageData;

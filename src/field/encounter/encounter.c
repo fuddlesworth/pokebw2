@@ -122,7 +122,7 @@ GameEvent *EventWildBattleCall_CreateRandom(EncounterSystem *system, u32 mode) {
         return NULL;
     }
     encounterType = FieldEncounter_DecideTypeByTerrain(FieldPlayer_GetTileTypeUnder(player), mode);
-    if (encounterType >= ENCTYPE_MAX || system->encounterData->userData[encounterType] == 0) {
+    if (encounterType >= ENCTYPE_COUNT || system->encounterData->userData[encounterType] == 0) {
         return NULL;
     }
     CreateEncounterManager(&manager, system->gameData, encounterType, mode,

@@ -44,7 +44,7 @@ enum {
 enum {
     MSGWIN_YES,
     MSGWIN_NUMBER,
-    MSGWIN_MAX,
+    MSGWIN_COUNT,
 };
 
 #define BATTLE_RECORDER_BATTLE_VIDEO_SAVE_PRINT_COLOR 0x3da0
@@ -66,7 +66,7 @@ struct BattleRecorderBattleVideoSaveWork {
     u32 select;
     BattleRecorderButton *button[BUTTON_MAX];
     u32 padding24;
-    BattleRecorderMessageWindow *messageWindow[MSGWIN_MAX];
+    BattleRecorderMessageWindow *messageWindow[MSGWIN_COUNT];
     // For the main and the sub screen
     BattleRecorderBallEffect *ballEffect[2];
     u16 heapId;
@@ -190,7 +190,7 @@ static BOOL BattleRecorderBattleVideoSave_ProcMain(GameProc *proc, u32 *state, v
     if (work->text != NULL) {
         BattleRecorderText_Main(work->text);
     }
-    for (i = 0; i < MSGWIN_MAX; i++) {
+    for (i = 0; i < MSGWIN_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Main(work->messageWindow[i]);
         }
@@ -674,7 +674,7 @@ static BattleRecorderBattleVideoSavePage BattleRecorderBattleVideoSave_GetConfir
     return sBattleRecorderBattleVideoSaveConfirmPage;
 }
 
-static const BattleRecorderBattleVideoSaveMessageWindowData sBattleRecorderBattleVideoSaveConfirmWins[MSGWIN_MAX] = {
+static const BattleRecorderBattleVideoSaveMessageWindowData sBattleRecorderBattleVideoSaveConfirmWins[MSGWIN_COUNT] = {
     [MSGWIN_YES] = { 4, 6, 9, 2, 0x9f },
     [MSGWIN_NUMBER] = { 18, 6, 9, 2, 0xa0 },
 };
@@ -704,7 +704,7 @@ static void BattleRecorderBattleVideoSave_CreateConfirm(BattleRecorderBattleVide
     BattleRecorderResource_LoadBG(param->res, BATTLE_RECORDER_RESOURCE_BG_CONFIRM, work->heapId);
     font = BattleRecorderResource_GetFont(param->res);
     msg = BattleRecorderResource_GetMessageData(param->res);
-    for (i = 0; i < MSGWIN_MAX; i++) {
+    for (i = 0; i < MSGWIN_COUNT; i++) {
         const BattleRecorderBattleVideoSaveMessageWindowData *data = &sBattleRecorderBattleVideoSaveConfirmWins[i];
 
         work->messageWindow[i] =
@@ -718,7 +718,7 @@ static void BattleRecorderBattleVideoSave_DeleteConfirm(BattleRecorderBattleVide
                                                         BattleRecorderBattleVideoSaveProcParam *param) {
     int i;
 
-    for (i = 0; i < MSGWIN_MAX; i++) {
+    for (i = 0; i < MSGWIN_COUNT; i++) {
         if (work->messageWindow[i] != NULL) {
             BattleRecorderMessageWindow_Exit(work->messageWindow[i]);
             work->messageWindow[i] = NULL;

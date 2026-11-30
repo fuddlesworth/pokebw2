@@ -724,9 +724,9 @@ static void MailSystem_OpenConfirmMenu(MailSystemWork *work) {
     work->menuItems[MAIL_ANSWER_YES].str = GFL_MessageDataLoadStringBufferNew(work->messageData, MailView_Text_Yes);
     work->menuItems[MAIL_ANSWER_YES].color = PRINT_COLOR(14, 15, 3);
     work->menuItems[MAIL_ANSWER_YES].type = 0;
-    work->menuItems[MAIL_ANSWER_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->messageData, MailView_Text_No);
-    work->menuItems[MAIL_ANSWER_NUMBER].color = PRINT_COLOR(14, 15, 3);
-    work->menuItems[MAIL_ANSWER_NUMBER].type = 0;
+    work->menuItems[MAIL_ANSWER_COUNT].str = GFL_MessageDataLoadStringBufferNew(work->messageData, MailView_Text_No);
+    work->menuItems[MAIL_ANSWER_COUNT].color = PRINT_COLOR(14, 15, 3);
+    work->menuItems[MAIL_ANSWER_COUNT].type = 0;
     init.heapId = work->heapId;
     init.itemCount = 2;
     init.items = work->menuItems;
@@ -749,7 +749,7 @@ static s32 MailSystem_GetMenuResult(MailSystemWork *work) {
         result = AppTaskMenu_GetCursorPosition(work->menu);
         AppTaskMenu_Free(work->menu);
         GFL_StringBufFree(work->menuItems[MAIL_ANSWER_YES].str);
-        GFL_StringBufFree(work->menuItems[MAIL_ANSWER_NUMBER].str);
+        GFL_StringBufFree(work->menuItems[MAIL_ANSWER_COUNT].str);
     }
     return result;
 }

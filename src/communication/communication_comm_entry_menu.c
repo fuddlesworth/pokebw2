@@ -72,7 +72,7 @@ enum {
 enum {
     COMM_ENTRY_ASK_PENDING,
     COMM_ENTRY_ASK_YES,
-    COMM_ENTRY_ASK_NUMBER,
+    COMM_ENTRY_ASK_COUNT,
 };
 
 // The steps of the leader's menu: open the windows, start the server unless the Union Room's connection is up, wait
@@ -696,7 +696,7 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
         if (answer == COMM_ENTRY_ASK_YES) {
             GFL_NetSetAcceptConnect(NetHandle_GetOwn(), 0);
             menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_CHECK;
-        } else if (answer == COMM_ENTRY_ASK_NUMBER) {
+        } else if (answer == COMM_ENTRY_ASK_COUNT) {
             if (CommEntryMenu_CountAccepted(menu) >= menu->maxCount) {
                 menu->seq = COMM_ENTRY_LEADER_SEQUENCE_ASK_CANCEL;
             } else {
@@ -716,7 +716,7 @@ static BOOL CommEntryMenu_UpdateLeader(CommEntryMenu *menu) {
         if (answer == COMM_ENTRY_ASK_YES) {
             GFL_NetSetAcceptConnect(NetHandle_GetOwn(), 0);
             menu->seq = COMM_ENTRY_LEADER_SEQUENCE_SEND_DISBAND;
-        } else if (answer == COMM_ENTRY_ASK_NUMBER) {
+        } else if (answer == COMM_ENTRY_ASK_COUNT) {
             menu->seq = COMM_ENTRY_LEADER_SEQUENCE_GATHER;
         }
         break;
@@ -1400,7 +1400,7 @@ static u32 CommEntryMenu_AskGroupOk(CommEntryMenu *menu) {
         if (answer == MESSAGE_BG_YES_NO_YES) {
             return COMM_ENTRY_ASK_YES;
         }
-        return COMM_ENTRY_ASK_NUMBER;
+        return COMM_ENTRY_ASK_COUNT;
     }
     return COMM_ENTRY_ASK_PENDING;
 }
@@ -1430,7 +1430,7 @@ static u32 CommEntryMenu_AskCancel(CommEntryMenu *menu) {
         MessageBGPrinter_DeleteMenuFunction(yesNumber->window);
         yesNumber->window = NULL;
         if (answer == MESSAGE_BG_YES_NO_NUMBER) {
-            yesNumber->result = COMM_ENTRY_ASK_NUMBER;
+            yesNumber->result = COMM_ENTRY_ASK_COUNT;
             yesNumber->seq = COMM_ENTRY_CANCEL_SEQUENCE_KEEP;
         } else if (CommEntryMenu_CountAccepted(menu) <= 1) {
             CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].cancelled);
@@ -1456,7 +1456,7 @@ static u32 CommEntryMenu_AskCancel(CommEntryMenu *menu) {
             CommEntryMenu_PrintMessage(menu, sCommEntryMessages[menu->mode].cancelled);
             yesNumber->seq++;
         } else {
-            yesNumber->result = COMM_ENTRY_ASK_NUMBER;
+            yesNumber->result = COMM_ENTRY_ASK_COUNT;
             yesNumber->seq = COMM_ENTRY_CANCEL_SEQUENCE_KEEP;
         }
         break;

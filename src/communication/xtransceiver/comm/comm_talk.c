@@ -109,12 +109,12 @@ enum {
 };
 
 // What the voice icon shows: the talk button free, the member's own voice recording, or the button not usable (another
-// member talking, no microphone, nobody to talk to); VOICE_ICON_MAX is none of them, so that the first is drawn
+// member talking, no microphone, nobody to talk to); VOICE_ICON_COUNT is none of them, so that the first is drawn
 typedef enum {
     VOICE_ICON_READY,
     VOICE_ICON_TALKING,
     VOICE_ICON_BUSY,
-    VOICE_ICON_MAX,
+    VOICE_ICON_COUNT,
 } XtransceiverCommTalkVoiceIcon;
 
 // Which of the speed buttons is touched: the ones that speed the voice up, or the ones that slow it down
@@ -330,7 +330,7 @@ void XtransceiverCommTalk_Enter(CommXtransceiverWork *sys, XtransceiverCommTalk 
     talk->state = TALK_STATE_FADE_IN;
     talk->waitSound = FALSE;
     talk->voiceIconState = VOICE_ICON_READY;
-    talk->shownVoiceIconState = VOICE_ICON_MAX;
+    talk->shownVoiceIconState = VOICE_ICON_COUNT;
     talk->waveWindow = BmpWindow_CreateDynamic(4, 8, 3, 16, 8, 10, TRUE);
     talk->messageWindow = BmpWindow_CreateDynamic(4, 1, 1, 30, 4, 10, TRUE);
     GFL_BitmapFill(BmpWindow_GetBitmap(talk->waveWindow), 0);

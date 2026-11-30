@@ -25,7 +25,7 @@ enum {
     ENCOUNTER_SPEC_WATER_0,
     ENCOUNTER_SPEC_WATER_1,
     ENCOUNTER_SPEC_FLYING_SHADOW,
-    ENCOUNTER_SPEC_MAX,
+    ENCOUNTER_SPEC_COUNT,
 };
 
 // The models and animations of one kind of phenomenon. A kind can have variants, such as one per season, whose files
@@ -113,7 +113,7 @@ static const FieldEffectTaskVTable ENCOUNTER_TASK_VTABLE = {
 // clang-format on
 
 // clang-format off
-static EncounterEffectSpec ENCOUNTER_EFFECT_SPECS[ENCOUNTER_SPEC_MAX] = {
+static EncounterEffectSpec ENCOUNTER_EFFECT_SPECS[ENCOUNTER_SPEC_COUNT] = {
     { 1, 3, 4, TRUE, FALSE, SEQ_SE_FLD_70, 60, { 141, 0, 0, 0 } },
     { 1, 1, 4, TRUE, FALSE, SEQ_SE_FLD_70, 68, { 149, 0, 0, 0 } },
     { 2, 1, 1, FALSE, FALSE, SEQ_SE_FLD_73, 76, { 154, 123, 0, 0 } },

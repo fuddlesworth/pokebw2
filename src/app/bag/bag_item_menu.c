@@ -112,7 +112,7 @@ enum {
 // The yes and no menu's rows
 enum {
     ITEM_MENU_CONFIRM_YES = 0,
-    ITEM_MENU_CONFIRM_NUMBER = 1,
+    ITEM_MENU_CONFIRM_COUNT = 1,
 };
 
 // The touch manager's buttons after the pocket tabs
@@ -1400,7 +1400,7 @@ static void ItemMenu_StateSellConfirm(ItemMenuWork *work) {
             ItemMenuDisplay_ShowMessageNow(work);
             ItemMenu_SetState(work, ItemMenu_StateSellWaitMessage);
             break;
-        case ITEM_MENU_CONFIRM_NUMBER:
+        case ITEM_MENU_CONFIRM_COUNT:
             ItemMenu_SetKeyMode(work, GCTX_HIDIsUsingTouch() ? FALSE : TRUE);
             ItemMenu_SetState(work, ItemMenu_StateSellEnd);
             break;

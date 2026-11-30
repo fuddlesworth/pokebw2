@@ -70,8 +70,8 @@ static const Wifi2DMapOBJWayPosition sWifi2DMap_OBJWayPosition[DIR_COUNT] = {
     { WIFI_2D_MAP_GRID_SIZE, 0 },
 };
 
-static void (*const sWifi2DMap_OBJStInitFuncs[WIFI_2D_MAP_OBJST_NUMBER])(Wifi2DMapOBJWork *work, Wifi2DMapPosition pos,
-                                                                         u32 way) = {
+static void (*const sWifi2DMap_OBJStInitFuncs[WIFI_2D_MAP_OBJST_COUNT])(Wifi2DMapOBJWork *work, Wifi2DMapPosition pos,
+                                                                        u32 way) = {
     Wifi2DMap_OBJWorkStInit_None,      Wifi2DMap_OBJWorkStInit_Turn,      Wifi2DMap_OBJWorkStInit_Walk,
     Wifi2DMap_OBJWorkStInit_Run,       Wifi2DMap_OBJWorkStInit_Busy,      Wifi2DMap_OBJWorkStInit_WallWalk,
     Wifi2DMap_OBJWorkStInit_SlowWalk,  Wifi2DMap_OBJWorkStInit_Walk4,     Wifi2DMap_OBJWorkStInit_StayWalk2,
@@ -79,7 +79,7 @@ static void (*const sWifi2DMap_OBJStInitFuncs[WIFI_2D_MAP_OBJST_NUMBER])(Wifi2DM
 };
 
 // Each returns TRUE when the state is over
-static BOOL (*const sWifi2DMap_OBJStMainFuncs[WIFI_2D_MAP_OBJST_NUMBER])(Wifi2DMapOBJWork *work) = {
+static BOOL (*const sWifi2DMap_OBJStMainFuncs[WIFI_2D_MAP_OBJST_COUNT])(Wifi2DMapOBJWork *work) = {
     Wifi2DMap_OBJWorkStMain_None,     Wifi2DMap_OBJWorkStMain_Turn,     Wifi2DMap_OBJWorkStMain_Walk,
     Wifi2DMap_OBJWorkStMain_Run,      Wifi2DMap_OBJWorkStMain_Busy,     Wifi2DMap_OBJWorkStMain_WallWalk,
     Wifi2DMap_OBJWorkStMain_Walk,     Wifi2DMap_OBJWorkStMain_Walk,     Wifi2DMap_OBJWorkStMain_StayWalk,

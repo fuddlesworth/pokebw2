@@ -51,7 +51,7 @@ static const u8 sOneShotDRGifts[8] = {
 
 // clang-format on
 
-static const PdwPostmanGiftHandler sGiftHandlers[MYSTERY_GIFT_KIND_MAX] = {
+static const PdwPostmanGiftHandler sGiftHandlers[MYSTERY_GIFT_KIND_COUNT] = {
     { MYSTERY_GIFT_KIND_NONE, NULL, NULL, NULL, NULL, NULL },
     { MYSTERY_GIFT_KIND_POKEMON, doesPartyHaveSpace, ScriptCommandPokemonField_ReceiveGiftMon,
       ScriptCommandPokemonField_GetGiftMonReceiveType, ScriptCommandPokemonField_PrepareGiftMonMessage,
@@ -692,7 +692,7 @@ MysteryGift *PdwPostman_GetMysteryCard(MysteryGiftSave *save, u32 slot, MysteryG
     if (gift->kind == MYSTERY_GIFT_KIND_NONE) {
         return NULL;
     }
-    if (gift->kind >= MYSTERY_GIFT_KIND_MAX) {
+    if (gift->kind >= MYSTERY_GIFT_KIND_COUNT) {
         gift = NULL;
     }
     return gift;

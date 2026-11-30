@@ -968,7 +968,7 @@ static int Box_SubSequenceYesNoSelect(WorldTradeWork *work) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = BOX_SEQUENCE_END;
         WorldTrade_SubProcessChange(work, WORLD_TRADE_ENTER, 0);
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = BOX_SEQUENCE_START;
     }
@@ -993,7 +993,7 @@ static int Box_SubSequenceCBallYesNoSelect(WorldTradeWork *work) {
     if (ret == WT_YESNO_YES) {
         WorldTrade_TouchWindowYesNoDel(work);
         Box_ExchangeCheck(work);
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         BmpWindow_ClearFrame(work->talkWindow, 0);
         work->subprocessSequence = BOX_SEQUENCE_MAIN;
@@ -1039,7 +1039,7 @@ static int Box_SubSequenceCBallDepositYesNoSelect(WorldTradeWork *work) {
                                                     work->boxCursorPosition);
         work->subprocessSequence = BOX_SEQUENCE_END;
         WorldTrade_SubProcessChange(work, WORLD_TRADE_DEPOSIT, 0);
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         BmpWindow_ClearFrame(work->talkWindow, 0);
         work->subprocessSequence = BOX_SEQUENCE_MAIN;

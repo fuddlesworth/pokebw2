@@ -69,7 +69,7 @@ static BOOL FieldRailSystem_IntersectSegmentPlane(const VecFx32 *a, const VecFx3
                                                   const VecFx32 *p4, const VecFx32 *p5, VecFx32 *out);
 
 // The step lengths of the speed indices
-static u8 sPendingSteps[RAIL_SPEED_MAX] = { 1, 2, 4, 8, 16 };
+static u8 sPendingSteps[RAIL_SPEED_COUNT] = { 1, 2, 4, 8, 16 };
 
 FieldRailSystem *FieldRailSystem_Create(HeapID heapId, u32 unitCount, FieldCamera *camera) {
     u32 i;

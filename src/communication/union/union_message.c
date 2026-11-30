@@ -848,7 +848,7 @@ u32 UnionMessage_UpdateRuleMenu(UnionSystem *unisys, BOOL *picked, u8 *ruleSelec
         }
         switch (ruleSelect[3]) {
         case UNION_RULE_MENU_FORMAT:
-            if (ret < UNION_BATTLE_FORMAT_MAX) {
+            if (ret < UNION_BATTLE_FORMAT_COUNT) {
                 ruleSelect[0] = ret;
                 *picked = TRUE;
                 return UNION_RULE_MENU_TWO;

@@ -23,7 +23,7 @@ enum GameCommNumber {
     GAME_COMM_NO_MUSICAL,
     // Runs the beacon search's callbacks too
     GAME_COMM_NO_UNK5,
-    GAME_COMM_NO_MAX,
+    GAME_COMM_NO_COUNT,
 };
 
 // How many players GameCommSystem keeps in its log of the last ones met

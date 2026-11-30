@@ -368,7 +368,7 @@ static int MyPokemon_SubSequenceYesNoSelect(WorldTradeWork *work) {
         work->subOutFlag = 1;
         WorldTrade_SubProcessChange(work, WORLD_TRADE_UPLOAD, WT_MODE_DOWNLOAD);
         MyPokemon_WantPokemonPrintReWrite(work);
-    } else if (ret == WT_YESNO_NUMBER) {
+    } else if (ret == WT_YESNO_COUNT) {
         WorldTrade_TouchWindowYesNoDel(work);
         work->subprocessSequence = MY_POKEMON_SEQUENCE_START;
         BmpWindow_ClearFrame(work->messageWindow, 0);

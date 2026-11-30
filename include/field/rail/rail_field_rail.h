@@ -38,7 +38,7 @@ enum {
     RAIL_SPEED_4,
     RAIL_SPEED_8,
     RAIL_SPEED_16,
-    RAIL_SPEED_MAX,
+    RAIL_SPEED_COUNT,
 };
 
 // A point of the rails, where up to four lines meet: each line's ID (RAIL_ID_NONE for none), the RAIL_DIR_ direction

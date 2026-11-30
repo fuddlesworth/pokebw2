@@ -185,8 +185,10 @@ static const s32 sShopKindMultipliers[3] = { 0x800, 0x1000, 0x2000 };
 static const JoinAvenueKeyValue sRecordTypes[4] = { { 4, 0 }, { 5, 1 }, { 6, 2 }, { 7, 3 } };
 // The kinds of people that hide, by the kind of the person that is hidden: the types before a 4
 static const u32 sHiddenTypes[2][4] = {
-    { JOIN_AVENUE_PERSON_VISITOR, JOIN_AVENUE_PERSON_ENTRY, JOIN_AVENUE_PERSON_TYPE_MAX, JOIN_AVENUE_PERSON_OCCUPANT },
-    { JOIN_AVENUE_PERSON_OCCUPANT, JOIN_AVENUE_PERSON_VISITOR, JOIN_AVENUE_PERSON_ENTRY, JOIN_AVENUE_PERSON_TYPE_MAX },
+    { JOIN_AVENUE_PERSON_VISITOR, JOIN_AVENUE_PERSON_ENTRY, JOIN_AVENUE_PERSON_TYPE_COUNT,
+      JOIN_AVENUE_PERSON_OCCUPANT },
+    { JOIN_AVENUE_PERSON_OCCUPANT, JOIN_AVENUE_PERSON_VISITOR, JOIN_AVENUE_PERSON_ENTRY,
+      JOIN_AVENUE_PERSON_TYPE_COUNT },
 };
 static const u8 sShopUnlockOrderByTrainerId[7][7] = {
     { 0, 2, 7, 4, 6, 1, 3 }, { 1, 3, 0, 2, 7, 4, 6 }, { 4, 6, 1, 3, 0, 2, 7 }, { 2, 7, 4, 6, 1, 3, 0 },
@@ -992,7 +994,7 @@ u32 JoinAvenueSystem_AddShopExperience(JoinAvenuePerson *person, JoinAvenueSyste
 
     *level = JoinAvenueShop_GetField(shop, 1);
     if (*level >= JOIN_AVENUE_SHOP_MAX_LEVEL) {
-        return JOIN_AVENUE_EXPERIENCE_MAX;
+        return JOIN_AVENUE_EXPERIENCE_COUNT;
     }
     if (experience + points < needed) {
         JoinAvenueShop_SetField(shop, 2, experience + points);
@@ -1793,7 +1795,7 @@ void JoinAvenueSystem_HideOverlappingActors(JoinAvenuePeople *people, JoinAvenue
             const u32 *hidden = sHiddenTypes[mode];
             s32 j;
 
-            for (j = 0; j < 4 && hidden[j] != JOIN_AVENUE_PERSON_TYPE_MAX; j++) {
+            for (j = 0; j < 4 && hidden[j] != JOIN_AVENUE_PERSON_TYPE_COUNT; j++) {
                 if (other != person && type == hidden[j]) {
                     BOOL hide = TRUE;
 

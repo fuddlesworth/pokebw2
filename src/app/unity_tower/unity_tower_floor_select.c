@@ -852,7 +852,7 @@ static BOOL UnityTowerFloorSelect_ConfirmBegin(UIScene *scene, void *param) {
 // The choices of the confirmation
 enum {
     CONFIRM_YES,
-    CONFIRM_NUMBER,
+    CONFIRM_COUNT,
 };
 
 static BOOL UnityTowerFloorSelect_ConfirmRun(UIScene *scene, void *param) {
@@ -868,7 +868,7 @@ static BOOL UnityTowerFloorSelect_ConfirmRun(UIScene *scene, void *param) {
             UnityTowerFloorSelect_FreeMenu(work->menu);
             UIScene_SetNext(scene, UI_SCENE_END);
             break;
-        case CONFIRM_NUMBER:
+        case CONFIRM_COUNT:
             UnityTowerFloorSelect_StartUndim();
             UnityTowerFloorSelectMessage_ClearFrame(work->msg);
             UnityTowerFloorSelect_FreeMenu(work->menu);

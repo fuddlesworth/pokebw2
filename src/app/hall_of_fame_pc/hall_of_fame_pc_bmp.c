@@ -39,7 +39,7 @@ void HallOfFamePCBmp_PrintUpdate(HallOfFamePCWork *work) {
     u32 i;
 
     PrintQueue_Main(work->printQueue);
-    for (i = 0; i < HALL_OF_FAME_PC_BMP_WIN_MAX; i++) {
+    for (i = 0; i < HALL_OF_FAME_PC_BMP_WIN_COUNT; i++) {
         PrintWindow_Flush(&work->win[i], work->printQueue);
     }
 }

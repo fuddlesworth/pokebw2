@@ -42,7 +42,7 @@ static u32 MysteryCheck_CountGiftErrors(MysteryGift *gift, GameData *gameData, H
     if (gift->id >= MG_ID_MAX) {
         errors++;
     }
-    if (gift->kind == MYSTERY_GIFT_KIND_NONE || gift->kind >= MYSTERY_GIFT_KIND_MAX) {
+    if (gift->kind == MYSTERY_GIFT_KIND_NONE || gift->kind >= MYSTERY_GIFT_KIND_COUNT) {
         errors++;
     }
     switch (gift->kind) {

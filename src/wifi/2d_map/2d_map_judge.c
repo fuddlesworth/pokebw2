@@ -42,11 +42,11 @@ static void Wifi2DMap_JUDGESystemActorCommandSet(Wifi2DMapActionCommand *actor, 
                                                  u32 playId, u32 way);
 
 // By the request's command, a WF2DMAP_OBJST_*
-static BOOL (*const sWifi2DMap_JUDGEFuncs[WIFI_2D_MAP_OBJST_NUMBER])(const Wifi2DMapOBJWork *work,
-                                                                     const Wifi2DMapMapSystem *mapSystem,
-                                                                     const Wifi2DMapOBJSystem *objSystem,
-                                                                     const Wifi2DMapRequestCommand *req,
-                                                                     Wifi2DMapActionCommand *actor) = {
+static BOOL (*const sWifi2DMap_JUDGEFuncs[WIFI_2D_MAP_OBJST_COUNT])(const Wifi2DMapOBJWork *work,
+                                                                    const Wifi2DMapMapSystem *mapSystem,
+                                                                    const Wifi2DMapOBJSystem *objSystem,
+                                                                    const Wifi2DMapRequestCommand *req,
+                                                                    Wifi2DMapActionCommand *actor) = {
     Wifi2DMap_JUDGESystemNoneJudge,     Wifi2DMap_JUDGESystemTurnJudge,     Wifi2DMap_JUDGESystemWalkJudge,
     Wifi2DMap_JUDGESystemRunJudge,      Wifi2DMap_JUDGESystemBusyJudge,     Wifi2DMap_JUDGESystemWallWalkJudge,
     Wifi2DMap_JUDGESystemSlowWalkJudge, Wifi2DMap_JUDGESystemWalkJudge,     Wifi2DMap_JUDGESystemStayWalkJudge,

@@ -82,7 +82,7 @@ enum {
     BATTLE_RECORDER_BTLSUBWAY_PAGE_DOUBLE,
     BATTLE_RECORDER_BTLSUBWAY_PAGE_MULTI,
     BATTLE_RECORDER_BTLSUBWAY_PAGE_WIFI,
-    BATTLE_RECORDER_BTLSUBWAY_PAGE_MAX,
+    BATTLE_RECORDER_BTLSUBWAY_PAGE_COUNT,
 };
 
 #define BATTLE_RECORDER_BTLSUBWAY_MENU_MAX 4
@@ -209,7 +209,7 @@ static const BattleRecorderBattleSubwayMessageWindowData sBattleRecorderBattleSu
 
 // The lines of the menu on the sub screen. The first, of no line, is never hit
 // clang-format off
-static const BattleRecorderRect sBattleRecorderBattleSubwayMenuRects[BATTLE_RECORDER_BTLSUBWAY_PAGE_MAX] = {
+static const BattleRecorderRect sBattleRecorderBattleSubwayMenuRects[BATTLE_RECORDER_BTLSUBWAY_PAGE_COUNT] = {
     { 0, 0, 0, 0 },
     { 24, 8, 232, 32 },
     { 24, 40, 232, 64 },
@@ -819,7 +819,7 @@ static u32 BattleRecorderBattleSubway_GetTrgMenu(BattleRecorderBattleSubwayWork 
     u32 select = work->select;
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_PAGE_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_BTLSUBWAY_PAGE_COUNT; i++) {
         if (i != select) {
             const BattleRecorderRect *rect = &sBattleRecorderBattleSubwayMenuRects[i];
 

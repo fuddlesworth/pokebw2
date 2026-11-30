@@ -69,7 +69,7 @@ static const char sUrlAccountCreateUpload[108] =
     "https://en-ds.pokemon-gl.com/dsio/gw?p=account.create.upload&gsid=%u&rom=%u&langcode=%u&dreamw=%u&tok=%s";
 static const char sUrlSavedataDownloadFinish[112] =
     "https://en-ds.pokemon-gl.com/dsio/gw?p=savedata.download.finish&gsid=%u&rom=%u&langcode=%u&dreamw=%u&tok=%s";
-static NHttpRapRequest sRequests[NHTTP_RAP_REQUEST_MAX] = {
+static NHttpRapRequest sRequests[NHTTP_RAP_REQUEST_COUNT] = {
     { sUrlAccountPlaystatus, 0 },   { sUrlSleepilyBitlist, 0 },   { sUrlSavedataDownload, 0 },
     { sUrlSavedataUpload, 1 },      { sUrlAccountCreateData, 1 }, { sUrlWorldbattleDownload, 0 },
     { sUrlWorldbattleUpload, 1 },   { sUrlValidate, 1 },          { sUrlSavedataDownloadFinish, 1 },

@@ -71,7 +71,7 @@ static const Field3DBgInit WEATHER_BG_SETUPS[2] = {
 
 static const CellActorSurfaceSetup WEATHER_SURFACE_SETUP = { 0, 0, 0x100, 0xc0, 0, 1 };
 
-static const WeatherOverlay WEATHER_OVERLAYS[WEATHER_MAX] = {
+static const WeatherOverlay WEATHER_OVERLAYS[WEATHER_COUNT] = {
     { &SUNNY_WEATHER, OVERLAY_ID(74) },        { &FLAKE_WEATHER, OVERLAY_ID(75) },
     { &RAIN_WEATHER, OVERLAY_ID(76) },         { &SANDSTORM_WEATHER, OVERLAY_ID(77) },
     { &BLIZZARD_WEATHER, OVERLAY_ID(75) },     { &FLUTTER_WEATHER, OVERLAY_ID(75) },

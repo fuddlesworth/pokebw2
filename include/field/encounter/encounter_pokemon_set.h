@@ -18,7 +18,7 @@ enum {
     ENCTYPE_SURF_RARE,
     ENCTYPE_FISHING,
     ENCTYPE_FISHING_RARE,
-    ENCTYPE_MAX,
+    ENCTYPE_COUNT,
 };
 
 // No kind of encounter: the tile has none, or a static encounter

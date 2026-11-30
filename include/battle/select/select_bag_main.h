@@ -44,7 +44,7 @@ enum {
     BATTLE_BAG_PAGE_POCKETS = 0,
     BATTLE_BAG_PAGE_ITEMS = 1,
     BATTLE_BAG_PAGE_USE = 2,
-    BATTLE_BAG_PAGE_MAX = 3,
+    BATTLE_BAG_PAGE_COUNT = 3,
 };
 
 // The battle pockets, in display order; the Launcher uses the first pocket

@@ -76,7 +76,7 @@ BOOL MusicalItemData_CanEquipAtPosition(MusicalItemData *item, s32 pos) {
             return TRUE;
         }
         break;
-    case MUSICAL_POKEMON_DRAW_EQUIP_MAX:
+    case MUSICAL_POKEMON_DRAW_EQUIP_COUNT:
         return FALSE;
     }
     return FALSE;
@@ -195,7 +195,7 @@ s32 MusicalItemData_GetPositionGroup(s32 pos) {
         return DRESS_UP_FITTING_CATEGORY_ARM;
     case MUSICAL_POKEMON_DRAW_EQUIP_HAND_L:
         return DRESS_UP_FITTING_CATEGORY_ARM_2;
-    case MUSICAL_POKEMON_DRAW_EQUIP_MAX:
+    case MUSICAL_POKEMON_DRAW_EQUIP_COUNT:
         return DRESS_UP_FITTING_CATEGORY_ORIGINAL;
     }
     return 9;

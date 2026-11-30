@@ -470,7 +470,7 @@ enum {
 // What the yes and no menu returns
 enum {
     MENU_YES,
-    MENU_NUMBER,
+    MENU_COUNT,
 };
 
 // The frames a color of a picked button's flash lasts
@@ -1566,7 +1566,7 @@ static BOOL WifiNoteModeSelect_Main(WifiNoteModeSelect *select, WifiNoteData *da
             }
             break;
         }
-        case MENU_NUMBER:
+        case MENU_COUNT:
             data->touch = GCTX_HIDIsUsingTouch();
             WifiNoteModeSelect_ClearMessage(select, draw);
             WifiNoteModeSelect_DrawCursor(select);
@@ -1965,7 +1965,7 @@ static BOOL WifiNoteFriendList_Main(WifiNoteFriendList *list, WifiNoteData *data
             WifiNoteFriendList_ClearMessage(list, draw);
             data->seq = FRIEND_LIST_SEQUENCE_DELETE_START;
             break;
-        case MENU_NUMBER:
+        case MENU_COUNT:
             data->touch = GCTX_HIDIsUsingTouch();
             WifiNoteFriendList_ClearMessage(list, draw);
             data->seq = FRIEND_LIST_SEQUENCE_MAIN;

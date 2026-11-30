@@ -16,7 +16,7 @@ typedef void (*MysterySequenceFunction)(MysterySequence *seq, u32 *state, void *
 enum {
     MYSTERY_CONFIRM_YES = 0,
     MYSTERY_CONFIRM_NUMBER = 1,
-    MYSTERY_CONFIRM_MAX = 2,
+    MYSTERY_CONFIRM_COUNT = 2,
 };
 
 // The last position of the four-entry lists, which goes back or leaves

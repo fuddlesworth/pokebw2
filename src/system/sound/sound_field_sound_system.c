@@ -42,7 +42,7 @@ typedef enum {
     FIELD_SOUND_STATE_PUSHED_POSTPONED,
     FIELD_SOUND_STATE_PREPARING,
     FIELD_SOUND_STATE_PREPARED,
-    FIELD_SOUND_STATE_MAX,
+    FIELD_SOUND_STATE_COUNT,
 } FieldSoundState;
 
 typedef struct {
@@ -162,7 +162,7 @@ static const u16 sSongList[] = {
 };
 
 // Whether a state starts a command
-static const u8 FIELD_SOUND_STATE_ALLOWS_COMMAND[FIELD_SOUND_STATE_MAX][FIELD_SOUND_COMMAND_MAX] = {
+static const u8 FIELD_SOUND_STATE_ALLOWS_COMMAND[FIELD_SOUND_STATE_COUNT][FIELD_SOUND_COMMAND_MAX] = {
     [FIELD_SOUND_STATE_INIT] = { 0, 0, 0, 0, 1, 1, 1, 1 },
     [FIELD_SOUND_STATE_PLAYING] = { 0, 1, 1, 1, 1, 1, 1, 1 },
     [FIELD_SOUND_STATE_IDLE] = { 0, 1, 0, 0, 0, 0, 0, 1 },
@@ -180,7 +180,7 @@ static const u8 FIELD_SOUND_STATE_ALLOWS_COMMAND[FIELD_SOUND_STATE_MAX][FIELD_SO
     [FIELD_SOUND_STATE_PREPARED] = { 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-static FieldSoundFunction FIELD_SOUND_EXEC_FUNCS[FIELD_SOUND_STATE_MAX] = {
+static FieldSoundFunction FIELD_SOUND_EXEC_FUNCS[FIELD_SOUND_STATE_COUNT] = {
     FieldSound_Exec_Init,
     FieldSound_Exec_Playing,
     FieldSound_Exec_Idle,
@@ -198,7 +198,7 @@ static FieldSoundFunction FIELD_SOUND_EXEC_FUNCS[FIELD_SOUND_STATE_MAX] = {
     FieldSound_Exec_PrepareFinish,
 };
 
-static FieldSoundFunction FIELD_SOUND_CONTROL_FUNCS[FIELD_SOUND_STATE_MAX] = {
+static FieldSoundFunction FIELD_SOUND_CONTROL_FUNCS[FIELD_SOUND_STATE_COUNT] = {
     FieldSound_Control_Init,
     FieldSound_Control_Playing,
     FieldSound_Control_Idle,

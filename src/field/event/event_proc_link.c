@@ -61,7 +61,7 @@ enum {
 };
 
 // clang-format off
-const FieldProcLink FIELD_PROC_LINK_LIST[FIELD_APP_MAX] = {
+const FieldProcLink FIELD_PROC_LINK_LIST[FIELD_APP_COUNT] = {
     { OVERLAY_ID(165), &PARTY_LIST_PROC_FUNCTIONS, FieldAppCall_CreatePokemonListParam, FieldAppCall_GetPokemonListResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(302), &POKEDEX_PROC_FUNCTIONS, FieldAppCall_CreatePokedexParam, FieldAppCall_GetPokedexResult, NULL, FieldProcLink_FreeParam },
     { OVERLAY_ID(142), &BAG_PROC_FUNCTIONS, FieldAppCall_CreateBagParam, FieldAppCall_GetBagResult, NULL, FieldProcLink_FreeParam },

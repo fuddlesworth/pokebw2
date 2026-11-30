@@ -276,7 +276,7 @@ static u32 MailBox_StateWaitYesNumber(MailBoxWork *work) {
     case MAIL_ANSWER_YES:
         AppTaskMenu_Free(work->view->menu);
         return sYesNoFuncs[work->view->yesNoIndex].yes(work);
-    case MAIL_ANSWER_NUMBER:
+    case MAIL_ANSWER_COUNT:
         AppTaskMenu_Free(work->view->menu);
         return sYesNoFuncs[work->view->yesNoIndex].no(work);
     default:

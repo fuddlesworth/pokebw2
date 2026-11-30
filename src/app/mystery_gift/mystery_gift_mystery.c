@@ -57,7 +57,7 @@ enum {
     TOP_CHOICE_ALBUM = 1,
     TOP_CHOICE_INFO = 2,
     TOP_CHOICE_QUIT = 3,
-    TOP_CHOICE_MAX = 4,
+    TOP_CHOICE_COUNT = 4,
 };
 
 enum {
@@ -65,7 +65,7 @@ enum {
     RECEIVE_CHOICE_WIFI = 1,
     RECEIVE_CHOICE_INFRARED = 2,
     RECEIVE_CHOICE_BACK = 3,
-    RECEIVE_CHOICE_MAX = 4,
+    RECEIVE_CHOICE_COUNT = 4,
 };
 
 enum {
@@ -73,12 +73,12 @@ enum {
     ABOUT_CHOICE_ALBUM = 1,
     ABOUT_CHOICE_FULL_ALBUM = 2,
     ABOUT_CHOICE_BACK = 3,
-    ABOUT_CHOICE_MAX = 4,
+    ABOUT_CHOICE_COUNT = 4,
 };
 
 enum {
     RECEIVED_CHOICE_CARD = 0,
-    RECEIVED_CHOICE_MAX = 1,
+    RECEIVED_CHOICE_COUNT = 1,
 };
 
 enum {
@@ -1602,7 +1602,7 @@ static void Mystery_CreateYesNumber(MysteryWork *work, u32 unused, HeapID heapId
         setup.queue = work->queue;
         setup.messageIds[MYSTERY_CONFIRM_YES] = 5;
         setup.messageIds[MYSTERY_CONFIRM_NUMBER] = 6;
-        setup.count = MYSTERY_CONFIRM_MAX;
+        setup.count = MYSTERY_CONFIRM_COUNT;
         setup.bg = 0;
         setup.palette = 15;
         setup.framePalette = 14;
@@ -1645,7 +1645,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
             setup.items[TOP_CHOICE_ALBUM] = 2;
             setup.items[TOP_CHOICE_INFO] = 0x34;
             setup.items[TOP_CHOICE_QUIT] = 3;
-            setup.count = TOP_CHOICE_MAX;
+            setup.count = TOP_CHOICE_COUNT;
             break;
         case LIST_RECEIVE:
             setup.messageData = work->messageData;
@@ -1653,13 +1653,13 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
             setup.items[RECEIVE_CHOICE_WIFI] = 9;
             setup.items[RECEIVE_CHOICE_INFRARED] = 10;
             setup.items[RECEIVE_CHOICE_BACK] = 11;
-            setup.count = RECEIVE_CHOICE_MAX;
+            setup.count = RECEIVE_CHOICE_COUNT;
             break;
         case LIST_RECEIVED:
             setup.messageData = NULL;
             setup.items[RECEIVED_CHOICE_CARD] = (u32)GFL_StringBufCreate(37, heapId);
             GFL_StringBufLoadFixedString((StringBuf *)setup.items[RECEIVED_CHOICE_CARD], work->recv.gift.title, 37);
-            setup.count = RECEIVED_CHOICE_MAX;
+            setup.count = RECEIVED_CHOICE_COUNT;
             setup.offsetY = -1;
             setup.offsetX = -2;
             setup.cursorSequence = 10;
@@ -1670,7 +1670,7 @@ static void Mystery_CreateList(MysteryWork *work, u32 type, HeapID heapId) {
             setup.items[ABOUT_CHOICE_ALBUM] = 0x31;
             setup.items[ABOUT_CHOICE_FULL_ALBUM] = 0x32;
             setup.items[ABOUT_CHOICE_BACK] = 0x33;
-            setup.count = ABOUT_CHOICE_MAX;
+            setup.count = ABOUT_CHOICE_COUNT;
             break;
         }
         arc = GFL_ArcSystemCreateFileHandle(ARCID_MYSTERY, heapId);

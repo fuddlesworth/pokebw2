@@ -522,7 +522,7 @@ static u8 FieldEncounter_PrepareActiveSlots(EncounterData *encounterData, Encoun
     if (createSwarm(encounterData, manager, zoneId, slots)) {
         return manager->slotCount;
     }
-    if (manager->encounterType >= ENCTYPE_MAX) {
+    if (manager->encounterType >= ENCTYPE_COUNT) {
         manager->encounterType = ENCTYPE_GRASS;
     }
     switch (manager->encounterType) {

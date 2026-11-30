@@ -35,7 +35,7 @@
 
 enum {
     INTRO_YES_NO_YES = 0,
-    INTRO_YES_NO_NUMBER,
+    INTRO_YES_NO_COUNT,
 };
 
 typedef struct {
@@ -271,7 +271,7 @@ static BOOL IntroCommand_YesNumber(IntroCommand *cmd, IntroCommandWork *work, s3
         items[0].message = args[0];
         items[0].value = INTRO_YES_NO_YES;
         items[1].message = args[1];
-        items[1].value = INTRO_YES_NO_NUMBER;
+        items[1].value = INTRO_YES_NO_COUNT;
         IntroMessage_OpenMenu(cmd->msg, items, 2, args[2]);
         work->state++;
         break;
@@ -282,7 +282,7 @@ static BOOL IntroCommand_YesNumber(IntroCommand *cmd, IntroCommandWork *work, s3
             IntroCommand_FinishYesNumber(cmd, choice);
             return TRUE;
         } else if (result == INTRO_MENU_CANCELLED) {
-            IntroCommand_FinishYesNumber(cmd, INTRO_YES_NO_NUMBER);
+            IntroCommand_FinishYesNumber(cmd, INTRO_YES_NO_COUNT);
             return TRUE;
         }
         break;

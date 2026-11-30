@@ -60,7 +60,7 @@ enum {
     FORCED_MOVE_RIGHT,
     FORCED_MOVE_STOP,
     FORCED_MOVE_SLIP_DOWN,
-    FORCED_MOVE_MAX,
+    FORCED_MOVE_COUNT,
 };
 
 typedef struct {
@@ -213,7 +213,7 @@ static const u8 SPIN_FACE_DIRS[2][4] = {
 };
 
 // What the player does on each kind of slide, by FieldPlayerRail_GetForcedMoveKind's result
-static const SlideFunction SLIDE_FUNCS[FORCED_MOVE_MAX] = {
+static const SlideFunction SLIDE_FUNCS[FORCED_MOVE_COUNT] = {
     NULL,
     FieldPlayerRail_ForcedSlide,
     FieldPlayerRail_ForcedSlideSpinA,

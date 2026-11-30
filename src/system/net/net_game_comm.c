@@ -85,7 +85,7 @@ static void GameComm_SetSequence(GameCommSequence *seq, u8 next);
 static void GameCommSystem_ClearUnk24(GameCommSystem *comm);
 static void GameCommSystem_LogPlayers(GameCommSystem *comm, u32 netId1, u32 netId2, u32 beaconType);
 
-static const GameCommFuncs sGameCommFuncs[GAME_COMM_NO_MAX] = {
+static const GameCommFuncs sGameCommFuncs[GAME_COMM_NO_COUNT] = {
     [GAME_COMM_NO_NULL] = { NULL, NULL, NULL, NULL, NULL, NULL, NULL },
     [GAME_COMM_NO_BEACON_SEARCH] = {
         GameBeaconSearch_Init,

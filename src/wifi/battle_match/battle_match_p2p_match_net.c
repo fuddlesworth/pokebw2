@@ -14,7 +14,7 @@ static void WifiP2PMatchNet_RecvUnused1(int netId, int size, const void *data, v
 static void WifiP2PMatchNet_RecvUnused2(int netId, int size, const void *data, void *work, NetHandle *handle);
 
 // clang-format off
-static const NetCommand sWifiP2PMatchNetCommands[WIFI_P2P_MATCH_NET_COMMAND_NUMBER] = {
+static const NetCommand sWifiP2PMatchNetCommands[WIFI_P2P_MATCH_NET_COMMAND_COUNT] = {
     { WifiP2PMatchNet_RecvUnused0, NULL },
     { WifiP2PMatchNet_RecvUnused1, NULL },
     { WifiP2PMatchNet_RecvUnused2, NULL },
@@ -33,7 +33,7 @@ static const NetCommand *WifiP2PMatchNet_CommandTableGet(void) {
 }
 
 static int WifiP2PMatchNet_CommandNumberGet(void) {
-    return WIFI_P2P_MATCH_NET_COMMAND_NUMBER;
+    return WIFI_P2P_MATCH_NET_COMMAND_COUNT;
 }
 
 void WifiP2PMatchNet_CommandInit(void *work) {

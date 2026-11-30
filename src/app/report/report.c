@@ -41,7 +41,7 @@ enum {
     REPORT_WINDOW_POKEDEX,
     REPORT_WINDOW_PLAY_TIME,
     REPORT_WINDOW_LAST_SAVE,
-    REPORT_WINDOW_MAX,
+    REPORT_WINDOW_COUNT,
 };
 
 // The actors: the party's icons, then the bar's
@@ -61,7 +61,7 @@ struct ReportScreen {
     GameSystem *gsys;
     SaveControl *save;
     PrintQueue *printQueue;
-    PrintWindow windows[REPORT_WINDOW_MAX];
+    PrintWindow windows[REPORT_WINDOW_COUNT];
     Font *font;
     CellActorUnit *actorUnit;
     CellActor *actors[REPORT_ACTOR_MAX];
@@ -154,14 +154,14 @@ void Report_UpdateAltFrame(ReportScreen *work) {
         GFL_BGSystemSetBGEnabled(4, TRUE);
         GFL_BGSystemSetBGEnabled(5, TRUE);
         GFL_BGSystemSetBGEnabled(6, TRUE);
-        for (i = 0; i < REPORT_WINDOW_MAX; i++) {
+        for (i = 0; i < REPORT_WINDOW_COUNT; i++) {
             BmpWindow_FlushMap(work->windows[i].window);
         }
         GFL_BGSystemQueueScriptLoad(5);
         work->doneFlags |= REPORT_DONE_WINDOWS;
     }
     PrintQueue_Main(work->printQueue);
-    for (i = 0; i < REPORT_WINDOW_MAX; i++) {
+    for (i = 0; i < REPORT_WINDOW_COUNT; i++) {
         PrintWindow_Flush(&work->windows[i], work->printQueue);
     }
 }
@@ -309,7 +309,7 @@ static void Report_LoadGraphics(HeapID heapId) {
     GFL_ArcToolFree(arc);
 }
 
-static const ReportWindowSetup sWindowSetups[REPORT_WINDOW_MAX] = {
+static const ReportWindowSetup sWindowSetups[REPORT_WINDOW_COUNT] = {
     { 5, 1, 0, 15, 3, 2 },  { 5, 3, 7, 10, 2, 2 },   { 5, 14, 7, 5, 2, 2 },  { 5, 3, 9, 15, 2, 2 },
     { 5, 3, 16, 12, 2, 2 }, { 5, 16, 16, 12, 2, 2 }, { 5, 3, 18, 16, 2, 2 }, { 5, 1, 21, 30, 3, 2 },
 };
@@ -324,7 +324,7 @@ static void Report_PrintWindows(ReportScreen *work) {
     u32 i;
 
     work->printQueue = PrintQueue_CreateDefault(work->heapId);
-    for (i = 0; i < REPORT_WINDOW_MAX; i++) {
+    for (i = 0; i < REPORT_WINDOW_COUNT; i++) {
         work->windows[i].window =
             BmpWindow_CreateDynamic(sWindowSetups[i].bg, sWindowSetups[i].x, sWindowSetups[i].y, sWindowSetups[i].width,
                                     sWindowSetups[i].height, sWindowSetups[i].palette, TRUE);
@@ -453,7 +453,7 @@ static void Report_FreeWindows(ReportScreen *work) {
     u32 i;
 
     GFL_FontFree(work->font);
-    for (i = 0; i < REPORT_WINDOW_MAX; i++) {
+    for (i = 0; i < REPORT_WINDOW_COUNT; i++) {
         BmpWindow_Free(work->windows[i].window);
     }
     PrintQueue_Free(work->printQueue);

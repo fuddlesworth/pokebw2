@@ -24,7 +24,7 @@
 enum {
     WT_YESNO_WAIT = 0,
     WT_YESNO_YES = 1,
-    WT_YESNO_NUMBER = 2,
+    WT_YESNO_COUNT = 2,
 };
 
 // Gender choices returned by the input window, before conversion to the search wire value.

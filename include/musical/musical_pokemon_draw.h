@@ -30,7 +30,7 @@ typedef enum {
     // The props held in each hand
     MUSICAL_POKEMON_DRAW_EQUIP_HAND_R = 7,
     MUSICAL_POKEMON_DRAW_EQUIP_HAND_L = 8,
-    MUSICAL_POKEMON_DRAW_EQUIP_MAX = 9,
+    MUSICAL_POKEMON_DRAW_EQUIP_COUNT = 9,
 } MusicalPokemonDrawEquipNumber;
 
 // A Pokémon being drawn
@@ -42,7 +42,7 @@ typedef struct {
     MusicalMultiCellSprite *front;
     // NULL when it has no back
     MusicalMultiCellSprite *back;
-    MusicalPokemonDrawEquipPosition equips[MUSICAL_POKEMON_DRAW_EQUIP_MAX];
+    MusicalPokemonDrawEquipPosition equips[MUSICAL_POKEMON_DRAW_EQUIP_COUNT];
     // The offsets of its marker cells of kinds 4 and 5, and whether they were drawn
     VecFx32 markPosition4;
     VecFx32 markPosition5;

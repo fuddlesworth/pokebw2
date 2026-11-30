@@ -307,7 +307,7 @@ void ActorTerrainEffect_Footmark(FieldActor *actor, ActorTerrainEffectParam *par
     u32 kind;
 
     if (param->tileFlagsOrigY & 8) {
-        kind = FOOTMARK_KIND_MAX;
+        kind = FOOTMARK_KIND_COUNT;
         if (MapTile_IsPuddle(param->tileClassOrigY)) {
             if (param->season == SEASON_WINTER) {
                 kind = FOOTMARK_KIND_SNOW;
@@ -336,7 +336,7 @@ void ActorTerrainEffect_Footmark(FieldActor *actor, ActorTerrainEffectParam *par
                 kind = FOOTMARK_KIND_SAND_TRACKS;
             }
         }
-        if (kind != FOOTMARK_KIND_MAX) {
+        if (kind != FOOTMARK_KIND_COUNT) {
             Footmark_SetActor(actor, param->effects, kind);
         }
     }

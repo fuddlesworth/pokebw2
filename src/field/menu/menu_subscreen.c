@@ -41,7 +41,7 @@
 #include "tournament/world_tournament/world_tournament_subscreen.h"
 
 // The previous screen that FieldSubscreen_Create gives the first screen's init. It is no screen, past
-// FIELD_SUBSCREEN_ID_MAX, so it stays out of swan's FieldSubscreenID
+// FIELD_SUBSCREEN_ID_COUNT, so it stays out of swan's FieldSubscreenID
 #define FIELD_SUBSCREEN_ID_NONE 14
 
 // The steps of changing the screen, swan's FieldSubscreenState. swan has no step 3, which nothing sets, and so numbers
@@ -146,7 +146,7 @@ static const BGSetup sFieldMenuBGSetup = {
     FALSE,
 };
 
-static const FieldSubscreenDef sFieldSubscreenDefs[FIELD_SUBSCREEN_ID_MAX] = {
+static const FieldSubscreenDef sFieldSubscreenDefs[FIELD_SUBSCREEN_ID_COUNT] = {
     { FIELD_SUBSCREEN_ID_DEFAULT, FieldSubscreen_CGear_Init, FieldSubscreen_CGear_Update, NULL,
       FieldSubscreen_CGear_CheckEvent, FieldSubscreen_CGear_Terminate, FieldSubscreen_CGear_Draw },
     { FIELD_SUBSCREEN_ID_FIELD_MENU, FieldSubscreen_FieldMenu_Init, FieldSubscreen_FieldMenu_Update,
@@ -264,7 +264,7 @@ BOOL FieldSubscreen_IsReady(FieldSubscreen *subscreen) {
     return FALSE;
 }
 
-// The screen the place or the game's state forces, or FIELD_SUBSCREEN_ID_MAX if none does
+// The screen the place or the game's state forces, or FIELD_SUBSCREEN_ID_COUNT if none does
 static u32 FieldSubscreen_GetOverrideScreen(FieldSubscreen *subscreen, GameSystem *gsys, GameData *gameData) {
     u16 zoneId = Field_GetPlayerStateZoneID(subscreen->field);
 
@@ -278,7 +278,7 @@ static u32 FieldSubscreen_GetOverrideScreen(FieldSubscreen *subscreen, GameSyste
     if (getStatusOfFunfestMission(GSYS_GetLinkFestival(gsys)) != 0) {
         return FIELD_SUBSCREEN_ID_FUNFEST;
     }
-    return FIELD_SUBSCREEN_ID_MAX;
+    return FIELD_SUBSCREEN_ID_COUNT;
 }
 
 u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param) {
@@ -288,7 +288,7 @@ u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param) {
 
     if (param == FIELD_SUBSCREEN_ID_DEFAULT) {
         u8 powerRequest = GameData_GetCGearPowerRequest(gameData);
-        if (screenId != FIELD_SUBSCREEN_ID_MAX) {
+        if (screenId != FIELD_SUBSCREEN_ID_COUNT) {
             return screenId;
         }
         if (powerRequest == 1) {
@@ -297,7 +297,7 @@ u32 FieldSubscreen_GetIDForChange(FieldSubscreen *subscreen, u32 param) {
             }
             GameData_SetCGearPowerRequest(gameData, 0);
         }
-    } else if (param == FIELD_SUBSCREEN_ID_ENTRALINK && screenId != FIELD_SUBSCREEN_ID_MAX) {
+    } else if (param == FIELD_SUBSCREEN_ID_ENTRALINK && screenId != FIELD_SUBSCREEN_ID_COUNT) {
         return screenId;
     }
     return param;

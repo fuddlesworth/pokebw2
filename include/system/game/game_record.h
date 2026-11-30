@@ -43,7 +43,7 @@ enum {
     LIVEMATCH_COUNT_WON,
     LIVEMATCH_COUNT_LOST,
     LIVEMATCH_COUNT_UNK3,
-    LIVEMATCH_COUNT_TYPE_MAX,
+    LIVEMATCH_COUNT_TYPE_COUNT,
 };
 
 // What the live competition keeps of an opponent, for LiveMatchData_SetOpponentParam: how many of the opponent's
@@ -51,20 +51,20 @@ enum {
 enum {
     LIVEMATCH_OPPONENT_PARAM_ALIVE,
     LIVEMATCH_OPPONENT_PARAM_HP_PERCENT,
-    LIVEMATCH_OPPONENT_PARAM_MAX,
+    LIVEMATCH_OPPONENT_PARAM_COUNT,
 };
 
 // An opponent of the live competition
 typedef struct {
     u8 macAddress[BATTLEMATCH_MAC_ADDRESS_SIZE];
-    u8 params[LIVEMATCH_OPPONENT_PARAM_MAX];
+    u8 params[LIVEMATCH_OPPONENT_PARAM_COUNT];
 } LiveMatchOpponent;
 
 // The results of the live competition (livematch_savedata.c)
 struct LiveMatchData {
     // The console the competition was entered on
     u8 macAddress[BATTLEMATCH_MAC_ADDRESS_SIZE];
-    u8 counts[LIVEMATCH_COUNT_TYPE_MAX];
+    u8 counts[LIVEMATCH_COUNT_TYPE_COUNT];
     // A ring of the last opponents
     LiveMatchOpponent opponents[LIVEMATCH_OPPONENT_MAX];
 }; // size: 0x5a
@@ -87,12 +87,12 @@ enum {
     RANDOM_MATCH_FIELD_RATING,
     RANDOM_MATCH_FIELD_WINDOW,
     RANDOM_MATCH_FIELD_LOSE,
-    RANDOM_MATCH_FIELD_MAX,
+    RANDOM_MATCH_FIELD_COUNT,
 };
 
 // The results of the random matches and the Wi-Fi competition (rndmatch_savedata.c)
 struct RndMatchData {
-    u16 values[RANDOM_MATCH_RECORD_MAX][RANDOM_MATCH_FIELD_MAX];
+    u16 values[RANDOM_MATCH_RECORD_MAX][RANDOM_MATCH_FIELD_COUNT];
 };
 
 // Block 0x3b (battlematch_savedata.c)

@@ -211,7 +211,7 @@ enum {
 enum {
     CONFIRM_NONE,
     CONFIRM_YES,
-    CONFIRM_NUMBER,
+    CONFIRM_COUNT,
 };
 
 typedef struct {
@@ -2035,7 +2035,7 @@ static void ConfigPanelSequence_Confirm(ConfigPanelSequence *seq, u32 *state, vo
         case CONFIRM_YES:
             *state = CONFIRM_STEP_SAVE;
             break;
-        case CONFIRM_NUMBER:
+        case CONFIRM_COUNT:
             *state = CONFIRM_STEP_QUIT;
             break;
         }

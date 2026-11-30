@@ -142,7 +142,7 @@ void BattleRecorderNet_Main(BattleRecorderNet *net) {
 void BattleRecorderNet_StartRequest(BattleRecorderNet *net, int type, const BattleRecorderNetRequestParam *param) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_NET_REQUEST_MAX
     // (BR_NET_REQUEST_MAX)
-    if (!(type < BATTLE_RECORDER_NET_REQUEST_MAX)) {
+    if (!(type < BATTLE_RECORDER_NET_REQUEST_COUNT)) {
         GFL_DebugAssertFail("", 0, "type < BR_NET_REQUEST_MAX");
     }
 

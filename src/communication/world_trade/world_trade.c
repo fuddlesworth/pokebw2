@@ -404,7 +404,7 @@ u32 WorldTrade_TouchSwMain(WorldTradeWork *work) {
             if (ret == 0) {
                 ret = WT_YESNO_YES;
             } else if (ret == 1) {
-                ret = WT_YESNO_NUMBER;
+                ret = WT_YESNO_COUNT;
             }
             WorldTrade_ClearPassive();
         }

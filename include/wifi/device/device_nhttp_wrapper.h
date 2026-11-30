@@ -25,7 +25,7 @@ enum {
     NHTTP_RAP_REQUEST_SAVEDATA_DOWNLOAD_FINISH,
     NHTTP_RAP_REQUEST_ACCOUNT_CREATE_UPLOAD,
     NHTTP_RAP_REQUEST_SAVEDATA_GET_BW,
-    NHTTP_RAP_REQUEST_MAX,
+    NHTTP_RAP_REQUEST_COUNT,
 };
 
 // Sets up the request at an index of overlay 189's table of URLs, such as Unova Link's requests to the Pokémon Dream

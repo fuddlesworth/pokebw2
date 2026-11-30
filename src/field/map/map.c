@@ -1189,7 +1189,7 @@ void Field_SwapWeather(Field *field, u32 zoneId) {
 
     ResetWeather(field->gameSystem, zoneId);
     weatherId = GetNowWeather(field->gameData);
-    if (weatherId != WEATHER_MAX) {
+    if (weatherId != WEATHER_COUNT) {
         FieldWeather_RequestChange(weather, weatherId);
     }
 }

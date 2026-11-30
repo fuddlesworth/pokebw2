@@ -70,7 +70,7 @@ const GameProcFunctions BATTLE_RECORDER_CORE_PROC_FUNCTIONS = {
 };
 
 // clang-format off
-static const BattleRecorderProcData sBattleRecorderProcTable[BATTLE_RECORDER_PROCID_MAX] = {
+static const BattleRecorderProcData sBattleRecorderProcTable[BATTLE_RECORDER_PROCID_COUNT] = {
     [BATTLE_RECORDER_PROCID_START] = { &BATTLE_RECORDER_START_PROC_FUNCTIONS, sizeof(BattleRecorderStartProcParam), OVERLAY_ID(268), BattleRecorderCore_StartBefore,
                           BattleRecorderCore_StartAfter },
     [BATTLE_RECORDER_PROCID_MENU] = { &BATTLE_RECORDER_MENU_PROC_FUNCTIONS, sizeof(BattleRecorderMenuProcParam), OVERLAY_ID(268), BattleRecorderCore_MenuBefore,
@@ -120,8 +120,8 @@ static BOOL BattleRecorderCore_ProcInit(GameProc *proc, u32 *state, void *param,
     BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_M, HEAPID_BATTLE_RECORDER);
     BattleRecorderResource_LoadBG(work->res, BATTLE_RECORDER_RESOURCE_BG_COMMON_S, HEAPID_BATTLE_RECORDER);
     work->procSystem = BattleRecorderProcSystem_Init(BATTLE_RECORDER_PROCID_START, sBattleRecorderProcTable,
-                                                     BATTLE_RECORDER_PROCID_MAX, work, &work->param->data->procRecovery,
-                                                     HEAPID_BATTLE_RECORDER);
+                                                     BATTLE_RECORDER_PROCID_COUNT, work,
+                                                     &work->param->data->procRecovery, HEAPID_BATTLE_RECORDER);
     work->fade = BattleRecorderFade_Init(HEAPID_BATTLE_RECORDER);
     BattleRecorderFade_LoadPltt(work->fade);
     BattleRecorderFade_SetColor(work->fade, BattleRecorderResource_GetFadeColor(work->res));

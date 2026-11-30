@@ -46,7 +46,7 @@ WorldTournamentSystem *WorldTournamentSystem_Create(HeapID heapId, BOOL clearOpp
     sys->heapId = heapId;
     sys->clearOpponentSlots = clearOpponentSlots;
     sys->tournament = WORLD_TOURNAMENT_TOURNAMENT_NONE;
-    sys->style = WORLD_TOURNAMENT_STYLE_MAX;
+    sys->style = WORLD_TOURNAMENT_STYLE_COUNT;
     sys->round = WORLD_TOURNAMENT_ROUND_NONE;
     sys->seed = ((u64)GFL_RandomMT() << 32) + GFL_RandomMT();
     MATH_InitRand32(&sys->rand, sys->seed);

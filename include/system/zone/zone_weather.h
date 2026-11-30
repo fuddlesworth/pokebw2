@@ -28,7 +28,7 @@ enum {
     WEATHER_SANDSTORM_2,
     WEATHER_TINT_13,
     WEATHER_TINT_14,
-    WEATHER_MAX,
+    WEATHER_COUNT,
 };
 
 // A zone's weather: a forced one, the Entralink's by the connected game, the Route 7 event's, the player's birthday's

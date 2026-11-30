@@ -51,7 +51,7 @@ enum {
 // The two menu entries, in displayed order.
 enum {
     RETIRE_CHOICE_YES = 0,
-    RETIRE_CHOICE_NUMBER = 1,
+    RETIRE_CHOICE_COUNT = 1,
 };
 
 struct InfinityDungeonRetire {
@@ -314,11 +314,11 @@ static void InfinityDungeonRetire_PrintMessage(InfinityDungeonRetire *work, BmpW
 static void InfinityDungeonRetire_CreateMenu(InfinityDungeonRetire *work, u32 heapId) {
     sMenuInit.heapId = heapId;
     sMenuItems[RETIRE_CHOICE_YES].str = GFL_MessageDataLoadStringBufferNew(work->messageData, 1);
-    sMenuItems[RETIRE_CHOICE_NUMBER].str = GFL_MessageDataLoadStringBufferNew(work->messageData, 2);
+    sMenuItems[RETIRE_CHOICE_COUNT].str = GFL_MessageDataLoadStringBufferNew(work->messageData, 2);
     work->menu = AppTaskMenu_CreateFastFlash(&sMenuInit, work->menuResource);
     AppTaskMenu_SetLocked(work->menu, FALSE);
     GFL_StringBufFree(sMenuItems[RETIRE_CHOICE_YES].str);
-    GFL_StringBufFree(sMenuItems[RETIRE_CHOICE_NUMBER].str);
+    GFL_StringBufFree(sMenuItems[RETIRE_CHOICE_COUNT].str);
 }
 
 static void InfinityDungeonRetire_UpdateMenu(InfinityDungeonRetire *work) {

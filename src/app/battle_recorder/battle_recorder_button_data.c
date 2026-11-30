@@ -246,7 +246,7 @@ static const BattleRecorderButtonData sButtonMenu11[] = {
         BATTLE_RECORDER_BUTTON_VALID_TYPE_NONE } },
 };
 
-static const BattleRecorderButtonDataTable sButtonDataTable[BATTLE_RECORDER_MENUID_MAX] = {
+static const BattleRecorderButtonDataTable sButtonDataTable[BATTLE_RECORDER_MENUID_COUNT] = {
     { NELEMS(sButtonMenu00), sButtonMenu00, sLinkMenu00 }, { NELEMS(sButtonMenu01), sButtonMenu01, sLinkMenu01 },
     { NELEMS(sButtonMenu02), sButtonMenu02, sLinkMenu02 }, { NELEMS(sButtonMenu03), sButtonMenu03, sLinkMenu03 },
     { NELEMS(sButtonMenu04), sButtonMenu04, sLinkMenu04 }, { NELEMS(sButtonMenu05), sButtonMenu05, sLinkMenu05 },
@@ -262,7 +262,7 @@ BattleRecorderButtonDataSystem *BattleRecorderButtonData_Init(const BattleRecord
     u32 num = 0;
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_MENUID_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_MENUID_COUNT; i++) {
         num += sButtonDataTable[i].max;
     }
     size = sizeof(BattleRecorderButtonDataSystem) + sizeof(BattleRecorderButtonData) * num;
@@ -284,7 +284,7 @@ static void BattleRecorderButtonData_Load(BattleRecorderButtonDataSystem *work) 
     u32 j;
     int idx = 0;
 
-    for (i = 0; i < BATTLE_RECORDER_MENUID_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_MENUID_COUNT; i++) {
         u32 max = sButtonDataTable[i].max;
         const BattleRecorderButtonData *data = sButtonDataTable[i].data;
 
@@ -326,7 +326,7 @@ const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BattleRec
 
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_MENUID_MAX
     // (BR_MENUID_MAX)
-    if (!(menuID < BATTLE_RECORDER_MENUID_MAX)) {
+    if (!(menuID < BATTLE_RECORDER_MENUID_COUNT)) {
         GFL_DebugAssertFail("", 0, "menuID < BR_MENUID_MAX");
     }
     // GFL_ASSERT written out: the game prints the names this code had before, for buttonID (btnID),
@@ -344,7 +344,7 @@ const BattleRecorderButtonData *BattleRecorderButtonData_GetData(const BattleRec
 u16 BattleRecorderButtonData_GetNumber(const BattleRecorderButtonDataSystem *work, int menuID) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_MENUID_MAX
     // (BR_MENUID_MAX)
-    if (!(menuID < BATTLE_RECORDER_MENUID_MAX)) {
+    if (!(menuID < BATTLE_RECORDER_MENUID_COUNT)) {
         GFL_DebugAssertFail("", 0, "menuID < BR_MENUID_MAX");
     }
     return sButtonDataTable[menuID].max;
@@ -354,7 +354,7 @@ u32 BattleRecorderButtonData_GetMaxNumber(const BattleRecorderButtonDataSystem *
     u32 max = 0;
     int i;
 
-    for (i = 0; i < BATTLE_RECORDER_MENUID_MAX; i++) {
+    for (i = 0; i < BATTLE_RECORDER_MENUID_COUNT; i++) {
         if (max < BattleRecorderButtonData_GetNumber(work, i)) {
             max = BattleRecorderButtonData_GetNumber(work, i);
         }
@@ -365,7 +365,7 @@ u32 BattleRecorderButtonData_GetMaxNumber(const BattleRecorderButtonDataSystem *
 u16 BattleRecorderButtonData_GetParam(const BattleRecorderButtonData *data, int paramID) {
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_BUTTON_DATA_PARAM_MAX
     // (BR_BTN_DATA_PARAM_MAX)
-    if (!(paramID < BATTLE_RECORDER_BUTTON_DATA_PARAM_MAX)) {
+    if (!(paramID < BATTLE_RECORDER_BUTTON_DATA_PARAM_COUNT)) {
         GFL_DebugAssertFail("", 0, "paramID < BR_BTN_DATA_PARAM_MAX");
     }
     return data->param[paramID];

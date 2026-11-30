@@ -64,7 +64,7 @@ enum {
     WORLD_TOURNAMENT_STYLE_DOUBLE = 1,
     WORLD_TOURNAMENT_STYLE_TRIPLE = 2,
     WORLD_TOURNAMENT_STYLE_ROTATION = 3,
-    WORLD_TOURNAMENT_STYLE_MAX = 4,
+    WORLD_TOURNAMENT_STYLE_COUNT = 4,
 };
 
 // Script stages: preview before the first match, the three matches, then completion.

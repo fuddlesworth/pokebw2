@@ -48,7 +48,7 @@ static u16 *DrawSystem_GetScreen(DrawSystem *sys);
 static DrawCommand *DrawSystem_GetCommand(DrawSystem *sys, u16 index);
 static void DrawSystem_NextIndex(DrawSystem *sys, u16 *index);
 
-static const DrawPen sDrawPens[DRAW_PEN_MAX] = {
+static const DrawPen sDrawPens[DRAW_PEN_COUNT] = {
     [DRAW_PEN_DOT] = {
         1,
         1,

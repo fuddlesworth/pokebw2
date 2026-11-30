@@ -155,13 +155,13 @@ static const CursorMoveCallbacks sBattleBagUseCursorCallbacks = {
     BattleBagUi_CallbackTouch,
 };
 
-static const CursorMoveData *const sBattleBagPageCursorData[BATTLE_BAG_PAGE_MAX] = {
+static const CursorMoveData *const sBattleBagPageCursorData[BATTLE_BAG_PAGE_COUNT] = {
     sBattleBagPocketCursorData,
     sBattleBagItemCursorData,
     sBattleBagUseCursorData,
 };
 
-static const CursorMoveCallbacks *const sBattleBagPageCursorCallbacks[BATTLE_BAG_PAGE_MAX] = {
+static const CursorMoveCallbacks *const sBattleBagPageCursorCallbacks[BATTLE_BAG_PAGE_COUNT] = {
     &sBattleBagPocketCursorCallbacks,
     &sBattleBagItemCursorCallbacks,
     &sBattleBagUseCursorCallbacks,

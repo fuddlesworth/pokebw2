@@ -77,7 +77,7 @@ enum {
     UNION_BATTLE_FORMAT_TRIPLE,
     UNION_BATTLE_FORMAT_ROTATION,
     UNION_BATTLE_FORMAT_MULTI,
-    UNION_BATTLE_FORMAT_MAX,
+    UNION_BATTLE_FORMAT_COUNT,
 };
 
 // The menus of the battle rules, the kinds of UnionMessage_CreateRuleMenu: the number of players, then for two players

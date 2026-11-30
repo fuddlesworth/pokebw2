@@ -1253,7 +1253,7 @@ enum {
     STEP_MISSION_WAIT_MENU,
     STEP_MISSION_CHECK_CANCEL,
     STEP_MISSION_WAIT_FLASH,
-    STEP_MISSION_PRINT_TOTAL,
+    STEP_MISSION_PRINT_COUNT,
 };
 
 static void BeaconView_MissionTask(TCBEx *task, void *data) {
@@ -1328,7 +1328,7 @@ static void BeaconView_MissionTask(TCBEx *task, void *data) {
             return;
         }
         BeaconViewMenu_Close(work->menu);
-        offer->seq = STEP_MISSION_PRINT_TOTAL;
+        offer->seq = STEP_MISSION_PRINT_COUNT;
         return;
     case STEP_MISSION_WAIT_FLASH:
         if (!BeaconViewMenu_WaitFlash(work->menu, offer->button)) {
@@ -1336,7 +1336,7 @@ static void BeaconView_MissionTask(TCBEx *task, void *data) {
         }
         offer->seq++;
         return;
-    case STEP_MISSION_PRINT_TOTAL:
+    case STEP_MISSION_PRINT_COUNT:
         BeaconView_PrintTotal(work, GameBeacon_Text_Total, &offer->printing);
         BeaconView_SetButtonsVisible(work, TRUE);
         BeaconView_StartBGSlide(work->tcbManager, 6, TRUE, &offer->printing);

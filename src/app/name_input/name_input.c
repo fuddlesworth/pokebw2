@@ -70,12 +70,12 @@ enum {
 };
 
 // The names that the selectors put in the field: the trainer's greeting and thanks, and the C-Gear's name.
-// PRESET_NAME_MAX is what NameEntryObjs_UpdateSelectors returns when none is touched
+// PRESET_NAME_COUNT is what NameEntryObjs_UpdateSelectors returns when none is touched
 enum {
     PRESET_NAME_GREETING,
     PRESET_NAME_THANKS,
     PRESET_NAME_CGEAR,
-    PRESET_NAME_MAX,
+    PRESET_NAME_COUNT,
 };
 
 // How the key highlight shows: not at all, blinking on the selected key, or lit on a key that was pressed
@@ -237,7 +237,7 @@ typedef struct NameBox {
     StringBuf *buf;
     BmpWindow *window;
     CellActor *slots[NAME_SLOT_COUNT];
-    NameInputWordTable *words[NAME_INPUT_WORD_TABLE_MAX];
+    NameInputWordTable *words[NAME_INPUT_WORD_TABLE_COUNT];
     NameInputConvTable *conv;
 } NameBox;
 
@@ -904,7 +904,7 @@ static void NameBox_Init(NameBox *box, StringBuf *name, u8 maxLength, Font *font
     box->printWindow = box->window;
     box->printing = FALSE;
     box->buf = GFL_StringBufCreate(14, heapId);
-    for (i = 0; i < NAME_INPUT_WORD_TABLE_MAX; i++) {
+    for (i = 0; i < NAME_INPUT_WORD_TABLE_COUNT; i++) {
         box->words[i] = NameInputData_LoadWordTable(i, heapId);
     }
     box->conv = NameInputData_LoadConvTable(heapId);
@@ -948,7 +948,7 @@ static void NameBox_Free(NameBox *box) {
     int i;
 
     NameInputData_FreeConvTable(box->conv);
-    for (i = 0; i < NAME_INPUT_WORD_TABLE_MAX; i++) {
+    for (i = 0; i < NAME_INPUT_WORD_TABLE_COUNT; i++) {
         NameInputData_FreeWordTable(box->words[i]);
     }
     GFL_StringBufFree(box->buf);
@@ -3070,7 +3070,7 @@ static void NameEntryObjs_ShowSelectors(NameEntryObjs *objs, BOOL show) {
     }
 }
 
-// Returns which of the preset names' selectors is touched, or PRESET_NAME_MAX
+// Returns which of the preset names' selectors is touched, or PRESET_NAME_COUNT
 static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs) {
     KeyRect rect;
     u32 x;
@@ -3096,7 +3096,7 @@ static int NameEntryObjs_UpdateSelectors(NameEntryObjs *objs) {
             }
         }
     }
-    return PRESET_NAME_MAX;
+    return PRESET_NAME_COUNT;
 }
 
 // The name that the trainer card, or the avenue, already has
@@ -3505,7 +3505,7 @@ static void NameEntryTask_Input(NameEntryTask *task, u32 *state, NameEntryWork *
         }
         if (work->usesPresetNames == TRUE) {
             which = NameEntryObjs_UpdateSelectors(&work->objs);
-            if (which != PRESET_NAME_MAX) {
+            if (which != PRESET_NAME_COUNT) {
                 name = NameEntry_LoadPresetName(work->param, which, HEAPID_NAME_INPUT);
                 NameBox_Clear(&work->box);
                 if (name != NULL) {

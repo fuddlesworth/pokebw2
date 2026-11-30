@@ -184,7 +184,7 @@ BattleRecorderButtonSystem *BattleRecorderButtonSystem_Init(int menuID, CellActo
 
     // GFL_ASSERT written out: the game prints the names this code had before, for BATTLE_RECORDER_MENUID_MAX
     // (BR_MENUID_MAX)
-    if (!(menuID < BATTLE_RECORDER_MENUID_MAX)) {
+    if (!(menuID < BATTLE_RECORDER_MENUID_COUNT)) {
         GFL_DebugAssertFail("", 0, "menuID < BR_MENUID_MAX");
     }
     work = GFL_HeapAllocate(heapId, sizeof(BattleRecorderButtonSystem), FALSE, "br_btn.c", 318);

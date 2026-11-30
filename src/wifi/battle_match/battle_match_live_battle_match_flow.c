@@ -32,7 +32,7 @@
 
 enum {
     LIVE_CHOICE_YES = 0,
-    LIVE_CHOICE_NUMBER = 1,
+    LIVE_CHOICE_COUNT = 1,
 };
 
 enum {
@@ -231,7 +231,7 @@ enum {
     LIVE_FLOW_MENU_YES_NUMBER = 0,
     LIVE_FLOW_MENU_ACTIVE = 1,
     LIVE_FLOW_MENU_FINISHED = 2,
-    LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER = 3,
+    LIVE_FLOW_MENU_YES_NO_DEFAULT_COUNT = 3,
 };
 
 enum {
@@ -480,7 +480,7 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         case LIVE_CHOICE_YES:
             *seq = LIVE_ENTRY_WAIT_CARD_REPLACE;
             break;
-        case LIVE_CHOICE_NUMBER:
+        case LIVE_CHOICE_COUNT:
             *seq = LIVE_ENTRY_WAIT_CARD_EXIT;
             break;
         }
@@ -565,7 +565,7 @@ static void LiveBattleMatchFlow_StepEntry(WifiBattleMatchTask *task, u32 *seq, v
         case LIVE_CHOICE_YES:
             *seq = LIVE_ENTRY_EXIT;
             break;
-        case LIVE_CHOICE_NUMBER:
+        case LIVE_CHOICE_COUNT:
             *seq = LIVE_ENTRY_SHOW_DELIVERY_INTRO;
             break;
         }
@@ -683,7 +683,7 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         case LIVE_CHOICE_YES:
             *seq = LIVE_TEAM_HIDE_TEAM;
             break;
-        case LIVE_CHOICE_NUMBER:
+        case LIVE_CHOICE_COUNT:
             *seq = LIVE_TEAM_SHOW_CANCEL_PROMPT;
             break;
         }
@@ -705,7 +705,7 @@ static void LiveBattleMatchFlow_StepTeam(WifiBattleMatchTask *task, u32 *seq, vo
         case LIVE_CHOICE_YES:
             *seq = LIVE_TEAM_HIDE_CARD_AND_TEAM;
             break;
-        case LIVE_CHOICE_NUMBER:
+        case LIVE_CHOICE_COUNT:
             *seq = LIVE_TEAM_SHOW_REGISTER_PROMPT;
             break;
         }
@@ -930,7 +930,7 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         LiveBattleMatchFlow_PrintAndWait(work, task, seq, 17, TRUE, LIVE_MENU_WAIT_MESSAGE, LIVE_MENU_OPEN_QUIT_MENU);
         break;
     case LIVE_MENU_OPEN_QUIT_MENU:
-        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NO_DEFAULT_COUNT);
         *seq = LIVE_MENU_WAIT_QUIT_MENU;
         break;
     case LIVE_MENU_WAIT_QUIT_MENU:
@@ -943,7 +943,7 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         case LIVE_CHOICE_YES:
             *seq = LIVE_MENU_SHOW_QUIT_CONFIRM;
             break;
-        case LIVE_CHOICE_NUMBER:
+        case LIVE_CHOICE_COUNT:
             *seq = LIVE_MENU_SHOW_PROMPT;
             break;
         }
@@ -953,7 +953,7 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
                                          LIVE_MENU_OPEN_QUIT_CONFIRM);
         break;
     case LIVE_MENU_OPEN_QUIT_CONFIRM:
-        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER);
+        LiveBattleMatchFlow_MenuStart(work, LIVE_FLOW_MENU_YES_NO_DEFAULT_COUNT);
         *seq = LIVE_MENU_WAIT_QUIT_CONFIRM;
         break;
     case LIVE_MENU_WAIT_QUIT_CONFIRM:
@@ -966,7 +966,7 @@ static void LiveBattleMatchFlow_StepMenu(WifiBattleMatchTask *task, u32 *seq, vo
         case LIVE_CHOICE_YES:
             *seq = LIVE_MENU_SHOW_SAVING;
             break;
-        case LIVE_CHOICE_NUMBER:
+        case LIVE_CHOICE_COUNT:
             *seq = LIVE_MENU_SHOW_PROMPT;
             break;
         }
@@ -1108,7 +1108,7 @@ static void LiveBattleMatchFlow_StepLink(WifiBattleMatchTask *task, u32 *seq, vo
             WifiBattleMatchLinkIcon_SetShown(work->linkIcon, FALSE);
             WifiBattleMatchTask_SetFunction(task, LiveBattleMatchFlow_StepMenu);
             break;
-        case LIVE_CHOICE_NUMBER:
+        case LIVE_CHOICE_COUNT:
             *seq = LIVE_LINK_SHOW_LINK_PROMPT;
             break;
         }
@@ -1505,7 +1505,7 @@ static void LiveBattleMatchFlow_MenuStart(LiveBattleMatchFlow *work, u32 kind) {
     param.font = work->param.font;
     param.printQueue = work->param.printQueue;
     switch (kind) {
-    case LIVE_FLOW_MENU_YES_NO_DEFAULT_NUMBER:
+    case LIVE_FLOW_MENU_YES_NO_DEFAULT_COUNT:
         param.cursorRow = 1;
     case LIVE_FLOW_MENU_YES_NUMBER:
         param.messageIds[0] = 6;

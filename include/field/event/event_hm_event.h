@@ -26,7 +26,7 @@ enum {
     HM_EVENT_SWEET_SCENT,
     HM_EVENT_CHATTER,
     HM_EVENT_DIVE,
-    HM_EVENT_MAX,
+    HM_EVENT_COUNT,
 };
 
 // What the field menu or a shortcut asks of a hidden move
@@ -54,8 +54,8 @@ typedef struct {
     HiddenCheckFunction check;
 } HiddenEventSpec;
 
-extern const HiddenEventSpec HM_EVENTS_NORMAL[HM_EVENT_MAX];
-extern const HiddenEventSpec HM_EVENTS_RUINS[HM_EVENT_MAX];
+extern const HiddenEventSpec HM_EVENTS_NORMAL[HM_EVENT_COUNT];
+extern const HiddenEventSpec HM_EVENTS_RUINS[HM_EVENT_COUNT];
 
 void CalculationPlayerActionPossibilities(Field *field, PlayerActionPossibilities *action);
 HiddenCheckFunction GetHMEventCheckFunction(PlayerActionPossibilities *context, u32 kind);
